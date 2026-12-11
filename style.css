@@ -170,6 +170,7 @@ footer {
   line-height: 1.8;
 }
 footer a { color: var(--accent); }
+footer .credit { font-weight: 700; color: #6b6390; letter-spacing: 1px; }
 
 /* view tabs: 档案馆 / 词汇汇总 */
 .view-tabs { display: flex; gap: 10px; margin-top: 22px; }
