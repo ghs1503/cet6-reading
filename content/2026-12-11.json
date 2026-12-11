@@ -1,0 +1,1093 @@
+{
+ "date": "2026-12-11",
+ "n": 6,
+ "total_vocab": 132,
+ "pages": 14,
+ "pdf": "2026-12-11.pdf",
+ "trial": false,
+ "articles": [
+  {
+   "topic": "科技",
+   "title": "Quantum Computers Learn to Fix Their Own Mistakes",
+   "source": "Nature Physics",
+   "sdate": "2026-11-16",
+   "wc": 498,
+   "en": [
+    "Quantum computers promise to solve problems that would take ordinary machines thousands of years. Yet they have a weakness that has held them back: they are fragile. The tiny units of information they work with, called qubits, lose their quantum state at the slightest disturbance — a vibration, a flicker of heat, a whisper of magnetic noise. Keeping a calculation alive long enough to finish it has been one of the great challenges of modern physics.",
+    "The standard answer is quantum error correction: scatter one logical qubit across many physical ones, check them repeatedly, and fix errors as they appear. It requires constant measurements and fast decisions fed back into the machine, and every extra step is another chance for something to go wrong. For years, researchers have asked whether a quantum computer could correct itself quietly, without all that machinery.",
+    "In November 2026, two teams working separately reported that it can — at least on a small scale. Both published their results in Nature Physics, and both used a method called autonomous quantum error correction. Instead of measuring the qubit to find out what went wrong, they let the error flow out of the system, carried away by a helper qubit and flushed away like heat leaving a room.",
+    "The first team, led by researchers at the Shenzhen International Quantum Academy with colleagues at Fuzhou University, stored a logical qubit in a superconducting microwave chamber, a tiny secluded space that traps light. They encoded the information using a blueprint known as the binomial code, in which the loss of a single photon — the most common error in their device — can be spotted and undone. Under repeated rounds of autonomous correction, their logical qubit survived for about two milliseconds, 18 percent longer than the best unprotected physical qubit in the same system. The protected qubit also measured a tiny frequency shift more dramatically than an unprotected one.",
+    "The second team, from the University of Science and Technology of China and Zhejiang University, took a different route to the same goal. They stored their logical qubit in a single trapped calcium ion, and used the ion's shared motion as a sponge for error. When magnetic noise disturbed the qubit, the disturbance was moved into that motion and removed by cooling it with a second helper ion. Under normal laboratory conditions, the protected qubit endured for 42.7 milliseconds, against 29.4 for the best physical qubit. When the researchers purposely added magnetic noise, the protected qubit held its information almost twelve times as long.",
+    "Both results passed the break-even test: the corrected qubit outlived the best raw qubit in the same machine. The margins are still small, and neither system can yet handle two photons lost in a single round of correction. Scaling up remains untested, and its sheer magnitude is easy to underestimate. Even so, the work points to a simpler path: a quantum computer that spends less of its effort watching itself, and more of it calculating."
+   ],
+   "trans": [
+    "量子计算机有望解决普通机器需要数千年才能解决的问题。然而它们有一个一直拖后腿的弱点：它们很脆弱。它们处理的信息单元叫做量子比特，哪怕受到最轻微的干扰——一次偶然的振动、一丝热量的闪烁、一缕磁噪声——就会失去量子态。让一次计算存活足够长的时间以完成它，一直是现代物理学的一大挑战。",
+    "标准答案是量子纠错：把一个逻辑量子比特分散到许多物理量子比特上，反复检查，并在错误出现时加以纠正。它需要不断测量并把快速决策反馈回机器，而每多一步，就多一次出错的机会。多年来，研究人员一直在问：量子计算机能不能安安静静地自我纠错，而不需要整套机械装置？",
+    "2026年11月，两个各自独立工作的团队报告说：可以——至少在小规模上可以。两队都在《自然·物理学》上发表了结果，采用的方法叫做自主量子纠错。他们不是通过测量量子比特来查明出了什么错，而是让错误本身流出系统，由一个辅助量子比特带走、像热量离开房间一样冲刷掉。",
+    "第一支团队由深圳国际量子研究院的研究人员领衔，合作者来自福州大学。他们把一个逻辑量子比特存放在超导微波腔中——一个困住光线的微小封闭空间。他们用一种名为二项式码的设计方案对信息编码，在这种方案里，单个光子的丢失（该设备中最常见的错误）可以被发现并撤销。经过多轮自主纠错，他们的逻辑量子比特存活了约2毫秒，比同一系统中最好的未受保护物理量子比特长18%。受保护的量子比特测量微小频率偏移的效果也比未受保护的明显得多。",
+    "第二支团队来自中国科学技术大学和浙江大学，他们走了另一条路去实现同一目标。他们把逻辑量子比特存放在单个被囚禁的钙离子中，并利用离子共享的运动作为吸附错误的海绵。当磁噪声扰动量子比特时，扰动被转移到这种运动中，再由第二个辅助离子通过冷却将其清除。在正常实验室条件下，受保护的量子比特坚持了42.7毫秒，而最好的物理量子比特为29.4毫秒。当研究人员有意加入磁噪声时，受保护的量子比特保存信息的时间几乎达到原来的十二倍。",
+    "两项结果都通过了盈亏平衡检验：经过纠错的量子比特比同一机器中最好的原始量子比特活得更久。目前的优势仍然很小，两个系统都还无法处理一轮纠错中丢失两个光子的情况。扩大规模仍未经检验，而其巨大程度很容易被低估。即便如此，这项工作指向了一条更简单的道路：量子计算机可以少花精力监视自己，多花精力进行计算。"
+   ],
+   "vocab": [
+    {
+     "word": "fragile",
+     "ipa": "ˈfrædʒaɪl",
+     "tag": "六级高频",
+     "main": "脆弱的；易碎的",
+     "syn": "delicate"
+    },
+    {
+     "word": "disturbance",
+     "ipa": "dɪˈstɜːbəns",
+     "tag": "",
+     "main": "干扰；扰动；打扰；骚动",
+     "syn": "interference"
+    },
+    {
+     "word": "flicker",
+     "ipa": "ˈflɪkə",
+     "tag": "",
+     "main": "闪烁；微光；闪动；摇曳",
+     "syn": "glimmer"
+    },
+    {
+     "word": "scatter",
+     "ipa": "ˈskætə",
+     "tag": "六级高频",
+     "main": "分散；散开；撒；散布",
+     "syn": "disperse"
+    },
+    {
+     "word": "repeatedly",
+     "ipa": "rɪˈpiːtɪdli",
+     "tag": "",
+     "main": "反复地；多次；重复地",
+     "syn": "again and again"
+    },
+    {
+     "word": "machinery",
+     "ipa": "məˈʃiːnəri",
+     "tag": "",
+     "main": "机械装置；运作机制；机器；机构",
+     "syn": "mechanism"
+    },
+    {
+     "word": "secluded",
+     "ipa": "sɪˈkluːdɪd",
+     "tag": "",
+     "main": "与世隔绝的；单独的",
+     "syn": "remote"
+    },
+    {
+     "word": "blueprint",
+     "ipa": "ˈbluːprɪnt",
+     "tag": "",
+     "main": "蓝图；设计图",
+     "syn": "plan"
+    },
+    {
+     "word": "flush",
+     "ipa": "flʌʃ",
+     "tag": "熟词僻义",
+     "main": "冲走；排出；脸红；奔流",
+     "syn": "wash out"
+    },
+    {
+     "word": "encode",
+     "ipa": "ɪnˈkəʊd",
+     "tag": "",
+     "main": "编码；把……编成代码",
+     "syn": "convert"
+    },
+    {
+     "word": "chamber",
+     "ipa": "ˈtʃeɪmbə",
+     "tag": "",
+     "main": "室；腔；会议厅；密室",
+     "syn": "room"
+    },
+    {
+     "word": "endure",
+     "ipa": "ɪnˈdjʊə",
+     "tag": "六级高频",
+     "main": "持续；忍受；忍耐；持久",
+     "syn": "last"
+    },
+    {
+     "word": "spot",
+     "ipa": "spɒt",
+     "tag": "熟词僻义",
+     "main": "发现；察觉；斑点；地点",
+     "syn": "detect"
+    },
+    {
+     "word": "outlive",
+     "ipa": "aʊtˈlɪv",
+     "tag": "",
+     "main": "比……活得久；存续更久",
+     "syn": "live longer than"
+    },
+    {
+     "word": "dramatically",
+     "ipa": "drəˈmætɪkli",
+     "tag": "",
+     "main": "显著地；急剧地",
+     "syn": "greatly"
+    },
+    {
+     "word": "sponge",
+     "ipa": "spʌndʒ",
+     "tag": "",
+     "main": "海绵；吸附物；海绵；擦拭",
+     "syn": "absorber"
+    },
+    {
+     "word": "purposely",
+     "ipa": "ˈpɜːpəsli",
+     "tag": "",
+     "main": "故意地；有意地",
+     "syn": "on purpose"
+    },
+    {
+     "word": "margin",
+     "ipa": "ˈmɑːdʒɪn",
+     "tag": "",
+     "main": "幅度；差额；页边空白；余地",
+     "syn": "gap"
+    },
+    {
+     "word": "magnitude",
+     "ipa": "ˈmæɡnɪtjuːd",
+     "tag": "",
+     "main": "规模；大小",
+     "syn": "size"
+    },
+    {
+     "word": "watch",
+     "ipa": "wɒtʃ",
+     "tag": "熟词僻义",
+     "main": "监视；注视；手表；看守",
+     "syn": "observe"
+    },
+    {
+     "word": "qubit",
+     "ipa": "ˈkjuːbɪt",
+     "tag": "超纲词",
+     "main": "量子比特",
+     "syn": "quantum bit"
+    },
+    {
+     "word": "photon",
+     "ipa": "ˈfəʊtɒn",
+     "tag": "超纲词",
+     "main": "光子",
+     "syn": "light particle"
+    }
+   ]
+  },
+  {
+   "topic": "环境",
+   "title": "The Amazon's Record Low — and the Smoke That Followed",
+   "source": "INPE",
+   "sdate": "2026-10-16",
+   "wc": 498,
+   "en": [
+    "Brazil has announced the best news about the Amazon rainforest in almost forty years. Satellite sensing shows that forest clearance in the Amazon fell to 3,335 square kilometres in the year from August 2025 to July 2026 — the lowest annual figure since monitoring began in 1988. The drop is 41.8 percent on the previous year, and 71 percent below 2022. The neighbouring Cerrado savanna also recorded its lowest clearance since 2001, at 5,516 square kilometres.",
+    "The government credits tougher patrols and a return to law enforcement. Ibama, Brazil's environmental agency, carried out 76,095 inspections between 2023 and 2026, backed by billions of reais in fines. Under President Lula, the country has made a vow to reach zero deforestation by 2030, and officials say the forest can recover and that goal is still within reach. For a biome that stores vast amounts of carbon and makes much of its own rain, the numbers matter far beyond Brazil.",
+    "Yet there is much to celebrate — and it comes with a riddle. In the same year that clearance hit its record low, smoke from fires forced 25 municipalities in the state of Amazonas to suspend in-person classes between 25 and 27 November, after air-quality alerts warned of dangerous pollution. Schools closed their windows, children stayed home, and pollution rose to more than seven times the World Health Organization's limit. How can the forest be saved and choking at the same time?",
+    "The answer lies in what the satellite figures do — and do not — count. The official system measures clearance: the complete removal of forest canopy. It does not capture degradation, the slow thinning of a forest by drought and fire. The fires that filled the air in November burned mostly on land already converted to farms or degraded years earlier, in the dry season after the August-to-July counting period.",
+    "A study published in Nature in October 2026 sounds a deeper alarm. After fifteen years of flights sampling the air above the forest, researchers led by Luciana Gatti of INPE concluded that the Amazon now emits more carbon than it can capture — about 320 million tonnes a year, more than the annual emissions of France. Wildfires alone release around 1.47 billion tonnes of carbon dioxide a year, far above the 300 million tonnes the forest still manages to snare.",
+    "The forest is caught in a dangerous cycle, and scientists warn it is nearing a tipping point. The more vegetation is lost, the less it rains; the less it rains, the hotter and longer the dry season; and the longer the dry season, the more flammable the forest grows. Cattle ranching and farming still drive nearly all vegetation loss, and even at a record low, the weight of the loss remains heavy: an area larger than many cities was cleared in a single year. Cutting down fewer trees is a real achievement — but until the fires are controlled, the Amazon can break records and still be in trouble."
+   ],
+   "trans": [
+    "巴西宣布了近四十年来关于亚马孙雨林最好的消息。卫星遥感数据显示，2025年8月至2026年7月这一年里，亚马孙的森林清除面积降至3335平方公里——这是自1988年开始监测以来的最低年度数字。这一降幅比上一年减少41.8%，比2022年低71%。邻近的塞拉多草原清除面积也降至5516平方公里，为2001年以来最低。",
+    "政府把功劳归于更严厉的巡逻和执法的回归。巴西环境机构伊巴马在2023至2026年间开展了76095次检查，并开出了数十亿雷亚尔的罚单。在卢拉总统领导下，巴西立誓要在2030年前实现零毁林，官员们表示森林可以恢复，这一目标仍可实现。对于一个储存着巨量碳、并制造了大部分自身降雨的生物群落来说，这些数字的意义远远超出巴西。",
+    "然而这件事有许多值得庆祝之处——同时也藏着一个谜。在清除量创下纪录新低的同一年，在空气质量警报发出危险污染警告后，火灾烟雾迫使亚马孙州25个市在11月25日至27日暂停线下课程。学校关上窗户，孩子们留在家中，污染升至世界卫生组织上限的七倍多。森林怎么可能一边得救、一边又令人窒息？",
+    "答案在于卫星数据的统计范围——以及它没有统计的东西。官方系统衡量的是清除量，即森林树冠层的彻底移除。它没有涵盖退化，即干旱和火灾造成的森林缓慢变稀。11月弥漫空中的大火，大多烧在早已被开垦为农田或多年前就已退化的土地上，发生在8月至次年7月统计期之后的旱季。",
+    "2026年10月发表在《自然》上的一项研究敲响了更深层的警钟。经过十五年对森林上空空气的采样飞行，巴西国家空间研究院的卢西亚娜·加蒂带领的研究人员得出结论：亚马孙现在排放的碳比它能吸收的更多，每年净损失约3.2亿吨，超过法国全年的排放量。仅野火每年就释放约14.7亿吨二氧化碳，远高于森林仍能捕获的3亿吨。",
+    "森林陷入了一个危险的循环，科学家警告它正接近一个临界点。植被损失越多，降雨就越少；降雨越少，旱季就越热、越长；旱季越长，森林就越易燃。养牛和耕作仍然是几乎所有植被损失的驱动因素，即便在创纪录的低点，损失的分量依然沉重：一年内被清除的面积仍比许多城市还大。少砍树是一项真正的成就——但在火灾得到控制之前，亚马孙可以不断破",
+    "纪录，却依然身处险境。"
+   ],
+   "vocab": [
+    {
+     "word": "clearance",
+     "ipa": "ˈklɪərəns",
+     "tag": "",
+     "main": "清除；清理；许可；间隙",
+     "syn": "removal"
+    },
+    {
+     "word": "monitor",
+     "ipa": "ˈmɒnɪtə",
+     "tag": "六级高频",
+     "main": "监测；监视；显示器；班长",
+     "syn": "watch over"
+    },
+    {
+     "word": "patrol",
+     "ipa": "pəˈtrəʊl",
+     "tag": "",
+     "main": "巡逻；巡查；巡逻队",
+     "syn": "inspect"
+    },
+    {
+     "word": "vow",
+     "ipa": "vaʊ",
+     "tag": "",
+     "main": "誓言；承诺；发誓；立誓",
+     "syn": "oath"
+    },
+    {
+     "word": "riddle",
+     "ipa": "ˈrɪdl",
+     "tag": "",
+     "main": "谜；令人费解的事；谜语",
+     "syn": "mystery"
+    },
+    {
+     "word": "suspend",
+     "ipa": "səˈspend",
+     "tag": "六级高频",
+     "main": "暂停；中止；悬挂；暂缓",
+     "syn": "halt"
+    },
+    {
+     "word": "convert",
+     "ipa": "kənˈvɜːt",
+     "tag": "六级高频",
+     "main": "转化；转变；皈依；换算",
+     "syn": "transform"
+    },
+    {
+     "word": "degrade",
+     "ipa": "dɪˈɡreɪd",
+     "tag": "",
+     "main": "退化；恶化；降级；贬低",
+     "syn": "deteriorate"
+    },
+    {
+     "word": "emission",
+     "ipa": "ɪˈmɪʃn",
+     "tag": "",
+     "main": "排放；散发",
+     "syn": "discharge"
+    },
+    {
+     "word": "snare",
+     "ipa": "sneə",
+     "tag": "六级高频",
+     "main": "捕获；诱捕；陷阱；圈套",
+     "syn": "catch"
+    },
+    {
+     "word": "cycle",
+     "ipa": "ˈsaɪkl",
+     "tag": "六级高频",
+     "main": "循环；周期；自行车；循环往复",
+     "syn": "loop"
+    },
+    {
+     "word": "flammable",
+     "ipa": "ˈflæməbl",
+     "tag": "",
+     "main": "易燃的",
+     "syn": "combustible"
+    },
+    {
+     "word": "recover",
+     "ipa": "rɪˈkʌvə",
+     "tag": "六级高频",
+     "main": "恢复；复原；收回；痊愈",
+     "syn": "regain"
+    },
+    {
+     "word": "tipping",
+     "ipa": "ˈtɪpɪŋ",
+     "tag": "",
+     "main": "临界的；倾覆的；给小费；倾倒",
+     "syn": "critical"
+    },
+    {
+     "word": "weight",
+     "ipa": "weɪt",
+     "tag": "六级高频",
+     "main": "重担；压力；重量；负担",
+     "syn": "load"
+    },
+    {
+     "word": "ranching",
+     "ipa": "ˈrɑːntʃɪŋ",
+     "tag": "",
+     "main": "牧场经营；放牧",
+     "syn": "cattle farming"
+    },
+    {
+     "word": "sensing",
+     "ipa": "ˈsensɪŋ",
+     "tag": "",
+     "main": "遥感；感测",
+     "syn": "detection"
+    },
+    {
+     "word": "celebrate",
+     "ipa": "ˈselɪbreɪt",
+     "tag": "六级高频",
+     "main": "庆祝；颂扬",
+     "syn": "honour"
+    },
+    {
+     "word": "alert",
+     "ipa": "əˈlɜːt",
+     "tag": "",
+     "main": "警报；警觉；警惕的；机敏的",
+     "syn": "warning"
+    },
+    {
+     "word": "alarm",
+     "ipa": "əˈlɑːm",
+     "tag": "六级高频",
+     "main": "警报；惊恐；闹钟；警告",
+     "syn": "warning"
+    },
+    {
+     "word": "biome",
+     "ipa": "ˈbaɪəʊm",
+     "tag": "超纲词",
+     "main": "生物群落；生态区",
+     "syn": "ecosystem"
+    },
+    {
+     "word": "canopy",
+     "ipa": "ˈkænəpi",
+     "tag": "超纲词",
+     "main": "树冠层；华盖；天篷；顶篷",
+     "syn": "treetop layer"
+    }
+   ]
+  },
+  {
+   "topic": "教育",
+   "title": "When AI Writes the Essay, Who Gets the Degree?",
+   "source": "The Guardian",
+   "sdate": "2026-11-11",
+   "wc": 500,
+   "en": [
+    "England's higher education watchdog has delivered a blunt warning: artificial intelligence is making it close to impossible to judge what university students really know. In a report published on 11 November 2026, the Office for Students said coursework — essays, dissertations and open-book exams — can now be completed with AI in minutes, often for top grades. The regulator urged universities to return to traditional exams and in-person presentations, and warned that institutions which fail to protect the integrity of their degrees could face sanctions.",
+    "The warning is based on interviews with more than 300 students and staff at 127 universities and colleges. Again and again, the same stories came up: students boasting that they used AI without being caught, classmates finishing assignments in minutes and matching the marks of those who worked for weeks, and some unable to recall even basic details of the work they had just submitted. One member of staff told researchers that coursework is now overwhelmingly written with the help of AI, in part or entirely. Another said plainly that some assessments may be unfit for purpose.",
+    "The regulator wants a return to supervised assessment. Its guidance points to closed-book written exams, oral examinations known as vivas, and tasks in which students critique or edit AI-generated output instead of composing it themselves. Some universities, facing the same hardship, have already moved in this direction, asking students to show how they researched and composed their work, step by step, rather than handing in a finished essay alone.",
+    "A separate survey from the United States shows why the problem feels so hard to fix. In November 2026, Dartmouth economists published the first results of a national panel survey of undergraduates. Seventy percent of students said take-home work has become unfair because of AI, and 92 percent agreed that AI is harmful to writing. Yet only 8 percent admitted pasting AI text into their work with almost no edits — while 50 percent believed their peers did exactly that. Students wildly overestimate how much their classmates cheat — a divide running through almost every question.",
+    "The same survey found a second divide: between use and teaching. Sixty-one percent said they use AI to explain difficult concepts, and 52 percent said chatting with a chatbot made their final work better. But 79 percent said they had taught themselves how to use AI, with no clear rules from school. Thirty-nine percent said they felt pushed to use AI simply because everyone else does — a feeling shared by only 14 percent of incoming freshmen before they arrived on campus.",
+    "Neither report argues for banning the technology outright. The question is what a degree is meant to prove. If an essay can be produced in minutes by a machine, then the essay alone proves very little. Universities now face a choice: redesign assessment so that it tests what students can do without a chatbot — or watch their degrees' credibility slowly drain away, one undetected case of plagiarism at a time."
+   ],
+   "trans": [
+    "英格兰高等教育监管机构发出了一项直率的警告：人工智能正使评判大学生真正学到什么变得几乎不可能。在2026年11月11日发布的一份报告中，学生办公室表示，课程作业——论文、学位论文和开卷考试——如今可以用人工智能在几分钟内完成，而且常常能拿到高分。监管机构敦促大学回归传统考试和现场答辩，并警告未能保护学位完整性的院校可能面临制裁。",
+    "这项警告基于对127所大学和学院300多名学生和教职员工的访谈。同样的故事一再出现：学生吹嘘自己用了人工智能却未被发现；同学几分钟就完成作业，成绩却与花了数周的人相同；还有人甚至记不起自己刚提交的作业的基本内容。一名教职员工告诉研究人员，如今的课程作业绝大多数是部分、甚至完全借助人工智能写成的。另一人直言，某些考核可能已经不合用。",
+    "监管机构希望回归有监督的考核。其指导意见指向闭卷笔试、名为viva的口试，以及让学生评论或修改人工智能生成的文本、而不是自己撰写文本的任务。一些面临同样困境的大学已经朝这个方向行动，要求学生一步步展示自己是如何调研和撰写作业的，而不只是交上一篇写好的论文。",
+    "美国的一项独立调查显示了这个问题为何如此难解决。2026年11月，达特茅斯的经济学家公布了一项全国本科生追踪调查的首批结果。70%的学生表示，由于人工智能，课外作业已变得不公平；92%认同人工智能对写作有害。然而只有8%承认自己几乎不加修改地粘贴人工智能文本，而50%认为自己的同学正是这样做的。学生们严重高估了同学作弊的程度，这种承认与怀疑之间的鸿沟几乎贯穿每一个问题。",
+    "同一项调查还发现了第二个鸿沟：使用与教学之间的鸿沟。61%的学生表示用人工智能解释难题，52%表示与聊天机器人对话让自己的最终作业变得更好。但79%表示，他们是自学如何使用人工智能的，学校没有给出明确规则。39%表示，他们感到被迫使用人工智能，仅仅因为别人都在用——而新生入学前抱有这种感觉的只有14%。",
+    "两份报告都没有主张彻底禁用这项技术。问题在于学位究竟要证明什么。如果一篇论文可以由机器在几分钟内写出来，那么单凭这篇论文能证明的东西就很少了。大学如今面临一个选择：重新设计考核，让它检验学生在没有聊天机器人的情况下能做到什么——或者眼看着学位的可信度在一件件未被发现的剽窃中慢慢流失。"
+   ],
+   "vocab": [
+    {
+     "word": "watchdog",
+     "ipa": "ˈwɒtʃdɒɡ",
+     "tag": "",
+     "main": "监管机构；监督者",
+     "syn": "overseer"
+    },
+    {
+     "word": "integrity",
+     "ipa": "ɪnˈteɡrəti",
+     "tag": "六级高频",
+     "main": "正直；完整性；诚实；健全",
+     "syn": "honesty"
+    },
+    {
+     "word": "credibility",
+     "ipa": "ˌkredəˈbɪləti",
+     "tag": "",
+     "main": "可信度；可信性",
+     "syn": "trustworthiness"
+    },
+    {
+     "word": "unfit",
+     "ipa": "ʌnˈfɪt",
+     "tag": "",
+     "main": "不合适的；不合格的；不健康的",
+     "syn": "unsuitable"
+    },
+    {
+     "word": "undetected",
+     "ipa": "ˌʌndɪˈtektɪd",
+     "tag": "",
+     "main": "未被发现的",
+     "syn": "unnoticed"
+    },
+    {
+     "word": "boast",
+     "ipa": "bəʊst",
+     "tag": "",
+     "main": "吹嘘；自夸；值得夸耀的事物",
+     "syn": "brag"
+    },
+    {
+     "word": "recall",
+     "ipa": "rɪˈkɔːl",
+     "tag": "六级高频",
+     "main": "回忆；记起；召回；撤回",
+     "syn": "remember"
+    },
+    {
+     "word": "submit",
+     "ipa": "səbˈmɪt",
+     "tag": "六级高频",
+     "main": "提交；呈交；服从；屈服",
+     "syn": "hand in"
+    },
+    {
+     "word": "sanction",
+     "ipa": "ˈsæŋkʃn",
+     "tag": "熟词僻义",
+     "main": "制裁；处罚；批准；认可",
+     "syn": "penalty"
+    },
+    {
+     "word": "supervise",
+     "ipa": "ˈsuːpəvaɪz",
+     "tag": "",
+     "main": "监督；管理",
+     "syn": "oversee"
+    },
+    {
+     "word": "oral",
+     "ipa": "ˈɔːrəl",
+     "tag": "",
+     "main": "口头的；口试的；口服的",
+     "syn": "spoken"
+    },
+    {
+     "word": "critique",
+     "ipa": "krɪˈtiːk",
+     "tag": "",
+     "main": "评论；批评；批评文章",
+     "syn": "review"
+    },
+    {
+     "word": "divide",
+     "ipa": "dɪˈvaɪd",
+     "tag": "六级高频",
+     "main": "鸿沟；分歧；划分；分隔",
+     "syn": "split"
+    },
+    {
+     "word": "overestimate",
+     "ipa": "ˌəʊvərˈestɪmeɪt",
+     "tag": "",
+     "main": "高估；过高估计",
+     "syn": "overrate"
+    },
+    {
+     "word": "admit",
+     "ipa": "ədˈmɪt",
+     "tag": "六级高频",
+     "main": "承认；坦白；准许进入；接纳",
+     "syn": "confess"
+    },
+    {
+     "word": "harmful",
+     "ipa": "ˈhɑːmfl",
+     "tag": "",
+     "main": "有害的",
+     "syn": "damaging"
+    },
+    {
+     "word": "hardship",
+     "ipa": "ˈhɑːdʃɪp",
+     "tag": "六级高频",
+     "main": "艰难；负担",
+     "syn": "difficulty"
+    },
+    {
+     "word": "compose",
+     "ipa": "kəmˈpəʊz",
+     "tag": "六级高频",
+     "main": "撰写；创作；组成；构成",
+     "syn": "write"
+    },
+    {
+     "word": "peer",
+     "ipa": "pɪə",
+     "tag": "熟词僻义",
+     "main": "同龄人；同辈；凝视；贵族",
+     "syn": "contemporary"
+    },
+    {
+     "word": "unfair",
+     "ipa": "ʌnˈfeə",
+     "tag": "",
+     "main": "不公平的",
+     "syn": "unjust"
+    },
+    {
+     "word": "plagiarism",
+     "ipa": "ˈpleɪdʒərɪzəm",
+     "tag": "超纲词",
+     "main": "剽窃；抄袭",
+     "syn": "copying"
+    },
+    {
+     "word": "viva",
+     "ipa": "ˈvaɪvə",
+     "tag": "超纲词",
+     "main": "口试；答辩",
+     "syn": "oral exam"
+    }
+   ]
+  },
+  {
+   "topic": "健康",
+   "title": "Walk With Purpose: 6,000 Steps May Be Enough",
+   "source": "Journal of Global Health",
+   "sdate": "2026-11-13",
+   "wc": 500,
+   "en": [
+    "For years, the number 10,000 has ruled the world of walking. Fitness trackers buzz when you reach it, and millions treat it as the daily target for good health. Yet the figure was never the product of medical research. Its origin was a Japanese marketing movement in the 1960s, when a pedometer was sold under a name that translates roughly as \"10,000 steps meter.\" A catchy slogan became a global health rule.",
+    "New research suggests the real target may be lower — and that how you walk matters as much as how far. A prolonged study in the Journal of Global Health followed 94,422 adults in the UK Biobank for almost seven years. Each participant wore a wearable wrist device with an accelerometer that logged every step, and the researchers split those steps into two kinds by cadence, the number of steps taken each minute. Steps at 40 or more per minute counted as purposeful walking: the steady, sustained walking of a trip to the shops, rather than the slow shuffle around the house.",
+    "The results were plain. Among people taking 4,000 or fewer purposeful steps a day, there were 7.93 falls for every 1,000 person-years. In the group taking 6,000 to 7,999 purposeful steps, the risk of a first fall was 35 percent lower. Among those taking 8,000 or more, the risk was 32 percent lower — barely different. Most of the gain arrived by about 6,000 steps; beyond that, the risk levelled off. The pace, in other words, did more work than the total.",
+    "The findings show a likeness to a larger pattern. A major analysis in The Lancet Public Health pooled 57 studies covering more than 160,000 adults: 7,000 steps a day, compared with 2,000, was linked to a 47 percent lower risk of death, a 38 percent lower risk of dementia, and a 25 percent lower risk of heart disease. Even an amount near the midpoint — around 4,000 steps — was measurably better than very few. The yardstick, it seems, was set too high for too long.",
+    "There are limits to what these studies can confirm. Both are descriptive, observational studies: they show what travels together, not what causes it. People who walk briskly may also eat better, sleep better, and have fewer health problems. The wrist devices cannot tell why someone walked, or whether a fall was caused by poor balance, bad pavements, or bad luck. What they can do is validate a target that ordinary people can actually reach: about an hour of purposeful walking, spread through the day.",
+    "That may be the most useful message of all. A goal that feels out of reach is easy to abandon; a goal of 6,000 purposeful steps — a walk to the station, a lunch break on foot, a lively evening loop around the neighbourhood — is a habit, not a challenge. The science does not say stop at 6,000. It says that the first 6,000, taken with purpose, already bring most of the reward."
+   ],
+   "trans": [
+    "多年来，10000这个数字一直统治着步行的世界。健身追踪器在你达到它时会震动，数百万人把它当作有益健康的每日目标。然而这个数字从来不是医学研究的产物。它的起源是20世纪60年代日本的一场营销运动，当时一款计步器以一个大致可译为“10000步计”的名字出售。一句朗朗上口的口号就此变成了一条全球健康准则。",
+    "新研究表明，真正的目标可能更低——而且怎么走与走多远同样重要。一项长期发表在《全球健康杂志》上的研究（2026年11月13日）追踪了英国生物样本库中94422名成年人近七年时间。每位参与者佩戴可穿戴腕部设备记录每一步，研究人员按步频（每分钟的步数）把这些步数分成两类：每分钟40步及以上算作有目的的行走，即去商店时那种平稳、持续的行走，而不是在家中缓慢挪动。",
+    "结果很明确。在每天有目的步数不超过4000步的人群中，每1000人年发生7.93次跌倒。在每天走6000至7999步有目的步数的人群中，首次跌倒的风险低35%。在每天走8000步以上的人群中，风险低32%——几乎没有差别。大部分益处在约6000步时就已获得，超过这个水平风险趋于平稳。换句话说，步速比步数总量发挥了更大的作用。",
+    "这些发现与一个更大的规律颇为相似。《柳叶刀·公共卫生》上的一项大型分析汇总了57项研究，覆盖16万多名成年人，发现与每天2000步相比，每天7000步与死亡风险降低47%、痴呆风险降低38%、心脏病风险降低25%相关。即使是接近中间值的步数——约4000步——也比极少走路明显要好。看来，这把衡量标尺定得太高、时间太久了。",
+    "这些研究能证实的东西是有限的。两者都是描述性的观察研究：它们显示的是哪些现象伴随出现，而不是什么导致了什么。走路轻快的人可能同时吃得更好、睡得更好，健康问题也更少。腕部设备无法说明一个人为什么走路，也无法说明一次跌倒是由于平衡差、路面糟，还是单纯运气不好。它们能做的是证实一个普通人真正能够达到的目标：约一小时有目的的行走，分散在一天之中。",
+    "这也许是最有用的信息。一个感觉遥不可及的目标很容易被放弃；而6000步有目的的行走——走到车站、午休时步行、傍晚轻快地绕小区一圈——是一种习惯，而不是挑战。科学并不是说走到6000步就停下来。它说的是，带着目的走出的最初6000步，已经带来了大部分回报。"
+   ],
+   "vocab": [
+    {
+     "word": "purposeful",
+     "ipa": "ˈpɜːpəsfl",
+     "tag": "",
+     "main": "有目的的；坚定的",
+     "syn": "intentional"
+    },
+    {
+     "word": "cadence",
+     "ipa": "ˈkeɪdəns",
+     "tag": "",
+     "main": "步频；节奏；抑扬顿挫",
+     "syn": "rhythm"
+    },
+    {
+     "word": "prolonged",
+     "ipa": "prəˈlɒŋd",
+     "tag": "",
+     "main": "持续的；持久的",
+     "syn": "long-lasting"
+    },
+    {
+     "word": "plain",
+     "ipa": "pleɪn",
+     "tag": "六级高频",
+     "main": "简单的；适度的；平原；朴素的",
+     "syn": "simple"
+    },
+    {
+     "word": "yardstick",
+     "ipa": "ˈjɑːdstɪk",
+     "tag": "",
+     "main": "衡量标准；准绳",
+     "syn": "measure"
+    },
+    {
+     "word": "level",
+     "ipa": "ˈlevl",
+     "tag": "熟词僻义",
+     "main": "趋于平稳；水平；等级；水准",
+     "syn": "flatten out"
+    },
+    {
+     "word": "reward",
+     "ipa": "rɪˈwɔːd",
+     "tag": "六级高频",
+     "main": "回报；益处；奖励；报酬",
+     "syn": "benefit"
+    },
+    {
+     "word": "origin",
+     "ipa": "ˈɒrɪdʒɪn",
+     "tag": "六级高频",
+     "main": "起源；由来；出身；原点",
+     "syn": "source"
+    },
+    {
+     "word": "movement",
+     "ipa": "ˈmuːvmənt",
+     "tag": "六级高频",
+     "main": "运动；活动；移动；趋势",
+     "syn": "drive"
+    },
+    {
+     "word": "device",
+     "ipa": "dɪˈvaɪs",
+     "tag": "六级高频",
+     "main": "设备；装置；方法；手段",
+     "syn": "gadget"
+    },
+    {
+     "word": "log",
+     "ipa": "lɒɡ",
+     "tag": "熟词僻义",
+     "main": "记录；登记；原木；日志",
+     "syn": "record"
+    },
+    {
+     "word": "even",
+     "ipa": "ˈiːvn",
+     "tag": "熟词僻义",
+     "main": "平稳的；均匀的；甚至；平坦的",
+     "syn": "stable"
+    },
+    {
+     "word": "fall",
+     "ipa": "fɔːl",
+     "tag": "熟词僻义",
+     "main": "跌倒；摔倒；秋天；下降",
+     "syn": "tumble"
+    },
+    {
+     "word": "risk",
+     "ipa": "rɪsk",
+     "tag": "六级高频",
+     "main": "风险；危险；冒险；冒……的险",
+     "syn": "danger"
+    },
+    {
+     "word": "likeness",
+     "ipa": "ˈlaɪknəs",
+     "tag": "",
+     "main": "相似；对照",
+     "syn": "similarity"
+    },
+    {
+     "word": "descriptive",
+     "ipa": "dɪˈskrɪptɪv",
+     "tag": "",
+     "main": "描述性的；观测的",
+     "syn": "non-experimental"
+    },
+    {
+     "word": "validate",
+     "ipa": "ˈvælɪdeɪt",
+     "tag": "",
+     "main": "证实；验证",
+     "syn": "verify"
+    },
+    {
+     "word": "midpoint",
+     "ipa": "ˈmɪdpɔɪnt",
+     "tag": "",
+     "main": "中点；中间值",
+     "syn": "middle"
+    },
+    {
+     "word": "lively",
+     "ipa": "ˈlaɪvli",
+     "tag": "",
+     "main": "轻快的；活泼的",
+     "syn": "energetic"
+    },
+    {
+     "word": "amount",
+     "ipa": "əˈmaʊnt",
+     "tag": "六级高频",
+     "main": "数量；剂量；数额；总计",
+     "syn": "quantity"
+    },
+    {
+     "word": "accelerometer",
+     "ipa": "ækˌseləˈrɒmɪtə",
+     "tag": "超纲词",
+     "main": "加速度计",
+     "syn": "motion sensor"
+    },
+    {
+     "word": "wearable",
+     "ipa": "ˈweərəbl",
+     "tag": "超纲词",
+     "main": "可穿戴的；可穿戴设备",
+     "syn": "body-worn"
+    }
+   ]
+  },
+  {
+   "topic": "职场",
+   "title": "The Four-Day Week's Second Act",
+   "source": "4 Day Week Foundation",
+   "sdate": "2026-11-27",
+   "wc": 500,
+   "en": [
+    "The four-day week has returned to Britain's workplaces — and this time, the evidence is fresher. A new six-month pilot organised by the 4 Day Week Foundation and monitored by Boston College researchers involved nearly 1,000 employees, from housing associations and professional bodies to sports associations and student unions. Hours were cut, pay was not. When the pilot ended, 12 companies embraced a permanent four-day week, and five more chose a nine-day fortnight — every other Friday off.",
+    "The workers' verdict was clear. Sixty-two percent felt burnout less often, 41 percent said their mental health improved, and 45 percent felt more satisfied with life. The enthusiasm was not only about a longer weekend. With an extra day free, people slept more, felt less weariness, saw their families more, and faced the week more easily. Bron Afon Community Housing, with more than 400 staff, made the change permanent, with no drop in performance or customer satisfaction.",
+    "The results echo an earlier and larger trial. In the world's biggest pilot, 61 British companies and 2,900 workers tested the 100-80-100 model: full pay for 80 percent of the hours, with output maintained at 100 percent. At the end of six months, 56 of the 61 companies decided to keep the shorter week, and 18 made it permanent on the spot. Wages grew by 1.4 percent, sick days fell by 65 percent, and resignations dropped by 57 percent on the year before.",
+    "The numbers hide a harder question: where did the missing hours go? In the first trial, 71 percent felt less burned out and 39 percent less stressed, but some staff at larger companies said the work became more intense, with the same deadlines crammed into a shorter schedule. A compressed week of four ten-hour days differs from a genuine cut in hours, and the trials tested the cut, not the squeeze. For employers in hospitality and other seven-day services, finding an adjustable model that works for everyone remains the toughest part.",
+    "Even so, the movement is growing. A census by the Foundation counts more than 235 UK companies that have pledged allegiance to the four-day week, covering more than 6,000 workers. Parents in the earlier trial saved on childcare, and lower attrition saved employers hiring costs; one parent with two children saved £3,232 a year on average. Supporters argue with zeal that the shorter week is now a realistic policy, not a dream; critics reply that the trials are self-selecting, since only willing companies sign up, and that the results may not travel to hospitals, schools or factories.",
+    "The debate is what a working week is for. For a century, the five-day week was treated as a law of nature, until the evidence showed otherwise. The new trials do not prove that every job can be done in four days. They prove something smaller and more useful: in many offices, a day can be removed without throughput collapsing — and the people doing the work return on Monday with their welfare improved."
+   ],
+   "trans": [
+    "四天工作制回到了英国的工作场所——这一次，证据更新鲜。一项由四天工作制基金会组织、波士顿学院研究人员监测的新试点为期六个月，涉及近1000名员工，涵盖住房协会、专业机构、体育协会和学生会。工时缩短了，薪水没少。试点结束后，12家公司欣然采用了永久四天工作制，另有5家选择了九天双周制——隔周的周五休息。",
+    "员工的结论很明确。62%的人表示倦怠感更少了，41%表示心理健康有所改善，45%表示对生活更满意。这种热情并不只是因为周末变长了。多出一天空闲，人们睡得更多、疲倦感减轻、见家人更多，也觉得工作周本身更容易面对。拥有400多名员工的布朗·阿丰社区住房公司永久推行了这一变革，并表示业绩和客户满意度均未下降。",
+    "这些结果与更早一项规模更大的试验相呼应。在全球最大的试点中，英国61家公司、2900名员工测试了100-80-100模式：全额薪水、80%的工作时间，产出保持100%。六个月结束时，61家公司中有56家决定保留更短的工作周，18家当场将其永久化。工资增长了1.4%，病假减少了65%，辞职人数比上年同期下降了57%。",
+    "数字背后藏着一个更棘手的问题：省下的时间去哪儿了？在第一次试验中，71%的员工表示倦怠感减轻，39%表示压力减小，但一些大公司的员工表示工作变得更紧张，同样的截止日期被塞进了更短的日程里。每周四天、每天十小时的压缩工作制，与真正削减工时是两回事，而试验测试的是后者而非前者。对于酒店服务业和其他七天营业的行业雇主来说，找到适合每个人的可调整模式仍然是最难的部分。",
+    "即便如此，这场运动仍在壮大。基金会的一项统计显示，已有235多家英国公司宣示效忠四天工作制，在不降薪的情况下永久实行，覆盖6000多名员工。在早期的试验中，家长们节省了育儿费用，较低的人员流失也为雇主节省了招聘成本；一位有两个孩子的家长平均每年节省3232英镑。支持者热情地认为，更短的工作周不再是梦想，而是一项现实可行的政策；批评者则回应说，这些试验存在自我选择偏差，因为只有自愿的公司才会报名参加，而且结果未必适用于医院、学校或工厂。",
+    "归根结底，这场争论关乎工作周的意义。一个世纪以来，五天工作制被视为自然法则，直到证据表明并非如此。新的试验并没有证明每份工作都能在四天内完成。它们证明了一件更小、也更有用的事：在许多办公室里，拿掉一天并不会让产出崩塌——而且做这份工作的人周一回来时，身心状态比周五离开时更好。"
+   ],
+   "vocab": [
+    {
+     "word": "pilot",
+     "ipa": "ˈpaɪlət",
+     "tag": "熟词僻义",
+     "main": "试点；试验项目；飞行员；领航员",
+     "syn": "trial scheme"
+    },
+    {
+     "word": "embrace",
+     "ipa": "ɪmˈbreɪs",
+     "tag": "六级高频",
+     "main": "欣然接受；采纳；拥抱；包含",
+     "syn": "take on"
+    },
+    {
+     "word": "permanent",
+     "ipa": "ˈpɜːmənənt",
+     "tag": "六级高频",
+     "main": "永久的；长期的",
+     "syn": "lasting"
+    },
+    {
+     "word": "fortnight",
+     "ipa": "ˈfɔːtnaɪt",
+     "tag": "",
+     "main": "两周；十四天",
+     "syn": "two weeks"
+    },
+    {
+     "word": "weariness",
+     "ipa": "ˈwɪərɪnəs",
+     "tag": "",
+     "main": "疲倦；厌倦",
+     "syn": "tiredness"
+    },
+    {
+     "word": "zeal",
+     "ipa": "ziːl",
+     "tag": "",
+     "main": "热情；热忱",
+     "syn": "passion"
+    },
+    {
+     "word": "allegiance",
+     "ipa": "əˈliːdʒəns",
+     "tag": "",
+     "main": "忠诚；效忠",
+     "syn": "faithfulness"
+    },
+    {
+     "word": "wage",
+     "ipa": "weɪdʒ",
+     "tag": "六级高频",
+     "main": "工资；收入；薪水；报酬",
+     "syn": "pay"
+    },
+    {
+     "word": "sick",
+     "ipa": "sɪk",
+     "tag": "六级高频",
+     "main": "请病假的；生病的；恶心的；厌倦的",
+     "syn": "ill"
+    },
+    {
+     "word": "resign",
+     "ipa": "rɪˈzaɪn",
+     "tag": "六级高频",
+     "main": "辞职；放弃；使听任；顺从",
+     "syn": "quit"
+    },
+    {
+     "word": "intense",
+     "ipa": "ɪnˈtens",
+     "tag": "六级高频",
+     "main": "强烈的；紧张的；密集的；热情的",
+     "syn": "strong"
+    },
+    {
+     "word": "compressed",
+     "ipa": "kəmˈprest",
+     "tag": "",
+     "main": "压缩的；紧凑的",
+     "syn": "shortened"
+    },
+    {
+     "word": "cram",
+     "ipa": "kræm",
+     "tag": "熟词僻义",
+     "main": "塞满；压缩；死记硬背；填鸭",
+     "syn": "stuff"
+    },
+    {
+     "word": "hospitality",
+     "ipa": "ˌhɒspɪˈtæləti",
+     "tag": "",
+     "main": "酒店服务业；好客",
+     "syn": "hotel industry"
+    },
+    {
+     "word": "childcare",
+     "ipa": "ˈtʃaɪldkeə",
+     "tag": "",
+     "main": "育儿；儿童保育",
+     "syn": "childminding"
+    },
+    {
+     "word": "census",
+     "ipa": "ˈsensəs",
+     "tag": "",
+     "main": "普查；调查",
+     "syn": "survey"
+    },
+    {
+     "word": "maintain",
+     "ipa": "meɪnˈteɪn",
+     "tag": "六级高频",
+     "main": "维持；保持；保养；主张",
+     "syn": "keep up"
+    },
+    {
+     "word": "throughput",
+     "ipa": "ˈθruːpʊt",
+     "tag": "",
+     "main": "产量；吞吐量",
+     "syn": "production"
+    },
+    {
+     "word": "adjustable",
+     "ipa": "əˈdʒʌstəbl",
+     "tag": "",
+     "main": "可调整的；灵活的",
+     "syn": "adaptable"
+    },
+    {
+     "word": "schedule",
+     "ipa": "ˈʃedjuːl",
+     "tag": "六级高频",
+     "main": "时间表；安排；日程；计划",
+     "syn": "timetable"
+    },
+    {
+     "word": "attrition",
+     "ipa": "əˈtrɪʃn",
+     "tag": "",
+     "main": "人员流失；损耗",
+     "syn": "wearing down"
+    },
+    {
+     "word": "welfare",
+     "ipa": "ˈwelfeə",
+     "tag": "六级高频",
+     "main": "幸福；福祉；福利；福利事业",
+     "syn": "well-being"
+    }
+   ]
+  },
+  {
+   "topic": "传统文化",
+   "title": "Old Hands, New Audiences: China's Crafts Find a Second Life",
+   "source": "China Daily",
+   "sdate": "2026-11-24",
+   "wc": 1062,
+   "en": [
+    "A football made of Zhuang brocade is not something usually associated with the FIFA World Cup. Yet the traditional textile craft of the Zhuang ethnic group in Guangxi has found its way into the tournament's officially licensed merchandise. Each licensed ball brings its maker more than 20 yuan in processing fees, and experienced craftswomen can earn an additional 3,000 to 5,000 yuan a month. For women in villages where work has long been scarce, a versatile piece of cloth once made for festivals has become a steady income.",
+    "The brocade balls are one small part of a much larger change. Across China, traditional crafts that were once expected to fade away are finding new audiences — and new buyers. The change is not an accident. Local women's federations have set up nearly 50 workshops under the Bagui Qiaoniang brand, in partnership with a national public welfare initiative, and more than 10 billion yuan in loans has been provided to support women's entrepreneurship. More than 2,000 women's bases for rural vitalization have been established, and the initiatives have helped more than 100,000 women find flexible, home-based work: farm work in the busy season, handicrafts when the fields are quiet.",
+    "Food is where the revival is easiest to taste. At the 9th China Intangible Cultural Heritage Expo in Chongqing in early November, the aroma of freshly made fish cakes drew a long queue to the booth of Zhang Changrong, a fifth-generation maker of Jun'an fish cakes from Shunde in Guangdong. His family has relied on the mud carp — a freshwater fish famous for its many fine bones — for more than 140 years. After the bones are removed, the fish meat is repeatedly pounded with salt, sugar and a little starch for about five minutes, then shaped through eight meticulous steps. The family has also introduced new variations, with scallions, dried tangerine peel and chilli.",
+    "A few stalls away, the rhythmic clang of metal striking meat drew visitors to Liu Kunyang, who makes hand-pounded beef balls, a speciality of the Chaoshan region in eastern Guangdong. Known online as \"Brother Thousand Hammers,\" Liu has turned a labor-intensive technique into a performance. For an experienced worker, pounding five kilograms of beef takes about 70 minutes and more than 7,000 strikes of the hammer. He has taken the craft to social media, pairing videos of the pounding with the musical beat of Chaozhou gongs and drums and Yingge, a traditional folk dance of the region. The videos have attracted more than 10 million views — and, Liu hopes, a new generation of apprentices who will learn the craft rather than only watch it.",
+    "The same pattern — old skill, new stage — runs through the work of young inheritors across the country. Gao Zhe, a sixth-generation inheritor of the Gaojia Sancai craft in Luoyang, studied in the United States and ran a Los Angeles branch to promote Tang sancai overseas before returning home. He has refreshed the millennium-old craft with chubby horses, Tang-dynasty girl figurines and cartoon zodiac animals, and runs study courses that have reached more than 160,000 students. His workshop has trained more than 3,000 villagers, with over 600 finding jobs. In 2026, he received the New Era Youth Pioneer Award from the Central Committee of the Communist Youth League and the All-China Youth Federation.",
+    "In Putian, Fujian, young carvers are bringing new vitality to a wood-carving tradition that has been practised for centuries, while in Wuyuan, Jiangxi, more than 3,000 artisans still practise the \"Three Carvings\" — wood, brick and stone — a craft listed as national intangible cultural heritage in 2006. What has changed is not the skill itself but the audience. Where a carver once waited for a buyer to visit the workshop, the work now travels through photographs, short videos and online shops, and a carving made in a small town can find a buyer in a distant city within a day.",
+    "Technology is also carrying the oldest sites into new lives. At the 2026 World Youth Development Forum in Wuhan, Wu Qiongfang of the Dunhuang Academy described how the Mogao Grottoes, more than a thousand years old, are reaching young people through design and participation. Visitors wearing a headset can walk through an immersive scene that recreates a Lantern Festival night from the Tang Dynasty, standing close to murals and painted sculptures that would otherwise be confined behind glass. Working with the tech company Tencent, her team built a mini-program that lets users design Dunhuang-inspired silk scarves; more than one million user-generated designs were submitted on the first day of its launch.",
+    "For some young inheritors, the journey runs in the other direction: from outside China, inward. Jake Pinnick from the United States first fell in love with Chinese martial arts through kung fu films as a child. In 2010, at the age of twenty, he travelled alone to Wudang Mountain in Hubei, a renowned Taoist sanctuary, having never been abroad and speaking no Chinese. Sixteen years later, he has become an inheritor of the Wudang Sanfeng school, received China's Foreign Permanent Resident ID Card in 2025, and now shares Wudang martial arts and Taoist culture with a large online audience. His debut book is an English-language beginner's guide to the dongxiao, a traditional Chinese vertical flute.",
+    "Not every part of the revival is easy. A craft that becomes a product can lose what made it special: a fish cake made in a factory has a different texture from one pounded by hand, and a brocade pattern printed by machine is not the same as one woven on a loom. The most successful inheritors seem to understand this. They keep the slow, hand-made core of the work — the eight steps, the 7,000 strikes, the years of practice — and change only what surrounds it: the packaging, the story, the place where it is sold.",
+    "That may be why the revival feels different from a museum exhibition. A museum preserves the past behind glass; a living craft lets the past earn its keep. When a craftswoman in Guangxi is paid for a football, when a student in Luoyang shapes a small clay horse, when a visitor in Dunhuang designs a scarf on a phone, the tradition is not being remembered — it is being used. And a tradition that is used, the inheritors say, is a tradition that survives."
+   ],
+   "trans": [
+    "一个用壮锦制成的足球，通常不会让人联想到国际足联世界杯。然而，广西壮族的这项传统纺织技艺却进入了世界杯官方特许商品的行列。每个特许足球能为制作者带来20多元的加工费，熟练的织女每月可额外收入3000至5000元。对于那些长期缺少工作的村庄里的女性来说，一块曾经只为节日而织的多用途布料，如今成了稳定的收入来源。",
+    "壮锦足球只是更大变化中的一小部分。在中国各地，曾经被认为会逐渐消失的传统手艺正在找到新的观众——和新的买家。这种变化并非偶然。地方妇联与一项全国性公益计划合作，以“八桂巧娘”品牌建立了近50个作坊，并提供了100多亿元贷款支持女性创业。2000多个妇女乡村振兴基地已经建立，这些举措帮助10万多名女性找到了灵活的居家工作：农忙时下地干活，农闲时做手艺。",
+    "美食是最容易品尝到这种复兴的地方。11月初在重庆举办的第九届中国非物质文化遗产博览会上，新鲜鱼饼的香气吸引了长长的队伍，人们排队来到广东顺德均安鱼饼第五代传人张昌荣的展位前。他的家族140多年来一直依靠鲮鱼——一种以细骨众多而闻名的淡水鱼——制作鱼饼。去骨之后，鱼肉与盐、糖和少许淀粉反复捶打约五分钟，再经过八道细致的工序成型。家族还推出了新品种，加入了葱、陈皮和辣椒。",
+    "几步之外的摊位上，金属敲击肉类的有节奏声响吸引游客来到刘坤阳面前，他制作的是广东东部潮汕地区的特色手捶牛肉丸。刘坤阳在网上被称为“千锤哥”，他把一项劳动密集型技艺变成了一场表演。对熟练工人来说，捶打5公斤牛肉需要约70分钟、7000多次锤击。他把这门手艺带到了社交媒体上，将捶打的视频与潮州锣鼓和英歌——潮汕地区一种传统民间舞蹈——富有韵律的节拍搭配在一起。这些视频吸引了1000多万次观看——刘坤阳希望，这能吸引新一代学徒来学习这门手艺，而不只是观看。",
+    "同样的模式——古老技艺、新舞台——贯穿全国年轻传承人的工作。唐三彩高家彩陶第六代传人高哲曾在美国留学，还在洛杉矶开设分部向海外推广唐三彩，之后回到家乡。他用胖乎乎的马、唐朝仕女塑像和卡通生肖为这门千年手艺注入了新意，并开设研学课程，已有16万多名学生参加。他的作坊培训了3000多名村民，其中600多人找到了工作。2026年，他获得了共青团中央和全国青联颁发的新时代青年先锋奖。",
+    "在福建莆田，年轻的雕刻师正在为延续数百年的木雕传统注入新的活力；而在江西婺源，3000多名工匠仍在从事“三雕”——木雕、砖雕、石雕，这门手艺于2006年被列入国家级非物质文化遗产。变化的不是技艺本身，而是观众。过去，雕刻师要等买家走进作坊；如今，作品通过照片、短视频和网店传播，一个小镇上雕刻的作品一天之内就能找到远方城市的买家。",
+    "科技也让最古老的遗址焕发新生。在2026年武汉世界青年发展论坛上，敦煌研究院的吴琼芳介绍了已有1000多年历史的莫高窟如何通过设计和参与走近年轻人。戴上头显设备的游客可以走进沉浸式重现唐代元宵之夜的场景，近距离观看那些原本只能被关在玻璃后面欣赏的壁画和彩塑。她带领的团队与腾讯公司合作开发了一个小程序，让用户设计敦煌风格的丝巾；上线第一天就收到了100多万份用户提交的设计。",
+    "对一些年轻传承人来说，这条路是反向的：从中国之外走进来。来自美国的杰克·平尼克小时候通过功夫电影爱上了中国武术。2010年，20岁的他独自前往湖北武当山——一座著名的道教圣地，此前他从未出过国，也不会说中文。十六年后，他已成为武当三丰派的传承人，2025年获得了中国外国永久居留身份证，如今通过网络向大批观众分享武当武术和道教文化。他的首部作品是一本英文入门指南，介绍洞箫这种中国传统竖笛。",
+    "复兴的每一部分都不容易。一门手艺变成商品后，可能会失去让它变得特别的东西：工厂生产的鱼饼在质地上与手工捶打的鱼饼并不相同，机器印花的壮锦图案与织机上织出的也并不相同。最成功的传承人似乎明白这一点。他们保留了手艺中缓慢的、手工的核心——八道工序、7000次锤击、多年练习——只改变围绕它的东西：包装、故事和销售的地方。",
+    "这也许就是为什么这场复兴与博物馆展览感觉不同。博物馆把过去保存在玻璃后面；而活着的手艺让过去养活自己。当广西的一位织女因为一个足球而获得报酬，当洛阳的一名学生在捏一只小泥马，当敦煌的一位游客在手机上设计一条丝巾，传统不是在被缅怀——而是在被使用。而传承人们说，被使用的传统，才是能够存活下来的传统。"
+   ],
+   "vocab": [
+    {
+     "word": "licensed",
+     "ipa": "ˈlaɪsənst",
+     "tag": "",
+     "main": "特许的；授权的",
+     "syn": "authorised"
+    },
+    {
+     "word": "processing",
+     "ipa": "ˈprəʊsesɪŋ",
+     "tag": "",
+     "main": "加工费；处理；加工；办理",
+     "syn": "manufacturing"
+    },
+    {
+     "word": "craft",
+     "ipa": "krɑːft",
+     "tag": "六级高频",
+     "main": "手艺；工艺；手艺；行业",
+     "syn": "skill"
+    },
+    {
+     "word": "versatile",
+     "ipa": "ˈvɜːsətaɪl",
+     "tag": "",
+     "main": "多才多艺的；用途广泛的",
+     "syn": "adaptable"
+    },
+    {
+     "word": "loan",
+     "ipa": "ləʊn",
+     "tag": "六级高频",
+     "main": "贷款；借款；借出；出借",
+     "syn": "credit"
+    },
+    {
+     "word": "generation",
+     "ipa": "ˌdʒenəˈreɪʃn",
+     "tag": "六级高频",
+     "main": "一代人；世代；产生；发电",
+     "syn": "age group"
+    },
+    {
+     "word": "pound",
+     "ipa": "paʊnd",
+     "tag": "熟词僻义",
+     "main": "捣；锤击；磅；英镑",
+     "syn": "beat"
+    },
+    {
+     "word": "meticulous",
+     "ipa": "məˈtɪkjələs",
+     "tag": "",
+     "main": "一丝不苟的；细致的",
+     "syn": "careful"
+    },
+    {
+     "word": "musical",
+     "ipa": "ˈmjuːzɪkl",
+     "tag": "",
+     "main": "有韵律的；音乐的",
+     "syn": "melodic"
+    },
+    {
+     "word": "hammer",
+     "ipa": "ˈhæmə",
+     "tag": "熟词僻义",
+     "main": "锤击；敲打；锤子；拍卖槌",
+     "syn": "pound"
+    },
+    {
+     "word": "texture",
+     "ipa": "ˈtekstʃə",
+     "tag": "",
+     "main": "质地；口感；纹理；结构",
+     "syn": "feel"
+    },
+    {
+     "word": "performance",
+     "ipa": "pəˈfɔːməns",
+     "tag": "六级高频",
+     "main": "表演；演出；表现；性能",
+     "syn": "show"
+    },
+    {
+     "word": "figurine",
+     "ipa": "ˌfɪɡəˈriːn",
+     "tag": "",
+     "main": "小雕像；塑像",
+     "syn": "statuette"
+    },
+    {
+     "word": "inherit",
+     "ipa": "ɪnˈherɪt",
+     "tag": "六级高频",
+     "main": "继承；承袭",
+     "syn": "receive"
+    },
+    {
+     "word": "immersive",
+     "ipa": "ɪˈmɜːsɪv",
+     "tag": "",
+     "main": "沉浸式的",
+     "syn": "engrossing"
+    },
+    {
+     "word": "recreate",
+     "ipa": "ˌriːkriˈeɪt",
+     "tag": "",
+     "main": "重现；再现；消遣；娱乐",
+     "syn": "reproduce"
+    },
+    {
+     "word": "debut",
+     "ipa": "ˈdeɪbjuː",
+     "tag": "",
+     "main": "首次推出；首演",
+     "syn": "first appearance"
+    },
+    {
+     "word": "confine",
+     "ipa": "kənˈfaɪn",
+     "tag": "六级高频",
+     "main": "局限；限制；禁闭；关押",
+     "syn": "limit"
+    },
+    {
+     "word": "sanctuary",
+     "ipa": "ˈsæŋktʃuəri",
+     "tag": "",
+     "main": "圣地；庇护所；保护区；避难所",
+     "syn": "refuge"
+    },
+    {
+     "word": "grotto",
+     "ipa": "ˈɡrɒtəʊ",
+     "tag": "",
+     "main": "石窟；洞穴",
+     "syn": "cave"
+    },
+    {
+     "word": "brocade",
+     "ipa": "brəˈkeɪd",
+     "tag": "超纲词",
+     "main": "锦缎；织锦",
+     "syn": "patterned silk"
+    },
+    {
+     "word": "sancai",
+     "ipa": "sænˈtsaɪ",
+     "tag": "超纲词",
+     "main": "唐三彩",
+     "syn": "tri-colour glaze"
+    }
+   ]
+  }
+ ]
+}

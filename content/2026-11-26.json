@@ -1,0 +1,1087 @@
+{
+ "date": "2026-11-26",
+ "n": 5,
+ "total_vocab": 141,
+ "pages": 16,
+ "pdf": "2026-11-26.pdf",
+ "trial": true,
+ "articles": [
+  {
+   "topic": "环境保护",
+   "title": "Net Zero Emissions Won't Reverse Climate Change - Some Nations Look to 'Net Negative'",
+   "source": "Nature",
+   "sdate": "2026-11-20",
+   "wc": 426,
+   "en": [
+    "Net zero is no longer enough. At the COP31 climate summit in Antalya, Turkey, there is a growing recognition that meeting climate targets will require the world to go 'net negative', which means removing more carbon dioxide from the air than is added. Scientists say that climate 'overshoot' - exceeding 1.5 degrees Celsius of warming, a target set in 2015 in the landmark Paris agreement - is now inevitable in the next few years. Reaching net-zero status would halt the rise in temperatures, but only achieving net-negative status can bring temperatures back below the 1.5 degree threshold this century.",
+    "That reality has made net negative, and the enormous amount of carbon removal that would be needed to achieve it, a prominent idea at the summit. A coalition of eight countries called the Group of Negative Emitters has been working to convince other nations to adopt net-negative targets and to get serious about carbon removal. The group will be co-chaired by Denmark and Ethiopia, which is hosting next year's climate summit and could put net negative at the top of the agenda.",
+    "Some climate campaigners worry that removal technologies will not work, and that focusing on them could distract countries from cutting emissions. Despite those concerns, the latest draft of the main statement from COP31 recognises that removal has a role in addressing the overshoot, and welcomes efforts to urgently and rapidly scale up the development of removal methods.",
+    "According to a United Nations Environment Programme report released ahead of the meeting, the world can expect about 1.8 degrees of warming this century, even in the most optimistic emissions scenario. Every fraction of a degree above 1.5 degrees raises the risk of climate disasters such as wildfires and powerful hurricanes. Many countries have discussed slashing emissions to limit the size and duration of the coming overshoot. Turkey has pushed to implement a target of meeting 35 per cent of global energy demand with electricity by 2035, a proposal that has gained support from more than 75 countries.",
+    "Yet to recover from overshoot, the report estimates, at least 330 billion tonnes of carbon dioxide would have to be pulled out of the atmosphere this century after the world reaches net zero. Removing that much would require a vast expansion of existing efforts. Today, about two billion tonnes per year are removed by nature-based projects such as reforestation, which takes advantage of the carbon absorbed by growing trees. Scaling up removal quickly enough, and storing carbon in a more durable form, will require technological solutions as well."
+   ],
+   "trans": [],
+   "vocab": [
+    {
+     "word": "emission",
+     "ipa": "ɪˈmɪʃn",
+     "tag": "六级高频",
+     "main": "排放（物）",
+     "syn": ""
+    },
+    {
+     "word": "recognition",
+     "ipa": "ˌrekəɡˈnɪʃn",
+     "tag": "六级高频",
+     "main": "认识；认出；承认",
+     "syn": ""
+    },
+    {
+     "word": "exceed",
+     "ipa": "ɪkˈsiːd",
+     "tag": "六级高频",
+     "main": "超过，超出",
+     "syn": ""
+    },
+    {
+     "word": "inevitable",
+     "ipa": "ɪnˈevɪtəbl",
+     "tag": "六级高频",
+     "main": "不可避免的，必然的",
+     "syn": ""
+    },
+    {
+     "word": "halt",
+     "ipa": "hɔːlt",
+     "tag": "六级高频",
+     "main": "（使）停止，停住",
+     "syn": ""
+    },
+    {
+     "word": "threshold",
+     "ipa": "ˈθreʃhəʊld",
+     "tag": "六级高频",
+     "main": "门槛；临界点，起始点",
+     "syn": ""
+    },
+    {
+     "word": "prominent",
+     "ipa": "ˈprɒmɪnənt",
+     "tag": "六级高频",
+     "main": "重要的；显著的，突出的",
+     "syn": ""
+    },
+    {
+     "word": "coalition",
+     "ipa": "ˌkəʊəˈlɪʃn",
+     "tag": "",
+     "main": "联盟，联合体",
+     "syn": ""
+    },
+    {
+     "word": "adopt",
+     "ipa": "əˈdɒpt",
+     "tag": "六级高频",
+     "main": "采纳，采用；收养",
+     "syn": ""
+    },
+    {
+     "word": "convince",
+     "ipa": "kənˈvɪns",
+     "tag": "六级高频",
+     "main": "使信服，说服",
+     "syn": ""
+    },
+    {
+     "word": "removal",
+     "ipa": "rɪˈmuːvl",
+     "tag": "六级高频",
+     "main": "去除，清除；免职",
+     "syn": ""
+    },
+    {
+     "word": "distract",
+     "ipa": "dɪˈstrækt",
+     "tag": "六级高频",
+     "main": "使分心，转移（注意力）",
+     "syn": ""
+    },
+    {
+     "word": "address",
+     "ipa": "əˈdres",
+     "tag": "六级高频",
+     "main": "处理，应对；向……讲话",
+     "syn": ""
+    },
+    {
+     "word": "optimistic",
+     "ipa": "ˌɒptɪˈmɪstɪk",
+     "tag": "六级高频",
+     "main": "乐观的",
+     "syn": ""
+    },
+    {
+     "word": "scenario",
+     "ipa": "sɪˈnɑːriəʊ",
+     "tag": "",
+     "main": "设想，方案；可能发生的事态",
+     "syn": ""
+    },
+    {
+     "word": "fraction",
+     "ipa": "ˈfrækʃn",
+     "tag": "",
+     "main": "小部分；分数",
+     "syn": ""
+    },
+    {
+     "word": "disaster",
+     "ipa": "dɪˈzɑːstə(r)",
+     "tag": "六级高频",
+     "main": "灾难，灾祸",
+     "syn": ""
+    },
+    {
+     "word": "duration",
+     "ipa": "djʊˈreɪʃn",
+     "tag": "",
+     "main": "持续时间，期间",
+     "syn": ""
+    },
+    {
+     "word": "implement",
+     "ipa": "ˈɪmplɪment",
+     "tag": "六级高频",
+     "main": "实施，执行",
+     "syn": ""
+    },
+    {
+     "word": "estimate",
+     "ipa": "ˈestɪmeɪt",
+     "tag": "六级高频",
+     "main": "估计，估算",
+     "syn": ""
+    },
+    {
+     "word": "expansion",
+     "ipa": "ɪkˈspænʃn",
+     "tag": "",
+     "main": "扩大，扩张；扩建",
+     "syn": ""
+    },
+    {
+     "word": "durable",
+     "ipa": "ˈdjʊərəbl",
+     "tag": "",
+     "main": "持久的，耐用的",
+     "syn": ""
+    },
+    {
+     "word": "draft",
+     "ipa": "drɑːft",
+     "tag": "熟词僻义考点",
+     "main": "草案，草稿（文中义，区别于“征兵”）",
+     "syn": ""
+    },
+    {
+     "word": "scale",
+     "ipa": "skeɪl",
+     "tag": "熟词僻义考点",
+     "main": "（scale up）扩大规模（文中义，区别于“秤；规模”）",
+     "syn": ""
+    },
+    {
+     "word": "recover",
+     "ipa": "rɪˈkʌvə(r)",
+     "tag": "熟词僻义考点",
+     "main": "恢复；重新获得（文中指从超标状态中恢复）",
+     "syn": ""
+    },
+    {
+     "word": "overshoot",
+     "ipa": "ˌəʊvəˈʃuːt",
+     "tag": "",
+     "main": "超标，超出（尤指温度目标）",
+     "syn": ""
+    },
+    {
+     "word": "reforestation",
+     "ipa": "ˌriːfɒrɪˈsteɪʃn",
+     "tag": "",
+     "main": "重新造林，植树造林",
+     "syn": ""
+    },
+    {
+     "word": "net negative",
+     "ipa": "net ˈneɡətɪv",
+     "tag": "",
+     "main": "净负排放（移除多于排放）",
+     "syn": ""
+    }
+   ]
+  },
+  {
+   "topic": "科技发展",
+   "title": "Can AI Actually Help the Climate? Nations Want to Harness the Technology to Cut Emissions",
+   "source": "Nature",
+   "sdate": "2026-11-16",
+   "wc": 411,
+   "en": [
+    "Ten countries, including Germany and Brazil, at the COP31 climate summit in Antalya, Turkey, have pledged to do more to limit the greenhouse-gas emissions produced by the rapid development of artificial intelligence - and to use the technology to cut emissions elsewhere. The pledge brings together two priorities that must advance together: reducing the environmental footprint of AI, and expanding its contribution to climate action.",
+    "Some climate advocates welcomed the pledge as a necessary, if vague, step to address the growing emissions and environmental impacts caused by running AI data centres. Researchers who study decarbonization say there are ways that the technology could be used to cut emissions, for instance by helping to integrate renewables onto power grids, or by improving logistics. But it remains unknown whether such reductions could offset the harm. The trillion-dollar question is whether those savings will outweigh the impacts we are seeing now.",
+    "The rapid building of AI data centres, which are used to train and operate AI systems, has drawn increasing criticism from environmental quarters because of its insatiable demand for electricity. A report this month estimated that electricity demand from data centres will almost quadruple over the next decade, making up 7 per cent of global electricity demand in 2035, and accounting for at least 2 per cent of the world's emissions. Most of that would come from the United States, where the building of data centres has been biggest and fastest, followed by China. In the race to train the most capable models, many big technology firms are seeking to build gas-fired power plants to satisfy data centres' energy demands, rather than waiting for permission to connect to the public power grid.",
+    "That is the sort of approach the pledge aims to prevent. It calls on countries to power AI infrastructure with zero- and low-emission energy, and to improve the efficiency with which data centres use power and water for cooling. Nations that join will assess progress yearly. The host country sponsored the launch of the pledge and said it would aim to power its data centres with 60 per cent low-carbon sources. More than 80 organisations endorsed the pledge, including a few large technology companies. However, none of the frontier AI firms has joined the pledge.",
+    "Given the absence of AI's biggest emitters, some climate advocates dismissed the initiative. The pledge, they argue, risks giving big technology companies a green stamp without requiring them to address the real climate impacts of their infrastructure."
+   ],
+   "trans": [],
+   "vocab": [
+    {
+     "word": "harness",
+     "ipa": "ˈhɑːnɪs",
+     "tag": "六级高频",
+     "main": "利用，驾驭（技术、自然力等）",
+     "syn": ""
+    },
+    {
+     "word": "pledge",
+     "ipa": "pledʒ",
+     "tag": "六级高频",
+     "main": "承诺，保证；誓言",
+     "syn": ""
+    },
+    {
+     "word": "artificial",
+     "ipa": "ˌɑːtɪˈfɪʃl",
+     "tag": "六级高频",
+     "main": "人工的，人造的",
+     "syn": ""
+    },
+    {
+     "word": "priority",
+     "ipa": "praɪˈɒrəti",
+     "tag": "六级高频",
+     "main": "优先事项；优先权",
+     "syn": ""
+    },
+    {
+     "word": "advance",
+     "ipa": "ədˈvɑːns",
+     "tag": "六级高频",
+     "main": "推进，前进；预先的（adj.）",
+     "syn": ""
+    },
+    {
+     "word": "contribution",
+     "ipa": "ˌkɒntrɪˈbjuːʃn",
+     "tag": "六级高频",
+     "main": "贡献；捐款",
+     "syn": ""
+    },
+    {
+     "word": "advocate",
+     "ipa": "ˈædvəkət",
+     "tag": "",
+     "main": "倡导者，支持者",
+     "syn": ""
+    },
+    {
+     "word": "vague",
+     "ipa": "veɪɡ",
+     "tag": "",
+     "main": "含糊的，不明确的",
+     "syn": ""
+    },
+    {
+     "word": "integrate",
+     "ipa": "ˈɪntɪɡreɪt",
+     "tag": "六级高频",
+     "main": "使融入，结合",
+     "syn": ""
+    },
+    {
+     "word": "offset",
+     "ipa": "ˈɒfset",
+     "tag": "六级高频",
+     "main": "抵消，弥补",
+     "syn": ""
+    },
+    {
+     "word": "outweigh",
+     "ipa": "ˌaʊtˈweɪ",
+     "tag": "六级高频",
+     "main": "比……更重要；胜过",
+     "syn": ""
+    },
+    {
+     "word": "demand",
+     "ipa": "dɪˈmɑːnd",
+     "tag": "六级高频",
+     "main": "需求；要求",
+     "syn": ""
+    },
+    {
+     "word": "estimate",
+     "ipa": "ˈestɪmeɪt",
+     "tag": "六级高频",
+     "main": "估计，估算",
+     "syn": ""
+    },
+    {
+     "word": "account",
+     "ipa": "əˈkaʊnt",
+     "tag": "六级高频",
+     "main": "（account for）占（比例）；说明",
+     "syn": ""
+    },
+    {
+     "word": "permission",
+     "ipa": "pəˈmɪʃn",
+     "tag": "",
+     "main": "许可，允许",
+     "syn": ""
+    },
+    {
+     "word": "infrastructure",
+     "ipa": "ˈɪnfrəstrʌktʃə(r)",
+     "tag": "六级高频",
+     "main": "基础设施",
+     "syn": ""
+    },
+    {
+     "word": "efficiency",
+     "ipa": "ɪˈfɪʃnsi",
+     "tag": "六级高频",
+     "main": "效率，效能",
+     "syn": ""
+    },
+    {
+     "word": "assess",
+     "ipa": "əˈses",
+     "tag": "六级高频",
+     "main": "评估，评定",
+     "syn": ""
+    },
+    {
+     "word": "endorse",
+     "ipa": "ɪnˈdɔːs",
+     "tag": "六级高频",
+     "main": "公开支持，赞同；背书",
+     "syn": ""
+    },
+    {
+     "word": "absence",
+     "ipa": "ˈæbsəns",
+     "tag": "六级高频",
+     "main": "缺席；不存在，缺乏",
+     "syn": ""
+    },
+    {
+     "word": "dismiss",
+     "ipa": "dɪsˈmɪs",
+     "tag": "六级高频",
+     "main": "不予考虑，摒弃；解雇",
+     "syn": ""
+    },
+    {
+     "word": "frontier",
+     "ipa": "ˈfrʌntɪə(r)",
+     "tag": "熟词僻义考点",
+     "main": "前沿（文中义，区别于“国界”）",
+     "syn": ""
+    },
+    {
+     "word": "stamp",
+     "ipa": "stæmp",
+     "tag": "熟词僻义考点",
+     "main": "印记，印章（文中 green stamp 指“绿色认证式的认可”）",
+     "syn": ""
+    },
+    {
+     "word": "race",
+     "ipa": "reɪs",
+     "tag": "熟词僻义考点",
+     "main": "竞赛，竞争（文中义，区别于“种族”）",
+     "syn": ""
+    },
+    {
+     "word": "decarbonization",
+     "ipa": "diːˌkɑːbənaɪˈzeɪʃn",
+     "tag": "",
+     "main": "脱碳，去碳化",
+     "syn": ""
+    },
+    {
+     "word": "logistics",
+     "ipa": "ləˈdʒɪstɪks",
+     "tag": "",
+     "main": "物流；后勤",
+     "syn": ""
+    },
+    {
+     "word": "quadruple",
+     "ipa": "kwɒˈdruːpl",
+     "tag": "",
+     "main": "变为四倍，使翻两番",
+     "syn": ""
+    }
+   ]
+  },
+  {
+   "topic": "心理健康",
+   "title": "Pregnancy Rewires the Brain - Scientists Are Finally Mapping It",
+   "source": "Nature",
+   "sdate": "2026-11-24",
+   "wc": 475,
+   "en": [
+    "Pregnancy floods the brain with hormones and remodels brain circuits on a scale rivalled only by the neural transformation that occurs during adolescence. Yet there is a lack of information about how a healthy brain changes during pregnancy, because of past worries about the safety of scanning expectant mothers.",
+    "Now researchers are working to fill that void by collecting scans from first- and second-time mothers, and by analysing thousands of archived brain scans acquired during routine clinical care. The work, presented on 17 November at a neuroscience meeting in Washington DC, could help to explain why some people develop depression during and after pregnancy, and how they develop other maternal mental-health conditions. These conditions are the leading driver of pregnancy-related deaths in the United States.",
+    "It was not until 2024 that researchers reported the first detailed map of a human brain during pregnancy, after performing magnetic resonance imaging on one woman at 26 time points, from three weeks before conception until two years after delivery. A national radiology body endorsed the safety of scanning the brains of pregnant people for research purposes that same year. Over 80 per cent of women worldwide will experience pregnancy at least once in their lifetimes, so it is imperative that physicians spot signs of abnormalities early enough to treat conditions such as postpartum depression.",
+    "Building on the earlier mapping study, one research team expanded the effort to see whether those patterns hold across several people. They tracked six first-time mothers, two second-time mothers and five female participants who were not pregnant. From before conception to one year after birth, each participant underwent up to 30 scans and blood draws.",
+    "The larger group confirmed the shifts first seen in the 2024 map. In first-time mothers, total brain volume had dropped by roughly 3.5 per cent by the time they gave birth. Grey-matter volume was reduced in nearly every region of the brain's outer layer, or cortex, particularly in areas linked to social cognition. A brain structure which regulates movement and motivation was a rare exception: it grew during gestation, when a baby was growing in the womb. The researchers also found that the volume of the fluid that surrounds the brain increased by 11 per cent during gestation.",
+    "Second-time mothers showed a similar pattern, but across only about half of their cortical regions. There was no substantial shift in fluid volume, suggesting that a first pregnancy has a bigger impact on the brain, although the researchers cautioned that more data are needed to confirm these findings, given the small sample size. Such drastic changes are part of a typical pregnancy, and are not something to be scared of, other neuroscientists say. The team also observed an increase in blood flow in the brain between the first and second trimester, which peaked around 21 weeks and tapered off near birth."
+   ],
+   "trans": [],
+   "vocab": [
+    {
+     "word": "transformation",
+     "ipa": "ˌtrænsfəˈmeɪʃn",
+     "tag": "六级高频",
+     "main": "转变，转化（transform 的名词形式）",
+     "syn": ""
+    },
+    {
+     "word": "hormone",
+     "ipa": "ˈhɔːməʊn",
+     "tag": "",
+     "main": "激素，荷尔蒙",
+     "syn": ""
+    },
+    {
+     "word": "circuit",
+     "ipa": "ˈsɜːkɪt",
+     "tag": "",
+     "main": "电路；回路（文中指大脑回路）",
+     "syn": ""
+    },
+    {
+     "word": "adolescence",
+     "ipa": "ˌædəˈlesns",
+     "tag": "",
+     "main": "青春期，青少年时期",
+     "syn": ""
+    },
+    {
+     "word": "expectant",
+     "ipa": "ɪkˈspektənt",
+     "tag": "",
+     "main": "怀孕的；期待的",
+     "syn": ""
+    },
+    {
+     "word": "routine",
+     "ipa": "ruːˈtiːn",
+     "tag": "六级高频",
+     "main": "常规的；例行公事",
+     "syn": ""
+    },
+    {
+     "word": "clinical",
+     "ipa": "ˈklɪnɪkl",
+     "tag": "",
+     "main": "临床的；医院的",
+     "syn": ""
+    },
+    {
+     "word": "depression",
+     "ipa": "dɪˈpreʃn",
+     "tag": "六级高频",
+     "main": "抑郁（症）；萧条",
+     "syn": ""
+    },
+    {
+     "word": "condition",
+     "ipa": "kənˈdɪʃn",
+     "tag": "六级高频",
+     "main": "（健康）状况，疾病；条件",
+     "syn": ""
+    },
+    {
+     "word": "detailed",
+     "ipa": "ˈdiːteɪld",
+     "tag": "六级高频",
+     "main": "详细的，详尽的",
+     "syn": ""
+    },
+    {
+     "word": "endorse",
+     "ipa": "ɪnˈdɔːs",
+     "tag": "六级高频",
+     "main": "公开支持，赞同",
+     "syn": ""
+    },
+    {
+     "word": "imperative",
+     "ipa": "ɪmˈperətɪv",
+     "tag": "六级高频",
+     "main": "极重要的，必须的",
+     "syn": ""
+    },
+    {
+     "word": "abnormality",
+     "ipa": "ˌæbnɔːˈmæləti",
+     "tag": "",
+     "main": "异常，反常（现象）",
+     "syn": ""
+    },
+    {
+     "word": "participant",
+     "ipa": "pɑːˈtɪsɪpənt",
+     "tag": "六级高频",
+     "main": "参与者，参加者",
+     "syn": ""
+    },
+    {
+     "word": "confirm",
+     "ipa": "kənˈfɜːm",
+     "tag": "六级高频",
+     "main": "证实，确认",
+     "syn": ""
+    },
+    {
+     "word": "pattern",
+     "ipa": "ˈpætn",
+     "tag": "六级高频",
+     "main": "模式，规律；图案",
+     "syn": ""
+    },
+    {
+     "word": "region",
+     "ipa": "ˈriːdʒən",
+     "tag": "六级高频",
+     "main": "区域，地区",
+     "syn": ""
+    },
+    {
+     "word": "cognition",
+     "ipa": "kɒɡˈnɪʃn",
+     "tag": "",
+     "main": "认知，认识过程",
+     "syn": ""
+    },
+    {
+     "word": "exception",
+     "ipa": "ɪkˈsepʃn",
+     "tag": "六级高频",
+     "main": "例外",
+     "syn": ""
+    },
+    {
+     "word": "regulate",
+     "ipa": "ˈreɡjuleɪt",
+     "tag": "",
+     "main": "调节，管理；控制",
+     "syn": ""
+    },
+    {
+     "word": "substantial",
+     "ipa": "səbˈstænʃl",
+     "tag": "六级高频",
+     "main": "大量的；实质的，可观的",
+     "syn": ""
+    },
+    {
+     "word": "drastic",
+     "ipa": "ˈdræstɪk",
+     "tag": "",
+     "main": "激烈的，猛烈的；严厉的",
+     "syn": ""
+    },
+    {
+     "word": "flood",
+     "ipa": "flʌd",
+     "tag": "熟词僻义考点",
+     "main": "涌入，充满（文中义，区别于“洪水”）",
+     "syn": ""
+    },
+    {
+     "word": "volume",
+     "ipa": "ˈvɒljuːm",
+     "tag": "熟词僻义考点",
+     "main": "体积，容量（文中义，区别于“卷；音量”）",
+     "syn": ""
+    },
+    {
+     "word": "sample",
+     "ipa": "ˈsɑːmpl",
+     "tag": "熟词僻义考点",
+     "main": "样本，样品（文中 sample size 指样本量）",
+     "syn": ""
+    },
+    {
+     "word": "neuroscience",
+     "ipa": "ˈnjʊərəʊsaɪəns",
+     "tag": "",
+     "main": "神经科学",
+     "syn": ""
+    },
+    {
+     "word": "gestation",
+     "ipa": "dʒeˈsteɪʃn",
+     "tag": "",
+     "main": "妊娠（期），孕期",
+     "syn": ""
+    },
+    {
+     "word": "cortex",
+     "ipa": "ˈkɔːteks",
+     "tag": "",
+     "main": "（大脑）皮层，皮质",
+     "syn": ""
+    }
+   ]
+  },
+  {
+   "topic": "教育改革",
+   "title": "Number of International Students Arriving in US Plunges - Worrying Scientists",
+   "source": "Nature",
+   "sdate": "2026-11-13",
+   "wc": 403,
+   "en": [
+    "The number of international students arriving in the United States in August for the start of the academic year has fallen by 28 per cent since 2024, reaching the lowest level since the depths reached in 2020 during the COVID-19 pandemic.",
+    "Data from the federal National Travel and Tourism Office show that the number of incoming student-visa holders fell from 387,000 in August 2024 to 277,000 in August 2026. The trend has been driven by a decline in the numbers of students from India and China, which dropped by about 50,000 and 23,000 respectively from 2024 to 2026.",
+    "The number of applications from international students to US doctoral programmes has also declined over the past year, falling by 21 per cent from 2025 to 2026, according to a survey of 55 members of a coalition of research-intensive universities.",
+    "These decreases are squeezing already strained university budgets, and researchers worry about the impact on US science. One physicist said he could not imagine a more effective way for the US to cede its dominance in critical scientific fields to China and Europe than by reducing international students. In 2024, international students earned 38 per cent of the science and engineering doctorates awarded in the United States.",
+    "The current administration has introduced several restrictions on visas and international travel since taking office in early 2025. Last month, the administration also attempted to place a 100,000-dollar levy on science and engineering students enrolling in an extended work programme used by hundreds of thousands of recent graduates, and described as the largest pipeline of scientific talent into the United States. The department which issued the proposal stated that it is meant to combat fraud, strengthen the integrity of the immigration system, and protect US workers.",
+    "Federal judges have suspended the charge and other efforts that the administration made to curb immigration. But higher-education specialists link these attempts to the large decrease in new overseas students, who, they say, can no longer count a US education as a stable investment. Uncertainty has become policy, one researcher said, and that has registered in the hearts and minds of students.",
+    "The United Kingdom, Canada and Australia have also seen drops in enrolment of international students after placing new limits on these populations. But the US policies are especially restrictive, specialists say. A spokesperson for the White House did not respond to a request for comment."
+   ],
+   "trans": [],
+   "vocab": [
+    {
+     "word": "international",
+     "ipa": "ˌɪntəˈnæʃnəl",
+     "tag": "六级高频",
+     "main": "国际的",
+     "syn": ""
+    },
+    {
+     "word": "academic",
+     "ipa": "ˌækəˈdemɪk",
+     "tag": "六级高频",
+     "main": "学术的；学院的",
+     "syn": ""
+    },
+    {
+     "word": "federal",
+     "ipa": "ˈfedərəl",
+     "tag": "六级高频",
+     "main": "联邦的",
+     "syn": ""
+    },
+    {
+     "word": "decline",
+     "ipa": "dɪˈklaɪn",
+     "tag": "六级高频",
+     "main": "下降，减少；拒绝",
+     "syn": ""
+    },
+    {
+     "word": "respectively",
+     "ipa": "rɪˈspektɪvli",
+     "tag": "",
+     "main": "分别地，各自地",
+     "syn": ""
+    },
+    {
+     "word": "application",
+     "ipa": "ˌæplɪˈkeɪʃn",
+     "tag": "六级高频",
+     "main": "申请；应用",
+     "syn": ""
+    },
+    {
+     "word": "survey",
+     "ipa": "ˈsɜːveɪ",
+     "tag": "六级高频",
+     "main": "调查，调研",
+     "syn": ""
+    },
+    {
+     "word": "coalition",
+     "ipa": "ˌkəʊəˈlɪʃn",
+     "tag": "",
+     "main": "联盟，联合体",
+     "syn": ""
+    },
+    {
+     "word": "squeeze",
+     "ipa": "skwiːz",
+     "tag": "",
+     "main": "挤压；使陷入财务困境",
+     "syn": ""
+    },
+    {
+     "word": "strained",
+     "ipa": "streɪnd",
+     "tag": "",
+     "main": "紧张的；入不敷出的",
+     "syn": ""
+    },
+    {
+     "word": "budget",
+     "ipa": "ˈbʌdʒɪt",
+     "tag": "六级高频",
+     "main": "预算",
+     "syn": ""
+    },
+    {
+     "word": "dominance",
+     "ipa": "ˈdɒmɪnəns",
+     "tag": "",
+     "main": "主导地位，优势",
+     "syn": ""
+    },
+    {
+     "word": "critical",
+     "ipa": "ˈkrɪtɪkl",
+     "tag": "六级高频",
+     "main": "关键的，至关重要的；批评的",
+     "syn": ""
+    },
+    {
+     "word": "restriction",
+     "ipa": "rɪˈstrɪkʃn",
+     "tag": "六级高频",
+     "main": "限制，约束",
+     "syn": ""
+    },
+    {
+     "word": "administration",
+     "ipa": "ədˌmɪnɪˈstreɪʃn",
+     "tag": "六级高频",
+     "main": "政府，行政当局；管理",
+     "syn": ""
+    },
+    {
+     "word": "attempt",
+     "ipa": "əˈtempt",
+     "tag": "六级高频",
+     "main": "尝试，企图",
+     "syn": ""
+    },
+    {
+     "word": "integrity",
+     "ipa": "ɪnˈteɡrəti",
+     "tag": "六级高频",
+     "main": "完整性；正直，诚实",
+     "syn": ""
+    },
+    {
+     "word": "suspend",
+     "ipa": "səˈspend",
+     "tag": "六级高频",
+     "main": "暂停，推迟；悬挂",
+     "syn": ""
+    },
+    {
+     "word": "uncertainty",
+     "ipa": "ʌnˈsɜːtnti",
+     "tag": "六级高频",
+     "main": "不确定性；犹豫",
+     "syn": ""
+    },
+    {
+     "word": "stable",
+     "ipa": "ˈsteɪbl",
+     "tag": "六级高频",
+     "main": "稳定的，稳固的",
+     "syn": ""
+    },
+    {
+     "word": "investment",
+     "ipa": "ɪnˈvestmənt",
+     "tag": "六级高频",
+     "main": "投资；投入",
+     "syn": ""
+    },
+    {
+     "word": "restrictive",
+     "ipa": "rɪˈstrɪktɪv",
+     "tag": "",
+     "main": "限制性的，约束的",
+     "syn": ""
+    },
+    {
+     "word": "plunge",
+     "ipa": "plʌndʒ",
+     "tag": "熟词僻义考点",
+     "main": "骤降，暴跌（题目标题词，文中以 fallen / dropped 表达同义）",
+     "syn": ""
+    },
+    {
+     "word": "cede",
+     "ipa": "siːd",
+     "tag": "熟词僻义考点",
+     "main": "割让，放弃（权利、领土、优势）",
+     "syn": ""
+    },
+    {
+     "word": "levy",
+     "ipa": "ˈlevi",
+     "tag": "熟词僻义考点",
+     "main": "（征收的）税款，费用；征收",
+     "syn": ""
+    },
+    {
+     "word": "visa",
+     "ipa": "ˈviːzə",
+     "tag": "",
+     "main": "签证",
+     "syn": ""
+    },
+    {
+     "word": "doctorate",
+     "ipa": "ˈdɒktərət",
+     "tag": "",
+     "main": "博士学位",
+     "syn": ""
+    },
+    {
+     "word": "enrolment",
+     "ipa": "ɪnˈrəʊlmənt",
+     "tag": "",
+     "main": "入学人数；注册，登记",
+     "syn": ""
+    }
+   ]
+  },
+  {
+   "topic": "社会文化",
+   "title": "London's People-First Approach to Smart-City Development",
+   "source": "Nature",
+   "sdate": "2026-11-25",
+   "wc": 479,
+   "en": [
+    "London has risen to fourth place in the IMD Smart City Index 2026, up from sixth place in 2025 and eighth place in 2024. The index, which is published by an independent Swiss business institute, draws mostly on residents' perceptions of infrastructure and technology, not a tally of sensors. That focus on perspective is important, says the managing director of an urban-innovation consultancy spun out of a London local authority, which works to make better use of data and introduce new technologies in the southeast London borough.",
+    "\"We increasingly describe our work as 'city innovation' rather than 'smart cities', because in many people's minds 'smart' is associated with gadgets and gizmos,\" he says. \"The aim is to use technology to create better places for people. It shouldn't be the technologists who define what 'better' is, but the communities that live there.\"",
+    "There is plenty of evidence that London has the resources and knowledge to apply research solutions in such a people-centred way. In a 2026 science-cities table, London is ranked 21st overall, but it jumps to 5th place for health-sciences output, for instance.",
+    "A smart mobility living laboratory, created by a consortium of public and private organisations, spans 24 kilometres of roads in Greenwich and the Queen Elizabeth Olympic Park, and is one example of London's efforts to create societal impact with its innovation. The area has more than 1,000 different road features, from speed bumps and pedestrian crossings to one-way systems and bridges, that allow companies to test new vehicles and services in busy, real-world complexity. The driving force for this was the rapid development of self-driving technologies, and exploring the opportunities this presented for safety and accessibility, as well as the challenges.",
+    "Trials to test self-driving shuttle buses and delivery vans have put the technology in public view, with residents invited to ride in the test vehicles, an openness that has helped overcome scepticism and brought local authorities into the development process at an early stage.",
+    "London's digital-twin projects are similarly pragmatic. One local authority uses high-resolution drone imagery to inspect and measure roofs and buildings remotely, and to build interactive maps of parks. The council used this approach in April 2026 to make a 3D model of a restored medieval complex and local-history museum, saving 12,000 pounds by avoiding a conventional roof survey with scaffolding and manual inspections.",
+    "In London's main financial district, a virtual-reality model created by the local authority in collaboration with researchers and digital spatial mappers has captured the size and location of every building, window, lamppost and traffic light within the area to within two centimetres of accuracy, allowing planners and the public to properly scrutinize building proposals. A complexity researcher cautions, however, against too much faith in digital twins, as a city, with all its complexity and interplay between urban life, nature and human behaviour, cannot be completely duplicated."
+   ],
+   "trans": [],
+   "vocab": [
+    {
+     "word": "approach",
+     "ipa": "əˈprəʊtʃ",
+     "tag": "六级高频",
+     "main": "方法，途径；接近",
+     "syn": ""
+    },
+    {
+     "word": "resident",
+     "ipa": "ˈrezɪdənt",
+     "tag": "六级高频",
+     "main": "居民，住户",
+     "syn": ""
+    },
+    {
+     "word": "perception",
+     "ipa": "pəˈsepʃn",
+     "tag": "",
+     "main": "看法，感知，认识",
+     "syn": ""
+    },
+    {
+     "word": "infrastructure",
+     "ipa": "ˈɪnfrəstrʌktʃə(r)",
+     "tag": "六级高频",
+     "main": "基础设施",
+     "syn": ""
+    },
+    {
+     "word": "perspective",
+     "ipa": "pəˈspektɪv",
+     "tag": "六级高频",
+     "main": "视角，观点",
+     "syn": ""
+    },
+    {
+     "word": "consultancy",
+     "ipa": "kənˈsʌltənsi",
+     "tag": "",
+     "main": "咨询公司；咨询服务",
+     "syn": ""
+    },
+    {
+     "word": "authority",
+     "ipa": "ɔːˈθɒrəti",
+     "tag": "六级高频",
+     "main": "当局，官方机构；权威",
+     "syn": ""
+    },
+    {
+     "word": "gadget",
+     "ipa": "ˈɡædʒɪt",
+     "tag": "",
+     "main": "小器具，小装置",
+     "syn": ""
+    },
+    {
+     "word": "community",
+     "ipa": "kəˈmjuːnəti",
+     "tag": "六级高频",
+     "main": "社区；群体",
+     "syn": ""
+    },
+    {
+     "word": "evidence",
+     "ipa": "ˈevɪdəns",
+     "tag": "六级高频",
+     "main": "证据；迹象",
+     "syn": ""
+    },
+    {
+     "word": "resource",
+     "ipa": "rɪˈsɔːs",
+     "tag": "六级高频",
+     "main": "资源；财力",
+     "syn": ""
+    },
+    {
+     "word": "apply",
+     "ipa": "əˈplaɪ",
+     "tag": "六级高频",
+     "main": "应用，运用；申请",
+     "syn": ""
+    },
+    {
+     "word": "consortium",
+     "ipa": "kənˈsɔːtiəm",
+     "tag": "",
+     "main": "财团，联合体，联盟",
+     "syn": ""
+    },
+    {
+     "word": "span",
+     "ipa": "spæn",
+     "tag": "",
+     "main": "横跨，覆盖（距离、时间）",
+     "syn": ""
+    },
+    {
+     "word": "feature",
+     "ipa": "ˈfiːtʃə(r)",
+     "tag": "六级高频",
+     "main": "特点，特征；地貌特征",
+     "syn": ""
+    },
+    {
+     "word": "complexity",
+     "ipa": "kəmˈpleksəti",
+     "tag": "",
+     "main": "复杂性，错综复杂",
+     "syn": ""
+    },
+    {
+     "word": "accessibility",
+     "ipa": "əkˌsesəˈbɪləti",
+     "tag": "",
+     "main": "可达性，易接近性；无障碍",
+     "syn": ""
+    },
+    {
+     "word": "trial",
+     "ipa": "ˈtraɪəl",
+     "tag": "六级高频",
+     "main": "试验，试用；审判",
+     "syn": ""
+    },
+    {
+     "word": "overcome",
+     "ipa": "ˌəʊvəˈkʌm",
+     "tag": "六级高频",
+     "main": "克服，战胜",
+     "syn": ""
+    },
+    {
+     "word": "scepticism",
+     "ipa": "ˈskeptɪsɪzəm",
+     "tag": "",
+     "main": "怀疑（态度）",
+     "syn": ""
+    },
+    {
+     "word": "pragmatic",
+     "ipa": "præɡˈmætɪk",
+     "tag": "",
+     "main": "务实的，实用的",
+     "syn": ""
+    },
+    {
+     "word": "inspect",
+     "ipa": "ɪnˈspekt",
+     "tag": "",
+     "main": "检查，检视",
+     "syn": ""
+    },
+    {
+     "word": "conventional",
+     "ipa": "kənˈvenʃnl",
+     "tag": "六级高频",
+     "main": "传统的，常规的",
+     "syn": ""
+    },
+    {
+     "word": "collaboration",
+     "ipa": "kəˌlæbəˈreɪʃn",
+     "tag": "六级高频",
+     "main": "合作，协作",
+     "syn": ""
+    },
+    {
+     "word": "accuracy",
+     "ipa": "ˈækjərəsi",
+     "tag": "",
+     "main": "准确性，精确度",
+     "syn": ""
+    },
+    {
+     "word": "scrutinize",
+     "ipa": "ˈskruːtɪnaɪz",
+     "tag": "",
+     "main": "仔细检查，细看",
+     "syn": ""
+    },
+    {
+     "word": "twin",
+     "ipa": "twɪn",
+     "tag": "熟词僻义考点",
+     "main": "双胞胎之一（文中 digital twin 指“数字孪生”，即虚拟复制品）",
+     "syn": ""
+    },
+    {
+     "word": "tally",
+     "ipa": "ˈtæli",
+     "tag": "熟词僻义考点",
+     "main": "计数， tally 总数（文中义，区别于动词“相符”）",
+     "syn": ""
+    },
+    {
+     "word": "drone",
+     "ipa": "drəʊn",
+     "tag": "",
+     "main": "无人机",
+     "syn": ""
+    },
+    {
+     "word": "IMD Smart City Index",
+     "ipa": "aɪ em diː smɑːt ˈsɪti ˈɪndeks",
+     "tag": "",
+     "main": "IMD 智慧城市指数（专有名词，只需识别）",
+     "syn": ""
+    }
+   ]
+  }
+ ]
+}

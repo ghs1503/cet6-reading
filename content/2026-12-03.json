@@ -1,0 +1,1088 @@
+{
+ "date": "2026-12-03",
+ "n": 6,
+ "total_vocab": 132,
+ "pages": 14,
+ "pdf": "2026-12-03.pdf",
+ "trial": false,
+ "articles": [
+  {
+   "topic": "环境",
+   "title": "Electric Cars Overtake Petrol in Europe — For a Whole Year",
+   "source": "The Guardian / Ember",
+   "sdate": "2026-12-02",
+   "wc": 412,
+   "en": [
+    "Electric cars have passed a milestone in Europe. For the first time, battery-powered cars have outsold petrol cars over a full year. In the twelve months to October 2026, battery electric vehicles took 23% of new car registrations in the European Union, while petrol cars fell to 22%, according to Ember, an energy think tank. Analysts have called the moment a milestone in the global shift to cleaner vehicles — one that arrived sooner than many in the industry expected.",
+    "The change has been gradual, then sudden. Ten years ago, electric cars were a rare sight on European roads. They were held back by high prices, short driving ranges and too few charging points. Governments answered with purchase subsidies and stricter limits on exhaust pollution, while carmakers poured billions into batteries and new models. As prices fell and ranges grew, buyers followed. Ember's figures show that electric cars have now reached record market shares in 49 countries.",
+    "Petrol's decline has been just as striking. Diesel cars, once the favourite of European drivers, have already fallen far behind. Petrol held on longer, helped by cheaper cars and a familiar network of filling stations. But the gap has now closed. In the year to October, for every 100 new cars sold in the EU, 23 were fully electric and only 22 ran on petrol alone. Hybrids, which combine a petrol engine with a battery, took a further large share, so cars with a plug or a battery now make up the majority of new sales.",
+    "The shift matters far beyond the showroom. Road transport is one of the largest sources of greenhouse gases in Europe, and every petrol car sold today will keep burning fuel for a decade or more. Electric cars produce no exhaust fumes, and as power grids add more wind and solar energy, the electricity that charges them becomes cleaner too. Cities also gain: less exhaust means cleaner air on streets where children walk to school and people wait for buses.",
+    "Challenges remain. Charging points are still scarce in rural areas and in blocks of flats, and many buyers worry about the price of a new electric car, even though running costs are lower. Carmakers, meanwhile, face fierce competition and thin profits as they switch their factories to electric models. Yet the direction of travel is now hard to dispute. A technology that once looked like a niche choice for wealthy early adopters has become, in Europe at least, the mainstream."
+   ],
+   "trans": [
+    "电动汽车在欧洲越过了个里程碑。电池驱动汽车首次在整整一年里销量超过了汽油车。根据能源智库 Ember的数据，在截至 2026 年 10 月的 12 个月里，纯电动汽车占欧盟新车注册量的 23%，汽油车则降至22%。分析人士称，这是全球向清洁汽车转型过程中的一个里程碑——它的到来比业内许多人的预期都要早。",
+    "这一变化先是缓慢发生，然后突然加速。十年前，电动汽车在欧洲道路上还很罕见。高昂的价格、较短的续航里程和充电桩不足限制了它的发展。各国政府以购车补贴和更严格的尾气排放限制作出回应，汽车制造商则向电池和新车型投入了数十亿资金。随着价格下降、续航增加，消费者也跟了上来。Ember 的数据显示，电动汽车在 49个国家都创下了市场份额新高。",
+    "汽油车的衰落同样引人注目。曾深受欧洲司机喜爱的柴油车早已远远落后。汽油车凭借更便宜的车价和遍布各地的加油站网络坚持得更久，但差距如今已经消失。在截至 10 月的一年里，欧盟每售出 100 辆新车，就有 23辆是纯电动汽车，只有 22辆是纯汽油车。油电混合动力车又占了相当大的份额，因此带插头或电池的汽车如今已占新车销量多数。",
+    "这一转变的意义远远超出汽车展厅。道路交通是欧洲温室气体最大的来源之一，而今天售出的每一辆汽油车在未来十年甚至更久都将继续燃烧燃油。电动汽车不产生尾气，随着电网中风能和太阳能占比提高，为它们充电的电",
+    "力也变得更清洁。城市也从中受益：尾气减少意味着孩子上学途中、人们等公交的街道空气更干净。",
+    "挑战依然存在。农村地区和公寓楼的充电桩依然稀缺，许多买家担心新电动汽车的价格，尽管使用成本更低。与此同时，汽车制造商在把工厂转向电动车型的过程中面临激烈竞争和微薄利润。然而，发展的方向如今已难以否认。一项曾经看起来只是富裕尝鲜者的小众选择的技术，至少在欧洲，已经成为主流。"
+   ],
+   "vocab": [
+    {
+     "word": "milestone",
+     "ipa": "ˈmaɪlstəʊn",
+     "tag": "六级高频",
+     "main": "里程碑；重大事件",
+     "syn": "landmark"
+    },
+    {
+     "word": "outsell",
+     "ipa": "ˌˈaʊtsel",
+     "tag": "",
+     "main": "销量超过",
+     "syn": "surpass"
+    },
+    {
+     "word": "registration",
+     "ipa": "ˌredʒɪˈstreɪʃn",
+     "tag": "六级高频",
+     "main": "注册；登记",
+     "syn": "enrolment"
+    },
+    {
+     "word": "gradual",
+     "ipa": "ˈɡrædʒuəl",
+     "tag": "六级高频",
+     "main": "逐渐的",
+     "syn": "slow"
+    },
+    {
+     "word": "subsidy",
+     "ipa": "ˈsʌbsɪdi",
+     "tag": "",
+     "main": "补贴",
+     "syn": "grant"
+    },
+    {
+     "word": "exhaust",
+     "ipa": "ɪɡˈzɔːst",
+     "tag": "熟词僻义",
+     "main": "尾气；排气；耗尽",
+     "syn": "fumes"
+    },
+    {
+     "word": "pour",
+     "ipa": "pɔː",
+     "tag": "熟词僻义",
+     "main": "投入（资金）；倾倒",
+     "syn": "invest"
+    },
+    {
+     "word": "striking",
+     "ipa": "ˈstraɪkɪŋ",
+     "tag": "六级高频",
+     "main": "显著的；引人注目的；罢工的",
+     "syn": "remarkable"
+    },
+    {
+     "word": "favourite",
+     "ipa": "ˈfeɪvərɪt",
+     "tag": "",
+     "main": "最喜爱的",
+     "syn": "preferred"
+    },
+    {
+     "word": "familiar",
+     "ipa": "fəˈmɪliə",
+     "tag": "六级高频",
+     "main": "熟悉的",
+     "syn": "well-known"
+    },
+    {
+     "word": "majority",
+     "ipa": "məˈdʒɒrəti",
+     "tag": "六级高频",
+     "main": "多数；大多数",
+     "syn": "most"
+    },
+    {
+     "word": "greenhouse",
+     "ipa": "ˈɡriːnhaʊs",
+     "tag": "",
+     "main": "温室；温室气体",
+     "syn": "glasshouse"
+    },
+    {
+     "word": "fume",
+     "ipa": "fjuːm",
+     "tag": "",
+     "main": "烟；废气；冒烟",
+     "syn": "smoke"
+    },
+    {
+     "word": "scarce",
+     "ipa": "skeəs",
+     "tag": "六级高频",
+     "main": "稀缺的；不足的",
+     "syn": "rare"
+    },
+    {
+     "word": "rural",
+     "ipa": "ˈrʊərəl",
+     "tag": "六级高频",
+     "main": "农村的；乡村的",
+     "syn": "country"
+    },
+    {
+     "word": "fierce",
+     "ipa": "fɪəs",
+     "tag": "六级高频",
+     "main": "激烈的；猛烈的",
+     "syn": "intense"
+    },
+    {
+     "word": "dispute",
+     "ipa": "dɪˈspjuːt",
+     "tag": "六级高频",
+     "main": "质疑；争论；n. 争端",
+     "syn": "question"
+    },
+    {
+     "word": "mainstream",
+     "ipa": "ˈmeɪnstriːm",
+     "tag": "",
+     "main": "主流",
+     "syn": "prevailing"
+    },
+    {
+     "word": "think tank",
+     "ipa": "ˈθɪŋk tæŋk",
+     "tag": "超纲词",
+     "main": "智库",
+     "syn": "research institute"
+    },
+    {
+     "word": "hybrid",
+     "ipa": "ˈhaɪbrɪd",
+     "tag": "超纲词",
+     "main": "混合动力车；杂交种",
+     "syn": "crossbreed"
+    },
+    {
+     "word": "showroom",
+     "ipa": "ˈʃəʊruːm",
+     "tag": "超纲词",
+     "main": "展厅",
+     "syn": "display room"
+    },
+    {
+     "word": "niche",
+     "ipa": "niːʃ",
+     "tag": "超纲词",
+     "main": "小众市场；利基；壁龛",
+     "syn": "speciality"
+    }
+   ]
+  },
+  {
+   "topic": "心理健康",
+   "title": "One in Three Young People Turn to AI for Friendship",
+   "source": "Gallup / Boston Children's Hospital",
+   "sdate": "2026-11-17",
+   "wc": 371,
+   "en": [
+    "One in three young people now turns to artificial intelligence for friendship. A major international study has found that a median of 33% of people aged 15 to 22 across 16 countries have used AI as a social companion or friend. The research, published in November 2026 by Gallup and the Digital Wellness Lab at Boston Children's Hospital, surveyed 15,925 young people about their friendships, their loneliness and their digital lives.",
+    "The headline figure hides wide differences. Among young people who use AI every day, half have turned to it for company. Those with online-only friendships were far more likely to use an AI companion than those without them: 42% against 26%. How highly users rated the AI relationship varied widely too, from 45% rating it high quality in Australia to only 12% in Poland.",
+    "The most troubling finding concerns loneliness. After taking account of friendship quality, satisfaction with social time and other measured factors, young people who used AI as a companion had 70% higher odds of being in the lonelier group than those who did not. By contrast, strong in-person friendships showed the clearest link to wellbeing: only 20% of those who named an in-person friendship as their strongest relationship reported elevated loneliness, against 43% of those whose strongest relationship was entirely online.",
+    "The researchers are careful about what the numbers can and cannot prove. The report says plainly that it cannot tell whether AI companionship adds to loneliness, replaces real friendship, or simply follows from it — lonely young people may be the ones most drawn to a chatbot that is always available. In 14 of the 16 countries, the samples were recruited online and are not nationally representative, so the results describe the young people surveyed, not whole populations.",
+    "Even so, the study raises a question that companies building these tools can no longer avoid: how should a machine that talks like a friend be judged? The clearest protection the data offers is not a new feature but an old one — time spent with real people. Young people with a strong face-to-face friendship were far less likely to feel lonely, whatever else was happening on their screens. Friendship, the study suggests, still works best in person."
+   ],
+   "trans": [
+    "如今，每三个年轻人中就有一个向人工智能寻求友谊。一项大型国际研究发现，在 16 个国家中，15 至 22岁人群里使用 AI 作为社交伙伴或朋友的人数中位数为33%。这项研究由盖洛普与波士顿儿童医院数字健康实验室于 2026 年 11 月发布，调查了 15925名年轻人，了解他们的友谊、孤独感和数字生活。",
+    "总体数字背后差异很大。在每天都使用 AI 的年轻人中，有一半曾向它寻求陪伴。拥有纯线上友谊的人使用 AI伙伴的可能性远高于没有这类友谊的人：42% 对 26%。用户对 AI 关系的评价高低也差异很大，在澳大利亚有45% 的人认为这种关系质量很高，在波兰则只有 12%。",
+    "最令人担忧的发现与孤独感有关。在考虑了友谊质量、对社交时间的满意度和其他可测因素之后，使用 AI作为伙伴的年轻人落入更孤独一组的几率要高出70%。相比之下，牢固的面对面友谊与身心健康之间的联系最清晰：把面对面友谊视为最牢固关系的人中，只有20% 报告孤独感较高，而最牢固关系完全在线上的人中这一比例为 43%。",
+    "研究人员对这些数字能证明什么、不能证明什么十分谨慎。报告明确指出，它无法判断 AI 陪伴是加重了孤独感、取代了真实友谊，还是只是由孤独感导致——感到孤独的年轻人可能恰恰最容易被一个随时在线的聊天机器人吸引",
+    "。在 16 个国家中有 14个，样本是通过线上招募的，不具全国代表性，因此结果描述的是受访的年轻人，而非整个人群。",
+    "即便如此，这项研究提出了一个开发这些工具的公司再也无法回避的问题：一个像朋友一样说话的机器，应该如何评判？数据提供的最明确的保护不是什么新功能，而是一个古老的东西——与真人共度的时间。拥有牢固面对面友谊的年轻人感到孤独的可能性要小得多，无论屏幕上还发生着什么。研究表明，友谊在面对面时依然最有效。"
+   ],
+   "vocab": [
+    {
+     "word": "companion",
+     "ipa": "kəmˈpæniən",
+     "tag": "六级高频",
+     "main": "伙伴；同伴",
+     "syn": "friend"
+    },
+    {
+     "word": "survey",
+     "ipa": "ˈsɜːveɪ",
+     "tag": "六级高频",
+     "main": "调查；v. 调查",
+     "syn": "poll"
+    },
+    {
+     "word": "headline",
+     "ipa": "ˈhedlaɪn",
+     "tag": "熟词僻义",
+     "main": "标题；主要数字",
+     "syn": "title"
+    },
+    {
+     "word": "vary",
+     "ipa": "ˈveəri",
+     "tag": "六级高频",
+     "main": "变化；不同",
+     "syn": "differ"
+    },
+    {
+     "word": "troubling",
+     "ipa": "ˈtrʌblɪŋ",
+     "tag": "",
+     "main": "令人担忧的",
+     "syn": "worrying"
+    },
+    {
+     "word": "contrast",
+     "ipa": "ˈkɒntrɑːst",
+     "tag": "六级高频",
+     "main": "对比",
+     "syn": "comparison"
+    },
+    {
+     "word": "wellbeing",
+     "ipa": "ˌwelˈbiːɪŋ",
+     "tag": "六级高频",
+     "main": "身心健康",
+     "syn": "welfare"
+    },
+    {
+     "word": "elevated",
+     "ipa": "ˈelɪveɪtɪd",
+     "tag": "",
+     "main": "升高的；提高的",
+     "syn": "raised"
+    },
+    {
+     "word": "entirely",
+     "ipa": "ɪnˈtaɪəli",
+     "tag": "六级高频",
+     "main": "完全地",
+     "syn": "completely"
+    },
+    {
+     "word": "plainly",
+     "ipa": "ˈpleɪnli",
+     "tag": "",
+     "main": "明确地；坦率地",
+     "syn": "clearly"
+    },
+    {
+     "word": "replace",
+     "ipa": "rɪˈpleɪs",
+     "tag": "六级高频",
+     "main": "取代；替换",
+     "syn": "substitute"
+    },
+    {
+     "word": "draw",
+     "ipa": "drɔː",
+     "tag": "熟词僻义",
+     "main": "吸引；画画",
+     "syn": "attract"
+    },
+    {
+     "word": "recruit",
+     "ipa": "rɪˈkruːt",
+     "tag": "六级高频",
+     "main": "招募",
+     "syn": "enrol"
+    },
+    {
+     "word": "representative",
+     "ipa": "ˌreprɪˈzentətɪv",
+     "tag": "六级高频",
+     "main": "有代表性的；代表",
+     "syn": "typical"
+    },
+    {
+     "word": "population",
+     "ipa": "ˌpɒpjuˈleɪʃn",
+     "tag": "六级高频",
+     "main": "人口；人群",
+     "syn": "people"
+    },
+    {
+     "word": "avoid",
+     "ipa": "əˈvɔɪd",
+     "tag": "六级高频",
+     "main": "避免",
+     "syn": "escape"
+    },
+    {
+     "word": "feature",
+     "ipa": "ˈfiːtʃə",
+     "tag": "熟词僻义",
+     "main": "特点；功能；以…为特色",
+     "syn": "characteristic"
+    },
+    {
+     "word": "face-to-face",
+     "ipa": "ˌfeɪs tə ˈfeɪs",
+     "tag": "",
+     "main": "面对面的",
+     "syn": "in person"
+    },
+    {
+     "word": "satisfaction",
+     "ipa": "ˌsætɪsˈfækʃn",
+     "tag": "六级高频",
+     "main": "满意度",
+     "syn": "contentment"
+    },
+    {
+     "word": "median",
+     "ipa": "ˈmiːdiən",
+     "tag": "超纲词",
+     "main": "中位数；中间的",
+     "syn": "middle"
+    },
+    {
+     "word": "odds",
+     "ipa": "ɒdz",
+     "tag": "超纲词",
+     "main": "几率；可能性",
+     "syn": "probability"
+    },
+    {
+     "word": "chatbot",
+     "ipa": "ˈtʃætbɒt",
+     "tag": "超纲词",
+     "main": "聊天机器人",
+     "syn": "conversational agent"
+    }
+   ]
+  },
+  {
+   "topic": "经济",
+   "title": "Workers Take the Smallest Slice of the Pie in Nearly a Century",
+   "source": "The Wall Street Journal",
+   "sdate": "2026-12-02",
+   "wc": 366,
+   "en": [
+    "America's economic pie keeps growing. But workers are getting the slimmest slice of it in their paychecks in nearly a century. The Commerce Department reported that workers' income — their pay and benefits — fell to 49.6% of gross domestic income in the third quarter of 2026. This year is on track to be the only time since 1929 that less than half of the income generated by the United States economy has gone to workers.",
+    "The other side of the same figures is a boom in profits. Before taxes, domestic corporate profits rose by 23.4% in the third quarter from a year earlier, bringing their share of domestic income to a record 13.2%. Over the past year, earnings at information-technology companies have accounted for about 30% of overall earnings for companies in the S&P 500, according to FactSet.",
+    "Economists point to several intertwined causes. Advances in technology, along with steep falls in the cost of computing power, have allowed companies to produce more with fewer workers. Global supply chains and the bargaining power of large firms have also played a part. The result is visible in the long run: labour productivity — what the average worker produces in an hour, adjusted for inflation — has risen 66% since the end of 2000, while inflation-adjusted hourly compensation has risen only 25%.",
+    "For many households, the squeeze is felt in everyday life. Average hourly earnings were expected to rise about 3% from a year ago in the November jobs report, below the recent pace of inflation. Food and energy prices are especially visible: when they rise, workers press harder in wage negotiations, and family budgets feel the strain first. The Federal Reserve, meanwhile, remains focused on returning inflation to its 2% target, which may mean higher interest rates for longer.",
+    "None of this means the economy is failing. Growth has been solid, unemployment low, and company earnings strong. The question the figures raise is different: who benefits when the pie grows? For almost a hundred years, workers took home more than half of what the economy produced. If that line is crossed for good, the argument over pay, profits and fairness is only going to grow louder."
+   ],
+   "trans": [
+    "美国的经济蛋糕一直在变大，但劳动者从中分到的那一份——反映在工资单上的部分——却是近一个世纪以来最薄的。商务部报告称，2026 年第三季度，劳动者的收入（工资和福利）占国内总收入的比例降至49.6%。今年有望成为自 1929 年以来唯一的一年：美国经济创造的收入中，归于劳动者的一半都不到。",
+    "同一组数据的另一面是利润的繁荣。第三季度，国内企业税前利润同比增长23.4%，占国内收入的比重达到创纪录的 13.2%。据 FactSet 数据，过去一年里，信息技术公司的盈利约占标普500 成分股公司总盈利的 30%。",
+    "经济学家指出了几个相互交织的原因。技术的进步，加上计算成本的大幅下降，使企业能够用更少的工人生产更多的产品。全球供应链和大企业的议价能力也起了作用。长期结果清晰可见：劳动生产率——即普通工人每小时生产的、经通胀调整后的产出——自 2000 年底以来上升了 66%，而经通胀调整的小时报酬仅上升了 25%。",
+    "对许多家庭来说，这种挤压体现在日常生活中。11 月就业报告预计平均时薪同比上涨约 3%，低于近期的通胀速度。食品和能源价格尤其显眼：它们一涨，工人在工资谈判中就会争取更大幅度的加薪，家庭预算最先感受到压力。与此同时，美联储仍专注于让通胀回到 2% 的目标，这可能意味着利率将在更长时间内保持高位。",
+    "这些都不意味着经济正在衰退。增长稳健，失业率低，企业盈利强劲。这些数据提出的问题是另一个：蛋糕变大时，谁受益？近一百年来，劳动者拿走了经济产出的一半以上。如果这条线被永久跨过，围绕工资、利润与公平的争论只会越来越激烈。"
+   ],
+   "vocab": [
+    {
+     "word": "pie",
+     "ipa": "paɪ",
+     "tag": "熟词僻义",
+     "main": "馅饼；份额",
+     "syn": "share"
+    },
+    {
+     "word": "slice",
+     "ipa": "slaɪs",
+     "tag": "六级高频",
+     "main": "薄片；一份；v. 切",
+     "syn": "portion"
+    },
+    {
+     "word": "century",
+     "ipa": "ˈsentʃəri",
+     "tag": "六级高频",
+     "main": "世纪",
+     "syn": "hundred years"
+    },
+    {
+     "word": "gross",
+     "ipa": "ɡrəʊs",
+     "tag": "熟词僻义",
+     "main": "总的；毛的；粗俗的",
+     "syn": "total"
+    },
+    {
+     "word": "domestic",
+     "ipa": "dəˈmestɪk",
+     "tag": "六级高频",
+     "main": "国内的；家庭的",
+     "syn": "home"
+    },
+    {
+     "word": "generate",
+     "ipa": "ˈdʒenəreɪt",
+     "tag": "六级高频",
+     "main": "产生；创造",
+     "syn": "produce"
+    },
+    {
+     "word": "boom",
+     "ipa": "buːm",
+     "tag": "六级高频",
+     "main": "繁荣；激增",
+     "syn": "surge"
+    },
+    {
+     "word": "corporate",
+     "ipa": "ˈkɔːpərət",
+     "tag": "六级高频",
+     "main": "公司的；企业的",
+     "syn": "company"
+    },
+    {
+     "word": "record",
+     "ipa": "ˈrekɔːd",
+     "tag": "熟词僻义",
+     "main": "创纪录的；n. 记录",
+     "syn": "highest"
+    },
+    {
+     "word": "account for",
+     "ipa": "əˈkaʊnt fɔː",
+     "tag": "熟词僻义",
+     "main": "占（比例）；解释",
+     "syn": "make up"
+    },
+    {
+     "word": "steep",
+     "ipa": "stiːp",
+     "tag": "六级高频",
+     "main": "陡峭的；大幅的",
+     "syn": "sharp"
+    },
+    {
+     "word": "bargaining",
+     "ipa": "ˈbɑːɡənɪŋ",
+     "tag": "",
+     "main": "议价；谈判",
+     "syn": "negotiation"
+    },
+    {
+     "word": "productivity",
+     "ipa": "ˌprɒdʌkˈtɪvəti",
+     "tag": "六级高频",
+     "main": "生产率",
+     "syn": "efficiency"
+    },
+    {
+     "word": "compensation",
+     "ipa": "ˌkɒmpenˈseɪʃn",
+     "tag": "六级高频",
+     "main": "报酬；补偿",
+     "syn": "pay"
+    },
+    {
+     "word": "squeeze",
+     "ipa": "skwiːz",
+     "tag": "六级高频",
+     "main": "挤压；紧缩",
+     "syn": "pressure"
+    },
+    {
+     "word": "negotiation",
+     "ipa": "nɪˌɡəʊʃiˈeɪʃn",
+     "tag": "六级高频",
+     "main": "谈判",
+     "syn": "bargaining"
+    },
+    {
+     "word": "strain",
+     "ipa": "streɪn",
+     "tag": "熟词僻义",
+     "main": "压力；负担；v. 拉紧",
+     "syn": "stress"
+    },
+    {
+     "word": "fairness",
+     "ipa": "ˈfeənəs",
+     "tag": "",
+     "main": "公平",
+     "syn": "justice"
+    },
+    {
+     "word": "benefit",
+     "ipa": "ˈbenɪfɪt",
+     "tag": "六级高频",
+     "main": "受益；利益",
+     "syn": "gain"
+    },
+    {
+     "word": "visible",
+     "ipa": "ˈvɪzəbl",
+     "tag": "六级高频",
+     "main": "可见的；显眼的",
+     "syn": "evident"
+    },
+    {
+     "word": "paycheck",
+     "ipa": "ˈpeɪtʃek",
+     "tag": "超纲词",
+     "main": "工资单；薪水",
+     "syn": "salary"
+    },
+    {
+     "word": "intertwined",
+     "ipa": "ˌɪntəˈtwaɪnd",
+     "tag": "超纲词",
+     "main": "交织的；纠结的",
+     "syn": "interlinked"
+    }
+   ]
+  },
+  {
+   "topic": "教育",
+   "title": "US Parents Sue Google Over Gemini in Schools",
+   "source": "The Guardian",
+   "sdate": "2026-12-02",
+   "wc": 381,
+   "en": [
+    "Google is facing a growing backlash over its push to put artificial intelligence tools into schools. Parents from eight American states have filed a federal class-action lawsuit seeking an order to 'eliminate' the company's Gemini AI technology from its education products. The suit, filed on Tuesday in federal court in Marshall, Texas, seeks no financial damages. Instead, it calls for an investigation and for the technology to be removed from classrooms.",
+    "The case is the latest sign of unease about AI in education. School systems across the United States have rushed to adopt chatbots and tutoring tools, often with little training for teachers and few clear rules about what student data the systems may collect. Supporters say the tools can give every child a patient tutor. Critics reply that children are being used to test products whose effects on learning and attention are still poorly understood.",
+    "Lawmakers have begun to join the argument. Several members of Congress have called for an investigation of Google's education business, and state attorneys general have pressed the company about how it handles children's information. Google says its school products are designed with privacy and safety in mind, and that administrators can switch the AI features off. The parents bringing the case say that is not enough: once the tools are in the building, they argue, children will find them.",
+    "The dispute echoes wider battles over children and technology. In Massachusetts, lawmakers have just reached a deal on a statewide ban on mobile phones during the school day, along with limits on social media features designed to keep young users hooked. In Britain, ten research projects will track children's mental health before and after a ban on social media for under-16s takes effect in spring 2027. The question in each case is the same: who decides what technology children meet, and on what evidence?",
+    "For now, the Google case will turn on the courts. A judge in Texas will first decide whether the parents' claims can proceed as a class action covering families in eight states. Whatever the outcome, the filing itself marks a shift: parents are no longer asking only for better settings and clearer privacy policies. They are asking the courts to remove the technology from schools altogether — and technology companies are listening."
+   ],
+   "trans": [
+    "谷歌因大力向学校推广人工智能工具，正面临越来越强烈的反对。来自美国八个州的家长提起了一项联邦集体诉讼，要求法院下令将该公司的 Gemini 人工智能技术从其教育产品中“清除”。这起诉讼于周二提交至得克萨斯州马歇尔市的联邦法院，不寻求经济赔偿，而是要求展开调查，并将该技术移出课堂。",
+    "这起案件是人们对教育领域 AI 感到不安的最新迹象。美国各地的学区纷纷匆忙采用聊天机器人和辅导工具，而教师往往没受过多少培训，对于这些系统可以收集学生哪些数据，也缺乏明确的规则。支持者说，这些工具可以给每个孩子配一位耐心的辅导老师。批评者反驳说，孩子们正被用来测试一些产品，而这些产品对学习和注意力的影响尚未得到充分了解。",
+    "议员们也开始加入这场争论。几位国会议员已呼吁对谷歌的教育业务展开调查，各州总检察长也追问该公司如何处理儿童信息。谷歌表示，其学校产品在设计时考虑了隐私与安全，管理员可以关闭 AI功能。提起诉讼的家长说这还不够：他们认为，工具一旦进了学校，孩子们总会找到它们。",
+    "这场争议与围绕儿童与技术的更广泛争论遥相呼应。在马萨诸塞州，议员们刚刚就一项全州法案达成协议，禁止学生在上课期间使用手机，并限制社交媒体为留住年轻用户而设计的功能。在英国，十个研究项目将追踪 2027年春季未满 16 岁者社交媒体禁令生效前后儿童的心理健康。每个案例中的问题都相同：由谁来决定孩子接触什么",
+    "技术，又依据什么证据？",
+    "目前，谷歌这起案件将取决于法院。得克萨斯州的一名法官将首先决定家长们的诉求能否作为覆盖八个州家庭的集体诉讼继续推进。无论结果如何，这份诉状本身已标志着一种转变：家长们不再只是要求更好的设置和更清晰的隐私政策，他们正要求法院把这项技术彻底移出学校——而科技公司正在倾听。"
+   ],
+   "vocab": [
+    {
+     "word": "eliminate",
+     "ipa": "ɪˈlɪmɪneɪt",
+     "tag": "六级高频",
+     "main": "消除；清除",
+     "syn": "remove"
+    },
+    {
+     "word": "damage",
+     "ipa": "ˈdæmɪdʒ",
+     "tag": "熟词僻义",
+     "main": "损害；赔偿金；v. 损害",
+     "syn": "harm"
+    },
+    {
+     "word": "investigation",
+     "ipa": "ɪnˌvestɪˈɡeɪʃn",
+     "tag": "六级高频",
+     "main": "调查",
+     "syn": "inquiry"
+    },
+    {
+     "word": "unease",
+     "ipa": "ʌnˈiːz",
+     "tag": "",
+     "main": "不安；担忧",
+     "syn": "anxiety"
+    },
+    {
+     "word": "adopt",
+     "ipa": "əˈdɒpt",
+     "tag": "六级高频",
+     "main": "采用；采纳",
+     "syn": "take up"
+    },
+    {
+     "word": "tutor",
+     "ipa": "ˈtjuːtə",
+     "tag": "六级高频",
+     "main": "辅导老师；导师",
+     "syn": "teacher"
+    },
+    {
+     "word": "critic",
+     "ipa": "ˈkrɪtɪk",
+     "tag": "六级高频",
+     "main": "批评者",
+     "syn": "reviewer"
+    },
+    {
+     "word": "poorly",
+     "ipa": "ˈpɔːli",
+     "tag": "",
+     "main": "差地；贫乏地",
+     "syn": "badly"
+    },
+    {
+     "word": "handle",
+     "ipa": "ˈhændl",
+     "tag": "六级高频",
+     "main": "处理；对待",
+     "syn": "deal with"
+    },
+    {
+     "word": "privacy",
+     "ipa": "ˈprɪvəsi",
+     "tag": "六级高频",
+     "main": "隐私",
+     "syn": "secrecy"
+    },
+    {
+     "word": "administrator",
+     "ipa": "ədˈmɪnɪstreɪtə",
+     "tag": "六级高频",
+     "main": "管理员",
+     "syn": "manager"
+    },
+    {
+     "word": "switch",
+     "ipa": "swɪtʃ",
+     "tag": "熟词僻义",
+     "main": "开关；转换；v. 转换",
+     "syn": "change"
+    },
+    {
+     "word": "echo",
+     "ipa": "ˈekəʊ",
+     "tag": "六级高频",
+     "main": "呼应；回响",
+     "syn": "reflect"
+    },
+    {
+     "word": "ban",
+     "ipa": "bæn",
+     "tag": "六级高频",
+     "main": "禁止；禁令",
+     "syn": "forbid"
+    },
+    {
+     "word": "hook",
+     "ipa": "hʊk",
+     "tag": "熟词僻义",
+     "main": "使上瘾；钩住；n. 钩子",
+     "syn": "addict"
+    },
+    {
+     "word": "track",
+     "ipa": "træk",
+     "tag": "六级高频",
+     "main": "追踪；跟踪；n. 轨道",
+     "syn": "follow"
+    },
+    {
+     "word": "outcome",
+     "ipa": "ˈaʊtkʌm",
+     "tag": "六级高频",
+     "main": "结果",
+     "syn": "result"
+    },
+    {
+     "word": "altogether",
+     "ipa": "ˌɔːltəˈɡeðə",
+     "tag": "六级高频",
+     "main": "完全地；总共",
+     "syn": "completely"
+    },
+    {
+     "word": "proceed",
+     "ipa": "prəˈsiːd",
+     "tag": "六级高频",
+     "main": "继续进行",
+     "syn": "go on"
+    },
+    {
+     "word": "claim",
+     "ipa": "kleɪm",
+     "tag": "熟词僻义",
+     "main": "诉求；声称",
+     "syn": "demand"
+    },
+    {
+     "word": "backlash",
+     "ipa": "ˈbæklæʃ",
+     "tag": "超纲词",
+     "main": "强烈反对；反弹",
+     "syn": "opposition"
+    },
+    {
+     "word": "attorney",
+     "ipa": "əˈtɜːni",
+     "tag": "超纲词",
+     "main": "律师；检察官",
+     "syn": "lawyer"
+    }
+   ]
+  },
+  {
+   "topic": "职场",
+   "title": "Hiring Picks Up, But Pay Still Trails Prices",
+   "source": "NPR",
+   "sdate": "2026-11-06",
+   "wc": 355,
+   "en": [
+    "The American job market picked up steam last month. Employers added 165,000 jobs in October, according to a report from the Labor Department, well above the 59,000 that forecasters had expected. The unemployment rate dipped to 4.1%, from 4.2% the previous month. Employment gains for August and September were also revised up by a total of 84,000 jobs.",
+    "Hiring was broad. Service industries added 144,000 jobs, with about half of those in professional and business services. Health care and transport and warehousing also grew. Government employment was relatively muted, adding just 6,000 jobs, while private-sector payrolls rose by 159,000. The household survey told a similar story: the participation rate rose another tenth to 61.9%, its highest since March, and unemployment fell by 41,000 people.",
+    "Pay was the mixed news. Average hourly earnings rose 0.4% in October, the fastest monthly pace since January, and were up 3.1% from a year ago. Yet inflation climbed to 3.7% in September, and the cost of living has been going up faster than wages for much of this year. The main culprit has been energy: a sharp jump in fuel prices earlier in the year pushed up the price of almost everything else.",
+    "The Federal Reserve is watching the same numbers. Its November Beige Book, a monthly summary of economic conditions, reported that wages and benefits 'rose moderately', driven in part by cost-of-living increases. At its September meeting, the central bank voted 10-2 to hold its benchmark rate at 3.75% to 4.00%, squarely focused on returning inflation to its 2% target. Traders now expect the Fed to look at raising rates again in December if prices stay hot.",
+    "For workers, the report is therefore two stories at once. Jobs are plentiful and layoffs rare, and the market has proved more resilient than many feared after a soft patch over the summer. But a pay rise that trails prices is a pay cut in real terms, and families feel it at the checkout. Whether the autumn hiring strength lasts into the new year — and whether wages finally catch up — will be answered by the November report, due on Friday."
+   ],
+   "trans": [
+    "上个月，美国就业市场加速回暖。据劳工部报告，10 月雇主新增就业 16.5 万个，远高于预测者预期的 5.9万个。失业率从上月的 4.2% 降至 4.1%。8 月和 9 月的就业增长数据也被累计上调了 8.4 万个。",
+    "招聘面很广。服务业新增就业 14.4万个，其中约一半来自专业与商务服务业。医疗保健、运输与仓储业也有所增长。政府就业相对平淡，仅增加6000 个，私营部门新增就业则为 15.9 万个。住户调查也讲述了类似的故事：劳动参与率再升 0.1 个百分点至61.9%，为 3 月以来最高，失业人数减少了 4.1 万人。",
+    "工资是喜忧参半的消息。10 月平均时薪环比上涨 0.4%，为 1 月以来最快月度增速，同比上涨 3.1%。然而，9月通胀率攀升至 3.7%，今年大部分时间里生活成本的上涨速度都快于工资。主要原因是能源：今年早些时候燃料价格大幅上涨，推高了几乎所有其他商品的价格。",
+    "美联储也在关注同样的数据。其 11月褐皮书——一份月度经济状况总结——报告称，工资和福利“适度上涨”，部分原因是生活成本上升。在 9月的会议上，美联储以 10 票对 2 票决定将基准利率维持在 3.75% 至 4.00%，全力专注于让通胀回到 2%的目标。如果物价持续高企，交易员预计美联储会在 12 月考虑再次加息。",
+    "因此，对劳动者来说，这份报告同时讲述了两个故事。工作机会充足，裁员罕见，在夏季经历一段疲软之后，就业市场的表现比许多人担心的更有韧性。但涨幅跑输物价的加薪，实际上等于减薪，家庭在结账时能感受到这一点。秋季招聘的强劲势头能否持续到新的一年、工资最终能否赶上物价，将由周五公布的 11 月报告来回答。"
+   ],
+   "vocab": [
+    {
+     "word": "steam",
+     "ipa": "stiːm",
+     "tag": "熟词僻义",
+     "main": "蒸汽；势头",
+     "syn": "momentum"
+    },
+    {
+     "word": "forecast",
+     "ipa": "ˈfɔːkɑːst",
+     "tag": "六级高频",
+     "main": "预测",
+     "syn": "predict"
+    },
+    {
+     "word": "dip",
+     "ipa": "dɪp",
+     "tag": "",
+     "main": "下降；下流",
+     "syn": "drop"
+    },
+    {
+     "word": "revise",
+     "ipa": "rɪˈvaɪz",
+     "tag": "六级高频",
+     "main": "修正；修订",
+     "syn": "adjust"
+    },
+    {
+     "word": "broad",
+     "ipa": "brɔːd",
+     "tag": "六级高频",
+     "main": "广泛的",
+     "syn": "wide"
+    },
+    {
+     "word": "participation",
+     "ipa": "pɑːˌtɪsɪˈpeɪʃn",
+     "tag": "六级高频",
+     "main": "参与；参加",
+     "syn": "involvement"
+    },
+    {
+     "word": "sharp",
+     "ipa": "ʃɑːp",
+     "tag": "六级高频",
+     "main": "急剧的；锋利的",
+     "syn": "steep"
+    },
+    {
+     "word": "moderate",
+     "ipa": "ˈmɒdərət",
+     "tag": "六级高频",
+     "main": "适度的",
+     "syn": "reasonable"
+    },
+    {
+     "word": "squarely",
+     "ipa": "ˈskweəli",
+     "tag": "熟词僻义",
+     "main": "直接地；正对着",
+     "syn": "directly"
+    },
+    {
+     "word": "resilient",
+     "ipa": "rɪˈzɪliənt",
+     "tag": "六级高频",
+     "main": "有韧性的；能恢复的",
+     "syn": "tough"
+    },
+    {
+     "word": "trail",
+     "ipa": "treɪl",
+     "tag": "熟词僻义",
+     "main": "落后于；拖；n. 小径",
+     "syn": "lag behind"
+    },
+    {
+     "word": "checkout",
+     "ipa": "ˈtʃekaʊt",
+     "tag": "",
+     "main": "结账处；结账",
+     "syn": "cash desk"
+    },
+    {
+     "word": "plentiful",
+     "ipa": "ˈplentɪfl",
+     "tag": "六级高频",
+     "main": "丰富的；充足的",
+     "syn": "abundant"
+    },
+    {
+     "word": "layoff",
+     "ipa": "ˈleɪɒf",
+     "tag": "",
+     "main": "裁员；解雇",
+     "syn": "dismissal"
+    },
+    {
+     "word": "due",
+     "ipa": "djuː",
+     "tag": "六级高频",
+     "main": "预定的；到期的",
+     "syn": "scheduled"
+    },
+    {
+     "word": "summary",
+     "ipa": "ˈsʌməri",
+     "tag": "六级高频",
+     "main": "总结；摘要",
+     "syn": "outline"
+    },
+    {
+     "word": "household",
+     "ipa": "ˈhaʊshəʊld",
+     "tag": "六级高频",
+     "main": "住户；家庭",
+     "syn": "family"
+    },
+    {
+     "word": "warehousing",
+     "ipa": "ˈweəhaʊzɪŋ",
+     "tag": "超纲词",
+     "main": "仓储",
+     "syn": "storage"
+    },
+    {
+     "word": "muted",
+     "ipa": "ˈmjuːtɪd",
+     "tag": "超纲词",
+     "main": "平淡的；低调的",
+     "syn": "subdued"
+    },
+    {
+     "word": "payroll",
+     "ipa": "ˈpeɪrəʊl",
+     "tag": "超纲词",
+     "main": "工资单；就业人数",
+     "syn": "salary list"
+    },
+    {
+     "word": "culprit",
+     "ipa": "ˈkʌlprɪt",
+     "tag": "超纲词",
+     "main": "罪魁禍首；元凶",
+     "syn": "cause"
+    },
+    {
+     "word": "benchmark",
+     "ipa": "ˈbentʃmɑːk",
+     "tag": "超纲词",
+     "main": "基准",
+     "syn": "standard"
+    }
+   ]
+  },
+  {
+   "topic": "科技",
+   "title": "Is AI Becoming Too Big to Slow Down?",
+   "source": "The Guardian",
+   "sdate": "2026-12-02",
+   "wc": 1026,
+   "en": [
+    "In the first days of December, the two companies racing to build the most powerful artificial intelligence in the world issued warnings that sounded like they came from their critics. The bosses of OpenAI and Anthropic said, almost at the same time, that humanity risks losing control of the technology as it edges closer to what researchers call superintelligence — a machine intellect that surpasses the best human minds in every field. It was an extraordinary moment: the people with the most to gain from building these systems were asking the world to slow them down.",
+    "The warnings were not abstract. In the same week, Anthropic announced that an unreleased model had found a new theoretical way to break the encryption designed to withstand even quantum computers — the codes that protect bank accounts, medical records and state secrets. The company delayed its next release while it studied the discovery, and the United States National Security Agency urged companies to upgrade their digital defences quickly. A mathematical breakthrough that had been expected in decades, cryptographers said, had suddenly arrived early.",
+    "OpenAI, meanwhile, reported a different kind of milestone. Its frontier model had cracked the most difficult cyber-challenge ever set by Britain's AI Security Institute, taking just over five hours to solve a problem that had taken a team of human experts five months to design. The institute's tests are meant to measure whether AI systems could help attackers break into computer networks. The result showed how fast the frontier is moving: a task that once required months of expert labour could now be finished in an afternoon.",
+    "None of this was supposed to happen so soon. For decades, the idea of superintelligence belonged to philosophers and science-fiction writers. In 1965, the mathematician I. J. Good described an 'intelligence explosion': once machines could design better machines, progress would feed on itself and leave human understanding behind. The philosopher Nick Bostrom later warned that controls must be built before superintelligence arrives, because afterwards it may be too late. Both men were treated as interesting but distant voices. This week, their arguments were quoted in newspaper editorials as descriptions of the present.",
+    "The paradox is that the same companies issuing the warnings are spending more than ever to build the systems they warn about. Anthropic plans to spend $900 billion on computing infrastructure. OpenAI is seeking a valuation above one trillion dollars. The reason is simple and uncomfortable: each firm believes that if it slows down, a rival will not. The race itself has become the argument for running faster, and the financial rewards for winning are so large that caution looks, to shareholders, like surrender.",
+    "Governments are struggling to keep up. In California, the governor has promised an executive order to fast-track frontier AI safety laws before they are even passed, working from an 85-page report his",
+    "administration released in November. In Britain, ministers have warned the public to prepare for AI-enabled cyber-attacks, with one minister suggesting households open a second bank account in case the first is frozen by fraud. In Canada, officials said they had detected unauthorised activity in government networks that appeared to involve AI tools, and warned that some public websites might go offline while patches were installed.",
+    "The debate has also reached the people who use the technology every day. Wall Street, for once, does not seem to mind calls to slow AI down: Anthropic's chief executive, Dario Amodei, has set out five features he believes AI safety legislation should contain, and investors have barely reacted. Others are less calm. On the same day the encryption news broke, shares in some technology companies fell sharply, and regulators in Europe began enforcing a new prohibition under the AI Act that applies from 2 December.",
+    "What would slowing down actually look like? The Guardian's editorial this week argued that the difficulty is not technical but economic. Companies that warn about superintelligence are also promising their investors extraordinary returns, and those promises push them to accelerate the very process they warn could endanger humanity. One proposal is public ownership: if the most powerful systems were owned by the public rather than by shareholders, the argument goes, firms could afford to pause without being punished by the market. But public ownership brings its own risks, the editorial notes — it could serve geopolitical rivalry or surveillance as easily as safety.",
+    "Ordinary users have reasons of their own to pay attention. The same week brought news that AI agents, the shopping assistants that technology companies promoted heavily before Black Friday, were used by hardly anyone: shoppers, it seems, still prefer to choose for themselves. And in Britain, health officials announced that NHS patients in England will be offered an AI test that can predict heart attacks a decade in advance. The technology is neither a villain nor a saviour, the evidence suggests — it is a tool whose effects depend, as tools always have, on who controls it and to what end.",
+    "The argument is not only about safety. If machines can do the work of researchers, lawyers and programmers, the value of human skill itself comes into question. Supporters of rapid progress say cheaper intelligence will bring cheaper medicine, cleaner energy and better teaching to everyone. Sceptics reply that the benefits will flow first to whoever owns the machines, and that societies have handled such shifts badly before. The industrial revolution eventually made most people richer, but it took decades — and the people who lived through the transition did not all share in the gains.",
+    "For now, the most honest answer to the question in the headline is that nobody knows whether AI is too big to slow down — only that the attempt to slow it has barely begun. The warnings from the people building the systems are the clearest sign yet that the question is real, and that the time to answer it is not some distant future but the present. The next few months will show whether governments, companies and the public can agree on rules before the next breakthrough arrives — or whether the breakthroughs will keep arriving faster than the rules."
+   ],
+   "trans": [
+    "12 月的第一天，竞相建造世界上最强大人工智能的两家公司发出了听起来像是出自批评者之口的警告。OpenAI与 Anthropic 的负责人几乎同时表示，随着技术向研究者所称的“超级智能”——在每个领域都超越最优秀人类头脑的机器智能——不断靠近，人类有可能失去对这项技术的控制。这是一个非同寻常的时刻：从建造这些系统获益最多的人，正在要求全世界让它们慢下来。",
+    "这些警告并非空泛之谈。同一周，Anthropic 宣布，一个尚未发布的模型发现了一种新的理论方法，可以破解为抵御量子计算机而设计的加密技术——即保护银行账户、医疗记录和国家机密的密码。该公司推迟了下一次发布以研究这一发现，美国国家安全局则督促企业尽快升级数字防御。密码学家表示，一项预计几十年后才会出现的数学突破突然提前到来了。",
+    "与此同时，OpenAI 报告了另一类里程碑。它的前沿模型破解了英国人工智能安全研究所设置过的最难的网络安全挑战，仅用五个多小时就解决了一个人类专家团队花了五个月才设计出来的问题。该研究所的测试旨在衡量 AI 系统是否会帮助攻击者入侵计算机网络。结果显示了前沿推进的速度有多快：一项曾经需要数月专家劳动的任务，如今一个下午就能完成。",
+    "这一切本不该来得这么快。几十年来，超级智能的想法属于哲学家和科幻作家。1965 年，数学家 I. J. 古德描述了“智能爆炸”：一旦机器能够设计出更好的机器，进步就会自我加速，把人类的理解远远甥在后面。哲学家尼克·博斯特罗姆后来警告，必须在超级智能到来之前建立控制措施，因为之后可能就太迟了。这两人曾被视为有趣但遥远的声音。本周，他们的论点被报纸社论引用，作为对当下的描述。",
+    "悶论在于，发出警告的公司正是花钱最多建造它们所警告的系统的公司。Anthropic 计划在计算基础设施上投入9000 亿美元，OpenAI 正在寻求超过一万亿美元的估值。原因简单而令人不安：每家公司都认为，如果自己慢下来，对手不会慢。竞赛本身成了跑得更快的理由，而获胜的经济回报如此之大，以至于谨慎在股东看来就像认输。",
+    "各国政府正努力跟上。在加利福尼亚州，州长承诺发布行政命令，在前沿 AI安全法案通过之前就加快推进相关工作，所依据的是其政府 11 月发布的长达 85页的报告。在英国，部长们警告公众为 AI 驱动的网络攻击做好准备，一位部长建议家庭开设第二个银行账户，以防第一个因欺诈被冻结。在加拿大，官员表示，他们在政府网络中发现了似乎涉及 AI工具的未授权活动，并警告一些公共网站可能在安装补丁期间暂时下线。",
+    "这场争论也波及每天使用这项技术的人。华尔街这一次似乎并不介意放慢 AI 的呼声：Anthropic首席执行官达里奥·阿莫代伊列出了他认为 AI 安全立法应包含的五项内容，投资者几乎没有反应。其他人则不那么平静。加密新闻传出的同一天，一些科技公司的股价大幅下跌，欧洲的监管机构开始执行一项新的禁令，该禁令属于《人工智能法案》，自 12 月 2 日起适用。",
+    "放慢速度在实际中会是什么样子？《卫报》本周的社论认为，困难不在于技术，而在于经济。那些警告超级智能的公司同时也在向投资者承诺非凡的回报，而这些承诺推动它们加速它们警告可能危及人类的进程。一个提议是公共所有制：按照这种观点，如果最强大的系统归公众而非股东所有，企业就能负担得起停下来，而不被市场惩罚。但社论指出，公共所有制也有自身的风险——它服务于地缘政治竞争或监控的可能性，与服务于安全的可能性一样大。",
+    "普通用户也有自己的理由关注此事。同一周还传来消息：在“黑色星期五”之前被科技公司大力推广的 AI购物助手，几乎无人使用：看来购物者仍然更愿意自己挑选。而在英国，卫生官员宣布，英格兰的 NHS患者将可以接受一项 AI 测试，它能提前十年预测心脏病发作。证据表明，这项技术既不是反派，也不是救世主——它是一种工具，其效果一如往常取决于谁控制它、以及为了什么目的。",
+    "这种争论不仅关乎安全。如果机器能够胜任研究人员、律师和程序员的工作，人类技能本身的价值就会受到质疑。快速进步的支持者说，更便宜的智能将给每个人带来更便宜的医药、更清洁的能源和更好的教学。怀疑者反驳说，好处会首先流向机器的所有者，而社会过去在应对这类转变时表现并不好。工业革命最终让大多数人变得更富有，但那花了几十年时间——而亲身经历转型的人并非都分享到了收益。",
+    "目前，对于标题中的问题，最诚实的回答是：没有人知道 AI 是否已经大到无法慢下来——只知道放慢它的尝试才刚刚开始。来自系统建造者的警告是迄今为止最明确的信号，表明这个问题是真实的，而回答它的时间不是遥远的未来，就是现在。未来几个月将表明，各国政府、企业和公众能否在下一次突破到来之前就规则达成一致——还是突破将继续比规则来得更快。"
+   ],
+   "vocab": [
+    {
+     "word": "surpass",
+     "ipa": "səˈpɑːs",
+     "tag": "六级高频",
+     "main": "超过；胜过",
+     "syn": "exceed"
+    },
+    {
+     "word": "extraordinary",
+     "ipa": "ɪkˈstrɔːdnri",
+     "tag": "六级高频",
+     "main": "非凡的；特別的",
+     "syn": "remarkable"
+    },
+    {
+     "word": "abstract",
+     "ipa": "ˈæbstrækt",
+     "tag": "六级高频",
+     "main": "抽象的；理论的",
+     "syn": "theoretical"
+    },
+    {
+     "word": "withstand",
+     "ipa": "wɪðˈstænd",
+     "tag": "六级高频",
+     "main": "抵御；经受",
+     "syn": "resist"
+    },
+    {
+     "word": "delay",
+     "ipa": "dɪˈleɪ",
+     "tag": "六级高频",
+     "main": "推迟；延迟",
+     "syn": "postpone"
+    },
+    {
+     "word": "breakthrough",
+     "ipa": "ˈbreɪkθruː",
+     "tag": "六级高频",
+     "main": "突破",
+     "syn": "advance"
+    },
+    {
+     "word": "frontier",
+     "ipa": "ˈfrʌntɪə",
+     "tag": "六级高频",
+     "main": "前沿；边界",
+     "syn": "cutting edge"
+    },
+    {
+     "word": "measure",
+     "ipa": "ˈmeʒə",
+     "tag": "熟词僻义",
+     "main": "衡量；测量；n. 措施",
+     "syn": "assess"
+    },
+    {
+     "word": "philosopher",
+     "ipa": "fɪˈlɒsəfə",
+     "tag": "",
+     "main": "哲学家",
+     "syn": "thinker"
+    },
+    {
+     "word": "explosion",
+     "ipa": "ɪkˈspləʊʒn",
+     "tag": "",
+     "main": "爆炸；激增",
+     "syn": "burst"
+    },
+    {
+     "word": "infrastructure",
+     "ipa": "ˈɪnfrəstrʌktʃə",
+     "tag": "六级高频",
+     "main": "基础设施",
+     "syn": "facilities"
+    },
+    {
+     "word": "rival",
+     "ipa": "ˈraɪvl",
+     "tag": "六级高频",
+     "main": "对手；竞争者",
+     "syn": "competitor"
+    },
+    {
+     "word": "surrender",
+     "ipa": "səˈrendə",
+     "tag": "六级高频",
+     "main": "投降；认输",
+     "syn": "give up"
+    },
+    {
+     "word": "struggle",
+     "ipa": "ˈstrʌɡl",
+     "tag": "六级高频",
+     "main": "努力；挣扎",
+     "syn": "fight"
+    },
+    {
+     "word": "fraud",
+     "ipa": "frɔːd",
+     "tag": "六级高频",
+     "main": "欺诈",
+     "syn": "cheating"
+    },
+    {
+     "word": "prohibition",
+     "ipa": "ˌprəʊhɪˈbɪʃn",
+     "tag": "六级高频",
+     "main": "禁令；禁止",
+     "syn": "ban"
+    },
+    {
+     "word": "accelerate",
+     "ipa": "əkˈseləreɪt",
+     "tag": "六级高频",
+     "main": "加速",
+     "syn": "speed up"
+    },
+    {
+     "word": "superintelligence",
+     "ipa": "ˌsuːpərɪnˈtelɪdʒəns",
+     "tag": "超纲词",
+     "main": "超级智能",
+     "syn": "AGI"
+    },
+    {
+     "word": "encryption",
+     "ipa": "ɪnˈkrɪpʃn",
+     "tag": "超纲词",
+     "main": "加密",
+     "syn": "coding"
+    },
+    {
+     "word": "paradox",
+     "ipa": "ˈpærədɒks",
+     "tag": "超纲词",
+     "main": "悶论；矛盾",
+     "syn": "contradiction"
+    },
+    {
+     "word": "valuation",
+     "ipa": "ˌvæljuˈeɪʃn",
+     "tag": "超纲词",
+     "main": "估值",
+     "syn": "worth"
+    },
+    {
+     "word": "surveillance",
+     "ipa": "səˈveɪləns",
+     "tag": "超纲词",
+     "main": "监控；监视",
+     "syn": "monitoring"
+    }
+   ]
+  }
+ ]
+}

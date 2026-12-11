@@ -1,0 +1,1103 @@
+{
+ "date": "2026-12-02",
+ "n": 6,
+ "total_vocab": 134,
+ "pages": 15,
+ "pdf": "2026-12-02.pdf",
+ "trial": false,
+ "articles": [
+  {
+   "topic": "科技",
+   "title": "LangYa 2.0: Teaching AI to Read the Ocean",
+   "source": "Chinese Academy of Sciences",
+   "sdate": "2026-06-08",
+   "wc": 426,
+   "en": [
+    "In May 2026, Chinese scientists unveiled LangYa 2.0, an artificial intelligence system that forecasts the ocean in a way no earlier model could. It was presented at the Fourth China Digital Earth Conference in Qingdao, a coastal city in Shandong Province. The system was developed by the Institute of Oceanology under the Chinese Academy of Sciences, and it marks a clear step forward: from describing the state of the sea to predicting the complex events that happen in it.",
+    "The first version, LangYa 1.0, was launched in late 2024. It could forecast basic ocean variables, such as temperature, salinity and currents, for one to seven days ahead. That was useful, but it was only the beginning. Fishermen, shipping companies and coastal cities do not only need to know how warm the water is. They need to know when a typhoon will suddenly change direction, when a storm surge will strike the coast, and how far Arctic sea ice will spread months in advance.",
+    "LangYa 2.0 is built to answer those questions. It now predicts six key marine phenomena: typhoons, extreme rainfall, storm surges, internal solitary waves, mesoscale eddies and sea ice. Its typhoon module combines atmospheric and oceanic data, satellite cloud images and the tracks of past typhoons. It is designed to handle the two behaviours that forecasters find hardest to predict: rapid intensification, when a storm suddenly grows much stronger, and sudden turning, when it changes course without warning.",
+    "The system also helps protect the structures people build at sea. Internal solitary waves are powerful, hidden currents that move beneath the surface and can damage oil platforms. LangYa 2.0 can follow how such a wave develops over the following thirty days, and users can ask for its speed and size over the coming week. Its sea ice forecasts have already been tested in public: independently checked by the Sea Ice Prediction Network, the model ranked first among global models in the 2025 seasonal forecast for the extent of Arctic sea ice in September.",
+    "According to Wang Fan, the director of the institute, the upgrade marks a leap from global ocean state forecasting to intelligent prediction of complex marine phenomena. The aim is to make ocean forecasts perceptible, actionable and ready for decisions. In practice, that means earlier warnings for marine disasters, safer routes for shipping, better planning for polar navigation and stronger evidence for climate policy. The ocean has always been hard to predict; the hope is that a machine which has learned its patterns can give coastal communities the time they need to prepare."
+   ],
+   "trans": [
+    "2026 年 5 月，中国科学家发布了“琅琊 2.0”（LangYa 2.0），这是一个能以此前任何模型都做不到的方式预测海洋的人工智能系统。它在山东沿海城市青岛举行的第四届中国数字地球大会上亮相。该系统由中国科学院海洋研究所研制，标志着明确的一步跨越：从描述海洋的状态，走向预测海洋中发生的复杂现象。",
+    "第一代“琅琊 1.0”于 2024 年底推出。它可以提前 1 到 7 天预测海水温度、盐度和海流等基本海洋变量。这很有用，但只是一个开始。渔民、航运公司和沿海城市不仅需要知道海水有多暖，还需要知道台风何时会突然转向、风暴潮何时会冲击海岸，以及北极海冰几个月后会扩散到多远。",
+    "“琅琊 2.0”正是为回答这些问题而建。它现在可以预测六种关键海洋现象：台风、极端降雨、风暴潮、内孤立波、中尺度涡和海冰。它的台风模块融合了大气与海洋数据、卫星云图和历史台风路径，专门应对预报员最难预测的两种行为：迅速增强（风暴突然变得强得多）和突然转向（毫无征兆地改变路径）。",
+    "该系统还有助于保护人们在海上建造的设施。内孤立波是在海面下运动的强大暗流，会损坏石油平台。“琅琊2.0”可以追踪这类波在随后 30 天内的演变，用户还可以查询未来一周内它的速度和幅度。它的海冰预报已经过公开检验：经海冰预测网络独立验证，该模型在 2025 年北极 9月海冰范围的季节预报中，在全球各模型中排名第一。",
+    "据该所所长王凡介绍，这次升级标志着从全球海洋状态预报到复杂海洋现象智能预测的跨越，目标是让海洋预报可感知、可行动、能直接服务于决策。实际意义在于：为海洋灾害提供更早的预警，为航运提供更安全的航线，为极地航行提供更好的规划，为气候政策提供更有力的依据。海洋历来难以预测，人们希望，一个学会了海洋规律的机器，能给沿海社区留出准备所需的宝贵时间。"
+   ],
+   "vocab": [
+    {
+     "word": "unveil",
+     "ipa": "ʌnˈveɪl",
+     "tag": "六级高频",
+     "main": "揭开；公布；揭开面纱",
+     "syn": "reveal"
+    },
+    {
+     "word": "forecast",
+     "ipa": "ˈfɔːkɑːst",
+     "tag": "六级高频",
+     "main": "预测；预报；预见",
+     "syn": "predict"
+    },
+    {
+     "word": "phenomena",
+     "ipa": "fɪˈnɒmɪnə",
+     "tag": "六级高频",
+     "main": "现象（复数）；非凡的人或事",
+     "syn": "occurrence"
+    },
+    {
+     "word": "variable",
+     "ipa": "ˈveəriəbl",
+     "tag": "",
+     "main": "变量；可变的；易变的",
+     "syn": "factor"
+    },
+    {
+     "word": "current",
+     "ipa": "ˈkʌrənt",
+     "tag": "熟词僻义",
+     "main": "海流；水流；当前的；流行的",
+     "syn": "flow"
+    },
+    {
+     "word": "surge",
+     "ipa": "sɜːdʒ",
+     "tag": "六级高频",
+     "main": "汹涌；暴涨；汹涌而至",
+     "syn": "rush"
+    },
+    {
+     "word": "coastal",
+     "ipa": "ˈkəʊstl",
+     "tag": "",
+     "main": "沿海的",
+     "syn": "seaside"
+    },
+    {
+     "word": "combine",
+     "ipa": "kəmˈbaɪn",
+     "tag": "六级高频",
+     "main": "结合；联合",
+     "syn": "merge"
+    },
+    {
+     "word": "satellite",
+     "ipa": "ˈsætəlaɪt",
+     "tag": "",
+     "main": "卫星",
+     "syn": "orbiter"
+    },
+    {
+     "word": "sudden",
+     "ipa": "ˈsʌdn",
+     "tag": "",
+     "main": "突然的",
+     "syn": "abrupt"
+    },
+    {
+     "word": "structure",
+     "ipa": "ˈstrʌktʃə",
+     "tag": "六级高频",
+     "main": "建筑物；结构；构造",
+     "syn": "building"
+    },
+    {
+     "word": "hidden",
+     "ipa": "ˈhɪdn",
+     "tag": "",
+     "main": "隐藏的",
+     "syn": "concealed"
+    },
+    {
+     "word": "damage",
+     "ipa": "ˈdæmɪdʒ",
+     "tag": "六级高频",
+     "main": "损坏；损害",
+     "syn": "harm"
+    },
+    {
+     "word": "platform",
+     "ipa": "ˈplætfɔːm",
+     "tag": "",
+     "main": "平台；站台；讲台",
+     "syn": "stage"
+    },
+    {
+     "word": "extent",
+     "ipa": "ɪkˈstent",
+     "tag": "六级高频",
+     "main": "范围；程度",
+     "syn": "range"
+    },
+    {
+     "word": "independently",
+     "ipa": "ˌɪndɪˈpendəntli",
+     "tag": "",
+     "main": "独立地",
+     "syn": "separately"
+    },
+    {
+     "word": "leap",
+     "ipa": "liːp",
+     "tag": "",
+     "main": "跳跃；飞跃",
+     "syn": "jump"
+    },
+    {
+     "word": "navigation",
+     "ipa": "ˌnævɪˈɡeɪʃn",
+     "tag": "",
+     "main": "航行；导航",
+     "syn": "sailing"
+    },
+    {
+     "word": "salinity",
+     "ipa": "səˈlɪnəti",
+     "tag": "超纲词",
+     "main": "盐度；含盐量",
+     "syn": "saltiness"
+    },
+    {
+     "word": "intensification",
+     "ipa": "ɪnˌtensɪfɪˈkeɪʃn",
+     "tag": "超纲词",
+     "main": "增强；加剧",
+     "syn": "strengthening"
+    },
+    {
+     "word": "perceptible",
+     "ipa": "pəˈseptəbl",
+     "tag": "超纲词",
+     "main": "可察觉的",
+     "syn": "noticeable"
+    },
+    {
+     "word": "actionable",
+     "ipa": "ˈækʃənəbl",
+     "tag": "超纲词",
+     "main": "可付诸行动的",
+     "syn": "practical"
+    }
+   ]
+  },
+  {
+   "topic": "教育",
+   "title": "Phone-Free Schools: Small Gains, Honest Limits",
+   "source": "Harvard CEPR / The Boston Globe",
+   "sdate": "2026-11-17",
+   "wc": 481,
+   "en": [
+    "In November 2026, researchers at Harvard University published the largest study so far of what happens when schools take students' phones away. The report, from the Center for Education Policy Research, followed about 3.3 million students in 4,600 schools across the United States, from the 2021-22 school year to 2025-26. It asked a simple question that parents and teachers have argued about for years: do phone bans actually help children learn?",
+    "The answer, the authors say, is yes, but only a little. Schools with the strictest bans, where students must place their phones in lockable pouches for the whole school day, saw annual growth in maths and reading rise by about 0.01 standard deviations. That sounds tiny, and in one year it is. Yet the researchers point out that it is equal to roughly one to two weeks of extra teaching each year, or about half of the yearly fall in test scores that has taken place since smartphones became common. The strict bans also seemed to reduce the number of students suffering very large losses in reading in a single year.",
+    "The background to the study is a long decline. Since about 2013, student achievement in the United States and many other countries has fallen gradually, at roughly the same time as social media on smartphones took off. Nearly half of American teenagers told the Pew Research Center in 2024 that they are online almost constantly. In response, at least 37 states and the District of Columbia now require school districts to ban or restrict phone use, and many schools use Yondr pouches, which are locked with a magnet in the morning and opened again at the end of the day.",
+    "Not every study agrees with Harvard's hopeful reading. In May 2026, a team from Stanford, the University of Michigan, Duke University and the University of Pennsylvania published the first broad national study of the same pouches, and found an effect on test scores close to zero overall. High school students showed a small improvement, mainly in maths, while middle school students showed a tiny fall. The same study found that suspensions rose by about 16 percent in the first year of a ban, although they returned to normal levels afterwards, and that students' sense of well-being dipped at first before recovering.",
+    "The two studies point to a similar conclusion, and it is a cautious one. Phone bans are not a cure for falling results, and they cannot by themselves repair attention, motivation or teaching. But they are cheap, they clearly cut phone use during lessons, and their small gains may add up over several years, just as the earlier losses did. For schools, the honest message is that locking the phones away is a reasonable first step, not the whole answer, and the real test will be whether the gains survive as the bans become routine rather than new."
+   ],
+   "trans": [
+    "2026 年 11 月，哈佛大学的研究人员发表了迄今为止规模最大的关于学校收走学生手机后会发生什么的研究。这份来自教育政策研究中心的报告追踪了 2021–22 学年至 2025–26 学年美国 4600 所学校的约 330万名学生。它问了一个家长和教师争论多年的简单问题：禁手机真的能帮助孩子学习吗？",
+    "作者的回答是：能，但只是一点点。实行最严格禁令的学校——学生必须把手机放进可上锁的收纳袋、整个在校期间都不能使用——数学和阅读成绩的年增长率提高了约 0.01 个标准差。这听起来微不足道，单看一年确实如此。但研究人员指出，这相当于每年多出大约一到两周的教学时间，约等于自智能手机普及以来考试成绩每年下滑幅度的一半。严格禁令似乎还减少了单年内阅读成绩大幅下滑的学生人数。",
+    "这项研究的背景是一场长期的下滑。自大约 2013年起，美国和许多其他国家的学生成绩一直在缓慢下降，时间上恰与智能手机上的社交媒体兴起重合。2024年，近半数美国青少年告诉皮尤研究中心，他们几乎一直在线。作为回应，至少 37个州和哥伦比亚特区现在要求学区禁止或限制学生在校使用手机，许多学校使用 Yondr收纳袋——早上用磁扣锁上，放学时再打开。",
+    "并非每项研究都认同哈佛这种乐观的解读。2026 年 5 月，来自斯坦福大学、密歇根大学、杜克大学和宾夕法尼亚大学的团队发表了针对同种收纳袋的首项全国性广泛研究，发现其对考试成绩的总体影响接近于零。高中生有小幅进步，主要在数学上，而初中生则有微小下滑。同一研究还发现，禁令实施的第一年，停学处分上升了约16%，不过之后恢复到了正常水平；学生的幸福感起初有所下降，随后回升。",
+    "两项研究指向相似的结论，而且这个结论是谨慎的。禁手机不是成绩下滑的灵丹妙药，仅靠它无法修复注意力、学习动力或教学本身。但它成本低廉，能明显减少课堂上的手机使用，而且它带来的小幅进步可能在几年内累积起来，正如早年的下滑也是这样累积的。对学校而言，诚实的信息是：把手机锁起来是合理的第一步，而不是全部答案；真正的考验在于，当禁令从新鲜事物变成日常惯例之后，这些进步能否保持下去。"
+   ],
+   "vocab": [
+    {
+     "word": "publish",
+     "ipa": "pʌbˈlɪʃ",
+     "tag": "六级高频",
+     "main": "发表；公布",
+     "syn": "release"
+    },
+    {
+     "word": "largest",
+     "ipa": "ˈlɑːdʒɪst",
+     "tag": "",
+     "main": "最大的",
+     "syn": "biggest"
+    },
+    {
+     "word": "achievement",
+     "ipa": "əˈtʃiːvmənt",
+     "tag": "六级高频",
+     "main": "成绩；成就",
+     "syn": "accomplishment"
+    },
+    {
+     "word": "strict",
+     "ipa": "strɪkt",
+     "tag": "",
+     "main": "严格的",
+     "syn": "severe"
+    },
+    {
+     "word": "roughly",
+     "ipa": "ˈræʃənəl",
+     "tag": "熟词僻义",
+     "main": "大约；粗略地；合理的",
+     "syn": "about"
+    },
+    {
+     "word": "decline",
+     "ipa": "dɪˈklaɪn",
+     "tag": "六级高频",
+     "main": "下降；衰落；拒绝",
+     "syn": "decrease"
+    },
+    {
+     "word": "gradually",
+     "ipa": "ˈɡrædʒuəli",
+     "tag": "",
+     "main": "逐渐地",
+     "syn": "slowly"
+    },
+    {
+     "word": "constantly",
+     "ipa": "ˈkɒnstəntli",
+     "tag": "",
+     "main": "几乎一直；不断地",
+     "syn": "continually"
+    },
+    {
+     "word": "restrict",
+     "ipa": "rɪˈstrɪkt",
+     "tag": "六级高频",
+     "main": "限制；约束",
+     "syn": "limit"
+    },
+    {
+     "word": "district",
+     "ipa": "ˈdɪstrɪkt",
+     "tag": "",
+     "main": "学区；地区",
+     "syn": "area"
+    },
+    {
+     "word": "magnet",
+     "ipa": "ˈmæɡnət",
+     "tag": "",
+     "main": "磁铁；磁扣",
+     "syn": "magnet"
+    },
+    {
+     "word": "agree",
+     "ipa": "əˈɡriː",
+     "tag": "六级高频",
+     "main": "同意；赞同",
+     "syn": "concur"
+    },
+    {
+     "word": "hopeful",
+     "ipa": "ˈhəʊpfl",
+     "tag": "",
+     "main": "有希望的；乐观的",
+     "syn": "optimistic"
+    },
+    {
+     "word": "broad",
+     "ipa": "ˈbɔːd",
+     "tag": "熟词僻义",
+     "main": "广泛的；宽阔的；董事会",
+     "syn": "wide"
+    },
+    {
+     "word": "suspension",
+     "ipa": "səˈspenʃn",
+     "tag": "",
+     "main": "停学；暂停；悬挂",
+     "syn": "suspension"
+    },
+    {
+     "word": "normal",
+     "ipa": "ˈnɔːməl",
+     "tag": "",
+     "main": "正常的；通常的；正常",
+     "syn": "usually"
+    },
+    {
+     "word": "cautious",
+     "ipa": "ˈkɔːʃəs",
+     "tag": "六级高频",
+     "main": "谨慎的",
+     "syn": "careful"
+    },
+    {
+     "word": "cure",
+     "ipa": "kjʊə",
+     "tag": "",
+     "main": "治愈；治疗方法",
+     "syn": "remedy"
+    },
+    {
+     "word": "motivation",
+     "ipa": "məʊtɪˈveɪʃn",
+     "tag": "六级高频",
+     "main": "动力；积极性",
+     "syn": "drive"
+    },
+    {
+     "word": "routine",
+     "ipa": "ruːˈtiːn",
+     "tag": "",
+     "main": "日常惯例；常规",
+     "syn": "routine"
+    },
+    {
+     "word": "pouch",
+     "ipa": "paʊtʃ",
+     "tag": "超纲词",
+     "main": "小袋；收纳袋",
+     "syn": "bag"
+    },
+    {
+     "word": "standard deviation",
+     "ipa": "ˈstændəd ˌdiːviˈeɪʃn",
+     "tag": "超纲词",
+     "main": "标准差",
+     "syn": "deviation"
+    }
+   ]
+  },
+  {
+   "topic": "传统文化",
+   "title": "Young Hands, Old Crafts: Heritage Finds New Life",
+   "source": "People's Daily Online",
+   "sdate": "2026-09-01",
+   "wc": 492,
+   "en": [
+    "Across China, a new generation of artisans is finding fresh ways to keep age-old crafts alive. A report in People's Daily in September 2026 describes young inheritors working with textile weaving, underglaze porcelain, sword forging, leather carving and embroidery. They share one belief: preserving tradition does not mean freezing it in the past. It means adapting it to modern life, so that the craft can pay for itself and attract the next pair of hands.",
+    "In the mountains of Yunnan Province, Kong Yuhua learned the textile weaving of the Dulong people from her grandmother. The sound of the loom was one of her earliest childhood memories. Kong has kept the original Dulong patterns and the traditional techniques, but she has added modern designs, turning the cloth into cultural products, clothing and household items that fit the way people live today. By sharing videos and stories of her weaving online, she has carried a provincial-level intangible cultural heritage item out of its mountain villages and in front of a much wider audience.",
+    "In Liling, a city in Hunan Province famous for its ceramics, a young artisan named Guo Xinyi is doing something similar with underglaze porcelain, a craft recognised as national-level intangible cultural heritage. Making a piece involves a long series of careful steps, from wedging and wheel throwing to trimming, underglaze painting and high-temperature firing. Guo has refused to simplify those steps, keeping the hand throwing and the underglaze painting at the centre. At the same time, she has designed souvenirs inspired by city landmarks and pottery courses that help busy young people unwind, and she sells the experience as much as the object.",
+    "The market has noticed. A report from the e-commerce platforms Taobao and Tmall found that sales of intangible heritage handicrafts reached a market of 100 billion yuan in 2025, with more than 35,000 online merchants involved. Last year, the number of shops run by certified inheritors rose by 96.3 percent, and their sales jumped by 131.1 percent. Young people are on both sides of the trade: those born after 1990 account for a third of heritage merchants, and six in ten of them hold at least a bachelor's degree. One bamboo weaver, Xu Wuxia, saw her pony-shaped bamboo lantern become famous nationwide after it appeared in the 2026 Spring Festival Gala, and her sales rose thirteen times during the 2025 Double 11 shopping festival.",
+    "The revival is real, but it raises an honest question. A craft that survives only as a museum piece will slowly lose its makers, while a craft that chases every fashion may lose the very skill that made it",
+    "special. The young artisans in these stories seem to have found the middle path: keep the core technique untouched, and let the shape, the use and the story change with the times. If that balance holds, the loom, the kiln and the carving knife may have a longer future than anyone expected a generation ago."
+   ],
+   "trans": [
+    "在中国各地，新一代手艺人正在找到让古老手艺活下去的新办法。2026 年 9 月《人民日报》的一篇报道描述了年轻传承人从事纺织、釉下彩瓷、铸剑、皮雕和刺绣的情况。他们有一个共同的信念：保护传统不是把它冻结在过去，而是让它适应现代生活，使这门手艺能够养活自己、吸引下一双手。",
+    "在云南的群山之中，孔玉花跟着奶奶学习独龙族的纺织技艺。织布机的声音是她最早的童年记忆之一。孔玉花保留了独龙族原有的图案和传统技法，同时加入了现代设计，把布料做成文创产品、服装和家居用品，契合今天人们的生活方式。通过在网上分享纺织的视频和故事，她把一项省级非物质文化遗产从山村带到了更广阔的观众面前。",
+    "在以陶瓷闻名的湖南醴陵，年轻手艺人郭欣怡正在用釉下彩瓷做类似的事，这是一项被列为国家级非物质文化遗产的手艺。制作一件瓷器要经过一长串细致的步骤，从揉泥、拉坯到修坯、釉下彩绘和高温烧制。郭欣怡拒绝简化这些步骤，始终把手工拉坯和釉下彩绘放在核心位置。与此同时，她设计了以城市地标为灵感的文创纪念品，还开设了能帮助忙碌的年轻人放松身心的陶艺课程——她卖的不只是器物，更是体验。",
+    "市场已经注意到了。淘宝和天猫平台的一份报告发现，2025 年非遗手工艺品的交易规模达到 1000 亿元，有 3.5万多家线上商家参与其中。去年，认证传承人开设的店铺数量增长了 96.3%，销售额跃升了131.1%。年轻人站在交易的买卖两端：90后占了传承人商家总数的三分之一，其中六成拥有本科及以上学历。竹编手艺人徐无暇的马形竹灯在亮相 2026年春节联欢晚会后一夜成名，她在 2025 年“双十一”购物节期间的销售额增长了 13 倍。",
+    "这种复兴是真实的，但它也提出了一个实在的问题。一门手艺如果只作为博物馆里的展品存在，会慢慢失去传承人；而一门一味追逐时尚的手艺，则可能丢掉让它与众不同的核心技艺。这些故事里的年轻手艺人似乎找到了中间道路：核心技艺原封不动，而形态、用途和故事则随时代而变。如果这种平衡能够维持下去，织布机、窑炉和刻刀的未来，可能会比一代人之前人们预想的要长久得多。"
+   ],
+   "vocab": [
+    {
+     "word": "artisan",
+     "ipa": "ˈɑːtɪzæn",
+     "tag": "六级高频",
+     "main": "手艺人；工匠",
+     "syn": "craftsman"
+    },
+    {
+     "word": "textile",
+     "ipa": "ˈtekstail",
+     "tag": "",
+     "main": "纺织品；织物",
+     "syn": "fabric"
+    },
+    {
+     "word": "weaving",
+     "ipa": "ˈwiːvɪŋ",
+     "tag": "",
+     "main": "编织；纺织",
+     "syn": "weaving"
+    },
+    {
+     "word": "porcelain",
+     "ipa": "pɔːˈsəlɪn",
+     "tag": "",
+     "main": "瓷器",
+     "syn": "china"
+    },
+    {
+     "word": "freezing",
+     "ipa": "ˈfriːzɪŋ",
+     "tag": "",
+     "main": "冻结；凝固；极冷的",
+     "syn": "freezing"
+    },
+    {
+     "word": "adapt",
+     "ipa": "əˈdæpt",
+     "tag": "六级高频",
+     "main": "使适应；改编",
+     "syn": "adjust"
+    },
+    {
+     "word": "loom",
+     "ipa": "luːm",
+     "tag": "熟词僻义",
+     "main": "织布机；隐约出现",
+     "syn": "weaving machine"
+    },
+    {
+     "word": "pattern",
+     "ipa": "ˈpætən",
+     "tag": "六级高频",
+     "main": "图案；模式",
+     "syn": "design"
+    },
+    {
+     "word": "audience",
+     "ipa": "ˈɔːdiəns",
+     "tag": "",
+     "main": "观众；听众",
+     "syn": "spectator"
+    },
+    {
+     "word": "ceramics",
+     "ipa": "sɪˈræmɪks",
+     "tag": "",
+     "main": "陶瓷；制陶术",
+     "syn": "pottery"
+    },
+    {
+     "word": "series",
+     "ipa": "ˈsɪəriːz",
+     "tag": "六级高频",
+     "main": "系列；一连串",
+     "syn": "sequence"
+    },
+    {
+     "word": "trimming",
+     "ipa": "ˈtrɪmɪŋ",
+     "tag": "",
+     "main": "修整；修剪",
+     "syn": "trimming"
+    },
+    {
+     "word": "firing",
+     "ipa": "ˈfaɪərɪŋ",
+     "tag": "",
+     "main": "烧制；开火",
+     "syn": "firing"
+    },
+    {
+     "word": "souvenir",
+     "ipa": "suːvəˈnɪə",
+     "tag": "",
+     "main": "纪念品",
+     "syn": "keepsake"
+    },
+    {
+     "word": "unwind",
+     "ipa": "ʌnˈwaɪnd",
+     "tag": "六级高频",
+     "main": "放松；解开",
+     "syn": "relax"
+    },
+    {
+     "word": "merchant",
+     "ipa": "ˈmɜːtʃənt",
+     "tag": "",
+     "main": "商人；商家",
+     "syn": "trader"
+    },
+    {
+     "word": "certified",
+     "ipa": "ˈsɜːtɪfaɪd",
+     "tag": "",
+     "main": "获得认证的",
+     "syn": "qualified"
+    },
+    {
+     "word": "revival",
+     "ipa": "rɪˈvaɪvl",
+     "tag": "六级高频",
+     "main": "复兴；复活",
+     "syn": "revival"
+    },
+    {
+     "word": "inheritor",
+     "ipa": "ɪnˈherɪtə",
+     "tag": "超纲词",
+     "main": "继承人；传承人",
+     "syn": "successor"
+    },
+    {
+     "word": "embroidery",
+     "ipa": "ɪmˈbrɔɪdəri",
+     "tag": "超纲词",
+     "main": "刺绣",
+     "syn": "needlework"
+    },
+    {
+     "word": "intangible",
+     "ipa": "ɪnˈtændʒəbl",
+     "tag": "超纲词",
+     "main": "无形的；非物质的",
+     "syn": "intangible"
+    },
+    {
+     "word": "kiln",
+     "ipa": "kɪln",
+     "tag": "超纲词",
+     "main": "窑；砖窑",
+     "syn": "oven"
+    }
+   ]
+  },
+  {
+   "topic": "环境",
+   "title": "COP30: Money for Forests, Silence on Fossil Fuels",
+   "source": "Global Landscapes Forum",
+   "sdate": "2026-11-22",
+   "wc": 495,
+   "en": [
+    "The 30th United Nations climate summit, COP30, ended in the Brazilian city of Belem on 22 November 2026, after two weeks of talks billed as the COP of Implementation. The idea was simple: the world has heard enough promises, and now it wants delivery. Nearly 200 countries adopted the Belem Package, 29 decisions covering finance, adaptation, trade, technology, gender and a just transition for workers. The setting mattered: Belem stands at the gateway to the Amazon rainforest, and the forest was central to the summit from the first day.",
+    "The headline number was money. Countries agreed to mobilise at least 1.3 trillion dollars a year by 2035 for climate action, from public and private sources alike. That is a large step up from the old 100-billion-dollar pledge. Alongside it came a promise on adaptation, preparing for floods, droughts and heat that are already arriving: adaptation finance should triple by 2035, reaching roughly 120 billion dollars a year from the 300 billion agreed for developing countries in 2024. For the poorest nations, long short of money to adapt, this was the clearest win of the summit.",
+    "The forest itself produced the other win. Brazil launched the Tropical Forests Forever Facility, a fund that pays forest-rich countries a share of its returns for every hectare of trees they leave standing. It attracted 5.5 billion dollars in pledges from Norway, Germany, Indonesia, France and Brazil, and Brazil hopes to raise 125 billion dollars in total. A separate voluntary plan to halt deforestation was also offered. For a summit held in the Amazon, paying to keep the trees alive was the most concrete result.",
+    "Yet the summit failed on the question many had come to settle. More than 80 countries backed a roadmap to move away from fossil fuels in energy systems, a goal agreed two years earlier at COP28. They were defeated by a coalition of oil-producing countries, most notably Saudi Arabia, and the final text contained no roadmap and no mention of fossil fuels at all. There was smaller progress on methane, the second-largest contributor to warming after carbon dioxide: seven countries, including Britain, France, Canada, Germany, Norway, Japan and Kazakhstan, promised near-zero methane",
+    "emissions from fossil fuels. Trade also entered the climate text for the first time, with a three-year dialogue on taxes for carbon-heavy goods.",
+    "The verdict on Belem is therefore mixed. Supporters point out that in a year of deep political division, nearly 200 countries reaching any deal at all proves multilateral talks are not dead. Critics reply that a climate summit which cannot name the main cause of warming has fallen short of what the science demands. What is not in dispute is the next test: 122 countries, covering about 70 to 74 percent of global emissions, have submitted new climate plans, and Turkey will host COP31 while Ethiopia hosts COP32. The promises made in Belem will be judged not by applause, but by whether the money arrives and the forests still stand."
+   ],
+   "trans": [
+    "第 30 届联合国气候大会（COP30）于 2026 年 11 月 22日在巴西城市贝伦落幕，经过了为期两周、被标榜为“落实之COP”的谈判。理念很简单：世界已经听够了承诺，现在要的是落实。近 200个国家通过了所谓的《贝伦一揽子协议》，包含 29 项决定，涵盖资金、适应、贸易、技术、性别和工人公正转型",
+    "。会址本身就有意义：贝伦位于亚马孙雨林的门户，森林从第一天起就是本届大会的核心。",
+    "最引人注目的数字是资金。各国同意到 2035 年每年为气候行动筹集至少 1.3万亿美元，来源包括公共和私人资金。这比富裕国家多年后才兑现的旧的 1000 亿美元承诺大幅提高。与此同时还作出了一项关于适应的承诺——即为已经到来的洪水、干旱和高温做准备：适应资金到 2035 年应增至三倍，从2024 年商定的给发展中国家的 3000 亿美元中拿出大约每年 1200亿美元。对长期缺乏适应资金的最贫困国家来说，这是本届大会最明确的胜利。",
+    "森林本身带来了另一项胜利。巴西推出了“热带森林永久基金”，按保留的每一公顷林地向森林资源丰富的国家支付一部分收益。该基金已获得挪威、德国、印度尼西亚、法国和巴西认捐的 55 亿美元，巴西希望最终筹集到1250 亿美元。另有一项自愿参与的停止毁林计划也被提了出来。对一场在亚马孙召开的大会而言，为保住树木而付费，是摆在桌面上最具体的成果。",
+    "然而，大会在许多人前来要解决的问题上失败了。80多个国家支持制定一份路线图，以推动能源系统摆脱化石燃料——这是两年前在 COP28 上商定的目标。但它们被以沙特阿拉伯为首的产油国联盟击败，最终文本中既没有路线图，也完全没有提及化石燃料。在甲烷问题上取得了较小的进展——甲烷是仅次于二氧化碳的第二大变暖因素：包括英国、法国、加拿大、德国、挪威、日本和哈萨克斯坦在内的七个国家承诺实现化石燃料领域甲烷排放接近于零。贸易也首次进入气候文本，将就碳密集型商品征税等措施开展为期三年的对话。",
+    "因此，对贝伦的评价是喜忧参半。支持者指出，在政治严重分裂的一年里，近 200 个国家能达成任何协议，本身就证明了多边谈判没有死亡。批评者则回应，一届不能点明变暖主因的气候大会，没有达到科学的要求。没有争议的是下一场考验：122 个国家（约占全球排放量的 70% 至 74%）现已提交新的气候计划，土耳其将主办COP31，埃塞俄比亚主办COP32。贝伦的承诺将不是由掌声来评判，而是由资金是否到位、森林是否还在来评判。"
+   ],
+   "vocab": [
+    {
+     "word": "summit",
+     "ipa": "ˈsʌmɪt",
+     "tag": "六级高频",
+     "main": "峰会；首脑会议；顶峰",
+     "syn": "conference"
+    },
+    {
+     "word": "bill",
+     "ipa": "bɪl",
+     "tag": "熟词僻义",
+     "main": "标榜；宣传为；账单；法案",
+     "syn": "advertise"
+    },
+    {
+     "word": "implementation",
+     "ipa": "ˌɪmplɪmenˈteɪʃn",
+     "tag": "",
+     "main": "落实；执行",
+     "syn": "execution"
+    },
+    {
+     "word": "adopt",
+     "ipa": "əˈdɒpt",
+     "tag": "六级高频",
+     "main": "通过；采用；收养",
+     "syn": "approve"
+    },
+    {
+     "word": "package",
+     "ipa": "ˈpækɪdʒ",
+     "tag": "熟词僻义",
+     "main": "一揽子协议；包裹",
+     "syn": "package"
+    },
+    {
+     "word": "gateway",
+     "ipa": "ˈɡeɪtweɪ",
+     "tag": "",
+     "main": "门户；通道",
+     "syn": "entrance"
+    },
+    {
+     "word": "mobilise",
+     "ipa": "məˈbɪlaɪz",
+     "tag": "六级高频",
+     "main": "筹集；动员",
+     "syn": "raise"
+    },
+    {
+     "word": "pledge",
+     "ipa": "pledʒ",
+     "tag": "",
+     "main": "承诺；认捐；保证",
+     "syn": "promise"
+    },
+    {
+     "word": "adaptation",
+     "ipa": "ædæpˈteɪʃn",
+     "tag": "六级高频",
+     "main": "适应",
+     "syn": "adjustment"
+    },
+    {
+     "word": "drought",
+     "ipa": "draʊt",
+     "tag": "",
+     "main": "干旱",
+     "syn": "dry spell"
+    },
+    {
+     "word": "facility",
+     "ipa": "fəˈsɪləti",
+     "tag": "",
+     "main": "设施；机构",
+     "syn": "facility"
+    },
+    {
+     "word": "return",
+     "ipa": "rɪˈtɜːn",
+     "tag": "熟词僻义",
+     "main": "收益；回报；返回",
+     "syn": "profit"
+    },
+    {
+     "word": "halt",
+     "ipa": "hɔːlt",
+     "tag": "",
+     "main": "停止；制止",
+     "syn": "stop"
+    },
+    {
+     "word": "coalition",
+     "ipa": "kəʊəˈlɪʃn",
+     "tag": "六级高频",
+     "main": "联盟；联合",
+     "syn": "alliance"
+    },
+    {
+     "word": "fossil fuel",
+     "ipa": "ˈfɒsl ˈfjuːəl",
+     "tag": "",
+     "main": "化石燃料",
+     "syn": "fossil fuel"
+    },
+    {
+     "word": "contributor",
+     "ipa": "kənˈtrɪbjuːtə",
+     "tag": "",
+     "main": "促成因素；贡献者",
+     "syn": "factor"
+    },
+    {
+     "word": "verdict",
+     "ipa": "ˈvɜːdɪkt",
+     "tag": "六级高频",
+     "main": "评价；裁决",
+     "syn": "judgement"
+    },
+    {
+     "word": "applause",
+     "ipa": "əˈplɔːz",
+     "tag": "",
+     "main": "掌声；喝彩",
+     "syn": "applause"
+    },
+    {
+     "word": "hectare",
+     "ipa": "ˈhekteə",
+     "tag": "超纲词",
+     "main": "公顷",
+     "syn": "hectare"
+    },
+    {
+     "word": "deforestation",
+     "ipa": "ˌdiːfɒrɪˈsteɪʃn",
+     "tag": "超纲词",
+     "main": "毁林；砍伐森林",
+     "syn": "clearing"
+    },
+    {
+     "word": "methane",
+     "ipa": "ˈmiːθeɪn",
+     "tag": "超纲词",
+     "main": "甲烷",
+     "syn": "methane"
+    },
+    {
+     "word": "multilateral",
+     "ipa": "ˌmʌltɪˈlætərəl",
+     "tag": "超纲词",
+     "main": "多边的",
+     "syn": "multilateral"
+    }
+   ]
+  },
+  {
+   "topic": "经济",
+   "title": "Gold's Wild Year: Central Banks Buy While Funds Sell",
+   "source": "World Gold Council / Reuters",
+   "sdate": "2026-11-20",
+   "wc": 500,
+   "en": [
+    "Gold has had one of the wildest years in its long history. The metal first crossed 4,000 dollars an ounce in October 2025, then ran to 5,594.82 dollars on 29 January 2026. The rise did not last: a sudden sell-off wiped out over 9 percent in a single session, and by the autumn the price had fallen far from its peak. Yet gold refused to stay down. It set a fresh record of 4,381.21 dollars on 20 October, and was trading near 4,000 dollars in November, at 4,065 dollars on 4 November. For gold holders, 2026 has been a lesson in how fast a market can change its mind.",
+    "The buyers behind the rally are unusual ones. Central banks have been the biggest purchasers of all. The World Gold Council reported net buying of 321 tonnes in the third quarter of 2026, 42 percent more than a year earlier, taking the nine-month total to 675 tonnes. China led, adding 63 tonnes in the third quarter and 25.8 tonnes in October, its 24th straight month of buying. Goldman Sachs raised its year-end price target to 4,900 dollars an ounce in October, and cited the same forces behind the rally.",
+    "Why are central banks buying so much of a metal that pays no interest? For insurance, not profit. Governments are diversifying reserves away from the dollar as deficits and debts rise and geopolitical risks multiply. Gold now makes up about 15 percent of global reserves, up from 10 percent in 2020.",
+    "Unlike a fund manager, a central bank does not sell when the price dips: it holds gold as protection against the worst outcomes, not as a trade. That steady, price-insensitive buying has put a floor under the market, even when other investors were selling.",
+    "The other side of the market tells a different story. In the first week of November, roughly a billion dollars left global gold funds as fast money headed for the exit. The trigger was the rates market: October inflation came in hot, the ten-year Treasury yield moved back above 5 percent, and traders began to price in a December rate rise. Gold pays nothing to hold, so when cash pays 5 percent the metal becomes harder to justify. By 20 November the spot price had fallen to 3,521.38 dollars, down 37 percent from the January peak, a reminder that even a strong rally can unwind fast.",
+    "So gold in late 2026 is two markets in one: paper selling against physical buying. Funds sell when yields rise, while central banks and jewellery buyers keep buying through thick and thin; Indian dealers saw premiums double to 8 dollars over spot as wedding-season buyers treated the fall as a sale. The price is simply where those two forces meet. For ordinary holders, the lesson is not to predict the next peak, but to see which buyer is setting the price, and to remember that a metal that can gain 9 percent in a day can lose it just as fast."
+   ],
+   "trans": [
+    "黄金经历了其漫长历史上最跌宕起伏的一年。这种金属于 2025 年 10 月首次突破每盎司 4000 美元，随后在 2026年 1 月 29 日冲至每盎司 5594.82 美元的历史最高点。涨势没有持续：一轮突然抛售在单个交易日内抹去了 9%以上的涨幅，到秋天价格已远低于峰值。然而黄金拒绝一蹶不振。它在 10 月 20 日创下 4381.21美元的新纪录，11 月仍在 4000 美元附近交易，11 月 4 日报 4065 美元。对黄金持有者来说，2026年都是一堂关于市场变脸有多快的课。",
+    "推动这轮上涨的买家并非往常那些人。各国央行是最大的买家。世界黄金协会报告称，2026年第三季度央行净买入 321 吨，比一年前多 42%，使今年前九个月的总量达到约 675吨。中国领跑，仅第三季度就增持 63 吨，10 月单月又增持 25.8 吨，为连续第 24 个月增持。高盛在 10月把年底金价目标上调至每盎司 4900 美元，理由正是推动这轮上涨的那些力量。",
+    "各国央行为什么要大量买入一种不付利息的金属？为的是保险，而不是利润。各国政府正在把储备从美元转向多元化，因为赤字扩大、债务攀升、地缘政治风险增多。黄金如今约占全球储备的 15%，高于 2020 年的 10%。与基金经理不同，央行在价格下跌时不会卖出，因为它持有黄金是为了防范最坏的结果，而不是为了交易。这种稳定、不计价格的买入给市场托了底，哪怕在其他投资者抛售的那些周里也是如此。",
+    "市场的另一面却讲述着不同的故事。11 月的第一周，约 10亿美元流出了全球黄金基金，快钱纷纷离场。导火索是利率市场：10月通胀数据偏热，美国十年期国债收益率回升至 5% 以上，交易员开始押注 12月加息。持有黄金没有任何收益，所以当现金能拿到 5% 的回报时，这种金属就更难站得住脚。到 11 月 20日，现货金价已跌至 3521.38 美元，比 1 月峰值低 37%，提醒人们即使强劲的涨势也可能迅速逆转。",
+    "所以，2026 年末的黄金实际上是一个市场里的两个市场：纸面抛售对阵实物买入。收益率上升时，交易所交易基金会卖出；而央行和珠宝买家无论顺境逆境都持续买入，印度经销商甚至看到溢价翻倍至高于现货价 8 美元，因为婚庆季的买家把下跌当作打折促销。任何时刻的价格，不过是这两股力量相遇的地方。对普通持有者而言，教训不是预测下一个高点，而是弄清是哪类买家在决定价格，并记住：一天能涨 9%的金属，也能以同样的速度跌回去。"
+   ],
+   "vocab": [
+    {
+     "word": "wild",
+     "ipa": "waɪld",
+     "tag": "",
+     "main": "剧烈的；狂野的",
+     "syn": "turbulent"
+    },
+    {
+     "word": "peak",
+     "ipa": "piːk",
+     "tag": "六级高频",
+     "main": "最高点；顶峰",
+     "syn": "summit"
+    },
+    {
+     "word": "sudden",
+     "ipa": "ˈsʌdn",
+     "tag": "",
+     "main": "突然的",
+     "syn": "abrupt"
+    },
+    {
+     "word": "sell-off",
+     "ipa": "sel ɒf",
+     "tag": "",
+     "main": "抛售",
+     "syn": "selloff"
+    },
+    {
+     "word": "wipe",
+     "ipa": "waɪp",
+     "tag": "",
+     "main": "抹去；擦去；wipe out全部抹去；消灭",
+     "syn": "erase"
+    },
+    {
+     "word": "session",
+     "ipa": "ˈsɛʃən",
+     "tag": "",
+     "main": "交易时段；会议",
+     "syn": "session"
+    },
+    {
+     "word": "refuse",
+     "ipa": "rɪˈfjuːz",
+     "tag": "熟词僻义",
+     "main": "拒绝；垃圾",
+     "syn": "decline"
+    },
+    {
+     "word": "purchaser",
+     "ipa": "ˈpɜːtʃəsə",
+     "tag": "",
+     "main": "购买者；买主",
+     "syn": "buyer"
+    },
+    {
+     "word": "tonne",
+     "ipa": "tʌn",
+     "tag": "",
+     "main": "吨",
+     "syn": "tonne"
+    },
+    {
+     "word": "target",
+     "ipa": "ˈtɑːɡɪt",
+     "tag": "六级高频",
+     "main": "目标",
+     "syn": "goal"
+    },
+    {
+     "word": "cite",
+     "ipa": "saɪt",
+     "tag": "",
+     "main": "引用；援引",
+     "syn": "quote"
+    },
+    {
+     "word": "diversify",
+     "ipa": "ˌdaɪvɜːsɪˈfaɪ",
+     "tag": "六级高频",
+     "main": "使多样化；分散",
+     "syn": "diversify"
+    },
+    {
+     "word": "reserve",
+     "ipa": "rɪˈzɜːv",
+     "tag": "",
+     "main": "储备；保留",
+     "syn": "reserve"
+    },
+    {
+     "word": "deficit",
+     "ipa": "ˈdɛfɪsɪt",
+     "tag": "六级高频",
+     "main": "赤字；亏空",
+     "syn": "shortfall"
+    },
+    {
+     "word": "multiply",
+     "ipa": "ˈmʌltɪplaɪ",
+     "tag": "",
+     "main": "增多；成倍增加",
+     "syn": "increase"
+    },
+    {
+     "word": "insurance",
+     "ipa": "ɪnˈʃʊərəns",
+     "tag": "",
+     "main": "保险；保障",
+     "syn": "protection"
+    },
+    {
+     "word": "steady",
+     "ipa": "ˈsteadi",
+     "tag": "",
+     "main": "稳定的；持续的",
+     "syn": "stable"
+    },
+    {
+     "word": "floor",
+     "ipa": "flɔː",
+     "tag": "熟词僻义",
+     "main": "底部；下限；地板",
+     "syn": "bottom"
+    },
+    {
+     "word": "trigger",
+     "ipa": "ˈtrɪɡə",
+     "tag": "六级高频",
+     "main": "触发；导火索",
+     "syn": "trigger"
+    },
+    {
+     "word": "inflation",
+     "ipa": "ɪnˈfleɪʃn",
+     "tag": "六级高频",
+     "main": "通货膨胀",
+     "syn": "inflation"
+    },
+    {
+     "word": "yield",
+     "ipa": "jiːld",
+     "tag": "熟词僻义",
+     "main": "收益率；出产",
+     "syn": "return"
+    },
+    {
+     "word": "unwind",
+     "ipa": "ʌnˈwaɪnd",
+     "tag": "",
+     "main": "逆转；解除；放松",
+     "syn": "reverse"
+    },
+    {
+     "word": "geopolitical",
+     "ipa": "ˌdʒiːəʊpəˈlɪtɪkl",
+     "tag": "超纲词",
+     "main": "地缘政治的",
+     "syn": "geopolitical"
+    },
+    {
+     "word": "premium",
+     "ipa": "ˈpriːmiəm",
+     "tag": "超纲词",
+     "main": "溢价；保险费",
+     "syn": "premium"
+    }
+   ]
+  },
+  {
+   "topic": "职场",
+   "title": "The Four-Day Week: Less Time, Same Output?",
+   "source": "Nature Human Behaviour",
+   "sdate": "2025-07-21",
+   "wc": 1090,
+   "en": [
+    "For most of the last century, the working week has barely changed: five days on, two days off, with the weekend treated as the reward for the rest. A growing movement now asks whether that pattern still makes sense. Its proposal is simple and radical at once: pay people 100 percent of their salary, for 80 percent of their time, in exchange for 100 percent of their output. It is called the 100-80-100 model, and the evidence for it has just become much stronger.",
+    "The strongest evidence comes from a study published in Nature Human Behaviour on 21 July 2025. Researchers from Boston College and University College Dublin followed 2,896 employees in 141",
+    "organisations across six countries, the United States, Canada, the United Kingdom, Ireland, Australia and New Zealand. The trials ran in six groups between February 2022 and June 2024, and the results were compared with 12 control companies where working hours did not change. This was not a survey of opinions. It was a controlled experiment, with real companies, real deadlines and real pay.",
+    "The first thing the study measured was time itself. Across the trial companies, the average working week fell from 39.21 hours to 34.01 hours, and the most common week fell from 40 hours to 32. In the control companies, hours barely moved, from 38.88 to 39.16. In other words, the four-day week was real: people genuinely worked less, rather than cramming the same hours into fewer days. That distinction matters, because working 40 hours in four ten-hour days is a different arrangement entirely, and its effects on tiredness and childcare are mixed.",
+    "The second finding was about how people felt. Burnout, measured on a scale from one to five, fell from 2.83 to 2.38. Job satisfaction rose from 7.07 to 7.59 out of ten. Mental health improved from 2.93 to 3.32, and physical health from 3.01 to 3.29, both on a five-point scale. In the control companies, none of these measures moved: burnout even started to creep up slightly, from 2.90 to 2.94, and satisfaction slipped from 6.66 to 6.47. The gaps between the two groups were statistically significant on all four measures.",
+    "The most useful finding, however, was not the average but the dose. Workers who cut eight hours or more from their week saw their burnout score improve by 0.271 points. Those who cut five to seven hours improved by 0.203, and those who cut only one to four hours improved by 0.098. The biggest cut brought almost three times the benefit of the smallest. At company level there was no such gradient, which suggests that what matters is not the policy on paper, but whether each person's actual hours really fall.",
+    "A year later, the gains had largely held. A follow-up survey found that hours were still lower, 33.91 a week against 38.97 at the start, and the improvements in burnout and health were still there. Only job satisfaction showed signs of drifting back, while remaining above where it had started. That durability matters, because critics of shorter weeks often predict that the excitement will fade and old habits will return. On this evidence, the new pattern stuck.",
+    "Why does working less make people feel better and, in many cases, produce as much? Part of the answer is that a shorter week forces a company to cut low-value work. Meetings get shorter or disappear, email chains are trimmed, and people plan their four days more carefully because a fifth day is no longer there to absorb delay. Rest also does real work: a three-day weekend gives the body and mind time to recover, and workers return on Monday with more focus than those who spent Sunday dreading the week ahead. The trial gave employees 52 extra days of free time a year, and that time, spent with family, on exercise or simply on sleep, showed up in the health scores.",
+    "But the study is equally honest about who did not benefit. About one in four trial employees saw their hours stay the same or even rise. Women, non-white employees and parents were less likely to have their hours cut, often because their workload was never redesigned: the same tasks were simply expected in fewer days. For those workers, a four-day week on paper can feel like a pay cut in time, with the same pressure packed into a shorter week. The lesson is that cutting hours without redesigning work is a promise the timetable alone cannot keep.",
+    "The limits of the model show up most clearly outside office work. In the British pilot coordinated by researchers at Cambridge, Boston College and the organisation Autonomy, knowledge-based firms thrived: revenue held or rose, staff turnover fell, sick days dropped, and most companies kept the shorter week after the trial ended. But in shift-based and coverage-dependent work, hospitals, factories, customer support lines, the same schedule often failed. Such jobs cannot be compressed without hiring more people, and several pilots stalled for exactly that reason. The honest failures were concentrated where the work is tied to the clock, not to a task that can be finished early.",
+    "There is also a selection effect that any fair reading must admit. The companies that volunteered for these trials were already curious about shorter weeks, and their managers were motivated to make them work. That does not make the results false, but it does mean they describe what happens when willing firms try the model properly, not what would happen if every employer were forced to adopt it tomorrow. The largest trials, with thousands of workers and control groups, make the findings hard to dismiss, yet they still describe a particular kind of workplace.",
+    "So where does this leave the four-day week? Neither as a utopia nor as a fad, but as a bundle of management reforms that some jobs can run and others cannot. The useful question for any workplace is not whether shorter weeks work in general, but whether its own work has been designed well enough to try: can meetings be cut, can deadlines be planned across four days, and will the people whose hours fall actually be given less to do? For students of English, there is a second lesson in the study itself: a good experiment needs a control group, a measure of dose, and a follow-up a year later. Without those three, even the most exciting result is only a story. With them, a shorter week becomes something rarer: a claim that has been tested, and has so far survived the test."
+   ],
+   "trans": [
+    "在过去一个世纪的大部分时间里，工作周几乎没有变过：工作五天、休息两天，周末被视为其余日子的奖赏。如今，一场不断壮大的运动正在追问：这种模式是否仍然合理。它的提议既简单又激进：付给员工 100%的薪水，只让他们工作 80% 的时间，但要求保持 100%的产出。这被称为“100-80-100”模式，而支持它的证据刚刚变得有力得多。",
+    "最有力的证据来自 2025 年 7 月 21 日发表在《自然·人类行为》上的一项研究。波士顿学院和都柏林大学学院的研究人员追踪了分布在美国、加拿大、英国、爱尔兰、澳大利亚和新西兰六个国家的 141 个组织的 2896名员工。试验分六批在 2022 年 2 月至 2024 年 6 月期间进行，结果与 12 家工时没有变化的对照公司进行了比较。这不是一项意见调查，而是一场对照实验，涉及真实的公司、真实的截止日期和真实的薪水。",
+    "这项研究首先测量的是时间本身。在试验公司，平均每周工时从 39.21 小时降至 34.01 小时，最常见的周工时从40 小时降至 32 小时。而在对照公司，工时几乎没有变化，从 38.88 小时变为 39.16 小时。换句话说，四天工作制是真实的：人们确实少工作了，而不是把同样的时间挤进更少的天数里。这种区分很重要，因为用四个十小时工作日来完成 40 小时是完全不同的安排，它对疲劳和育儿的影响好坏参半。",
+    "第二个发现关乎人们的感受。按 1 到 5 分衡量的职业倦怠从 2.83 降至 2.38；工作满意度从 7.07 分升至 7.59分（满分 10 分）；心理健康从 2.93 升至 3.32，身体健康从 3.01 升至 3.29（均为 5分制）。在对照公司，这些指标都没有变化：倦怠甚至略有上升，从 2.90 升至 2.94，满意度从 6.66 滑落至6.47。两组之间在全部四项指标上的差距都具有统计显著性。",
+    "然而，最有用的发现不是平均值，而是“剂量”。每周减少 8 小时或以上的员工，倦怠分数改善了 0.271分；减少 5 到 7 小时的改善了 0.203 分；只减少 1 到 4 小时的改善了 0.098分。削减幅度最大的组获得的收益几乎是最小组的 3倍。在公司层面则没有这种梯度，这说明重要的不是纸面上的政策，而是每个人的实际工时是否真的下降了。",
+    "一年后，这些收益大体上保持了下来。后续调查发现，工时仍然较低——每周 33.91 小时，而试验开始时为 38.97小时；倦怠和健康的改善也还在。只有工作满意度出现了回落的迹象，但仍高于起点。这种持久性很重要，因为批评者常常预言，短工时的新鲜感会消退、旧习惯会卷土重来。就这份证据来看，新的模式坚持住了。",
+    "为什么少工作反而让人感觉更好，而且在许多情况下产出不减？部分答案在于，更短的一周迫使公司砍掉低价值的工作。会议变短或取消了，邮件往来精简了，人们也更认真地规划四天的工作，因为不再有第五天来消化拖延。休息本身也在起作用：三天周末让身心有时间恢复，员工周一回来时比那些周日就开始为下一周发愁的人更专注。试验每年给员工多出 52 天自由时间，这些时间花在家人、运动或单纯的睡眠上，最终体现在了健康分数里。",
+    "但这项研究同样诚实地指出了哪些人没有受益。大约四分之一的试验员工工时没有变化，甚至有所增加。女性、非白人员工和有孩子的父母更不容易真正减少工时，常常是因为他们的工作量从未重新设计：同样的任务只是被要求在更少的天数里完成。对这些员工来说，纸面上的四天工作制可能感觉像是时间上的减薪，同样的压力被塞进了更短的一周。教训是：不重新设计工作就削减工时，是光靠时间表无法兑现的承诺。",
+    "这种模式的局限在办公室工作之外表现得最为明显。在由剑桥大学、波士顿学院和 Autonomy 组织协调的英国试点中，知识型公司表现优异：收入持平或上升，员工流失率下降，病假减少，大多数公司在试验结束后保留了短工时。但在轮班制和需要全时覆盖的工作中——医院、工厂、客服热线——同样的安排常常失败。这类工作不增加人手就无法压缩，几项试点正是因此停滞。诚实的失败集中在工作与时钟绑定的地方，而不是那种可以提前完成任务的工作。",
+    "还有一个选择效应，任何公正的解读都必须承认。主动报名参加这些试验的公司本来就对短工时感兴趣，它们的管理者也有动力让试验成功。这并不意味着结果是假的，但确实意味着，结果描述的是有意愿的公司认真尝试这种模式时会发生什么，而不是明天强制所有雇主采用时会发生什么。规模最大的试验涉及数千名员工和对照组，使这些发现难以被驳倒，但它们描述的仍然是特定类型的工作场所。",
+    "那么，四天工作制到底处于什么位置？它既不是乌托邦，也不是一时风尚，而是一套管理改革——有些工作能推行，有些则不能。对任何工作场所而言，有用的问题不是短工时总体上是否有效，而是自身的工作是否经过了足够好的设计来尝试：会议能否砍掉？截止日期能否按四天来规划？工时减少的人是否真的被安排了更少的工作？对英语学习者来说，这项研究本身还有第二课：一个好的实验需要对照组、剂量测量和一年后的随访。没有这三样，即使最令人兴奋的结果也只是一个故事。有了它们，短工时才成为更难得的东西：一项经过检验的主张，并且迄今为止经受住了检验。"
+   ],
+   "vocab": [
+    {
+     "word": "pattern",
+     "ipa": "ˈpætən",
+     "tag": "六级高频",
+     "main": "模式；图案",
+     "syn": "model"
+    },
+    {
+     "word": "radical",
+     "ipa": "ˈrædɪkl",
+     "tag": "",
+     "main": "激进的；根本的",
+     "syn": "radical"
+    },
+    {
+     "word": "output",
+     "ipa": "ˈaʊtpʊt",
+     "tag": "",
+     "main": "产出；产量",
+     "syn": "production"
+    },
+    {
+     "word": "control",
+     "ipa": "kənˈtrəʊl",
+     "tag": "",
+     "main": "对照组；控制",
+     "syn": "control"
+    },
+    {
+     "word": "cramming",
+     "ipa": "ˈkræmɪŋ",
+     "tag": "",
+     "main": "塞满；死记硬背",
+     "syn": "cramming"
+    },
+    {
+     "word": "arrangement",
+     "ipa": "əˈreɪndʒmənt",
+     "tag": "",
+     "main": "安排；布置",
+     "syn": "arrangement"
+    },
+    {
+     "word": "burnout",
+     "ipa": "ˈbɜːnaʊt",
+     "tag": "六级高频",
+     "main": "职业倦怠",
+     "syn": "exhaustion"
+    },
+    {
+     "word": "satisfaction",
+     "ipa": "ˌsætɪsˈfækʃn",
+     "tag": "",
+     "main": "满意；满足",
+     "syn": "contentment"
+    },
+    {
+     "word": "creep",
+     "ipa": "krɪp",
+     "tag": "",
+     "main": "悄悄移动；蔓延",
+     "syn": "creep"
+    },
+    {
+     "word": "dose",
+     "ipa": "dəʊs",
+     "tag": "",
+     "main": "剂量；用量",
+     "syn": "dose"
+    },
+    {
+     "word": "drift",
+     "ipa": "drɪft",
+     "tag": "",
+     "main": "漂移；回落",
+     "syn": "drift"
+    },
+    {
+     "word": "trim",
+     "ipa": "trɪm",
+     "tag": "六级高频",
+     "main": "修剪；削减",
+     "syn": "cut"
+    },
+    {
+     "word": "dread",
+     "ipa": "dred",
+     "tag": "",
+     "main": "害怕；畏惧",
+     "syn": "dread"
+    },
+    {
+     "word": "workload",
+     "ipa": "ˈwɜːkləʊd",
+     "tag": "六级高频",
+     "main": "工作量",
+     "syn": "workload"
+    },
+    {
+     "word": "thrive",
+     "ipa": "θraɪv",
+     "tag": "六级高频",
+     "main": "兴旺；蓬勃发展",
+     "syn": "flourish"
+    },
+    {
+     "word": "turnover",
+     "ipa": "ˈtɜːnəʊvə",
+     "tag": "",
+     "main": "人员流动；流失率",
+     "syn": "turnover"
+    },
+    {
+     "word": "selection",
+     "ipa": "sɪˈlekʃn",
+     "tag": "",
+     "main": "选择；挑选",
+     "syn": "selection"
+    },
+    {
+     "word": "volunteer",
+     "ipa": "vɒlənˈtɪə",
+     "tag": "六级高频",
+     "main": "自愿参加；志愿者",
+     "syn": "volunteer"
+    },
+    {
+     "word": "statistically",
+     "ipa": "stəˈtɪstɪkli",
+     "tag": "超纲词",
+     "main": "统计上地",
+     "syn": "statistically"
+    },
+    {
+     "word": "gradient",
+     "ipa": "ˈɡreɪdiənt",
+     "tag": "超纲词",
+     "main": "梯度；坡度",
+     "syn": "gradient"
+    },
+    {
+     "word": "durability",
+     "ipa": "ˌdjʊərəˈbɪləti",
+     "tag": "超纲词",
+     "main": "持久性；耐久性",
+     "syn": "durability"
+    },
+    {
+     "word": "utopia",
+     "ipa": "juːˈtəʊpiə",
+     "tag": "超纲词",
+     "main": "乌托邦；理想国",
+     "syn": "utopia"
+    }
+   ]
+  }
+ ]
+}

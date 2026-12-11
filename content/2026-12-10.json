@@ -1,0 +1,1100 @@
+{
+ "date": "2026-12-10",
+ "n": 6,
+ "total_vocab": 132,
+ "pages": 14,
+ "pdf": "2026-12-10.pdf",
+ "trial": false,
+ "articles": [
+  {
+   "topic": "科技",
+   "title": "AI Forecasts Are Now Beating the Supercomputers",
+   "source": "Hugging Face / VIDRAFT",
+   "sdate": "2026-11-13",
+   "wc": 415,
+   "en": [
+    "For decades, weather forecasting has depended on giant supercomputers. Physicists feed the laws of the atmosphere into these machines, which solve millions of equations to predict how the weather will change. The method works, but it is slow and enormously expensive: a single fifteen-day forecast can occupy part of a supercomputer for the better part of an hour.",
+    "In the last three years, a rival has appeared. Artificial intelligence models, trained on decades of past weather data, learn patterns instead of solving equations. They can produce a forecast in minutes, using a tiny fraction of the computing power. Until recently, most experts doubted whether they could match the accuracy of the physics models. New evidence suggests they now can — and in some cases, they do better.",
+    "The evidence comes from a public scoreboard, the Global Weather Model Leaderboard, which checks the world's leading forecast models against what actually happened, every day, in 24 cities on six continents. The board compares eight models, including the European Centre's physics model IFS and its AI model AIFS, and the American GFS and its AI version AIGFS.",
+    "The results for 2026 are striking. An AI system from South Korea called Darwin-Prediction-Weather has the lowest error in all 28 categories tested: four weather elements — daily maximum and minimum temperature, wind speed and rainfall — at seven lead times, from one to seven days. Its seven-day forecast for maximum temperature misses by 2.08 degrees Celsius on average, 14 percent less than the European AI model AIFS, the next most accurate system. Remarkably, Darwin's seven-day forecast is more accurate than the six-day forecast of AIFS, and more accurate than the five-day forecast of the physics model.",
+    "The pattern holds across the board. At every lead time, the European AI model beats the European physics model, and the American AI model beats the American physics model. In other words, the machines that learn from the past are now outperforming the machines that calculate the future from first principles.",
+    "Forecasters urge caution all the same. Every operational AI forecast still begins with an analysis produced by a physics model, and the scores are measured against a reconstruction of past weather that the AI models themselves learned from, which may flatter them. The Korean system's results are also reported by its own developers and still await independent checking. Even so, the direction of travel is clear: the forecast of the future may soon be written by machines that learned it from the past."
+   ],
+   "trans": [
+    "几十年来，天气预报一直依赖巨型超级计算机。物理学家把大气运动规律输入这些机器，由它们求解数百万个方程来预测天气变化。这个方法管用，但速度慢、成本极高：一次十五天的预报就可能占用超级计算机一部分算力近一个小时。",
+    "近三年来，出现了一个竞争对手。人工智能模型通过学习几十年的历史天气数据来掌握规律，而不是求解方程。它们只需几分钟就能做出预报，所用算力只是零头。直到最近，大多数专家还怀疑它们能否达到物理模型的准确度。新证据表明，如今它们已经能做到——在某些方面甚至做得更好。",
+    "证据来自一个公开排行榜——全球天气模型排行榜，它每天对照真实天气，检验世界主要预报模型在六大洲24个城市的表现。排行榜比较了八个模型，包括欧洲中心的物理模型IFS及其人工智能模型AIFS，以及美国的GFS及其人工智能版本AIGFS。",
+    "2026年的结果令人瞩目。来自韩国、名为Darwin-Prediction-Weather的人工智能系统在全部28个测试类别中误差最低：四个天气要素——日最高气温、日最低气温、风速和降雨量——各七个预报时效，从一天到七天。它对七天后最高气温的预报平均误差为2.08摄氏度，比排名第二的欧洲人工智能模型AIFS低14%。值得注意的是，Darwin的七天预报比AIFS的六天预报更准，也比物理模型的五天预报更准。",
+    "这一规律普遍适用。在每一个预报时效上，欧洲人工智能模型都胜过欧洲物理模型，美国人工智能模型也胜过美国物理模型。换句话说，从过去中学习的机器，如今正在胜过用第一性原理计算未来的机器。",
+    "不过预报员们仍呼吁谨慎。每一次实际运行的人工智能预报，起点仍然是物理模型给出的分析结果，而且评分对照的是历史天气的重建数据——人工智能模型本身就是从这些数据里学出来的，这可能让成绩显得更好。韩国这套系统的结果也是由其开发者自行报告的，尚待独立验证。即便如此，方向已经很清楚：未来的天气预报，或许很快将由从过去中学习而来的机器来书写。"
+   ],
+   "vocab": [
+    {
+     "word": "forecast",
+     "ipa": "ˈfɔːkɑːst",
+     "tag": "六级高频",
+     "main": "预报；预测；预示；预言",
+     "syn": "prediction"
+    },
+    {
+     "word": "equation",
+     "ipa": "ɪˈkweɪʒn",
+     "tag": "六级高频",
+     "main": "方程式；等式",
+     "syn": "formula"
+    },
+    {
+     "word": "rival",
+     "ipa": "ˈraɪvl",
+     "tag": "六级高频",
+     "main": "对手；竞争者；与……匹敌",
+     "syn": "competitor"
+    },
+    {
+     "word": "pattern",
+     "ipa": "ˈpætn",
+     "tag": "六级高频",
+     "main": "模式；规律；图案；样式",
+     "syn": "model"
+    },
+    {
+     "word": "accurate",
+     "ipa": "ˈækjərət",
+     "tag": "六级高频",
+     "main": "准确的；精确的",
+     "syn": "precise"
+    },
+    {
+     "word": "evidence",
+     "ipa": "ˈevɪdəns",
+     "tag": "六级高频",
+     "main": "证据；证明",
+     "syn": "proof"
+    },
+    {
+     "word": "measure",
+     "ipa": "ˈmeʒə",
+     "tag": "六级高频",
+     "main": "衡量；测量；措施；办法",
+     "syn": "gauge"
+    },
+    {
+     "word": "element",
+     "ipa": "ˈelɪmənt",
+     "tag": "六级高频",
+     "main": "因素；要素；元素；成分",
+     "syn": "factor"
+    },
+    {
+     "word": "test",
+     "ipa": "test",
+     "tag": "六级高频",
+     "main": "测试；检验；试验；考验",
+     "syn": "trial"
+    },
+    {
+     "word": "remarkably",
+     "ipa": "rɪˈmɑːkəbli",
+     "tag": "",
+     "main": "显著地；引人注目地",
+     "syn": "notably"
+    },
+    {
+     "word": "outperform",
+     "ipa": "ˌaʊtpəˈfɔːm",
+     "tag": "",
+     "main": "胜过；优于",
+     "syn": "beat"
+    },
+    {
+     "word": "principle",
+     "ipa": "ˈprɪnsəpl",
+     "tag": "六级高频",
+     "main": "原理；原则",
+     "syn": "rule"
+    },
+    {
+     "word": "caution",
+     "ipa": "ˈkɔːʃn",
+     "tag": "六级高频",
+     "main": "谨慎；小心；警告；告诫",
+     "syn": "care"
+    },
+    {
+     "word": "reconstruction",
+     "ipa": "ˌriːkənˈstrʌkʃn",
+     "tag": "",
+     "main": "重建；复原的数据",
+     "syn": "rebuilding"
+    },
+    {
+     "word": "flatter",
+     "ipa": "ˈflætə",
+     "tag": "熟词僻义",
+     "main": "使显得更好；过誉；奉承；拍马屁",
+     "syn": "overpraise"
+    },
+    {
+     "word": "independent",
+     "ipa": "ˌɪndɪˈpendənt",
+     "tag": "六级高频",
+     "main": "独立的；自主的",
+     "syn": "autonomous"
+    },
+    {
+     "word": "direction",
+     "ipa": "dɪˈrekʃn",
+     "tag": "六级高频",
+     "main": "方向；趋势；指导；说明",
+     "syn": "course"
+    },
+    {
+     "word": "enormous",
+     "ipa": "ɪˈnɔːməs",
+     "tag": "六级高频",
+     "main": "巨大的；庞大的",
+     "syn": "huge"
+    },
+    {
+     "word": "fraction",
+     "ipa": "ˈfrækʃn",
+     "tag": "六级高频",
+     "main": "一小部分；分数；小部分",
+     "syn": "part"
+    },
+    {
+     "word": "occupy",
+     "ipa": "ˈɒkjupaɪ",
+     "tag": "六级高频",
+     "main": "占据；占用；占领",
+     "syn": "take up"
+    },
+    {
+     "word": "supercomputer",
+     "ipa": "ˈsuːpəkəmpjuːtə",
+     "tag": "超纲词",
+     "main": "超级计算机",
+     "syn": "powerful computer"
+    },
+    {
+     "word": "leaderboard",
+     "ipa": "ˈliːdəbɔːd",
+     "tag": "超纲词",
+     "main": "排行榜",
+     "syn": "ranking board"
+    }
+   ]
+  },
+  {
+   "topic": "环境",
+   "title": "Solar Becomes Europe's Biggest Source of Power",
+   "source": "Ember",
+   "sdate": "2026-07-14",
+   "wc": 419,
+   "en": [
+    "In June 2026, the sun did something no one in Europe's energy industry had seen before. For the first time in history, solar panels supplied a full quarter of the European Union's electricity in a single month — a record 52 terawatt-hours, enough to make solar the bloc's single largest source of power.",
+    "The numbers, published by the energy think tank Ember, show solar ahead of nuclear at 21 percent, gas at 15 percent, wind at 14 percent and hydro at 12 percent. Coal, long the backbone of European industry, trailed far behind at just 8 percent. It was only the third month ever in which solar topped the mix, after June 2025 and May 2026 — but this time it broke the previous record of 47 terawatt-hours set only a month earlier.",
+    "The change has been remarkably fast. In June 2021, solar supplied just 10 percent of EU electricity, generating 21 terawatt-hours. Five years later, that figure has more than doubled. Solar generation has grown by more than a fifth every year between 2021 and 2025, making it the fastest-growing power source in the bloc. In 2025, wind and solar together overtook fossil fuels for the first time, supplying 30 percent of EU electricity against 29 percent from coal and gas combined.",
+    "The shift is visible in individual countries too. In Spain, solar supplied more than a third of all power in June, for the first time ever. In Germany, Europe's largest economy, the share reached 36 percent. Even Poland, still one of the EU's biggest coal users, generated nearly a quarter of its electricity from the sun, after adding more than 20 gigawatts of solar capacity since 2020. Across the bloc, 18 countries set new monthly records for solar's share of power in 2026.",
+    "\"Solar's rise has been truly stratospheric, beating prediction after prediction,\" said Chris Rosslowe, a senior analyst at Ember. Solar panels are cheap, quick to install and popular with households and businesses alike — and in a continent keen to cut its dependence on imported gas, they offer power produced at home.",
+    "Challenges remain. Solar panels produce nothing at night, and Europe still needs better batteries and stronger grids to store the midday surplus for the evening peak. But the direction is hard to dispute. In five years, solar has gone from a small player to the largest source of power in the world's biggest single market — and analysts expect its share of annual generation to reach 20 to 22 percent by 2028."
+   ],
+   "trans": [
+    "2026年6月，太阳做了一件欧洲能源界前所未见的事。历史上第一次，太阳能电池板在一个月里供应了欧盟全部电力的整整四分之一——创纪录的52太瓦时，足以让太阳能成为欧盟单一最大的电力来源。",
+    "能源智库Ember公布的数据显示，太阳能领先于核电（21%）、天然气（15%）、风电（14%）和水电（12%）。长期作为欧洲工业支柱的煤炭远远落在后面，仅占8%。这是太阳能有史以来第三次登顶电力结构，前两次是2025年6月和2026年5月——但这一次，它打破了仅一个月前创下的47太瓦时的纪录。",
+    "这一变化快得惊人。2021年6月，太阳能仅占欧盟电力的10%，发电量为21太瓦时。五年后，这个数字翻了一番还多。2021至2025年间，太阳能发电量每年增长超过五分之一，成为欧盟增长最快的电力来源。2025年，风电和太阳能合计首次超过化石燃料，占欧盟电力的30%，而煤炭和天然气合计为29%。",
+    "这一转变在各国也清晰可见。西班牙的太阳能6月份供应了全国三分之一以上的电力，是有史以来第一次。在欧洲最大经济体德国，这一比例达到了36%。就连仍是欧盟最大煤炭用户之一的波兰，也有近四分之一的电力来自太阳能——自2020年以来波兰新增太阳能装机超过20吉瓦。2026年，欧盟共有18个国家创下了太阳能占比的月度新纪录。",
+    "“太阳能的崛起确实势如破竹，一次又一次超出预测。”Ember高级分析师克里斯·罗斯洛说。太阳能电池板便宜、安装快，深受家庭和企业的欢迎——而在一个急于减少对进口天然气依赖的大洲，太阳能提供的是本土生产的电力。",
+    "挑战依然存在。太阳能电池板夜里不发电，欧洲仍需更好的电池和更强的电网，把中午的富余电力储存起来供傍晚高峰使用。但大方向毋庸置疑。五年时间里，太阳能从一个小角色变成了世界最大单一市场里最大的电力来源——分析师预计，到2028年，其年发电量占比将达到20%至22%。"
+   ],
+   "vocab": [
+    {
+     "word": "supply",
+     "ipa": "səˈplaɪ",
+     "tag": "六级高频",
+     "main": "供应；供给；供给量",
+     "syn": "provide"
+    },
+    {
+     "word": "record",
+     "ipa": "ˈrekɔːd",
+     "tag": "熟词僻义",
+     "main": "创纪录的；记录；记载",
+     "syn": "unprecedented"
+    },
+    {
+     "word": "generate",
+     "ipa": "ˈdʒenəreɪt",
+     "tag": "六级高频",
+     "main": "产生；发电",
+     "syn": "produce"
+    },
+    {
+     "word": "ahead",
+     "ipa": "əˈhed",
+     "tag": "",
+     "main": "在前面；领先；提前；向前",
+     "syn": "in front"
+    },
+    {
+     "word": "backbone",
+     "ipa": "ˈbækˌbəʊn",
+     "tag": "",
+     "main": "支柱；骨干；脊梁；脊柱",
+     "syn": "pillar"
+    },
+    {
+     "word": "trail",
+     "ipa": "treɪl",
+     "tag": "熟词僻义",
+     "main": "落后于；小径；拖",
+     "syn": "lag behind"
+    },
+    {
+     "word": "mix",
+     "ipa": "mɪks",
+     "tag": "",
+     "main": "组合；结构；混合；混合物",
+     "syn": "combination"
+    },
+    {
+     "word": "previous",
+     "ipa": "ˈpriːviəs",
+     "tag": "六级高频",
+     "main": "先前的；以前的",
+     "syn": "earlier"
+    },
+    {
+     "word": "quarter",
+     "ipa": "ˈkwɔːtə",
+     "tag": "",
+     "main": "四分之一；季度；一刻钟",
+     "syn": "fourth"
+    },
+    {
+     "word": "install",
+     "ipa": "ɪnˈstɔːl",
+     "tag": "六级高频",
+     "main": "安装；安顿；任命",
+     "syn": "set up"
+    },
+    {
+     "word": "dependence",
+     "ipa": "dɪˈpendəns",
+     "tag": "六级高频",
+     "main": "依赖；依靠",
+     "syn": "reliance"
+    },
+    {
+     "word": "imported",
+     "ipa": "ɪmˈpɔːtɪd",
+     "tag": "",
+     "main": "进口的",
+     "syn": "foreign"
+    },
+    {
+     "word": "challenge",
+     "ipa": "ˈtʃælɪndʒ",
+     "tag": "六级高频",
+     "main": "挑战；难题；质疑；挑战（某人）",
+     "syn": "difficulty"
+    },
+    {
+     "word": "store",
+     "ipa": "stɔː",
+     "tag": "六级高频",
+     "main": "储存；贮存；商店；贮藏物",
+     "syn": "keep"
+    },
+    {
+     "word": "surplus",
+     "ipa": "ˈsɜːpləs",
+     "tag": "六级高频",
+     "main": "过剩；剩余；过剩的；多余的",
+     "syn": "excess"
+    },
+    {
+     "word": "peak",
+     "ipa": "piːk",
+     "tag": "六级高频",
+     "main": "高峰；顶峰；山峰；达到顶峰",
+     "syn": "top"
+    },
+    {
+     "word": "expect",
+     "ipa": "ɪkˈspekt",
+     "tag": "六级高频",
+     "main": "预期；期望",
+     "syn": "anticipate"
+    },
+    {
+     "word": "capacity",
+     "ipa": "kəˈpæsəti",
+     "tag": "六级高频",
+     "main": "容量；产能；能力；容积",
+     "syn": "ability"
+    },
+    {
+     "word": "reach",
+     "ipa": "riːtʃ",
+     "tag": "六级高频",
+     "main": "达到；到达；范围；伸手",
+     "syn": "attain"
+    },
+    {
+     "word": "produce",
+     "ipa": "prəˈdjuːs",
+     "tag": "六级高频",
+     "main": "生产；制造；农产品；产品",
+     "syn": "make"
+    },
+    {
+     "word": "terawatt",
+     "ipa": "ˈterəwɒt",
+     "tag": "超纲词",
+     "main": "太瓦（万亿瓦）",
+     "syn": "trillion watts"
+    },
+    {
+     "word": "stratospheric",
+     "ipa": "ˌstrætəˈsferɪk",
+     "tag": "超纲词",
+     "main": "极高的；惊人的；平流层的",
+     "syn": "sky-high"
+    }
+   ]
+  },
+  {
+   "topic": "教育",
+   "title": "Why Are Boys Falling Behind at School?",
+   "source": "PNAS Nexus",
+   "sdate": "2026-10-13",
+   "wc": 466,
+   "en": [
+    "In classrooms around the world, a quiet reversal has taken place. Girls now outperform boys on most measures of school success: they earn higher grades, read better, drop out less often and go on to university in larger numbers. The pattern is so widespread that researchers have begun to call it the \"boys' crisis\" in education. A large new study suggests the roots of the problem may lie less in ability than in attitude.",
+    "The study, published in the journal PNAS Nexus in October 2026, drew on data from 750,000 fifteen-year-olds in 61 countries. It found that boys consistently report less positive attitudes towards",
+    "school and academic effort than girls — in nearly every country studied, regardless of family income, family structure or whether they had repeated a grade. The gaps were largest in the most developed societies.",
+    "Attitudes matter because they show up in results. At the individual level, students who believed trying hard was important scored higher, above all in reading. At the national level, countries with wider attitude gaps had more boys among their lowest performers and fewer boys entering higher education, particularly in the arts and humanities, though not in science and engineering.",
+    "The pattern is clearest in the United States. Girls outnumber boys by about two to one in the top tenth of high school grade-point averages, while boys make up 67 percent of the bottom tenth, according to a January 2025 brief from the American Institute for Boys and Men. On the national NAEP test in 2024, fourth-grade girls averaged 219 points in reading against 211 for boys; by twelfth grade, the gap was 288 to 277. In California, 60.2 percent of girls in the class of 2026 finished high school ready for the state's public universities, against 49.6 percent of boys, and boys made up 58 percent of dropouts.",
+    "Experts disagree sharply about why. Some point to teaching methods that reward sitting still and neat handwriting, to the pull of video games and phones, and to the fact that boys mature later than girls. Others argue the deeper cause is cultural: the expectations parents hold, the belief that effort is \"uncool\" for boys, and stereotypes about who is supposed to be good at school. The study's authors note that the gaps track closely with gender stereotypes and with parental support.",
+    "One point on which researchers agree is that the gap is growing not because girls are doing better, but because boys are doing worse. Girls' scores have barely moved; boys' have fallen. Finding ways to re-engage boys — through reading material they care about, male role models and earlier help for those who struggle — has become one of the most urgent tasks in education. The cost of failure is measured not in test scores but in lost opportunity."
+   ],
+   "trans": [
+    "在世界各地的课堂上，一场悄然的逆转已经发生。在衡量学业成功的大多数指标上，女生如今都胜过男生：她们成绩更高、阅读更好、辍学更少、升入大学的人数更多。这种现象如此普遍，研究人员开始称之为教育中的“男孩危机”。一项大型新研究表明，问题的根源可能与其说是能力，不如说是态度。",
+    "这项研究于2026年10月发表在《PNAS Nexus》期刊上，基于61个国家75万名15岁青少年的数据。研究发现，在几乎所有被调查的国家，无论家庭收入、家庭结构如何，也无论是否留过级，男生对学校和学习努力的态度始终不如女生积极。差距在最发达的社会里最大。",
+    "态度之所以重要，是因为它会体现在成绩上。就个人而言，认为努力很重要的学生分数更高，尤其是在阅读方面。就国家而言，态度差距越大的国家，男生在低分群体中所占比例越高，进入高等教育的人数越少，特别是在人文艺术领域——但在理工科领域并非如此。",
+    "这种现象在美国最为明显。根据美国男孩与男性研究所2025年1月的一份简报，在高中平均绩点最高的前十分之一学生中，女生人数约为男生的两倍；而在最低的十分之一中，男生占67%。在2024年全美教育进展评估测试中，四年级女生阅读平均219分，男生211分；到十二年级，差距为288分对277分。在加利福尼亚州，2026届毕业生中，60.2%的女生毕业时达到了州立大学的入学要求，男生仅为49.6%，而辍学者中男生占58%。",
+    "专家们对原因的看法分歧很大。一些人指出，教学方法奖励的是坐得住、字写得工整，电子游戏和手机的吸引力很大，而且男生比女生发育得晚。另一些人认为更深层的原因是文化：父母的期望、认为努力对男生来说“不酷”的观念，以及关于谁天生擅长学习的刻板印象。研究作者指出，这些差距与性别刻板印象和父母支持密切相关。",
+    "研究人员有一点是一致的：差距在扩大，不是因为女生表现更好，而是因为男生表现更差。女生的分数几乎没变，男生的分数却下降了。找到重新吸引男生的方法——通过他们关心的读物、男性榜样，以及对困难学生更早的帮助——已经成为教育领域最紧迫的任务之一。失败的代价不是用考试分数衡量的，而是用失去的机会来衡量的。"
+   ],
+   "vocab": [
+    {
+     "word": "reversal",
+     "ipa": "rɪˈvɜːsl",
+     "tag": "",
+     "main": "逆转；反转；倒退；撤销",
+     "syn": "turnaround"
+    },
+    {
+     "word": "earn",
+     "ipa": "ɜːn",
+     "tag": "六级高频",
+     "main": "获得；赚得",
+     "syn": "gain"
+    },
+    {
+     "word": "attitude",
+     "ipa": "ˈætɪtjuːd",
+     "tag": "六级高频",
+     "main": "态度；看法",
+     "syn": "outlook"
+    },
+    {
+     "word": "consistently",
+     "ipa": "kənˈsɪstəntli",
+     "tag": "",
+     "main": "一贯地；始终",
+     "syn": "always"
+    },
+    {
+     "word": "regardless",
+     "ipa": "rɪˈɡɑːdləs",
+     "tag": "六级高频",
+     "main": "不管；不论",
+     "syn": "despite"
+    },
+    {
+     "word": "income",
+     "ipa": "ˈɪnkʌm",
+     "tag": "六级高频",
+     "main": "收入",
+     "syn": "earnings"
+    },
+    {
+     "word": "structure",
+     "ipa": "ˈstrʌktʃə",
+     "tag": "六级高频",
+     "main": "结构；体系；构造；组织",
+     "syn": "framework"
+    },
+    {
+     "word": "result",
+     "ipa": "rɪˈzʌlt",
+     "tag": "六级高频",
+     "main": "结果；成绩；导致；产生",
+     "syn": "outcome"
+    },
+    {
+     "word": "particularly",
+     "ipa": "pəˈtɪkjələli",
+     "tag": "六级高频",
+     "main": "特别；尤其",
+     "syn": "especially"
+    },
+    {
+     "word": "brief",
+     "ipa": "briːf",
+     "tag": "熟词僻义",
+     "main": "简报；报告；简短的；短暂的",
+     "syn": "report"
+    },
+    {
+     "word": "average",
+     "ipa": "ˈævərɪdʒ",
+     "tag": "六级高频",
+     "main": "平均的；平均数；一般的；平常的",
+     "syn": "mean"
+    },
+    {
+     "word": "ready",
+     "ipa": "ˈredi",
+     "tag": "",
+     "main": "准备好的；达到标准的；愿意的；现成的",
+     "syn": "prepared"
+    },
+    {
+     "word": "dropout",
+     "ipa": "ˈdrɒpaʊt",
+     "tag": "",
+     "main": "辍学者；退学者",
+     "syn": "leaver"
+    },
+    {
+     "word": "sharply",
+     "ipa": "ˈʃɑːpli",
+     "tag": "",
+     "main": "急剧地；明显地；尖锐地",
+     "syn": "steeply"
+    },
+    {
+     "word": "mature",
+     "ipa": "məˈtjʊə",
+     "tag": "六级高频",
+     "main": "成熟的；发育成熟；使成熟；到期",
+     "syn": "grow up"
+    },
+    {
+     "word": "cultural",
+     "ipa": "ˈkʌltʃərəl",
+     "tag": "六级高频",
+     "main": "文化的",
+     "syn": "social"
+    },
+    {
+     "word": "expectation",
+     "ipa": "ˌekspekˈteɪʃn",
+     "tag": "六级高频",
+     "main": "期待；期望",
+     "syn": "hope"
+    },
+    {
+     "word": "stereotype",
+     "ipa": "ˈsteriətaɪp",
+     "tag": "",
+     "main": "刻板印象；成见",
+     "syn": "cliché"
+    },
+    {
+     "word": "engage",
+     "ipa": "ɪnˈɡeɪdʒ",
+     "tag": "六级高频",
+     "main": "吸引；使参与；从事；订婚",
+     "syn": "involve"
+    },
+    {
+     "word": "urgent",
+     "ipa": "ˈɜːdʒənt",
+     "tag": "六级高频",
+     "main": "紧迫的；紧急的",
+     "syn": "pressing"
+    },
+    {
+     "word": "grade-point",
+     "ipa": "ˈɡreɪd pɔɪnt",
+     "tag": "超纲词",
+     "main": "绩点",
+     "syn": "GPA"
+    },
+    {
+     "word": "role model",
+     "ipa": "ˈrəʊl ˌmɒdl",
+     "tag": "超纲词",
+     "main": "榜样；模范",
+     "syn": "example"
+    }
+   ]
+  },
+  {
+   "topic": "心理健康",
+   "title": "The Science of Awe — and Why Wonder Is Good for You",
+   "source": "University of Warwick",
+   "sdate": "2026-11-26",
+   "wc": 443,
+   "en": [
+    "Stand at the edge of a canyon, watch a rocket climb into the night sky, or hear a choir fill a cathedral, and you may feel something hard to name: a mixture of wonder, smallness and delight. Psychologists call this feeling awe, and a growing body of research suggests it is far more than a pleasant moment. It may be one of the cheapest and most powerful tools we have for protecting mental health.",
+    "Awe is usually triggered by something vast — a landscape, a piece of music, an idea — that challenges the way we see the world. It is what psychologists call a self-transcendent emotion: it shifts our",
+    "attention away from ourselves and makes us feel part of something larger. The feeling is often physical, too, bringing chills or goosebumps.",
+    "New research from the University of Warwick suggests that science itself can be a source of this feeling. In three studies involving 1,197 people, psychologists found that those who experienced what they call the \"spirituality of science\" — feelings of transcendence, connection and meaning when engaging with science — reported stronger feelings of awe and a greater sense of purpose. Among 526 atheists and agnostics, this sense of scientific spirituality was linked to greater happiness and meaning in life, closely paralleling the benefits usually associated with religion.",
+    "Awe also seems to protect against loneliness. In a 2026 study published in Scientific Reports, researchers asked healthcare workers to keep a diary for 22 days. On days when they experienced more awe than usual, they reported feeling less lonely — and the effect held even after other positive emotions were taken into account. The key, the researchers found, was connectedness: awe makes people feel less alone because it makes them feel part of a larger whole.",
+    "You do not need a mountain or a cathedral to feel it. In laboratory experiments, even immersive videos of forests, mountains and city skylines raised awe, lowered feelings of depression and lifted mood. And a large analysis published in Nature Human Behaviour in January 2026, covering 183 trials and nearly 23,000 people, found that \"awe walks\" — strolling while deliberately noticing things that inspire wonder — combined with exercise, produced some of the strongest improvements in well-being of any intervention studied.",
+    "The advice, then, is simple and free: look up at the stars, walk slowly through an old forest, listen to a piece of music that gives you goosebumps, or learn something so large it rearranges your sense of scale. Awe asks little of us — a few minutes of attention — and in return it seems to give back calm, connection and a sense of meaning."
+   ],
+   "trans": [
+    "站在峡谷边缘，看火箭升入夜空，或听合唱团的歌声充满大教堂，你可能会感到一种难以名状的东西：惊奇、渺小与喜悦交织在一起。心理学家把这种感受称为敬畏，越来越多的研究表明，它远不只是一个愉快的瞬间。它可能是我们保护心理健康最便宜、最有力的工具之一。",
+    "敬畏通常由某种宏大的事物触发——一片风景、一首乐曲、一个想法——它挑战着我们看待世界的方式。心理学家称之为自我超越的情绪：它把我们的注意力从自身转移开，让我们感到自己是更宏大整体的一部分。这种感受常常也是身体上的，会带来寒意或鸡皮疙瘩。",
+    "华威大学的新研究表明，科学本身也可以是这种感受的来源。在三项共涉及1197人的研究中，心理学家发现，那些体验到所谓“科学精神性”——在接触科学时感受到超越、联结与意义——的人，敬畏感更强，目标感也更强。在526名无神论者和不可知论者中，这种科学精神性与更大的幸福感和人生意义相关，与通常认为宗教带来的益处非常相似。",
+    "敬畏似乎还能抵御孤独。在2026年发表于《科学报告》上的一项研究中，研究人员让医护人员连续22天记日记。在他们体验到比平时更多敬畏的日子里，孤独感更低——即使在考虑了其他积极情绪之后，这一效应仍然存在。研究人员发现，关键在于联结感：敬畏让人感到不那么孤独，因为它让人感到自己是更宏大整体的一部分。",
+    "要感受它，你不需要高山或大教堂。在实验室实验中，即使是森林、高山和城市天际线的沉浸式视频，也能提升敬畏感、减轻抑郁情绪、改善心情。而2026年1月发表于《自然·人类行为》上的一项大型分析，涵盖183项试验、近23000人，发现“敬畏散步”——边散步边有意留意那些激发惊奇的事物——结合运动，在所有被研究的干预措施中，对幸福感的改善作用最强之一。",
+    "那么建议很简单，而且免费：仰望星空，慢慢穿过一片古老的森林，听一首让你起鸡皮疙瘩的乐曲，或者学习一些宏大到足以重塑你尺度感的东西。敬畏对我们的要求很少——几分钟的专注——而作为回报，它似乎能带来平静、联结与意义感。"
+   ],
+   "vocab": [
+    {
+     "word": "wonder",
+     "ipa": "ˈwʌndə",
+     "tag": "六级高频",
+     "main": "惊奇；惊叹；想知道；好奇",
+     "syn": "amazement"
+    },
+    {
+     "word": "delight",
+     "ipa": "dɪˈlaɪt",
+     "tag": "",
+     "main": "喜悦；愉快；使高兴",
+     "syn": "joy"
+    },
+    {
+     "word": "protect",
+     "ipa": "prəˈtekt",
+     "tag": "六级高频",
+     "main": "保护",
+     "syn": "guard"
+    },
+    {
+     "word": "trigger",
+     "ipa": "ˈtrɪɡə",
+     "tag": "六级高频",
+     "main": "触发；引起；扳机",
+     "syn": "cause"
+    },
+    {
+     "word": "vast",
+     "ipa": "vɑːst",
+     "tag": "六级高频",
+     "main": "巨大的；广阔的",
+     "syn": "huge"
+    },
+    {
+     "word": "shift",
+     "ipa": "ʃɪft",
+     "tag": "六级高频",
+     "main": "转移；转变；轮班；移动",
+     "syn": "move"
+    },
+    {
+     "word": "attention",
+     "ipa": "əˈtenʃn",
+     "tag": "六级高频",
+     "main": "注意；关注",
+     "syn": "focus"
+    },
+    {
+     "word": "physical",
+     "ipa": "ˈfɪzɪkl",
+     "tag": "六级高频",
+     "main": "身体的；物理的；物质的",
+     "syn": "bodily"
+    },
+    {
+     "word": "experience",
+     "ipa": "ɪkˈspɪəriəns",
+     "tag": "六级高频",
+     "main": "体验；经历；经验；阅历",
+     "syn": "undergo"
+    },
+    {
+     "word": "transcendence",
+     "ipa": "trænˈsendəns",
+     "tag": "",
+     "main": "超越感；卓越",
+     "syn": "going beyond"
+    },
+    {
+     "word": "connection",
+     "ipa": "kəˈnekʃn",
+     "tag": "六级高频",
+     "main": "联系；连接",
+     "syn": "link"
+    },
+    {
+     "word": "purpose",
+     "ipa": "ˈpɜːpəs",
+     "tag": "六级高频",
+     "main": "目的；意义",
+     "syn": "aim"
+    },
+    {
+     "word": "parallel",
+     "ipa": "ˈpærəlel",
+     "tag": "熟词僻义",
+     "main": "与……相似；可比；平行的；类似物",
+     "syn": "match"
+    },
+    {
+     "word": "benefit",
+     "ipa": "ˈbenɪfɪt",
+     "tag": "六级高频",
+     "main": "益处；好处；受益；获益",
+     "syn": "advantage"
+    },
+    {
+     "word": "diary",
+     "ipa": "ˈdaɪəri",
+     "tag": "",
+     "main": "日记；日志",
+     "syn": "journal"
+    },
+    {
+     "word": "account",
+     "ipa": "əˈkaʊnt",
+     "tag": "熟词僻义",
+     "main": "考虑；把……计算在内；账户；账目",
+     "syn": "consider"
+    },
+    {
+     "word": "lift",
+     "ipa": "lɪft",
+     "tag": "",
+     "main": "提升；改善；举起；电梯",
+     "syn": "raise"
+    },
+    {
+     "word": "awe",
+     "ipa": "ɔː",
+     "tag": "",
+     "main": "敬畏；惊叹",
+     "syn": "wonder"
+    },
+    {
+     "word": "deliberate",
+     "ipa": "dɪˈlɪbərət",
+     "tag": "六级高频",
+     "main": "故意的；有意的；深思熟虑的",
+     "syn": "intentional"
+    },
+    {
+     "word": "rearrange",
+     "ipa": "ˌriːəˈreɪndʒ",
+     "tag": "",
+     "main": "重塑；重新安排",
+     "syn": "reorder"
+    },
+    {
+     "word": "goosebumps",
+     "ipa": "ˈɡuːsbʌmps",
+     "tag": "超纲词",
+     "main": "鸡皮疙瘩",
+     "syn": "chills"
+    },
+    {
+     "word": "self-transcendent",
+     "ipa": "ˌself trænˈsendənt",
+     "tag": "超纲词",
+     "main": "自我超越的",
+     "syn": "beyond oneself"
+    }
+   ]
+  },
+  {
+   "topic": "职场",
+   "title": "The Big Stay: Why Nobody Is Quitting Any More",
+   "source": "BLS JOLTS / Science of People",
+   "sdate": "2026-11-03",
+   "wc": 498,
+   "en": [
+    "Four years ago, American workers were quitting in record numbers. In the wave known as the Great Resignation, millions left their jobs each month in search of better pay, remote work or simply a fresh start. Today, the picture has reversed. Workers are staying put — and economists have given the new era a name: the Big Stay.",
+    "The numbers are striking. The share of American workers who voluntarily leave their job in a given month — the \"quits rate\" — has fallen to about 1.9 percent, its lowest sustained level in a decade, excluding the two months in 2020 when the pandemic shut the economy down. Roughly a million fewer Americans quit each month than at the height of the Great Resignation. One large global survey found that 72 percent of employees now plan to stay with their current employer, a sharp reversal",
+    "from 2022, when 53 percent said they were looking to leave.",
+    "The mood behind the numbers is less cheerful than the headline suggests. Workers are staying not because they are happy, but because they are afraid. In one survey, only 45 percent of workers said they stay mainly because they want to — because of the work, the people or the company. The rest stay because they fear what lies outside: a cooling job market, slow hiring and the rise of artificial intelligence. Among self-described \"job huggers\", 70 percent worry that AI will affect their job security within the next six months.",
+    "The fear is not groundless. The hiring rate has fallen to around 3.2 percent, a level last seen during the financial crisis or the 2020 lockdowns, while the share of workers who believe they could find a new job if they lost theirs has fallen to 43.1 percent, the lowest ever recorded in the New York Federal Reserve's survey. At the same time, workers are demanding more to move: the average \"reservation wage\" — the lowest pay they would accept for a new job — has climbed to a record $88,000 a year.",
+    "There are signs the freeze may be thawing. In September 2026, the quits rate jumped to 2.1 percent, its first meaningful rise in more than a year, with quits rising by 321,000 in a single month. Economists caution that much of the jump came from restaurants and hotels, where summer workers routinely leave in September, so it is too early to call it a turning point. Still, the direction bears watching.",
+    "For new graduates, the Big Stay is a warning: fewer people leaving means fewer openings to step into, and getting ahead may depend more on moving within a company than between companies. For employers, it carries a different lesson. Low turnover is not the same as loyalty. Workers who stay out of fear can quietly disengage, doing the bare minimum while mentally checking out. The companies that do best, experts say, will be those that treat their staying employees like new recruits — and keep earning their enthusiasm."
+   ],
+   "trans": [
+    "四年前，美国工人正以创纪录的数量辞职。在被称为“大辞职潮”的浪潮中，每月有数百万人离开工作岗位，寻求更高的薪水、远程办公，或者仅仅是一个新的开始。如今，局面已经逆转。工人们选择留下来——经济学家给这个新时代起了个名字：“大留守”。",
+    "数字很惊人。每月主动离职的美国工人比例——即“辞职率”——已降至约1.9%，是十年来持续最低的水平，2020年疫情导致经济停摆的那两个月除外。如今每月辞职的人数比大辞职潮高峰期少了约一百万。一项大型全球调查发现，72%的员工现在打算留在现雇主处，这与2022年形成了鲜明逆转——当时53%的人表示想离开。",
+    "数字背后的情绪并不像标题看起来那么乐观。工人们留下来不是因为开心，而是因为害怕。在一项调查中，只有45%的工人说他们留下来主要是因为自己愿意——因为工作、同事或公司。其余的人留下来是因为害怕外面的世界：就业市场降温、招聘缓慢，以及人工智能的崛起。在自称“抱紧工作者”的人群中，70%担心人工智能会在未来六个月内影响他们的工作保障。",
+    "这种恐惧并非没有根据。招聘率已降至3.2%左右，这是上次金融危机或2020年封锁期间才见过的水平，而认为自己一旦失业还能找到新工作的工人比例已降至43.1%，是纽约联邦储备银行调查有记录以来的最低值。与此同时，工人们对跳槽的要求更高了：平均“保留工资”——他们愿意接受新工作的最低薪水——已攀升至创纪录的每年88000美元。",
+    "有迹象表明冻结可能正在解冻。2026年9月，辞职率跃升至2.1%，是一年多来首次有意义的上升，单月辞职人数增加了321000人。经济学家提醒，这次跃升很大程度上来自餐饮和酒店业——夏季工人在9月按惯例离职，因此现在断言这是转折点还为时过早。不过，这一动向值得关注。",
+    "对新毕业生来说，“大留守”是一个警告：离职的人越少，可供踏入的空缺就越少，获得晋升可能更多取决于在公司内部流动，而非在公司之间跳槽。对雇主来说，它则有另一层启示：低流动率不等于忠诚。出于恐惧而留下的员工可能会悄悄脱离投入，只做最低限度的工作，内心却早已抽离。专家说，做得最好的公司，将是那些把留下的员工当作新员工来对待的公司——并不断赢得他们的热情。"
+   ],
+   "vocab": [
+    {
+     "word": "quit",
+     "ipa": "kwɪt",
+     "tag": "六级高频",
+     "main": "辞职；离职；放弃；停止",
+     "syn": "leave"
+    },
+    {
+     "word": "reverse",
+     "ipa": "rɪˈvɜːs",
+     "tag": "六级高频",
+     "main": "逆转；颠倒；反向；倒车",
+     "syn": "turn around"
+    },
+    {
+     "word": "search",
+     "ipa": "sɜːtʃ",
+     "tag": "",
+     "main": "寻找；搜索；搜查；搜寻",
+     "syn": "look for"
+    },
+    {
+     "word": "climb",
+     "ipa": "klaɪm",
+     "tag": "",
+     "main": "攀升；上涨；爬；攀登",
+     "syn": "rise"
+    },
+    {
+     "word": "global",
+     "ipa": "ˈɡləʊbl",
+     "tag": "六级高频",
+     "main": "全球的；全面的",
+     "syn": "worldwide"
+    },
+    {
+     "word": "survey",
+     "ipa": "ˈsɜːveɪ",
+     "tag": "六级高频",
+     "main": "调查；调查结果；测量；勘测",
+     "syn": "poll"
+    },
+    {
+     "word": "cheerful",
+     "ipa": "ˈtʃɪəfl",
+     "tag": "",
+     "main": "愉快的；高兴的",
+     "syn": "happy"
+    },
+    {
+     "word": "fear",
+     "ipa": "fɪə",
+     "tag": "六级高频",
+     "main": "害怕；恐惧；担心；敬畏",
+     "syn": "dread"
+    },
+    {
+     "word": "security",
+     "ipa": "sɪˈkjʊərəti",
+     "tag": "六级高频",
+     "main": "安全；保障；证券；抵押品",
+     "syn": "safety"
+    },
+    {
+     "word": "groundless",
+     "ipa": "ˈɡraʊndləs",
+     "tag": "",
+     "main": "没有根据的",
+     "syn": "baseless"
+    },
+    {
+     "word": "freeze",
+     "ipa": "friːz",
+     "tag": "熟词僻义",
+     "main": "冻结；停滞；结冰；冷冻",
+     "syn": "halt"
+    },
+    {
+     "word": "demand",
+     "ipa": "dɪˈmɑːnd",
+     "tag": "六级高频",
+     "main": "要求；需求",
+     "syn": "require"
+    },
+    {
+     "word": "accept",
+     "ipa": "əkˈsept",
+     "tag": "六级高频",
+     "main": "接受",
+     "syn": "take"
+    },
+    {
+     "word": "warning",
+     "ipa": "ˈwɔːnɪŋ",
+     "tag": "",
+     "main": "警告；提醒",
+     "syn": "alert"
+    },
+    {
+     "word": "routine",
+     "ipa": "ruːˈtiːn",
+     "tag": "六级高频",
+     "main": "常规的；例行的；惯例；常规",
+     "syn": "regular"
+    },
+    {
+     "word": "graduate",
+     "ipa": "ˈɡrædʒuət",
+     "tag": "六级高频",
+     "main": "毕业生；毕业",
+     "syn": "degree holder"
+    },
+    {
+     "word": "opening",
+     "ipa": "ˈəʊpnɪŋ",
+     "tag": "熟词僻义",
+     "main": "空缺职位；机会；开口；开幕",
+     "syn": "vacancy"
+    },
+    {
+     "word": "loyalty",
+     "ipa": "ˈlɔɪəlti",
+     "tag": "六级高频",
+     "main": "忠诚",
+     "syn": "faithfulness"
+    },
+    {
+     "word": "disengage",
+     "ipa": "ˌdɪsɪnˈɡeɪdʒ",
+     "tag": "",
+     "main": "脱离；不再投入；松开；分离",
+     "syn": "withdraw"
+    },
+    {
+     "word": "enthusiasm",
+     "ipa": "ɪnˈθjuːziæzəm",
+     "tag": "六级高频",
+     "main": "热情",
+     "syn": "passion"
+    },
+    {
+     "word": "turnover",
+     "ipa": "ˈtɜːnˌəʊvə",
+     "tag": "超纲词",
+     "main": "人员流动率；营业额；翻转",
+     "syn": "churn"
+    },
+    {
+     "word": "lockdown",
+     "ipa": "ˈlɒkdaʊn",
+     "tag": "超纲词",
+     "main": "封锁；停滞期",
+     "syn": "shutdown"
+    }
+   ]
+  },
+  {
+   "topic": "经济",
+   "title": "Why Is Chocolate Still So Expensive?",
+   "source": "BLS Monthly Labor Review / World Bank",
+   "sdate": "2026-11-23",
+   "wc": 1062,
+   "en": [
+    "If you have bought a chocolate bar lately, you may have noticed two things: it costs more than it used to, and it may be smaller than you remember. In the United States, the price of candy has risen by more than half since December 2019, and it climbed another 7.7 percent in the year to September 2026 — even though the price of cocoa, its main ingredient, has fallen by more than half from its peak. How can chocolate keep getting dearer while its key ingredient gets cheaper?",
+    "The answer begins on small farms in West Africa. Côte d'Ivoire and Ghana together grow about 60 percent of the world's cocoa, so trouble in one region moves the whole world market. That trouble arrived in 2023, when Côte d'Ivoire's cocoa regions received their heaviest rainfall in twenty years. The rain spread black pod disease and the cacao swollen shoot virus, which kill cocoa trees outright. Ghana's 2023–24 harvest fell to a 23-year low. Both countries had already sold much of their crop in",
+    "advance and could not deliver it all, so contracts were rolled into the following season.",
+    "The market panicked. From 2000 through late 2022, cocoa had traded between $1,000 and $3,500 a metric ton. Prices topped $11,000 in April 2024 and reached a record of about $12,565 that December. Chocolate makers, facing the worst cost shock in the industry's modern history, passed the pain on: they raised prices, cut back on discounts, shrank pack sizes and quietly reformulated some products to use less cocoa.",
+    "The shock rippled through the whole industry. Hershey, the largest chocolate maker in the United States, warned that cocoa costs would wipe out its profit growth, and its share price fell by a third. Mondelez and Nestlé raised their prices several times in two years. Halloween sweets and Easter eggs — the industry's two biggest seasons — became noticeably dearer, and shoppers began to notice the bars getting smaller. By late 2024, the word 'cocoaflation' had entered the business press, and some makers quietly cut the cocoa in their recipes, replacing it with nuts, caramel or wafer.",
+    "Yet the farmers who grow the crop saw little of this windfall. Most are paid a fixed \"farmgate\" price set by their governments, and many had sold their harvests forward at lower prices long before the spike. A newly planted cocoa tree also takes three to five years to bear a useful crop, and many West African farms run on aging trees that yield less each season. When prices soared, farmers could not simply plant more and cash in.",
+    "The deeper problem is that the farmers at the start of the chain earn very little. A typical cocoa farmer in West Africa lives on around a dollar a day, and the gap between what farmers earn and what they need for a decent living remains wide. Old trees, plant disease and a changing climate make each harvest a gamble, yet farmers lack the money to replant or to buy fertiliser. New rules from the European Union, which ban cocoa grown on recently cleared forest land, add further pressure: farmers must now prove their beans are deforestation-free, a demand that is hard to meet without maps, records and support.",
+    "Then the market turned — violently. Better weather brought a bumper harvest in 2025, while high chocolate prices had crushed demand: shoppers bought less, switched to cheaper brands and saved premium chocolate for special occasions. Cocoa futures collapsed. By the first quarter of 2026, the average price had fallen to about $3,930 a ton, down roughly 46 percent in two quarters. In March 2026, Côte d'Ivoire slashed its farmgate price by 57 percent, from CFA 2,800 to CFA 1,200 per kilogram, as more than 200,000 tons of unsold beans sat in warehouses, at risk of rotting in the tropical humidity. Farmers went on strike, demanding emergency support that never arrived.",
+    "So why is the chocolate bar still expensive? The first reason is timing. Big chocolate makers do not buy cocoa on Monday and sell a finished bar on Tuesday. They buy months, sometimes a year, ahead through hedges and forward contracts. A chocolate egg sold in spring 2026 was partly made with beans bought near the top of the market in 2025. Retail prices lag the futures market by design.",
+    "The second reason is that cocoa is only part of the cost. Packaging, wages, freight, energy and retail margins have all risen, and once companies have raised prices, they rarely bring them back down. Shrinkflation — selling a smaller bar for the same price — lets makers protect their margins without an obvious price rise. In effect, the industry used the crisis to reset prices at a higher level, and there is little pressure to reverse it.",
+    "The crisis has also given a boost to alternatives. Food start-ups are racing to brew cocoa-free chocolate from sunflower seeds, barley or lab-grown cocoa cells, while big makers experiment with cocoa butter equivalents made from shea or palm oil. For now, these substitutes are a niche: blind tastings suggest most shoppers can still tell the difference, and cocoa-free bars cost more, not less, to make. But if prices stay high, the substitutes may move from the laboratory to the supermarket shelf — and the chocolate of the future may contain less cocoa than the chocolate of the past.",
+    "What happens next is uncertain. By November 2026, cocoa futures were hovering near $5,000 a ton — less than half the peak, but still well above the old normal. The World Bank expects prices to settle around $4,200 a ton in 2027. Others are less calm: the Swiss asset manager Vontobel warned in November that prices could surge by more than 50 percent within six months, to $8,000 a ton, as El Niño brings drier weather and Harmattan winds to West Africa, while swollen shoot disease continues to spread.",
+    "For shoppers, the advice is unglamorous: buy on promotion, try store brands and treat premium chocolate as an occasional luxury. For the industry, the deeper lesson is structural. Cocoa depends on two countries, aging trees and a changing climate. Lasting fixes — planting new trees, breeding disease-resistant varieties, helping farmers earn enough to invest — take years to bear fruit. Until then, the world's favourite sweet is likely to stay expensive, whatever the cocoa market does next."
+   ],
+   "trans": [
+    "如果你最近买过巧克力，可能会注意到两件事：它比以前贵了，而且可能比你记忆中小了一圈。在美国，糖果价格自2019年12月以来上涨了超过一半，在截至2026年9月的一年里又上涨了7.7%——尽管其主要原料可可的价格已从峰值下跌了一半还多。为什么主要原料变便宜了，巧克力却还在变贵？",
+    "答案要从西非的小农场说起。科特迪瓦和加纳合计种植了全球约60%的可可，因此一个地区的麻烦会牵动整个世界市场。麻烦在2023年降临：科特迪瓦可可产区遭遇了二十年来最严重的降雨。雨水传播了黑荚病和可可肿枝病毒，这两种病害会直接杀死可可树。加纳2023–24年度的收成降至23年来最低。两国早已提前卖出了大部分作物，无法全部交货，只好把合同推迟到下一个产季。",
+    "市场陷入恐慌。从2000年到2022年底，可可价格一直在每吨1000至3500美元之间波动。2024年4月，价格突破11000美元，同年12月创下约12565美元的纪录。面对行业现代史上最严重的一次成本冲击，巧克力制造商把痛苦转嫁了出去：提价、减少折扣、缩小包装，并悄悄调整部分产品的配方以减少可可的用量。",
+    "冲击波及了整个行业。美国最大的巧克力制造商好时警告称，可可成本将抹去其利润增长，股价下跌了三分之一。亿滋和雀巢在两年内多次提价。万圣节糖果和复活节彩蛋——行业最大的两个销售季——明显变贵了，消费者也开始注意到巧克力越变越小。到2024年底，“可可通胀”一词已经进入了商业媒体，一些制造商悄悄减少了配方中的可可，改用坚果、焦糖或威化来替代。",
+    "然而，种可可的农民几乎没有从这笔横财中获益。大多数农民拿的是政府规定的固定“田间价”，许多人在价格暴涨之前很久就以更低的价格提前卖掉了收成。新种的可可树也需要三到五年才能结出有用的果实，而西非许多农场的树木已经老化，每季产量越来越低。价格飞涨时，农民并不能简单地多种树来赚钱。",
+    "更深层的问题在于，产业链起点的农民收入极低。西非普通可可农的日收入约为一美元，农民实际收入与体面生活所需之间的差距依然很大。老树、病害和变化的气候让每一次收成都像一场赌博，而农民却没有钱重新种植或购买化肥。欧盟的新规又增加了压力：新规禁止销售来自新近砍伐林地的可可，农民现在必须证明自己的可可豆没有导致毁林——没有地图、记录和支持，这项要求很难达到。",
+    "随后市场急转直下——而且转得非常剧烈。天气好转让2025年迎来大丰收，而高昂的巧克力价格已经压垮了需求：消费者买得少了，转向更便宜的品牌，只在特殊场合才买优质巧克力。可可期货应声暴跌。到2026年第一季度，均价已跌至每吨约3930美元，两个季度内下跌约46%。2026年3月，科特迪瓦将田间价下调57%，从每公斤2800非洲法郎降至1200非洲法郎——当时超过20万吨未售出的可可豆堆在仓库里，在热带湿气中有腐烂的风险。农民举行罢工，要求从未到来的紧急援助。",
+    "那么巧克力为什么还是这么贵？第一个原因是时间差。大型巧克力制造商不是周一买可可、周二就卖出成品巧克力。他们通过对冲和远期合约，提前数月甚至一年采购。2026年春天售出的一枚巧克力蛋，部分原料就是2025年市场高点附近买入的可可豆。零售价滞后于期货市场，是有意为之的。",
+    "第二个原因是，可可只是成本的一部分。包装、工资、运费、能源和零售利润都涨了，而企业一旦提价，就很少再降回来。“缩水式通胀”——以同样的价格卖更小的巧克力——让制造商在不明显涨价的情况下保住利润。实际上，整个行业借这场危机把价格重置到了更高的水平，而且几乎没有力量推动它回落。",
+    "这场危机也推动了替代品的发展。食品初创企业争相用葵花籽、大麦或实验室培养的可可细胞酿造“无可可巧克力”，而大制造商则尝试用乳木果油或棕榈油制成的可可脂替代品。目前，这些替代品仍属小众：盲测表明，大多数消费者仍能分辨出差别，而且无可可巧克力的生产成本更高而非更低。但如果价格居高不下，替代品可能从实验室走向超市货架——未来的巧克力，所含的可可或许比过去的巧克力更少。",
+    "接下来会发生什么还不确定。到2026年11月，可可期货徘徊在每吨5000美元附近——不到峰值的一半，但仍远高于旧常态。世界银行预计2027年价格将稳定在每吨4200美元左右。另一些人则不那么乐观：瑞士资产管理公司Vontobel在11月警告，随着厄尔尼诺给西非带来更干燥的天气和哈马丹风，而肿枝病继续蔓延，价格可能在六个月内飙升50%以上，达到每吨8000美元。",
+    "对消费者而言，建议并不光鲜：趁促销买、试试自有品牌、把优质巧克力当作偶尔的奢侈品。对行业而言，更深层的教训是结构性的。可可依赖于两个国家、老化的树木和不断变化的气候。长久之计——种新树、培育抗病品种、帮助农民赚到足够投资的钱——需要多年才能见效。在那之前，无论可可市场如何波动，世界上最受欢迎的甜食恐怕都要一直贵下去。"
+   ],
+   "vocab": [
+    {
+     "word": "notice",
+     "ipa": "ˈnəʊtɪs",
+     "tag": "六级高频",
+     "main": "注意到；通知；布告",
+     "syn": "observe"
+    },
+    {
+     "word": "shrink",
+     "ipa": "ʃrɪŋk",
+     "tag": "六级高频",
+     "main": "缩小；收缩；畏缩",
+     "syn": "reduce"
+    },
+    {
+     "word": "rise",
+     "ipa": "raɪz",
+     "tag": "六级高频",
+     "main": "上涨；上升；升起；增加",
+     "syn": "increase"
+    },
+    {
+     "word": "top",
+     "ipa": "tɒp",
+     "tag": "",
+     "main": "超过；达到顶峰；顶部；最高的",
+     "syn": "highest"
+    },
+    {
+     "word": "ingredient",
+     "ipa": "ɪnˈɡriːdiənt",
+     "tag": "六级高频",
+     "main": "成分；原料",
+     "syn": "component"
+    },
+    {
+     "word": "spread",
+     "ipa": "spred",
+     "tag": "六级高频",
+     "main": "传播；蔓延；展开；涂抹",
+     "syn": "extend"
+    },
+    {
+     "word": "outright",
+     "ipa": "ˈaʊtraɪt",
+     "tag": "",
+     "main": "彻底地；完全地；直率的",
+     "syn": "completely"
+    },
+    {
+     "word": "advance",
+     "ipa": "ədˈvɑːns",
+     "tag": "熟词僻义",
+     "main": "预先；提前；前进；预付",
+     "syn": "beforehand"
+    },
+    {
+     "word": "deliver",
+     "ipa": "dɪˈlɪvə",
+     "tag": "六级高频",
+     "main": "交付；递送；发表；接生",
+     "syn": "supply"
+    },
+    {
+     "word": "panic",
+     "ipa": "ˈpænɪk",
+     "tag": "六级高频",
+     "main": "恐慌；惊慌的",
+     "syn": "alarm"
+    },
+    {
+     "word": "shock",
+     "ipa": "ʃɒk",
+     "tag": "六级高频",
+     "main": "冲击；震惊；休克；震动",
+     "syn": "blow"
+    },
+    {
+     "word": "windfall",
+     "ipa": "ˈwɪndfɔːl",
+     "tag": "",
+     "main": "意外之财；被风吹落的果实",
+     "syn": "bonanza"
+    },
+    {
+     "word": "fixed",
+     "ipa": "fɪkst",
+     "tag": "",
+     "main": "固定的；注视的；确定的",
+     "syn": "set"
+    },
+    {
+     "word": "forward",
+     "ipa": "ˈfɔːwəd",
+     "tag": "熟词僻义",
+     "main": "预先；提前（出售）；向前；提前的",
+     "syn": "in advance"
+    },
+    {
+     "word": "bear",
+     "ipa": "beə",
+     "tag": "熟词僻义",
+     "main": "结出（果实）；承担；熊；忍受",
+     "syn": "produce"
+    },
+    {
+     "word": "crush",
+     "ipa": "krʌʃ",
+     "tag": "",
+     "main": "压垮；粉碎；压碎；迷恋",
+     "syn": "destroy"
+    },
+    {
+     "word": "switch",
+     "ipa": "swɪtʃ",
+     "tag": "六级高频",
+     "main": "转向；转换；开关；交换",
+     "syn": "change"
+    },
+    {
+     "word": "collapse",
+     "ipa": "kəˈlæps",
+     "tag": "六级高频",
+     "main": "崩溃；暴跌；倒塌；瓦解",
+     "syn": "fall"
+    },
+    {
+     "word": "strike",
+     "ipa": "straɪk",
+     "tag": "六级高频",
+     "main": "罢工；打击；撞击",
+     "syn": "walk out"
+    },
+    {
+     "word": "lag",
+     "ipa": "læɡ",
+     "tag": "六级高频",
+     "main": "落后；滞后",
+     "syn": "fall behind"
+    },
+    {
+     "word": "shrinkflation",
+     "ipa": "ʃrɪŋkˈfleɪʃn",
+     "tag": "超纲词",
+     "main": "缩水式通胀",
+     "syn": "downsizing"
+    },
+    {
+     "word": "hedge",
+     "ipa": "hedʒ",
+     "tag": "超纲词",
+     "main": "对冲；套期保值；树篱；躲避",
+     "syn": "safeguard"
+    }
+   ]
+  }
+ ]
+}

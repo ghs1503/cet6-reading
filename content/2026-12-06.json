@@ -1,0 +1,1089 @@
+{
+ "date": "2026-12-06",
+ "n": 6,
+ "total_vocab": 132,
+ "pages": 13,
+ "pdf": "2026-12-06.pdf",
+ "trial": false,
+ "articles": [
+  {
+   "topic": "环境",
+   "title": "The Strongest El Niño on Record",
+   "source": "BBC / WMO",
+   "sdate": "2026-12-03",
+   "wc": 412,
+   "en": [
+    "The world's weather is about to get hotter, drier in some places and wetter in others. On 2 December, the World Meteorological Organization (WMO) declared that the El Niño of 2026–27 is the strongest since modern records began in 1950. Its Secretary-General, Celeste Saulo, told the BBC: \"We are running out of superlatives.\"",
+    "El Niño is a natural warming of the tropical Pacific Ocean that returns every two to seven years. When it comes, the trade winds that normally push warm water westwards weaken or even reverse. Warm water and rainfall pile up near South America, while Indonesia and Australia turn drier. What makes this event different is its size: sea temperatures in the central and eastern Pacific are forecast to average a record 3.6 degrees Celsius above normal between December and February, and the warm water deep beneath the surface is in places more than 8 degrees above average.",
+    "The WMO expects the event to peak in December and January, but its effects will last well into 2027. There is a near-100 percent chance that El Niño conditions continue through March, a 90 percent chance for February to April, and still an 80 percent chance for March to May. The extra heat it releases could make 2027 the hottest year ever recorded. November already gave a warning: global temperatures averaged more than 2 degrees above pre-industrial levels for the month, the first time any month has passed that mark.",
+    "The human cost may be the most serious part of the story. The WMO warns that drought is likely in southern Africa, much of Southeast Asia and the Pacific, and northern South America, including the Amazon. Parts of East Africa and the Arabian Peninsula, by contrast, can expect more rain. A preliminary estimate by the Food and Agriculture Organization and the World Food Programme suggests that El Niño could push 49 million more people into acute food insecurity by the end of 2027.",
+    "The effects will reach far beyond the tropics. In Britain, El Niño could raise the chances of a colder, drier winter: the Met Office has put the chance of a colder-than-average winter at 40 percent, double the normal odds. Shoppers may also feel it at the checkout, because the same event can push up the price of coffee, cocoa, sugar and some vegetable oils. Warm air does not rule out cold spells, the WMO notes — the picture is one of a warmer world, with sharper extremes inside it."
+   ],
+   "trans": [
+    "世界天气即将变得更热，一些地方更干，另一些地方更湿。12 月 2 日，世界气象组织（WMO）宣布，2026–27年的厄尔尼诺是自 1950 年现代记录开始以来最强的一次。其秘书长塞莱斯特·绍洛告诉BBC：“我们已经找不到更夸张的词来形容了。”",
+    "厄尔尼诺是热带太平洋每两到七年出现一次的自然升温现象。它来临时，通常把暖水向西推的信风会减弱甚至逆转。暖水和降雨在南美洲附近堆积，而印度尼西亚和澳大利亚则变得更加干燥。这次事件的不同之处在于它的规模：预计 12月至次年 2 月，中部和东部太平洋的海温将平均比正常水平高出创纪录的 3.6摄氏度，而深层海水在某些地方甚至比平均水平高出 8 摄氏度以上。",
+    "世界气象组织预计这次事件将在 12 月和 1 月达到顶峰，但其影响将持续到 2027 年很久。厄尔尼诺状态持续到明年 3月的可能性接近百分之百，2 月至 4 月为 90%，3 月至 5 月仍有 80%。它释放的额外热量可能使 2027年成为有记录以来最热的一年。11 月已经发出了警告：全球气温当月平均比工业化前水平高出 2摄氏度以上，是有记录以来第一个超过这一界限的月份。",
+    "人员代价可能是这个故事中最严重的部分。世界气象组织警告，南部非洲、东南亚大部分地区和太平洋地区以及包括亚马孙在内的南美洲北部很可能出现干旱。相比之下，东非部分地区和阿拉伯半岛则可能迎来更多降雨。联合国粮农组织和世界粮食计划署的初步估计表明，到 2027 年底，厄尔尼诺可能使另外 4900 万人陷入严重的粮食不安全。",
+    "影响将远远超出热带地区。在英国，厄尔尼诺可能增加出现更冷、更干燥冬季的可能性：英国气象局已将出现比平均水平更冷冬季的概率定为 40%，是正常概率的两倍。购物者也可能在结账时感受到它的影响，因为同一事件可能推高咖啡、可可、糖和一些植物油的价格。世界气象组织指出，暖空气并不排除寒潮——整体图景是一个更暖的世界，而其中极端天气更加剧烈。"
+   ],
+   "vocab": [
+    {
+     "word": "declare",
+     "ipa": "dɪˈkleə",
+     "tag": "六级高频",
+     "main": "宣布；声明；宣称",
+     "syn": "announce"
+    },
+    {
+     "word": "tropical",
+     "ipa": "ˈtrɒpɪkl",
+     "tag": "六级高频",
+     "main": "热带的；炎热的",
+     "syn": "equatorial"
+    },
+    {
+     "word": "weaken",
+     "ipa": "ˈwiːkən",
+     "tag": "六级高频",
+     "main": "减弱；变弱；削弱",
+     "syn": "diminish"
+    },
+    {
+     "word": "reverse",
+     "ipa": "rɪˈvɜːs",
+     "tag": "六级高频",
+     "main": "逆转；颠倒；反向；倒车",
+     "syn": "invert"
+    },
+    {
+     "word": "pile up",
+     "ipa": "paɪl ʌp",
+     "tag": "",
+     "main": "堆积；积累",
+     "syn": "accumulate"
+    },
+    {
+     "word": "forecast",
+     "ipa": "ˈfɔːkɑːst",
+     "tag": "六级高频",
+     "main": "预测；预报；预示",
+     "syn": "predict"
+    },
+    {
+     "word": "beneath",
+     "ipa": "bɪˈniːθ",
+     "tag": "六级高频",
+     "main": "在……下面；在……之下",
+     "syn": "under"
+    },
+    {
+     "word": "peak",
+     "ipa": "piːk",
+     "tag": "六级高频",
+     "main": "达到顶峰；山峰；顶点",
+     "syn": "climax"
+    },
+    {
+     "word": "release",
+     "ipa": "rɪˈliːs",
+     "tag": "六级高频",
+     "main": "释放；放出；发布；解雇",
+     "syn": "emit"
+    },
+    {
+     "word": "drought",
+     "ipa": "draʊt",
+     "tag": "六级高频",
+     "main": "干旱",
+     "syn": "dry spell"
+    },
+    {
+     "word": "preliminary",
+     "ipa": "prɪˈlɪmɪnəri",
+     "tag": "六级高频",
+     "main": "初步的；预备的",
+     "syn": "initial"
+    },
+    {
+     "word": "acute",
+     "ipa": "əˈkjuːt",
+     "tag": "六级高频",
+     "main": "严重的；急性的；敏锐的",
+     "syn": "severe"
+    },
+    {
+     "word": "insecurity",
+     "ipa": "ˌɪnsɪˈkjʊərəti",
+     "tag": "",
+     "main": "不安全；缺乏保障；不安全感",
+     "syn": "instability"
+    },
+    {
+     "word": "contrast",
+     "ipa": "ˈkɒntrɑːst",
+     "tag": "六级高频",
+     "main": "对比；对照；形成对照",
+     "syn": "comparison"
+    },
+    {
+     "word": "beyond",
+     "ipa": "bɪˈjɒnd",
+     "tag": "六级高频",
+     "main": "超出；远于；除……之外",
+     "syn": "past"
+    },
+    {
+     "word": "odds",
+     "ipa": "ɒdz",
+     "tag": "熟词僻义",
+     "main": "可能性；胜算；赔率",
+     "syn": "chances"
+    },
+    {
+     "word": "checkout",
+     "ipa": "ˈtʃekaʊt",
+     "tag": "",
+     "main": "结账处；付款；退房",
+     "syn": "payment"
+    },
+    {
+     "word": "rule out",
+     "ipa": "ruːl aʊt",
+     "tag": "",
+     "main": "排除；不考虑",
+     "syn": "exclude"
+    },
+    {
+     "word": "extreme",
+     "ipa": "ɪkˈstriːm",
+     "tag": "六级高频",
+     "main": "极端的；极度的；极端",
+     "syn": "utmost"
+    },
+    {
+     "word": "spell",
+     "ipa": "spel",
+     "tag": "熟词僻义",
+     "main": "一段时间；寒潮；拼写；咒语",
+     "syn": "period"
+    },
+    {
+     "word": "superlative",
+     "ipa": "suːˈpɜːlətɪv",
+     "tag": "超纲词",
+     "main": "最高级的；最夸张的；最高级形式",
+     "syn": "extreme"
+    },
+    {
+     "word": "pre-industrial",
+     "ipa": "priː ɪnˈdʌstriəl",
+     "tag": "超纲词",
+     "main": "工业化前的",
+     "syn": "pre-modern"
+    }
+   ]
+  },
+  {
+   "topic": "科技",
+   "title": "AI Spots Kidney Cancer Before Any Symptoms",
+   "source": "Nature Health / University of Cambridge",
+   "sdate": "2026-12-04",
+   "wc": 371,
+   "en": [
+    "Kidney cancer is one of the hardest cancers to catch early. It usually grows quietly, with no symptoms, and there is no screening programme for the general population. A new artificial intelligence system from the University of Cambridge may change that. In a study published in the journal Nature Health",
+    "on 4 December, the system, called RADAR, found every one of 13 confirmed kidney cancers in a screening trial of about 4,000 people.",
+    "The tool works on CT scans taken without contrast dye — the chemical injection normally used to make organs show up more clearly on a scan. Its deep-learning model was trained on more than 1,300 CT scans from several hospitals, learning to recognise the shapes and patterns of kidney masses that deserve a closer look. When tested against radiologists, it reached 84.7 percent sensitivity at 96.3 percent specificity, and it outperformed most of the doctors in the comparison.",
+    "The result matters because timing is everything in this disease. Tumours found while they are still small can often be removed with surgery, but once the cancer has spread, treatment becomes far harder and survival falls sharply. Today, most kidney cancers are discovered by accident, when a patient is scanned for something else. A reliable screening tool could move detection months or even years earlier.",
+    "The researchers are careful about what their system can and cannot do. It does not diagnose cancer: it flags suspicious scans so that a doctor can take a second look. It was tested on past records, not in a live clinic, and it cannot yet tell doctors how a tumour is likely to behave. The team also notes that the economic case is a simulation, not a proven saving: modelling suggests that AI triage could cut screening costs by 44 percent and reduce radiation exposure by 29 percent.",
+    "Even with those limits, the study points to a wider shift in medicine. AI tools are moving from general chatbots into narrow, high-stakes jobs — reading scans, sorting cases, and catching what tired eyes might miss. If larger trials confirm the result, a routine scan taken for one reason could quietly check for another disease at the same time, at almost no extra cost to the patient."
+   ],
+   "trans": [
+    "肾癌是最难早期发现的癌症之一。它通常悄悄生长，没有任何症状，而且针对普通人群也没有筛查项目。剑桥大学新开发的人工智能系统可能改变这一点。在 12 月 4 日发表于《自然·健康》期刊的一项研究中，这个名为 RADAR的系统在一项约 4000 人参加的筛查试验中，找出了全部 13 例确诊的肾癌。",
+    "该工具适用于无需注射造影剂的 CT扫描——造影剂是通常用来让器官在扫描中显示得更清楚的化学制剂。它的深度学习模型用来自多家医院的 1300 多张 CT扫描进行训练，学会识别值得仔细检查的肾脏肿块的形状和模式。在与放射科医生对比测试时，它达到了 84.7%的灵敏度和 96.3% 的特异度，超过了对比中的大多数医生。",
+    "这一结果之所以重要，是因为在这种疾病中时机就是一切。肿瘤还小的时候通常可以通过手术切除，但一旦癌症扩散，治疗就会困难得多，生存率也会急剧下降。如今，大多数肾癌都是偶然发现的——患者因其他原因做扫描时才被查出。一种可靠的筛查工具可以把发现时间提前数月甚至数年。",
+    "研究人员对系统能做什么、不能做什么非常谨慎。它不能诊断癌症：它只是把可疑的扫描标记出来，让医生再看一眼。它是在过去的记录上测试的，而不是在真实的诊所里，而且还不能告诉医生肿瘤可能如何发展。研究团队还指出，经济方面的测算只是一项模拟，并非已经证实的节省：模型显示，AI 分诊可将筛查成本降低 44%，将辐射暴露减少 29%。",
+    "即使有这些局限，这项研究也指向医学领域更广泛的转变。AI 工具正从通用聊天机器人走向狭窄而高风险的工作——读片、分诊、发现疲惫的眼睛可能错过的东西。如果更大规模的试验证实这一结果，那么一次出于某个原因做的常规扫描，就可以同时悄悄排查另一种疾病，几乎不给患者增加额外费用。"
+   ],
+   "vocab": [
+    {
+     "word": "screening",
+     "ipa": "ˈskriːnɪŋ",
+     "tag": "六级高频",
+     "main": "筛查；检查；放映；筛选",
+     "syn": "testing"
+    },
+    {
+     "word": "symptom",
+     "ipa": "ˈsɪmptəm",
+     "tag": "六级高频",
+     "main": "症状；征兆；征候",
+     "syn": "sign"
+    },
+    {
+     "word": "contrast",
+     "ipa": "ˈkɒntrɑːst",
+     "tag": "熟词僻义",
+     "main": "造影剂；对比；对照；反差",
+     "syn": "comparison"
+    },
+    {
+     "word": "recognise",
+     "ipa": "ˈrekəɡnaɪz",
+     "tag": "六级高频",
+     "main": "识别；认出；承认",
+     "syn": "identify"
+    },
+    {
+     "word": "sensitivity",
+     "ipa": "ˌsensəˈtɪvəti",
+     "tag": "",
+     "main": "灵敏度；敏感性",
+     "syn": "responsiveness"
+    },
+    {
+     "word": "outperform",
+     "ipa": "ˌaʊtpəˈfɔːm",
+     "tag": "",
+     "main": "胜过；表现优于；超出",
+     "syn": "beat"
+    },
+    {
+     "word": "tumour",
+     "ipa": "ˈtjuːmə",
+     "tag": "",
+     "main": "肿瘤",
+     "syn": "growth"
+    },
+    {
+     "word": "surgery",
+     "ipa": "ˈsɜːdʒəri",
+     "tag": "六级高频",
+     "main": "手术；外科；诊所",
+     "syn": "operation"
+    },
+    {
+     "word": "survival",
+     "ipa": "səˈvaɪvl",
+     "tag": "六级高频",
+     "main": "存活；生存；幸存",
+     "syn": "existence"
+    },
+    {
+     "word": "reliable",
+     "ipa": "rɪˈlaɪəbl",
+     "tag": "六级高频",
+     "main": "可靠的；可信赖的",
+     "syn": "dependable"
+    },
+    {
+     "word": "diagnose",
+     "ipa": "ˈdaɪəɡnəʊz",
+     "tag": "六级高频",
+     "main": "诊断",
+     "syn": "identify"
+    },
+    {
+     "word": "flag",
+     "ipa": "flæɡ",
+     "tag": "熟词僻义",
+     "main": "标记；标出；旗帜；疲软",
+     "syn": "mark"
+    },
+    {
+     "word": "suspicious",
+     "ipa": "səˈspɪʃəs",
+     "tag": "六级高频",
+     "main": "可疑的；怀疑的",
+     "syn": "dubious"
+    },
+    {
+     "word": "behave",
+     "ipa": "bɪˈheɪv",
+     "tag": "六级高频",
+     "main": "表现；举止；行为",
+     "syn": "act"
+    },
+    {
+     "word": "simulation",
+     "ipa": "ˌsɪmjuˈleɪʃn",
+     "tag": "六级高频",
+     "main": "模拟；仿真；模仿",
+     "syn": "model"
+    },
+    {
+     "word": "exposure",
+     "ipa": "ɪkˈspəʊʒə",
+     "tag": "六级高频",
+     "main": "暴露；接触；曝光",
+     "syn": "contact"
+    },
+    {
+     "word": "routine",
+     "ipa": "ruːˈtiːn",
+     "tag": "六级高频",
+     "main": "常规的；例行的；日常工作",
+     "syn": "regular"
+    },
+    {
+     "word": "shift",
+     "ipa": "ʃɪft",
+     "tag": "六级高频",
+     "main": "转变；转移；轮班；移动",
+     "syn": "change"
+    },
+    {
+     "word": "narrow",
+     "ipa": "ˈnærəʊ",
+     "tag": "六级高频",
+     "main": "狭窄的；有限的；变窄",
+     "syn": "limited"
+    },
+    {
+     "word": "confirm",
+     "ipa": "kənˈfɜːm",
+     "tag": "六级高频",
+     "main": "证实；确认",
+     "syn": "verify"
+    },
+    {
+     "word": "specificity",
+     "ipa": "ˌspesɪˈfɪsəti",
+     "tag": "超纲词",
+     "main": "特异度；特异性",
+     "syn": "exactness"
+    },
+    {
+     "word": "triage",
+     "ipa": "ˈtriːɑːʒ",
+     "tag": "超纲词",
+     "main": "分诊；分类处理",
+     "syn": "sorting"
+    }
+   ]
+  },
+  {
+   "topic": "教育",
+   "title": "English Universities Face a £1.4bn Hole",
+   "source": "The Guardian / Office for Students",
+   "sdate": "2026-12-03",
+   "wc": 366,
+   "en": [
+    "English universities are facing a hole in their finances, and it is bigger than anyone expected. On 3 December, the Office for Students, the regulator for higher education in England, warned that the sector will receive £1.4 billion less income in 2026–27 than universities had forecast. The main cause is a sharp fall in the number of international students, whose fees many universities depend on.",
+    "The figures are striking. International undergraduate recruitment fell by 15.3 percent compared with last year, and postgraduate recruitment dropped by 18.9 percent. Home Office data point to about 100,000 fewer international students arriving this year than in 2025–26. Sponsored study visas fell 23 percent to 335,801 in the year to September 2026, almost half their peak in June 2023. Visas from the five biggest markets — China, India, Nigeria, the United States and Nepal — fell by 19.2 percent.",
+    "The regulator has already moved 73 institutions into its two highest categories of financial risk: 15 in \"acute financial concerns\", its second most serious grade, and 58 more in \"actual financial concerns\". It now expects about half of all providers — 136 institutions — to run an operating deficit this year, against 86 previously forecast. In the worst cases, the share could rise above half in 2027–28.",
+    "The regulator's joint chief executives, Ruth Hannant and Polly Payne, said the fall was \"driven by global political and economic factors\" and could not be dismissed as a statistical blip. Universities, they warned, can no longer depend on rising student numbers to deliver the income growth their current business models require. The Office for Students has urged institutions to take \"a much more conservative approach\" to financial planning, noting a tendency towards \"persistent optimism\".",
+    "More pressure is coming. From 2028, the government plans to charge a levy of £925 for each international student, and universities could lose further income if EU students are allowed discounted fees as part of talks with Brussels. The chief executive of the Russell Group, Libby Hackett, called the findings \"deeply concerning\". For students, the risk is quieter but real: fewer courses, larger classes, and less support — the slow price of a funding model that has run out of growth."
+   ],
+   "trans": [
+    "英格兰的大学正面临财政缺口，而且比任何人预想的都要大。12 月 3日，英格兰高等教育监管机构——学生办公室警告称，2026–27 学年该行业获得的收入将比大学此前的预测少 14亿英镑。主要原因是国际学生数量急剧下降，而许多大学都依赖他们的学费。",
+    "数字令人震惊。国际本科生招生与去年相比下降了 15.3%，研究生招生下降了18.9%。内政部的数据显示，今年抵达的国际学生比 2025–26 学年少了约 10 万人。截至 2026 年 9月的一年里，担保留学签证下降了 23%，降至 335801 份，几乎只有 2023 年 6月峰值的一半。来自五个最大生源国——中国、印度、尼日利亚、美国和尼泊尔——的签证下降了 19.2%。",
+    "监管机构已将 73 所院校列入其最高两个财务风险等级：15 所处于“严重财务担忧”（第二严重的等级），另外 58所处于“实际财务担忧”。它现在预计，今年约有一半的办学机构——136 所——将出现运营赤字，而此前预测为 86所。在最坏的情况下，这一比例在 2027–28 学年可能超过一半。",
+    "监管机构的联合首席执行官露丝·汉南特和波莉·佩恩表示，这一下降“由全球政治和经济因素驱动”，不能被当作统计上的偶然波动而不予理会。她们警告，大学不能再依赖不断增长的学生人数来带来现有商业模式所需的收入增长。学生办公室已敦促各院校在财务规划上采取“更为谨慎的做法”，并指出它们存在“持续乐观”的倾向。",
+    "更多压力还在后面。从 2028 年起，政府计划对每名国际学生征收 925 英镑的费用；如果作为与布鲁塞尔谈判的一部分，欧盟学生获得学费优惠，大学还可能损失更多收入。罗素大学集团首席执行官莉比·哈克特称这些发现“令人深感担忧”。对学生来说，风险更安静却真实存在：课程减少、班级变大、支持变少——这就是一个增长耗尽的筹资模式所付出的缓慢代价。"
+   ],
+   "vocab": [
+    {
+     "word": "finance",
+     "ipa": "ˈfaɪnæns",
+     "tag": "六级高频",
+     "main": "财政；资金；金融",
+     "syn": "funding"
+    },
+    {
+     "word": "regulator",
+     "ipa": "ˈreɡjuleɪtə",
+     "tag": "",
+     "main": "监管机构；调节器",
+     "syn": "watchdog"
+    },
+    {
+     "word": "forecast",
+     "ipa": "ˈfɔːkɑːst",
+     "tag": "六级高频",
+     "main": "预测；预报；预示",
+     "syn": "predict"
+    },
+    {
+     "word": "sector",
+     "ipa": "ˈsektə",
+     "tag": "六级高频",
+     "main": "行业；部门；扇形",
+     "syn": "industry"
+    },
+    {
+     "word": "striking",
+     "ipa": "ˈstraɪkɪŋ",
+     "tag": "六级高频",
+     "main": "惊人的；显著的；罢工的",
+     "syn": "remarkable"
+    },
+    {
+     "word": "recruitment",
+     "ipa": "rɪˈkruːtmənt",
+     "tag": "",
+     "main": "招生；招募；招聘",
+     "syn": "enrolment"
+    },
+    {
+     "word": "peak",
+     "ipa": "piːk",
+     "tag": "六级高频",
+     "main": "峰值；最高点；山峰",
+     "syn": "top"
+    },
+    {
+     "word": "category",
+     "ipa": "ˈkætəɡəri",
+     "tag": "六级高频",
+     "main": "类别；等级；范畴",
+     "syn": "class"
+    },
+    {
+     "word": "acute",
+     "ipa": "əˈkjuːt",
+     "tag": "六级高频",
+     "main": "严重的；急性的；敏锐的",
+     "syn": "severe"
+    },
+    {
+     "word": "deficit",
+     "ipa": "ˈdefɪsɪt",
+     "tag": "六级高频",
+     "main": "赤字；亏损；不足",
+     "syn": "shortfall"
+    },
+    {
+     "word": "dismiss",
+     "ipa": "dɪsˈmɪs",
+     "tag": "六级高频",
+     "main": "不予理会；驳回；解雇",
+     "syn": "ignore"
+    },
+    {
+     "word": "conservative",
+     "ipa": "kənˈsɜːvətɪv",
+     "tag": "六级高频",
+     "main": "谨慎的；保守的；保守派",
+     "syn": "cautious"
+    },
+    {
+     "word": "tendency",
+     "ipa": "ˈtendənsi",
+     "tag": "六级高频",
+     "main": "倾向；趋势；偏好",
+     "syn": "trend"
+    },
+    {
+     "word": "persistent",
+     "ipa": "pəˈsɪstənt",
+     "tag": "六级高频",
+     "main": "持续的；坚持的；执着的",
+     "syn": "continuous"
+    },
+    {
+     "word": "optimism",
+     "ipa": "ˈɒptɪmɪzəm",
+     "tag": "六级高频",
+     "main": "乐观",
+     "syn": "confidence"
+    },
+    {
+     "word": "discounted",
+     "ipa": "dɪˈskaʊntɪd",
+     "tag": "",
+     "main": "打折的；优惠的；贴现的",
+     "syn": "reduced"
+    },
+    {
+     "word": "concerning",
+     "ipa": "kənˈsɜːnɪŋ",
+     "tag": "",
+     "main": "令人担忧的；关于",
+     "syn": "worrying"
+    },
+    {
+     "word": "depend on",
+     "ipa": "dɪˈpend ɒn",
+     "tag": "六级高频",
+     "main": "依赖；依靠；取决于",
+     "syn": "rely on"
+    },
+    {
+     "word": "charge",
+     "ipa": "tʃɑːdʒ",
+     "tag": "熟词僻义",
+     "main": "收费；收取；充电；指控",
+     "syn": "bill"
+    },
+    {
+     "word": "growth",
+     "ipa": "ɡrəʊθ",
+     "tag": "六级高频",
+     "main": "增长；成长",
+     "syn": "expansion"
+    },
+    {
+     "word": "blip",
+     "ipa": "blɪp",
+     "tag": "超纲词",
+     "main": "小波动；短暂异常；哔声",
+     "syn": "fluctuation"
+    },
+    {
+     "word": "levy",
+     "ipa": "ˈlevi",
+     "tag": "超纲词",
+     "main": "征收；征税；税款",
+     "syn": "tax"
+    }
+   ]
+  },
+  {
+   "topic": "经济",
+   "title": "When China Makes Everything",
+   "source": "The Economist",
+   "sdate": "2026-12-05",
+   "wc": 357,
+   "en": [
+    "A decade of trade wars has barely slowed China's factories. China now accounts for about a third of global manufacturing value-added — the value created by turning raw materials into finished goods — against 15 percent for America in second place. Unlike Britain and America in their industrial heydays, China is not rich: GDP per head is only about $15,000. Yet no country in history has dominated manufacturing on this scale.",
+    "The edge is sharpest in the industries of the future. China makes more than four in five of the world's humanoid robots, and its grip on the parts inside them is just as strong: American robot makers still rely heavily on Chinese servo motors and rare-earth magnets. In 2025, Beijing briefly halted some American production lines by withholding those magnets — a reminder that industrial power can become leverage overnight.",
+    "The Economist's cover leader argues that this dominance is now a strategic problem, not just an economic one. In an age of robots, the paper warns, industrial might could become military power. Its answer is \"peace through industrial strength\": America and its European and Asian allies can still out-manufacture China together, and should build a friendly supply chain for robots, chips and batteries that does not depend on Beijing.",
+    "The prescription is easier to state than to carry out. Building a rival supply chain means years of investment, new mines, new factories and new skills — while China keeps moving. The same issue of the magazine examines how China keeps manufacturing more, why its leaders put so much faith in the stock market, and how America's new chip controls will hit China's AI industry. The race, it suggests, will be decided not by tariffs but by who can actually build.",
+    "For the rest of the world, the question is practical rather than abstract. Cheaper goods from Chinese factories have kept prices down for consumers everywhere, and many firms would struggle to replace Chinese suppliers. But the events of 2025 showed the other side of dependence: when one country makes nearly everything, a single political decision can stop production lines on the other side of the",
+    "world."
+   ],
+   "trans": [
+    "十年的贸易战几乎没有减缓中国工厂的步伐。中国现在约占全球制造业增加值的三分之一——增加值是指把原材料变成制成品所创造的价值——而排名第二的美国只占 15%。与英国和美国工业全盛时期不同，中国并不富裕：人均 GDP 只有约1.5 万美元。然而历史上没有任何国家以如此规模主导过制造业。",
+    "优势在未来产业中最为明显。中国制造了全球五分之四以上的人形机器人，而且对其中零部件的掌控同样牢固：美国机器人制造商仍然严重依赖中国的伺服电机和稀土磁体。2025年，北京通过扣留这些磁体，短暂地使一些美国生产线停工——这提醒人们，工业实力一夜之间就可以变成杠杆。",
+    "《经济学人》的封面社论认为，这种主导地位如今已成为一个战略问题，而不仅仅是经济问题。该杂志警告，在机器人时代，工业实力可能变成军事实力。它的答案是“以工业实力求和平”：美国及其欧洲和亚洲盟友联手仍然可以在制造业上超过中国，应该建立一条不依赖北京的、面向机器人、芯片和电池的友好供应链。",
+    "这个药方说起来容易，做起来难。建立一条竞争性的供应链意味着多年的投资、新矿、新工厂和新技能——而与此同时中国还在不断前进。同一期杂志还探讨了中国如何持续扩大制造规模、其领导人为何对股市寄予厚望，以及美国新的芯片管制将如何打击中国的 AI 产业。杂志认为，这场竞赛将不是由关税决定，而是由谁真正能造出来决定。",
+    "对世界其他国家来说，这个问题是实际的，而非抽象的。来自中国工厂的更便宜商品压低了各地消费者的价格，许多企业要替换中国供应商会很吃力。但 2025",
+    "年的事件显示了依赖的另一面：当一个国家几乎制造一切时，一项政治决定就能让地球另一边的生产线停下来。"
+   ],
+   "vocab": [
+    {
+     "word": "account for",
+     "ipa": "əˈkaʊnt fɔː",
+     "tag": "六级高频",
+     "main": "占……比例；解释；说明",
+     "syn": "make up"
+    },
+    {
+     "word": "raw",
+     "ipa": "rɔː",
+     "tag": "六级高频",
+     "main": "未加工的；原始的；生的",
+     "syn": "unprocessed"
+    },
+    {
+     "word": "dominate",
+     "ipa": "ˈdɒmɪneɪt",
+     "tag": "六级高频",
+     "main": "主导；支配；占优势",
+     "syn": "control"
+    },
+    {
+     "word": "scale",
+     "ipa": "skeɪl",
+     "tag": "六级高频",
+     "main": "规模；范围；秤；刻度",
+     "syn": "size"
+    },
+    {
+     "word": "grip",
+     "ipa": "ɡrɪp",
+     "tag": "熟词僻义",
+     "main": "掌控；紧握；把手",
+     "syn": "control"
+    },
+    {
+     "word": "rely on",
+     "ipa": "rɪˈlaɪ ɒn",
+     "tag": "六级高频",
+     "main": "依赖；依靠",
+     "syn": "depend on"
+    },
+    {
+     "word": "halt",
+     "ipa": "hɔːlt",
+     "tag": "六级高频",
+     "main": "停止；使停下；停顿",
+     "syn": "stop"
+    },
+    {
+     "word": "withhold",
+     "ipa": "wɪðˈhəʊld",
+     "tag": "",
+     "main": "扣留；拒绝给予；保留",
+     "syn": "hold back"
+    },
+    {
+     "word": "leverage",
+     "ipa": "ˈliːvərɪdʒ",
+     "tag": "",
+     "main": "杠杆；影响力；杠杆作用",
+     "syn": "influence"
+    },
+    {
+     "word": "strategic",
+     "ipa": "strəˈtiːdʒɪk",
+     "tag": "六级高频",
+     "main": "战略的",
+     "syn": "planned"
+    },
+    {
+     "word": "might",
+     "ipa": "maɪt",
+     "tag": "熟词僻义",
+     "main": "实力；力量；可能",
+     "syn": "power"
+    },
+    {
+     "word": "prescription",
+     "ipa": "prɪˈskrɪpʃn",
+     "tag": "",
+     "main": "药方；对策；处方",
+     "syn": "remedy"
+    },
+    {
+     "word": "rival",
+     "ipa": "ˈraɪvl",
+     "tag": "六级高频",
+     "main": "竞争的；对手；竞争者",
+     "syn": "competitor"
+    },
+    {
+     "word": "faith",
+     "ipa": "feɪθ",
+     "tag": "六级高频",
+     "main": "信任；信心；信仰",
+     "syn": "trust"
+    },
+    {
+     "word": "tariff",
+     "ipa": "ˈtærɪf",
+     "tag": "六级高频",
+     "main": "关税；价目表",
+     "syn": "duty"
+    },
+    {
+     "word": "practical",
+     "ipa": "ˈpræktɪkl",
+     "tag": "六级高频",
+     "main": "实际的；实用的",
+     "syn": "realistic"
+    },
+    {
+     "word": "abstract",
+     "ipa": "ˈæbstrækt",
+     "tag": "六级高频",
+     "main": "抽象的；摘要",
+     "syn": "theoretical"
+    },
+    {
+     "word": "supplier",
+     "ipa": "səˈplaɪə",
+     "tag": "",
+     "main": "供应商；供应者",
+     "syn": "provider"
+    },
+    {
+     "word": "dependence",
+     "ipa": "dɪˈpendəns",
+     "tag": "六级高频",
+     "main": "依赖；依靠；依存",
+     "syn": "reliance"
+    },
+    {
+     "word": "struggle",
+     "ipa": "ˈstrʌɡl",
+     "tag": "六级高频",
+     "main": "挣扎；努力；斗争",
+     "syn": "fight"
+    },
+    {
+     "word": "value-added",
+     "ipa": "ˈvæljuː ˈædɪd",
+     "tag": "超纲词",
+     "main": "增加值的；增值的",
+     "syn": "value-creating"
+    },
+    {
+     "word": "heyday",
+     "ipa": "ˈheɪdeɪ",
+     "tag": "超纲词",
+     "main": "全盛时期；鼎盛期",
+     "syn": "prime"
+    }
+   ]
+  },
+  {
+   "topic": "职场",
+   "title": "Europe's Founders Are Leaving for America",
+   "source": "The Economist",
+   "sdate": "2026-12-05",
+   "wc": 378,
+   "en": [
+    "Europe has a startup problem, and it is not a shortage of ideas. An analysis by The Economist finds that a third of the billion-dollar startups founded by mostly European teams between 1987 and 2025 are now headquartered in America. The founders did not leave because Europe lacks talent. They left because building a company there is needlessly hard.",
+    "Part of the problem is paperwork. A firm that wants to expand across the European Union faces 27 national corporate systems and more than 60 company forms. Hiring, taxes, stock options and insolvency all change at every border. For a young company with little time and less money, the cost of simply existing in more than one country can be fatal. The same rules that protect workers and consumers, the paper notes, can also protect incumbents: big firms can afford lawyers and compliance teams, while a two-person startup cannot.",
+    "In March, the European Commission proposed a fix: \"EU Inc\", a pan-European company that could be set up online in 48 hours for under €100, with easier stock options and fast-track insolvency. The idea won praise from founders and investors. Then member states and labour unions set about diluting it, and the plan stalled. The Economist sides with the tech bosses who want the diluted plan withdrawn and replaced. The Commission's idea was simple: one set of rules for the whole single market, instead of 27.",
+    "The stakes are larger than a company form. Startups are where new industries are born, and where the best graduates go to work. When founders move, they take jobs, tax revenue and ideas with them. America, with one language, one market and deep pools of venture capital, makes the move easy. Europe, for all its talk of sovereignty, makes staying hard. Venture capital, the fuel of young firms, is also thinner in Europe than in America, and founders say the paperwork makes the gap worse.",
+    "The paper's verdict is blunt: if the EU cannot manage this easy reform, there is little hope for the harder ones. A single market that cannot agree on a simple way to start a company will struggle to compete in artificial intelligence, biotechnology or clean energy. The founders are not waiting to find out — they are already packing."
+   ],
+   "trans": [
+    "欧洲存在创业问题，但问题不在于缺少创意。《经济学人》的一项分析发现，1987 年至 2025 年间由以欧洲人为主的团队创立的十亿美元级初创企业中，有三分之一如今总部设在美国。创始人们离开并不是因为欧洲缺乏人才，而是因为在那里创办公司不必要地艰难。",
+    "部分问题出在文书工作上。一家想在欧盟内部扩张的公司要面对 27 套国家公司制度和 60 多种公司形式。招聘、税收、股票期权和破产程序在每条边境都会变化。对一家时间不多、资金更少的年轻公司来说，仅仅是在一个以上国家存在的成本就可能是致命的。值得注意的是，同样是保护员工和消费者的规则，也可能保护既得利益者：大公司请得起律师和合规团队，而一家两个人的初创企业却请不起。",
+    "今年 3 月，欧盟委员会提出了一个解决方案：“欧盟公司”，一种泛欧公司，可以在 48 小时内在线设立，费用不到 100欧元，股票期权更简便，破产程序走快速通道。这个想法赢得了创始人和投资者的赞扬。随后，成员国和工会开始着手稀释它，计划陷入停滞。《经济学人》站在科技界老板一边，他们希望撤回被稀释的方案并取而代之。委员会的想法很简单：整个单一市场用同一套规则，而不是 27 套。",
+    "利害关系比一家公司的形式更大。初创企业是新产业诞生的地方，也是最优秀的毕业生去工作的地方。创始人一走，就会带走工作岗位、税收和创意。美国只有一种语言、一个市场和深厚的风险资本，让搬迁变得容易。而欧洲尽管一直在谈主权，却让留下来变得艰难。风险资本是年轻企业的燃料，在欧洲也比美国更稀缺，创始人们说，繁琐的文书工作让这一差距变得更糟。",
+    "该杂志的结论很直白：如果欧盟连这项简单的改革都搞不定，那么更难的改革就更没希望了。一个连如何简单开办公司都无法达成一致的单一市场，将难以在人工智能、生物技术或清洁能源领域竞争。创始人们没有等着看结果——他们已经在打包行李了。"
+   ],
+   "vocab": [
+    {
+     "word": "shortage",
+     "ipa": "ˈʃɔːtɪdʒ",
+     "tag": "六级高频",
+     "main": "短缺；不足",
+     "syn": "lack"
+    },
+    {
+     "word": "headquartered",
+     "ipa": "ˌhedˈkwɔːtəd",
+     "tag": "",
+     "main": "总部设在……",
+     "syn": "based"
+    },
+    {
+     "word": "paperwork",
+     "ipa": "ˈpeɪpəwɜːk",
+     "tag": "",
+     "main": "文书工作；文件",
+     "syn": "documents"
+    },
+    {
+     "word": "expand",
+     "ipa": "ɪkˈspænd",
+     "tag": "六级高频",
+     "main": "扩张；扩大；展开",
+     "syn": "extend"
+    },
+    {
+     "word": "fatal",
+     "ipa": "ˈfeɪtl",
+     "tag": "六级高频",
+     "main": "致命的；决定性的；命运的",
+     "syn": "deadly"
+    },
+    {
+     "word": "propose",
+     "ipa": "prəˈpəʊz",
+     "tag": "六级高频",
+     "main": "提议；提出；求婚",
+     "syn": "suggest"
+    },
+    {
+     "word": "praise",
+     "ipa": "preɪz",
+     "tag": "六级高频",
+     "main": "赞扬；称赞",
+     "syn": "applaud"
+    },
+    {
+     "word": "dilute",
+     "ipa": "daɪˈluːt",
+     "tag": "",
+     "main": "稀释；削弱；冲淡",
+     "syn": "weaken"
+    },
+    {
+     "word": "stall",
+     "ipa": "stɔːl",
+     "tag": "熟词僻义",
+     "main": "停滞；拖延；货摊",
+     "syn": "halt"
+    },
+    {
+     "word": "withdraw",
+     "ipa": "wɪðˈdrɔː",
+     "tag": "六级高频",
+     "main": "撤回；收回；退出",
+     "syn": "retract"
+    },
+    {
+     "word": "stakes",
+     "ipa": "steɪks",
+     "tag": "熟词僻义",
+     "main": "利害关系；赌注；股份",
+     "syn": "interests"
+    },
+    {
+     "word": "revenue",
+     "ipa": "ˈrevənjuː",
+     "tag": "六级高频",
+     "main": "收入；税收",
+     "syn": "income"
+    },
+    {
+     "word": "venture",
+     "ipa": "ˈventʃə",
+     "tag": "",
+     "main": "风险投资；冒险；企业",
+     "syn": "enterprise"
+    },
+    {
+     "word": "sovereignty",
+     "ipa": "ˈsɒvrənti",
+     "tag": "",
+     "main": "主权；独立",
+     "syn": "independence"
+    },
+    {
+     "word": "verdict",
+     "ipa": "ˈvɜːdɪkt",
+     "tag": "六级高频",
+     "main": "结论；裁决；判决",
+     "syn": "judgment"
+    },
+    {
+     "word": "blunt",
+     "ipa": "blʌnt",
+     "tag": "熟词僻义",
+     "main": "直白的；坦率的；钝的",
+     "syn": "frank"
+    },
+    {
+     "word": "compete",
+     "ipa": "kəmˈpiːt",
+     "tag": "六级高频",
+     "main": "竞争；比拼",
+     "syn": "rival"
+    },
+    {
+     "word": "pack",
+     "ipa": "pæk",
+     "tag": "六级高频",
+     "main": "打包；收拾；包裹",
+     "syn": "pack up"
+    },
+    {
+     "word": "graduate",
+     "ipa": "ˈɡrædʒuət",
+     "tag": "六级高频",
+     "main": "毕业生；毕业；分级",
+     "syn": "alumnus"
+    },
+    {
+     "word": "border",
+     "ipa": "ˈbɔːdə",
+     "tag": "六级高频",
+     "main": "边境；边界；镶边",
+     "syn": "frontier"
+    },
+    {
+     "word": "needlessly",
+     "ipa": "ˈniːdləsli",
+     "tag": "超纲词",
+     "main": "不必要地",
+     "syn": "unnecessarily"
+    },
+    {
+     "word": "insolvency",
+     "ipa": "ɪnˈsɒlvənsi",
+     "tag": "超纲词",
+     "main": "破产；无力偿债",
+     "syn": "bankruptcy"
+    }
+   ]
+  },
+  {
+   "topic": "传统文化",
+   "title": "China's Living Traditions Find New Life",
+   "source": "Xinhua / China Daily",
+   "sdate": "2026-11-30",
+   "wc": 1035,
+   "en": [
+    "On a November evening in Xiamen, a port city in south-east China, the gentle sound of Nanyin filled a concert hall. The music, a classical art from southern Fujian that is about a thousand years old, was performed as puppets came to life in the hands of skilled performers. The audience included officials and experts from around the world, gathered for the opening of the 21st session of UNESCO's Intergovernmental Committee for the Safeguarding of the Intangible Cultural Heritage. It was the first",
+    "time China had hosted the meeting, and the choice of setting was deliberate: here was a living tradition, still being performed, still being taught, still changing.",
+    "Intangible cultural heritage is a broad term. It covers the things that cannot be put in a museum case: folk literature, traditional music and dance, crafts, medicine and folk customs — the knowledge and skills that live only in people's hands and memories. China has catalogued more than 100,000 representative items of this kind, more than any other country. The central government has so far earmarked about 13.02 billion yuan — roughly 1.94 billion US dollars — for heritage protection, along with about 3.8 billion yuan in budgetary investment. Unlike a temple or a painting, these arts exist only while someone practises them; stop the practice, and the art is gone.",
+    "The scale of the effort reflects a simple problem: traditions die when the people who carry them disappear. In Quanzhou, the home city of Nanyin, a group of young musicians is trying to make sure that does not happen. Chen Huanxi, the lead singer and pipa player of a new Nanyin band, spends her days introducing the art's techniques to tourists at an intangible heritage theatre, and her evenings rehearsing on rooftops and in studios. On 11 November, her band performed for primary school children on a rooftop in the city — a small audience, but exactly the one that matters most.",
+    "The same logic lies behind a bigger national push. In February, five central bodies — including the Publicity Department of the Communist Party of China Central Committee, the Ministry of Education and the Ministry of Culture and Tourism — released a Three-Year Action Plan for the Revitalization of Drama (2026–28). It sets out 24 measures across seven areas, from training theatre troupes and building a library of classical repertoire to bringing performances into schools.",
+    "The plan was written against worrying numbers. Among China's 348 traditional opera types, roughly one-third are considered rare — performed by only a handful of troupes, or in danger of disappearing altogether. The education system is short of new talent: only 1,670 students are currently enrolled in vocational opera programmes across the whole country, far below what the industry needs. The plan's answer is to widen the door: optimised enrolment policies, tuition reductions and living allowances to attract young people, especially to the smaller, less-known forms. The hope is that a steadier income and a clearer career path will persuade more teenagers to choose the stage over the office.",
+    "There are signs that the approach can work. In Taizhou, in Zhejiang province, the Luantan opera troupe — a representative of national intangible cultural heritage — was dormant for nearly 30 years. Its performers had drifted away, its audiences had shrunk, and the market for its shows had collapsed. Then, with support for grassroots troupes and reforms to how they are run, young actors joined, gained practical experience on stage, and the productions reached national stages and found commercial success. \"The plan's support for grassroots troupes and reform is both encouragement and guidance,\" said Shang Wenbo, the troupe's director.",
+    "What is striking about this revival is who is doing it. The young musicians in Quanzhou, the young actors in Taizhou, the students in vocational opera schools — the people carrying these arts forward are often in their twenties. They are not preserving tradition as a museum piece. They perform on rooftops, livestream rehearsals, and mix old melodies with new staging. The tradition survives, in other words, because it is allowed to change.",
+    "The plan also reaches into classrooms. Performances are being brought into schools, and vocational programmes are being expanded. A child who meets Nanyin on a rooftop at ten years old may not become a performer, but the child will know the sound — and that familiarity is the first step towards an audience.",
+    "The market seems to agree. The \"guochao\" — literally \"national tide\" — market, covering goods and experiences with traditional Chinese style, was estimated at 2.67 trillion yuan in 2026, and the Hanfu industry alone at about 22.8 billion yuan. Museum cultural products have recorded transaction growth of more than 50 percent for several consecutive years, while people aged 18 to 34 make up more than 80 percent of online exhibition audiences. In a survey of 1,334 young people, 73.6 percent said they preferred activities with traditional-culture elements when relaxing — reading, calligraphy, tai chi, and making sachets rather than scrolling through a feed.",
+    "The appetite is not limited to China. The fourth Chinese Classics Recitation Conference has passed one million registrations, and in November it held its first international channel in Shanghai, where 55 students from 28 countries took part in a university selection at Tongji University. Students from Azerbaijan and the Dominican Republic connected with Chinese poetry through familiar ideas: a mother's love, and a mother's struggle. The poems were old; the audience was new.",
+    "None of this guarantees survival. A plan can fund troupes and train students, but it cannot force a young person to sit through an opera, or a child to pick up a pipa. What the Xiamen meeting showed, however, is that the work of keeping traditions alive is no longer framed as rescue alone. It is framed as renewal — new performers, new audiences, new forms — and the measure of success is not how faithfully the past is copied, but whether the art still has a future. On that measure, the music drifting over the rooftops of Quanzhou is a hopeful sound. The test will come in the next decade, as the generation now in school decides what to watch, what to learn and what to pay for."
+   ],
+   "trans": [
+    "11 月的一个夜晚，在中国东南部的港口城市厦门，轻柔的南音回荡在音乐厅里。这种来自闽南、有约千年历史的古典艺术，在技艺精湛的表演者手中与木偶一同鲜活起来。台下坐着来自世界各地的官员和专家，他们齐聚于此，参加联合国教科文组织保护非物质文化遗产政府间委员会第 21 届会议的开幕式。这是中国首次主办这一会议，而选址颇具深意：这里有一项活生生的传统，它仍在被表演、被传授、被改变。",
+    "非物质文化遗产是一个宽泛的概念。它涵盖那些无法放进博物馆展柜的东西：民间文学、传统音乐舞蹈、手工艺、医药和民俗——那些只存在于人们的双手与记忆中的知识和技能。中国已登记 10万多项此类代表性项目，比任何其他国家都多。中央政府迄今已拨出约 130.2 亿元人民币（约 19.4亿美元）用于遗产保护，另有约 38亿元的预算投资。与庙宇或画作不同，这些艺术只有在有人实践时才存在；一旦停止实践，艺术也就消失了。",
+    "这项工作的规模反映了一个简单的问题：当承载传统的人消失时，传统就会消亡。在南音的故乡泉州，一群年轻音乐人正努力确保这不会发生。陈焕喜是一支新南音乐队的主唱兼琵琶演奏者，白天在非遗剧场向游客介绍这门艺术的技法，晚上则在屋顶和排练室里排练。11 月 11日，她的乐队在城里的一处屋顶为小学生演出——观众不多，但正是这批观众最为重要。",
+    "同样的逻辑也体现在更大规模的国家行动背后。今年 2 月，包括中共中央宣传部、教育部和文化和旅游部在内的五个中央部门发布了《戏曲振兴三年行动计划（2026–28）》，提出了涵盖七个领域的 24项措施，从培养戏曲院团、建设经典剧目库，到把演出带进学校。",
+    "这项计划是针对令人担忧的数字制定的。在中国的 348 个传统戏曲剧种中，约三分之一被视为稀有剧种——只有少数院团还在演出，或面临彻底消失的危险。教育系统也缺少新人才：全国职业戏曲专业在校学生仅有 1670 人，远低于行业需求。计划的答案是放宽入口：优化招生政策、减免学费、发放生活补助，以吸引年轻人，特别是投身那些规模较小、不太知名的剧种。人们希望，更稳定的收入和更清晰的职业道路能说服更多青少年选择舞台而不是办公室。",
+    "有迹象表明这种做法行之有效。在浙江台州，台州乱弹剧团——国家级非物质文化遗产的代表——曾沉寂了近 30 年。演员流失了，观众减少了，演出市场也崩塌了。后来，在对基层院团的支持和院团管理改革之下，年轻演员加入进来，在舞台上积累了实践经验，剧目登上了全国舞台并取得了商业成功。剧团团长商文博说：“计划对基层院团的支持和改革，既是鼓励，也是引导。”",
+    "这次复兴最引人注目的是谁在推动它。泉州的年轻音乐人、台州的年轻演员、职业戏曲学校的学生——把这些艺术传承下去的人往往只有二十多岁。他们不是把传统当作博物馆藏品来保存，而是在屋顶上演出、直播排练、把古老的旋律与新的舞台形式结合起来。换句话说，传统之所以能存活，是因为它被允许改变。",
+    "这项计划也走进了课堂。演出正被带进学校，职业教育项目也在扩大。一个十岁的孩子在屋顶上听到南音，也许不会成为表演者，但他会记住这个声音——而这种熟悉感正是成为观众的第一步。",
+    "市场似乎也认同这一点。“国潮”——字面意思是“民族潮流”——市场涵盖具有中国传统风格的商品和体验，2026年估计规模达 2.67 万亿元人民币，仅汉服产业就约 228 亿元。博物馆文创产品的交易额已连续多年增长超过 50%，而 18至 34 岁的人占线上展览观众的 80% 以上。在一项对 1334 名年轻人的调查中，73.6%的人表示，休闲时更喜欢带有传统文化元素的活动——读书、书法、太极、做香囊，而不是刷手机。",
+    "这种热情并不仅限于中国。第四届中华经典诵读大会的报名人数已超过 100 万，11 月它在上海开设了首个国际通道，来自28 个国家的 55 名学生在同济大学参加了高校选拔。来自阿塞拜疆和多米尼加共和国的学生通过熟悉的主题与中国诗歌产",
+    "生了共鸣：母爱，以及母亲的奋斗。诗是古老的，观众是新的。",
+    "但这些都不能保证传统一定能存活下去。一项计划可以资助院团、培养学生，却无法强迫年轻人坐下来看完一场戏，也无法强迫孩子拿起琵琶。然而厦门会议表明，让传统活下去的工作不再仅仅被视为抢救，而是被视为更新——新的表演者、新的观众、新的形式——而成功的标准不是过去被多么忠实地复制，而是这门艺术是否还有未来。从这个标准看，飘荡在泉州屋顶上的音乐是一个充满希望的声音。考验将在未来十年到来，届时现在还在上学的这一代人将决定看什么、学什么、为什么付费。"
+   ],
+   "vocab": [
+    {
+     "word": "heritage",
+     "ipa": "ˈherɪtɪdʒ",
+     "tag": "六级高频",
+     "main": "遗产；传统；继承物",
+     "syn": "legacy"
+    },
+    {
+     "word": "deliberate",
+     "ipa": "dɪˈlɪbərət",
+     "tag": "六级高频",
+     "main": "故意的；深思熟虑的；商议",
+     "syn": "intentional"
+    },
+    {
+     "word": "catalogue",
+     "ipa": "ˈkætəlɒɡ",
+     "tag": "",
+     "main": "登记；编目；目录",
+     "syn": "list"
+    },
+    {
+     "word": "earmark",
+     "ipa": "ˈɪəmɑːk",
+     "tag": "",
+     "main": "拨出；指定用途；打耳标",
+     "syn": "allocate"
+    },
+    {
+     "word": "carry",
+     "ipa": "ˈkæri",
+     "tag": "六级高频",
+     "main": "承载；传承；携带",
+     "syn": "bear"
+    },
+    {
+     "word": "rehearse",
+     "ipa": "rɪˈhɜːs",
+     "tag": "",
+     "main": "排练；演习；复述",
+     "syn": "practise"
+    },
+    {
+     "word": "repertoire",
+     "ipa": "ˈrepətwɑː",
+     "tag": "",
+     "main": "剧目；保留剧目；全部技能",
+     "syn": "collection"
+    },
+    {
+     "word": "dormant",
+     "ipa": "ˈdɔːmənt",
+     "tag": "",
+     "main": "沉寂的；休眠的；静止的",
+     "syn": "inactive"
+    },
+    {
+     "word": "shrink",
+     "ipa": "ʃrɪŋk",
+     "tag": "六级高频",
+     "main": "缩小；减少；收缩",
+     "syn": "decrease"
+    },
+    {
+     "word": "collapse",
+     "ipa": "kəˈlæps",
+     "tag": "六级高频",
+     "main": "崩塌；倒塌；崩溃",
+     "syn": "fall apart"
+    },
+    {
+     "word": "grassroots",
+     "ipa": "ˈɡrɑːsruːts",
+     "tag": "",
+     "main": "基层的；群众的；草根",
+     "syn": "local"
+    },
+    {
+     "word": "allowance",
+     "ipa": "əˈlaʊəns",
+     "tag": "六级高频",
+     "main": "补助；津贴；允许",
+     "syn": "subsidy"
+    },
+    {
+     "word": "striking",
+     "ipa": "ˈstraɪkɪŋ",
+     "tag": "六级高频",
+     "main": "引人注目的；显著的；罢工的",
+     "syn": "remarkable"
+    },
+    {
+     "word": "preserve",
+     "ipa": "prɪˈzɜːv",
+     "tag": "六级高频",
+     "main": "保护；保存；腌制",
+     "syn": "protect"
+    },
+    {
+     "word": "livestream",
+     "ipa": "ˈlaɪvstriːm",
+     "tag": "",
+     "main": "直播",
+     "syn": "broadcast live"
+    },
+    {
+     "word": "appetite",
+     "ipa": "ˈæpɪtaɪt",
+     "tag": "六级高频",
+     "main": "兴趣；渴望；食欲",
+     "syn": "hunger"
+    },
+    {
+     "word": "register",
+     "ipa": "ˈredʒɪstə",
+     "tag": "六级高频",
+     "main": "报名；登记；注册；登记簿",
+     "syn": "sign up"
+    },
+    {
+     "word": "guarantee",
+     "ipa": "ˌɡærənˈtiː",
+     "tag": "六级高频",
+     "main": "保证；担保；保证书",
+     "syn": "ensure"
+    },
+    {
+     "word": "renewal",
+     "ipa": "rɪˈnjuːəl",
+     "tag": "",
+     "main": "更新；复兴；续期",
+     "syn": "revival"
+    },
+    {
+     "word": "faithfully",
+     "ipa": "ˈfeɪθfəli",
+     "tag": "",
+     "main": "忠实地；如实地",
+     "syn": "loyally"
+    },
+    {
+     "word": "intangible",
+     "ipa": "ɪnˈtændʒəbl",
+     "tag": "超纲词",
+     "main": "非物质的；无形的；摸不着的",
+     "syn": "immaterial"
+    },
+    {
+     "word": "troupe",
+     "ipa": "truːp",
+     "tag": "超纲词",
+     "main": "剧团；演出团",
+     "syn": "company"
+    }
+   ]
+  }
+ ]
+}

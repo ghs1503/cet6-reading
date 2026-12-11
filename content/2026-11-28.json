@@ -1,0 +1,1146 @@
+{
+ "date": "2026-11-28",
+ "n": 5,
+ "total_vocab": 145,
+ "pages": 22,
+ "pdf": "2026-11-28.pdf",
+ "trial": false,
+ "articles": [
+  {
+   "title": "Plastic litter turns a turtle paradise into a deadly trap",
+   "en": [
+    "Every year, thousands of female Olive Ridley sea turtles return to the sandy shores near the Rushikulya river in Odisha, India, to lay their eggs. It is one of the most important nesting sites in the world for the species. Yet a new study reveals that the beaches where the turtles nest are littered with plastic waste, discarded fishing nets, synthetic ropes and other debris.",
+    "Researchers from the CSIR-National Institute of Oceanography in Goa examined four major nesting beaches. They recorded a staggering 1,103 litter items across the sites, and plastics accounted for more than 85 per cent of the total waste. The team also documented 237 dead hatchlings and 121 entangled babies, many of them caught in abandoned nets and ropes before they could reach the ocean.",
+    "Using several environmental indicators, the researchers categorised all four beaches as either “dirty” or “extremely dirty”. One measure, the Hazardous Items Index, ranged from 0.38 to 1.86, indicating the presence of potentially dangerous materials. At one beach, the team found evidence of transboundary litter, which suggests that some debris had travelled considerable distances through ocean currents.",
+    "The findings highlight the intense human pressure on a habitat that is vital to the survival of the species. For a hatchling, the journey from nest to sea takes only a few minutes, but a single piece of net can turn that short journey into a fatal obstacle. Unlike adult turtles, babies cannot free themselves once they are trapped, and most die of exhaustion or are eaten by predators.",
+    "The scale of the problem reflects how the coast is used. Fishing communities depend on these same shores, and nets, ropes and plastic containers are part of everyday working life. Once such items are discarded at sea or on the sand, currents and tides can carry them along the coast and pile them up exactly where the turtles come ashore. That is why the team argues that protecting the beach alone is not enough: the sources of the litter, both local and distant, have to be addressed as well.",
+    "The researchers say the results stress the urgent need to protect globally important nesting habitats. They argue that regular clean-ups, stricter control of fishing gear and greater awareness among local communities could substantially reduce the threat. Without such action, they warn, one of nature’s most remarkable gatherings could gradually disappear."
+   ],
+   "trans": [
+    "每年，成千上万只雌性榄绿海龟都会回到印度奥里萨邦鲁希库利亚河附近的沙滩上产卵。这里是该物种在全球最重要的筑巢地之一。然而一项新研究揭示，海龟筑巢的海滩上遍布塑料垃圾、废弃渔网、合成绳索和其他碎屑。",
+    "果阿的 CSIR 国家海洋学研究所的研究人员考察了四处主要筑巢海滩。他们在这些地点共记录到惊人的 1,103 件垃圾，其中塑料占全部垃圾的 85% 以上。研究团队还记录了 237 只死亡的幼龟和 121 只被缠住的幼龟，其中许多在抵达大海之前就被废弃的渔网和绳索困住了。",
+    "研究人员使用多项环境指标，将四处海滩全部归类为“脏”或“极脏”。其中一项指标——有害物品指数——介于 0.38 至 1.86 之间，表明存在潜在危险物质。在一处海滩，团队还发现了跨境垃圾的证据，这表明部分碎屑曾随洋流漂流了相当远的距离。",
+    "这些发现凸显了人类活动给这一对物种生存至关重要的栖息地带来的巨大压力。对幼龟来说，从巢穴到大海的旅程只需几分钟，但一张渔网就可能把这段短短的路变成致命障碍。与成年海龟不同，幼龟一旦被困便无法自救，大多会力竭而死，或被捕食者吃掉。",
+    "问题的规模也反映了这片海岸的使用方式。渔业社区同样依赖这些海岸谋生，渔网、绳索和塑料容器都是日常劳作的一部分。这类物品一旦被丢弃在海里或沙滩上，洋流和潮汐就会把它们沿海岸搬运，恰好堆积在海龟上岸的地方。正因如此，研究团队认为，仅保护海滩本身是不够的：无论是本地的还是远方漂来的垃圾源头，都必须一并治理。",
+    "研究人员表示，这些结果凸显了保护全球重要筑巢栖息地的紧迫性。他们认为，定期清理、更严格地管控渔具、提高当地社区的意识，可以大幅减少这一威胁。他们警告说，如果不采取此类行动，大自然最壮观的聚集景象之一可能会逐渐消失。"
+   ],
+   "vocab": [
+    {
+     "word": "species",
+     "ipa": "ˈspiːʃiːz",
+     "tag": "六级高频",
+     "main": "物种；种类，类型",
+     "syn": "kind, type"
+    },
+    {
+     "word": "reveal",
+     "ipa": "rɪˈviːl",
+     "tag": "六级高频",
+     "main": "揭示，显示；透露，泄露；展示，展现",
+     "syn": "show, disclose"
+    },
+    {
+     "word": "discard",
+     "ipa": "dɪˈskɑːd",
+     "tag": "",
+     "main": "丢弃，抛弃；放弃（观念、做法）；（名词）被丢弃的东西",
+     "syn": "throw away, abandon"
+    },
+    {
+     "word": "synthetic",
+     "ipa": "sɪnˈθetɪk",
+     "tag": "",
+     "main": "合成的，人造的；综合的；虚假的，不自然的",
+     "syn": "artificial, man-made ↔ natural"
+    },
+    {
+     "word": "debris",
+     "ipa": "ˈdebriː",
+     "tag": "",
+     "main": "碎屑，残骸，垃圾",
+     "syn": "rubbish, wreckage"
+    },
+    {
+     "word": "examine",
+     "ipa": "ɪɡˈzæmɪn",
+     "tag": "六级高频",
+     "main": "考察，检查；审问，盘问；诊察，体检",
+     "syn": "inspect, investigate"
+    },
+    {
+     "word": "document",
+     "ipa": "ˈdɒkjument",
+     "tag": "",
+     "main": "记录，记载；（名词）文件，公文，证件；（动词）为…提供证明",
+     "syn": "record, register"
+    },
+    {
+     "word": "abandoned",
+     "ipa": "əˈbændənd",
+     "tag": "",
+     "main": "被遗弃的，废弃的；无约束的，放纵的；无人使用的",
+     "syn": "deserted, discarded"
+    },
+    {
+     "word": "indicator",
+     "ipa": "ˈɪndɪkeɪtə",
+     "tag": "",
+     "main": "指标，指示物；指示器，指针；（英式）转向灯，信号灯",
+     "syn": "sign, measure"
+    },
+    {
+     "word": "indicate",
+     "ipa": "ˈɪndɪkeɪt",
+     "tag": "六级高频",
+     "main": "表明，指示；示意，指出；象征，暗示",
+     "syn": "suggest, show"
+    },
+    {
+     "word": "potentially",
+     "ipa": "pəˈtenʃəli",
+     "tag": "",
+     "main": "潜在地，可能地",
+     "syn": "possibly"
+    },
+    {
+     "word": "evidence",
+     "ipa": "ˈevɪdəns",
+     "tag": "六级高频",
+     "main": "证据，迹象；（动词）证明，表明；迹象，痕迹",
+     "syn": "proof, sign"
+    },
+    {
+     "word": "considerable",
+     "ipa": "kənˈsɪdərəbl",
+     "tag": "",
+     "main": "相当大的，可观的；值得考虑的，重要的",
+     "syn": "significant, substantial"
+    },
+    {
+     "word": "highlight",
+     "ipa": "ˈhaɪlaɪt",
+     "tag": "",
+     "main": "凸显，强调；（名词）最精彩的部分，亮点；标亮，挑染",
+     "syn": "emphasise, underline"
+    },
+    {
+     "word": "intense",
+     "ipa": "ɪnˈtens",
+     "tag": "",
+     "main": "强烈的，巨大的；热切的，专注的；剧烈的，强烈的（光、疼痛）",
+     "syn": "strong, extreme"
+    },
+    {
+     "word": "vital",
+     "ipa": "ˈvaɪtl",
+     "tag": "六级高频",
+     "main": "至关重要的；生命的，维持生命必需的；充满活力的",
+     "syn": "crucial, essential"
+    },
+    {
+     "word": "survival",
+     "ipa": "səˈvaɪvl",
+     "tag": "",
+     "main": "生存，存活；幸存，幸存者；残存物，遗留物",
+     "syn": "continued existence"
+    },
+    {
+     "word": "fatal",
+     "ipa": "ˈfeɪtl",
+     "tag": "",
+     "main": "致命的；重大的，毁灭性的；命定的，命中注定的",
+     "syn": "deadly, lethal"
+    },
+    {
+     "word": "obstacle",
+     "ipa": "ˈɒbstəkl",
+     "tag": "",
+     "main": "障碍，阻碍；障碍物（实物）",
+     "syn": "barrier, hindrance"
+    },
+    {
+     "word": "exhaustion",
+     "ipa": "ɪɡˈzɔːstʃən",
+     "tag": "",
+     "main": "精疲力竭；耗尽，枯竭（资源、精力）",
+     "syn": "extreme tiredness, fatigue"
+    },
+    {
+     "word": "urgent",
+     "ipa": "ˈɜːdʒənt",
+     "tag": "",
+     "main": "紧迫的，紧急的；催促的，坚持要求的；急需处理的",
+     "syn": "pressing, immediate"
+    },
+    {
+     "word": "awareness",
+     "ipa": "əˈweənəs",
+     "tag": "",
+     "main": "意识，认识",
+     "syn": "consciousness, recognition"
+    },
+    {
+     "word": "substantially",
+     "ipa": "səbˈstænʃəli",
+     "tag": "",
+     "main": "大幅地，实质上；基本上，大体上；坚实地",
+     "syn": "significantly, considerably"
+    },
+    {
+     "word": "threat",
+     "ipa": "θret",
+     "tag": "六级高频",
+     "main": "威胁；恐吓，威胁的话；凶兆，危险的迹象",
+     "syn": "danger, risk"
+    },
+    {
+     "word": "remarkable",
+     "ipa": "rɪˈmɑːkəbl",
+     "tag": "",
+     "main": "非凡的，显著的；值得注意的，引人注目的",
+     "syn": "extraordinary, striking"
+    },
+    {
+     "word": "gradually",
+     "ipa": "ˈɡrædʒuəli",
+     "tag": "",
+     "main": "逐渐地",
+     "syn": "slowly, step by step"
+    },
+    {
+     "word": "account for",
+     "ipa": "əˈkaʊnt fə",
+     "tag": "熟词僻义",
+     "main": "占（比例）；解释，说明；是…的原因；对…负责",
+     "syn": "make up, represent"
+    },
+    {
+     "word": "stress",
+     "ipa": "stres",
+     "tag": "熟词僻义",
+     "main": "强调，着重指出；（名词）压力，紧张；重音；（动词）使紧张，施压",
+     "syn": "emphasise, highlight"
+    },
+    {
+     "word": "current",
+     "ipa": "ˈkʌrənt",
+     "tag": "熟词僻义",
+     "main": "水流，洋流；（形）当前的，现行的；（名）电流，气流；潮流，趋势",
+     "syn": "flow, stream"
+    },
+    {
+     "word": "hatchling",
+     "ipa": "ˈhætʃlɪŋ",
+     "tag": "超纲词",
+     "main": "刚孵出的幼崽",
+     "syn": ""
+    },
+    {
+     "word": "entangled",
+     "ipa": "ɪnˈtæŋɡld",
+     "tag": "超纲词",
+     "main": "被缠住的；卷入，陷入（纠纷、复杂局面）",
+     "syn": "trapped, caught"
+    },
+    {
+     "word": "transboundary",
+     "ipa": "ˌtrænzˈbaʊndəri",
+     "tag": "超纲词",
+     "main": "跨越边界的，跨境的",
+     "syn": ""
+    }
+   ],
+   "topic": "环境保护",
+   "source": "Nature",
+   "sdate": "2026-11-23",
+   "wc": 392
+  },
+  {
+   "title": "The four-day week: working less, living better?",
+   "en": [
+    "What happens when a whole company moves to a four-day week without cutting pay? A major international study published in Nature Human Behaviour followed 2,896 employees in 141 organisations, mostly in the United States, Canada, the United Kingdom, Ireland, Australia and New Zealand. The rule behind the trials was simple: 80 per cent of the hours for 100 per cent of the pay.",
+    "The change was real. Average weekly hours fell from about 39 to 34, and the most common working week shrank from 40 hours to 32. Employees reported clear improvements: burnout dropped, job satisfaction rose, and both mental and physical health improved. In 12 control companies, where nothing changed, well-being stayed flat.",
+    "The benefits, however, were not shared equally. Workers who cut eight hours or more gained the most, while those who reduced their hours by only one to four hours improved far less. In other words, the size of the reduction mattered more than the label of a “four-day week”. The authors also warn that their findings probably overestimate the true effect, because the companies that volunteered for the trials were already enthusiastic about the idea.",
+    "A smaller Swiss pilot, reported in November 2026, points in the same direction. Four organisations — a construction firm, a bank, an HR consultancy and a social-sector organisation — cut working hours to between 34 and 38 a week on full pay. After six months, work-related exhaustion had decreased significantly. At the bank, sick days fell by 31 per cent compared with the previous year; at the construction company, sickness absence in the pilot group fell from 10.1 per cent to 5.5 per cent, while it stayed almost unchanged among colleagues who were not taking part.",
+    "The researchers are careful about the limits of their evidence. The international trial involved mostly professional and service organisations in high-income, English-speaking countries, and a large majority of the employees worked remotely or in hybrid patterns. Companies also chose to take part, rather than being selected at random. The results therefore say most about workplaces that are already open to change, and less about factories, hospitals or small firms where presence at fixed hours is harder to avoid.",
+    "Researchers behind both studies offer the same advice: shorter hours work only when work itself is redesigned. Shorter meetings, clear priorities and protected time for focused work matter more than simply removing a day. Treated as a restructuring of how work is organised, rather than a gift of free time, the four-day week appears capable of protecting both health and performance."
+   ],
+   "trans": [
+    "当一整家公司在不减薪的情况下改为四天工作制，会发生什么？《自然·人类行为》发表的一项大型国际研究追踪了 141 家机构的 2,896 名员工，这些机构主要位于美国、加拿大、英国、爱尔兰、澳大利亚和新西兰。试验背后的规则很简单：80% 的工时，100% 的工资。",
+    "变化是实实在在的。平均每周工时从约 39 小时降到 34 小时，最常见的周工时从 40 小时缩短到 32 小时。员工报告了明显的改善：职业倦怠下降，工作满意度上升，身心健康都有所改善。而在 12 家什么都没改变的对照公司里，员工的幸福感保持不变。",
+    "然而，收益并非人人均等。工时减少 8 小时或以上的员工获益最多，而只减少 1 到 4 小时的员工改善要小得多。换句话说，减少的幅度比“四天工作制”这个名头更重要。作者还警告说，他们的发现可能高估了真实效果，因为自愿参加试验的公司本来就对这个想法充满热情。",
+    "2026 年 11 月报道的一项规模较小的瑞士试点也指向同一方向。四家机构——一家建筑公司、一家银行、一家人力资源咨询公司和一家社会部门机构——在全薪下把周工时降到 34 至 38 小时。六个月后，与工作相关的疲惫感显著下降。银行的病假天数比上一年减少了 31%；建筑公司试点组的病假率从 10.1% 降到 5.5%，而未参加试点的同事则几乎没有变化。",
+    "研究人员对证据的局限性也保持了谨慎。这项国际试验涉及的主要是高收入英语国家的专业与服务类机构，且绝大多数员工是远程或混合办公。公司也是自主报名参加，而非随机抽选。因此，这些结果最能说明的，是那些本就愿意改变的工作场所；对于工厂、医院或难以避免固定工时的小企业，参考价值相对有限。",
+    "两项研究背后的研究人员给出了相同的建议：只有当工作本身被重新设计时，缩短工时才有效。更短的会议、清晰的优先级、受保护的专注工作时间，比简单地砍掉一天更重要。如果把四天工作制当作对工作组织方式的重构，而不是一份免费时间的礼物，它似乎有能力同时守护健康与绩效。"
+   ],
+   "vocab": [
+    {
+     "word": "employee",
+     "ipa": "ɪmˈplɔɪiː",
+     "tag": "六级高频",
+     "main": "雇员，员工",
+     "syn": ""
+    },
+    {
+     "word": "organisation",
+     "ipa": "ˌɔːɡənaɪˈzeɪʃn",
+     "tag": "",
+     "main": "机构，组织；组织结构，安排，条理",
+     "syn": "institution, body"
+    },
+    {
+     "word": "publish",
+     "ipa": "ˈpʌblɪʃ",
+     "tag": "",
+     "main": "发表，出版；出版（书刊）；公布，发布；发表",
+     "syn": "release, issue"
+    },
+    {
+     "word": "trial",
+     "ipa": "ˈtraɪəl",
+     "tag": "六级高频",
+     "main": "试验，试行；审判，审理；试用；考验，磨难；选拔赛",
+     "syn": "experiment, pilot"
+    },
+    {
+     "word": "average",
+     "ipa": "ˈævərɪdʒ",
+     "tag": "",
+     "main": "平均的；平均数；（动词）平均为，平均达到；（形）普通的，平庸的",
+     "syn": "mean"
+    },
+    {
+     "word": "shrink",
+     "ipa": "ʃrɪŋk",
+     "tag": "",
+     "main": "缩小，减少；收缩，缩水（织物）；退缩，畏缩",
+     "syn": "contract, reduce ↔ expand"
+    },
+    {
+     "word": "improvement",
+     "ipa": "ɪmˈpruːvmənt",
+     "tag": "",
+     "main": "改善，改进；改进之处；好转，改善的事物",
+     "syn": "progress, enhancement"
+    },
+    {
+     "word": "satisfaction",
+     "ipa": "ˌsætɪsˈfækʃn",
+     "tag": "",
+     "main": "满意，满意度；赔偿，补偿；履行，偿清（债务、义务）",
+     "syn": "contentment ↔ dissatisfaction"
+    },
+    {
+     "word": "physical",
+     "ipa": "ˈfɪzɪkl",
+     "tag": "六级高频",
+     "main": "身体的，体力的；物理的，物质的；（名词）体检",
+     "syn": "bodily ↔ mental"
+    },
+    {
+     "word": "benefit",
+     "ipa": "ˈbenɪfɪt",
+     "tag": "六级高频",
+     "main": "益处，好处；（名词）福利，救济金，津贴；（动词）有益于，使受益",
+     "syn": "advantage, gain"
+    },
+    {
+     "word": "gain",
+     "ipa": "ɡeɪn",
+     "tag": "",
+     "main": "获得，获益；（名词）收益，利润，增加；（动词）赢得，增重",
+     "syn": "obtain, acquire"
+    },
+    {
+     "word": "reduction",
+     "ipa": "rɪˈdʌkʃn",
+     "tag": "",
+     "main": "减少，降低；缩减量，折扣；降低，简化",
+     "syn": "cut, decrease"
+    },
+    {
+     "word": "warn",
+     "ipa": "wɔːn",
+     "tag": "",
+     "main": "警告，提醒；预先通知，提醒注意",
+     "syn": "caution, alert"
+    },
+    {
+     "word": "volunteer",
+     "ipa": "ˌvɒlənˈtɪə",
+     "tag": "",
+     "main": "自愿参加；志愿者；（名词）志愿兵；（形）自愿的，志愿的",
+     "syn": "offer, step forward"
+    },
+    {
+     "word": "enthusiastic",
+     "ipa": "ɪnˌθjuːziˈæstɪk",
+     "tag": "",
+     "main": "热情的，热衷的",
+     "syn": "keen, eager"
+    },
+    {
+     "word": "sector",
+     "ipa": "ˈsektə",
+     "tag": "",
+     "main": "部门，行业领域；扇形，扇区；防区，分区",
+     "syn": "industry, field"
+    },
+    {
+     "word": "decrease",
+     "ipa": "dɪˈkriːs",
+     "tag": "",
+     "main": "减少，下降；减少量，减小",
+     "syn": "decline, drop ↔ increase"
+    },
+    {
+     "word": "significantly",
+     "ipa": "sɪɡˈnɪfɪkəntli",
+     "tag": "六级高频",
+     "main": "显著地；有意义地；意味深长地",
+     "syn": "markedly, considerably"
+    },
+    {
+     "word": "redesign",
+     "ipa": "ˌriːdɪˈzaɪn",
+     "tag": "",
+     "main": "重新设计",
+     "syn": "restructure, rethink"
+    },
+    {
+     "word": "priority",
+     "ipa": "praɪˈɒrəti",
+     "tag": "六级高频",
+     "main": "优先事项，优先级；优先权，优先处理权",
+     "syn": "precedence"
+    },
+    {
+     "word": "capable",
+     "ipa": "ˈkeɪpəbl",
+     "tag": "",
+     "main": "有能力的，能够……的；有才干的，干练的，能干的",
+     "syn": "able, competent"
+    },
+    {
+     "word": "performance",
+     "ipa": "pəˈfɔːməns",
+     "tag": "六级高频",
+     "main": "绩效，表现；演出，表演；执行，完成；性能",
+     "syn": "achievement, output"
+    },
+    {
+     "word": "flat",
+     "ipa": "flæt",
+     "tag": "熟词僻义",
+     "main": "（数据）持平的，没有变化的；（形）平坦的，扁平的；单调的；（名）（英式）公寓",
+     "syn": "unchanged, level"
+    },
+    {
+     "word": "label",
+     "ipa": "ˈleɪbl",
+     "tag": "熟词僻义",
+     "main": "名头，标签式的称呼；（名词）（实物）标签，商标；（动词）贴标签，把…称为",
+     "syn": "name, tag"
+    },
+    {
+     "word": "control",
+     "ipa": "kənˈtrəʊl",
+     "tag": "熟词僻义",
+     "main": "（实验的）对照组；控制，支配，管理；控制装置；自制，克制",
+     "syn": "comparison group"
+    },
+    {
+     "word": "burnout",
+     "ipa": "ˈbɜːnaʊt",
+     "tag": "超纲词",
+     "main": "职业倦怠；烧坏，烧尽（设备、电路）",
+     "syn": ""
+    },
+    {
+     "word": "overestimate",
+     "ipa": "ˌəʊvərˈestɪmeɪt",
+     "tag": "超纲词",
+     "main": "高估；（名词）过高的估计",
+     "syn": ""
+    },
+    {
+     "word": "restructuring",
+     "ipa": "ˌriːˈstrʌktʃərɪŋ",
+     "tag": "超纲词",
+     "main": "重构，结构调整",
+     "syn": ""
+    }
+   ],
+   "topic": "职场",
+   "source": "Nature Human Behaviour",
+   "sdate": "2025-07-21",
+   "wc": 424
+  },
+  {
+   "title": "A 'low-gear' economy leaves young people stuck at the door",
+   "en": [
+    "Young people in Britain are bearing the brunt of a “low-gear economy”, a deputy governor of the Bank of England has warned. Clare Lombardelli said that an unfolding conflict in the Middle East had triggered a surge in energy prices and clouded the outlook for the economy, contributing to an increase in youth unemployment.",
+    "The problem, she explained, is not mass job losses. Employers are holding on to the staff they already have, but freezing new recruitment. “It’s what I call a low-gear economy. So a labour market where you’re seeing a real fall-off in hiring. But actually, we’re not seeing much in the way of redundancies. What’s going on is this kind of low hire, low fire dynamic,” she said.",
+    "This pattern protects people who already have jobs, but it hits newcomers hardest. The sectors cutting back most sharply on hiring — hospitality and retail — are exactly those that usually give young people their first start in the labour market. The Bank’s own surveys suggest that some employers now regard hiring a young person as riskier than it used to be.",
+    "The numbers are sobering. Unemployment in the UK has risen this year to 4.7 per cent, while youth unemployment has climbed at a sharper rate to its highest level outside the Covid pandemic since 2015. The number of young people who are not in education, employment or training — a group often called NEETs — has climbed to almost one million.",
+    "In a speech on the same day, Lombardelli added detail to the picture. Vacancies across the economy are around 14 per cent below their level just before the pandemic, she said, but the falls are far steeper in the sectors where young people usually start: about 19 per cent lower in accommodation and food services, and 46 per cent lower in retail. Young people aged 16 to 24 make up only about an eighth of the labour force, yet they account for more than half of the rise in unemployment since mid-2022.",
+    "Lombardelli joined the majority of the Bank’s rate-setting committee in voting to lift the base rate from 3.75 per cent to 4 per cent, the first increase in three years, and she would not rule out another rise in December. Much, she said, would depend on how the conflict develops and what happens to energy prices. For young jobseekers, however, the immediate question is simpler: when will the door to work open again?"
+   ],
+   "trans": [
+    "英格兰银行一位副行长警告说，英国年轻人正在首当其冲地承受“低档位经济”的代价。克莱尔·洛姆巴德利表示，中东一场正在演变的冲突引发了能源价格飙升，并使经济前景蒙上阴影，进而推高了青年失业率。",
+    "她解释说，问题不在于大规模失业。雇主们留住了已有的员工，却冻结了新招聘。“这就是我所说的低档位经济。一个招聘明显下滑的劳动力市场，但实际上裁员并不多。正在发生的是一种‘低招聘、低裁员’的态势，”她说。",
+    "这种模式保护了已有工作的人，却对新入场者打击最重。招聘收缩最厉害的行业——酒店餐饮和零售——恰恰是通常给年轻人提供第一份工作的行业。英格兰银行自己的调查显示，一些雇主如今认为雇用年轻人比过去风险更大。",
+    "数字令人清醒。今年英国失业率已升至 4.7%，而青年失业率上升得更快，达到了 2015 年以来除新冠疫情时期之外的最高水平。既不在教育、就业也不在培训中的年轻人——这一群体常被称为 NEET——数量已攀升至近一百万。",
+    "在同日的一场演讲中，洛姆巴德利为这幅图景补充了细节。她说，全经济范围的职位空缺比疫情前低约 14%，但在年轻人通常起步的行业，降幅要陡峭得多：住宿和餐饮服务业低约 19%，零售业低约 46%。16 至 24 岁的年轻人只占劳动力的约八分之一，却占了 2022 年年中以来失业增幅的一半以上。",
+    "洛姆巴德利与英格兰银行利率制定委员会的多数成员一起投票，将基准利率从 3.75% 提高到 4%，这是三年来的首次加息；她也不排除 12 月再次加息的可能性。她说，很大程度上要看冲突如何演变、能源价格走势如何。然而对年轻求职者来说，眼前的问题更简单：职场的大门何时才能再次打开？"
+   ],
+   "vocab": [
+    {
+     "word": "deputy",
+     "ipa": "ˈdepjuti",
+     "tag": "",
+     "main": "副手，副职的；代理人，代表；（美）警长助理",
+     "syn": "vice-, assistant"
+    },
+    {
+     "word": "trigger",
+     "ipa": "ˈtrɪɡə",
+     "tag": "",
+     "main": "引发，触发；（名词）扳机，触发器；起因，诱因",
+     "syn": "spark, cause"
+    },
+    {
+     "word": "surge",
+     "ipa": "sɜːdʒ",
+     "tag": "",
+     "main": "激增，猛涨；（动词）汹涌，涌动；（名词）浪涌，电涌",
+     "syn": "sharp rise, spike"
+    },
+    {
+     "word": "outlook",
+     "ipa": "ˈaʊtlʊk",
+     "tag": "",
+     "main": "前景，展望；观点，看法；景色，瞭望处",
+     "syn": "prospect, forecast"
+    },
+    {
+     "word": "contribute",
+     "ipa": "kənˈtrɪbjuːt",
+     "tag": "六级高频",
+     "main": "促成，导致；作出贡献；投稿，撰稿；捐款，捐助；出力，作贡献",
+     "syn": "lead to, add to"
+    },
+    {
+     "word": "employer",
+     "ipa": "ɪmˈplɔɪə",
+     "tag": "",
+     "main": "雇主",
+     "syn": ""
+    },
+    {
+     "word": "recruitment",
+     "ipa": "rɪˈkruːtmənt",
+     "tag": "",
+     "main": "招聘；招募，征召（成员、新兵）",
+     "syn": "hiring"
+    },
+    {
+     "word": "redundancy",
+     "ipa": "rɪˈdʌndənsi",
+     "tag": "",
+     "main": "（英式）裁员；多余，冗余；重复，啰嗦",
+     "syn": "layoff"
+    },
+    {
+     "word": "pattern",
+     "ipa": "ˈpætn",
+     "tag": "六级高频",
+     "main": "模式，格局；图案，花样；样品，纸样",
+     "syn": "model, trend"
+    },
+    {
+     "word": "protect",
+     "ipa": "prəˈtekt",
+     "tag": "六级高频",
+     "main": "保护；实行贸易保护，保护（本国产业）",
+     "syn": "shield, safeguard"
+    },
+    {
+     "word": "sector",
+     "ipa": "ˈsektə",
+     "tag": "",
+     "main": "行业，部门；扇形，扇区；防区，分区",
+     "syn": "industry, field"
+    },
+    {
+     "word": "sharply",
+     "ipa": "ˈʃɑːpli",
+     "tag": "",
+     "main": "急剧地，猛烈地；严厉地，尖刻地；清晰地，醒目地",
+     "syn": "dramatically, steeply"
+    },
+    {
+     "word": "regard",
+     "ipa": "rɪˈɡɑːd",
+     "tag": "",
+     "main": "认为，看待；（名词）关心，尊敬；问候；（动词）注视，凝视",
+     "syn": "consider, view"
+    },
+    {
+     "word": "risk",
+     "ipa": "rɪsk",
+     "tag": "六级高频",
+     "main": "风险；（动词）使…冒风险，冒险做",
+     "syn": "danger, hazard"
+    },
+    {
+     "word": "unemployment",
+     "ipa": "ˌʌnɪmˈplɔɪmənt",
+     "tag": "",
+     "main": "失业；失业率；失业人数；失业状态",
+     "syn": "joblessness"
+    },
+    {
+     "word": "climb",
+     "ipa": "klaɪm",
+     "tag": "",
+     "main": "攀升，上升；攀登，爬；徐徐上升；攀附生长；（名词）攀登",
+     "syn": "rise, increase"
+    },
+    {
+     "word": "pandemic",
+     "ipa": "pænˈdemɪk",
+     "tag": "",
+     "main": "大流行病；（形）（疾病）大流行的，波及广泛的",
+     "syn": "epidemic（范围较小）"
+    },
+    {
+     "word": "training",
+     "ipa": "ˈtreɪnɪŋ",
+     "tag": "",
+     "main": "培训，训练；锻炼，训练；岗前培训，在职培训",
+     "syn": "coaching, instruction"
+    },
+    {
+     "word": "majority",
+     "ipa": "məˈdʒɒrəti",
+     "tag": "六级高频",
+     "main": "大多数；多数票，多数差额；法定成年",
+     "syn": "most ↔ minority"
+    },
+    {
+     "word": "depend",
+     "ipa": "dɪˈpend",
+     "tag": "",
+     "main": "取决于；依靠，依赖",
+     "syn": "rely on, hinge on"
+    },
+    {
+     "word": "immediate",
+     "ipa": "ɪˈmiːdiət",
+     "tag": "",
+     "main": "眼前的，立即的；紧邻的，直接的；立刻的，即时的",
+     "syn": "instant, urgent"
+    },
+    {
+     "word": "conflict",
+     "ipa": "ˈkɒnflɪkt",
+     "tag": "六级高频",
+     "main": "冲突；（动词）相冲突，抵触；（名词）内心矛盾，斗争",
+     "syn": "clash, dispute"
+    },
+    {
+     "word": "freeze",
+     "ipa": "friːz",
+     "tag": "熟词僻义",
+     "main": "冻结，暂停；结冰，冻住；冻僵，呆住；（名词）严寒期，冻结",
+     "syn": "suspend, halt"
+    },
+    {
+     "word": "dynamic",
+     "ipa": "daɪˈnæmɪk",
+     "tag": "熟词僻义",
+     "main": "态势，动态格局；（形）动态的，充满活力的；（名词）动力，推动因素",
+     "syn": "pattern, forces at play"
+    },
+    {
+     "word": "rule out",
+     "ipa": "ruːl aʊt",
+     "tag": "熟词僻义",
+     "main": "排除（可能性）；划掉，排除在外；宣布…出局",
+     "syn": "exclude ↔ rule in"
+    },
+    {
+     "word": "bear the brunt of",
+     "ipa": "beə ðə brʌnt ɒv",
+     "tag": "超纲词",
+     "main": "首当其冲，承受最主要的冲击",
+     "syn": ""
+    },
+    {
+     "word": "sobering",
+     "ipa": "ˈsəʊbərɪŋ",
+     "tag": "超纲词",
+     "main": "令人清醒的，发人深省的；使人严肃的，使清醒的",
+     "syn": ""
+    },
+    {
+     "word": "NEET",
+     "ipa": "niːt",
+     "tag": "超纲词",
+     "main": "尼特族（不读书、不就业、不接受培训的年轻人）",
+     "syn": ""
+    }
+   ],
+   "topic": "经济",
+   "source": "The Guardian",
+   "sdate": "2026-11-10",
+   "wc": 409
+  },
+  {
+   "title": "Jinan charms global Gen Z: where ancient springs meet futuristic robots",
+   "en": [
+    "Ten young people from around the world spent three days in Jinan, Shandong province, in mid-November, taking part in “Opportunity China 2026: Global Gen Z Views on Jinan”. The cultural exchange programme, held from 15 to 17 November, invited them to explore the city’s history, culture and modern development, and to share what they found with audiences back home. At the launch ceremony, the visitors were appointed “Jinan Ambassadors” and encouraged to tell the city’s stories to the world.",
+    "For some visitors, the trip turned textbook knowledge into firsthand experience. Shahnoza Amirbekova, a Tajik student at Renmin University of China, has lived in China for five years. Her Chinese name is Li Qingzhao — the same as that of the renowned Song Dynasty poet who was born in Jinan. She had first read about Baotu Spring in her Chinese textbooks. “To stand at Baotu Spring and see with my own eyes what the text described was a wonderful feeling,” she said.",
+    "Danish student Simon Sprogoe Christensen found echoes of home beside Daming Lake. “Both Jinan and Copenhagen are water cities. Copenhagen is famous for its lakes, ocean and canals, while Jinan is renowned for Baotu Spring and Daming Lake,” he said. At the Jiaoji Railway Museum, he gained a deeper understanding of how railways and infrastructure shaped China’s development — a subject he had studied in class. The exhibits, he noted, also reminded him of Denmark’s centuries-old shipping tradition.",
+    "Other stops revealed traditions that remain part of everyday life. For Vietnamese student Nguyen Song Hanh, a traditional tea ceremony offered a closer look at Chinese culture. “In China, tea is not just an everyday drink. It is also a way for people to communicate,” she said, adding that every detail of brewing carries its own cultural meaning.",
+    "The journey also leapt from heritage to innovation. At an embodied-AI industrial base, the group watched humanoid robots perform, a concrete demonstration of the shift from traditional production to intelligent manufacturing. “History is not just words in books,” Amirbekova observed. “Springs, poetry and old streets — culture is woven into the life of ordinary people.”"
+   ],
+   "trans": [
+    "11 月中旬，来自世界各地的十位年轻人来到山东济南，度过了三天时间，参加“机遇中国 2026：全球 Z 世代看济南”活动。这场 11 月 15 日至 17 日举行的文化交流活动邀请他们探索这座城市的历史、文化与现代发展，并把所见所闻分享给自己国家的受众。在启动仪式上，来访者们被聘为“济南宣传大使”，并被鼓励向世界讲述济南故事。",
+    "对一些来访者来说，这趟旅程把课本知识变成了亲身体验。沙赫诺扎·阿米尔别科娃是中国人民大学的塔吉克斯坦留学生，已在中国生活五年。她的中文名叫李清照——与出生于济南的宋代著名词人同名。她最初是在中文课本里读到趵突泉的。“站在趵突泉边，亲眼看到课文里描写的景象，感觉太美妙了，”她说。",
+    "丹麦学生西蒙·斯普罗格·克里斯滕森在大明湖畔找到了家乡的影子。“济南和哥本哈根都是水城。哥本哈根以湖泊、海洋和运河闻名，而济南以趵突泉和大明湖著称，”他说。在胶济铁路博物馆，他对铁路和基础设施如何塑造中国发展有了更深的理解——这正是他在课堂上学过的课题。他提到，展品也让他想起了丹麦数百年的航运传统。",
+    "其他站点则展现了至今仍是日常生活一部分的传统。对越南学生阮双幸来说，一场传统茶艺表演让她得以近距离了解中国文化。“在中国，茶不只是一种日常饮品，也是人们沟通交流的一种方式，”她说，并补充道，冲泡的每个细节都有其独特的文化含义。",
+    "这趟旅程还从文化遗产一跃来到创新前沿。在一处具身智能产业基地，一行人观看了人形机器人表演，这是从传统生产向智能制造转变的生动展示。“历史不只是书本上的文字，”阿米尔别科娃感慨道。“泉水、诗词和老街——文化就编织在普通人的生活之中。”"
+   ],
+   "vocab": [
+    {
+     "word": "province",
+     "ipa": "ˈprɒvɪns",
+     "tag": "",
+     "main": "省；领域，范围；地方，各省（the provinces）",
+     "syn": "region（范围更宽）"
+    },
+    {
+     "word": "exchange",
+     "ipa": "ɪksˈtʃeɪndʒ",
+     "tag": "六级高频",
+     "main": "交流；交换；（名词）交易所；汇兑，外汇；（动词）兑换",
+     "syn": "swap, interaction"
+    },
+    {
+     "word": "explore",
+     "ipa": "ɪkˈsplɔː",
+     "tag": "",
+     "main": "探索，考察；勘探，探测；探讨，研究",
+     "syn": "investigate, discover"
+    },
+    {
+     "word": "development",
+     "ipa": "dɪˈveləpmənt",
+     "tag": "六级高频",
+     "main": "发展；新进展，事态发展；开发，研制；开发项目",
+     "syn": "growth, progress"
+    },
+    {
+     "word": "audience",
+     "ipa": "ˈɔːdiəns",
+     "tag": "六级高频",
+     "main": "受众，观众；听众，读者；接见，拜见",
+     "syn": "viewers, listeners"
+    },
+    {
+     "word": "appoint",
+     "ipa": "əˈpɔɪnt",
+     "tag": "",
+     "main": "任命，委派；约定，指定（时间、地点）",
+     "syn": "name, designate"
+    },
+    {
+     "word": "textbook",
+     "ipa": "ˈtekstbʊk",
+     "tag": "",
+     "main": "课本，教科书；（形）典型的，教科书式的",
+     "syn": "coursebook"
+    },
+    {
+     "word": "renowned",
+     "ipa": "rɪˈnaʊnd",
+     "tag": "",
+     "main": "著名的，闻名的",
+     "syn": "famous, celebrated"
+    },
+    {
+     "word": "describe",
+     "ipa": "dɪˈskraɪb",
+     "tag": "六级高频",
+     "main": "描写，描述；把…称为，把…描述为；勾勒，画出",
+     "syn": "depict, portray"
+    },
+    {
+     "word": "canal",
+     "ipa": "kəˈnæl",
+     "tag": "",
+     "main": "运河；（人体）管道，管；灌溉渠，水道",
+     "syn": "waterway"
+    },
+    {
+     "word": "gain",
+     "ipa": "ɡeɪn",
+     "tag": "",
+     "main": "获得，增进；（名词）收益，利润，增加；（动词）赢得，增重",
+     "syn": "acquire, obtain"
+    },
+    {
+     "word": "infrastructure",
+     "ipa": "ˈɪnfrəstrʌktʃə",
+     "tag": "六级高频",
+     "main": "基础设施；下层结构，基础结构（义项单一）",
+     "syn": "facilities, framework"
+    },
+    {
+     "word": "shape",
+     "ipa": "ʃeɪp",
+     "tag": "",
+     "main": "塑造，决定……的形成；（名词）形状，外形，状况；（动词）形成，塑造",
+     "syn": "form, mould"
+    },
+    {
+     "word": "reveal",
+     "ipa": "rɪˈviːl",
+     "tag": "六级高频",
+     "main": "展现，揭示；透露，泄露；展示，展现",
+     "syn": "show, uncover"
+    },
+    {
+     "word": "tradition",
+     "ipa": "trəˈdɪʃn",
+     "tag": "",
+     "main": "传统；惯例，传统做法",
+     "syn": "custom, heritage"
+    },
+    {
+     "word": "ceremony",
+     "ipa": "ˈserəməni",
+     "tag": "",
+     "main": "仪式，典礼；礼仪，礼节；客套，拘谨",
+     "syn": "ritual, rite"
+    },
+    {
+     "word": "detail",
+     "ipa": "ˈdiːteɪl",
+     "tag": "",
+     "main": "细节；（动词）详细说明，列举；派遣，选派；详情",
+     "syn": "particular, aspect"
+    },
+    {
+     "word": "communicate",
+     "ipa": "kəˈmjuːnɪkeɪt",
+     "tag": "六级高频",
+     "main": "沟通，交流；传达，表达；传播（疾病）；相通，连接",
+     "syn": "interact, convey"
+    },
+    {
+     "word": "heritage",
+     "ipa": "ˈherɪtɪdʒ",
+     "tag": "",
+     "main": "遗产，传统；继承物，祖传财产",
+     "syn": "legacy, tradition"
+    },
+    {
+     "word": "innovation",
+     "ipa": "ˌɪnəˈveɪʃn",
+     "tag": "六级高频",
+     "main": "创新；新方法，新事物（一项具体的创新）",
+     "syn": "invention, breakthrough"
+    },
+    {
+     "word": "observe",
+     "ipa": "əbˈzɜːv",
+     "tag": "",
+     "main": "评论道；观察；遵守，奉行；庆祝（节日）",
+     "syn": "remark, note"
+    },
+    {
+     "word": "poetry",
+     "ipa": "ˈpəʊətri",
+     "tag": "",
+     "main": "诗歌，诗词；诗意，美感",
+     "syn": "verse"
+    },
+    {
+     "word": "ordinary",
+     "ipa": "ˈɔːdnri",
+     "tag": "",
+     "main": "普通的，平常的；平凡的；常任的，正常的",
+     "syn": "common, everyday ↔ extraordinary"
+    },
+    {
+     "word": "spring",
+     "ipa": "sprɪŋ",
+     "tag": "熟词僻义",
+     "main": "泉，泉水；春天；弹簧，发条；跳跃，弹性；（动词）跳，突然出现，起源于",
+     "syn": "fountain（人工喷泉）"
+    },
+    {
+     "word": "echo",
+     "ipa": "ˈekəʊ",
+     "tag": "熟词僻义",
+     "main": "呼应，相似之处；（名词）回声，回音；（动词）回响，附和，重复",
+     "syn": "resonance, parallel"
+    },
+    {
+     "word": "concrete",
+     "ipa": "ˈkɒŋkriːt",
+     "tag": "熟词僻义",
+     "main": "具体的，实实在在的；（名词）混凝土；（形）实物的，有形的；（动词）用混凝土铺设",
+     "syn": "specific, tangible ↔ abstract"
+    },
+    {
+     "word": "firsthand",
+     "ipa": "ˌfɜːstˈhænd",
+     "tag": "超纲词",
+     "main": "亲身的，第一手的；（副词）直接地，亲身地",
+     "syn": ""
+    },
+    {
+     "word": "humanoid",
+     "ipa": "ˈhjuːmənɔɪd",
+     "tag": "超纲词",
+     "main": "人形的；（名词）人形生物，人形机器人",
+     "syn": ""
+    },
+    {
+     "word": "brewing",
+     "ipa": "ˈbruːɪŋ",
+     "tag": "超纲词",
+     "main": "冲泡（茶、咖啡）；酿造（啤酒）；酝酿，正在发生",
+     "syn": ""
+    }
+   ],
+   "topic": "传统文化",
+   "source": "China Daily",
+   "sdate": "2026-11-25",
+   "wc": 352
+  },
+  {
+   "title": "Will a social media ban help young minds? Britain is preparing to find out",
+   "en": [
+    "Britain plans to ban social media for children under 16 next spring. Rather than simply arguing about whether the ban is a good idea, researchers are preparing to measure what it actually does. The health charity Wellcome has awarded £9.3 million to ten research projects that will follow more than 300,000 young people across England, Wales and Scotland. Together, they form the world’s largest scientific assessment of social media restrictions and mental health.",
+    "The teams will compare young people’s mental health before and after the ban is introduced. Crucially, they intend to look beyond screen time. The projects will examine how young people’s lives change: their friendships, their sleep, their physical activity, and what they do instead of scrolling. They will also ask whether teenagers find ways around the restrictions, because a ban that is widely circumvented may change far less than policymakers expect.",
+    "The methods are varied. Alongside surveys and interviews with young people and their parents, researchers will track sleep and activity using wearable devices. Some participants will donate their social media data, so that scientists can see what they were exposed to before the ban. One project, led by the University of Birmingham, covers 16 schools and 800 pupils. Another, at UCL, will follow more than 3,000 pupils and use anonymised health records to check whether rates of depression and anxiety change after the restrictions take effect.",
+    "The study is designed to reflect the diversity of teenage life. Participants will include young people with anxiety or depression, neurodivergent young people, and those from different socioeconomic backgrounds, in both urban and rural areas. That matters, researchers say, because the same restriction may benefit one group and harm another. For some teenagers, social media is a source of pressure; for others, it is a vital connection to friends and support.",
+    "Australia introduced a similar ban earlier, and other countries are watching Britain closely. Early findings are expected before the UK restrictions begin, and the full results could shape online safety policy far beyond Britain. As one of Wellcome’s research leads put it, this is a critical moment to evaluate how a major change to the digital world affects youth mental health — with evidence, rather than opinion."
+   ],
+   "trans": [
+    "英国计划在明年春天禁止 16 岁以下未成年人使用社交媒体。研究人员没有停留在“禁令好不好”的争论上，而是准备实测它到底会带来什么。健康慈善机构 Wellcome 已向十个研究项目拨款 930 万英镑，这些项目将追踪英格兰、威尔士和苏格兰的 30 多万名年轻人。它们共同构成了全球规模最大的、针对社交媒体限制与心理健康的科学评估。",
+    "研究团队将比较禁令实施前后年轻人的心理健康状况。关键在于，他们打算超越“屏幕时间”本身。这些项目将考察年轻人生活的变化：他们的友谊、睡眠、身体活动，以及他们用何种活动替代刷屏。团队还会追问：青少年是否会找到绕过限制的办法——因为一项被普遍绕过的禁令，其实际改变可能远小于政策制定者的预期。",
+    "研究方法多种多样。除了对年轻人和家长进行问卷调查与访谈，研究人员还将用可穿戴设备追踪睡眠和活动。一些参与者会捐赠自己的社交媒体数据，让科学家看到他们在禁令之前接触过什么内容。伯明翰大学牵头的一个项目覆盖 16 所学校、800 名学生；伦敦大学学院的另一个项目将追踪 3,000 多名学生，并使用匿名化的健康记录，查看限制生效后抑郁和焦虑的发生率是否发生变化。",
+    "这项研究的设计意在反映青少年生活的多样性。参与者将包括患有焦虑或抑郁的年轻人、神经多样性青年，以及来自不同社会经济背景、身处城市和乡村地区的年轻人。研究人员说，这一点很重要，因为同一项限制可能让一部分人受益、却伤害另一部分人。对一些青少年来说，社交媒体是压力来源；对另一些人来说，它是与朋友和支持系统相连的重要纽带。",
+    "澳大利亚此前已推出类似禁令，其他国家正密切关注英国。初步结果预计将在英国限制措施开始前公布，完整结果可能会影响远超英国范围的网络安全政策。正如 Wellcome 的一位研究负责人所说，这是一个关键时刻：要用证据、而不是主观意见，来评估数字世界的重大变化如何影响青年心理健康。"
+   ],
+   "vocab": [
+    {
+     "word": "ban",
+     "ipa": "bæn",
+     "tag": "",
+     "main": "禁令；禁止",
+     "syn": "prohibition, prohibit"
+    },
+    {
+     "word": "measure",
+     "ipa": "ˈmeʒə",
+     "tag": "六级高频",
+     "main": "测量，衡量；（名词）措施，办法；量度，标准；（动词）衡量，估量",
+     "syn": "assess, gauge"
+    },
+    {
+     "word": "award",
+     "ipa": "əˈwɔːd",
+     "tag": "",
+     "main": "授予，拨款；（名词）奖，奖项，奖金；裁定，赔偿金",
+     "syn": "grant, present"
+    },
+    {
+     "word": "assessment",
+     "ipa": "əˈsesmənt",
+     "tag": "",
+     "main": "评估；评定，估价（税务、房产）",
+     "syn": "evaluation, appraisal"
+    },
+    {
+     "word": "restriction",
+     "ipa": "rɪˈstrɪkʃn",
+     "tag": "",
+     "main": "限制，管制措施；限制性规定，约束（义项单一）",
+     "syn": "limit, control"
+    },
+    {
+     "word": "compare",
+     "ipa": "kəmˈpeə",
+     "tag": "",
+     "main": "比较，对照；把…比作；比拟",
+     "syn": "contrast"
+    },
+    {
+     "word": "examine",
+     "ipa": "ɪɡˈzæmɪn",
+     "tag": "六级高频",
+     "main": "考察，研究；审问，盘问；诊察，体检",
+     "syn": "investigate, study"
+    },
+    {
+     "word": "activity",
+     "ipa": "ækˈtɪvəti",
+     "tag": "",
+     "main": "活动；活跃，忙碌；具体活动（activities）",
+     "syn": "action, exercise"
+    },
+    {
+     "word": "survey",
+     "ipa": "ˈsɜːveɪ",
+     "tag": "六级高频",
+     "main": "调查，问卷调查；（动词）勘测，审视，调查；（名词）测量，概述",
+     "syn": "poll, questionnaire"
+    },
+    {
+     "word": "track",
+     "ipa": "træk",
+     "tag": "",
+     "main": "追踪，跟踪记录；（名词）轨道，跑道，小径，足迹，曲目",
+     "syn": "monitor, follow"
+    },
+    {
+     "word": "expose",
+     "ipa": "ɪkˈspəʊz",
+     "tag": "",
+     "main": "使接触，使暴露；揭露，揭发；使面临，使遭受；展出",
+     "syn": "subject to, reveal"
+    },
+    {
+     "word": "depression",
+     "ipa": "dɪˈpreʃn",
+     "tag": "",
+     "main": "抑郁，抑郁症；经济萧条，不景气；低气压；洼地，凹陷",
+     "syn": "low mood（程度较轻）"
+    },
+    {
+     "word": "anxiety",
+     "ipa": "æŋˈzaɪəti",
+     "tag": "",
+     "main": "焦虑；渴望，急切（正式）",
+     "syn": "worry, unease"
+    },
+    {
+     "word": "diversity",
+     "ipa": "daɪˈvɜːsəti",
+     "tag": "",
+     "main": "多样性",
+     "syn": "variety, range"
+    },
+    {
+     "word": "reflect",
+     "ipa": "rɪˈflekt",
+     "tag": "",
+     "main": "反映，体现；反射（光、热、影像）；沉思，认真思考",
+     "syn": "represent, mirror"
+    },
+    {
+     "word": "benefit",
+     "ipa": "ˈbenɪfɪt",
+     "tag": "六级高频",
+     "main": "使受益；益处；（名词）福利，救济金，津贴；（动词）有益于，使受益",
+     "syn": "advantage, gain"
+    },
+    {
+     "word": "pressure",
+     "ipa": "ˈpreʃə",
+     "tag": "六级高频",
+     "main": "压力；（名词）压强；催促，紧迫；（动词）施压，强迫",
+     "syn": "stress, strain"
+    },
+    {
+     "word": "vital",
+     "ipa": "ˈvaɪtl",
+     "tag": "六级高频",
+     "main": "至关重要的，不可或缺的；生命的，维持生命必需的；充满活力的",
+     "syn": "crucial, essential"
+    },
+    {
+     "word": "connection",
+     "ipa": "kəˈnekʃn",
+     "tag": "",
+     "main": "联系，纽带；连接点，接头；转乘，接驳；关系，人脉",
+     "syn": "link, tie"
+    },
+    {
+     "word": "evaluate",
+     "ipa": "ɪˈvæljueɪt",
+     "tag": "",
+     "main": "评估，评价；求…的值，计算（数学）",
+     "syn": "assess, appraise"
+    },
+    {
+     "word": "evidence",
+     "ipa": "ˈevɪdəns",
+     "tag": "六级高频",
+     "main": "证据；（动词）证明，表明；迹象，痕迹",
+     "syn": "proof, data"
+    },
+    {
+     "word": "introduce",
+     "ipa": "ˌɪntrəˈdjuːs",
+     "tag": "",
+     "main": "推出，实施（新制度）；介绍，引进；提出（议案）；主持；使初次接触",
+     "syn": "launch, bring in"
+    },
+    {
+     "word": "beyond",
+     "ipa": "bɪˈjɒnd",
+     "tag": "熟词僻义",
+     "main": "不止于，超出……范围；在…那边，远于；迟于，超过；无法理解，无法做到",
+     "syn": "past, more than"
+    },
+    {
+     "word": "take effect",
+     "ipa": "teɪk ɪˈfekt",
+     "tag": "熟词僻义",
+     "main": "生效，开始实施；见效，起作用（药物、措施）",
+     "syn": "become effective"
+    },
+    {
+     "word": "around",
+     "ipa": "əˈraʊnd",
+     "tag": "熟词僻义",
+     "main": "绕过，避开；在…周围，到处；大约；现存的，在附近的",
+     "syn": "bypass"
+    },
+    {
+     "word": "circumvent",
+     "ipa": "ˌsɜːkəmˈvent",
+     "tag": "超纲词",
+     "main": "规避，绕过（规则）；设法克服，设法避免；智取，绕过",
+     "syn": "bypass, evade"
+    },
+    {
+     "word": "wearable",
+     "ipa": "ˈweərəbl",
+     "tag": "超纲词",
+     "main": "可穿戴的；可穿戴设备；耐穿的，可穿的；（名词）可穿戴设备",
+     "syn": ""
+    },
+    {
+     "word": "socioeconomic",
+     "ipa": "ˌsəʊsiəʊˌiːkəˈnɒmɪk",
+     "tag": "超纲词",
+     "main": "社会经济的",
+     "syn": ""
+    }
+   ],
+   "topic": "心理健康",
+   "source": "BBC",
+   "sdate": "2026-11-18",
+   "wc": 368
+  }
+ ]
+}

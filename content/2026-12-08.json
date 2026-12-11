@@ -1,0 +1,1106 @@
+{
+ "date": "2026-12-08",
+ "n": 6,
+ "total_vocab": 132,
+ "pages": 13,
+ "pdf": "2026-12-08.pdf",
+ "trial": false,
+ "articles": [
+  {
+   "topic": "科技",
+   "title": "Gaia's New Map Charts Two Billion Stars",
+   "source": "ESA / BBC Sky at Night Magazine",
+   "sdate": "2026-12-03",
+   "wc": 382,
+   "en": [
+    "The European Space Agency's Gaia mission has released the most detailed map of our Galaxy ever made, showing the light of two billion stars across the whole night sky. It is part of a huge new set of data covering half of the observations collected during Gaia's eleven-year survey of the heavens, and the full catalogue is free for any researcher in the world to use.",
+    "The scale of the release is hard to grasp. It covers 66 months of observations and holds more than 400 terabytes of information, including 1.5 trillion measurements of 2.8 billion stars and other objects in the Milky Way and beyond. Astronomers say the data will keep researchers busy for years, and that new discoveries are likely to keep coming as teams dig through it.",
+    "One of the most striking finds is a haul of dormant black holes. Gaia had previously found only three of these sleeping giants in our Galaxy. The new data add 23 more, each more than five times the mass of the Sun. The largest is 37 times the Sun's mass, and the nearest sits just 650 light-years from Earth.",
+    "The black holes were found not by their light, which they give off almost none of, but by the wobble they cause in a companion star. As the unseen black hole pulls on its partner, the star moves slightly back and forth, and Gaia's precise measurements pick up that tiny motion. Such objects are almost impossible to spot by other means, which is why so few were known before.",
+    "The release also contains thousands of candidate exoplanets, planets beyond our Solar System, with hundreds effectively confirmed. Among them are temperate giant planets larger than Jupiter, a candidate world with two suns, and a newborn planet still forming inside a stellar nursery. Each candidate must still be checked by other telescopes before it counts as a confirmed discovery.",
+    "Gaia was launched in December 2013 and finished its sky survey in 2025. Its variable stars will help scientists measure vast cosmic distances and study how fast the Universe is expanding. As one mission scientist put it, Gaia is turning a vision from more than thirty years ago into reality, and the second half of its observations, still to be released, may hold still bigger surprises."
+   ],
+   "trans": [
+    "欧洲航天局的盖亚任务发布了迄今最精细的银河系地图，呈现了整个夜空中二十亿颗恒星的光芒。这是盖亚十一年巡天观测中一半数据的大规模新发布的一部分，完整星表免费向全世界任何研究人员开放。",
+    "这次发布的规模难以想象。它涵盖了 66 个月的观测，包含 400 多 TB 的信息，其中有对银河系内外 28亿颗恒星及其他天体的 1.5万亿次测量。天文学家说，这些数据够研究人员忙上好几年，而且随着各团队深入挖掘，还可能不断有新发现。",
+    "最引人注目的发现之一是一批休眠黑洞。此前盖亚在银河系里只找到过三个这样的沉睡巨兽。新数据又增加了 23个，每个质量都超过太阳的五倍。其中最大的相当于太阳质量的 37 倍，最近的一个距离地球仅 650 光年。",
+    "这些黑洞不是靠它们发出的光找到的——它们几乎不发光——而是靠它们让伴星产生的摆动。看不见的黑洞拉扯着它的伴星，恒星便轻微地来回移动，盖亚精确的测量捕捉到了这种细微的运动。用其他方法几乎不可能发现这类天体，这也是此前所知甚少的原因。",
+    "这次发布还包含数千颗系外行星候选体，即太阳系以外的行星，其中数百颗已基本得到确认。它们中有比木星更大的温带巨行星、一颗拥有两个太阳的候选行星，以及一颗仍在恒星育婴室里形成的新生行星。每个候选体在算作确认发现之前，仍需其他望远镜进一步核查。",
+    "盖亚于 2013 年 12 月发射，2025 年完成巡天。它的变星将帮助科学家测量巨大的宇宙距离，研究宇宙膨胀的速度。正如一位任务科学家所说，盖亚正在把三十多年前的一个愿景变成现实，而尚待发布的另一半观测数据中，可能还藏着更大的惊喜。"
+   ],
+   "vocab": [
+    {
+     "word": "detailed",
+     "ipa": "ˈdiːteɪld",
+     "tag": "六级高频",
+     "main": "详细的；精细的",
+     "syn": "thorough"
+    },
+    {
+     "word": "galaxy",
+     "ipa": "ˈɡæləksi",
+     "tag": "六级高频",
+     "main": "星系；银河",
+     "syn": "star system"
+    },
+    {
+     "word": "release",
+     "ipa": "rɪˈliːs",
+     "tag": "六级高频",
+     "main": "发布；发行；释放；放开",
+     "syn": "publication"
+    },
+    {
+     "word": "observation",
+     "ipa": "ˌɒbzəˈveɪʃn",
+     "tag": "六级高频",
+     "main": "观察；观测；观察结果",
+     "syn": "watching"
+    },
+    {
+     "word": "survey",
+     "ipa": "ˈsɜːveɪ",
+     "tag": "六级高频",
+     "main": "调查；巡天观测；测量；勘测",
+     "syn": "study"
+    },
+    {
+     "word": "grasp",
+     "ipa": "ɡrɑːsp",
+     "tag": "六级高频",
+     "main": "理解；领会；抓住；紧握",
+     "syn": "understand"
+    },
+    {
+     "word": "measurement",
+     "ipa": "ˈmeʒəmənt",
+     "tag": "",
+     "main": "测量；度量",
+     "syn": "measuring"
+    },
+    {
+     "word": "striking",
+     "ipa": "ˈstraɪkɪŋ",
+     "tag": "六级高频",
+     "main": "显著的；引人注目的",
+     "syn": "noticeable"
+    },
+    {
+     "word": "dormant",
+     "ipa": "ˈdɔːmənt",
+     "tag": "",
+     "main": "休眠的；静止的",
+     "syn": "sleeping"
+    },
+    {
+     "word": "companion",
+     "ipa": "kəmˈpæniən",
+     "tag": "",
+     "main": "伴侣；伴星；同伴",
+     "syn": "partner"
+    },
+    {
+     "word": "wobble",
+     "ipa": "ˈwɒbl",
+     "tag": "",
+     "main": "摇摆；摆动",
+     "syn": "sway"
+    },
+    {
+     "word": "precise",
+     "ipa": "prɪˈsaɪs",
+     "tag": "六级高频",
+     "main": "精确的；准确的",
+     "syn": "exact"
+    },
+    {
+     "word": "candidate",
+     "ipa": "ˈkændɪdət",
+     "tag": "六级高频",
+     "main": "候选者；候选体；应试者",
+     "syn": "possible choice"
+    },
+    {
+     "word": "temperate",
+     "ipa": "ˈtemprət",
+     "tag": "",
+     "main": "温和的；温带的",
+     "syn": "mild"
+    },
+    {
+     "word": "nursery",
+     "ipa": "ˈnɜːsəri",
+     "tag": "熟词僻义",
+     "main": "育婴室；苗圃；托儿所",
+     "syn": "breeding ground"
+    },
+    {
+     "word": "launch",
+     "ipa": "lɔːntʃ",
+     "tag": "六级高频",
+     "main": "发射；发起；上市；开办",
+     "syn": "send off"
+    },
+    {
+     "word": "variable",
+     "ipa": "ˈveəriəbl",
+     "tag": "",
+     "main": "可变的；变星；变量",
+     "syn": "changeable"
+    },
+    {
+     "word": "vast",
+     "ipa": "vɑːst",
+     "tag": "六级高频",
+     "main": "巨大的；广阔的",
+     "syn": "huge"
+    },
+    {
+     "word": "expand",
+     "ipa": "ɪkˈspænd",
+     "tag": "六级高频",
+     "main": "扩张；膨胀；扩大；详述",
+     "syn": "grow"
+    },
+    {
+     "word": "vision",
+     "ipa": "ˈvɪʒn",
+     "tag": "六级高频",
+     "main": "愿景；视力；想象",
+     "syn": "dream"
+    },
+    {
+     "word": "beyond",
+     "ipa": "bɪˈjɒnd",
+     "tag": "六级高频",
+     "main": "在……之外；超出；除……以外",
+     "syn": "past"
+    },
+    {
+     "word": "exoplanet",
+     "ipa": "ˌeksəʊˈplænɪt",
+     "tag": "超纲词",
+     "main": "系外行星",
+     "syn": "alien planet"
+    }
+   ]
+  },
+  {
+   "topic": "环境",
+   "title": "Antarctic Sea Ice Hits a Record Low — Again",
+   "source": "Australian Antarctic Division / Xinhua",
+   "sdate": "2026-11-27",
+   "wc": 357,
+   "en": [
+    "Satellite observations show that Antarctic sea ice fell to record daily lows in October 2026, going even below the extremely low levels seen in October 2023. That year, poor sea ice conditions led to the deaths of thousands of emperor penguin chicks, a warning of what is at stake when the ice fails.",
+    "The ice reached its annual winter maximum of 17.72 million square kilometres on 11 September, the third-lowest maximum since satellite records began in 1979. It then shrank by about 1.3 million square kilometres in just four weeks, an area roughly the size of South Africa, at a time of year when the ocean should still be freezing and the ice cover advancing.",
+    "By mid-October, total sea ice around Antarctica was about 2.3 million square kilometres, or 12 percent, below its long-term average for that time of year, the lowest on record for mid-October. The four lowest winter maximums since 1979 have now all occurred in the last four years, a run with no precedent in the satellite era.",
+    "The loss is not only about area. The sea ice season is also getting shorter, by up to three or four months in many areas, as ice grows later and retreats earlier. That matters for wildlife: krill larvae shelter under the ice and feed on the tiny algae that grow within it, and krill in turn feed the whales, seals and penguins of the Southern Ocean.",
+    "Emperor penguins are among the most exposed. They breed on stable coastal fast ice, and when that ice breaks up before the chicks have grown their waterproof feathers, the young birds can drown. A British Antarctic Survey study linked the record-low ice of late 2023 to exactly such losses, when whole colonies lost their young.",
+    "Scientists link the decline since 2015 mainly to warmer upper-ocean water, along with changing winds and air temperatures. Much remains unknown, and Australia plans a voyage in 2028 to the East Antarctic marginal ice zone to study how waves, storms and ocean heat shape the ice that so much life depends on, and how its loss may weaken the ocean's ability to absorb carbon dioxide."
+   ],
+   "trans": [
+    "卫星观测显示，2026 年 10 月南极海冰面积降至有记录以来的日最低值，甚至低于 2023 年 10月的极低水平。那一年，糟糕的海冰状况导致数千只帝企鹅幼雏死亡，提醒人们海冰一旦失守意味着什么。",
+    "海冰在 9 月 11 日达到年度冬季最大值 1772 万平方公里，为 1979年卫星记录开始以来第三低的最大值。随后它在短短四周内缩小了约 130万平方公里，面积大致相当于南非——而这个时节本应是海洋继续结冰、海冰持续扩张的时候。",
+    "到 10 月中旬，南极周围的海冰总量比该时期的长期平均值低约 230 万平方公里，即 12%，为 10月中旬有记录以来的最低值。自 1979年以来四个最低的冬季最大值，如今全部出现在过去四年里，在卫星时代里史无前例。",
+    "损失不仅在于面积。许多地区的海冰季节也在缩短，最多可达三到四个月，因为海冰形成得更晚、消退得更早。这对野生动物至关重要：磷虾幼体藏身于冰下，以冰内生长的微小藻类为食，而磷虾又是南大洋鲸、海豹和企鹅的食物。",
+    "帝企鹅是最易受影响的物种之一。它们在稳定的沿岸固定冰上繁殖，如果海冰在幼雏长出防水羽毛之前就破裂，幼鸟可能会溺水。英国南极调查局的一项研究正是把 2023年底创纪录的低海冰与这类损失联系起来，当时整个企鹅群落都失去了幼雏。",
+    "科学家认为，自 2015年以来的海冰减少主要与上层海水变暖有关，同时也与风向和气温变化有关。仍有许多未知，澳大利亚计划于 2028 年前往东南极边缘冰区航行，研究海浪、风暴和海洋热量如何塑造如此多生命所依赖的海冰，以及海冰减少可能如何削弱海洋吸收二氧化碳的能力。"
+   ],
+   "vocab": [
+    {
+     "word": "satellite",
+     "ipa": "ˈsætəlaɪt",
+     "tag": "六级高频",
+     "main": "卫星",
+     "syn": "orbiter"
+    },
+    {
+     "word": "observation",
+     "ipa": "ˌɒbzəˈveɪʃn",
+     "tag": "六级高频",
+     "main": "观察；观测；观察结果",
+     "syn": "watching"
+    },
+    {
+     "word": "extremely",
+     "ipa": "ɪkˈstriːmli",
+     "tag": "六级高频",
+     "main": "极其；非常",
+     "syn": "very"
+    },
+    {
+     "word": "annual",
+     "ipa": "ˈænjuəl",
+     "tag": "六级高频",
+     "main": "每年的；年度的",
+     "syn": "yearly"
+    },
+    {
+     "word": "maximum",
+     "ipa": "ˈmæksɪməm",
+     "tag": "六级高频",
+     "main": "最大值；最大量；最大的",
+     "syn": "peak"
+    },
+    {
+     "word": "shrink",
+     "ipa": "ʃrɪŋk",
+     "tag": "六级高频",
+     "main": "缩小；收缩",
+     "syn": "get smaller"
+    },
+    {
+     "word": "roughly",
+     "ipa": "ˈrʌfli",
+     "tag": "六级高频",
+     "main": "大约；粗略地；粗糙地",
+     "syn": "about"
+    },
+    {
+     "word": "average",
+     "ipa": "ˈævərɪdʒ",
+     "tag": "六级高频",
+     "main": "平均值；平均的；平常的",
+     "syn": "mean"
+    },
+    {
+     "word": "occur",
+     "ipa": "əˈkɜː",
+     "tag": "六级高频",
+     "main": "发生；出现",
+     "syn": "happen"
+    },
+    {
+     "word": "retreat",
+     "ipa": "rɪˈtriːt",
+     "tag": "六级高频",
+     "main": "消退；后退；撤退；隐退",
+     "syn": "draw back"
+    },
+    {
+     "word": "shelter",
+     "ipa": "ˈʃeltə",
+     "tag": "六级高频",
+     "main": "庇护；藏身；避难所",
+     "syn": "take cover"
+    },
+    {
+     "word": "exposed",
+     "ipa": "ɪkˈspəʊzd",
+     "tag": "",
+     "main": "易受影响的；暴露的",
+     "syn": "vulnerable"
+    },
+    {
+     "word": "breed",
+     "ipa": "briːd",
+     "tag": "六级高频",
+     "main": "繁殖；饲养；品种",
+     "syn": "reproduce"
+    },
+    {
+     "word": "stable",
+     "ipa": "ˈsteɪbl",
+     "tag": "六级高频",
+     "main": "稳定的；马厩",
+     "syn": "steady"
+    },
+    {
+     "word": "coastal",
+     "ipa": "ˈkəʊstl",
+     "tag": "",
+     "main": "沿海的",
+     "syn": "seaside"
+    },
+    {
+     "word": "waterproof",
+     "ipa": "ˈwɔːtəpruːf",
+     "tag": "",
+     "main": "防水的",
+     "syn": "watertight"
+    },
+    {
+     "word": "feather",
+     "ipa": "ˈfeðə",
+     "tag": "",
+     "main": "羽毛",
+     "syn": "plume"
+    },
+    {
+     "word": "link",
+     "ipa": "lɪŋk",
+     "tag": "六级高频",
+     "main": "把……联系起来；链接；联系",
+     "syn": "connect"
+    },
+    {
+     "word": "voyage",
+     "ipa": "ˈvɔɪɪdʒ",
+     "tag": "",
+     "main": "航行；航程",
+     "syn": "journey"
+    },
+    {
+     "word": "depend on",
+     "ipa": "dɪˈpend ɒn",
+     "tag": "六级高频",
+     "main": "依靠；取决于",
+     "syn": "rely on"
+    },
+    {
+     "word": "larva",
+     "ipa": "ˈlɑːvə",
+     "tag": "超纲词",
+     "main": "幼虫；幼体",
+     "syn": "young insect"
+    },
+    {
+     "word": "algae",
+     "ipa": "ˈældʒiː",
+     "tag": "超纲词",
+     "main": "藻类",
+     "syn": "seaweed"
+    }
+   ]
+  },
+  {
+   "topic": "经济",
+   "title": "Japan's Central Bank Prepares Its Third Rate Rise of the Year",
+   "source": "Reuters / Kyodo News",
+   "sdate": "2026-12-07",
+   "wc": 386,
+   "en": [
+    "The Bank of Japan has told the government it plans to raise its policy interest rate by a quarter of a percentage point, to 1.5 percent, at its meeting on 17 and 18 December, Kyodo News reported on Sunday. It would be the bank's third increase this year, after moves in June and September, and would take the rate to its highest level since 1995.",
+    "Governor Kazuo Ueda set the stage for the move in a speech in Nagoya on 30 November, saying Japan must reach its 2 percent inflation target on a sustained and stable basis and that financial conditions remain accommodative. Markets have almost fully priced in a December increase, and the bank's own officials have done little to cool those expectations.",
+    "The case for tightening rests on stubborn price pressures. Inflation has been pushed up by a weak yen, high oil prices and rising food costs, along with heavy government spending. The dollar touched 160.87 yen on 1 December, a four-month high, and officials have repeated that they stand ready to intervene. A weak currency makes imports dearer, so households feel the pressure in the shops as well as in the headlines.",
+    "A rise to 1.5 percent would still leave Japanese borrowing costs far below those in the United States, where the Federal Reserve is expected to lift its own rate to between 4.00 and 4.25 percent on 9 December. That gap is one reason the yen has stayed weak even as the Bank of Japan tightens.",
+    "Yet the bank is in no hurry to move again. People familiar with its thinking told Reuters it remains reluctant to tighten in January, and sees back-to-back increases, or a half-point jump, as unlikely unless the currency slides much more sharply. A rate of 170 yen to the dollar is seen as a key danger line.",
+    "Most analysts polled by Reuters expect the rate to reach 1.75 percent by the end of March, and many see it at 1.75 to 2 percent by next June. The final decision still rests with the Policy Board, which will weigh market conditions, including recent stock market swings, before it votes. Much will also depend on the Fed: if Washington holds back, the yen could strengthen on its own, and the Bank of Japan would have less reason to rush."
+   ],
+   "trans": [
+    "据共同社周日报道，日本央行已告知政府，计划在 12 月 17 日至 18 日的会议上把政策利率上调 0.25 个百分点，至1.5%。这将是该行今年继 6 月和 9 月之后的第三次加息，利率将升至 1995 年以来的最高水平。",
+    "日本央行行长植田和男在 11 月 30 日于名古屋的讲话中为此次加息做了铺垫，称日本必须持续、稳定地实现 2%的通胀目标，且金融环境依然宽松。市场已基本完全消化了 12 月加息的预期，央行官员也几乎没有给这些预期降温。",
+    "收紧政策的理由在于顽固的价格压力。日元疲软、高油价和食品成本上涨，再加上政府大规模支出，共同推高了通胀。12月 1 日美元触及 160.87 日元，为四个月高点，官员们一再表示随时准备干预汇市。货币贬值使进口商品更贵，因此家庭在商店里和在新闻里一样能感受到压力。",
+    "即便升至 1.5%，日本的借贷成本仍远低于美国——美联储预计将在 12 月 9 日把利率上调至 4.00% 至 4.25%之间。这一利差正是日元在日本央行收紧政策之际依然疲软的原因之一。",
+    "不过，日本央行并不急于再次行动。知情人士告诉路透社，该行仍不愿在 1月收紧，并认为除非日元大幅进一步贬值，否则连续加息或一次性加息 0.5 个百分点都不太可能。1 美元兑 170日元被视为关键危险线。",
+    "路透社调查的大多数分析师预计，到明年 3 月底利率将升至 1.75%，许多人认为到明年 6 月将达到 1.75% 至 2%。最终决定仍由政策委员会作出，投票前将权衡市场状况，包括近期的股市波动。很大程度上还要看美联储：如果华盛顿按兵不动，日元可能自行走强，日本央行也就没有理由匆忙行动。"
+   ],
+   "vocab": [
+    {
+     "word": "policy",
+     "ipa": "ˈpɒləsi",
+     "tag": "六级高频",
+     "main": "政策；方针；保险单",
+     "syn": "strategy"
+    },
+    {
+     "word": "percentage",
+     "ipa": "pəˈsentɪdʒ",
+     "tag": "六级高频",
+     "main": "百分比；百分率",
+     "syn": "per cent"
+    },
+    {
+     "word": "quarter",
+     "ipa": "ˈkwɔːtə",
+     "tag": "六级高频",
+     "main": "四分之一；季度；住处",
+     "syn": "fourth"
+    },
+    {
+     "word": "sustained",
+     "ipa": "səˈsteɪnd",
+     "tag": "",
+     "main": "持续的；持久的",
+     "syn": "continuous"
+    },
+    {
+     "word": "stable",
+     "ipa": "ˈsteɪbl",
+     "tag": "六级高频",
+     "main": "稳定的；马厩",
+     "syn": "steady"
+    },
+    {
+     "word": "tighten",
+     "ipa": "ˈtaɪtn",
+     "tag": "",
+     "main": "收紧；加紧",
+     "syn": "make stricter"
+    },
+    {
+     "word": "stubborn",
+     "ipa": "ˈstʌbən",
+     "tag": "六级高频",
+     "main": "顽固的；难对付的",
+     "syn": "obstinate"
+    },
+    {
+     "word": "inflation",
+     "ipa": "ɪnˈfleɪʃn",
+     "tag": "六级高频",
+     "main": "通货膨胀",
+     "syn": "price rise"
+    },
+    {
+     "word": "intervene",
+     "ipa": "ˌɪntəˈviːn",
+     "tag": "六级高频",
+     "main": "干预；介入",
+     "syn": "step in"
+    },
+    {
+     "word": "borrowing",
+     "ipa": "ˈbɒrəʊɪŋ",
+     "tag": "",
+     "main": "借贷；借款",
+     "syn": "loan"
+    },
+    {
+     "word": "reluctant",
+     "ipa": "rɪˈlʌktənt",
+     "tag": "六级高频",
+     "main": "不情愿的；勉强的",
+     "syn": "unwilling"
+    },
+    {
+     "word": "currency",
+     "ipa": "ˈkʌrənsi",
+     "tag": "六级高频",
+     "main": "货币；流通",
+     "syn": "money"
+    },
+    {
+     "word": "slide",
+     "ipa": "slaɪd",
+     "tag": "六级高频",
+     "main": "下滑；滑落；幻灯片",
+     "syn": "fall"
+    },
+    {
+     "word": "sharply",
+     "ipa": "ˈʃɑːpli",
+     "tag": "六级高频",
+     "main": "急剧地；明显地",
+     "syn": "steeply"
+    },
+    {
+     "word": "analyst",
+     "ipa": "ˈænəlɪst",
+     "tag": "六级高频",
+     "main": "分析师；分析家",
+     "syn": "expert"
+    },
+    {
+     "word": "poll",
+     "ipa": "pəʊl",
+     "tag": "六级高频",
+     "main": "民意调查；投票",
+     "syn": "survey"
+    },
+    {
+     "word": "rest with",
+     "ipa": "rest wɪð",
+     "tag": "",
+     "main": "取决于；由……决定",
+     "syn": "depend on"
+    },
+    {
+     "word": "weigh",
+     "ipa": "weɪ",
+     "tag": "六级高频",
+     "main": "权衡；称重",
+     "syn": "consider"
+    },
+    {
+     "word": "swing",
+     "ipa": "swɪŋ",
+     "tag": "六级高频",
+     "main": "波动；摆动；秋千",
+     "syn": "fluctuation"
+    },
+    {
+     "word": "set the stage for",
+     "ipa": "set ðə steɪdʒ fɔː",
+     "tag": "",
+     "main": "为……做准备；铺路",
+     "syn": "prepare for"
+    },
+    {
+     "word": "in no hurry",
+     "ipa": "ɪn nəʊ ˈhʌri",
+     "tag": "",
+     "main": "不急于",
+     "syn": "not rushed"
+    },
+    {
+     "word": "accommodative",
+     "ipa": "əˈkɒmədeɪtɪv",
+     "tag": "超纲词",
+     "main": "宽松的；迁就的",
+     "syn": "lenient"
+    }
+   ]
+  },
+  {
+   "topic": "职场",
+   "title": "AI Is Reshaping the First Rung of the Career Ladder",
+   "source": "Stanford Digital Economy Lab",
+   "sdate": "2026-08-12",
+   "wc": 386,
+   "en": [
+    "Young workers are feeling the arrival of artificial intelligence first. A Stanford study of payroll records covering more than 26 million American workers finds that employment of 22- to 25-year-olds in the occupations most exposed to AI stood 19 percent below where it would have been had it kept pace with less-exposed jobs by June 2026, up from a 15 percent gap a year earlier. The paper, by Erik Brynjolfsson, Bharat Chandar and Ruyu Chen, is the most detailed look yet at who is actually on a payroll.",
+    "The pattern is clearest in the numbers. From November 2022, the month ChatGPT was launched, to June 2026, headcount for this age group fell about 11 percent in the two most-exposed groups of occupations, while it rose about 10 percent in the least-exposed groups. Experienced workers in the same occupations showed no comparable gap.",
+    "The change has come mainly through hiring, not firing. Employers are bringing in fewer young people, rather than dismissing those already in work. The losses cluster in jobs where AI can do the task outright, such as drafting standard text, summarising records, answering routine customer queries or writing routine code, work that once gave graduates their first foothold.",
+    "Where AI mainly helps a worker do more, employment has held steady or grown, especially for experienced staff. The researchers draw a useful line between two kinds of knowledge. Junior roles often rest on codified knowledge, facts and procedures that can be written down in a manual and that a model trained on text has already seen.",
+    "Experienced roles, by contrast, rely more on tacit knowledge, the judgement learned by doing the work alongside others, which is far harder to copy. That, the authors suggest, is why the career ladder has not broken, but its first rung has moved higher.",
+    "Other evidence urges caution. The New York Fed finds it difficult to attribute the recent slowdown in entry-level hiring to AI alone, and one of its studies estimates that remote work explains much of the rise in young graduate unemployment. Yet the message for graduates is consistent: AI fluency matters, and jobs that require AI skills already carry a wage premium of 62 percent, according to PwC. The graduates who do best, the data suggest, will be those who can show judgement no model can copy."
+   ],
+   "trans": [
+    "年轻人最先感受到人工智能的到来。斯坦福大学一项覆盖 2600 多万美国工人的工资记录研究发现，到 2026 年 6月，在最容易受 AI 影响的职业中，22 至 25 岁员工的就业人数比本应达到的水平低19%——如果与受影响较小的职业保持同步的话，这一差距一年前还是15%。这篇由埃里克·布林约尔松、巴拉特·钱达尔和陈如玉撰写的论文，是迄今对实际在岗人员情况最细致的研究。",
+    "这一模式在数据中表现得最为清晰。从 2022 年 11 月（ChatGPT 发布之月）到 2026 年 6月，该年龄段在受影响最大的两组职业中的人数下降了约 11%，而在受影响最小的职业组中则上升了约10%。同一职业中有经验的员工则没有出现类似的差距。",
+    "变化主要来自招聘而非裁员。雇主招进的年轻人变少了，而不是解雇在职员工。损失集中在 AI 可以直接完成任务的工作上，例如起草标准文本、总结记录、回答常规客服问题或编写常规代码——这些工作曾经是毕业生踏入职场的第一块跳板。",
+    "在 AI 主要帮助员工做得更多的岗位上，就业保持稳定或有所增长，尤其是有经验的员工。研究人员在两种知识之间划了一条有用的界线：初级岗位往往建立在编码化知识之上，即可以写进手册的事实和程序，而经过文本训练的模型早已见过这些内容。",
+    "相比之下，有经验的岗位更多依赖默会知识，即与他人一起工作时学到的判断力，这种知识要难复制得多。作者认为，这正是职业阶梯没有断裂、只是第一级台阶变高了的原因。",
+    "其他证据则提醒人们谨慎看待。纽约联储发现，很难把近期初级岗位招聘放缓完全归因于AI，其一项研究估计，远程工作解释了年轻毕业生失业率上升的大部分原因。但给毕业生的信息是一致的：掌握 AI很重要，而且据普华永道统计，需要 AI 技能的工作工资溢价已达62%。数据显示，表现最好的毕业生将是那些能展现出任何模型都无法复制的判断力的人。"
+   ],
+   "vocab": [
+    {
+     "word": "exposed",
+     "ipa": "ɪkˈspəʊzd",
+     "tag": "",
+     "main": "易受影响的；暴露的",
+     "syn": "vulnerable"
+    },
+    {
+     "word": "keep pace with",
+     "ipa": "kiːp peɪs wɪð",
+     "tag": "",
+     "main": "跟上……的步伐",
+     "syn": "keep up with"
+    },
+    {
+     "word": "gap",
+     "ipa": "ɡæp",
+     "tag": "六级高频",
+     "main": "差距；缺口；间隔",
+     "syn": "difference"
+    },
+    {
+     "word": "comparable",
+     "ipa": "ˈkɒmpərəbl",
+     "tag": "六级高频",
+     "main": "可比较的；类似的",
+     "syn": "similar"
+    },
+    {
+     "word": "launch",
+     "ipa": "lɔːntʃ",
+     "tag": "六级高频",
+     "main": "发布；发起；发射；上市",
+     "syn": "start"
+    },
+    {
+     "word": "dismiss",
+     "ipa": "dɪsˈmɪs",
+     "tag": "六级高频",
+     "main": "解雇；开除；驳回；不予理会",
+     "syn": "fire"
+    },
+    {
+     "word": "cluster",
+     "ipa": "ˈklʌstə",
+     "tag": "",
+     "main": "集中；聚集；群；丛",
+     "syn": "gather"
+    },
+    {
+     "word": "outright",
+     "ipa": "ˈaʊtraɪt",
+     "tag": "",
+     "main": "完全地；彻底地；直截了当的",
+     "syn": "completely"
+    },
+    {
+     "word": "draft",
+     "ipa": "drɑːft",
+     "tag": "六级高频",
+     "main": "起草；草拟；草稿；征兵",
+     "syn": "write"
+    },
+    {
+     "word": "summarise",
+     "ipa": "ˈsʌməraɪz",
+     "tag": "六级高频",
+     "main": "总结；概括",
+     "syn": "sum up"
+    },
+    {
+     "word": "routine",
+     "ipa": "ruːˈtiːn",
+     "tag": "六级高频",
+     "main": "常规的；例行的；日常工作",
+     "syn": "regular"
+    },
+    {
+     "word": "steady",
+     "ipa": "ˈstedi",
+     "tag": "六级高频",
+     "main": "稳定的；平稳的",
+     "syn": "stable"
+    },
+    {
+     "word": "procedure",
+     "ipa": "prəˈsiːdʒə",
+     "tag": "六级高频",
+     "main": "程序；步骤",
+     "syn": "process"
+    },
+    {
+     "word": "judgement",
+     "ipa": "ˈdʒʌdʒmənt",
+     "tag": "六级高频",
+     "main": "判断力；判断",
+     "syn": "decision"
+    },
+    {
+     "word": "ladder",
+     "ipa": "ˈlædə",
+     "tag": "熟词僻义",
+     "main": "阶梯；梯子",
+     "syn": "steps"
+    },
+    {
+     "word": "attribute",
+     "ipa": "əˈtrɪbjuːt",
+     "tag": "六级高频",
+     "main": "把……归因于；属性；归属",
+     "syn": "ascribe"
+    },
+    {
+     "word": "consistent",
+     "ipa": "kənˈsɪstənt",
+     "tag": "六级高频",
+     "main": "一致的；始终如一的",
+     "syn": "in agreement"
+    },
+    {
+     "word": "premium",
+     "ipa": "ˈpriːmiəm",
+     "tag": "六级高频",
+     "main": "溢价；额外费用；保险费",
+     "syn": "extra pay"
+    },
+    {
+     "word": "payroll",
+     "ipa": "ˈpeɪrəʊl",
+     "tag": "超纲词",
+     "main": "工资单；工资表",
+     "syn": "salary list"
+    },
+    {
+     "word": "headcount",
+     "ipa": "ˈhedkaʊnt",
+     "tag": "超纲词",
+     "main": "人数；员工总数",
+     "syn": "staff number"
+    },
+    {
+     "word": "codified",
+     "ipa": "ˈkəʊdɪfaɪd",
+     "tag": "超纲词",
+     "main": "编成法典的；编码化的",
+     "syn": "written down"
+    },
+    {
+     "word": "tacit",
+     "ipa": "ˈtæsɪt",
+     "tag": "超纲词",
+     "main": "默会的；心照不宣的",
+     "syn": "unspoken"
+    }
+   ]
+  },
+  {
+   "topic": "社会文化",
+   "title": "Young Readers Are Bringing Print Back",
+   "source": "Portland State University / National Literacy Trust",
+   "sdate": "2026-12-02",
+   "wc": 375,
+   "en": [
+    "The death of reading has been announced many times. The latest evidence suggests the announcement was premature. A survey of 16- to 25-year-olds, published on 2 December, found that 38 percent are reading more books than they were a year ago, and 41 percent have branched out into new genres or discovered authors from different backgrounds.",
+    "The revival is clearest in print. A study by Portland State University researchers, published by Cambridge University Press in July 2026 and based on national surveys from 2022 and 2025, found that young readers buy and read on average two print books a month, nearly twice as many as e-books or audiobooks. The finding surprised researchers who had assumed the generation raised on phones had left long-form reading behind.",
+    "There is a paradox at the heart of the trend. Young people discover books through digital channels, with 51 percent finding new titles on TikTok and streaming adaptations also pointing them towards new reads, yet they still prefer to sit down with a physical book once they have chosen one. Screens, it seems, are good for finding a book and poor for finishing one.",
+    "Friends remain the single most popular way to find a new book, but librarians are catching up fast. In the Portland State study, 36 percent of Gen Z readers said they discovered books through a librarian, up from 15 percent in 2022, and two-thirds had used their public library in the past year.",
+    "Reading is also becoming social in new ways. About a fifth of Gen Z now belong to a book club, and the fastest-growing form is the silent book club, where people gather in a library or cafe to read their own books quietly for about an hour, then talk or simply go home.",
+    "Bookshops are sharing in the boom. Independent bookstores have grown 70 percent over five years, and a major chain opened 60 new stores in 2026. Three in ten young people visited a local or independent bookshop in the past year, and 15 percent went to a literary festival or book fair. Reading, it turns out, is not dying. For a generation tired of screens, it has become a way to meet people, with a ready-made topic for the first conversation."
+   ],
+   "trans": [
+    "阅读的消亡已被宣布过很多次。最新证据表明，这个宣告为时过早。一项 12 月 2 日发布的针对 16 至 25岁人群的调查发现，38% 的人比一年前读了更多的书，41% 的人尝试了新的体裁或发现了不同背景的作者。",
+    "复兴在纸质书上表现得最为明显。波特兰州立大学研究人员的一项研究于 2026 年 7 月由剑桥大学出版社发布，基于 2022年和 2025 年的全国调查，发现年轻读者平均每月购买和阅读两本纸质书，几乎是电子书或有声书的两倍。这一发现让那些以为在手机上长大的一代已经抛弃长篇阅读的研究人员感到意外。",
+    "这一趋势的核心存在一个悖论：年轻人通过数字渠道发现书籍，51% 的人在 TikTok 上找到新书，流媒体改编作品也会引导他们去读新书，但一旦选定书目，他们仍然更愿意坐下来读一本实体书。看来，屏幕擅长帮人找到一本书，却不擅长帮人读完它。",
+    "朋友仍然是发现新书最受欢迎的途径，但图书管理员正在迅速赶上。在波特兰州立大学的研究中，36% 的 Z世代读者表示通过图书管理员发现书籍，高于 2022 年的 15%，三分之二的人在过去一年里使用过公共图书馆。",
+    "阅读也在以新的方式变得社交化。大约五分之一的 Z 世代如今加入了读书俱乐部，其中增长最快的是静默读书会：人们聚在图书馆或咖啡馆里安静地读自己带的书约一小时，然后聊聊天，或者直接回家。",
+    "书店也在分享这股热潮。独立书店五年间增长了 70%，一家大型连锁书店在 2026 年新开了 60家门店。过去一年里，十分之三的年轻人去过本地或独立书店，15% 的人参加过文学节或书展。事实证明，阅读并没有消亡。对厌倦了屏幕的一代人来说，它已成为一种结识他人的方式，而且第一次交谈就有现成的话题。"
+   ],
+   "vocab": [
+    {
+     "word": "premature",
+     "ipa": "ˈpremətʃə",
+     "tag": "",
+     "main": "为时过早的；提前的；早产的",
+     "syn": "too early"
+    },
+    {
+     "word": "branch out",
+     "ipa": "brɑːntʃ aʊt",
+     "tag": "",
+     "main": "拓展；涉足新领域",
+     "syn": "expand"
+    },
+    {
+     "word": "revival",
+     "ipa": "rɪˈvaɪvl",
+     "tag": "",
+     "main": "复兴；复活",
+     "syn": "comeback"
+    },
+    {
+     "word": "paradox",
+     "ipa": "ˈpærədɒks",
+     "tag": "六级高频",
+     "main": "悖论；矛盾",
+     "syn": "contradiction"
+    },
+    {
+     "word": "adaptation",
+     "ipa": "ˌædæpˈteɪʃn",
+     "tag": "六级高频",
+     "main": "改编作品；适应",
+     "syn": "version"
+    },
+    {
+     "word": "physical",
+     "ipa": "ˈfɪzɪkl",
+     "tag": "六级高频",
+     "main": "实体的；身体的",
+     "syn": "material"
+    },
+    {
+     "word": "catch up",
+     "ipa": "kætʃ ʌp",
+     "tag": "",
+     "main": "赶上；追上",
+     "syn": "keep up"
+    },
+    {
+     "word": "librarian",
+     "ipa": "laɪˈbreəriən",
+     "tag": "",
+     "main": "图书管理员",
+     "syn": "library worker"
+    },
+    {
+     "word": "gather",
+     "ipa": "ˈɡæðə",
+     "tag": "六级高频",
+     "main": "聚集；集合；收集",
+     "syn": "come together"
+    },
+    {
+     "word": "quietly",
+     "ipa": "ˈkwaɪətli",
+     "tag": "",
+     "main": "安静地",
+     "syn": "silently"
+    },
+    {
+     "word": "independent",
+     "ipa": "ˌɪndɪˈpendənt",
+     "tag": "六级高频",
+     "main": "独立的；自主的",
+     "syn": "self-governing"
+    },
+    {
+     "word": "boom",
+     "ipa": "buːm",
+     "tag": "六级高频",
+     "main": "繁荣；热潮；轰鸣",
+     "syn": "rapid growth"
+    },
+    {
+     "word": "chain",
+     "ipa": "tʃeɪn",
+     "tag": "熟词僻义",
+     "main": "连锁店；链条",
+     "syn": "series"
+    },
+    {
+     "word": "turn out",
+     "ipa": "tɜːn aʊt",
+     "tag": "",
+     "main": "结果是；证明是",
+     "syn": "prove to be"
+    },
+    {
+     "word": "tired of",
+     "ipa": "ˈtaɪəd ɒv",
+     "tag": "",
+     "main": "厌倦……的",
+     "syn": "fed up with"
+    },
+    {
+     "word": "ready-made",
+     "ipa": "ˌrediˈmeɪd",
+     "tag": "",
+     "main": "现成的；做好的",
+     "syn": "prepared"
+    },
+    {
+     "word": "survey",
+     "ipa": "ˈsɜːveɪ",
+     "tag": "六级高频",
+     "main": "调查；问卷；测量",
+     "syn": "study"
+    },
+    {
+     "word": "average",
+     "ipa": "ˈævərɪdʒ",
+     "tag": "六级高频",
+     "main": "平均的；平均值；平常的",
+     "syn": "mean"
+    },
+    {
+     "word": "nearly",
+     "ipa": "ˈnɪəli",
+     "tag": "六级高频",
+     "main": "几乎；差不多",
+     "syn": "almost"
+    },
+    {
+     "word": "discover",
+     "ipa": "dɪˈskʌvə",
+     "tag": "六级高频",
+     "main": "发现；找到",
+     "syn": "find"
+    },
+    {
+     "word": "background",
+     "ipa": "ˈbækɡraʊnd",
+     "tag": "六级高频",
+     "main": "背景；出身",
+     "syn": "origin"
+    },
+    {
+     "word": "genre",
+     "ipa": "ˈʒɑːnrə",
+     "tag": "超纲词",
+     "main": "体裁；类型",
+     "syn": "type"
+    }
+   ]
+  },
+  {
+   "topic": "教育",
+   "title": "Australia's Social-Media Ban, One Year On",
+   "source": "The Guardian / eSafety",
+   "sdate": "2026-12-07",
+   "wc": 1016,
+   "en": [
+    "On 10 December, Australia marks one year since it became the first country in the world to bar children under 16 from holding social media accounts. The law was passed in November 2024 and took effect a year later, after a long public debate about what phones and feeds are doing to young minds. It passed both houses of parliament on 29 November 2024 with broad support, and received assent on 10 December 2024, exactly a year before it took effect.",
+    "The rule is aimed at the platforms, not at children. Ten services, Facebook, Instagram, Kick, Reddit, Snapchat, Threads, TikTok, Twitch, X and YouTube, must take reasonable steps to stop under-16s from holding accounts. There are no penalties for young people who get around the rules, or for their parents.",
+    "Services that are mainly for messaging, learning or younger children are exempt. WhatsApp, YouTube Kids, Discord, Roblox, Google Classroom, Messenger, Pinterest, Steam and LEGO Play are not covered, a line that has itself become part of the argument about whether the law makes sense.",
+    "By the government's count, the first year has been dramatic. More than five million accounts have been deactivated, removed or restricted since the law was announced. The regulator, eSafety, prefers to call the policy a delay rather than a ban, since young people can open accounts once they turn 16.",
+    "Enforcement, however, has lagged behind the headlines. Parliament doubled the maximum fine for platforms this year, to 109.2 million Australian dollars, and eSafety is investigating five major platforms. Yet as of 1 December, no fine had been issued and no court case had been brought under the law.",
+    "The gap between the rule and reality showed up early. In July, reports said that 70 percent of children who had held accounts were still active three months after the ban took effect, as teenagers found ways around age checks. In response, eSafety was given stronger powers to demand information from platforms and from the firms that supply age-assurance technology.",
+    "What the ban has actually done to children's wellbeing is still largely unknown. eSafety is running a two-year evaluation with Stanford University's Social Media Lab, following 4,121 pairs of parents and children. Early findings were published in July, but fuller results are not due until 2027 and 2028.",
+    "Supporters say the delay is the point. Childhood, they argue, should not be lived inside feeds designed to hold attention and invite comparison, and a year away from that pressure may protect sleep, study and friendships. Doctors' groups and teachers' unions were among the loudest supporters, arguing that constant comparison and late-night scrolling were already showing up in clinics and classrooms. Other countries, including New Zealand and Britain, are watching closely.",
+    "Critics answer that a ban does not teach judgement. Teenagers pushed off mainstream platforms may gather in smaller, less supervised corners of the internet, they warn, while age checks raise their own questions about privacy. Some young people also lost online communities that had supported them.",
+    "How the age checks actually work is part of the story. Platforms use a mix of methods: official documents, facial-age estimation, and signals from how an account behaves. Each has a cost. Documents raise worries about handing personal papers to a company, facial estimates can get ages wrong, and behaviour signals take time to build up, which leaves room for new accounts to slip through.",
+    "The platforms themselves have spent the year building the gates they once resisted. Accounts were removed in bulk, appeals systems were set up for teenagers wrongly locked out, and engineers were hired to improve the checks. Some young users simply moved to services outside the law, such as Discord and messaging apps, which raises the question of whether the ban moved the problem rather than solving it.",
+    "What the Stanford evaluation is measuring matters as much as what it will conclude. Across two years it tracks screen time, sleep, mood, schoolwork, friendships and arguments at home. The first release covered only the earliest months, and the researchers have warned that a single year is too short to judge changes in wellbeing, which move slowly and are shaped by far more than one law.",
+    "The rest of the world is treating Australia as a test case. Britain, New Zealand, several American states and the European Union are all debating rules of their own, and Australia's numbers will be quoted in every one of those debates. If enforcement stays weak, other governments may choose different tools instead, such as design rules that limit addictive features, or night-time curfews on feeds for young users.",
+    "In schools and homes, the picture is mixed. Some teachers say classrooms feel calmer with fewer phones in play, while others say little changed, because the same pupils simply moved their chatting to messaging apps after school. Parents are split too: some feel relief that the decision was taken out of their hands, while others worry about losing an easy way to reach their children.",
+    "A wider law passed on 25 November, a Digital Duty of Care, adds to the pressure on platforms to look after their users. The minister must also start an independent review of the age law by 10 December 2027, which will be the first full test of whether the experiment has worked.",
+    "What happens next will decide how the experiment is judged. eSafety's next compliance update will show whether the five investigations into major platforms lead anywhere, and the Stanford evaluation will publish further findings through 2027 and 2028. The Digital Duty of Care, passed in late November, will also start to bite, giving the regulator a second lever beyond the age rule itself.",
+    "One year on, the honest verdict is that the ban has partly worked. It changed what is allowed, removed millions of accounts and forced a global industry to build age checks it had long resisted. For now, families live with a halfway world: accounts gone, but feeds still a tap away on exempt apps. Whether it changed childhood itself is a question the second year, and the evidence it brings, will have to answer."
+   ],
+   "trans": [
+    "12 月 10 日，澳大利亚将迎来它成为世界上第一个禁止 16 岁以下儿童持有社交媒体账号的国家一周年。这项法律于 2024年 11 月通过，一年后生效，此前经历了关于手机和信息流对年轻人心智有何影响的长期公开辩论。该法于 2024 年 11 月29 日在议会两院以广泛支持获得通过，并于同年 12 月 10 日获得批准，恰好在生效整整一年之前。",
+    "这项规定针对的是平台，而不是儿童。脸书、Instagram、Kick、Reddit、Snapchat、Threads、TikTok、Twitch、X 和YouTube 这十个平台必须采取合理措施，阻止 16 岁以下人群持有账号。绕过规定的青少年或其父母不会受到处罚。",
+    "主要用于通讯、学习或低龄儿童的服务不在此列。WhatsApp、YouTubeKids、Discord、Roblox、谷歌课堂、Messenger、Pinterest、Steam和乐高玩乐都不受限制，这条界线本身也成了争论这项法律是否合理的一部分。",
+    "按政府的统计，第一年的变化是巨大的。自法律公布以来，已有 500 多万个账号被停用、删除或限制。监管机构 eSafety更愿意把这项政策称为“推迟”而非“禁令”，因为年轻人满 16 岁后就可以开设账号。",
+    "然而，执法却落后于新闻头条。今年议会把对平台的最高罚款翻了一番，达到 1.092 亿澳元，eSafety正在调查五大平台。但截至 12 月 1 日，依据该法尚未开出任何罚单，也没有提起任何诉讼。",
+    "规定与现实之间的差距很早就显现出来。7 月有报道称，禁令生效三个月后，曾持有账号的儿童中仍有 70%保持活跃，因为青少年找到了绕过年龄验证的办法。作为回应，eSafety获得了更强的权力，可以要求平台及提供年龄验证技术的公司提供信息。",
+    "禁令究竟对儿童的身心健康产生了什么影响，目前在很大程度上仍是未知数。eSafety正与斯坦福大学社交媒体实验室合作开展一项为期两年的评估，跟踪 4121 对父母与孩子。早期结果已于 7月发布，但更完整的结果要到 2027 年和 2028 年才会出炉。",
+    "支持者说，推迟正是关键所在。他们认为，童年不应该在为吸引注意力和引发比较而设计的信息流里度过，远离这种压力一年或许能保护睡眠、学习和友谊。医生团体和教师工会是最响亮的支持者，他们认为，无休止的比较和深夜刷屏早已在诊所和课堂上显现出来。包括新西兰和英国在内的其他国家正在密切关注。",
+    "批评者则回应说，禁令教不会判断力。他们警告，被赶出主流平台的青少年可能会聚集到互联网上更小、监管更少的角落，而年龄验证本身也引发了隐私问题。一些年轻人还失去了曾经支持他们的网络社群。",
+    "年龄验证具体如何运作也是故事的一部分。平台采用多种方法组合：官方证件、人脸年龄估算，以及账号行为信号。每种方法都有代价：证件会引发把个人证件交给公司的隐私担忧，人脸估算可能判断错年龄，行为信号则需要时间积累，这给新账号留下了漏网的机会。",
+    "平台自身花了一年时间搭建它们曾经抵制的验证关卡。账号被批量移除，为被误锁的青少年设立了申诉渠道，还聘请工程师改进验证。一些年轻用户干脆转移到法律之外的服务，如 Discord和通讯应用，这就引出了一个问题：禁令到底是解决了问题，还是只是把问题挪了个地方。",
+    "斯坦福评估在测量什么，与它最终得出什么结论同样重要。在两年时间里，它跟踪屏幕时间、睡眠、情绪、学业、友谊和家庭争吵。第一批结果只覆盖了最初几个月，研究人员已提醒，一年时间太短，不足以判断身心健康的变化——这类变化进展缓慢，而且受远不止一项法律的影响。",
+    "世界其他地方正把澳大利亚当作试验案例。英国、新西兰、美国多个州和欧盟都在讨论各自的规定，澳大利亚的数据将在每一场辩论中被引用。如果执法持续疲软，其他政府可能会选择不同的工具，例如限制成瘾性功能的设计规则，或针对年轻用户的信息流夜间限时。",
+    "在学校和家庭里，情况喜忧参半。一些老师说，课堂上手机少了，感觉更平静了；另一些老师则说变化不大，因为同样的学生放学后只是把聊天转移到了通讯应用上。家长们也意见不一：一些人松了口气，因为这个决定不再需要他们自己来做；另一些人则担心失去与孩子联系的便捷方式。",
+    "11 月 25 日通过的一项范围更广的法律——数字注意义务法，进一步加大了平台照顾用户的压力。部长还必须在 2027 年12 月 10 日之前启动对年龄法的独立审查，这将是对这项试验是否奏效的第一次全面检验。",
+    "接下来发生的事将决定这项试验如何被评判。eSafety的下一份合规更新将显示，对五大平台的调查是否会有结果，而斯坦福评估将在 2027 年和 2028 年陆续发布更多结果。11月底通过的数字注意义务法也将开始发挥作用，给监管机构提供除年龄规则之外的第二个抓手。",
+    "一周年之际，诚实的结论是禁令部分奏效了。它改变了什么被允许，移除了数百万个账号，并迫使一个全球性行业建立起它长期抵制的年龄验证机制。就目前而言，家庭生活在一个半途世界里：账号没了，但信息流在豁免应用上仍是一点即达。至于它是否改变了童年本身，则要由第二年以及随之而来的证据来回答。"
+   ],
+   "vocab": [
+    {
+     "word": "mark",
+     "ipa": "mɑːk",
+     "tag": "熟词僻义",
+     "main": "纪念；标志；分数；做标记",
+     "syn": "celebrate"
+    },
+    {
+     "word": "bar",
+     "ipa": "bɑː",
+     "tag": "熟词僻义",
+     "main": "禁止；阻挡；酒吧；条",
+     "syn": "ban"
+    },
+    {
+     "word": "take effect",
+     "ipa": "teɪk ɪˈfekt",
+     "tag": "",
+     "main": "生效；起作用",
+     "syn": "come into force"
+    },
+    {
+     "word": "debate",
+     "ipa": "dɪˈbeɪt",
+     "tag": "六级高频",
+     "main": "辩论；争论",
+     "syn": "discussion"
+    },
+    {
+     "word": "aim at",
+     "ipa": "eɪm æt",
+     "tag": "",
+     "main": "针对；瞄准",
+     "syn": "target"
+    },
+    {
+     "word": "reasonable",
+     "ipa": "ˈriːznəbl",
+     "tag": "六级高频",
+     "main": "合理的；适度的",
+     "syn": "fair"
+    },
+    {
+     "word": "exempt",
+     "ipa": "ɪɡˈzempt",
+     "tag": "",
+     "main": "免除的；豁免的",
+     "syn": "free from"
+    },
+    {
+     "word": "dramatic",
+     "ipa": "drəˈmætɪk",
+     "tag": "六级高频",
+     "main": "巨大的；戏剧性的",
+     "syn": "striking"
+    },
+    {
+     "word": "regulator",
+     "ipa": "ˈreɡjuleɪtə",
+     "tag": "",
+     "main": "监管机构；监管者",
+     "syn": "supervisor"
+    },
+    {
+     "word": "enforcement",
+     "ipa": "ɪnˈfɔːsmənt",
+     "tag": "六级高频",
+     "main": "执行；强制实施",
+     "syn": "implementation"
+    },
+    {
+     "word": "lag behind",
+     "ipa": "læɡ bɪˈhaɪnd",
+     "tag": "",
+     "main": "落后于；滞后",
+     "syn": "fall behind"
+    },
+    {
+     "word": "maximum",
+     "ipa": "ˈmæksɪməm",
+     "tag": "六级高频",
+     "main": "最大值的；最大量",
+     "syn": "highest"
+    },
+    {
+     "word": "investigate",
+     "ipa": "ɪnˈvestɪɡeɪt",
+     "tag": "六级高频",
+     "main": "调查；审查",
+     "syn": "look into"
+    },
+    {
+     "word": "assurance",
+     "ipa": "əˈʃʊərəns",
+     "tag": "",
+     "main": "保证；担保",
+     "syn": "guarantee"
+    },
+    {
+     "word": "evaluation",
+     "ipa": "ɪˌvæljuˈeɪʃn",
+     "tag": "六级高频",
+     "main": "评估；评价",
+     "syn": "assessment"
+    },
+    {
+     "word": "wellbeing",
+     "ipa": "ˌwelˈbiːɪŋ",
+     "tag": "",
+     "main": "身心健康；幸福",
+     "syn": "welfare"
+    },
+    {
+     "word": "comparison",
+     "ipa": "kəmˈpærɪsn",
+     "tag": "六级高频",
+     "main": "比较；对比",
+     "syn": "contrast"
+    },
+    {
+     "word": "mainstream",
+     "ipa": "ˈmeɪnstriːm",
+     "tag": "",
+     "main": "主流的；主流",
+     "syn": "conventional"
+    },
+    {
+     "word": "supervised",
+     "ipa": "ˈsuːpəvaɪzd",
+     "tag": "",
+     "main": "受监管的；受监督的",
+     "syn": "overseen"
+    },
+    {
+     "word": "verdict",
+     "ipa": "ˈvɜːdɪkt",
+     "tag": "六级高频",
+     "main": "结论；裁决",
+     "syn": "judgement"
+    },
+    {
+     "word": "deactivate",
+     "ipa": "diːˈæktɪveɪt",
+     "tag": "超纲词",
+     "main": "停用；使失效",
+     "syn": "disable"
+    },
+    {
+     "word": "circumvent",
+     "ipa": "ˌsɜːkəmˈvent",
+     "tag": "超纲词",
+     "main": "绕过；规避",
+     "syn": "get around"
+    }
+   ]
+  }
+ ]
+}

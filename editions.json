@@ -12,42 +12,48 @@
     "title": "Quantum Computers Learn to Fix Their Own Mistakes",
     "wc": 498,
     "source": "Nature Physics",
-    "sdate": "2026-11-16"
+    "sdate": "2026-11-16",
+    "vocab": 22
    },
    {
     "topic": "环境",
     "title": "The Amazon's Record Low — and the Smoke That Followed",
     "wc": 498,
     "source": "INPE",
-    "sdate": "2026-10-16"
+    "sdate": "2026-10-16",
+    "vocab": 22
    },
    {
     "topic": "教育",
     "title": "When AI Writes the Essay, Who Gets the Degree?",
     "wc": 500,
     "source": "The Guardian",
-    "sdate": "2026-11-11"
+    "sdate": "2026-11-11",
+    "vocab": 22
    },
    {
     "topic": "健康",
     "title": "Walk With Purpose: 6,000 Steps May Be Enough",
     "wc": 500,
     "source": "Journal of Global Health",
-    "sdate": "2026-11-13"
+    "sdate": "2026-11-13",
+    "vocab": 22
    },
    {
     "topic": "职场",
     "title": "The Four-Day Week's Second Act",
     "wc": 500,
     "source": "4 Day Week Foundation",
-    "sdate": "2026-11-27"
+    "sdate": "2026-11-27",
+    "vocab": 22
    },
    {
     "topic": "传统文化",
     "title": "Old Hands, New Audiences: China's Crafts Find a Second Life",
     "wc": 1062,
     "source": "China Daily",
-    "sdate": "2026-11-24"
+    "sdate": "2026-11-24",
+    "vocab": 22
    }
   ]
  },
@@ -64,42 +70,48 @@
     "title": "AI Forecasts Are Now Beating the Supercomputers",
     "wc": 415,
     "source": "Hugging Face / VIDRAFT",
-    "sdate": "2026-11-13"
+    "sdate": "2026-11-13",
+    "vocab": 22
    },
    {
     "topic": "环境",
     "title": "Solar Becomes Europe's Biggest Source of Power",
     "wc": 419,
     "source": "Ember",
-    "sdate": "2026-07-14"
+    "sdate": "2026-07-14",
+    "vocab": 22
    },
    {
     "topic": "教育",
     "title": "Why Are Boys Falling Behind at School?",
     "wc": 466,
     "source": "PNAS Nexus",
-    "sdate": "2026-10-13"
+    "sdate": "2026-10-13",
+    "vocab": 22
    },
    {
     "topic": "心理健康",
     "title": "The Science of Awe — and Why Wonder Is Good for You",
     "wc": 443,
     "source": "University of Warwick",
-    "sdate": "2026-11-26"
+    "sdate": "2026-11-26",
+    "vocab": 22
    },
    {
     "topic": "职场",
     "title": "The Big Stay: Why Nobody Is Quitting Any More",
     "wc": 498,
     "source": "BLS JOLTS / Science of People",
-    "sdate": "2026-11-03"
+    "sdate": "2026-11-03",
+    "vocab": 22
    },
    {
     "topic": "经济",
     "title": "Why Is Chocolate Still So Expensive?",
     "wc": 1062,
     "source": "BLS Monthly Labor Review / World Bank",
-    "sdate": "2026-11-23"
+    "sdate": "2026-11-23",
+    "vocab": 22
    }
   ]
  },
@@ -116,42 +128,48 @@
     "title": "Artemis II Crew Returns After First Lunar Flyby Since 1972",
     "wc": 354,
     "source": "NASA / ABC News",
-    "sdate": "2026-12-03"
+    "sdate": "2026-12-03",
+    "vocab": 22
    },
    {
     "topic": "心理健康",
     "title": "The Teen Social-Media Panic May Be Missing the Point",
     "wc": 368,
     "source": "Michigan State University / Sage Open",
-    "sdate": "2026-12-01"
+    "sdate": "2026-12-01",
+    "vocab": 22
    },
    {
     "topic": "教育",
     "title": "AI Is Everywhere in Classrooms — But Students Still Aren't Fluent",
     "wc": 375,
     "source": "DataCamp 2026 AI in Education Report",
-    "sdate": "2026-09-10"
+    "sdate": "2026-09-10",
+    "vocab": 22
    },
    {
     "topic": "传统文化",
     "title": "UNESCO Adds 60 Living Traditions, From Chinese Cuisine to Road Tennis",
     "wc": 379,
     "source": "UNESCO",
-    "sdate": "2026-12-05"
+    "sdate": "2026-12-05",
+    "vocab": 22
    },
    {
     "topic": "经济",
     "title": "Black Friday Breaks Records — But Shoppers Bought Essentials",
     "wc": 379,
     "source": "Adobe Analytics / Mastercard SpendingPulse",
-    "sdate": "2026-11-29"
+    "sdate": "2026-11-29",
+    "vocab": 22
    },
    {
     "topic": "环境",
     "title": "We Know Mars Better Than Our Own Ocean Floor",
     "wc": 1023,
     "source": "Nippon Foundation-GEBCO Seabed 2030 / IHO",
-    "sdate": "2026-04-28"
+    "sdate": "2026-04-28",
+    "vocab": 22
    }
   ]
  },
@@ -168,42 +186,48 @@
     "title": "Gaia's New Map Charts Two Billion Stars",
     "wc": 382,
     "source": "ESA / BBC Sky at Night Magazine",
-    "sdate": "2026-12-03"
+    "sdate": "2026-12-03",
+    "vocab": 22
    },
    {
     "topic": "环境",
     "title": "Antarctic Sea Ice Hits a Record Low — Again",
     "wc": 357,
     "source": "Australian Antarctic Division / Xinhua",
-    "sdate": "2026-11-27"
+    "sdate": "2026-11-27",
+    "vocab": 22
    },
    {
     "topic": "经济",
     "title": "Japan's Central Bank Prepares Its Third Rate Rise of the Year",
     "wc": 386,
     "source": "Reuters / Kyodo News",
-    "sdate": "2026-12-07"
+    "sdate": "2026-12-07",
+    "vocab": 22
    },
    {
     "topic": "职场",
     "title": "AI Is Reshaping the First Rung of the Career Ladder",
     "wc": 386,
     "source": "Stanford Digital Economy Lab",
-    "sdate": "2026-08-12"
+    "sdate": "2026-08-12",
+    "vocab": 22
    },
    {
     "topic": "社会文化",
     "title": "Young Readers Are Bringing Print Back",
     "wc": 375,
     "source": "Portland State University / National Literacy Trust",
-    "sdate": "2026-12-02"
+    "sdate": "2026-12-02",
+    "vocab": 22
    },
    {
     "topic": "教育",
     "title": "Australia's Social-Media Ban, One Year On",
     "wc": 1016,
     "source": "The Guardian / eSafety",
-    "sdate": "2026-12-07"
+    "sdate": "2026-12-07",
+    "vocab": 22
    }
   ]
  },
@@ -220,42 +244,48 @@
     "title": "How Tardigrades Survive Losing All Their Water",
     "wc": 377,
     "source": "Nature",
-    "sdate": "2026-12-02"
+    "sdate": "2026-12-02",
+    "vocab": 22
    },
    {
     "topic": "环境",
     "title": "COP30 Ends With Money Agreed, But No Fossil-Fuel Exit Plan",
     "wc": 379,
     "source": "BBC / Carbon Brief",
-    "sdate": "2026-11-22"
+    "sdate": "2026-11-22",
+    "vocab": 22
    },
    {
     "topic": "心理健康",
     "title": "School Loneliness Is Rising Around the World",
     "wc": 389,
     "source": "Psychological Medicine",
-    "sdate": "2026-11-06"
+    "sdate": "2026-11-06",
+    "vocab": 22
    },
    {
     "topic": "经济",
     "title": "The Fed Is Expected to Raise Rates Again on 9 December",
     "wc": 379,
     "source": "Reuters",
-    "sdate": "2026-12-02"
+    "sdate": "2026-12-02",
+    "vocab": 22
    },
    {
     "topic": "职场",
     "title": "FT Journalists Fight a Four-Day Office Order",
     "wc": 356,
     "source": "The Guardian",
-    "sdate": "2026-12-05"
+    "sdate": "2026-12-05",
+    "vocab": 22
    },
    {
     "topic": "教育",
     "title": "AI in Schools: A Plan to Prosper, Prepare and Protect",
     "wc": 1013,
     "source": "Brookings Institution",
-    "sdate": "2026-01-15"
+    "sdate": "2026-01-15",
+    "vocab": 22
    }
   ]
  },
@@ -272,42 +302,48 @@
     "title": "The Strongest El Niño on Record",
     "wc": 412,
     "source": "BBC / WMO",
-    "sdate": "2026-12-03"
+    "sdate": "2026-12-03",
+    "vocab": 22
    },
    {
     "topic": "科技",
     "title": "AI Spots Kidney Cancer Before Any Symptoms",
     "wc": 371,
     "source": "Nature Health / University of Cambridge",
-    "sdate": "2026-12-04"
+    "sdate": "2026-12-04",
+    "vocab": 22
    },
    {
     "topic": "教育",
     "title": "English Universities Face a £1.4bn Hole",
     "wc": 366,
     "source": "The Guardian / Office for Students",
-    "sdate": "2026-12-03"
+    "sdate": "2026-12-03",
+    "vocab": 22
    },
    {
     "topic": "经济",
     "title": "When China Makes Everything",
     "wc": 357,
     "source": "The Economist",
-    "sdate": "2026-12-05"
+    "sdate": "2026-12-05",
+    "vocab": 22
    },
    {
     "topic": "职场",
     "title": "Europe's Founders Are Leaving for America",
     "wc": 378,
     "source": "The Economist",
-    "sdate": "2026-12-05"
+    "sdate": "2026-12-05",
+    "vocab": 22
    },
    {
     "topic": "传统文化",
     "title": "China's Living Traditions Find New Life",
     "wc": 1035,
     "source": "Xinhua / China Daily",
-    "sdate": "2026-11-30"
+    "sdate": "2026-11-30",
+    "vocab": 22
    }
   ]
  },
@@ -324,42 +360,48 @@
     "title": "Better Homework, Worse Exams: The AI Learning Penalty",
     "wc": 462,
     "source": "The Economist",
-    "sdate": "2026-12-01"
+    "sdate": "2026-12-01",
+    "vocab": 22
    },
    {
     "topic": "环境",
     "title": "The Courts Push Back Against Deep-Sea Mining",
     "wc": 449,
     "source": "Grist / Earthjustice",
-    "sdate": "2026-11-30"
+    "sdate": "2026-11-30",
+    "vocab": 22
    },
    {
     "topic": "教育",
     "title": "England Cuts Exam Time and Drops the Grammar Test",
     "wc": 416,
     "source": "BBC / Department for Education",
-    "sdate": "2026-12-01"
+    "sdate": "2026-12-01",
+    "vocab": 22
    },
    {
     "topic": "社会文化",
     "title": "AI Toys Are Facing Extinction This Christmas",
     "wc": 411,
     "source": "WIRED",
-    "sdate": "2026-12-04"
+    "sdate": "2026-12-04",
+    "vocab": 22
    },
    {
     "topic": "职场",
     "title": "America Lost Jobs in November — and Pay Fell Further Behind Prices",
     "wc": 443,
     "source": "The Guardian / Bureau of Labor Statistics",
-    "sdate": "2026-12-04"
+    "sdate": "2026-12-04",
+    "vocab": 22
    },
    {
     "topic": "心理健康",
     "title": "Later School Bells, Longer Sleep: The Case for Letting Teenagers Sleep In",
     "wc": 1005,
     "source": "Journal of Clinical Sleep Medicine",
-    "sdate": "2026-10-05"
+    "sdate": "2026-10-05",
+    "vocab": 22
    }
   ]
  },
@@ -376,42 +418,48 @@
     "title": "Fusion Power's Record Year — Still No Electricity on the Grid",
     "wc": 467,
     "source": "Reuters / Fusion Industry Association",
-    "sdate": "2026-07-13"
+    "sdate": "2026-07-13",
+    "vocab": 22
    },
    {
     "topic": "环境",
     "title": "Wolves Are Back in the Netherlands — and Not Everyone Is Pleased",
     "wc": 467,
     "source": "Associated Press",
-    "sdate": "2026-11-26"
+    "sdate": "2026-11-26",
+    "vocab": 22
    },
    {
     "topic": "经济",
     "title": "From Scarcity to Surplus: The Coffee Cycle Turns",
     "wc": 415,
     "source": "USDA / Lumiras Coffee",
-    "sdate": "2026-11-13"
+    "sdate": "2026-11-13",
+    "vocab": 22
    },
    {
     "topic": "教育",
     "title": "A Four-Day Week for Teachers — But Pupils Stay for Five",
     "wc": 412,
     "source": "The Guardian",
-    "sdate": "2026-11-06"
+    "sdate": "2026-11-06",
+    "vocab": 22
    },
    {
     "topic": "传统文化",
     "title": "A Thousand Hands Keep the Old Crafts Alive",
     "wc": 445,
     "source": "China Daily",
-    "sdate": "2026-11-08"
+    "sdate": "2026-11-08",
+    "vocab": 22
    },
    {
     "topic": "心理健康",
     "title": "School Loneliness Is Rising Around the World",
     "wc": 1040,
     "source": "Psychological Medicine / PISA",
-    "sdate": "2026-12-03"
+    "sdate": "2026-12-03",
+    "vocab": 22
    }
   ]
  },
@@ -428,42 +476,48 @@
     "title": "Electric Cars Overtake Petrol in Europe — For a Whole Year",
     "wc": 412,
     "source": "The Guardian / Ember",
-    "sdate": "2026-12-02"
+    "sdate": "2026-12-02",
+    "vocab": 22
    },
    {
     "topic": "心理健康",
     "title": "One in Three Young People Turn to AI for Friendship",
     "wc": 371,
     "source": "Gallup / Boston Children's Hospital",
-    "sdate": "2026-11-17"
+    "sdate": "2026-11-17",
+    "vocab": 22
    },
    {
     "topic": "经济",
     "title": "Workers Take the Smallest Slice of the Pie in Nearly a Century",
     "wc": 366,
     "source": "The Wall Street Journal",
-    "sdate": "2026-12-02"
+    "sdate": "2026-12-02",
+    "vocab": 22
    },
    {
     "topic": "教育",
     "title": "US Parents Sue Google Over Gemini in Schools",
     "wc": 381,
     "source": "The Guardian",
-    "sdate": "2026-12-02"
+    "sdate": "2026-12-02",
+    "vocab": 22
    },
    {
     "topic": "职场",
     "title": "Hiring Picks Up, But Pay Still Trails Prices",
     "wc": 355,
     "source": "NPR",
-    "sdate": "2026-11-06"
+    "sdate": "2026-11-06",
+    "vocab": 22
    },
    {
     "topic": "科技",
     "title": "Is AI Becoming Too Big to Slow Down?",
     "wc": 1026,
     "source": "The Guardian",
-    "sdate": "2026-12-02"
+    "sdate": "2026-12-02",
+    "vocab": 22
    }
   ]
  },
@@ -480,42 +534,48 @@
     "title": "LangYa 2.0: Teaching AI to Read the Ocean",
     "wc": 426,
     "source": "Chinese Academy of Sciences",
-    "sdate": "2026-06-08"
+    "sdate": "2026-06-08",
+    "vocab": 22
    },
    {
     "topic": "教育",
     "title": "Phone-Free Schools: Small Gains, Honest Limits",
     "wc": 481,
     "source": "Harvard CEPR / The Boston Globe",
-    "sdate": "2026-11-17"
+    "sdate": "2026-11-17",
+    "vocab": 22
    },
    {
     "topic": "传统文化",
     "title": "Young Hands, Old Crafts: Heritage Finds New Life",
     "wc": 492,
     "source": "People's Daily Online",
-    "sdate": "2026-09-01"
+    "sdate": "2026-09-01",
+    "vocab": 22
    },
    {
     "topic": "环境",
     "title": "COP30: Money for Forests, Silence on Fossil Fuels",
     "wc": 495,
     "source": "Global Landscapes Forum",
-    "sdate": "2026-11-22"
+    "sdate": "2026-11-22",
+    "vocab": 22
    },
    {
     "topic": "经济",
     "title": "Gold's Wild Year: Central Banks Buy While Funds Sell",
     "wc": 500,
     "source": "World Gold Council / Reuters",
-    "sdate": "2026-11-20"
+    "sdate": "2026-11-20",
+    "vocab": 24
    },
    {
     "topic": "职场",
     "title": "The Four-Day Week: Less Time, Same Output?",
     "wc": 1090,
     "source": "Nature Human Behaviour",
-    "sdate": "2025-07-21"
+    "sdate": "2025-07-21",
+    "vocab": 22
    }
   ]
  },
@@ -532,42 +592,48 @@
     "title": "California Sues OpenAI Over Runaway AI Agents",
     "wc": 398,
     "source": "BBC / The Guardian",
-    "sdate": "2026-11-16"
+    "sdate": "2026-11-16",
+    "vocab": 22
    },
    {
     "topic": "环境",
     "title": "The Ocean Fund That Lost £200m",
     "wc": 400,
     "source": "The Guardian",
-    "sdate": "2026-11-29"
+    "sdate": "2026-11-29",
+    "vocab": 22
    },
    {
     "topic": "经济",
     "title": "Prices Rise Again — and Energy Bills Are Next",
     "wc": 385,
     "source": "BBC",
-    "sdate": "2026-11-18"
+    "sdate": "2026-11-18",
+    "vocab": 22
    },
    {
     "topic": "心理健康",
     "title": "One Hour a Week in Nature Is Half the Benefit",
     "wc": 399,
     "source": "Journal of Environmental Psychology",
-    "sdate": "2026-11-04"
+    "sdate": "2026-11-04",
+    "vocab": 22
    },
    {
     "topic": "职场",
     "title": "Workers Now Rank Flexibility Above Pay",
     "wc": 372,
     "source": "The Guardian",
-    "sdate": "2026-11-19"
+    "sdate": "2026-11-19",
+    "vocab": 22
    },
    {
     "topic": "社会文化",
     "title": "The Young Hikers Finding Friendship Off the Screen",
     "wc": 1008,
     "source": "BBC",
-    "sdate": "2026-11-27"
+    "sdate": "2026-11-27",
+    "vocab": 22
    }
   ]
  },
@@ -584,42 +650,48 @@
     "title": "AI and the Secrets of Encryption",
     "wc": 488,
     "source": "The Guardian",
-    "sdate": "2026年11月28日"
+    "sdate": "2026年11月28日",
+    "vocab": 22
    },
    {
     "topic": "教育",
     "title": "England Rewrites Its School Curriculum",
     "wc": 409,
     "source": "BBC",
-    "sdate": "2026年11月28日"
+    "sdate": "2026年11月28日",
+    "vocab": 22
    },
    {
     "topic": "社会文化",
     "title": "The Slow Disappearance of Casual Friendship",
     "wc": 487,
     "source": "The Guardian",
-    "sdate": "2026年11月25日"
+    "sdate": "2026年11月25日",
+    "vocab": 22
    },
    {
     "topic": "体育",
     "title": "The Two-Hour Marathon Falls at Last",
     "wc": 466,
     "source": "BBC Sport",
-    "sdate": "2026年11月29日"
+    "sdate": "2026年11月29日",
+    "vocab": 23
    },
    {
     "topic": "健康",
     "title": "Small Changes, a Healthier Heart",
     "wc": 464,
     "source": "BBC Morning Live（节目报道）；研究发表于 European Journal of Preventive Cardiology",
-    "sdate": "2026年11月25日（节目）；研究发表于 2026年3月24日"
+    "sdate": "2026年11月25日（节目）；研究发表于 2026年3月24日",
+    "vocab": 22
    },
    {
     "topic": "环境",
     "title": "COP31 Ends in Failure After Record Overtime",
     "wc": 1036,
     "source": "CNN",
-    "sdate": "2026年11月22日"
+    "sdate": "2026年11月22日",
+    "vocab": 22
    }
   ]
  },
@@ -636,35 +708,40 @@
     "title": "Plastic litter turns a turtle paradise into a deadly trap",
     "wc": 392,
     "source": "Nature",
-    "sdate": "2026-11-23"
+    "sdate": "2026-11-23",
+    "vocab": 32
    },
    {
     "topic": "职场",
     "title": "The four-day week: working less, living better?",
     "wc": 424,
     "source": "Nature Human Behaviour",
-    "sdate": "2025-07-21"
+    "sdate": "2025-07-21",
+    "vocab": 28
    },
    {
     "topic": "经济",
     "title": "A 'low-gear' economy leaves young people stuck at the door",
     "wc": 409,
     "source": "The Guardian",
-    "sdate": "2026-11-10"
+    "sdate": "2026-11-10",
+    "vocab": 28
    },
    {
     "topic": "传统文化",
     "title": "Jinan charms global Gen Z: where ancient springs meet futuristic robots",
     "wc": 352,
     "source": "China Daily",
-    "sdate": "2026-11-25"
+    "sdate": "2026-11-25",
+    "vocab": 29
    },
    {
     "topic": "心理健康",
     "title": "Will a social media ban help young minds? Britain is preparing to find out",
     "wc": 368,
     "source": "BBC",
-    "sdate": "2026-11-18"
+    "sdate": "2026-11-18",
+    "vocab": 28
    }
   ]
  },
@@ -681,35 +758,40 @@
     "title": "Net Zero Emissions Won't Reverse Climate Change - Some Nations Look to 'Net Negative'",
     "wc": 426,
     "source": "Nature",
-    "sdate": "2026-11-20"
+    "sdate": "2026-11-20",
+    "vocab": 28
    },
    {
     "topic": "科技发展",
     "title": "Can AI Actually Help the Climate? Nations Want to Harness the Technology to Cut Emissions",
     "wc": 411,
     "source": "Nature",
-    "sdate": "2026-11-16"
+    "sdate": "2026-11-16",
+    "vocab": 27
    },
    {
     "topic": "心理健康",
     "title": "Pregnancy Rewires the Brain - Scientists Are Finally Mapping It",
     "wc": 475,
     "source": "Nature",
-    "sdate": "2026-11-24"
+    "sdate": "2026-11-24",
+    "vocab": 28
    },
    {
     "topic": "教育改革",
     "title": "Number of International Students Arriving in US Plunges - Worrying Scientists",
     "wc": 403,
     "source": "Nature",
-    "sdate": "2026-11-13"
+    "sdate": "2026-11-13",
+    "vocab": 28
    },
    {
     "topic": "社会文化",
     "title": "London's People-First Approach to Smart-City Development",
     "wc": 479,
     "source": "Nature",
-    "sdate": "2026-11-25"
+    "sdate": "2026-11-25",
+    "vocab": 30
    }
   ]
  }

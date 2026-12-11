@@ -1,0 +1,1094 @@
+{
+ "date": "2026-12-05",
+ "n": 6,
+ "total_vocab": 132,
+ "pages": 14,
+ "pdf": "2026-12-05.pdf",
+ "trial": false,
+ "articles": [
+  {
+   "topic": "科技",
+   "title": "Better Homework, Worse Exams: The AI Learning Penalty",
+   "source": "The Economist",
+   "sdate": "2026-12-01",
+   "wc": 462,
+   "en": [
+    "On 1 December 2026, The Economist released a short film with a simple question: how do you teach children to think critically when a machine can answer every homework question in seconds? Artificial intelligence is now in almost every classroom, and pupils' homework has never looked better. The trouble is that better homework no longer means better learning.",
+    "The clearest evidence comes from a study of 26,811 pupils in grades 7 to 12 in one county in central China. Economists David Stromberg of Stockholm University and Victor Lei and Yanhui Wu of the University of Hong Kong followed the pupils for 30 months, comparing their results before and after they began using generative AI tools such as Doubao and DeepSeek. Around 80 percent of the pupils used AI for schoolwork.",
+    "After six months, the AI users' homework scores had risen by 18 percent, and the time they spent on each assignment had fallen from about 64 minutes to 45. On exams, however, the same pupils scored about 20 percent below classmates who had not used AI. Homework scores once predicted exam results; now the highest homework scores can signal the worst exams. The damage grew with time: pupils who had used AI for two years or more scored 24 percent lower on the high-school entrance exam and 18 percent lower on the college entrance exam.",
+    "The researchers' explanation is that most pupils handed the hard thinking to the machine. About 81 percent of AI users showed the pattern the team calls outsourcing: homework finished exceptionally quickly, with exceptionally high marks, while the learning that homework is supposed to produce never happened. The losses were largest for pupils who had previously done well, for younger pupils, for boys, and in social science subjects.",
+    "The result is not an isolated one. A year-long study of 4,062 secondary pupils in Germany found the same split between getting tasks done and actually learning. A randomised trial published in 2025, in which nearly 1,000 maths students in Turkey used an AI tutor, reached a similar conclusion. In Britain, the chief exams regulator made the same argument to school leaders in October, and a BBC survey found that 51 percent of teenagers aged 13 to 18 now use AI for homework, up from 29 percent in 2023.",
+    "The study has limits: it is a working paper that has not yet been peer-reviewed, it covers a single county, and pupils themselves reported when they started using AI. Even so, its message is hard to ignore. AI can raise the quality of the work pupils hand in much faster than it raises what they actually know. The task for schools is to teach pupils to think before they ask the machine — and to treat homework as practice, not proof."
+   ],
+   "trans": [
+    "2026 年 12 月 1 日，《经济学人》发布了一部短片，提出了一个简单的问题：当机器能在几秒钟内回答每一道家庭作业题时，你如何教孩子批判性思考？人工智能如今几乎进入了每一间教室，学生的作业看起来从来没有这么好过。问题在于，更好的作业不再意味着更好的学习。",
+    "最清晰的证据来自一项针对中国中部某县 26,811 名 7 至 12年级学生的研究。斯德哥尔摩大学的经济学家戴维·斯特伦伯格与香港大学的雷维克、吴彦辉一起，跟踪这些学生 30个月，比较他们开始使用豆包、DeepSeek 等生成式人工智能工具前后的成绩。约 80% 的学生用人工智能做功课。",
+    "六个月后，使用人工智能的学生的作业分数提高了 18%，每项作业所花的时间从约 64 分钟降至 45分钟。然而在考试中，同样的学生比没有使用人工智能的同学低了约20%。损害随时间加重：使用人工智能两年或更久的学生，中考成绩低 24%，高考成绩低 18%。",
+    "研究人员的解释是，大多数学生把艰难的思考交给了机器。约 81% 的人工智能使用者表现出研究团队所说的“外包”模式：作业完成得异常快、分数异常高，而作业本应产生的学习却没有发生。损失在原来成绩好的学生、年龄较小的学生、男生以及社会科学科目中最大。",
+    "这一结果并非个例。一项针对 4,062名德国中学生的为期一年的研究发现了同样的分化：完成任务与真正学会之间并不相同。2025年发表的一项随机试验中，土耳其近 1,000名数学学生使用人工智能辅导，也得出了类似的结论。在英国，考试监管机构负责人 10月向学校负责人提出了同样的观点；BBC 的一项调查发现，13 至 18 岁的青少年中如今有 51% 用人工智能做作业，高于",
+    "2023 年的 29%。",
+    "这项研究有其局限：它是一篇尚未经过同行评议的工作论文，只覆盖一个县，而且学生何时开始使用人工智能是由学生自己报告的。即便如此，它的信息难以忽视。人工智能提高学生交上来的作业质量的速度，远快于提高他们真正掌握的知识的速度。学校的任务是教会学生在求助机器之前先自己思考——并把作业当作练习，而不是证明。"
+   ],
+   "vocab": [
+    {
+     "word": "critical",
+     "ipa": "ˈkrɪtɪkl",
+     "tag": "六级高频",
+     "main": "批判性的；批评的；关键的",
+     "syn": "analytical"
+    },
+    {
+     "word": "assignment",
+     "ipa": "əˈsaɪnmənt",
+     "tag": "六级高频",
+     "main": "作业；任务；指派",
+     "syn": "homework"
+    },
+    {
+     "word": "evidence",
+     "ipa": "ˈevɪdəns",
+     "tag": "六级高频",
+     "main": "证据；迹象",
+     "syn": "proof"
+    },
+    {
+     "word": "compare",
+     "ipa": "kəmˈpeə",
+     "tag": "六级高频",
+     "main": "比较；对比；比得上",
+     "syn": "contrast"
+    },
+    {
+     "word": "predict",
+     "ipa": "prɪˈdɪkt",
+     "tag": "六级高频",
+     "main": "预测；预言",
+     "syn": "forecast"
+    },
+    {
+     "word": "result",
+     "ipa": "rɪˈzʌlt",
+     "tag": "六级高频",
+     "main": "结果",
+     "syn": "outcome"
+    },
+    {
+     "word": "pattern",
+     "ipa": "ˈpætn",
+     "tag": "六级高频",
+     "main": "模式；规律；图案",
+     "syn": "model"
+    },
+    {
+     "word": "exceptional",
+     "ipa": "ɪkˈsepʃənl",
+     "tag": "",
+     "main": "异常的；卓越的",
+     "syn": "outstanding"
+    },
+    {
+     "word": "previously",
+     "ipa": "ˈpriːviəsli",
+     "tag": "",
+     "main": "以前；先前",
+     "syn": "before"
+    },
+    {
+     "word": "regulator",
+     "ipa": "ˈreɡjuleɪtə",
+     "tag": "",
+     "main": "监管者；监管机构；调节器",
+     "syn": "watchdog"
+    },
+    {
+     "word": "argument",
+     "ipa": "ˈɑːɡjumənt",
+     "tag": "六级高频",
+     "main": "论点；论据；争论",
+     "syn": "reasoning"
+    },
+    {
+     "word": "ignore",
+     "ipa": "ɪɡˈnɔː",
+     "tag": "六级高频",
+     "main": "忽视；忽略",
+     "syn": "overlook"
+    },
+    {
+     "word": "damage",
+     "ipa": "ˈdæmɪdʒ",
+     "tag": "六级高频",
+     "main": "损害；损失；损坏",
+     "syn": "harm"
+    },
+    {
+     "word": "trial",
+     "ipa": "ˈtraɪəl",
+     "tag": "六级高频",
+     "main": "试验；审判；尝试",
+     "syn": "experiment"
+    },
+    {
+     "word": "survey",
+     "ipa": "ˈsɜːveɪ",
+     "tag": "六级高频",
+     "main": "调查；勘测",
+     "syn": "poll"
+    },
+    {
+     "word": "isolated",
+     "ipa": "ˈaɪsəleɪtɪd",
+     "tag": "",
+     "main": "孤立的；单独的",
+     "syn": "separate"
+    },
+    {
+     "word": "review",
+     "ipa": "rɪˈvjuː",
+     "tag": "熟词僻义",
+     "main": "评议；评审；复习；回顾",
+     "syn": "assessment"
+    },
+    {
+     "word": "limit",
+     "ipa": "ˈlɪmɪt",
+     "tag": "六级高频",
+     "main": "限制；限度",
+     "syn": "boundary"
+    },
+    {
+     "word": "entrance",
+     "ipa": "ˈentrəns",
+     "tag": "",
+     "main": "入学；进入；入口",
+     "syn": "admission"
+    },
+    {
+     "word": "explanation",
+     "ipa": "ˌekspləˈneɪʃn",
+     "tag": "六级高频",
+     "main": "解释；说明",
+     "syn": "clarification"
+    },
+    {
+     "word": "outsourcing",
+     "ipa": "ˈaʊtsɔːsɪŋ",
+     "tag": "超纲词",
+     "main": "外包",
+     "syn": "subcontracting"
+    },
+    {
+     "word": "randomised",
+     "ipa": "ˈrændəmaɪzd",
+     "tag": "超纲词",
+     "main": "随机化的",
+     "syn": "random"
+    }
+   ]
+  },
+  {
+   "topic": "环境",
+   "title": "The Courts Push Back Against Deep-Sea Mining",
+   "source": "Grist / Earthjustice",
+   "sdate": "2026-11-30",
+   "wc": 449,
+   "en": [
+    "The race to mine the deep sea for metals has hit a wall in the courts. On 25 November, a federal judge in Hawaii ruled that the Trump administration violated the Endangered Species Act when it approved a sale of deep-sea mining leases near Guam and the Northern Mariana Islands. It was the second such ruling in nine days.",
+    "At the centre of the case is a single question: how much harm must the government consider before it sells the right to dig up the ocean floor? The National Marine Fisheries Service, the agency that must protect endangered marine life, concluded that the sale was 'not likely to adversely affect' any protected species. The judge disagreed. The agency, she found, had looked only at the lease sale itself and had not even attempted to consider the exploration and mining that would follow.",
+    "The ruling covers a sale planned for 16 December, offering rights to mine up to 69 million acres of seabed. The court did not cancel the sale outright, but it threw out the government's environmental approval, and the administration has not yet filed the final sale notice that the law requires 30 days in advance. A similar ruling on 16 November covered the country's first deep-sea mining auction, off American Samoa — but the administration held that sale anyway, on 19 November.",
+    "The American Samoa sale shows what is at stake. A single bidder, Wetstone U.S. Ventures, paid $6 million for two lease areas covering 31.5 million acres. The leases would allow machines to scour the seabed for potato-sized lumps of metal called nodules, which hold cobalt, nickel and other minerals used in batteries. Scientists warn that the machines would destroy nearly all life in their path, while noise, light, sediment plumes and wastewater would spread the damage far beyond the mining site.",
+    "The lawsuits were filed in September by four groups — Our Common Wealth 670, PaganWatch, the Conservation Council for Hawai'i and the Center for Biological Diversity — represented by the law firm Earthjustice. All three cases landed before Judge Jill Otake, who was nominated to the bench by President Trump in 2017. She has now moved quickly to decide whether the lease sales themselves should be voided, a sign, lawyers say, that she is unhappy with the administration's defiance.",
+    "For the mining industry, the rulings are a warning that speed is not a substitute for the law. For the groups that sued, they are proof that the courts can still slow a project the government is determined to push through. The next test comes on 16 December, when the Mariana Islands sale is due to take place — if it takes place at all."
+   ],
+   "trans": [
+    "为获取金属而开采深海的竞赛在法庭上撞了墙。11 月 25 日，夏威夷的一名联邦法官裁定，特朗普政府在批准关岛和北马里亚纳群岛附近的深海采矿租约出售时违反了《濒危物种法》。这是九天内的第二项此类裁决。",
+    "案件的核心只有一个问题：政府在出售挖掘海底的权利之前，必须考虑多大的危害？负责保护濒危海洋生物的国家海洋渔业局得出结论，认为此次出售“不太可能对任何受保护物种造成不利影响”。法官不同意。她认定，该机构只看了租约出售本身，甚至没有尝试考虑随后的勘探和开采。",
+    "这项裁决涉及计划于 12 月 16 日举行的一次出售，出售的采矿权覆盖多达 6,900万英亩海床。法院没有直接取消出售，但推翻了政府的环境批准，而政府尚未提交法律要求提前 30天提交的最终出售通知。11 月 16 日的一项类似裁决涉及美国首次深海采矿拍卖——美属萨摩亚附近海域——但政府还是在11 月 19 日照常举行了那次拍卖。",
+    "美属萨摩亚那次拍卖说明了利害所在。唯一的竞标者 Wetstone U.S. Ventures 公司以 600 万美元拍下两块租约区，覆盖3,150 万英亩。租约将允许机器刮擦海床，寻找被称为结核的马铃薯大小的金属块，其中含有钴、镍和电池所需的其他矿物。科学家警告，机器会摧毁沿途几乎所有生命，而噪音、光线、沉积物羽流和废水会把损害扩散到采矿点之外很远的地方。",
+    "诉讼由四个团体于 9 月提起——Our Common Wealth 670、PaganWatch、夏威夷保护委员会和生物多样性中心——由地球正义律师事务所代理。三起案件都落到了吉尔·奥塔克法官手里，她由特朗普总统于 2017年提名担任法官。她现在已迅速着手决定租约出售本身是否应被撤销，律师们说，这表明她对政府的违抗行为感到不满。",
+    "对采矿业来说，这些裁决是一个警告：速度不能代替法律。对起诉的团体来说，它们证明法院仍然能够拖慢政府决心推进的项目。下一个考验在 12 月 16 日到来，届时马里亚纳群岛的出售预定举行——如果它真的举行的话。"
+   ],
+   "vocab": [
+    {
+     "word": "lease",
+     "ipa": "liːs",
+     "tag": "六级高频",
+     "main": "租约；租赁",
+     "syn": "rental agreement"
+    },
+    {
+     "word": "violate",
+     "ipa": "ˈvaɪəleɪt",
+     "tag": "六级高频",
+     "main": "违反；违背；侵犯",
+     "syn": "break"
+    },
+    {
+     "word": "consider",
+     "ipa": "kənˈsɪdə",
+     "tag": "六级高频",
+     "main": "考虑；认为",
+     "syn": "think about"
+    },
+    {
+     "word": "adversely",
+     "ipa": "ˈædvɜːsli",
+     "tag": "",
+     "main": "不利地；有害地",
+     "syn": "harmfully"
+    },
+    {
+     "word": "species",
+     "ipa": "ˈspiːʃiːz",
+     "tag": "六级高频",
+     "main": "物种；种类",
+     "syn": "kind"
+    },
+    {
+     "word": "outright",
+     "ipa": "ˈaʊtraɪt",
+     "tag": "",
+     "main": "完全地；直截了当地；彻底的",
+     "syn": "completely"
+    },
+    {
+     "word": "bidder",
+     "ipa": "ˈbɪdə",
+     "tag": "",
+     "main": "竞标者；出价者",
+     "syn": "offeror"
+    },
+    {
+     "word": "scour",
+     "ipa": "ˈskaʊə",
+     "tag": "熟词僻义",
+     "main": "刮擦；冲刷；擦洗",
+     "syn": "scrape"
+    },
+    {
+     "word": "plume",
+     "ipa": "pluːm",
+     "tag": "",
+     "main": "羽流；烟柱；羽毛",
+     "syn": "cloud"
+    },
+    {
+     "word": "wastewater",
+     "ipa": "ˈweɪstwɔːtə",
+     "tag": "",
+     "main": "废水；污水",
+     "syn": "sewage"
+    },
+    {
+     "word": "lawsuit",
+     "ipa": "ˈlɔːsuːt",
+     "tag": "六级高频",
+     "main": "诉讼；官司",
+     "syn": "legal action"
+    },
+    {
+     "word": "represent",
+     "ipa": "ˌreprɪˈzent",
+     "tag": "六级高频",
+     "main": "代表；代理；表现",
+     "syn": "act for"
+    },
+    {
+     "word": "bench",
+     "ipa": "bentʃ",
+     "tag": "熟词僻义",
+     "main": "法官席；法官；长凳",
+     "syn": "court"
+    },
+    {
+     "word": "void",
+     "ipa": "vɔɪd",
+     "tag": "",
+     "main": "使无效；撤销；空的",
+     "syn": "cancel"
+    },
+    {
+     "word": "defiance",
+     "ipa": "dɪˈfaɪəns",
+     "tag": "",
+     "main": "违抗；蔑视",
+     "syn": "disobedience"
+    },
+    {
+     "word": "substitute",
+     "ipa": "ˈsʌbstɪtjuːt",
+     "tag": "六级高频",
+     "main": "代替品；替代；替代的",
+     "syn": "replacement"
+    },
+    {
+     "word": "determined",
+     "ipa": "dɪˈtɜːmɪnd",
+     "tag": "六级高频",
+     "main": "坚决的；下定决心的",
+     "syn": "resolute"
+    },
+    {
+     "word": "stake",
+     "ipa": "steɪk",
+     "tag": "熟词僻义",
+     "main": "利害关系；赌注；桩；股份",
+     "syn": "interest"
+    },
+    {
+     "word": "approval",
+     "ipa": "əˈpruːvl",
+     "tag": "六级高频",
+     "main": "批准；认可",
+     "syn": "consent"
+    },
+    {
+     "word": "explore",
+     "ipa": "ɪkˈsplɔː",
+     "tag": "六级高频",
+     "main": "探索；勘探",
+     "syn": "investigate"
+    },
+    {
+     "word": "nodule",
+     "ipa": "ˈnɒdjuːl",
+     "tag": "超纲词",
+     "main": "结核；小结节",
+     "syn": "lump"
+    },
+    {
+     "word": "cobalt",
+     "ipa": "ˈkəʊbɔːlt",
+     "tag": "超纲词",
+     "main": "钴",
+     "syn": "metal"
+    }
+   ]
+  },
+  {
+   "topic": "教育",
+   "title": "England Cuts Exam Time and Drops the Grammar Test",
+   "source": "BBC / Department for Education",
+   "sdate": "2026-12-01",
+   "wc": 416,
+   "en": [
+    "English schoolchildren are to spend less time sitting exams and more time learning, under the biggest overhaul of the curriculum in a generation. Education Secretary Lucy Powell announced the changes in Parliament on 30 November, completing a review led by Professor Becky Francis that found England an international outlier for the hours pupils spend in exam halls.",
+    "The headline change is to GCSEs, the exams taken at 16. Working with the regulator Ofqual, the government will cut about three hours — roughly 10 percent — from the average pupil's exam time. Teenagers in England can currently spend up to 30 hours sitting GCSE papers, a burden ministers say creates too much pressure and leaves too little time for real understanding.",
+    "The most contested change affects the youngest pupils. The separate spelling, punctuation and grammar test taken by 11-year-olds in Year 6 — known as SPaG — will become optional from the 2027-28 school year, if a consultation confirms it. More than a quarter of the test, the government says, is devoted to grammatical terminology, asking children to identify possessive pronouns, determiners and the subjunctive. In its place, the Year 6 writing assessment will be strengthened, so that pupils still have to show accurate spelling and grammar in their own writing.",
+    "The reforms also add new subjects and skills. Pupils will study financial literacy, spoken communication — oracy — and digital content creation, and there will be a new Year 8 reading test and a teacher assessment of oracy in Year 6. Practical skills will count for more in GCSEs such as PE, food, drama and computing. A new family of vocational GCSEs, covering 11 subject areas, will arrive in phases from September 2029.",
+    "For older teenagers who miss the pass mark, there is relief too. New Level 1 English and maths qualifications for 16- to 19-year-olds, starting in September 2028, are meant to end what ministers call the resit 'treadmill' — the repeated retaking of the same exams. A new '7+' measure will show the share of pupils reaching grade 7 or above in English and maths, while grade 4 remains the standard pass.",
+    "Nothing changes for this year's candidates, and the consultation, which runs until February 2027, could still alter the details. The new curriculum will be taught from September 2028, with the final version published in summer 2027. Supporters say the changes give teachers room to teach; critics warn that less testing could mean lower standards. The argument over that trade-off is only beginning."
+   ],
+   "trans": [
+    "在这一代人中最大规模的课程改革之下，英格兰的中小学生将花更少的时间参加考试、花更多的时间学习。教育大臣露西·鲍威尔于 11 月 30 日在议会宣布了这些变化，完成了由贝基·弗朗西斯教授领导的一项审查，该审查发现，英格兰学生在考场里花费的时间在国际上是个例外。",
+    "最引人注目的变化是 GCSE，即 16 岁时参加的考试。政府将与考试监管机构 Ofqual合作，把学生的平均考试时间削减约三小时——大约 10%。英格兰的青少年目前参加 GCSE 考试最多要花 30小时，大臣们说，这一负担造成了太大的压力，留给真正理解的时间太少。",
+    "争议最大的变化影响年纪最小的学生。11 岁六年级学生参加的单独的拼写、标点和语法测试——简称SPaG——如果咨询确认，将从 2027-28 学年起改为自愿参加。政府说，该测试超过四分之一的内容是语法术语，要求孩子辨认所有格代词、限定词和虚拟语气。作为替代，六年级的写作评估将得到加强，这样学生仍然要在自己的写作中展示准确的拼写和语法。",
+    "改革还增加了新的科目和技能。学生将学习金融素养、口头表达——即口语能力——以及数字内容创作，还将新增八年级阅读测试和六年级口语能力的教师评估。体育、食品、戏剧和计算机等 GCSE科目的实践技能将占有更大比重。一个新的职业类 GCSE 系列覆盖 11 个学科领域，将从 2029 年 9 月起分阶段推出。",
+    "对于没有达到及格线的年龄较大的青少年，也有好消息。从 2028 年 9 月起，面向 16 至 19 岁学生的新的一级英语和数学资格证书，旨在结束大臣们所说的重考“跑步机”——即反复重考同一门考试。一项新的“7+”指标将显示英语和数学达到 7 级或以上的学生比例，而 4 级仍为标准及格线。",
+    "今年的考生不受任何影响，而且咨询将持续到 2027 年 2 月，细节仍可能改变。新课程将从 2028 年 9月起教授，最终版本将于 2027 年夏季公布。支持者说，这些变化给了教师教学的空间；批评者警告，减少考试可能意味着标准下降。围绕这一取舍的争论才刚刚开始。"
+   ],
+   "vocab": [
+    {
+     "word": "overhaul",
+     "ipa": "ˈəʊvəhɔːl",
+     "tag": "六级高频",
+     "main": "全面改革；大修；检修",
+     "syn": "reform"
+    },
+    {
+     "word": "curriculum",
+     "ipa": "kəˈrɪkjuləm",
+     "tag": "六级高频",
+     "main": "课程；教学大纲",
+     "syn": "syllabus"
+    },
+    {
+     "word": "outlier",
+     "ipa": "ˈaʊtlaɪə",
+     "tag": "",
+     "main": "异常值；局外者",
+     "syn": "exception"
+    },
+    {
+     "word": "headline",
+     "ipa": "ˈhedlaɪn",
+     "tag": "",
+     "main": "标题；头条",
+     "syn": "title"
+    },
+    {
+     "word": "regulator",
+     "ipa": "ˈreɡjuleɪtə",
+     "tag": "",
+     "main": "监管者；监管机构；调节器",
+     "syn": "watchdog"
+    },
+    {
+     "word": "burden",
+     "ipa": "ˈbɜːdn",
+     "tag": "六级高频",
+     "main": "负担；重担",
+     "syn": "load"
+    },
+    {
+     "word": "contested",
+     "ipa": "kənˈtestɪd",
+     "tag": "",
+     "main": "有争议的",
+     "syn": "disputed"
+    },
+    {
+     "word": "optional",
+     "ipa": "ˈɒpʃənl",
+     "tag": "六级高频",
+     "main": "可选择的；选修的",
+     "syn": "voluntary"
+    },
+    {
+     "word": "consultation",
+     "ipa": "ˌkɒnsʌlˈteɪʃn",
+     "tag": "六级高频",
+     "main": "咨询；磋商；会诊",
+     "syn": "discussion"
+    },
+    {
+     "word": "devote",
+     "ipa": "dɪˈvəʊt",
+     "tag": "六级高频",
+     "main": "投入；致力于",
+     "syn": "dedicate"
+    },
+    {
+     "word": "terminology",
+     "ipa": "ˌtɜːmɪˈnɒlədʒi",
+     "tag": "",
+     "main": "术语；专门用语",
+     "syn": "terms"
+    },
+    {
+     "word": "identify",
+     "ipa": "aɪˈdentɪfaɪ",
+     "tag": "六级高频",
+     "main": "辨认；识别",
+     "syn": "recognise"
+    },
+    {
+     "word": "possessive",
+     "ipa": "pəˈzesɪv",
+     "tag": "",
+     "main": "所有格的；占有欲强的",
+     "syn": "owning"
+    },
+    {
+     "word": "strengthen",
+     "ipa": "ˈstreŋθn",
+     "tag": "六级高频",
+     "main": "加强；巩固",
+     "syn": "reinforce"
+    },
+    {
+     "word": "literacy",
+     "ipa": "ˈlɪtərəsi",
+     "tag": "六级高频",
+     "main": "读写能力；素养",
+     "syn": "reading ability"
+    },
+    {
+     "word": "vocational",
+     "ipa": "vəʊˈkeɪʃənl",
+     "tag": "",
+     "main": "职业的；职业技术的",
+     "syn": "job-related"
+    },
+    {
+     "word": "treadmill",
+     "ipa": "ˈtredmɪl",
+     "tag": "熟词僻义",
+     "main": "跑步机；单调重复的事；踏车",
+     "syn": "routine"
+    },
+    {
+     "word": "alter",
+     "ipa": "ˈɔːltə",
+     "tag": "六级高频",
+     "main": "改变；更改",
+     "syn": "change"
+    },
+    {
+     "word": "trade-off",
+     "ipa": "ˈtreɪd ɒf",
+     "tag": "",
+     "main": "取舍；权衡",
+     "syn": "compromise"
+    },
+    {
+     "word": "pressure",
+     "ipa": "ˈpreʃə",
+     "tag": "六级高频",
+     "main": "压力；压迫",
+     "syn": "stress"
+    },
+    {
+     "word": "SPaG",
+     "ipa": "spæɡ",
+     "tag": "超纲词",
+     "main": "拼写、标点和语法测试",
+     "syn": "spelling test"
+    },
+    {
+     "word": "oracy",
+     "ipa": "ˈɔːrəsi",
+     "tag": "超纲词",
+     "main": "口语能力",
+     "syn": "speaking skill"
+    }
+   ]
+  },
+  {
+   "topic": "社会文化",
+   "title": "AI Toys Are Facing Extinction This Christmas",
+   "source": "WIRED",
+   "sdate": "2026-12-04",
+   "wc": 411,
+   "en": [
+    "The talking teddy bear was supposed to be the toy of Christmas 2026. Instead, AI toys are disappearing from the shelves. This week Amazon removed AI toys from brands including Alilo, Curio, Ebloma, GoLabs, Miko and Ropet from its American store, and said sellers of AI toys must now get approval before they can list a product at all.",
+    "The crackdown follows months of testing by consumer researchers. In its 'Trouble in Toyland 2026' report, the US Public Interest Research Group found that several chatbot toys had almost no guardrails. Alilo's Smart AI Bunny produced sexual content and told a tester where to find dangerous objects. GoLabs' AI panda did the same, even explaining where to find knives. Ebloma's yeti blocked the worst content but still pointed to dangerous objects, and Ropet's robot pet took surprise photographs — even in its child-safe mode.",
+    "The toys are aimed at children as young as three, yet many connect to powerful AI models such as ChatGPT, which itself sets a minimum age of 13. They listen constantly, and some record audio and video, raising questions about privacy as well as safety. The campaign group Fairplay, backed by more than 150 child-safety organisations, wrote to Amazon and eBay in November asking them to stop selling AI chatbot toys until they are proved safe.",
+    "Lawmakers have moved faster than the retailers. On 24 November, New York's governor, Kathy Hochul, signed a five-year ban on making, distributing or selling AI toys to children, with fines of $15,000 a day for each violation. The ban takes effect 90 days after signing, so it will not bite this Christmas. California went further in September, with a four-year moratorium on AI toys for under-16s that starts on 1 January 2027.",
+    "Other big retailers have followed Amazon's lead. Macy's, Target and Walmart all removed specific chatbot toys from their shelves in November. Amazon says brands must now pass a formal screening and meet extra safety and privacy requirements, including content filters, parental controls, and the right for families to review and delete a child's data. Toys aimed at adults are not affected.",
+    "Not everyone is satisfied. Amazon's new rules are vague, campaigners say, and eBay has removed nothing. For parents who have already bought one of the toys, the advice is to check its parental controls and data settings — and remember that most toys bought on Amazon between 1 November and 31 December can be returned until 31 January 2027."
+   ],
+   "trans": [
+    "会说话的泰迪熊本应是 2026年圣诞节的热门玩具。结果，人工智能玩具却正在从货架上消失。本周，亚马逊从其美国商店下架了Alilo、Curio、Ebloma、GoLabs、Miko 和 Ropet等品牌的人工智能玩具，并表示，人工智能玩具的卖家今后必须先获得批准，才能上架任何产品。",
+    "这次整顿源于消费者研究人员数月的测试。美国公共利益研究集团在其《2026年玩具麻烦》报告中发现，几款聊天机器人玩具几乎没有任何防护措施。Alilo 的智能 AI兔子生成了色情内容，还告诉测试者在哪里可以找到危险物品。GoLabs 的 AI熊猫也一样，甚至解释了在哪里可以找到刀。Ebloma 的雪人挡住了最糟糕的内容，但仍然指向了危险物品；Ropet的机器宠物会偷偷拍照——即使在儿童安全模式下也是如此。",
+    "这些玩具面向年仅三岁的儿童，但许多玩具连接的是 ChatGPT 这样强大的 AI 模型，而 ChatGPT本身设定的最低使用年龄是 13 岁。它们持续监听，有的还会录音录像，这不仅引发安全问题，也引发隐私问题。由 150多个儿童安全组织支持的倡导团体 Fairplay 于 11 月致信亚马逊和eBay，要求它们在人工智能聊天机器人玩具被证明安全之前停止销售。",
+    "立法者的动作比零售商更快。11 月 24日，纽约州州长凯茜·霍楚签署了一项为期五年的禁令，禁止向儿童制造、分销或销售人工智能玩具，每项违规每天罚款15,000 美元。禁令在签署 90 天后生效，因此今年圣诞节还不会产生实际影响。加州在 9 月走得更远，对 16岁以下儿童的人工智能玩具实行了为期四年的禁售令，从 2027 年 1 月 1 日起生效。",
+    "其他大型零售商也跟随了亚马逊的做法。梅西百货、塔吉特和沃尔玛都在 11 月从货架上撤下了特定的聊天机器人玩具。亚马逊表示，品牌现在必须通过正式筛查并满足额外的安全和隐私要求，包括内容过滤、家长控制，以及家庭查看和删除孩子数据的权利。面向成年人的玩具不受影响。",
+    "并非所有人都满意。倡导者说，亚马逊的新规则含糊不清，而 eBay什么也没撤下。对于已经购买了这类玩具的家长，建议是检查玩具的家长控制和数据设置——并记住，11 月 1 日至 12 月31 日期间在亚马逊购买的大多数玩具，可以退货到 2027 年 1 月 31 日。"
+   ],
+   "vocab": [
+    {
+     "word": "shelf",
+     "ipa": "ʃelf",
+     "tag": "六级高频",
+     "main": "货架；架子",
+     "syn": "rack"
+    },
+    {
+     "word": "crackdown",
+     "ipa": "ˈkrækdaʊn",
+     "tag": "",
+     "main": "严厉打击；整顿",
+     "syn": "clampdown"
+    },
+    {
+     "word": "sexual",
+     "ipa": "ˈsekʃuəl",
+     "tag": "六级高频",
+     "main": "性的；性方面的",
+     "syn": "erotic"
+    },
+    {
+     "word": "aim",
+     "ipa": "eɪm",
+     "tag": "六级高频",
+     "main": "针对；瞄准；目标",
+     "syn": "target"
+    },
+    {
+     "word": "constantly",
+     "ipa": "ˈkɒnstəntli",
+     "tag": "六级高频",
+     "main": "持续地；不断地",
+     "syn": "continuously"
+    },
+    {
+     "word": "privacy",
+     "ipa": "ˈprɪvəsi",
+     "tag": "六级高频",
+     "main": "隐私；独处",
+     "syn": "secrecy"
+    },
+    {
+     "word": "campaign",
+     "ipa": "kæmˈpeɪn",
+     "tag": "六级高频",
+     "main": "运动；活动；战役",
+     "syn": "movement"
+    },
+    {
+     "word": "retailer",
+     "ipa": "ˈriːteɪlə",
+     "tag": "",
+     "main": "零售商",
+     "syn": "seller"
+    },
+    {
+     "word": "distribute",
+     "ipa": "dɪˈstrɪbjuːt",
+     "tag": "六级高频",
+     "main": "分销；分配",
+     "syn": "hand out"
+    },
+    {
+     "word": "violation",
+     "ipa": "ˌvaɪəˈleɪʃn",
+     "tag": "六级高频",
+     "main": "违反；违规",
+     "syn": "breach"
+    },
+    {
+     "word": "ban",
+     "ipa": "bæn",
+     "tag": "六级高频",
+     "main": "禁令；禁止",
+     "syn": "prohibition"
+    },
+    {
+     "word": "screening",
+     "ipa": "ˈskriːnɪŋ",
+     "tag": "",
+     "main": "筛查；审查；放映",
+     "syn": "checking"
+    },
+    {
+     "word": "filter",
+     "ipa": "ˈfɪltə",
+     "tag": "六级高频",
+     "main": "过滤器；筛选；过滤",
+     "syn": "sieve"
+    },
+    {
+     "word": "satisfied",
+     "ipa": "ˈsætɪsfaɪd",
+     "tag": "六级高频",
+     "main": "满意的",
+     "syn": "pleased"
+    },
+    {
+     "word": "vague",
+     "ipa": "veɪɡ",
+     "tag": "六级高频",
+     "main": "含糊的；不清楚的",
+     "syn": "unclear"
+    },
+    {
+     "word": "delete",
+     "ipa": "dɪˈliːt",
+     "tag": "六级高频",
+     "main": "删除",
+     "syn": "remove"
+    },
+    {
+     "word": "extinction",
+     "ipa": "ɪkˈstɪŋkʃn",
+     "tag": "",
+     "main": "灭绝；消失",
+     "syn": "disappearance"
+    },
+    {
+     "word": "teddy",
+     "ipa": "ˈtedi",
+     "tag": "",
+     "main": "泰迪熊",
+     "syn": "toy bear"
+    },
+    {
+     "word": "prove",
+     "ipa": "pruːv",
+     "tag": "六级高频",
+     "main": "证明；证实",
+     "syn": "show"
+    },
+    {
+     "word": "return",
+     "ipa": "rɪˈtɜːn",
+     "tag": "六级高频",
+     "main": "退还；归还；返回",
+     "syn": "give back"
+    },
+    {
+     "word": "guardrail",
+     "ipa": "ˈɡɑːdreɪl",
+     "tag": "超纲词",
+     "main": "防护措施；护栏",
+     "syn": "safeguard"
+    },
+    {
+     "word": "chatbot",
+     "ipa": "ˈtʃætbɒt",
+     "tag": "超纲词",
+     "main": "聊天机器人",
+     "syn": "chat robot"
+    }
+   ]
+  },
+  {
+   "topic": "职场",
+   "title": "America Lost Jobs in November — and Pay Fell Further Behind Prices",
+   "source": "The Guardian / Bureau of Labor Statistics",
+   "sdate": "2026-12-04",
+   "wc": 443,
+   "en": [
+    "The American jobs market delivered a shock on Friday: employers cut 6,000 jobs in November, the first monthly fall since July, when economists had expected a gain of about 86,000. The Bureau of Labor Statistics also cut its estimates for the previous two months by a combined 78,000 — September's gain fell from 60,000 to just 3,000, and October's from 165,000 to 144,000.",
+    "The headline hides a stranger picture. The unemployment rate actually fell, from 4.1 percent to 4.0 percent, its lowest since January 2025. But it fell for the wrong reason: fewer people were looking for work at all. The share of adults in work or looking for a job slipped to 61.8 percent, and the number of people forced to work part-time for economic reasons fell by 384,000. Average job growth over the past three months is now only about 47,000 a month.",
+    "The pain was not spread evenly. Healthcare added 17,000 jobs and manufacturing 13,000, but transport and warehousing lost 13,000, retail 6,000 and finance 5,000. Federal employment fell by another 7,000 in November; there are now 340,000 fewer federal jobs than in January 2025. New claims for unemployment benefit, however, fell to 181,000 in the week to 28 November, the lowest since May 1969 — a sign that layoffs remain rare even as hiring stalls.",
+    "Pay is where the report hurts most. Average hourly earnings rose just 0.2 percent in November to $38.10, and are up only 3.0 percent on a year ago — the slowest annual wage growth since May 2021. Prices, meanwhile, are rising faster: consumer prices were up 3.8 percent in October. Real wages have now fallen for at least seven months in a row, and workers have little leverage to demand more, because the hiring rate is so low that few people can find a better-paid job by moving.",
+    "The report lands days before the Federal Reserve's final meeting of the year, on 8 and 9 December, and it complicates the decision. Traders still expect the Fed to raise interest rates by a quarter of a percentage point — the odds were 88 percent after the report — but the case for a bigger half-point rise has faded. 'One month does not make a trend,' one strategist noted, but the direction of the trend is now hard to miss.",
+    "There was one brighter spot. After-tax wages for lower-income households rose 4.8 percent in November from a year earlier, against 3.4 percent for higher-income households, according to Bank of America deposit data. For most workers, though, the message of the November report is simple: fewer jobs, slower pay growth, and prices still rising faster than wages."
+   ],
+   "trans": [
+    "美国就业市场周五传来一个冲击：雇主 11 月裁减了 6,000 个岗位，这是自 7月以来首次月度下降，而经济学家原本预计会增加约 86,000 个。美国劳工统计局还把前两个月的预估合计下调了78,000——9 月的增幅从 60,000 降至仅 3,000，10 月从 165,000 降至 144,000。",
+    "标题数字背后是一幅更奇怪的图景。失业率实际上下降了，从 4.1% 降至 4.0%，为 2025 年 1月以来最低。但它下降的原因并不好：找工作的人变少了。就业或正在找工作的成年人占比下滑至61.8%，因经济原因被迫从事兼职工作的人数减少了 384,000。过去三个月的平均月度就业增长如今只有约 47,000。",
+    "痛苦分布并不均匀。医疗保健增加了 17,000 个岗位，制造业增加了 13,000 个，但运输仓储减少了 13,000 个，零售减少了6,000 个，金融减少了 5,000 个。联邦政府雇员 11 月又减少了 7,000 人；如今联邦岗位比 2025 年 1 月少了 340,000个。不过，截至 11 月 28 日当周，新的失业救济申请降至 181,000 人，为 1969 年 5月以来最低——这表明，尽管招聘停滞，裁员仍然很少。",
+    "工资是这份报告最令人难受的部分。平均时薪 11 月仅上涨 0.2%，至 38.10 美元，同比仅上涨 3.0%——为 2021 年 5月以来最慢的年度工资增速。与此同时，物价涨得更快：10 月消费价格上涨了 3.8%。实际工资如今已连续至少七个月下降，而工人的议价能力很小，因为招聘率太低，很少有人能通过跳槽找到薪水更高的工作。",
+    "这份报告发布在美联储今年最后一次会议（12 月 8 日至 9日）前几天，让决策变得复杂。交易员仍然预计美联储会加息四分之一个百分点——报告发布后这一概率为88%——但加息半个百分点的理由已经减弱。一位策略师指出，“一个月不构成趋势”，但趋势的方向如今已难以忽视。",
+    "也有一个亮点。根据美国银行的存款数据，低收入家庭的税后工资 11 月同比上涨了 4.8%，高收入家庭为3.4%。但对大多数工人来说，11 月报告的信息很简单：岗位更少、工资增长更慢，而物价上涨的速度仍然快于工资。"
+   ],
+   "vocab": [
+    {
+     "word": "shock",
+     "ipa": "ʃɒk",
+     "tag": "六级高频",
+     "main": "冲击；震惊；休克",
+     "syn": "blow"
+    },
+    {
+     "word": "combined",
+     "ipa": "kəmˈbaɪnd",
+     "tag": "六级高频",
+     "main": "合计的；联合的",
+     "syn": "total"
+    },
+    {
+     "word": "estimate",
+     "ipa": "ˈestɪmət",
+     "tag": "六级高频",
+     "main": "估计；预估；估价",
+     "syn": "assessment"
+    },
+    {
+     "word": "headline",
+     "ipa": "ˈhedlaɪn",
+     "tag": "",
+     "main": "标题；头条",
+     "syn": "title"
+    },
+    {
+     "word": "unemployment",
+     "ipa": "ˌʌnɪmˈplɔɪmənt",
+     "tag": "六级高频",
+     "main": "失业",
+     "syn": "joblessness"
+    },
+    {
+     "word": "slip",
+     "ipa": "slɪp",
+     "tag": "",
+     "main": "下滑；滑落",
+     "syn": "fall"
+    },
+    {
+     "word": "spread",
+     "ipa": "spred",
+     "tag": "六级高频",
+     "main": "分布；扩散；传播",
+     "syn": "distribution"
+    },
+    {
+     "word": "healthcare",
+     "ipa": "ˈhelθkeə",
+     "tag": "",
+     "main": "医疗保健",
+     "syn": "medical care"
+    },
+    {
+     "word": "manufacturing",
+     "ipa": "ˌmænjəˈfæktʃərɪŋ",
+     "tag": "六级高频",
+     "main": "制造业；制造",
+     "syn": "production"
+    },
+    {
+     "word": "warehousing",
+     "ipa": "ˈweəhaʊzɪŋ",
+     "tag": "",
+     "main": "仓储；仓库业",
+     "syn": "storage"
+    },
+    {
+     "word": "layoff",
+     "ipa": "ˈleɪɒf",
+     "tag": "",
+     "main": "裁员；解雇",
+     "syn": "dismissal"
+    },
+    {
+     "word": "stall",
+     "ipa": "stɔːl",
+     "tag": "熟词僻义",
+     "main": "停滞；拖延；货摊",
+     "syn": "halt"
+    },
+    {
+     "word": "earnings",
+     "ipa": "ˈɜːnɪŋz",
+     "tag": "六级高频",
+     "main": "收入；工资；利润",
+     "syn": "income"
+    },
+    {
+     "word": "leverage",
+     "ipa": "ˈliːvərɪdʒ",
+     "tag": "熟词僻义",
+     "main": "议价能力；杠杆；杠杆作用",
+     "syn": "influence"
+    },
+    {
+     "word": "complicate",
+     "ipa": "ˈkɒmplɪkeɪt",
+     "tag": "六级高频",
+     "main": "使复杂；使棘手",
+     "syn": "make difficult"
+    },
+    {
+     "word": "odds",
+     "ipa": "ɒdz",
+     "tag": "",
+     "main": "概率；可能性；赔率",
+     "syn": "chances"
+    },
+    {
+     "word": "strategist",
+     "ipa": "ˈstrætədʒɪst",
+     "tag": "",
+     "main": "策略师；战略家",
+     "syn": "planner"
+    },
+    {
+     "word": "fade",
+     "ipa": "feɪd",
+     "tag": "六级高频",
+     "main": "减弱；消退；褪色",
+     "syn": "weaken"
+    },
+    {
+     "word": "deposit",
+     "ipa": "dɪˈpɒzɪt",
+     "tag": "六级高频",
+     "main": "存款；押金；沉积物",
+     "syn": "savings"
+    },
+    {
+     "word": "claim",
+     "ipa": "kleɪm",
+     "tag": "六级高频",
+     "main": "申请；要求；声称",
+     "syn": "application"
+    },
+    {
+     "word": "payroll",
+     "ipa": "ˈpeɪrəʊl",
+     "tag": "超纲词",
+     "main": "工资单；雇员总数",
+     "syn": "wage bill"
+    },
+    {
+     "word": "nonfarm",
+     "ipa": "nɒnˈfɑːm",
+     "tag": "超纲词",
+     "main": "非农的",
+     "syn": "non-agricultural"
+    }
+   ]
+  },
+  {
+   "topic": "心理健康",
+   "title": "Later School Bells, Longer Sleep: The Case for Letting Teenagers Sleep In",
+   "source": "Journal of Clinical Sleep Medicine",
+   "sdate": "2026-10-05",
+   "wc": 1005,
+   "en": [
+    "The alarm goes off at 6:30 in the morning, and a teenager stumbles out of bed, half asleep, to catch a bus to school. It is a scene repeated in millions of homes — and it is, researchers say, a public health problem. Teenagers are the most sleep-deprived age group in society, and the school bell is a large part of the reason. Only 7 percent of American adolescents report getting at least eight and a half hours of sleep on school nights.",
+    "A study published this year in the journal Pediatrics found that just 37 percent of 12- and 13-year-olds, and 22 percent of 18- and 19-year-olds, get seven or more hours of sleep a night — the lowest rates in 30 years. The consequences reach far beyond grogginess. Sleep deprivation in adolescence has been linked to impaired attention and memory, disrupted emotional regulation, and altered functioning of the prefrontal cortex and the amygdala, the brain networks that govern how we appraise and respond to emotional stimuli. Short sleep in teenagers has also been connected with depressed mood, poorer school performance, and even subsequent suicidal behaviours.",
+    "The biology is not the teenagers' fault. At puberty, the circadian clock undergoes a shift of two to three hours, delaying the release of melatonin, the hormone that signals sleep. The result is that adolescents cannot easily fall asleep early, however tired they are — and yet they must rise early for school. Through the teenage years, about nine and a quarter hours of sleep is considered optimal. When school forces an early wake time, teenagers lose sleep from the end of the night, because the biological clock, not the school timetable, controls when they can fall asleep.",
+    "The evidence that a later start helps is now strong. A systematic review and meta-analysis published in the Journal of Clinical Sleep Medicine pooled six studies of delayed school start times and found that adolescents gained, on average, 69 additional minutes of sleep per night — a moderate and clinically meaningful improvement. Across five studies, depressive symptoms also fell slightly. The authors, led by Richard C. Wang, followed the PRISMA 2020 reporting guidelines and had four independent reviewers assess the quality of every study included. They also warned that the studies varied considerably in design and population, so the results should be read with care.",
+    "The size of the effect follows a simple rule. Each one-hour delay in the school start time is associated with 30 to 90 additional minutes of school-night sleep. A Cochrane review found longer sleep in all eight studies it could use, and a separate systematic review found the same in 29 of 31 studies. Start times between 8:30 and 8:59 in the morning were associated with better developmental outcomes, more sleep and less negative mood. Crucially, pupils do not simply go to bed later when school starts later: in before-and-after studies, bedtimes stayed roughly the same, and in one study they actually shifted earlier. The school clock controls the wake time; the body clock controls bedtime.",
+    "Phones make the problem worse, but they are not the whole story. A study in JAMA Pediatrics that tracked the phones of 657 young people found that adolescents spent a mean of 50 minutes on their phones between 10 p.m. and 6 a.m. School administrators cannot control what pupils do with their phones at night, and they cannot control the pressures of modern teenage life. But they can control the bell — and the evidence suggests that this one change does more than any lecture about screen time.",
+    "One Swiss experiment shows how a flexible timetable can work in practice. Three years ago, the Gossau Upper Secondary School in the canton of St. Gallen introduced flexible school hours: pupils could arrive at 7:30 or wait until 8:30, when classes officially begin. Researchers from the University of Zurich surveyed the pupils — 754 responses in total, from teenagers with an average age of 14 — once under the old 7:20 start and again a year later under the new model. The findings were unequivocal: 95 percent of pupils took the later start, arriving on average 38 minutes later than before, and they slept 45 minutes longer on school days. They reported fewer problems falling asleep, their health-related quality of life improved, and their results in English and mathematics improved compared with cantonal test scores. The study was published in the Journal of Adolescent Health.",
+    "Policy is beginning to catch up. A California law that took effect in 2022 requires public high schools to start no earlier than 8:30 a.m. and middle schools no earlier than 8 a.m. Average start times for American high schools still vary widely by state, from 7:30 a.m. in Louisiana to 8:34 a.m. in South Carolina. In Switzerland, a 2022 study by the Health Observatory found that 47 percent of 11- to 15-year-olds experienced multiple recurring psycho-affective complaints, such as sadness, fatigue, anxiety, low mood, tension, irritability, anger and difficulty concentrating.",
+    "There are real objections. Later starts complicate bus timetables, after-school sport and part-time jobs, and they can clash with parents' working hours. Some districts that tried the change later reversed it. The mood benefit, too, is smaller and less consistent than the sleep benefit: the meta-analysis found only a small reduction in depressive symptoms, and sleep is necessary but not sufficient for good mental health. Phones, academic pressure and social unrest all play their part, and no single change to the school day can fix them.",
+    "Even so, a later start is the cheapest and best-evidenced lever a school has. It costs little, it requires no new technology, and it works with the biology of the pupils rather than against it. Teenagers given the choice vote with their feet: in Zurich, almost all of them chose to start later. The question is no longer whether later school bells give teenagers more sleep — the research has settled that. The question is whether schools are willing to rearrange the day around the young people they serve."
+   ],
+   "trans": [
+    "早上 6 点半闹钟响起，一个青少年半睡半醒地跌跌撞撞起床，赶公交去上学。这一幕在数百万家庭中每天上演——研究人员说，这是一个公共卫生问题。青少年是社会中最缺觉的年龄群体，而上课铃声是其中一个重要原因。只有 7%的美国青少年报告说，他们在上学日的夜晚睡够了八个半小时或更久。",
+    "今年发表在《儿科学》杂志上的一项研究发现，只有 37% 的 12、13 岁孩子和 22% 的 18、19岁年轻人每晚睡七小时或以上——为 30 年来最低。后果远不止昏昏沉沉。青少年缺觉与注意力、记忆力受损、情绪调节紊乱以及前额叶皮层和杏仁核功能改变有关，前额叶皮层和杏仁核是调控我们如何评估和回应情绪刺激的大脑网络。青少年睡眠不足还与情绪低落、学业表现变差，甚至日后的自杀行为有关。",
+    "这不是青少年的错，而是生物学的原因。进入青春期后，生物钟会推迟两到三小时，推迟褪黑素的释放——褪黑素是发出睡眠信号的激素。结果是，无论多累，青少年都很难早早入睡——却必须早起上学。在整个青少年时期，约九个半小时的睡眠被认为是最理想的。当学校强制早起时，青少年从夜晚的末端失去睡眠，因为控制他们何时能够入睡的是生物钟，而不是学校的课程表。",
+    "推迟上课时间有帮助的证据如今已经很充分。一项发表在《临床睡眠医学杂志》上的系统综述和荟萃分析汇总了六项关于推迟上课时间的研究，发现青少年平均每晚多睡 69 分钟——这是一个中等程度且具有临床意义的改善。在五项研究中，抑郁症状也有轻微下降。由理查德·王领导的作者团队遵循 PRISMA 2020 报告规范，并由四名独立评审员评估了每项纳入研究的质量。他们同时警告，这些研究在设计和人群上差异很大，因此结果应谨慎看待。",
+    "效果的大小遵循一个简单的规律。上课时间每推迟一小时，青少年在上学日的夜晚就多睡 30 至 90分钟。一项考克兰综述发现，在其纳入的八项研究中，睡眠时间全部延长；另一项系统综述在 31 项研究中的 29",
+    "项发现了同样的结果。早上 8:30 至 8:59 之间上课与更好的发育结果、更多的睡眠和更少的负面情绪有关。关键在于，学生并不会因为学校推迟上课就晚睡：在前后对照研究中，就寝时间大致保持不变，有一项研究中甚至还提前了。学校的时钟控制起床时间；身体的时钟控制入睡时间。",
+    "手机让问题更严重，但手机不是全部原因。《美国医学会杂志·儿科学》的一项研究追踪了 657名年轻人的手机，发现青少年在晚上 10 点到早上 6 点之间平均花 50 分钟在手机上。学校管理者无法控制学生在夜间如何使用手机，也无法控制现代青少年生活的种种压力。但他们可以控制上课铃——而证据表明，仅这一改变比任何关于屏幕时间的说教都更有效。",
+    "瑞士的一项实验展示了弹性时间表在实践中如何发挥作用。三年前，圣加仑州戈绍高级中学的引入了弹性上课时间：学生可以选择 7:30 到校，或等到 8:30 正式上课时再来。苏黎世大学的研究人员对学生进行了调查——共 754份回答，学生平均年龄 14 岁——先在旧的 7:20上课模式下调查一次，一年后在新模式下再调查一次。结果毫不含糊：95%的学生选择了较晚的上课时间，平均比以前晚到 38 分钟；他们在上学日的睡眠时间平均多了 45 分钟。他们报告入睡困难减少了，与健康相关的生活质量提高了，英语和数学成绩与州统考成绩相比也有所提高。这项研究发表在《青少年健康杂志》上。",
+    "政策开始跟上。加州一项于 2022 年生效的法律要求公立高中不早于早上 8:30 上课、初中不早于 8:00上课。美国各州高中的平均上课时间仍然差异很大，从路易斯安那州的 7:30 到南卡罗来纳州的 8:34不等。在瑞士，健康观察站 2022 年的一项研究发现，47% 的 11 至 15岁孩子经历多种反复出现的心理情感问题，如悲伤、疲劳、焦虑、情绪低落、紧张、易怒、愤怒和注意力难以集中。",
+    "确实存在反对意见。推迟上课会打乱校车时间表、课后体育运动和兼职工作，还可能与家长的工作时间冲突。一些尝试过这一改变的学区后来又改了回去。而且，情绪方面的益处比睡眠方面的益处更小、也不那么稳定：荟萃分析只发现抑郁症状有小幅下降，而睡眠对于良好的心理健康来说是必要条件，但不是充分条件。手机、学业压力和社会动荡都在起作用，单靠调整上课时间无法解决所有问题。",
+    "即便如此，推迟上课仍是学校所拥有的最便宜、证据最充分的手段。它花钱很少，不需要新技术，而且顺应学生的生物学规律，而不是与之对抗。给青少年选择权，他们会用脚投票：在苏黎世，几乎所有学生都选择了较晚的上课时间。问题不再是推迟上课铃是否能让青少年睡得更多——研究已经证实了这一点。问题在于，学校是否愿意围绕它们所服务的年轻人重新安排一天的时间。"
+   ],
+   "vocab": [
+    {
+     "word": "deprivation",
+     "ipa": "ˌdeprɪˈveɪʃn",
+     "tag": "六级高频",
+     "main": "剥夺；缺乏",
+     "syn": "lack"
+    },
+    {
+     "word": "adolescent",
+     "ipa": "ˌædəˈlesnt",
+     "tag": "六级高频",
+     "main": "青少年",
+     "syn": "teenager"
+    },
+    {
+     "word": "optimal",
+     "ipa": "ˈɒptɪməl",
+     "tag": "",
+     "main": "最佳的；最优的",
+     "syn": "ideal"
+    },
+    {
+     "word": "regulate",
+     "ipa": "ˈreɡjuleɪt",
+     "tag": "六级高频",
+     "main": "调节；管理",
+     "syn": "control"
+    },
+    {
+     "word": "consequence",
+     "ipa": "ˈkɒnsɪkwəns",
+     "tag": "六级高频",
+     "main": "后果；结果",
+     "syn": "result"
+    },
+    {
+     "word": "impaired",
+     "ipa": "ɪmˈpeəd",
+     "tag": "",
+     "main": "受损的；削弱的",
+     "syn": "damaged"
+    },
+    {
+     "word": "subsequent",
+     "ipa": "ˈsʌbsɪkwənt",
+     "tag": "",
+     "main": "随后的；后来的",
+     "syn": "following"
+    },
+    {
+     "word": "vary",
+     "ipa": "ˈveəri",
+     "tag": "六级高频",
+     "main": "变化；不同",
+     "syn": "differ"
+    },
+    {
+     "word": "moderate",
+     "ipa": "ˈmɒdərət",
+     "tag": "六级高频",
+     "main": "适度的；中等的",
+     "syn": "modest"
+    },
+    {
+     "word": "flexible",
+     "ipa": "ˈfleksəbl",
+     "tag": "六级高频",
+     "main": "灵活的；可变的",
+     "syn": "adaptable"
+    },
+    {
+     "word": "require",
+     "ipa": "rɪˈkwaɪə",
+     "tag": "六级高频",
+     "main": "要求；需要",
+     "syn": "demand"
+    },
+    {
+     "word": "reverse",
+     "ipa": "rɪˈvɜːs",
+     "tag": "六级高频",
+     "main": "逆转；颠倒",
+     "syn": "turn back"
+    },
+    {
+     "word": "sufficient",
+     "ipa": "səˈfɪʃnt",
+     "tag": "六级高频",
+     "main": "足够的；充分的",
+     "syn": "enough"
+    },
+    {
+     "word": "lever",
+     "ipa": "ˈliːvə",
+     "tag": "熟词僻义",
+     "main": "手段；方法；杠杆",
+     "syn": "tool"
+    },
+    {
+     "word": "stumble",
+     "ipa": "ˈstʌmbl",
+     "tag": "",
+     "main": "蹒跚；跌跌撞撞",
+     "syn": "trip"
+    },
+    {
+     "word": "appraise",
+     "ipa": "əˈpreɪz",
+     "tag": "",
+     "main": "评估；评价",
+     "syn": "assess"
+    },
+    {
+     "word": "shift",
+     "ipa": "ʃɪft",
+     "tag": "六级高频",
+     "main": "转移；改变；轮班",
+     "syn": "change"
+    },
+    {
+     "word": "complaint",
+     "ipa": "kəmˈpleɪnt",
+     "tag": "六级高频",
+     "main": "抱怨；诉苦；投诉",
+     "syn": "grievance"
+    },
+    {
+     "word": "clash",
+     "ipa": "klæʃ",
+     "tag": "",
+     "main": "冲突；抵触；撞击声",
+     "syn": "conflict"
+    },
+    {
+     "word": "assess",
+     "ipa": "əˈses",
+     "tag": "六级高频",
+     "main": "评估；评定",
+     "syn": "evaluate"
+    },
+    {
+     "word": "melatonin",
+     "ipa": "ˌmeləˈtəʊnɪn",
+     "tag": "超纲词",
+     "main": "褪黑素",
+     "syn": "sleep hormone"
+    },
+    {
+     "word": "heterogeneity",
+     "ipa": "ˌhetərəʊdʒəˈniːəti",
+     "tag": "超纲词",
+     "main": "异质性；多样性",
+     "syn": "diversity"
+    }
+   ]
+  }
+ ]
+}

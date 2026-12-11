@@ -1,0 +1,1103 @@
+{
+ "date": "2026-12-09",
+ "n": 6,
+ "total_vocab": 132,
+ "pages": 13,
+ "pdf": "2026-12-09.pdf",
+ "trial": false,
+ "articles": [
+  {
+   "topic": "科技",
+   "title": "Artemis II Crew Returns After First Lunar Flyby Since 1972",
+   "source": "NASA / ABC News",
+   "sdate": "2026-12-03",
+   "wc": 354,
+   "en": [
+    "Four astronauts have flown around the Moon and back, completing the first crewed journey beyond low Earth orbit since Apollo 17 in 1972. The Artemis II mission, a ten-day flight in NASA's Orion spacecraft, ended with a splashdown in the Pacific in early December, and millions of people around the world watched the key moments live.",
+    "The crew — Reid Wiseman, Victor Glover, Christina Koch and Jeremy Hansen — travelled about 685,000 miles in all, looping around the far side of the Moon without landing. During the flyby they captured more than 12,000 images of the lunar surface, including views of the far side that no human eyes had seen up close for more than half a century.",
+    "One of the most moving moments came just after the spacecraft emerged from behind the Moon. The crew named a crater on the far side after Carroll, the late wife of commander Wiseman, who died of cancer years earlier. It was a quiet, personal tribute in the middle of a highly technical mission.",
+    "The flight was not without problems. Lint became trapped in a urine vent line, forcing the crew to switch to a backup system, and a smoke detector malfunctioned while the spacecraft was far from Earth, although no fire was found. Engineers say such glitches are exactly what a test flight is meant to expose before a landing is attempted.",
+    "The heat shield, which protects the capsule during its fiery return through the atmosphere, was under special scrutiny. An uncrewed test in 2022 had shown unexpected damage to the shield, so NASA redesigned its blocks and chose a more direct re-entry path for this flight. The smooth splashdown suggests those changes worked.",
+    "NASA will now study the flight data on life support, navigation and communications before setting a date for Artemis III, the mission planned to land astronauts on the Moon. For now, the return of four astronauts marks a concrete step towards putting people back on the lunar surface — and, one day, sending them on to Mars. It is a milestone that space agencies around the world have waited decades to see."
+   ],
+   "trans": [
+    "四名宇航员绕月飞行后返回，完成了自1972年阿波罗17号以来首次载人飞出近地轨道的旅程。阿尔忒弥斯2号任务是在美国国家航空航天局猎户座飞船上进行的为期十天的飞行，于12月初在太平洋溅落，全世界数百万人观看了关键时刻的直播。",
+    "机组人员——里德·怀斯曼、维克托·格洛弗、克里斯蒂娜·科赫和杰里米·汉森——全程飞行约68.5万英里，绕过月球背面但没有着陆。在飞越过程中，他们拍摄了1.2万多张月球表面照片，包括半个多世纪以来人眼从未近距离看到过的月球背面景象。",
+    "最动人的时刻之一出现在飞船刚从月球背面现身之后。机组人员将月球背面的一座环形山以指挥官怀斯曼已故妻子卡罗尔的名字命名，她多年前死于癌症。在这次高度技术化的任务中间，这是一次安静而个人的致敬。",
+    "这次飞行并非没有问题。绒毛堵塞了一条尿液排放管，迫使机组人员切换到备用系统；当飞船远离地球时，一个烟雾探测器发生故障，尽管并未发现火情。工程师表示，这类小故障正是试飞要暴露出来的，赶在尝试着陆之前发现问题。",
+    "隔热罩受到了特别关注，它在飞船炽热地穿越大气层返回时保护着返回舱。2022年的一次无人测试曾显示隔热罩出现意外损坏，因此美国国家航空航天局重新设计了隔热块，并为这次飞行选择了更直接的再入路径。顺利溅落表明这些改动奏效了。",
+    "美国国家航空航天局现在将研究有关生命保障、导航和通信的飞行数据，然后再为阿尔忒弥斯3号确定日期，那次任务计划让宇航员登上月球。就目前而言，四名宇航员的返回标志着朝着让人重返月球表面迈出了切实的一步——并有朝一日把他们送往火星。"
+   ],
+   "vocab": [
+    {
+     "word": "lunar",
+     "ipa": "ˈluːnə",
+     "tag": "六级高频",
+     "main": "月球的；与月球有关的",
+     "syn": "moon-related"
+    },
+    {
+     "word": "orbit",
+     "ipa": "ˈɔːbɪt",
+     "tag": "六级高频",
+     "main": "轨道；绕……运行；眼眶",
+     "syn": "circuit"
+    },
+    {
+     "word": "crew",
+     "ipa": "kruː",
+     "tag": "六级高频",
+     "main": "全体机组人员",
+     "syn": "team"
+    },
+    {
+     "word": "capture",
+     "ipa": "ˈkæptʃə",
+     "tag": "六级高频",
+     "main": "拍摄；捕捉；俘获；夺取",
+     "syn": "record"
+    },
+    {
+     "word": "emerge",
+     "ipa": "ɪˈmɜːdʒ",
+     "tag": "六级高频",
+     "main": "出现；浮现",
+     "syn": "appear"
+    },
+    {
+     "word": "navigation",
+     "ipa": "ˌnævɪˈɡeɪʃn",
+     "tag": "六级高频",
+     "main": "导航；航行",
+     "syn": "guidance"
+    },
+    {
+     "word": "concrete",
+     "ipa": "ˈkɒŋkriːt",
+     "tag": "六级高频",
+     "main": "具体的；切实的；混凝土",
+     "syn": "real"
+    },
+    {
+     "word": "technical",
+     "ipa": "ˈteknɪkl",
+     "tag": "六级高频",
+     "main": "技术上的；专业的",
+     "syn": "specialised"
+    },
+    {
+     "word": "expose",
+     "ipa": "ɪkˈspəʊz",
+     "tag": "六级高频",
+     "main": "暴露；揭露",
+     "syn": "reveal"
+    },
+    {
+     "word": "attempt",
+     "ipa": "əˈtempt",
+     "tag": "六级高频",
+     "main": "尝试；企图",
+     "syn": "try"
+    },
+    {
+     "word": "spacecraft",
+     "ipa": "ˈspeɪskrɑːft",
+     "tag": "",
+     "main": "宇宙飞船",
+     "syn": "spaceship"
+    },
+    {
+     "word": "loop",
+     "ipa": "luːp",
+     "tag": "",
+     "main": "绕行；环行；圈；环",
+     "syn": "circle around"
+    },
+    {
+     "word": "tribute",
+     "ipa": "ˈtrɪbjuːt",
+     "tag": "",
+     "main": "致敬；颂词",
+     "syn": "honour"
+    },
+    {
+     "word": "malfunction",
+     "ipa": "ˌmælˈfʌŋkʃn",
+     "tag": "",
+     "main": "故障；失灵",
+     "syn": "break down"
+    },
+    {
+     "word": "scrutiny",
+     "ipa": "ˈskruːtəni",
+     "tag": "",
+     "main": "仔细检查；细查",
+     "syn": "close examination"
+    },
+    {
+     "word": "backup",
+     "ipa": "ˈbækʌp",
+     "tag": "",
+     "main": "备用的；后备的；后援；备份",
+     "syn": "spare"
+    },
+    {
+     "word": "fiery",
+     "ipa": "ˈfaɪəri",
+     "tag": "",
+     "main": "炽热的；燃烧的",
+     "syn": "burning"
+    },
+    {
+     "word": "milestone",
+     "ipa": "ˈmaɪlstəʊn",
+     "tag": "",
+     "main": "里程碑；重大进展",
+     "syn": "landmark"
+    },
+    {
+     "word": "vent",
+     "ipa": "vent",
+     "tag": "熟词僻义",
+     "main": "排放口；通风口；发泄；排放",
+     "syn": "outlet"
+    },
+    {
+     "word": "capsule",
+     "ipa": "ˈkæpsjuːl",
+     "tag": "熟词僻义",
+     "main": "（宇宙飞船的）舱；胶囊",
+     "syn": "cabin"
+    },
+    {
+     "word": "splashdown",
+     "ipa": "ˈsplæʃdaʊn",
+     "tag": "超纲词",
+     "main": "（航天器）溅落",
+     "syn": "sea landing"
+    },
+    {
+     "word": "glitch",
+     "ipa": "ɡlɪtʃ",
+     "tag": "超纲词",
+     "main": "小故障；失灵",
+     "syn": "fault"
+    }
+   ]
+  },
+  {
+   "topic": "心理健康",
+   "title": "The Teen Social-Media Panic May Be Missing the Point",
+   "source": "Michigan State University / Sage Open",
+   "sdate": "2026-12-01",
+   "wc": 368,
+   "en": [
+    "For years, parents and teachers have been told a simple story: the more time teenagers spend on social media, the worse they feel about themselves. A new three-year study from Michigan State University suggests that story rests on a major blind spot — not only in public debate, but in earlier research itself.",
+    "The study, published in the journal Sage Open on 1 December, followed 653 students in Michigan public schools from early high school through graduation. Unlike earlier work that looked at screen time in isolation, the researchers tracked changes in the teenagers' whole lives at the same time: their media use, their time with friends in person, their clubs and sports, their family time, and their self-esteem.",
+    "The results were surprising. Greater social media use did not lead to lower self-esteem over time. In fact, girls who reported heavier social media use in early adolescence had higher self-esteem later on. Among boys, the researchers found no significant link between social media use and self-esteem at all.",
+    "Nor did social media seem to push friends aside. Teenagers who spent more time online did not spend less time with friends face to face. What did change was family time: heavier social media use was associated with a later decline in the time teenagers spent with their families, a pattern the authors say deserves a closer look.",
+    "The findings do not mean that life online is harmless. A separate study of more than 12,000 American high school students, published in the Journal of Research on Adolescence, found that frequent social media use was linked to sadness and suicidal thoughts — but that cyberbullying accounted for much of that link. About a third of transgender teenagers reported being bullied online in the past year, compared with 15 percent of cisgender teenagers.",
+    "Taken together, the two studies point to a finer conclusion than the panic allows: what young people encounter online may matter far more than how many minutes they spend there. For parents and schools, the useful question may not be how to cut screen time, but how to make the hours teenagers already spend online safer — and how to protect the family time that seems to slip away."
+   ],
+   "trans": [
+    "多年来，家长和老师一直听到一个简单的说法：青少年花在社交媒体上的时间越多，对自己的感觉就越差。密歇根州立大学一项为期三年的新研究表明，这一说法建立在一个重大盲点之上——不仅是在公众讨论中，在早期的研究本身中也是如此。",
+    "这项研究于12月1日发表在《Sage Open》期刊上，跟踪了密歇根州公立学校的653名学生，从高中早期一直到毕业。与以往只孤立地看屏幕时间的研究不同，研究人员同时跟踪了这些青少年整个生活的变化：他们的媒体使用、与朋友面对面相处的时间、社团和体育活动、家庭时间以及自尊心。",
+    "结果令人惊讶。社交媒体使用增多并没有随着时间的推移导致自尊心下降。事实上，在青春期早期报告社交媒体使用较多的女孩，后来自尊心反而更高。在男孩中，研究人员完全没有发现社交媒体使用与自尊心之间存在显著关联。",
+    "社交媒体似乎也没有把朋友挤到一边。在网上花更多时间的青少年，与朋友面对面相处的时间并没有减少。真正发生变化的是家庭时间：社交媒体使用较多与之后青少年与家人在一起的时间减少有关，研究者称这一模式值得更仔细地研究。",
+    "这些发现并不意味着网络生活无害。另一项针对1.2万多名美国高中生的研究发表在《青少年研究期刊》上，发现频繁使用社交媒体与悲伤和自杀念头有关——但网络欺凌解释了其中大部分关联。约三分之一的跨性别青少年报告在过去一年中遭到网络欺凌，相比之下顺性别青少年中这一比例为15%。",
+    "综合来看，这两项研究指向一个比恐慌情绪更细致的结论：年轻人在网上遇到什么，可能远比他们在网上花多少分钟重要。对家长和学校来说，有用的问题可能不是如何削减屏幕时间，而是如何让青少年已经花在网上的时间更安全——以及如何保护那些似乎正在流失的家庭时间。"
+   ],
+   "vocab": [
+    {
+     "word": "isolation",
+     "ipa": "ˌaɪsəˈleɪʃn",
+     "tag": "六级高频",
+     "main": "孤立；隔绝",
+     "syn": "separation"
+    },
+    {
+     "word": "track",
+     "ipa": "træk",
+     "tag": "六级高频",
+     "main": "跟踪；追踪；轨道；足迹",
+     "syn": "follow"
+    },
+    {
+     "word": "adolescence",
+     "ipa": "ˌædəˈlesns",
+     "tag": "六级高频",
+     "main": "青春期；青少年时期",
+     "syn": "teenage years"
+    },
+    {
+     "word": "significant",
+     "ipa": "sɪɡˈnɪfɪkənt",
+     "tag": "六级高频",
+     "main": "显著的；重要的",
+     "syn": "notable"
+    },
+    {
+     "word": "decline",
+     "ipa": "dɪˈklaɪn",
+     "tag": "六级高频",
+     "main": "下降；减少；拒绝；衰落",
+     "syn": "decrease"
+    },
+    {
+     "word": "encounter",
+     "ipa": "ɪnˈkaʊntə",
+     "tag": "六级高频",
+     "main": "遇到；遭遇",
+     "syn": "come across"
+    },
+    {
+     "word": "panic",
+     "ipa": "ˈpænɪk",
+     "tag": "六级高频",
+     "main": "恐慌；惊慌",
+     "syn": "alarm"
+    },
+    {
+     "word": "account for",
+     "ipa": "əˈkaʊnt fɔː",
+     "tag": "六级高频",
+     "main": "解释；占（比例）",
+     "syn": "explain"
+    },
+    {
+     "word": "deserve",
+     "ipa": "dɪˈzɜːv",
+     "tag": "六级高频",
+     "main": "值得；应得",
+     "syn": "merit"
+    },
+    {
+     "word": "pattern",
+     "ipa": "ˈpætn",
+     "tag": "六级高频",
+     "main": "模式；规律",
+     "syn": "trend"
+    },
+    {
+     "word": "separate",
+     "ipa": "ˈseprət",
+     "tag": "六级高频",
+     "main": "单独的；分开的；分开；分离",
+     "syn": "independent"
+    },
+    {
+     "word": "link",
+     "ipa": "lɪŋk",
+     "tag": "六级高频",
+     "main": "关联；联系；链接；环",
+     "syn": "connection"
+    },
+    {
+     "word": "conclusion",
+     "ipa": "kənˈkluːʒn",
+     "tag": "六级高频",
+     "main": "结论；推论",
+     "syn": "judgement"
+    },
+    {
+     "word": "graduation",
+     "ipa": "ˌɡrædʒuˈeɪʃn",
+     "tag": "六级高频",
+     "main": "毕业；毕业典礼",
+     "syn": "leaving school"
+    },
+    {
+     "word": "journal",
+     "ipa": "ˈdʒɜːnl",
+     "tag": "六级高频",
+     "main": "期刊；杂志；日报；日记",
+     "syn": "magazine"
+    },
+    {
+     "word": "blind spot",
+     "ipa": "blaɪnd spɒt",
+     "tag": "",
+     "main": "盲点；疏忽之处",
+     "syn": "oversight"
+    },
+    {
+     "word": "self-esteem",
+     "ipa": "ˌself ɪˈstiːm",
+     "tag": "",
+     "main": "自尊；自尊心",
+     "syn": "self-respect"
+    },
+    {
+     "word": "in person",
+     "ipa": "ɪn ˈpɜːsn",
+     "tag": "",
+     "main": "亲自；面对面地",
+     "syn": "personally"
+    },
+    {
+     "word": "harmless",
+     "ipa": "ˈhɑːmləs",
+     "tag": "",
+     "main": "无害的",
+     "syn": "safe"
+    },
+    {
+     "word": "slip away",
+     "ipa": "slɪp əˈweɪ",
+     "tag": "",
+     "main": "悄悄流失；溜走",
+     "syn": "disappear gradually"
+    },
+    {
+     "word": "cyberbullying",
+     "ipa": "ˈsaɪbəbʊliɪŋ",
+     "tag": "超纲词",
+     "main": "网络欺凌",
+     "syn": "online harassment"
+    },
+    {
+     "word": "suicidal",
+     "ipa": "ˌsuːɪˈsaɪdl",
+     "tag": "超纲词",
+     "main": "有自杀念头的",
+     "syn": "self-destructive"
+    }
+   ]
+  },
+  {
+   "topic": "教育",
+   "title": "AI Is Everywhere in Classrooms — But Students Still Aren't Fluent",
+   "source": "DataCamp 2026 AI in Education Report",
+   "sdate": "2026-09-10",
+   "wc": 375,
+   "en": [
+    "Artificial intelligence has become part of everyday school life, but a new report warns that using AI and understanding it are two very different things. DataCamp's 2026 AI in Education Report, based on surveys of more than 150 teachers and 150 students, finds that AI use is now almost universal — while real AI fluency remains rare.",
+    "The numbers on use are striking. Some 93 percent of educators and 90 percent of students now use AI at least once a week. Yet only 3 percent of educators believe their students are currently AI-fluent, even though 89 percent say fluency will be essential to their students' future careers. Students judge themselves more kindly: 27 percent describe themselves as fluent.",
+    "The tools themselves are changing fast. ChatGPT's near-monopoly among educators is over: its use fell from 92 percent in 2025 to 72 percent this year, while Claude's use doubled, from 30 percent to 63 percent, and Google Gemini reached 67 percent. The shift suggests teachers are shopping around rather than settling on a single tool.",
+    "What worries teachers most is not cheating. Some 81 percent of educators say they worry that too much reliance on AI can erode students' critical thinking, while only 54 percent name academic dishonesty as a concern. Almost half of students share the worry: 48 percent say they fear AI is doing the work for them instead of helping them learn.",
+    "Training has failed to keep pace. Only 29 percent of students say they have received substantial AI instruction, and 60 percent say they are teaching themselves. Yet 86 percent say they would join an institutional AI fluency programme if one were offered. In response, 83 percent of educators say they have already redesigned their assessments for the AI era.",
+    "Rules, meanwhile, are still catching up. Some 43 percent of students do not know whether their institution even has an AI policy, and 44 percent worry about being wrongly accused of cheating. Close to half of educators say their institution has no clear, well-communicated policy at all. Until schools close that gap, the report suggests, the risk is not that students will use AI too much — it is that they will use it without ever being taught how to use it well."
+   ],
+   "trans": [
+    "人工智能已成为学校日常的一部分，但一份新报告警告说，使用人工智能和理解人工智能是两件很不同的事。DataCamp《2026年教育中的人工智能报告》基于对150多名教师和150多名学生的调查，发现人工智能的使用如今几乎无处不在——而真正的人工智能素养仍然罕见。",
+    "使用方面的数据很惊人。约93%的教育工作者和90%的学生现在每周至少使用一次人工智能。然而，只有3%的教育工作者认为他们的学生目前具备人工智能素养，尽管89%的人表示这种素养对学生未来的职业至关重要。学生对自己的评价要宽容得多：27%的人称自己具备素养。",
+    "工具本身也在快速变化。ChatGPT在教育工作者中近乎垄断的地位已经结束：其使用率从2025年的92%降至今年的72%，而Claude的使用率翻了一番，从30%升至63%，谷歌Gemini达到了67%。这一转变表明教师们正在多方比较，而不是固定使用某一种工具。",
+    "最让老师担心的不是作弊。约81%的教育工作者表示，他们担心过度依赖人工智能正在侵蚀学生的批判性思维，而只有54%的人把学术不诚信列为担忧。近一半学生也有同样的担心：48%的人说，他们害怕人工智能是在替他们做功课，而不是帮助他们学习。",
+    "培训没有跟上步伐。只有29%的学生表示接受过系统的人工智能教学，60%的人表示全靠自学。然而，86%的人表示，如果学校提供人工智能素养课程，他们愿意参加。作为回应，83%的教育工作者表示，他们已经针对人工智能时代重新设计了考核方式。",
+    "与此同时，规则仍在追赶。约43%的学生不知道自己的学校是否有人使用人工智能的规定，44%的人担心被错误地指控作弊。近一半的教育工作者表示，他们的学校根本没有明确且传达清楚的规定。报告认为，在学校填补这一空白之前，风险不在于学生使用人工智能太多——而在于他们从未被教过如何用好它。"
+   ],
+   "vocab": [
+    {
+     "word": "universal",
+     "ipa": "ˌjuːnɪˈvɜːsl",
+     "tag": "六级高频",
+     "main": "普遍的；通用的",
+     "syn": "widespread"
+    },
+    {
+     "word": "essential",
+     "ipa": "ɪˈsenʃl",
+     "tag": "六级高频",
+     "main": "必不可少的；至关重要的",
+     "syn": "vital"
+    },
+    {
+     "word": "shift",
+     "ipa": "ʃɪft",
+     "tag": "六级高频",
+     "main": "转变；变化；轮班；移动",
+     "syn": "change"
+    },
+    {
+     "word": "reliance",
+     "ipa": "rɪˈlaɪəns",
+     "tag": "六级高频",
+     "main": "依赖；依靠",
+     "syn": "dependence"
+    },
+    {
+     "word": "critical",
+     "ipa": "ˈkrɪtɪkl",
+     "tag": "六级高频",
+     "main": "批判性的；关键的",
+     "syn": "crucial"
+    },
+    {
+     "word": "substantial",
+     "ipa": "səbˈstænʃl",
+     "tag": "六级高频",
+     "main": "大量的；实质的",
+     "syn": "considerable"
+    },
+    {
+     "word": "assessment",
+     "ipa": "əˈsesmənt",
+     "tag": "六级高频",
+     "main": "考核；评估",
+     "syn": "evaluation"
+    },
+    {
+     "word": "institution",
+     "ipa": "ˌɪnstɪˈtjuːʃn",
+     "tag": "六级高频",
+     "main": "机构；学校",
+     "syn": "organisation"
+    },
+    {
+     "word": "accuse",
+     "ipa": "əˈkjuːz",
+     "tag": "六级高频",
+     "main": "指控；指责",
+     "syn": "charge"
+    },
+    {
+     "word": "gap",
+     "ipa": "ɡæp",
+     "tag": "六级高频",
+     "main": "差距；缺口",
+     "syn": "difference"
+    },
+    {
+     "word": "judge",
+     "ipa": "dʒʌdʒ",
+     "tag": "六级高频",
+     "main": "判断；评价；法官",
+     "syn": "evaluate"
+    },
+    {
+     "word": "warn",
+     "ipa": "wɔːn",
+     "tag": "六级高频",
+     "main": "警告；提醒",
+     "syn": "alert"
+    },
+    {
+     "word": "rare",
+     "ipa": "reə",
+     "tag": "六级高频",
+     "main": "罕见的；稀少的",
+     "syn": "uncommon"
+    },
+    {
+     "word": "concern",
+     "ipa": "kənˈsɜːn",
+     "tag": "六级高频",
+     "main": "担忧；关心；涉及；关系到",
+     "syn": "worry"
+    },
+    {
+     "word": "survey",
+     "ipa": "ˈsɜːveɪ",
+     "tag": "六级高频",
+     "main": "调查；问卷调查",
+     "syn": "poll"
+    },
+    {
+     "word": "programme",
+     "ipa": "ˈprəʊɡræm",
+     "tag": "六级高频",
+     "main": "课程；计划；节目",
+     "syn": "course"
+    },
+    {
+     "word": "fluency",
+     "ipa": "ˈfluːənsi",
+     "tag": "",
+     "main": "流利；熟练",
+     "syn": "proficiency"
+    },
+    {
+     "word": "monopoly",
+     "ipa": "məˈnɒpəli",
+     "tag": "",
+     "main": "垄断；独占",
+     "syn": "exclusive control"
+    },
+    {
+     "word": "erode",
+     "ipa": "ɪˈrəʊd",
+     "tag": "",
+     "main": "侵蚀；削弱",
+     "syn": "weaken"
+    },
+    {
+     "word": "dishonesty",
+     "ipa": "dɪsˈɒnɪsti",
+     "tag": "",
+     "main": "不诚实；欺骗",
+     "syn": "cheating"
+    },
+    {
+     "word": "redesign",
+     "ipa": "ˌriːdɪˈzaɪn",
+     "tag": "",
+     "main": "重新设计",
+     "syn": "remake"
+    },
+    {
+     "word": "keep pace",
+     "ipa": "kiːp peɪs",
+     "tag": "",
+     "main": "跟上步伐",
+     "syn": "keep up with"
+    }
+   ]
+  },
+  {
+   "topic": "传统文化",
+   "title": "UNESCO Adds 60 Living Traditions, From Chinese Cuisine to Road Tennis",
+   "source": "UNESCO",
+   "sdate": "2026-12-05",
+   "wc": 379,
+   "en": [
+    "Sixty cultural practices from around the world have joined UNESCO's Lists of Intangible Cultural Heritage, in the largest session the committee has ever held. Meeting in Xiamen, China, from 30 November to 5 December, the committee welcomed more than 2,000 participants from 128 countries — a record turnout for a gathering devoted to living traditions.",
+    "The new entries span music, dance, food, craft and sport. Chinese cuisine was recognised for the knowledge and practices behind preparing, sharing and enjoying food. Barbados won a place for road tennis, a street sport open to players of all ages. Spain's Jota, a music and dance genre passed down since the eighteenth century, was inscribed, as was Singeli, a music genre performed in Tanzania by more than 120 ethnic groups.",
+    "Other additions show how wide the lists have become. Japan's Shodo calligraphy, the Brussels Flower Carpet in Belgium, and the craftsmanship behind the Basotho hat in Lesotho all made the cut. Poland alone added three traditions in a single week: Wigilia Christmas Eve customs, Barborka mining traditions, and the redyk, the seasonal driving of farm animals to mountain pastures.",
+    "Four African countries received their first inscriptions: Eswatini for its Marula Festival, Lesotho for the Basotho hat, South Sudan for Yigga, and Tanzania for Singeli. Twelve African elements were added in all, bringing the continent's total to 101. Eighteen of the new inscriptions were multinational, submitted by two or more countries together — double the number of a year earlier.",
+    "Of the 60 elements, 56 joined the Representative List of the Intangible Cultural Heritage of Humanity and three joined the List in Need of Urgent Safeguarding. One element from Brazil was moved from the urgent list to the representative list, in recognition of successful safeguarding work. The lists now hold 903 elements from 161 countries.",
+    "The theme of this year's nominations was 'harmonious wellbeing', a reminder that living heritage is not only about the past. UNESCO also showcased eight new safeguarding projects, from displaced artisans in Haiti using cut-metal craft to support their wellbeing and livelihoods, to a craftsmanship school for women in Uzbekistan and communities in Vanuatu working to revive traditional shelter-building to withstand cyclones. Heritage, the committee suggested, is a resource for the present as much as a treasure of the past."
+   ],
+   "trans": [
+    "世界各地60项文化实践加入了联合国教科文组织非物质文化遗产名录，这是该委员会有史以来规模最大的一次会议。委员会于11月30日至12月5日在中国厦门开会，迎来了来自128个国家的2000多名与会者——这是一次致力于活态传统的聚会创纪录的参与人数。",
+    "新入选项目涵盖音乐、舞蹈、美食、手工艺和体育。中国美食因其在备餐、分享和享用食物方面的知识与实践而获得认可。巴巴多斯的路网球获得一席之地，这是一项面向所有年龄段选手的街头运动。西班牙的霍塔——一种自18世纪以来代代相传的音乐舞蹈体裁——入选，坦桑尼亚由120多个民族共同演绎的音乐体裁辛盖利也入选。",
+    "其他新增项目显示了名录的覆盖面之广。日本的书道、比利时的布鲁塞尔花毯以及莱索托巴索托帽背后的手工艺都榜上有名。波兰一国在一周内就新增了三项传统：圣诞夜习俗、巴巴拉矿工传统，以及雷迪克——把农场牲畜季节性赶往高山牧场的做法。",
+    "四个非洲国家首次获得入选：斯威士兰的马鲁拉节、莱索托的巴索托帽、南苏丹的伊加、坦桑尼亚的辛盖利。非洲新增项目共12项，使该大陆的总数达到101项。18项新增入选是多国联合申报，由两个或更多国家共同提交——是上一年数量的两倍。",
+    "60个项目中，56项加入人类非物质文化遗产代表作名录，3项加入急需保护名录。巴西的一项内容从急需保护名录转入代表作名录，以表彰其成功的保护工作。名录现在共有来自161个国家的903项内容。",
+    "今年申报的主题是'和谐康乐'，提醒人们活态遗产不仅仅关乎过去。联合国教科文组织还展示了8个新的保护项目，从海地流离失所的手工艺人用金属剪切工艺支撑身心健康和生计，到乌兹别克斯坦一所面向女性的手工艺学校，以及瓦努阿图社区复兴传统庇护所建造技术以抵御气旋。委员会表示，遗产既是当下的资源，也是过去的珍宝。"
+   ],
+   "vocab": [
+    {
+     "word": "heritage",
+     "ipa": "ˈherɪtɪdʒ",
+     "tag": "六级高频",
+     "main": "遗产；传统",
+     "syn": "legacy"
+    },
+    {
+     "word": "span",
+     "ipa": "spæn",
+     "tag": "六级高频",
+     "main": "涵盖；横跨；跨度；一段时间",
+     "syn": "cover"
+    },
+    {
+     "word": "livelihood",
+     "ipa": "ˈlaɪvlihʊd",
+     "tag": "六级高频",
+     "main": "生计；谋生手段",
+     "syn": "living"
+    },
+    {
+     "word": "withstand",
+     "ipa": "wɪðˈstænd",
+     "tag": "六级高频",
+     "main": "抵御；经受住",
+     "syn": "resist"
+    },
+    {
+     "word": "revive",
+     "ipa": "rɪˈvaɪv",
+     "tag": "六级高频",
+     "main": "复兴；恢复",
+     "syn": "bring back"
+    },
+    {
+     "word": "treasure",
+     "ipa": "ˈtreʒə",
+     "tag": "六级高频",
+     "main": "珍宝；财富；珍视",
+     "syn": "gem"
+    },
+    {
+     "word": "resource",
+     "ipa": "rɪˈsɔːs",
+     "tag": "六级高频",
+     "main": "资源；办法",
+     "syn": "asset"
+    },
+    {
+     "word": "devoted",
+     "ipa": "dɪˈvəʊtɪd",
+     "tag": "六级高频",
+     "main": "致力于；专用的",
+     "syn": "dedicated"
+    },
+    {
+     "word": "recognition",
+     "ipa": "ˌrekəɡˈnɪʃn",
+     "tag": "六级高频",
+     "main": "认可；承认",
+     "syn": "acknowledgement"
+    },
+    {
+     "word": "custom",
+     "ipa": "ˈkʌstəm",
+     "tag": "六级高频",
+     "main": "习俗；风俗",
+     "syn": "tradition"
+    },
+    {
+     "word": "gathering",
+     "ipa": "ˈɡæðərɪŋ",
+     "tag": "六级高频",
+     "main": "聚会；聚集",
+     "syn": "meeting"
+    },
+    {
+     "word": "cuisine",
+     "ipa": "kwɪˈziːn",
+     "tag": "",
+     "main": "菜肴；烹饪",
+     "syn": "cooking"
+    },
+    {
+     "word": "craftsmanship",
+     "ipa": "ˈkrɑːftsmənʃɪp",
+     "tag": "",
+     "main": "手工艺；技艺",
+     "syn": "workmanship"
+    },
+    {
+     "word": "genre",
+     "ipa": "ˈʒɑːnrə",
+     "tag": "",
+     "main": "体裁；类型",
+     "syn": "type"
+    },
+    {
+     "word": "multinational",
+     "ipa": "ˌmʌltiˈnæʃnəl",
+     "tag": "",
+     "main": "多国的；跨国的",
+     "syn": "international"
+    },
+    {
+     "word": "showcase",
+     "ipa": "ˈʃəʊkeɪs",
+     "tag": "",
+     "main": "展示；展览",
+     "syn": "display"
+    },
+    {
+     "word": "seasonal",
+     "ipa": "ˈsiːznəl",
+     "tag": "",
+     "main": "季节性的",
+     "syn": "periodic"
+    },
+    {
+     "word": "pasture",
+     "ipa": "ˈpɑːstʃə",
+     "tag": "",
+     "main": "牧场；草地",
+     "syn": "meadow"
+    },
+    {
+     "word": "pass down",
+     "ipa": "pɑːs daʊn",
+     "tag": "",
+     "main": "传承；传给后代",
+     "syn": "hand down"
+    },
+    {
+     "word": "wellbeing",
+     "ipa": "ˌwelˈbiːɪŋ",
+     "tag": "",
+     "main": "身心健康；幸福",
+     "syn": "welfare"
+    },
+    {
+     "word": "inscription",
+     "ipa": "ɪnˈskrɪpʃn",
+     "tag": "超纲词",
+     "main": "列入；题字",
+     "syn": "listing"
+    },
+    {
+     "word": "turnout",
+     "ipa": "ˈtɜːnaʊt",
+     "tag": "超纲词",
+     "main": "出席人数；到场人数",
+     "syn": "attendance"
+    }
+   ]
+  },
+  {
+   "topic": "经济",
+   "title": "Black Friday Breaks Records — But Shoppers Bought Essentials",
+   "source": "Adobe Analytics / Mastercard SpendingPulse",
+   "sdate": "2026-11-29",
+   "wc": 379,
+   "en": [
+    "American shoppers spent a record amount online on Black Friday, even as many of them used the sales to stock up on everyday essentials rather than luxury goods. Adobe Analytics put online sales on 27 November at 13.1 billion dollars, up 11 percent on last year and above its own forecast of 12.9 billion. Between 10 a.m. and 2 p.m., shoppers were spending about 14 million dollars a minute.",
+    "Total retail sales, in stores and online, rose 5.8 percent on the day, according to Mastercard SpendingPulse, which tracks all forms of payment. In-store spending rose 3.8 percent, its strongest gain since 2022, even though fewer people actually visited shops: foot traffic was down between 2.9 and 4.2 percent on last year, depending on the measure.",
+    "The season as a whole is expected to set records. The National Retail Federation forecasts holiday sales of 1.013 trillion dollars, the first time the figure has passed a trillion, while Adobe expects online spending of 275.1 billion dollars for November and December, up 6.7 percent. Cyber Monday, on 30 November, was expected to pass 15 billion dollars in a single day for the first time.",
+    "Look closer, though, and the boom is less impressive than the headlines suggest. Mastercard estimates that inflation accounts for about half of this year's growth in holiday spending — 2.8 percentage points of a projected 5.5 percent rise. In other words, shoppers are spending more largely because prices are higher, not because they are buying much more.",
+    "What they bought tells the same story. On Black Friday, Adobe recorded a surge in sales of personal hygiene products, up 306 percent on the average of the previous month, clothing basics up 503 percent, baby products up 213 percent and household cleaning items up 52 percent. Technology was the hottest category overall, with electronics spending up nearly 8 percent.",
+    "Two other trends stand out. A record 63 percent of online spending came through mobile phones, and shoppers leaned heavily on Buy Now Pay Later, which drove 807 million dollars of Black Friday spending online. Shopify said its merchants took a record 7.6 billion dollars on the day, up 21 percent,",
+    "with sales peaking at 6.8 million dollars a minute — and traffic from AI shopping tools jumped more than fivefold."
+   ],
+   "trans": [
+    "美国购物者在黑色星期五创下了网购纪录，尽管他们中的许多人是利用促销囤积日常必需品而非奢侈品。Adobe Analytics的数据显示，11月27日当天网购销售额为131亿美元，同比增长11%，高于其自身129亿美元的预测。上午10点到下午2点之间，购物者每分钟大约花费1400万美元。",
+    "据追踪所有支付方式的万事达卡消费脉搏数据，当天零售总额（线上加线下）增长了5.8%。店内消费增长3.8%，是2022年以来最强劲的增幅，尽管实际到店的人更少了：根据不同统计，客流量同比下降了2.9%至4.2%。",
+    "整个购物季预计都将创下纪录。美国零售联合会预测假日销售额将达1.013万亿美元，是这一数字首次突破万亿美元，而Adobe预计11月和12月网购额将达2751亿美元，增长6.7%。11月30日的网络星期一预计将首次单日突破150亿美元。",
+    "但仔细看，繁荣并不像标题说的那么亮眼。万事达卡估计，通货膨胀约占今年假日消费增长的一半——预计5.5%的增幅中有2.8个百分点来自物价上涨。换句话说，购物者花得更多主要是因为价格更高，而不是因为买得更多。",
+    "他们买的东西也说明了同样的问题。黑色星期五当天，Adobe记录的个人卫生用品销售额比上月平均水平激增306%，基础服装上涨503%，婴儿用品上涨213%，家用清洁用品上涨52%。科技产品总体最热，电子产品支出增长近8%。",
+    "另外两个趋势也很突出。创纪录的63%网购通过手机完成，购物者还大量使用先买后付，这种方式推动了黑色星期五8.07亿美元的网购额。Shopify表示，其平台商家当天创纪录地收获76亿美元，增长21%，销售额峰值达每分钟680万美元——来自人工智能购物工具的流量增长了五倍多。"
+   ],
+   "vocab": [
+    {
+     "word": "retail",
+     "ipa": "ˈriːteɪl",
+     "tag": "六级高频",
+     "main": "零售；零售业",
+     "syn": "selling"
+    },
+    {
+     "word": "essential",
+     "ipa": "ɪˈsenʃl",
+     "tag": "六级高频",
+     "main": "必需的；必不可少的；必需品",
+     "syn": "necessary"
+    },
+    {
+     "word": "luxury",
+     "ipa": "ˈlʌkʃəri",
+     "tag": "六级高频",
+     "main": "奢侈品；奢华",
+     "syn": "extravagance"
+    },
+    {
+     "word": "forecast",
+     "ipa": "ˈfɔːkɑːst",
+     "tag": "六级高频",
+     "main": "预测；预报",
+     "syn": "prediction"
+    },
+    {
+     "word": "impressive",
+     "ipa": "ɪmˈpresɪv",
+     "tag": "六级高频",
+     "main": "令人印象深刻的",
+     "syn": "striking"
+    },
+    {
+     "word": "headline",
+     "ipa": "ˈhedlaɪn",
+     "tag": "六级高频",
+     "main": "标题；头条",
+     "syn": "title"
+    },
+    {
+     "word": "largely",
+     "ipa": "ˈlɑːdʒli",
+     "tag": "六级高频",
+     "main": "主要地；大体上",
+     "syn": "mostly"
+    },
+    {
+     "word": "surge",
+     "ipa": "sɜːdʒ",
+     "tag": "六级高频",
+     "main": "激增；汹涌",
+     "syn": "sharp rise"
+    },
+    {
+     "word": "category",
+     "ipa": "ˈkætəɡəri",
+     "tag": "六级高频",
+     "main": "类别；种类",
+     "syn": "class"
+    },
+    {
+     "word": "trend",
+     "ipa": "trend",
+     "tag": "六级高频",
+     "main": "趋势；潮流",
+     "syn": "tendency"
+    },
+    {
+     "word": "peak",
+     "ipa": "piːk",
+     "tag": "六级高频",
+     "main": "达到峰值；顶峰；山峰",
+     "syn": "reach the top"
+    },
+    {
+     "word": "overall",
+     "ipa": "ˌəʊvərˈɔːl",
+     "tag": "六级高频",
+     "main": "总体的；全部的",
+     "syn": "in general"
+    },
+    {
+     "word": "measure",
+     "ipa": "ˈmeʒə",
+     "tag": "六级高频",
+     "main": "衡量；测量；措施；办法",
+     "syn": "gauge"
+    },
+    {
+     "word": "gain",
+     "ipa": "ɡeɪn",
+     "tag": "六级高频",
+     "main": "增长；获得",
+     "syn": "increase"
+    },
+    {
+     "word": "single",
+     "ipa": "ˈsɪŋɡl",
+     "tag": "六级高频",
+     "main": "单一的；单个的",
+     "syn": "only one"
+    },
+    {
+     "word": "mobile",
+     "ipa": "ˈməʊbaɪl",
+     "tag": "六级高频",
+     "main": "移动的；手机的",
+     "syn": "portable"
+    },
+    {
+     "word": "record",
+     "ipa": "ˈrekɔːd",
+     "tag": "六级高频",
+     "main": "纪录；记录；唱片",
+     "syn": "best ever"
+    },
+    {
+     "word": "stock up",
+     "ipa": "stɒk ʌp",
+     "tag": "",
+     "main": "囤积；备货",
+     "syn": "store up"
+    },
+    {
+     "word": "hygiene",
+     "ipa": "ˈhaɪdʒiːn",
+     "tag": "",
+     "main": "卫生；卫生状况",
+     "syn": "cleanliness"
+    },
+    {
+     "word": "stand out",
+     "ipa": "stænd aʊt",
+     "tag": "",
+     "main": "突出；显眼",
+     "syn": "be noticeable"
+    },
+    {
+     "word": "lean on",
+     "ipa": "liːn ɒn",
+     "tag": "",
+     "main": "依靠；依赖",
+     "syn": "depend on"
+    },
+    {
+     "word": "foot traffic",
+     "ipa": "fʊt ˈtræfɪk",
+     "tag": "超纲词",
+     "main": "客流量；人流",
+     "syn": "visitor numbers"
+    }
+   ]
+  },
+  {
+   "topic": "环境",
+   "title": "We Know Mars Better Than Our Own Ocean Floor",
+   "source": "Nippon Foundation-GEBCO Seabed 2030 / IHO",
+   "sdate": "2026-04-28",
+   "wc": 1023,
+   "en": [
+    "Humanity knows the surface of Mars in more detail than the floor of its own oceans. That startling comparison has become a favourite line of ocean scientists, and the numbers behind it are striking: as of April 2026, only 28.7 percent of the world's ocean floor had been mapped to modern standards. The other 71 percent — some 258 million square kilometres — has never been directly measured at all.",
+    "The figure comes from the Nippon Foundation-GEBCO Seabed 2030 Project, which released its latest global grid on 27 April 2026. The grid is a single public map of ocean depths, built from every depth measurement that governments, navies, universities and companies are willing to share. This year's update covers about 104 million square kilometres of seafloor, with almost five million square kilometres of new data added in a single year. The grid is free for anyone to download, and it is used by scientists, shipping companies and governments alike.",
+    "Progress has been rapid by historical standards. When Seabed 2030 was launched at the United Nations Ocean Conference in 2017, only 6 percent of the ocean floor was mapped. The share rose to 20.6 percent in 2021, passed a quarter in 2023, and reached 27.3 percent in 2025. Much of the growth has come not from new surveys but from old data finally being shared: 220 organisations now contribute, including 15 newcomers in the past year, with first-time contributions from Malaysia, Morocco, Papua New Guinea and Saudi Arabia.",
+    "The scale of the task explains why it is taking so long. The ocean covers about 361.8 million square kilometres, with an average depth of about 3,682 metres, and more than 90 percent of it is deep ocean, deeper than 200 metres. The seafloor beneath American waters alone is larger than the land area of all fifty states combined.",
+    "Mapping that expanse is slow, physical work. The standard tool is multibeam sonar: a ship sends out a fan of sound pulses and times their echoes to measure a strip of seafloor at once. In deep water the strip is wide, but the ship must still sail back and forth, line by line, like mowing a lawn the size of a continent. At that pace, finishing the job would take roughly fifty more years.",
+    "Shallow water is, surprisingly, the slowest part of all. In a few metres of water the sonar strip narrows to a thin ribbon, so coastal seas take far more ship time per square kilometre than the abyss. That matters, because the crowded coastal zone is where ships run aground, storms strike, and most marine life lives.",
+    "Where no ship has passed, the map is filled in by satellite altimetry: satellites measure tiny bulges in the sea surface caused by the gravity of underwater mountains. The method sketches the big shapes correctly, but it cannot resolve anything smaller than about twice the local depth — roughly eight kilometres in the open ocean. Entire mountain ranges and valleys simply vanish from the picture.",
+    "Directly seeing the bottom is rarer still. Robots and submersibles with cameras have visually explored less than one thousandth of one percent of the deep seafloor — an area about the size of Rhode Island. Almost everything we know about the deep ocean floor comes from sound, not sight.",
+    "The blank map is not new. In the 1870s, the Challenger expedition spent four years lowering weighted lines to take the first deep soundings, and it was only with echo sounding in the 1920s that ships could measure depth while moving. In the 1960s, sonar surveys of the mid-ocean ridges helped reveal plate tectonics — the theory that Earth's crust is made of moving plates. The map has been improving ever since, but the ocean has always been larger than our patience.",
+    "Why does it matter? A good map is, first, a matter of safety: ships, submarines and the undersea cables that carry almost all intercontinental internet traffic all depend on knowing what lies below. It is also a matter of warning: the shape of the seafloor decides how a tsunami travels and where it strikes hardest.",
+    "The map matters for the climate, too. The ocean absorbs most of the extra heat trapped by greenhouse gases and about a quarter of the carbon dioxide humans emit, and the shape of the basins steers the currents that move that heat around the planet. Without accurate depths, climate models are, in effect, guessing at the plumbing of the system they are trying to predict.",
+    "There are practical prizes as well: fisheries, offshore wind farms, and the minerals on the deep seabed all need precise charts before anyone can plan responsibly. Some of the newest gains show what sharing can do: coverage of the sea around the Gulf more than tripled in a year, from 6.4 to 20.5 percent, once regional data was pooled. In the Eastern Atlantic and the North Sea, coverage also rose sharply, and several countries recorded large gains inside their own exclusive economic zones.",
+    "The GEBCO grid itself gives one depth for every square of 15 arc-seconds — about 460 metres on a side at the equator. Where real survey data exists, that square is a measurement; everywhere else it is an estimate. The project's annual count is simply the share of squares with real data behind them, and each year that share grows a little.",
+    "New tools may speed the work. Uncrewed surface vessels can survey for months without a crew on board, and ordinary commercial ships can now carry simple echo sounders that record depth as they sail, turning every voyage into a survey. If those tools spread, the blank spaces may fill faster than the fifty-year estimate suggests.",
+    "Seabed 2030's goal is to finish the map by 2030, and four years remain. At the present rate that deadline will be missed, but the project's leaders argue that the trend is on their side: survey ships are faster, more countries are sharing, and even passing merchant vessels can now help. The ocean floor is the largest unexplored landscape on Earth — and, slowly, the blank spaces are being filled in."
+   ],
+   "trans": [
+    "人类对火星表面的了解比对自己海洋底部的了解还要详细。这一惊人的对比已成为海洋科学家最爱说的一句话，其背后的数字令人震惊：截至2026年4月，世界上海洋底部只有28.7%按现代标准完成了测绘。其余71%——约2.58亿平方公里——从未被直接测量过。",
+    "这一数字来自日本财团-GEBCO海底2030项目，该项目于2026年4月27日发布了最新的全球网格图。这张网格图是一幅公开的海洋深度图，由各国政府、海军、大学和公司愿意共享的所有深度测量数据汇编而成。今年的更新覆盖约1.04亿平方公里海底，其中近500万平方公里是单年新增的数据。",
+    "按历史标准看，进展已经很快。海底2030项目于2017年在联合国海洋大会上启动时，只有6%的海底完成了测绘。这一比例在2021年升至20.6%，2023年超过四分之一，2025年达到27.3%。大部分增长并非来自新的勘测，而是来自旧数据终于被共享：目前已有220个机构参与贡献，包括过去一年新增的15个机构，其中马来西亚、摩洛哥、巴布亚新几内亚和沙特阿拉伯首次提供了数据。",
+    "任务的规模解释了为何进展如此缓慢。海洋覆盖约3.618亿平方公里，平均深度约3682米，其中90%以上是深于200米的深海。仅美国水域之下的海底面积就比美国五十个州的陆地面积总和还大。",
+    "测绘这片辽阔海域是缓慢而费力的工作。标准工具是多波束声呐：船只发出一扇形声波脉冲，通过计算回声的时间来一次测量一条带状海底。在深水区，这条带很宽，但船只仍须像修剪一块大陆般大小的草坪一样来回航行、逐线测绘。按这个速度，完成这项工作还要大约五十年。",
+    "令人惊讶的是，浅水区反而是最慢的部分。在只有几米深的水中，声呐带会缩成一条细带，因此沿海海域每平方公里耗费的船时远多于深海。这很重要，因为拥挤的沿海地带正是船只搁浅、风暴来袭、大多数海洋生物生活的地方。",
+    "在没有船只经过的地方，地图由卫星测高来填补：卫星测量海面因水下山脉引力而产生的微小隆起。这种方法能大致勾勒出大的形状，却无法分辨任何小于当地水深约两倍的东西——在开阔大洋中大约是八公里。整条山脉和山谷就这样从图上消失了。",
+    "直接看到海底的情况更为罕见。带有摄像机的机器人和潜水器在视觉上探索过的深海海底还不到千分之一的百分之一——面积大约相当于罗得岛州。关于深海海底，我们所知道的几乎一切都来自声音，而非视觉。",
+    "空白地图并不是新事物。19世纪70年代，挑战者号考察队花了四年时间放下带重物的测绳，进行首次深海测深；直到20世纪20年代有了回声测深，船只才可以在航行中测量深度。20世纪60年代，对大洋中脊的声呐勘测帮助揭示了板块构造学说——即地壳由移动的板块构成的理论。此后地图一直在改进，但海洋始终比我们的耐心更大。",
+    "这为什么重要？首先，好的地图关乎安全：船只、潜艇以及承载几乎全部洲际互联网流量的海底光缆，都依赖于了解海底的情况。它还关乎预警：海底的形状决定了海啸如何传播、在何处冲击最猛。",
+    "地图对气候也很重要。海洋吸收了温室气体滞留的大部分多余热量，以及人类排放的约四分之一二氧化碳，而海盆的形状引导着洋流，把这些热量输送到全球各地。没有准确的深度数据，气候模型实际上是在猜测它们试图预测的这个系统的管道结构。",
+    "还有实际的好处：渔业、海上风电场以及深海海底的矿产，在负责任地规划之前都需要精确的海图。一些最新的进展显示了共享的力量：海湾周边海域的覆盖率在一年内增长了两倍多，从6.4%升至20.5%，这是在区域数据汇集之后实现的。",
+    "GEBCO网格图本身为每15角秒的方格提供一个深度值——在赤道上约为460米见方。有真实勘测数据的地方，这个方格就是一次测量；其他地方则只是估计。项目每年的统计数字，就是有真实数据支撑的方格所占的比例，而这一比例每年都在一点点增长。",
+    "新工具可能加快这项工作。无人水面船只可以在没有船员的情况下勘测数月，普通商船如今也可以携带简单的回声测深仪，在航行中记录深度，把每一次航行都变成一次勘测。如果这些工具普及开来，空白区域的填补速度可能比五十年的估计更快。",
+    "海底2030项目的目标是在2030年前完成这张地图，还剩四年。按目前的速度，这个期限会被错过，但项目负责人认为趋势站在他们这边：勘测船更快了，更多国家愿意共享数据，甚至过往的商船也能帮忙。海底是地球上最大的未探索地貌——而空白处正在慢慢被填满。"
+   ],
+   "vocab": [
+    {
+     "word": "absorb",
+     "ipa": "əbˈzɔːb",
+     "tag": "六级高频",
+     "main": "吸收",
+     "syn": "take in"
+    },
+    {
+     "word": "emit",
+     "ipa": "ɪˈmɪt",
+     "tag": "六级高频",
+     "main": "排放；发出",
+     "syn": "give off"
+    },
+    {
+     "word": "echo",
+     "ipa": "ˈekəʊ",
+     "tag": "六级高频",
+     "main": "回声；回波；共鸣；附和",
+     "syn": "sound reflection"
+    },
+    {
+     "word": "cable",
+     "ipa": "ˈkeɪbl",
+     "tag": "六级高频",
+     "main": "缆线；电缆",
+     "syn": "wire"
+    },
+    {
+     "word": "submarine",
+     "ipa": "ˌsʌbməˈriːn",
+     "tag": "六级高频",
+     "main": "潜水艇；潜艇",
+     "syn": "underwater vessel"
+    },
+    {
+     "word": "roughly",
+     "ipa": "ˈrʌfli",
+     "tag": "六级高频",
+     "main": "大约；粗略地",
+     "syn": "about"
+    },
+    {
+     "word": "blank",
+     "ipa": "blæŋk",
+     "tag": "六级高频",
+     "main": "空白的；未标明的",
+     "syn": "empty"
+    },
+    {
+     "word": "landscape",
+     "ipa": "ˈlændskeɪp",
+     "tag": "六级高频",
+     "main": "地貌；景观",
+     "syn": "terrain"
+    },
+    {
+     "word": "resolve",
+     "ipa": "rɪˈzɒlv",
+     "tag": "六级高频",
+     "main": "分辨；解析；解决；决定",
+     "syn": "distinguish"
+    },
+    {
+     "word": "steer",
+     "ipa": "stɪə",
+     "tag": "六级高频",
+     "main": "引导；操纵",
+     "syn": "guide"
+    },
+    {
+     "word": "vanish",
+     "ipa": "ˈvænɪʃ",
+     "tag": "六级高频",
+     "main": "消失；不见",
+     "syn": "disappear"
+    },
+    {
+     "word": "favourite",
+     "ipa": "ˈfeɪvərɪt",
+     "tag": "六级高频",
+     "main": "最喜欢的",
+     "syn": "preferred"
+    },
+    {
+     "word": "contribute",
+     "ipa": "kənˈtrɪbjuːt",
+     "tag": "六级高频",
+     "main": "贡献；捐献",
+     "syn": "give"
+    },
+    {
+     "word": "seabed",
+     "ipa": "ˈsiːbed",
+     "tag": "",
+     "main": "海底",
+     "syn": "ocean floor"
+    },
+    {
+     "word": "expanse",
+     "ipa": "ɪkˈspæns",
+     "tag": "",
+     "main": "广阔；浩瀚",
+     "syn": "vast area"
+    },
+    {
+     "word": "ridge",
+     "ipa": "rɪdʒ",
+     "tag": "",
+     "main": "山脊；海脊",
+     "syn": "crest"
+    },
+    {
+     "word": "startling",
+     "ipa": "ˈstɑːtlɪŋ",
+     "tag": "",
+     "main": "令人吃惊的",
+     "syn": "astonishing"
+    },
+    {
+     "word": "in effect",
+     "ipa": "ɪn ɪˈfekt",
+     "tag": "",
+     "main": "实际上；事实上",
+     "syn": "actually"
+    },
+    {
+     "word": "pool",
+     "ipa": "puːl",
+     "tag": "熟词僻义",
+     "main": "汇集；集中；水池；资金池",
+     "syn": "combine"
+    },
+    {
+     "word": "sonar",
+     "ipa": "ˈsəʊnɑː",
+     "tag": "超纲词",
+     "main": "声呐",
+     "syn": "echo sounder"
+    },
+    {
+     "word": "abyss",
+     "ipa": "əˈbɪs",
+     "tag": "超纲词",
+     "main": "深渊；海底深处",
+     "syn": "deep sea"
+    },
+    {
+     "word": "tsunami",
+     "ipa": "tsuːˈnɑːmi",
+     "tag": "超纲词",
+     "main": "海啸",
+     "syn": "tidal wave"
+    }
+   ]
+  }
+ ]
+}

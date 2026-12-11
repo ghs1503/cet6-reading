@@ -1,0 +1,1087 @@
+{
+ "date": "2026-11-30",
+ "n": 6,
+ "total_vocab": 133,
+ "pages": 20,
+ "pdf": "2026-11-30.pdf",
+ "trial": false,
+ "articles": [
+  {
+   "topic": "科技",
+   "title": "AI and the Secrets of Encryption",
+   "source": "The Guardian",
+   "sdate": "2026年11月28日",
+   "wc": 488,
+   "en": [
+    "For years, mathematicians believed that some problems were simply too hard for any computer to solve. Now artificial intelligence may be proving them wrong — and the consequences could reach far beyond mathematics. In late November, a leading computer scientist warned that the world's most powerful AI laboratories might be sitting on secret discoveries that could shake the foundations of internet security.",
+    "Scott Aaronson, a professor of theoretical computing at the University of Texas at Austin and a former researcher at OpenAI, wrote on his blog on 25 November that he was \"virtually certain, from multiple reliable sources, that the AI labs are now sitting on one or more bombshells\" in cryptography, the science of keeping information secret. He added that he had seen no details himself and felt \"much, much less confident about the specific nature of those bombshells\". No laboratory has announced any concrete breakthrough, and no widely used encryption system has been publicly broken.",
+    "The rumours are given weight by a remarkable run of mathematical results published by the same laboratories in recent weeks. On 20 November, Levent Alpoge, a mathematician at Anthropic, published a claimed proof of the Generalised Riemann Hypothesis, one of the most famous unsolved problems in mathematics, built with the help of an unreleased version of the company's Claude model over about six weeks. Three days later, both Anthropic and OpenAI posted claimed proofs of Valiant's conjecture, a problem open since 1979. In October, OpenAI had already released more than 700 AI-generated mathematics manuscripts. Aaronson had noticed something odd: the papers covered almost every area of mathematics — except cryptography.",
+    "The loudest version of the rumour holds that a laboratory has found a fast method for splitting very large numbers into their prime factors, known as \"factoring in P\". Such a method would threaten RSA encryption, the system that protects much of banking and web traffic. Aaronson himself discounts this version. \"A rumour is a rumour is a rumour,\" he wrote, adding that what he is sure of \"falls well short of factoring in P\". Other experts urge calm. Alan Woodward, professor of computer science at the University of Surrey, said a breakthrough would not necessarily mean total chaos tomorrow. Stephen Murdoch, of University College London, noted that banks were already moving towards new post-quantum encryption, aiming to complete the change by about 2032.",
+    "The Bank of England has taken the speculation seriously. Its governor, Andrew Bailey, said the companies behind the most powerful models should be cautious about making new models available to the public. In July, Anthropic reported that its Claude model had found an improved attack on a weakened, seven-round version of AES-128, running 200 to 800 times faster than the previous best attack. Full AES, which uses ten rounds, remains secure. Aaronson later added that a major breakthrough in theoretical cryptanalysis was likely to be published soon, but that it would not endanger any currently deployed cryptosystem."
+   ],
+   "trans": [
+    "多年来，数学家们一直认为，有些问题对任何计算机来说都太难了，根本无法解决。如今，人工智能可能正在证明他们错了——其影响可能远远超出数学领域。11 月下旬，一位顶尖计算机科学家警告说，世界上最强大的人工智能实验室可能掌握着一些秘密发现，足以动摇互联网安全的根基。",
+    "得克萨斯大学奥斯汀分校理论计算教授、前 OpenAI 研究员斯科特·阿伦森于 11 月 25 日在博客中写道，他\"几乎可以肯定，根据多个可靠消息来源，这些人工智能实验室现在掌握着一项或多项密码学领域的重磅成果\"，密码学是一门保护信息安全的科学。他谨慎地补充说，自己并没有看到任何细节，而且对\"这些重磅成果的具体内容\"远没有那么确定。目前还没有任何一家实验室宣布取得具体突破，也没有任何广泛使用的加密系统被公开攻破。",
+    "这些传闻之所以有分量，是因为同一批实验室最近几周公布了一系列非凡的数学成果。11 月 20 日，Anthropic 公司的数学家莱文特·阿尔珀格发表了对广义黎曼猜想的证明，那是数学界最著名的未解难题之一，是在他使用该公司尚未发布的 Claude 模型约六周时间里完成的。三天后，Anthropic 和 OpenAI 各自发布了对瓦利安特猜想的证明，这个问题自 1979 年以来一直悬而未决。10 月，OpenAI 就已经发布了 700 多篇由人工智能生成的数学手稿。阿伦森早就注意到了一个奇怪的现象：这些论文几乎涵盖了数学的每个领域，只有一个明显的例外——没有任何关于密码学的内容。",
+    "传闻中最耸人听闻的版本称，某家实验室找到了一种快速方法，可以把非常大的数字分解成质因数，这种技术被称为\"多项式时间因数分解\"。这样的方法将威胁到 RSA 加密系统，而该系统保护着大部分银行和网络流量。阿伦森本人并不认同这个版本。\"传闻就是传闻，\"他写道，并补充说，他确信的内容\"远远达不到多项式时间因数分解的程度\"。其他专家则呼吁保持冷静。萨里大学计算机科学教授艾伦·伍德沃德表示，数学上的突破并不一定意味着明天就会天下大乱。伦敦大学学院计算机科学教授斯蒂芬·默多克指出，各国政府和银行已经在向新型后量子加密系统过渡，目标是在大约 2032 年之前完成这一转变——不过这个期限恐怕很难实现。",
+    "英格兰银行已经认真对待这些猜测。其行长安德鲁·贝利表示，最强大模型背后的公司在向公众提供新模型时应当谨慎。今年 7 月，Anthropic 报告称，其 Claude 模型发现了一种针对弱化版七轮 AES-128 的改进攻击方法，速度比之前最好的攻击方法快 200 到 800 倍，AES-128 是应用最广泛的对称加密算法。完整版 AES 使用十轮运算，目前仍然安全。阿伦森后来补充说，理论密码分析领域的一项重大突破很可能很快就会发表，但不会给目前已部署的任何加密系统带来危险。"
+   ],
+   "vocab": [
+    {
+     "word": "breakthrough",
+     "ipa": "ˈbreɪkθruː",
+     "tag": "六级高频",
+     "main": "突破；重大进展",
+     "syn": "advance"
+    },
+    {
+     "word": "cryptography",
+     "ipa": "krɪpˈtɒɡrəfi",
+     "tag": "超纲词",
+     "main": "密码学",
+     "syn": ""
+    },
+    {
+     "word": "virtually",
+     "ipa": "ˈvɜːtʃuəli",
+     "tag": "六级高频",
+     "main": "几乎；实际上；事实上",
+     "syn": "almost, practically"
+    },
+    {
+     "word": "certain",
+     "ipa": "ˈsɜːtn",
+     "tag": "六级高频",
+     "main": "确信的；肯定的；确定的",
+     "syn": ""
+    },
+    {
+     "word": "rumour",
+     "ipa": "ˈruːmə(r)",
+     "tag": "六级高频",
+     "main": "谣言；传闻",
+     "syn": ""
+    },
+    {
+     "word": "consequence",
+     "ipa": "ˈkɒnsɪkwəns",
+     "tag": "六级高频",
+     "main": "后果；结果；重要性",
+     "syn": ""
+    },
+    {
+     "word": "conspicuous",
+     "ipa": "kənˈspɪkjuəs",
+     "tag": "",
+     "main": "显眼的；明显的",
+     "syn": "noticeable, obvious"
+    },
+    {
+     "word": "foundation",
+     "ipa": "faʊnˈdeɪʃn",
+     "tag": "六级高频",
+     "main": "基础；根基；基金会",
+     "syn": ""
+    },
+    {
+     "word": "threaten",
+     "ipa": "ˈθretn",
+     "tag": "六级高频",
+     "main": "威胁；危及；恐吓",
+     "syn": ""
+    },
+    {
+     "word": "secure",
+     "ipa": "sɪˈkjʊə(r)",
+     "tag": "六级高频",
+     "main": "安全的；牢固的；获得",
+     "syn": ""
+    },
+    {
+     "word": "publish",
+     "ipa": "ˈpʌblɪʃ",
+     "tag": "",
+     "main": "发表；公布；出版",
+     "syn": ""
+    },
+    {
+     "word": "proof",
+     "ipa": "pruːf",
+     "tag": "熟词僻义",
+     "main": "证明（数学）；证据；校样",
+     "syn": ""
+    },
+    {
+     "word": "claim",
+     "ipa": "kleɪm",
+     "tag": "六级高频",
+     "main": "声称；宣称；要求；索赔",
+     "syn": ""
+    },
+    {
+     "word": "exception",
+     "ipa": "ɪkˈsepʃn",
+     "tag": "六级高频",
+     "main": "例外",
+     "syn": ""
+    },
+    {
+     "word": "cautious",
+     "ipa": "ˈkɔːʃəs",
+     "tag": "",
+     "main": "谨慎的；小心的",
+     "syn": ""
+    },
+    {
+     "word": "chaos",
+     "ipa": "ˈkeɪɒs",
+     "tag": "",
+     "main": "混乱；无序",
+     "syn": ""
+    },
+    {
+     "word": "available",
+     "ipa": "əˈveɪləbl",
+     "tag": "六级高频",
+     "main": "可获得的；可用的",
+     "syn": ""
+    },
+    {
+     "word": "seriously",
+     "ipa": "ˈsɪəriəsli",
+     "tag": "",
+     "main": "认真地；严重地",
+     "syn": ""
+    },
+    {
+     "word": "deploy",
+     "ipa": "dɪˈplɔɪ",
+     "tag": "",
+     "main": "部署；使用；调动",
+     "syn": ""
+    },
+    {
+     "word": "remarkable",
+     "ipa": "rɪˈmɑːkəbl",
+     "tag": "六级高频",
+     "main": "显著的；非凡的；值得注意的",
+     "syn": ""
+    },
+    {
+     "word": "version",
+     "ipa": "ˈvɜːʃn",
+     "tag": "",
+     "main": "版本；说法",
+     "syn": ""
+    },
+    {
+     "word": "release",
+     "ipa": "rɪˈliːs",
+     "tag": "",
+     "main": "发布；发表；释放",
+     "syn": ""
+    }
+   ]
+  },
+  {
+   "topic": "教育",
+   "title": "England Rewrites Its School Curriculum",
+   "source": "BBC",
+   "sdate": "2026年11月28日",
+   "wc": 409,
+   "en": [
+    "England's schools are about to change what children learn, and how they learn it. Under a major overhaul of the national curriculum announced on 28 November, pupils will be taught financial literacy and how to spot misinformation, while reading for pleasure becomes a timetabled part of the school day. The changes, described by ministers as a once-in-a-generation reform, will affect every state school in England.",
+    "The most eye-catching change concerns reading. Primary schools will be required to set aside time every day for children to read for pleasure, while secondary schools must give pupils regular time each week to read whole books, poems and other literature. A new compulsory reading check in Year 8 — when pupils are aged 12 or 13 — will identify children who need extra help. The government has set two ambitious targets: to halve the gap in reading between disadvantaged pupils and their classmates by 2035, and to ensure that at least 80 percent of pupils meet the expected standard in reading.",
+    "Money and media are also moving to the centre of the curriculum. Pupils will learn about payslips, mortgages and spotting scams, as well as how to manage money in everyday life. Digital and media literacy lessons will teach children to recognise bias and misleading information online, including content generated by artificial intelligence. Citizenship lessons will become compulsory from primary school, and speaking and listening skills — known as oracy — will be given a more formal place in lessons.",
+    "Science and technology are being reshaped too. Every pupil will be entitled to study triple science — biology, chemistry and physics as separate subjects — and new topics such as space and climate change will join the curriculum. A new computing GCSE will combine programming and computer science with practical skills, including lessons on data and AI. For older pupils, new vocational GCSEs will offer practical routes into robotics, data, AI and healthcare.",
+    "Education Secretary Lucy Powell is due to set out the full plans in Parliament on Monday 30 November. Supporters say the reforms respond to a world in which children encounter AI-generated content daily and leave school without basic financial knowledge. Critics will ask how schools, already short of time and teachers, will fit everything in. What is certain is that the school day in England is about to look different: more reading, more practical knowledge, and a curriculum designed less around passing exams and more around coping with modern life."
+   ],
+   "trans": [
+    "英格兰的学校即将改变孩子们学习的内容和学习方式。根据 11 月 28 日公布的国家课程重大改革方案，学生将学习金融知识以及如何识别虚假信息，同时把阅读作为一种享受列入学校每天的课程表。这些改革被大臣们形容为\"一代人一次\"的变革，将影响英格兰的每一所公立学校。",
+    "最引人注目的变化与阅读有关。小学每天要留出时间让孩子为乐趣而阅读，中学每周要给学生固定的时间阅读整本图书、诗歌和其他文学作品。新的八年级强制阅读检查——针对 12 至 13 岁的学生——将发现需要额外帮助的孩子。政府定下了两个雄心勃勃的目标：到 2035 年，把贫困学生与同学之间的阅读差距缩小一半，并确保至少 80% 的学生达到预期的阅读标准。",
+    "金钱和媒体也被推到了课程的中心位置。学生将学习工资单、抵押贷款和识别骗局等知识，以及如何在日常生活中管理金钱。数字与媒体素养课程将教孩子识别网上的偏见和误导性信息，包括人工智能生成的内容。公民课将从小学起成为必修课，口语和听力技能——即\"口头表达能力\"——也将在课程中获得更正式的地位。",
+    "科学与技术也在重塑之中。每个学生都有权学习三门理科——生物、化学和物理作为独立科目，太空和气候变化等新主题也将加入课程。新的计算机科学 GCSE 将把编程和计算机科学与实用技能结合起来，包括数据和人工智能课程。对于年龄较大的学生，新的职业类 GCSE 将提供进入机器人、数据、人工智能和医疗保健等领域的实用途径。",
+    "教育大臣露西·鲍威尔将于 11 月 30 日星期一在议会公布完整方案。支持者认为，这些改革回应了一个现实世界：在这个世界里，孩子们每天都会接触到人工智能生成的内容，却在没有基本金融知识的情况下离开学校。批评者会问，学校本来就缺少时间和教师，要如何塞进这么多内容。可以肯定的是，英格兰的学校生活即将变得不同：更多的阅读，更多的实用知识，课程的设计将不再那么围绕考试通过，而是更多地围绕如何应对现代生活。"
+   ],
+   "vocab": [
+    {
+     "word": "overhaul",
+     "ipa": "ˈəʊvəhɔːl",
+     "tag": "熟词僻义",
+     "main": "全面改革；大改；彻底检修",
+     "syn": ""
+    },
+    {
+     "word": "compulsory",
+     "ipa": "kəmˈpʌlsəri",
+     "tag": "",
+     "main": "强制的；必修的",
+     "syn": ""
+    },
+    {
+     "word": "literacy",
+     "ipa": "ˈlɪtərəsi",
+     "tag": "",
+     "main": "读写能力；素养",
+     "syn": ""
+    },
+    {
+     "word": "misinformation",
+     "ipa": "ˌmɪsɪnfəˈmeɪʃn",
+     "tag": "",
+     "main": "错误信息；虚假信息",
+     "syn": "false information"
+    },
+    {
+     "word": "identify",
+     "ipa": "aɪˈdentɪfaɪ",
+     "tag": "六级高频",
+     "main": "识别；发现；认出",
+     "syn": ""
+    },
+    {
+     "word": "ambitious",
+     "ipa": "æmˈbɪʃəs",
+     "tag": "",
+     "main": "雄心勃勃的；有抱负的",
+     "syn": ""
+    },
+    {
+     "word": "disadvantaged",
+     "ipa": "ˌdɪsədˈvɑːntɪdʒd",
+     "tag": "",
+     "main": "处于不利地位的；贫困的",
+     "syn": ""
+    },
+    {
+     "word": "ensure",
+     "ipa": "ɪnˈʃʊə(r)",
+     "tag": "六级高频",
+     "main": "确保；保证",
+     "syn": ""
+    },
+    {
+     "word": "mortgage",
+     "ipa": "ˈmɔːɡɪdʒ",
+     "tag": "",
+     "main": "抵押贷款；按揭",
+     "syn": ""
+    },
+    {
+     "word": "recognise",
+     "ipa": "ˈrekəɡnaɪz",
+     "tag": "六级高频",
+     "main": "认出；认识到；承认",
+     "syn": ""
+    },
+    {
+     "word": "bias",
+     "ipa": "ˈbaɪəs",
+     "tag": "",
+     "main": "偏见；偏向",
+     "syn": ""
+    },
+    {
+     "word": "generate",
+     "ipa": "ˈdʒenəreɪt",
+     "tag": "六级高频",
+     "main": "产生；生成；发电",
+     "syn": ""
+    },
+    {
+     "word": "entitled",
+     "ipa": "ɪnˈtaɪtld",
+     "tag": "",
+     "main": "有资格的；有权享受的",
+     "syn": ""
+    },
+    {
+     "word": "reshape",
+     "ipa": "ˌriːˈʃeɪp",
+     "tag": "",
+     "main": "重塑；改组",
+     "syn": ""
+    },
+    {
+     "word": "practical",
+     "ipa": "ˈpræktɪkl",
+     "tag": "六级高频",
+     "main": "实际的；实用的",
+     "syn": ""
+    },
+    {
+     "word": "route",
+     "ipa": "ruːt",
+     "tag": "",
+     "main": "途径；路线",
+     "syn": ""
+    },
+    {
+     "word": "reform",
+     "ipa": "rɪˈfɔːm",
+     "tag": "六级高频",
+     "main": "改革；改造",
+     "syn": ""
+    },
+    {
+     "word": "respond",
+     "ipa": "rɪˈspɒnd",
+     "tag": "六级高频",
+     "main": "回应；作出反应；回答",
+     "syn": ""
+    },
+    {
+     "word": "encounter",
+     "ipa": "ɪnˈkaʊntə(r)",
+     "tag": "",
+     "main": "遇到；遭遇",
+     "syn": "come across"
+    },
+    {
+     "word": "cope",
+     "ipa": "kəʊp",
+     "tag": "",
+     "main": "应对；处理",
+     "syn": ""
+    },
+    {
+     "word": "timetable",
+     "ipa": "ˈtaɪmteɪbl",
+     "tag": "熟词僻义",
+     "main": "把……列入时间表；安排；*n.* 时刻表；课程表",
+     "syn": ""
+    },
+    {
+     "word": "standard",
+     "ipa": "ˈstændəd",
+     "tag": "六级高频",
+     "main": "标准；水平",
+     "syn": ""
+    }
+   ]
+  },
+  {
+   "topic": "社会文化",
+   "title": "The Slow Disappearance of Casual Friendship",
+   "source": "The Guardian",
+   "sdate": "2026年11月25日",
+   "wc": 487,
+   "en": [
+    "When was the last time a friend simply dropped by your home, unannounced, for dinner? For a growing number of Americans, the answer is: not for a long time. In a much-discussed column in The Guardian this week, writer Chelsea Flagan argues that the small, casual ways people used to spend time together are quietly disappearing — and that the loss matters more than we admit.",
+    "Flagan describes a kind of socialising that was once the fabric of everyday life: dropping by for dinner, meeting friends at the park, watching each other's children for an afternoon. These were low-effort, high-frequency encounters. They required no planning, no invitation and no special occasion. Today, she writes, such moments have largely vanished. People still have friends, but they see them rarely, and usually only at events that must be arranged weeks in advance.",
+    "The reasons are familiar. Work takes up more of our time, and the hours that remain are guarded fiercely. When people do turn down an invitation, they often explain it in the language of self-care: they need rest, they need space, they need to recharge. Flagan does not dismiss self-care, but she argues that it has become a convenient excuse. Staying home every evening may feel restful, yet routinely avoiding other people carries its own risk to mental health. Researchers have long warned that chronic loneliness damages health on a scale comparable to smoking, and America's top doctor has described loneliness as a public health crisis.",
+    "Younger generations feel the change most sharply. A recent survey by the Belonging Forum found that 49 percent of women aged 18 to 24 feel lonely some or all of the time. The same unease shows up in new traditions: Friendsgiving, the informal Thanksgiving meal shared among friends, is being reimagined by a generation that often struggles simply to get people into the same room. One viral video showed two young men preparing a Friendsgiving dinner for guests who, one by one, cancelled. \"Everyone wants a village until they have to be a villager,\" one commenter wrote.",
+    "Psychologists say part of the problem is that modern friendship has become oddly formal. Research suggests that only about half the people we call friends would call us a friend in return, and many of us hold very different ideas about what friendship requires. Organisational psychologist Adam Grant, writing recently in The Guardian, suggests that recognising different types of friendship — the close confidant, the fun companion, the practical helper — can take the pressure off any single relationship. Not every friend has to be everything.",
+    "Flagan's conclusion is simple, and deliberately unfashionable: friendship is not maintained by good intentions, but by showing up. The casual dinner, the walk in the park, the offer to watch a neighbour's child — these small acts, repeated often, are what turn acquaintances into friends, and friends into a community. The village, she suggests, will not build itself."
+   ],
+   "trans": [
+    "你上一次有朋友不打招呼、直接上门来吃晚饭，是什么时候？对越来越多的美国人来说，答案是：已经很久没有过了。在《卫报》本周一篇引发热议的专栏中，作家切尔西·弗拉甘认为，人们过去共度时光的那些小而随意的方式正在悄悄消失——而这种损失比我们承认的更为重要。",
+    "弗拉甘描述了一种曾经是日常生活结构的社交方式：顺路来吃晚饭、在公园里见面、帮朋友照看一下午孩子。这些都是低成本、高频率的相聚，不需要计划，不需要邀请，也不需要什么特殊的场合。她写道，如今这样的时刻大都消失了。人们仍然有朋友，但见面的次数很少，而且通常只在那些必须提前几周安排的活动上才能见面。",
+    "原因并不陌生。工作占据了我们越来越多的时间，剩下的时间也被人们紧紧守护。当人们拒绝邀请时，他们常常会用自我关怀的语言来解释：他们需要休息，需要空间，需要充电。弗拉甘并不否定自我关怀，但她认为，它已经成了一个顺手的借口。每天晚上都待在家里可能感觉很放松，但长期回避他人本身也会对心理健康构成风险。研究人员早就警告说，长期孤独对健康的损害程度堪比吸烟，美国最高卫生官员也把孤独称为一场公共卫生危机。",
+    "年轻一代感受这种变化最为强烈。归属论坛最近的一项调查发现，49% 的 18 至 24 岁女性有时或经常感到孤独。同样的不安也出现在新的传统中：\"朋友感恩节\"——朋友之间非正式的感恩节聚餐——正在被一代人重新演绎，而这一代人常常连把大家聚到同一个房间里都感到困难。一段走红的视频显示，两个年轻人准备了一顿朋友感恩节晚餐，客人们却一个接一个地取消了。\"人人都想要一个村庄，直到轮到自己做村民，\"一位网友写道。",
+    "心理学家说，部分问题在于，现代友谊变得异常正式。研究表明，在我们称之为朋友的人当中，只有大约一半会同样把我们当作朋友，而且我们每个人对友谊的要求都有着非常不同的想法。组织心理学家亚当·格兰特最近在《卫报》上撰文指出，认识到友谊有不同的类型——亲密知己、有趣玩伴、实际帮手——可以减轻任何一段关系的压力。不是每个朋友都必须无所不包。",
+    "弗拉甘的结论很简单，而且是故意不合时宜的：友谊不是靠良好的意愿维持的，而是靠到场来维持的。随意的晚餐、公园里的散步、帮邻居照看孩子——这些小小的举动反复发生，才能把熟人变成朋友，把朋友变成一个社区。她认为，村庄不会自己建起来。"
+   ],
+   "vocab": [
+    {
+     "word": "casual",
+     "ipa": "ˈkæʒuəl",
+     "tag": "",
+     "main": "随意的；非正式的；临时的",
+     "syn": ""
+    },
+    {
+     "word": "disappear",
+     "ipa": "ˌdɪsəˈpɪə(r)",
+     "tag": "",
+     "main": "消失；不见",
+     "syn": "vanish"
+    },
+    {
+     "word": "fabric",
+     "ipa": "ˈfæbrɪk",
+     "tag": "熟词僻义",
+     "main": "结构；本质；布料",
+     "syn": ""
+    },
+    {
+     "word": "arrange",
+     "ipa": "əˈreɪndʒ",
+     "tag": "",
+     "main": "安排；筹备",
+     "syn": ""
+    },
+    {
+     "word": "advance",
+     "ipa": "ədˈvɑːns",
+     "tag": "",
+     "main": "提前；前进；预付",
+     "syn": ""
+    },
+    {
+     "word": "guard",
+     "ipa": "ɡɑːd",
+     "tag": "",
+     "main": "守护；保护；警惕；*n.* 守卫",
+     "syn": ""
+    },
+    {
+     "word": "convenient",
+     "ipa": "kənˈviːniənt",
+     "tag": "",
+     "main": "方便的；顺手的",
+     "syn": ""
+    },
+    {
+     "word": "excuse",
+     "ipa": "ɪkˈskjuːs",
+     "tag": "",
+     "main": "借口；理由；*v.* 原谅",
+     "syn": ""
+    },
+    {
+     "word": "routinely",
+     "ipa": "ruːˈtiːnli",
+     "tag": "",
+     "main": "惯常地；例行地",
+     "syn": ""
+    },
+    {
+     "word": "chronic",
+     "ipa": "ˈkrɒnɪk",
+     "tag": "",
+     "main": "慢性的；长期的",
+     "syn": ""
+    },
+    {
+     "word": "comparable",
+     "ipa": "ˈkɒmpərəbl",
+     "tag": "",
+     "main": "可比的；类似的",
+     "syn": ""
+    },
+    {
+     "word": "crisis",
+     "ipa": "ˈkraɪsɪs",
+     "tag": "六级高频",
+     "main": "危机；复数 crises",
+     "syn": ""
+    },
+    {
+     "word": "survey",
+     "ipa": "ˈsɜːveɪ",
+     "tag": "六级高频",
+     "main": "调查；问卷；*v.* 调查",
+     "syn": ""
+    },
+    {
+     "word": "unease",
+     "ipa": "ʌnˈiːz",
+     "tag": "",
+     "main": "不安；担忧",
+     "syn": ""
+    },
+    {
+     "word": "informal",
+     "ipa": "ɪnˈfɔːml",
+     "tag": "",
+     "main": "非正式的；随便的",
+     "syn": ""
+    },
+    {
+     "word": "viral",
+     "ipa": "ˈvaɪrəl",
+     "tag": "",
+     "main": "（网络）走红的；病毒式传播的",
+     "syn": ""
+    },
+    {
+     "word": "cancel",
+     "ipa": "ˈkænsl",
+     "tag": "",
+     "main": "取消",
+     "syn": ""
+    },
+    {
+     "word": "formal",
+     "ipa": "ˈfɔːml",
+     "tag": "",
+     "main": "正式的；拘谨的",
+     "syn": ""
+    },
+    {
+     "word": "pressure",
+     "ipa": "ˈpreʃə(r)",
+     "tag": "六级高频",
+     "main": "压力；*v.* 施压",
+     "syn": ""
+    },
+    {
+     "word": "intention",
+     "ipa": "ɪnˈtenʃn",
+     "tag": "",
+     "main": "意图；打算",
+     "syn": ""
+    },
+    {
+     "word": "acquaintance",
+     "ipa": "əˈkweɪntəns",
+     "tag": "",
+     "main": "熟人；相识；了解",
+     "syn": ""
+    },
+    {
+     "word": "community",
+     "ipa": "kəˈmjuːnəti",
+     "tag": "六级高频",
+     "main": "社区；群体",
+     "syn": ""
+    }
+   ]
+  },
+  {
+   "topic": "体育",
+   "title": "The Two-Hour Marathon Falls at Last",
+   "source": "BBC Sport",
+   "sdate": "2026年11月29日",
+   "wc": 466,
+   "en": [
+    "On a cool April morning in London, Kenya's Sabastian Sawe did what generations of runners had been told was impossible. He ran a marathon in one hour, 59 minutes and 30 seconds — the first time any athlete had completed the distance in under two hours in an official, record-eligible race. Seven months later, that morning in London was voted the most memorable moment of the athletics season.",
+    "Sawe, 31, had already won the London Marathon once before, in 2025, in 2:02:27. This time he went much faster. He passed the halfway mark in 1:00:29, then ran the second half even quicker, in 59:01. With one mile remaining, he pulled clear of Ethiopia's Yomif Kejelcha and ran alone to the finish on The Mall. Kejelcha finished second in 1:59:41 — also inside two hours — and Uganda's Jacob Kiplimo was third in 2:00:28. Sawe's time took 65 seconds off the previous world record of 2:00:35, set by the late Kelvin Kiptum in Chicago in 2023.",
+    "The two-hour marathon had long been treated as one of sport's great barriers, like the four-minute mile before it. In 2019, Kenya's Eliud Kipchoge had run 1:59:41 in Vienna, but his attempt was a carefully staged exhibition, with rotating pacemakers and a car guiding him, and the time could not count as a record. Sawe's run was different: it came in a real race, against the world's best marathon runners, on a course that met all the rules for a world record. That is why World Athletics ratified his time, and why the running world treats his performance as a genuine turning point.",
+    "The achievement was recognised again on Sunday 29 November, at the World Athletics Awards in Monaco. Sawe received the inaugural Moment of the Year award, presented by British distance-running legend Sir Mo Farah. Fans had voted for the award through the World Athletics app, and Sawe's marathon beat two other finalists: Britain's Josh Kerr, who set a world record of 3:42.66 in the mile in London, and Botswana's men's 4x400m relay team, who won gold at the World Athletics Relays on home soil. On the same evening, Brazil's Alison dos Santos and the USA's Masai Russell were named World Athletes of the Year, while Sawe finished second in the voting for the men's Athlete of the Year title.",
+    "What makes Sawe's run so striking is how quickly the impossible became ordinary. Within hours of his finish, coaches and scientists were already discussing when the next runner might go faster, and whether the two-hour barrier — once thought to stand for decades — might fall again within a few years. Sawe himself has said little about the future. For now, his 1:59:30 stands as proof that limits in sport, like limits everywhere else, are often waiting to be broken."
+   ],
+   "trans": [
+    "在伦敦一个凉爽的四月清晨，肯尼亚选手萨巴斯蒂安·萨韦做到了几代跑者被告知的\"不可能\"之事。他以 1 小时 59 分 30 秒跑完了马拉松——这是有史以来第一次有运动员在正式的、可计入纪录的比赛中跑进两小时。七个月后，那个伦敦的清晨被评为本赛季田径界最难忘的时刻。",
+    "31 岁的萨韦此前已经在 2025 年以 2 小时 02 分 27 秒赢过一次伦敦马拉松。这一次他跑得快得多。他以 1 小时 00 分 29 秒通过半程，随后后半程跑得更快，只用了 59 分 01 秒。在还剩一英里时，他甩开了埃塞俄比亚选手约米夫·克杰尔查，独自跑向林荫大道上的终点。克杰尔查以 1 小时 59 分 41 秒获得第二名——同样跑进了两小时，乌干达选手雅各布·基普利莫以 2 小时 00 分 28 秒获得第三名。萨韦的成绩比之前的世界纪录 2 小时 00 分 35 秒快了 65 秒，此前的纪录由已故的凯尔文·基普图姆于 2023 年在芝加哥创造。",
+    "两小时马拉松长期以来被视为体育界的一大壁垒，就像之前的四分钟一英里一样。2019 年，肯尼亚选手埃鲁德·基普乔格在维也纳跑出了 1 小时 59 分 41 秒，但那次尝试是一场精心策划的表演，有轮换的领跑员和一辆汽车为他引路，因此成绩不能算作纪录。萨韦这次不同：这是在一场真正的比赛中，面对世界上最优秀的马拉松选手，在一条符合世界纪录全部规则的赛道上完成的。这就是为什么世界田联批准了他的成绩，也是为什么跑步界把他的表现视为一个真正的转折点。",
+    "这一成就在 11 月 29 日星期日摩纳哥举行的世界田联颁奖典礼上再次得到认可。萨韦获得了首届\"年度时刻\"奖，由英国长跑传奇人物莫·法拉赫爵士颁发。球迷们通过世界田联的应用投票选出了这个奖项，萨韦的马拉松击败了另外两位入围者：英国选手乔什·克尔，他在伦敦创造了 3 分 42 秒 66 的一英里世界纪录；以及博茨瓦纳男子 4x400 米接力队，他们在本土举行的世界田联接力赛上夺得金牌。同一晚，巴西选手艾利森·多斯桑托斯和美国选手玛赛·拉塞尔被评为年度最佳运动员，而萨韦在男子年度最佳运动员的投票中名列第二。",
+    "萨韦这次奔跑最引人注目的是，不可能之事变成寻常之事的速度有多快。在他冲过终点几小时内，教练和科学家们就已经在讨论，下一位跑者会在什么时候跑得更快，以及这道曾被认为会屹立几十年的两小时壁垒，会不会在几年内再次被打破。萨韦本人对未来几乎没有说什么。就目前而言，他的 1 小时 59 分 30 秒证明，体育运动中的极限，就像其他任何地方的极限一样，往往都在等待被打破。"
+   ],
+   "vocab": [
+    {
+     "word": "barrier",
+     "ipa": "ˈbæriə(r)",
+     "tag": "",
+     "main": "障碍；界限；栅栏",
+     "syn": ""
+    },
+    {
+     "word": "eligible",
+     "ipa": "ˈelɪdʒəbl",
+     "tag": "",
+     "main": "有资格的；合格的",
+     "syn": ""
+    },
+    {
+     "word": "memorable",
+     "ipa": "ˈmemərəbl",
+     "tag": "",
+     "main": "难忘的；值得纪念的",
+     "syn": ""
+    },
+    {
+     "word": "previous",
+     "ipa": "ˈpriːviəs",
+     "tag": "六级高频",
+     "main": "以前的；先前的",
+     "syn": ""
+    },
+    {
+     "word": "halfway",
+     "ipa": "ˌhɑːfˈweɪ",
+     "tag": "",
+     "main": "到一半；半途",
+     "syn": ""
+    },
+    {
+     "word": "remaining",
+     "ipa": "rɪˈmeɪnɪŋ",
+     "tag": "",
+     "main": "剩余的；剩下的",
+     "syn": ""
+    },
+    {
+     "word": "alone",
+     "ipa": "əˈləʊn",
+     "tag": "",
+     "main": "独自地；单独地",
+     "syn": ""
+    },
+    {
+     "word": "stage",
+     "ipa": "steɪdʒ",
+     "tag": "熟词僻义",
+     "main": "精心策划；举办；*n.* 舞台；阶段",
+     "syn": ""
+    },
+    {
+     "word": "exhibition",
+     "ipa": "ˌeksɪˈbɪʃn",
+     "tag": "",
+     "main": "表演赛；展览",
+     "syn": ""
+    },
+    {
+     "word": "rotate",
+     "ipa": "rəʊˈteɪt",
+     "tag": "",
+     "main": "轮换；旋转",
+     "syn": ""
+    },
+    {
+     "word": "ratify",
+     "ipa": "ˈrætɪfaɪ",
+     "tag": "",
+     "main": "批准；正式确认",
+     "syn": "approve, confirm"
+    },
+    {
+     "word": "genuine",
+     "ipa": "ˈdʒenjuɪn",
+     "tag": "",
+     "main": "真正的；真实的",
+     "syn": "real, true"
+    },
+    {
+     "word": "inaugural",
+     "ipa": "ɪˈnɔːɡjərəl",
+     "tag": "超纲词",
+     "main": "首届的；就职的",
+     "syn": ""
+    },
+    {
+     "word": "present",
+     "ipa": "prɪˈzent",
+     "tag": "",
+     "main": "颁发；呈现；*adj.* 出席的；现在的",
+     "syn": ""
+    },
+    {
+     "word": "finalist",
+     "ipa": "ˈfaɪnəlɪst",
+     "tag": "",
+     "main": "决赛选手；入围者",
+     "syn": ""
+    },
+    {
+     "word": "vote",
+     "ipa": "vəʊt",
+     "tag": "",
+     "main": "投票；表决；*n.* 选票",
+     "syn": ""
+    },
+    {
+     "word": "striking",
+     "ipa": "ˈstraɪkɪŋ",
+     "tag": "",
+     "main": "显著的；惊人的",
+     "syn": "remarkable"
+    },
+    {
+     "word": "ordinary",
+     "ipa": "ˈɔːdnri",
+     "tag": "",
+     "main": "普通的；平常的",
+     "syn": ""
+    },
+    {
+     "word": "limit",
+     "ipa": "ˈlɪmɪt",
+     "tag": "六级高频",
+     "main": "限度；限制；*v.* 限制",
+     "syn": ""
+    },
+    {
+     "word": "discuss",
+     "ipa": "dɪˈskʌs",
+     "tag": "六级高频",
+     "main": "讨论；商量",
+     "syn": ""
+    },
+    {
+     "word": "achievement",
+     "ipa": "əˈtʃiːvmənt",
+     "tag": "",
+     "main": "成就；成绩",
+     "syn": ""
+    },
+    {
+     "word": "complete",
+     "ipa": "kəmˈpliːt",
+     "tag": "",
+     "main": "完成；*adj.* 完整的",
+     "syn": ""
+    },
+    {
+     "word": "legend",
+     "ipa": "ˈledʒənd",
+     "tag": "",
+     "main": "传奇人物；传说",
+     "syn": ""
+    }
+   ]
+  },
+  {
+   "topic": "健康",
+   "title": "Small Changes, a Healthier Heart",
+   "source": "BBC Morning Live（节目报道）；研究发表于 European Journal of Preventive Cardiology",
+   "sdate": "2026年11月25日（节目）；研究发表于 2026年3月24日",
+   "wc": 464,
+   "en": [
+    "The advice on how to live longer has always sounded demanding: exercise more, sleep better, eat well — all at once, all the time. New research suggests the truth is kinder than that. Small improvements in just three habits — sleep, movement and diet — may together cut the risk of heart disease by as much as a tenth, even when the changes themselves are modest.",
+    "The study, published in the European Journal of Preventive Cardiology on 24 March 2026, followed 53,242 adults in the UK Biobank project for eight years. During that time, 2,034 of them suffered a major cardiovascular event, such as a heart attack, a stroke or heart failure. The researchers found that three small shifts made a real difference: sleeping 11 minutes longer each night, adding just four and a half minutes of moderate-to-vigorous exercise a day, and eating about a quarter of a cup more vegetables each day. Together, those three changes were linked to a 10 percent lower risk.",
+    "The benefits grew larger for people who managed more. Those who slept eight to nine hours a night, did at least 42 minutes of moderate-to-vigorous activity a day and ate a reasonably healthy diet had a 57 percent lower risk of a major cardiovascular event than those with the least healthy habits. Exercise mattered most, the researchers said, followed by sleep, with diet in third place — but the key finding was that the three habits worked better together than any one of them did alone.",
+    "The results were discussed on BBC One's Morning Live on 25 November, where Dr Oscar Duke explained why the findings matter. Most health advice tells people to overhaul their entire lifestyle at once. This study points in the opposite direction: tiny, achievable steps add up. Eleven extra minutes of sleep is simply going to bed a little earlier. Four and a half minutes of brisk exercise can be a short walk to the shops. A quarter of a cup of vegetables is a handful of peas with dinner.",
+    "There are limits to what the study can prove. Because it was observational — researchers watched what people did, rather than assigning them new habits — it cannot show for certain that the habits caused the lower risk. People who sleep well may also differ in other ways, such as income or stress. The authors, led by Dr Nicholas Koemel of the University of Sydney, say the next step is intervention trials, in which volunteers make these small changes and are followed over time.",
+    "Even so, the message is encouraging. A healthier heart may not require a dramatic transformation. It may begin with eleven minutes of sleep, a short walk and an extra spoonful of vegetables — small changes almost anyone can make, starting tonight."
+   ],
+   "trans": [
+    "关于如何活得更久的建议听起来总是要求很高：多运动、睡好觉、吃好饭——同时做到、一直坚持。新的研究表明，真相要温和得多。仅仅在睡眠、运动和饮食这三个习惯上做出小小的改善，就可能把心脏病的风险降低十分之一，即使这些改变本身并不大。",
+    "这项研究发表于 2026 年 3 月 24 日的《欧洲预防心脏病学杂志》，研究人员对英国生物样本库项目中的 53,242 名成年人进行了为期八年的跟踪。在此期间，其中 2,034 人发生了严重的心血管事件，如心脏病发作、中风或心力衰竭。研究人员发现，三个小的改变带来了真正的不同：每晚多睡 11 分钟、每天增加仅仅四分半钟的中高强度运动、每天多吃大约四分之一杯蔬菜。这三个改变加在一起，与风险降低 10% 相关。",
+    "对于做得更多的人，益处更大。那些每晚睡 8 到 9 小时、每天进行至少 42 分钟中高强度活动、并且饮食相当健康的人，发生严重心血管事件的风险比习惯最不健康的人低 57%。研究人员说，运动的作用最大，其次是睡眠，饮食排在第三位——但关键发现是，这三个习惯一起发挥作用时，比其中任何一个单独作用都要好。",
+    "研究结果于 11 月 25 日在 BBC One 的《早间直播》节目中进行了讨论，奥斯卡·杜克医生在节目中解释了这些发现为何重要。大多数健康建议都告诉人们要一下子彻底改变整个生活方式。这项研究指向了相反的方向：微小的、可实现的步骤加起来会产生大效果。多睡 11 分钟，不过就是早一点上床。四分半钟的快步运动，可以是去商店的一小段步行。四分之一杯蔬菜，就是晚饭时的一小把豌豆。",
+    "这项研究能证明的东西是有限的。由于它是一项观察性研究——研究人员观察人们做了什么，而不是给他们分配新的习惯——它不能肯定地证明这些习惯导致了风险的降低。睡眠好的人在其他方面也可能有所不同，比如收入或压力水平。由悉尼大学的尼古拉斯·科梅尔博士领导的研究作者们表示，下一步是进行干预试验，让志愿者做出这些小的改变，然后对他们进行跟踪。",
+    "即便如此，这个信息仍然令人鼓舞。更健康的心脏可能并不需要彻底的转变。它可能始于多睡 11 分钟、一段短短的散步和多吃一勺蔬菜——几乎任何人都能做到的小改变，从今晚开始。"
+   ],
+   "vocab": [
+    {
+     "word": "demanding",
+     "ipa": "dɪˈmɑːndɪŋ",
+     "tag": "",
+     "main": "要求高的；费力的",
+     "syn": ""
+    },
+    {
+     "word": "modest",
+     "ipa": "ˈmɒdɪst",
+     "tag": "",
+     "main": "不大的；适度的；谦虚的",
+     "syn": ""
+    },
+    {
+     "word": "cardiovascular",
+     "ipa": "ˌkɑːdiəʊˈvæskjələ(r)",
+     "tag": "超纲词",
+     "main": "心血管的",
+     "syn": ""
+    },
+    {
+     "word": "follow",
+     "ipa": "ˈfɒləʊ",
+     "tag": "",
+     "main": "跟踪；跟随；遵循",
+     "syn": ""
+    },
+    {
+     "word": "suffer",
+     "ipa": "ˈsʌfə(r)",
+     "tag": "六级高频",
+     "main": "遭受；忍受",
+     "syn": ""
+    },
+    {
+     "word": "shift",
+     "ipa": "ʃɪft",
+     "tag": "",
+     "main": "小的改变；转变；轮班",
+     "syn": ""
+    },
+    {
+     "word": "moderate",
+     "ipa": "ˈmɒdərət",
+     "tag": "",
+     "main": "适度的；中等的",
+     "syn": ""
+    },
+    {
+     "word": "vigorous",
+     "ipa": "ˈvɪɡərəs",
+     "tag": "",
+     "main": "剧烈的；有力的",
+     "syn": ""
+    },
+    {
+     "word": "benefit",
+     "ipa": "ˈbenɪfɪt",
+     "tag": "六级高频",
+     "main": "益处；好处；*v.* 受益",
+     "syn": ""
+    },
+    {
+     "word": "reasonably",
+     "ipa": "ˈriːznəbli",
+     "tag": "",
+     "main": "相当地；合理地",
+     "syn": ""
+    },
+    {
+     "word": "entire",
+     "ipa": "ɪnˈtaɪə(r)",
+     "tag": "",
+     "main": "整个的；全部的",
+     "syn": ""
+    },
+    {
+     "word": "opposite",
+     "ipa": "ˈɒpəzɪt",
+     "tag": "",
+     "main": "相反的；*n.* 对立面",
+     "syn": ""
+    },
+    {
+     "word": "achievable",
+     "ipa": "əˈtʃiːvəbl",
+     "tag": "",
+     "main": "可实现的；做得到的",
+     "syn": ""
+    },
+    {
+     "word": "brisk",
+     "ipa": "brɪsk",
+     "tag": "",
+     "main": "轻快的；活泼的",
+     "syn": ""
+    },
+    {
+     "word": "observational",
+     "ipa": "ˌɒbzəˈveɪʃənl",
+     "tag": "",
+     "main": "观察性的",
+     "syn": ""
+    },
+    {
+     "word": "assign",
+     "ipa": "əˈsaɪn",
+     "tag": "",
+     "main": "分配；指派",
+     "syn": ""
+    },
+    {
+     "word": "intervention",
+     "ipa": "ˌɪntəˈvenʃn",
+     "tag": "",
+     "main": "干预；介入",
+     "syn": ""
+    },
+    {
+     "word": "volunteer",
+     "ipa": "ˌvɒlənˈtɪə(r)",
+     "tag": "",
+     "main": "志愿者；*v.* 自愿做",
+     "syn": ""
+    },
+    {
+     "word": "encouraging",
+     "ipa": "ɪnˈkʌrɪdʒɪŋ",
+     "tag": "",
+     "main": "令人鼓舞的",
+     "syn": ""
+    },
+    {
+     "word": "dramatic",
+     "ipa": "drəˈmætɪk",
+     "tag": "",
+     "main": "巨大的；戏剧性的",
+     "syn": ""
+    },
+    {
+     "word": "transformation",
+     "ipa": "ˌtrænsfəˈmeɪʃn",
+     "tag": "",
+     "main": "转变；变革",
+     "syn": ""
+    },
+    {
+     "word": "extra",
+     "ipa": "ˈekstrə",
+     "tag": "",
+     "main": "额外的；多余的",
+     "syn": ""
+    }
+   ]
+  },
+  {
+   "topic": "环境",
+   "title": "COP31 Ends in Failure After Record Overtime",
+   "source": "CNN",
+   "sdate": "2026年11月22日",
+   "wc": 1036,
+   "en": [
+    "On Sunday 22 November, after more than two weeks of bitter argument in the Turkish resort city of Antalya, the United Nations climate conference known as COP31 collapsed. Delegates from more than 190 countries had gathered to agree on a shared plan for tackling global warming. Instead, they left without an overarching deal, bringing the longest climate summit in history to a chaotic close. It was the first major breakdown of the annual talks since the failed Copenhagen summit of 2009, and it came at a moment when scientists say the climate crisis is accelerating faster than ever.",
+    "The failure was sealed at a closing session that ran a record 44 hours past the summit's scheduled end. COP31 President Murat Kurum, Turkey's environment minister, told a partly empty hall that the proposed deal, the so-called Antalya Pact, could not be adopted. \"We have done our utmost,\" he said, \"but it is clear that there are parties in this hall who oppose this text. We recognize that there is no consensus on this document.\" Chris Bowen, the Australian minister who served as president of the negotiations, called the outcome very disappointing. The talks, which had been due to finish on Friday, had stretched deep into the weekend as negotiators searched in vain for wording that every country could accept.",
+    "At the heart of the collapse were two words: fossil fuels. The first draft of the summit's cover decision, published on the Monday of the second week, had called for an \"immediate transition away from fossil fuels in energy systems.\" That language reflected the landmark promise made at COP28 in Dubai in 2023, when governments agreed for the first time to move away from coal, oil and gas. But in Antalya, every mention of fossil fuels was stripped from later drafts, even though more than 100 countries pushed to keep the words in. Oil-producing states, led by Saudi Arabia and Russia, had long opposed any reference to the fuels whose burning drives global warming. Russia's delegate, Sergei Kononuchenko, said he could not agree to \"any formulation on fossil fuel\", warning that if the supply of oil and gas shrank faster than demand, the result would be shortages, price shocks and a switch to dirtier fuels.",
+    "It was the absence of those two words that finally killed the deal. The European Union, Panama, the Marshall Islands and Norway were among those that refused to accept a pact that did not even name the main cause of climate change. Darragh O'Brien, Ireland's climate minister, who led the negotiations for the EU, said the bloc would not endorse a cover decision \"that does not even mention fossil fuels, which is the key driver of climate change.\" He later told reporters that he believed the summit had been \"hijacked by some oil states.\" Britain's lead negotiator, Kate Hughes, said the draft \"moves us backwards\", calling it \"a lowest common denominator\" when it should have shown bold, collective ambition. Amnesty International said countries were right to reject what it called a \"polluters' charter designed to protect corporate profits.\" Harjeet Singh, a veteran of the climate negotiations, put it bluntly: \"No deal is better than a deal that locks in failure.\"",
+    "Money was the other great fault line. Poorer countries, which have contributed least to global warming but suffer its worst effects, have long demanded far more finance to adapt to floods, droughts and rising seas. The draft agreement called for efforts to at least triple adaptation finance by 2035, but it set no starting point and named no specific sums, leaving developing countries deeply disappointed. \"Rich countries refused to put money on the table to help communities prepare for and recover from climate disasters, and handed polluters a free pass instead,\" Singh said. The draft also promoted carbon capture, a technology that traps carbon dioxide from power plants and factories before it reaches the atmosphere. Many scientists say some carbon capture will be needed, but the technology remains expensive and unproven at the scale required, and critics fear it is being used as an excuse to keep burning fossil fuels. \"Relying on carbon capture without phasing down fossil fuels is like trying to quit smoking without putting down the cigarettes,\" said Matt Webb of the think tank E3G.",
+    "The failure came at a dangerous moment. A recent United Nations report confirmed that the world is set to overshoot the goal of limiting warming to 1.5 degrees Celsius above pre-industrial levels, the limit enshrined in the 2015 Paris Agreement. On current policies, temperatures are expected to rise by as much as 2.8 degrees, a level scientists describe as potentially catastrophic. The planet has already warmed by around 1.4 degrees, and the consequences are visible everywhere, from catastrophic flooding in Nepal to deadly heatwaves in Europe. At the same time, the world's attention has been pulled elsewhere, above all by the war in Iran, which has caused the largest shock to global energy supplies in decades. The United States, the world's second-largest emitter, was not even at the table: under President Donald Trump, Washington has pulled out of international climate action altogether.",
+    "Yet the summit did not end in total failure. More than 90 countries signed a pledge to speed up the electrification of their economies, and negotiators adopted a series of smaller decisions, including a new mechanism to support fair transitions for workers and communities, and help for countries hit by climate disasters. \"There were a lot of good things to come out of the talks,\" Bowen said, adding that countries would reconvene in Ethiopia next year and try again. Others were less forgiving. Mohamed Adow, director of the think tank Power Shift Africa, called it \"the worst ever COP\", saying its collapse \"needs to be a wake up call for the world.\" Mary Robinson, the former president of Ireland, spoke of \"a shameful lack of urgency and leadership.\" The question now is whether the annual climate talks can still deliver what they were created to do. For thirty years, they have been the world's main forum for deciding how to slow global warming. In Antalya, that forum produced no agreement at all, and the planet, as the scientists keep warning, is not waiting."
+   ],
+   "trans": [
+    "11 月 22 日星期日，在土耳其度假城市安塔利亚，经过两周多激烈的争论之后，联合国气候大会——即第三十一届缔约方大会（COP31）宣告破裂。来自 190 多个国家的代表齐聚一堂，原本要就应对全球变暖达成一项共同计划，结果却没有达成任何总括性协议就离开了，为历史上持续时间最长的一届气候峰会画上了一个混乱的句号。这是自 2009 年哥本哈根峰会失败以来，年度气候谈判首次出现重大破裂，而它发生的时候，科学家们说气候危机正在以前所未有的速度加速恶化。",
+    "失败是在闭幕会议上最后敲定的，那次会议比峰会预定的结束时间延长了创纪录的 44 个小时。COP31 主席、土耳其环境部长穆拉特·库鲁姆在一个座位空了一大半的大厅里说，拟议中的协议、即所谓《安塔利亚契约》无法通过。“我们已经尽了最大努力，”他说，“但很明显，在座有些缔约方反对这份文本。我们承认，这份文件没有达成共识。”担任谈判主席的澳大利亚部长克里斯·鲍文称这一结果“非常令人失望”。谈判本应于星期五结束，却一直拖到周末深夜，谈判代表们徒劳地寻找着每个国家都能接受的措辞。",
+    "破裂的核心是两个词：化石燃料。峰会总括决定的第一稿于第二周的星期一公布，其中呼吁“立即在能源系统中摆脱化石燃料”。这一措辞呼应了 2023 年迪拜 COP28 上作出的里程碑式承诺，当时各国政府首次同意摆脱煤炭、石油和天然气。但在安塔利亚，尽管有 100 多个国家力主要保留这些措辞，之后每一稿都删去了所有关于化石燃料的提法。以沙特阿拉伯和俄罗斯为首的产油国长期以来一直反对提及这些燃料——正是它们的燃烧推动了全球变暖。俄罗斯代表谢尔盖·科诺努琴科说，他不能同意“任何关于化石燃料的表述”，并警告说，如果石油和天然气的供应萎缩得比需求更快，结果将是短缺、价格冲击，以及转向更肮脏的燃料。",
+    "正是这两个词的缺席最终扼杀了这项协议。欧盟、巴拿马、马绍尔群岛和挪威等拒绝接受一项连气候变化主要原因都不敢点名的契约。爱尔兰气候部长达拉·奥布莱恩代表欧盟主导谈判，他说，欧盟不会支持一份“连化石燃料都不提的总括决定，而化石燃料正是气候变化的主要驱动因素”。他后来对记者说，他认为这次峰会“被一些产油国劫持了”。英国首席谈判代表凯特·休斯说，这份草案“让我们倒退”，称它是一个“最小公分母”，而它本应展现出大胆的集体雄心。国际特赦组织说，各国拒绝它所说的“一份为保护企业利润而设计的污染者宪章”是正确的。气候谈判的老将哈吉特·辛格直言不讳地说：“没有协议，也比达成一份注定失败的协议要好。”",
+    "资金是另一条巨大的断层线。那些对全球变暖贡献最小、却承受其最严重影响的贫穷国家，长期以来一直要求大幅增加资金，以适应洪水、干旱和海平面上升。协议草案呼吁到 2035 年至少将适应资金增加两倍，但既没有设定起点，也没有列出具体数额，令发展中国家深感失望。“富国拒绝拿出钱来，帮助社区为气候灾害做好准备并从中恢复，反而给污染者放了行，”辛格说。草案还提倡碳捕集技术，即在二氧化碳进入大气之前，从发电厂和工厂中将其捕获。许多科学家说，一定程度的碳捕集将是必要的，但这项技术仍然昂贵，而且在所需规模上未经验证，批评者担心它正被用作继续燃烧化石燃料的借口。智库 E3G 的马特·韦布说：“不逐步减少化石燃料却依赖碳捕集，就像想戒烟却不放下香烟一样。”",
+    "这次失败发生在一个危险的时刻。联合国最近的一份报告证实，世界将无法实现把升温控制在比工业化前水平高 1.5 摄氏度以内的目标——这一上限载入了 2015 年《巴黎协定》。按照现行政策，气温预计将上升多达 2.8 摄氏度，科学家称这一水平可能带来灾难性后果。地球已经升温约 1.4 摄氏度，后果随处可见，从尼泊尔灾难性的洪水到欧洲致命的热浪。与此同时，世界的注意力被其他事情吸引走了，最主要的是伊朗战争，它造成了几十年来全球能源供应最大的冲击。而世界第二大排放国美国甚至没有坐在谈判桌旁：在唐纳德·特朗普总统治下，华盛顿已经完全退出了国际气候行动。",
+    "不过，这次峰会并非一无所获。90 多个国家签署了一项承诺，要加快本国经济的电气化进程，谈判代表们还通过了一系列较小的决定，包括建立一项新机制，支持工人和社区的公平转型，以及帮助遭受气候灾害的国家。鲍文说：“谈判还是取得了不少好成果，”并补充说，各国明年将在埃塞俄比亚再次聚首，再试一次。其他人的态度则不那么宽容。智库“非洲电力转移”主任穆罕默德·阿多称这是“有史以来最糟糕的一届 COP”，说它的破裂“必须成为全世界的一记警钟”。爱尔兰前总统玛丽·罗宾逊谈到了“可耻的缺乏紧迫感和领导力”。现在的问题是，年度气候谈判是否还能实现它们设立时的目标。三十年来，它们一直是世界决定如何减缓全球变暖的主要论坛。在安塔利亚，这个论坛没有达成任何协议，而地球——正如科学家们不断警告的那样——是不会等人的。"
+   ],
+   "vocab": [
+    {
+     "word": "collapse",
+     "ipa": "/kəˈlæps/",
+     "tag": "六级高频",
+     "main": "崩溃；垮台；n. 崩溃；倒塌",
+     "syn": ""
+    },
+    {
+     "word": "consensus",
+     "ipa": "/kənˈsensəs/",
+     "tag": "",
+     "main": "共识；一致意见",
+     "syn": ""
+    },
+    {
+     "word": "overarching",
+     "ipa": "/ˌəʊvərˈɑːtʃɪŋ/",
+     "tag": "超纲词",
+     "main": "总括的；首要的",
+     "syn": ""
+    },
+    {
+     "word": "landmark",
+     "ipa": "/ˈlændmɑːk/",
+     "tag": "",
+     "main": "里程碑；地标；名胜",
+     "syn": ""
+    },
+    {
+     "word": "transition",
+     "ipa": "/trænˈzɪʃn/",
+     "tag": "六级高频",
+     "main": "过渡；转变",
+     "syn": "shift"
+    },
+    {
+     "word": "strip",
+     "ipa": "/strɪp/",
+     "tag": "熟词僻义",
+     "main": "剥去；删去；n. 条；带",
+     "syn": ""
+    },
+    {
+     "word": "endorse",
+     "ipa": "/ɪnˈdɔːs/",
+     "tag": "",
+     "main": "支持；赞同；签署",
+     "syn": ""
+    },
+    {
+     "word": "hijack",
+     "ipa": "/ˈhaɪdʒæk/",
+     "tag": "",
+     "main": "劫持；操纵",
+     "syn": "take over"
+    },
+    {
+     "word": "bluntly",
+     "ipa": "/ˈblʌntli/",
+     "tag": "",
+     "main": "直言不讳地；坦率地",
+     "syn": ""
+    },
+    {
+     "word": "fault line",
+     "ipa": "/ˈfɔːlt laɪn/",
+     "tag": "",
+     "main": "断层线；分歧线",
+     "syn": ""
+    },
+    {
+     "word": "adaptation",
+     "ipa": "/ˌædæpˈteɪʃn/",
+     "tag": "",
+     "main": "适应；改编",
+     "syn": ""
+    },
+    {
+     "word": "capture",
+     "ipa": "/ˈkæptʃə(r)/",
+     "tag": "熟词僻义",
+     "main": "（碳）捕集；捕获；v. 俘获",
+     "syn": ""
+    },
+    {
+     "word": "overshoot",
+     "ipa": "/ˌəʊvəˈʃuːt/",
+     "tag": "超纲词",
+     "main": "超出；超过（目标）",
+     "syn": ""
+    },
+    {
+     "word": "catastrophic",
+     "ipa": "/ˌkætəˈstrɒfɪk/",
+     "tag": "",
+     "main": "灾难性的",
+     "syn": "disastrous"
+    },
+    {
+     "word": "pledge",
+     "ipa": "/pledʒ/",
+     "tag": "",
+     "main": "承诺；保证；v. 保证；发誓",
+     "syn": ""
+    },
+    {
+     "word": "forum",
+     "ipa": "/ˈfɔːrəm/",
+     "tag": "",
+     "main": "论坛；讨论会",
+     "syn": ""
+    },
+    {
+     "word": "mechanism",
+     "ipa": "/ˈmekənɪzəm/",
+     "tag": "",
+     "main": "机制；办法；机械装置",
+     "syn": ""
+    },
+    {
+     "word": "delegate",
+     "ipa": "/ˈdelɪɡət/",
+     "tag": "",
+     "main": "代表；v. 委派；授权",
+     "syn": ""
+    },
+    {
+     "word": "chaotic",
+     "ipa": "/keɪˈɒtɪk/",
+     "tag": "",
+     "main": "混乱的",
+     "syn": "disorderly"
+    },
+    {
+     "word": "urgency",
+     "ipa": "/ˈɜːdʒənsi/",
+     "tag": "",
+     "main": "紧迫；紧急",
+     "syn": ""
+    },
+    {
+     "word": "accelerate",
+     "ipa": "/əkˈseləreɪt/",
+     "tag": "六级高频",
+     "main": "加速；加快",
+     "syn": ""
+    },
+    {
+     "word": "negotiator",
+     "ipa": "/nɪˈɡəʊʃieɪtə(r)/",
+     "tag": "",
+     "main": "谈判代表",
+     "syn": ""
+    }
+   ]
+  }
+ ]
+}

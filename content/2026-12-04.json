@@ -1,0 +1,1095 @@
+{
+ "date": "2026-12-04",
+ "n": 6,
+ "total_vocab": 132,
+ "pages": 14,
+ "pdf": "2026-12-04.pdf",
+ "trial": false,
+ "articles": [
+  {
+   "topic": "科技",
+   "title": "Fusion Power's Record Year — Still No Electricity on the Grid",
+   "source": "Reuters / Fusion Industry Association",
+   "sdate": "2026-07-13",
+   "wc": 467,
+   "en": [
+    "Fusion is the process that powers the sun: light atoms are forced together, releasing enormous energy. For decades, it was the energy world's favourite joke — always thirty years away, whatever the year. In 2026, the joke began to wear thin. Private fusion companies raised a record $4.48 billion in the twelve months to July 2026, according to the Fusion Industry Association, 69 percent more than the year before. Total private investment since 2021 has passed $14.2 billion, spread across 56 companies.",
+    "What changed? In December 2022, scientists at the National Ignition Facility in California produced more fusion energy than the lasers delivered to the fuel, crossing the long-sought threshold called ignition. Since then the laboratory has pushed its energy gain from about 1.5 to 4.1. At the same time, powerful new magnets made from high-temperature superconductors have allowed engineers to design far smaller reactors than the giant machines of the past.",
+    "The leading project is SPARC, a compact reactor being built by Commonwealth Fusion Systems near Boston. The company says the machine was almost 80 percent complete in August 2026 and aims to demonstrate net fusion energy — more energy out of the plasma than into it — in 2027. Its rival Helion became the first private machine to run on deuterium-tritium fuel, the mixture a real power plant would use, and reached 150 million degrees Celsius early in 2026.",
+    "Money is following customers, not just hope. Microsoft, Google and the Italian energy group Eni have all signed contracts to buy fusion electricity. Google has agreed to take half the output of Commonwealth's planned 400-megawatt ARC plant in Virginia. Commonwealth raised $863 million in one round and $1 billion in July 2026; Helion raised $465 million at a valuation of $15.5 billion; and General Fusion became the first fusion company to list on the Nasdaq exchange.",
+    "Yet the most important fact has not changed: no fusion machine has delivered a single watt of electricity to the grid. The test planned for 2027 measures energy gain inside the plasma, not power on the wires. Materials that can survive years of bombardment, a reliable supply of tritium fuel, and safety rules — America's nuclear regulator must finalise its fusion licensing rule by the end of 2027 — are all still unsolved. Most developers now aim for commercial power in the early to mid-2030s, and the sector employs more than 16,000 people.",
+    "Fusion has therefore moved from a physics question to an engineering and business question. Whether the billions now flowing in buy a working power station or merely another expensive lesson will be decided in the next two years, as SPARC and its rivals are switched on. The old line — always thirty years away — finally needs updating. For the first time, the clock is actually running."
+   ],
+   "trans": [
+    "核聚变是为太阳提供能量的过程：轻原子被迫结合在一起，释放出巨大的能量。几十年来，它一直是能源界最爱开的玩笑——不管是哪一年，总说还要三十年。2026年，这个玩笑开始讲不下去了。据核聚变工业协会统计，截至 2026 年 7月的十二个月里，私人核聚变公司融资达到创纪录的 44.8 亿美元，比上一年增长 69%。自 2021年以来，私人投资总额已超过 142 亿美元，分布在 56 家公司。",
+    "是什么变了？2022 年 12 月，加州国家点火装置的科学家产生的聚变能量超过了激光输入燃料的能量，跨过了长期以来追求的“点火”门槛。此后，该实验室已把能量增益从约 1.5 提高到4.1。与此同时，由高温超导体制成的新型强力磁体，让工程师得以设计出比过去巨型装置小得多的反应堆。",
+    "领先的项目是 SPARC，一座由联邦聚变系统公司在波士顿附近建造的紧凑型反应堆。该公司称，截至 2026 年 8月，这台机器已接近 80% 完工，目标是在 2027年实现聚变净能量——即等离子体输出的能量多于输入的能量。其竞争对手 Helion成为首台使用氘氚燃料（真正的发电厂将使用的混合燃料）运行的私人装置，并于 2026 年初达到 1.5 亿摄氏度。",
+    "资金追随的是客户，而不仅仅是希望。微软、谷歌和意大利能源集团埃尼都已签署购买聚变电力的合同。谷歌已同意购买联邦聚变系统公司计划在弗吉尼亚州建设的 400 兆瓦 ARC",
+    "电厂一半的发电量。联邦聚变系统公司在一轮融资中筹得 8.63 亿美元，2026 年 7 月又筹得 10 亿美元；Helion 以155 亿美元的估值融资 4.65 亿美元；通用聚变公司成为首家在纳斯达克上市的聚变公司。",
+    "然而，最重要的事实没有变：没有一台聚变装置向电网输送过一度电。2027 年计划进行的测试衡量的是等离子体内部的能量增益，而不是电线上的电力。能够承受多年粒子轰击的材料、可靠的氚燃料供应以及安全规则——美国核监管机构必须在 2027 年底前最终确定聚变许可规则——都尚未解决。大多数开发商现在把商业发电的目标定在21 世纪 30 年代初至中期，该行业雇员超过 1.6 万人。",
+    "因此，聚变已经从一个物理学问题变成了一个工程和商业问题。现在流入的数十亿美元买到的是一座能运转的发电站，还是又一堂昂贵的课，将在未来两年内见分晓，届时 SPARC 及其竞争对手将被启动。那句老话——永远还要三十年——终于需要更新了。有史以来第一次，时钟真的开始走了。"
+   ],
+   "vocab": [
+    {
+     "word": "fusion",
+     "ipa": "ˈfjuːʒn",
+     "tag": "六级高频",
+     "main": "核聚变；融合；合并",
+     "syn": "merger"
+    },
+    {
+     "word": "enormous",
+     "ipa": "ɪˈnɔːməs",
+     "tag": "六级高频",
+     "main": "巨大的；庞大的",
+     "syn": "huge"
+    },
+    {
+     "word": "threshold",
+     "ipa": "ˈθreʃhəʊld",
+     "tag": "六级高频",
+     "main": "门槛；临界点；门口",
+     "syn": "limit"
+    },
+    {
+     "word": "ignite",
+     "ipa": "ɪɡˈnaɪt",
+     "tag": "",
+     "main": "点燃；引发",
+     "syn": "light"
+    },
+    {
+     "word": "gain",
+     "ipa": "ɡeɪn",
+     "tag": "熟词僻义",
+     "main": "增益；增加；获得；收益",
+     "syn": "increase"
+    },
+    {
+     "word": "magnet",
+     "ipa": "ˈmæɡnɪt",
+     "tag": "",
+     "main": "磁体；磁铁",
+     "syn": "lodestone"
+    },
+    {
+     "word": "compact",
+     "ipa": "kəmˈpækt",
+     "tag": "六级高频",
+     "main": "紧凑的；小型的；合同；使压实",
+     "syn": "small"
+    },
+    {
+     "word": "demonstrate",
+     "ipa": "ˈdemənstreɪt",
+     "tag": "六级高频",
+     "main": "证明；展示；示威",
+     "syn": "prove"
+    },
+    {
+     "word": "rival",
+     "ipa": "ˈraɪvl",
+     "tag": "六级高频",
+     "main": "竞争对手；与……匹敌",
+     "syn": "competitor"
+    },
+    {
+     "word": "mixture",
+     "ipa": "ˈmɪkstʃə",
+     "tag": "六级高频",
+     "main": "混合物",
+     "syn": "blend"
+    },
+    {
+     "word": "valuation",
+     "ipa": "ˌvæljuˈeɪʃn",
+     "tag": "",
+     "main": "估值；估价",
+     "syn": "appraisal"
+    },
+    {
+     "word": "list",
+     "ipa": "lɪst",
+     "tag": "熟词僻义",
+     "main": "上市；列出；清单",
+     "syn": "go public"
+    },
+    {
+     "word": "deliver",
+     "ipa": "dɪˈlɪvə",
+     "tag": "六级高频",
+     "main": "输送；交付；发表（演说）",
+     "syn": "supply"
+    },
+    {
+     "word": "bombardment",
+     "ipa": "bɒmˈbɑːdmənt",
+     "tag": "",
+     "main": "轰击；炮击",
+     "syn": "shelling"
+    },
+    {
+     "word": "reliable",
+     "ipa": "rɪˈlaɪəbl",
+     "tag": "六级高频",
+     "main": "可靠的",
+     "syn": "dependable"
+    },
+    {
+     "word": "regulator",
+     "ipa": "ˈreɡjuleɪtə",
+     "tag": "",
+     "main": "监管机构",
+     "syn": "supervisor"
+    },
+    {
+     "word": "finalise",
+     "ipa": "ˈfaɪnəlaɪz",
+     "tag": "六级高频",
+     "main": "最终确定",
+     "syn": "complete"
+    },
+    {
+     "word": "commercial",
+     "ipa": "kəˈmɜːʃl",
+     "tag": "六级高频",
+     "main": "商业的；广告",
+     "syn": "business"
+    },
+    {
+     "word": "switch on",
+     "ipa": "swɪtʃ ɒn",
+     "tag": "",
+     "main": "启动；打开",
+     "syn": "start up"
+    },
+    {
+     "word": "update",
+     "ipa": "ʌpˈdeɪt",
+     "tag": "六级高频",
+     "main": "更新；修正",
+     "syn": "revise"
+    },
+    {
+     "word": "reactor",
+     "ipa": "riˈæktə",
+     "tag": "超纲词",
+     "main": "反应堆；反应器",
+     "syn": "furnace"
+    },
+    {
+     "word": "plasma",
+     "ipa": "ˈplæzmə",
+     "tag": "超纲词",
+     "main": "等离子体；血浆",
+     "syn": "ionised gas"
+    }
+   ]
+  },
+  {
+   "topic": "环境",
+   "title": "Wolves Are Back in the Netherlands — and Not Everyone Is Pleased",
+   "source": "Associated Press",
+   "sdate": "2026-11-26",
+   "wc": 467,
+   "en": [
+    "Two centuries after wolves were hunted to extinction in the Netherlands, they are back. The return was first celebrated as a fairy-tale triumph for conservation: in 2019, a pair of wolves bred in the country for the first time in about two hundred years. But the early joy has faded fast. The comeback of Europe's largest land predator has brought deadly attacks on livestock and uneasy encounters with people, and it has opened a bitter new fault line in an already divided society.",
+    "The numbers are still small. Fewer than 150 wolves, divided into around fifteen packs, live in the Netherlands, far fewer than in many other European countries. Yet they roam widely. Tracking data from Wageningen University showed that one lone wolf covered more than 2,500 kilometres in three months, swimming across a major river twice and crossing several motorways. While packs usually stay in their own territories, lone animals can turn up almost anywhere.",
+    "For farmers, the return has a direct and painful cost. Robertjan Feijen, who raises sheep in the rural northeast of the country, has lost around 250 to 300 animals in more than fifty wolf attacks since the predators came back. His sheep once grazed freely on fields that flood in winter to make skating rinks; now he keeps many of them shut inside his barn. 'You see it lying dead, completely ripped open,' he said of finding a lamb he had helped to deliver.",
+    "Researchers at Wageningen reported that wolves killed more than 3,300 animals in the Netherlands last year, almost all of them sheep, and farmers were paid nearly 1.5 million euros in compensation. Farmers can also claim subsidies for electric fences and guard dogs, but Feijen says the support comes nowhere near covering his losses. The Dutch government announced this month that it intends to allow the culling of certain wolves, to reduce the risk to livestock and people.",
+    "The argument is about more than sheep. The wolf is a protected species across the European Union, and conservationists insist that a crowded country can learn to live with it, as Germany and Poland have done. Farmers reply that the Netherlands, home to 18 million people and a powerful farming industry, is simply too crowded for a top predator. The dispute feeds into wider tensions — over nitrogen rules for farms and over asylum centres — that have shaken Dutch politics in recent years.",
+    "In the end, the wolf is a test of what rewilding really means. Bringing a species back is the easy part; sharing the land with it afterwards is far harder. Electric fences, fair compensation and honest limits on numbers may make coexistence possible. Without them, the fairy tale will keep turning into a fight — and the wolves, as ever, will be caught in the middle."
+   ],
+   "trans": [
+    "狼在荷兰被猎杀灭绝两个世纪之后，又回来了。它们的回归起初被誉为自然保护的童话式胜利：2019 年，一对狼在该国繁殖，这是约两百年来第一次。但早期的喜悦很快消退了。欧洲最大的陆地食肉动物的回归带来了对牲畜的致命袭击和与人令人不安的遭遇，并在已经分裂的社会中打开了一条新的痛苦裂痕。",
+    "数量仍然很小。荷兰生活着不到 150 只狼，分为大约 15 个狼群，远少于许多其他欧洲国家。然而它们的活动范围很广。瓦赫宁根大学的追踪数据显示，一只独狼在三个月内活动了 2500 多公里，两次游过一条大河，还穿过了几条高速公路。狼群通常留在自己的领地内，但独狼几乎可能出现在任何地方。",
+    "对农民来说，狼的回归带来了直接而痛苦的代价。在该国东北部乡村养羊的罗伯特扬·费延，自食肉动物回来后，已在 50 多次狼袭中损失了约 250 至 300 只羊。他的羊曾经在冬天会被水淹没、变成滑冰场的田野上自由吃草；现在他把很多羊关在谷仓里。谈到发现一头自己曾帮忙接生的小羊时，他说：“你看到它躺在那里死了，完全被",
+    "撕开了。”",
+    "瓦赫宁根大学的研究人员报告称，去年狼在荷兰杀死了 3000 多只动物，几乎全是羊，农民获得了近 150 万欧元的赔偿。农民还可以申请电围栏和牧羊犬的补贴，但费延说，这些支持远远不够弥补他的损失。荷兰政府本月宣布，计划允许扑杀某些狼，以降低对牲畜和人的风险。",
+    "争论远不止是羊的问题。狼在整个欧盟都是受保护物种，保护主义者坚持认为，一个人口稠密的国家可以学会与它共处，德国和波兰已经做到了。农民则反驳说，荷兰有 1800 万人口和强大的农业，根本容不下一头顶级食肉动物。这场争端加剧了更广泛的紧张局势——关于农场氮排放规则和庇护中心的问题——近年来这些问题已动摇了荷兰政坛。",
+    "归根结底，狼考验的是野化到底意味着什么。让一个物种回来是容易的部分；之后与它共享土地要难得多。电围栏、公平的赔偿和对数量的诚实限制，或许能让共存成为可能。没有这些，童话还会继续变成争斗——而狼一如既往地被夹在中间。"
+   ],
+   "vocab": [
+    {
+     "word": "extinction",
+     "ipa": "ɪkˈstɪŋkʃn",
+     "tag": "六级高频",
+     "main": "灭绝",
+     "syn": "dying out"
+    },
+    {
+     "word": "fairy-tale",
+     "ipa": "ˈfeəri teɪl",
+     "tag": "",
+     "main": "童话般的",
+     "syn": "storybook"
+    },
+    {
+     "word": "triumph",
+     "ipa": "ˈtraɪʌmf",
+     "tag": "六级高频",
+     "main": "胜利；成功",
+     "syn": "victory"
+    },
+    {
+     "word": "conservation",
+     "ipa": "ˌkɒnsəˈveɪʃn",
+     "tag": "六级高频",
+     "main": "保护（自然）；保存",
+     "syn": "protection"
+    },
+    {
+     "word": "predator",
+     "ipa": "ˈpredətə",
+     "tag": "六级高频",
+     "main": "食肉动物；捕食者",
+     "syn": "hunter"
+    },
+    {
+     "word": "livestock",
+     "ipa": "ˈlaɪvstɒk",
+     "tag": "六级高频",
+     "main": "牲畜",
+     "syn": "farm animals"
+    },
+    {
+     "word": "fault line",
+     "ipa": "fɔːlt laɪn",
+     "tag": "",
+     "main": "断层线；分歧线",
+     "syn": "dividing line"
+    },
+    {
+     "word": "roam",
+     "ipa": "rəʊm",
+     "tag": "六级高频",
+     "main": "漫游；闲逛",
+     "syn": "wander"
+    },
+    {
+     "word": "territory",
+     "ipa": "ˈterətri",
+     "tag": "六级高频",
+     "main": "领地；领土",
+     "syn": "domain"
+    },
+    {
+     "word": "graze",
+     "ipa": "ɡreɪz",
+     "tag": "熟词僻义",
+     "main": "吃草；放牧；擦伤",
+     "syn": "feed"
+    },
+    {
+     "word": "barn",
+     "ipa": "bɑːn",
+     "tag": "",
+     "main": "谷仓；牲口棚",
+     "syn": "shed"
+    },
+    {
+     "word": "rip open",
+     "ipa": "rɪp ˈəʊpən",
+     "tag": "",
+     "main": "撕开",
+     "syn": "tear apart"
+    },
+    {
+     "word": "compensation",
+     "ipa": "ˌkɒmpenˈseɪʃn",
+     "tag": "六级高频",
+     "main": "赔偿；补偿",
+     "syn": "payment"
+    },
+    {
+     "word": "subsidy",
+     "ipa": "ˈsʌbsədi",
+     "tag": "六级高频",
+     "main": "补贴；补助金",
+     "syn": "grant"
+    },
+    {
+     "word": "insist",
+     "ipa": "ɪnˈsɪst",
+     "tag": "六级高频",
+     "main": "坚持；坚决认为",
+     "syn": "maintain"
+    },
+    {
+     "word": "crowded",
+     "ipa": "ˈkraʊdɪd",
+     "tag": "六级高频",
+     "main": "拥挤的",
+     "syn": "packed"
+    },
+    {
+     "word": "tension",
+     "ipa": "ˈtenʃn",
+     "tag": "六级高频",
+     "main": "紧张局势；张力",
+     "syn": "strain"
+    },
+    {
+     "word": "coexistence",
+     "ipa": "ˌkəʊɪɡˈzɪstəns",
+     "tag": "",
+     "main": "共存",
+     "syn": "living together"
+    },
+    {
+     "word": "fair",
+     "ipa": "feə",
+     "tag": "熟词僻义",
+     "main": "公平的；集市；相当",
+     "syn": "just"
+    },
+    {
+     "word": "in the middle",
+     "ipa": "ɪn ðə ˈmɪdl",
+     "tag": "",
+     "main": "处在中间；夹在中间",
+     "syn": "between both sides"
+    },
+    {
+     "word": "culling",
+     "ipa": "ˈkʌlɪŋ",
+     "tag": "超纲词",
+     "main": "扑杀；淘汰",
+     "syn": "killing"
+    },
+    {
+     "word": "rewilding",
+     "ipa": "riːˈwaɪldɪŋ",
+     "tag": "超纲词",
+     "main": "野化；恢复野性",
+     "syn": "restoration"
+    }
+   ]
+  },
+  {
+   "topic": "经济",
+   "title": "From Scarcity to Surplus: The Coffee Cycle Turns",
+   "source": "USDA / Lumiras Coffee",
+   "sdate": "2026-11-13",
+   "wc": 415,
+   "en": [
+    "Two years ago, the coffee trade was built on shortage. Drought in Brazil, low warehouse stocks and new tariffs pushed arabica beans to record prices, and roasters everywhere passed the bill to consumers. In November 2026, the picture looks very different. Arabica futures in New York settled at $2.75 a pound on 12 November, down 35 percent from their peak of $4.23 a pound a year earlier. Robusta in London closed at $3,207 a tonne, 32 percent below its own peak. The market now expects more coffee than the world can drink.",
+    "The balance sheet has flipped. The United States Department of Agriculture forecasts world production at a record 189.7 million bags for 2026/27, against record consumption of 179.7 million bags — a surplus of about 9.9 million bags. Brazil alone is forecast at a record 71.9 million bags, and Vietnam, the largest robusta grower, at a record 32.5 million. After two years of deficit, supply has finally caught up with demand.",
+    "Economists call this pattern the cobweb cycle. Farmers decide how much to plant and how hard to tend their trees on the basis of today's price, but the coffee only arrives one to three years later. The high prices of 2024 and 2025 encouraged new planting, more fertiliser and better care of the trees. That supply is now reaching the market all at once, and it is pushing prices down. A weak Brazilian currency has helped too, making Brazilian beans cheaper for foreign buyers.",
+    "Shoppers, however, should not expect cheaper coffee tomorrow. Retail prices lag far behind futures prices, because roasters are still working through beans bought at peak prices, and because labour, rent and packaging have all become more expensive. Ground coffee in American shops reached a record $9.72 a pound in April 2026, and it has barely fallen since. Analysts say the gap between futures and shelf prices usually takes eight to nineteen months to close, so real relief may not arrive before the middle of 2027.",
+    "Nor is the surplus guaranteed to last. Forecasters give a very strong El Niño — the Pacific warming that disrupts rainfall across the tropics — a greater than 90 percent chance of lasting through the winter of",
+    "2026/27, threatening the flowering of the next crop in both Brazil and Vietnam. Certified warehouse stocks remain near a 27-year low, and new European rules on deforestation add another risk. The cycle has turned, but coffee remains what it has always been: a bet on the weather."
+   ],
+   "trans": [
+    "两年前，咖啡贸易建立在短缺之上。巴西干旱、仓库库存偏低和新关税把阿拉比卡咖啡豆推上创纪录的价格，世界各地的烘焙商都把账单转嫁给了消费者。2026 年 11 月，情况看起来大不相同。11 月 12日，纽约阿拉比卡期货收于每磅 2.75 美元，比一年前每磅 4.23 美元的峰值下跌了 35%。伦敦罗布斯塔收于每吨3207 美元，比自身峰值低 32%。市场现在预计咖啡供应将超过全世界的饮用量。",
+    "供需表已经翻转。美国农业部预测，2026/27 年度世界产量将达到创纪录的 1.897 亿袋，而消费量为创纪录的1.797 亿袋——盈余约 990 万袋。仅巴西一国就预计达到创纪录的 7190万袋，最大的罗布斯塔种植国越南预计达到创纪录的 3250 万袋。经过两年的短缺，供应终于赶上了需求。",
+    "经济学家把这种模式称为蛛网周期。农民根据今天的价格决定种多少、如何精心照料咖啡树，但咖啡要一到三年后才上市。2024 年和 2025 年的高价鼓励了新种植、更多化肥和更好的管护。这些供应现在同时涌入市场，正在压低价格。巴西货币疲软也有帮助，使巴西咖啡豆对外国买家更便宜。",
+    "然而，购物者不应指望明天咖啡就便宜。零售价格远远滞后于期货价格，因为烘焙商仍在使用以峰值价格买入的咖啡豆，而且人工、租金和包装都变得更贵了。2026 年 4 月，美国商店里的研磨咖啡达到每磅 9.72美元的创纪录水平，此后几乎没有回落。分析人士说，期货价格与货架价格之间的差距通常需要 8 到 19个月才能弥合，因此真正的缓解可能要到 2027 年年中才会到来。",
+    "盈余也未必能持续。预报员认为，极强的厄尔尼诺现象——即扰乱热带地区降雨的太平洋变暖——持续到 2026/27年冬季的可能性超过 90%，威胁着巴西和越南下一季咖啡的开花。经认证的仓库库存仍接近 27 年来的最低点，欧洲关于毁林的新规又增加了一重风险。周期已经反转，但咖啡仍然是它一直以来的东西：一场对天气的赌博。"
+   ],
+   "vocab": [
+    {
+     "word": "shortage",
+     "ipa": "ˈʃɔːtɪdʒ",
+     "tag": "六级高频",
+     "main": "短缺；不足",
+     "syn": "lack"
+    },
+    {
+     "word": "settle",
+     "ipa": "ˈsetl",
+     "tag": "熟词僻义",
+     "main": "收盘于；定居；解决；安顿",
+     "syn": "close at"
+    },
+    {
+     "word": "peak",
+     "ipa": "piːk",
+     "tag": "六级高频",
+     "main": "峰值；高峰；山峰",
+     "syn": "top"
+    },
+    {
+     "word": "surplus",
+     "ipa": "ˈsɜːpləs",
+     "tag": "六级高频",
+     "main": "盈余；过剩",
+     "syn": "excess"
+    },
+    {
+     "word": "forecast",
+     "ipa": "ˈfɔːkɑːst",
+     "tag": "六级高频",
+     "main": "预测；预报",
+     "syn": "predict"
+    },
+    {
+     "word": "consumption",
+     "ipa": "kənˈsʌmpʃn",
+     "tag": "六级高频",
+     "main": "消费；消耗",
+     "syn": "use"
+    },
+    {
+     "word": "deficit",
+     "ipa": "ˈdefɪsɪt",
+     "tag": "六级高频",
+     "main": "赤字；不足",
+     "syn": "shortfall"
+    },
+    {
+     "word": "tend",
+     "ipa": "tend",
+     "tag": "熟词僻义",
+     "main": "照料；趋向",
+     "syn": "care for"
+    },
+    {
+     "word": "fertiliser",
+     "ipa": "ˈfɜːtəlaɪzə",
+     "tag": "",
+     "main": "化肥；肥料",
+     "syn": "manure"
+    },
+    {
+     "word": "currency",
+     "ipa": "ˈkʌrənsi",
+     "tag": "六级高频",
+     "main": "货币",
+     "syn": "money"
+    },
+    {
+     "word": "lag",
+     "ipa": "læɡ",
+     "tag": "六级高频",
+     "main": "滞后；落后",
+     "syn": "fall behind"
+    },
+    {
+     "word": "shelf",
+     "ipa": "ʃelf",
+     "tag": "",
+     "main": "货架",
+     "syn": "rack"
+    },
+    {
+     "word": "barely",
+     "ipa": "ˈbeəli",
+     "tag": "六级高频",
+     "main": "几乎没有",
+     "syn": "hardly"
+    },
+    {
+     "word": "relief",
+     "ipa": "rɪˈliːf",
+     "tag": "六级高频",
+     "main": "缓解；减轻；救济",
+     "syn": "easing"
+    },
+    {
+     "word": "guarantee",
+     "ipa": "ˌɡærənˈtiː",
+     "tag": "六级高频",
+     "main": "保证；确保；担保",
+     "syn": "ensure"
+    },
+    {
+     "word": "disrupt",
+     "ipa": "dɪsˈrʌpt",
+     "tag": "六级高频",
+     "main": "扰乱；打断",
+     "syn": "disturb"
+    },
+    {
+     "word": "threaten",
+     "ipa": "ˈθretn",
+     "tag": "六级高频",
+     "main": "威胁",
+     "syn": "endanger"
+    },
+    {
+     "word": "flowering",
+     "ipa": "ˈflaʊərɪŋ",
+     "tag": "",
+     "main": "开花；开花期",
+     "syn": "blooming"
+    },
+    {
+     "word": "certified",
+     "ipa": "ˈsɜːtɪfaɪd",
+     "tag": "",
+     "main": "经认证的",
+     "syn": "approved"
+    },
+    {
+     "word": "bet",
+     "ipa": "bet",
+     "tag": "六级高频",
+     "main": "赌博；打赌",
+     "syn": "gamble"
+    },
+    {
+     "word": "roaster",
+     "ipa": "ˈrəʊstə",
+     "tag": "超纲词",
+     "main": "烘焙商；烤炉",
+     "syn": "coffee maker"
+    },
+    {
+     "word": "deforestation",
+     "ipa": "diːˌfɒrɪˈsteɪʃn",
+     "tag": "超纲词",
+     "main": "毁林；砍伐森林",
+     "syn": "clearing"
+    }
+   ]
+  },
+  {
+   "topic": "教育",
+   "title": "A Four-Day Week for Teachers — But Pupils Stay for Five",
+   "source": "The Guardian",
+   "sdate": "2026-11-06",
+   "wc": 412,
+   "en": [
+    "Teachers in England may soon be allowed to squeeze their working week into four days. Under a plan now being considered, full-time teachers would fit their total of 1,265 directed hours — spread over 195 days a year — into four longer days instead of five, starting as early as September 2027. Children, however, would still attend school five days a week. Somebody else would have to teach them on the fifth day.",
+    "The proposal is a response to a staffing crisis. Almost a third of teachers leave the profession within five years, and the pipeline of new entrants has fallen below replacement level, especially in shortage subjects such as maths and physics. The National Foundation for Educational Research has warned for years that the gap between the teachers schools need and the teachers applying is widening. Supporters say the current five-day pattern is unsustainable, with planning and marking increasingly spilling into evenings and weekends.",
+    "A petition calling for a national trial has gathered more than 126,000 signatures, and the 4 Day Week Foundation has written to the Department for Education asking ministers to allow state schools to take part in structured pilots. The campaign stresses that the plan would not cut teaching time: pupils would still receive their statutory hours. The freed day would be protected time for teachers to plan lessons, mark work and deal with administration.",
+    "In practice, the plan raises a difficult puzzle for headteachers. On the fifth day, classrooms would be staffed by supply teachers, cover instructors or colleagues on different rotas. School days would grow longer, pushing sports and clubs later into the evening. Critics warn that forcing five days of lessons into four will simply make teachers more tired, not less, and that a rotating cast of adults in front of younger children could make learning messier.",
+    "The government remains cautious. Current rules require a five-day school week of about 32.5 hours, and ministers have said they have no plans to change the statutory framework. Scotland, by contrast, has outlined a flexible version in which teachers spend one day a week away from the classroom on preparation. Supporters point to Britain's landmark private-sector trial, in which 61 companies took part: 39 percent of workers felt less stressed, burnout fell by 71 percent, and 92 percent of the firms kept the shorter week. The question now is whether what worked in offices can work in classrooms — and whether ministers will allow schools to find out."
+   ],
+   "trans": [
+    "英格兰的教师可能很快被允许把工作周压缩到四天。根据正在考虑的一项计划，全职教师将把总计 1265小时的规定工作时间——分布在每年 195 天里——压缩到四个更长的工作日中，最早从 2027 年 9月开始。然而，孩子们仍将每周上学五天。第五天必须由别人来给他们上课。",
+    "这一提议是对师资危机的回应。近三分之一的教师在五年内离开了教师行业，新教师的补充已低于更替水平，尤其是在数学和物理等紧缺学科。国家教育研究基金会多年来一直警告，学校需要的教师与申请从教的人数之间的缺口正在扩大。支持者说，目前的五天模式难以为继，备课和批改作业越来越多地侵占了晚上和周末的时间。",
+    "一份呼吁进行全国试点的请愿书已收集到超过 12.6 万个签名，“四天工作制基金会”已致信教育部，要求部长们允许公立学校参加结构化试点。该运动强调，这一计划不会削减教学时间：学生仍将获得法定的课时。腾出的一天将是教师备课、批改作业和处理行政事务的受保护时间。",
+    "在实际操作中，该计划给校长们出了一道难题。第五天，教室将由代课教师、代课指导员或轮班不同的同事负责。上学日将变长，体育和社团活动会被推到更晚的傍晚。批评者警告，把五天的课程塞进四天只会让教师更累，而不是更轻松，而且低年级孩子面前轮换的不同成年人可能让学习变得更混乱。",
+    "政府仍持谨慎态度。现行规则要求每周上学五天、约 32.5 小时，部长们表示没有改变法定框架的计划。相比之下，苏格兰已提出一个灵活版本：教师每周有一天离开课堂从事备课工作。支持者援引英国具有里程碑意义的私营部门试点，61 家公司参与其中：39% 的员工压力减轻，职业倦怠下降 71%，92% 的公司保留了更短的工作周。现在的问题是，在办公室行之有效的办法能否在教室里奏效——以及部长们是否会允许学校去验证。"
+   ],
+   "vocab": [
+    {
+     "word": "squeeze",
+     "ipa": "skwiːz",
+     "tag": "六级高频",
+     "main": "挤压；压缩",
+     "syn": "compress"
+    },
+    {
+     "word": "directed",
+     "ipa": "dɪˈrektɪd",
+     "tag": "",
+     "main": "规定的；指定的",
+     "syn": "prescribed"
+    },
+    {
+     "word": "attend",
+     "ipa": "əˈtend",
+     "tag": "六级高频",
+     "main": "出席；上学",
+     "syn": "go to"
+    },
+    {
+     "word": "staffing",
+     "ipa": "ˈstɑːfɪŋ",
+     "tag": "",
+     "main": "人员配备",
+     "syn": "recruitment"
+    },
+    {
+     "word": "pipeline",
+     "ipa": "ˈpaɪplaɪn",
+     "tag": "熟词僻义",
+     "main": "供应渠道；人才储备；管道",
+     "syn": "supply line"
+    },
+    {
+     "word": "replacement",
+     "ipa": "rɪˈpleɪsmənt",
+     "tag": "六级高频",
+     "main": "更替；替代者",
+     "syn": "substitute"
+    },
+    {
+     "word": "shortage",
+     "ipa": "ˈʃɔːtɪdʒ",
+     "tag": "六级高频",
+     "main": "短缺",
+     "syn": "lack"
+    },
+    {
+     "word": "unsustainable",
+     "ipa": "ˌʌnsəˈsteɪnəbl",
+     "tag": "",
+     "main": "难以为继的",
+     "syn": "unworkable"
+    },
+    {
+     "word": "spill into",
+     "ipa": "spɪl ˈɪntuː",
+     "tag": "",
+     "main": "蔓延到；溢入",
+     "syn": "overflow into"
+    },
+    {
+     "word": "petition",
+     "ipa": "pɪˈtɪʃn",
+     "tag": "六级高频",
+     "main": "请愿书",
+     "syn": "appeal"
+    },
+    {
+     "word": "trial",
+     "ipa": "ˈtraɪəl",
+     "tag": "熟词僻义",
+     "main": "试验；试点；审判",
+     "syn": "pilot"
+    },
+    {
+     "word": "administration",
+     "ipa": "ədˌmɪnɪˈstreɪʃn",
+     "tag": "六级高频",
+     "main": "行政；管理",
+     "syn": "management"
+    },
+    {
+     "word": "puzzle",
+     "ipa": "ˈpʌzl",
+     "tag": "六级高频",
+     "main": "难题；谜",
+     "syn": "problem"
+    },
+    {
+     "word": "supply teacher",
+     "ipa": "səˈplaɪ ˈtiːtʃə",
+     "tag": "",
+     "main": "代课教师",
+     "syn": "substitute teacher"
+    },
+    {
+     "word": "critic",
+     "ipa": "ˈkrɪtɪk",
+     "tag": "六级高频",
+     "main": "批评者；评论家",
+     "syn": "opponent"
+    },
+    {
+     "word": "messy",
+     "ipa": "ˈmesi",
+     "tag": "",
+     "main": "混乱的",
+     "syn": "disordered"
+    },
+    {
+     "word": "cautious",
+     "ipa": "ˈkɔːʃəs",
+     "tag": "六级高频",
+     "main": "谨慎的",
+     "syn": "careful"
+    },
+    {
+     "word": "framework",
+     "ipa": "ˈfreɪmwɜːk",
+     "tag": "六级高频",
+     "main": "框架；结构",
+     "syn": "structure"
+    },
+    {
+     "word": "landmark",
+     "ipa": "ˈlændmɑːk",
+     "tag": "六级高频",
+     "main": "里程碑式的；地标",
+     "syn": "historic"
+    },
+    {
+     "word": "burnout",
+     "ipa": "ˈbɜːnaʊt",
+     "tag": "",
+     "main": "职业倦怠",
+     "syn": "exhaustion"
+    },
+    {
+     "word": "statutory",
+     "ipa": "ˈstætʃətri",
+     "tag": "超纲词",
+     "main": "法定的",
+     "syn": "legal"
+    },
+    {
+     "word": "rota",
+     "ipa": "ˈrəʊtə",
+     "tag": "超纲词",
+     "main": "轮班表",
+     "syn": "schedule"
+    }
+   ]
+  },
+  {
+   "topic": "传统文化",
+   "title": "A Thousand Hands Keep the Old Crafts Alive",
+   "source": "China Daily",
+   "sdate": "2026-11-08",
+   "wc": 445,
+   "en": [
+    "From 6 to 10 November, the city of Chongqing hosted the ninth China Intangible Cultural Heritage Expo. More than 890 heritage projects and over 930 inheritors — the men and women officially recognised as carriers of a living tradition — gathered for five days of performances, workshops and exhibitions. Visitors could watch rhythmic drum beats and traditional opera, try their hand at crafts, and end the evening with a drone light show built around heritage themes. A travelling exhibition van is now carrying digital displays of the same crafts to schools, communities and villages.",
+    "Intangible heritage is the part of culture you cannot put in a museum case: the skill in a craftsman's hands, the tune of a folk song, the recipe for a festival dish. China published its first five-year plan for cultural heritage protection in October 2026, and the expo was built around three themes named by its organisers: protecting heritage, training new inheritors, and building workshops where a craft can also earn a living.",
+    "The most hopeful faces at the expo were young. Kong Yuhua, from Yunnan, learned the textile weaving of the Dulong people from her grandmother, and now sells modern clothing and household goods that keep the old patterns while fitting present-day life. In Hunan, Guo Xinyi is working to bring Liling underglaze porcelain — painted before firing, then sealed beneath a clear glaze — into everyday use. In Zhejiang, Zou Qi took up her family's Longquan sword forging, a trade her father once thought too hard for a daughter, and now explains its history to viewers online.",
+    "Old opera is learning the same tricks. Min Opera, from Fujian, has more than four hundred years of history and was placed on China's first national heritage list in 2006. In November, young performer Yang Jiamin livestreamed the arts of stage make-up and costume before a performance in Fuzhou, while children joined a holographic opera programme that lets them step inside a scene. A local brand called 'Weekend Opera Encounter' now brings short performances into historic streets and parks, so that residents meet the art during their leisure time rather than inside a theatre.",
+    "The danger, everyone admits, is that a craft kept alive only for tourists and cameras can lose its soul. The expo's answer is to tie skill to daily life: a botanical dyeing workshop in Chongqing, staffed by people with autism, teaches plant dyeing free of charge and sells its products to support its makers. Heritage, the organisers say, survives when it pays and when young people choose it — not only when it is displayed. In Chongqing, for five days at least, a thousand hands seemed to agree."
+   ],
+   "trans": [
+    "11 月 6 日至 10 日，重庆市举办了第九届中国非物质文化遗产博览会。890 多个非遗项目和 930 多位传承人——即被官方认定为活态传统承载者的男女——齐聚一堂，进行了为期五天的演出、工作坊和展览。游客可以欣赏节奏明快的鼓点和传统戏曲，亲手尝试手工艺，并在夜晚观看一场以非遗为主题的无人机灯光秀。一辆巡回展览车如今正把这些手工艺的数字展示带到学校、社区和乡村。",
+    "非物质文化遗产是文化中无法放进博物馆展柜的部分：工匠手中的技艺、民歌的曲调、节日菜肴的做法。中国于2026 年 10 月发布了首个文化遗产保护五年规划，本届博览会围绕主办方提出的三个主题展开：保护遗产、培养新传承人，以及建设让手艺也能谋生的作坊。",
+    "博览会上最令人充满希望的面孔是年轻人。来自云南的孔玉华跟随祖母学习独龙族纺织技艺，如今销售既保留古老纹样、又符合当代生活的现代服装和家居用品。在湖南，郭鑫怡正努力让醴陵釉下彩瓷——先彩绘、烧制后再以透明釉封住——走进日常生活。在浙江，邹琪继承了家族的龙泉宝剑锻造手艺，这门手艺她父亲曾认为对女儿来说太辛苦，而她如今在网上向观众讲解它的历史。",
+    "古老的戏曲也在学习同样的办法。来自福建的闽剧已有 400 多年历史，于 2006年列入中国首批国家级非遗名录。11 月，青年演员杨佳敏在福州演出前直播了舞台化妆和服装技艺，孩子们则参加了一个全息戏曲研学项目，可以走进戏曲场景。当地品牌“周末戏相逢”如今把短小的演出带进历史街区和公",
+    "园，让居民在休闲时间就能邂逅这门艺术，而不必走进剧场。",
+    "人人都承认，危险在于，一门只为游客和镜头而活的手艺会失去灵魂。博览会的答案是把技艺与日常生活联系起来：重庆一家植物染工作坊由自闭症人士负责，免费教授植物染色，并出售产品以支持制作者。主办方说，非遗只有在能够谋生、并且年轻人愿意选择它的时候才能存续，而不仅仅是在被展示的时候。在重庆，至少在这五天里，一千双手似乎都认同这一点。"
+   ],
+   "vocab": [
+    {
+     "word": "host",
+     "ipa": "həʊst",
+     "tag": "熟词僻义",
+     "main": "举办；主持；主人",
+     "syn": "hold"
+    },
+    {
+     "word": "inheritor",
+     "ipa": "ɪnˈherɪtə",
+     "tag": "六级高频",
+     "main": "传承人；继承人",
+     "syn": "heir"
+    },
+    {
+     "word": "carrier",
+     "ipa": "ˈkæriə",
+     "tag": "",
+     "main": "承载者；搬运工",
+     "syn": "bearer"
+    },
+    {
+     "word": "rhythmic",
+     "ipa": "ˈrɪðmɪk",
+     "tag": "",
+     "main": "有节奏的",
+     "syn": "musical"
+    },
+    {
+     "word": "travelling",
+     "ipa": "ˈtrævlɪŋ",
+     "tag": "",
+     "main": "巡回的；旅行的",
+     "syn": "touring"
+    },
+    {
+     "word": "recipe",
+     "ipa": "ˈresəpi",
+     "tag": "六级高频",
+     "main": "做法；食谱",
+     "syn": "formula"
+    },
+    {
+     "word": "workshop",
+     "ipa": "ˈwɜːkʃɒp",
+     "tag": "六级高频",
+     "main": "作坊；研讨会",
+     "syn": "studio"
+    },
+    {
+     "word": "weaving",
+     "ipa": "ˈwiːvɪŋ",
+     "tag": "",
+     "main": "纺织；编织",
+     "syn": "loom work"
+    },
+    {
+     "word": "pattern",
+     "ipa": "ˈpætn",
+     "tag": "六级高频",
+     "main": "纹样；图案；模式",
+     "syn": "design"
+    },
+    {
+     "word": "porcelain",
+     "ipa": "ˈpɔːsəlɪn",
+     "tag": "六级高频",
+     "main": "瓷器",
+     "syn": "china"
+    },
+    {
+     "word": "forging",
+     "ipa": "ˈfɔːdʒɪŋ",
+     "tag": "",
+     "main": "锻造",
+     "syn": "smithing"
+    },
+    {
+     "word": "livestream",
+     "ipa": "ˈlaɪvstriːm",
+     "tag": "",
+     "main": "直播",
+     "syn": "broadcast live"
+    },
+    {
+     "word": "costume",
+     "ipa": "ˈkɒstjuːm",
+     "tag": "六级高频",
+     "main": "戏装；服装",
+     "syn": "outfit"
+    },
+    {
+     "word": "holographic",
+     "ipa": "ˌhɒləˈɡræfɪk",
+     "tag": "",
+     "main": "全息的",
+     "syn": "3D"
+    },
+    {
+     "word": "leisure",
+     "ipa": "ˈleʒə",
+     "tag": "六级高频",
+     "main": "闲暇；空闲",
+     "syn": "free time"
+    },
+    {
+     "word": "botanical",
+     "ipa": "bəˈtænɪkl",
+     "tag": "",
+     "main": "植物的",
+     "syn": "plant"
+    },
+    {
+     "word": "dyeing",
+     "ipa": "ˈdaɪɪŋ",
+     "tag": "",
+     "main": "染色",
+     "syn": "colouring"
+    },
+    {
+     "word": "charge",
+     "ipa": "tʃɑːdʒ",
+     "tag": "熟词僻义",
+     "main": "收费；充电；指控",
+     "syn": "fee"
+    },
+    {
+     "word": "display",
+     "ipa": "dɪˈspleɪ",
+     "tag": "六级高频",
+     "main": "展示；陈列",
+     "syn": "exhibit"
+    },
+    {
+     "word": "agree",
+     "ipa": "əˈɡriː",
+     "tag": "六级高频",
+     "main": "认同；同意",
+     "syn": "concur"
+    },
+    {
+     "word": "intangible",
+     "ipa": "ɪnˈtændʒəbl",
+     "tag": "超纲词",
+     "main": "非物质的；无形的",
+     "syn": "immaterial"
+    },
+    {
+     "word": "glaze",
+     "ipa": "ɡleɪz",
+     "tag": "超纲词",
+     "main": "釉；釉料",
+     "syn": "coating"
+    }
+   ]
+  },
+  {
+   "topic": "心理健康",
+   "title": "School Loneliness Is Rising Around the World",
+   "source": "Psychological Medicine / PISA",
+   "sdate": "2026-12-03",
+   "wc": 1040,
+   "en": [
+    "We usually picture loneliness as a problem of old age: a widow in an empty house, a retired man with no one to call. A major new study suggests the picture is wrong. Loneliness at school is rising steadily around the world, and it is young people — not the old — who are feeling it most. The findings, published in the journal Psychological Medicine, come from the largest dataset of its kind ever assembled, and they carry a warning for every classroom. It is a finding that reframes loneliness from a private sorrow into a shared, measurable condition — one that schools, uniquely, are placed to see early.",
+    "The research was led by Mariko Hosozawa of the Japan Institute for Health Psychology. Her team analysed data from the Programme for International Student Assessment, known as PISA, the three-yearly survey of fifteen-year-olds run by the OECD since 2000. Not every national survey asked about loneliness, so the team used only the years and countries that did — 2000, 2003, 2012, 2015, 2018 and 2022 — leaving them with responses from more than two million pupils in 87 countries.",
+    "Loneliness was measured with six simple statements, such as 'I feel like an outsider' and 'I feel left out of things at school'. Pupils rated how far each statement matched their own experience, and the answers were combined into a single school loneliness score. Because the same questions were asked in the same way in dozens of countries, the results can be compared across time and place in a way that small, one-country studies cannot.",
+    "The headline result is a steady climb. The average school loneliness score rose from 10.8 in 2000 to 12.1 in 2022. That may sound like a small shift, but across two million pupils it means hundreds of thousands more children sitting in classrooms feeling that they do not belong. And the rise did not stop or reverse in any of the years measured; it moved in one direction only.",
+    "The pattern differs by gender, and the change is striking. In 2000, girls reported feeling less lonely than boys. But girls' scores rose faster, and by 2012 they had overtaken boys in high-income countries. In upper-middle-income countries the same crossover happened by around 2018. The authors do not claim to know exactly why, but they note that girls' social lives may have been more exposed to the pressures that grew over the same period.",
+    "The rise was not identical everywhere. In some countries the score barely moved, while in others it climbed sharply, and the researchers warn against reading too much into any single national ranking. Cultures differ in how willing pupils are to admit to feeling lonely, and the survey covers only fifteen-year-olds who are still in school — those who have already dropped out, who may be loneliest",
+    "of all, are not counted. What makes the trend convincing is not one country's figure but the direction of travel: across very different school systems, the line points the same way.",
+    "Family income matters too, and it matters everywhere. Pupils from lower socioeconomic backgrounds reported greater loneliness at school than their better-off classmates, whatever the relative wealth of their country. By 2022, the loneliest group of all was girls from low-income families living in wealthy countries — the pupils who, on paper, have the most to gain from school, and who feel least at home there.",
+    "What is driving the rise? The study itself cannot prove causes, but its authors point to several suspects. Single-parent households and migration from villages to cities have weakened the traditional communities that once wrapped around a child. Social media, poorer sleep and online bullying arrived over the same years, and each is known to be linked with loneliness. It is also possible that young people are simply more willing than their parents were to admit to feeling lonely — though that alone would not explain a rise that lasted twenty-two years.",
+    "An earlier landmark study points in the same direction. The BBC Loneliness Experiment, which collected 46,054 responses from 237 countries, found that 40 percent of sixteen- to twenty-four-year-olds said they often felt lonely, compared with 27 percent of people over 75. Yet the same study found that living alone made people only slightly more likely to feel lonely, and that more than four in five respondents actually liked spending time on their own. Being alone and being lonely, the researchers stressed, are different things.",
+    "Why does it matter? School loneliness is not a passing mood. Earlier research links it with physical and mental health problems that can last into adulthood, and with disengagement from learning itself. A pupil who feels like an outsider is less likely to ask a question, join a club or trust a teacher — and each missed connection makes the next one harder. Loneliness, in other words, compounds like interest on a debt.",
+    "Some schools are already experimenting with belonging as a subject in its own right. The measures are deliberately small: a teacher greeting every pupil by name at the door, a ten-minute advisory group at the start of the day, lunch clubs that any pupil can join without an invitation, and older pupils trained as peer mentors for new arrivals. None of these is expensive, and none works on its own. What they share is a simple idea — that belonging is built from repeated, low-stakes contact, not from a single anti-bullying week or a poster on the wall.",
+    "The authors' conclusion is practical rather than despairing. Because the rise is sharpest among disadvantaged girls in affluent countries, help should be targeted there first: a trusted adult in every school, structured time at breaks, clubs that are easy to join and hard to be shut out of. Limits on phones may help, but they will not by themselves create belonging. What the numbers really show is that loneliness is not a private failing. It is a measurable public-health trend — and school, where it shows up first, is where it can be answered first. The bell that ends the school day does not end the feeling; the work is to make sure that, by the next morning, fewer pupils walk back in already feeling alone."
+   ],
+   "trans": [
+    "我们通常把孤独想象成老年人的问题：空房子里的寡妇、没有人可以打电话的退休老人。一项重大的新研究表明，这种印象是错的。校园孤独感正在世界范围内稳步上升，感受最深的是年轻人——而不是老年人。这些发现发表在《心理医学》期刊上，来自同类研究中迄今为止最大的数据集，并给每一间教室都敲响了警钟。这一发现把孤独从一种私人的悲伤，重新定义为一种共同的、可衡量的状况——而学校恰恰处于能够及早发现它的位置。",
+    "这项研究由日本健康心理学研究所的细泽真理子领导。她的团队分析了国际学生评估项目（PISA）的数据，这是经合组织自 2000 年以来每三年进行一次的 15岁学生调查。并非每个国家的调查都询问了孤独感，因此团队只采用了询问过这一问题的年份和国家——2000年、2003 年、2012 年、2015 年、2018 年和 2022 年——最终得到 87 个国家 200 多万名学生的回答。",
+    "孤独感通过六句简单的陈述来衡量，例如“我感觉自己像个局外人”和“我感觉在学校里被排除在外”。学生们对每句话与自身经历的符合程度打分，答案被合并为一个校园孤独感分数。由于同样的问题以同样的方式在几十个国家提出，其结果可以在时间和地点上进行比较，这是小规模的单一国家研究做不到的。",
+    "主要结果是稳步攀升。平均校园孤独感分数从 2000 年的 10.8 上升到 2022 年的12.1。这听起来可能变化不大，但放在 200 万名学生身上，意味着又有数十万孩子坐在教室里，觉得自己不属于那里。而且在所测量的任何年份里，这一上升都没有停止或逆转；它只朝着一个方向移动。",
+    "不同性别的模式有所不同，变化令人吃惊。2000 年，女孩报告的孤独感低于男孩。但女孩的分数上升得更快，到2012 年，她们在高收入国家已经超过了男孩。在中高收入国家，同样的反超大约在 2018 年发生。作者并不声称确切知道原因，但他们指出，女孩的社交生活可能更容易受到同期增长的那些压力的影响。",
+    "上升在各国并不完全相同。在一些国家，分数几乎没有变化，而在另一些国家则急剧攀升，研究人员警告不要对任何单一国家的排名作过度解读。不同文化中，学生承认感到孤独的意愿各不相同，而且这项调查只覆盖仍在校的 15 岁学生——那些已经辍学的、可能最孤独的孩子并没有被计入。让这一趋势令人信服的不是某个国家的数字，而是走向：在非常不同的学校体系中，曲线都指向同一个方向。",
+    "家庭收入也很重要，而且在各地都重要。来自社会经济地位较低家庭的学生，比家庭条件较好的同学报告了更强的校园孤独感，无论其国家相对富裕程度如何。到 2022 年，最孤独的群体是生活在富裕国家的低收入家庭女孩——这些学生按理说最能从学校中获益，却在学校里最没有归属感。",
+    "是什么在推动这种上升？这项研究本身无法证明原因，但作者指出了几个嫌疑因素。单亲家庭和从乡村向城市的迁移，削弱了曾经环绕着孩子的传统社区。社交媒体、睡眠变差和网络欺凌在同一时期出现，而每一项都已知与孤独感有关。也有可能年轻人只是比他们的父母更愿意承认感到孤独——不过，仅凭这一点无法解释持续了 22年的上升。",
+    "早先一项具有里程碑意义的研究也指向同一方向。BBC 孤独实验收集了来自 237 个国家的 46054 份回答，发现40% 的 16 至 24 岁年轻人表示经常感到孤独，而 75 岁以上人群中这一比例为 27%。然而，同一研究发现，独居只让人感到孤独的可能性略有增加，而且五分之四以上的受访者实际上喜欢独处。研究人员强调，独处和孤独是两回事。",
+    "为什么这很重要？校园孤独感不是一时的情绪。早先的研究把它与可能持续到成年的身心健康问题联系起来，也与学习本身的疏离联系起来。一个感觉自己像局外人的学生不太可能提问、参加社团或信任老师——而每一次错过的联结都会让下一次变得更难。换句话说，孤独会像债务的利息一样越积越多。",
+    "一些学校已经开始把归属感当作一门独立的课题来尝试。这些措施都是有意做得很小：老师在门口叫出每个学生的名字、每天开始时十分钟的导师小组、任何学生无需邀请即可参加的午餐社团，以及经过培训的高年级学生担任新生的同伴导师。这些都不贵，单独一项也不起作用。它们的共同点是一个简单的想法——归属感来自反复的、低压力的接触，而不是一次反欺凌周或墙上的一张海报。",
+    "作者的结论是务实的，而非绝望的。由于上升在富裕国家的弱势女孩中最为明显，帮助应首先针对她们：每所学校都有一位值得信赖的成年人、课间有结构的活动、容易加入又难以被排斥的社团。限制手机可能有帮助，但单靠它无法创造归属感。这些数字真正表明的是，孤独不是个人的失败。它是一种可以衡量的公共卫生趋势——而学校，作为它最先显现的地方，也是最先能够回应它的地方。放学铃声结束不了一天的孤独感；要做的工作是确保到了第二天早上，走进校门时就已感到孤独的学生能少一些。"
+   ],
+   "vocab": [
+    {
+     "word": "widow",
+     "ipa": "ˈwɪdəʊ",
+     "tag": "",
+     "main": "寡妇",
+     "syn": "widowed woman"
+    },
+    {
+     "word": "retired",
+     "ipa": "rɪˈtaɪəd",
+     "tag": "",
+     "main": "退休的",
+     "syn": "pensioned"
+    },
+    {
+     "word": "assemble",
+     "ipa": "əˈsembl",
+     "tag": "六级高频",
+     "main": "汇集；组装",
+     "syn": "gather"
+    },
+    {
+     "word": "survey",
+     "ipa": "ˈsɜːveɪ",
+     "tag": "六级高频",
+     "main": "调查；问卷；测量",
+     "syn": "poll"
+    },
+    {
+     "word": "statement",
+     "ipa": "ˈsteɪtmənt",
+     "tag": "六级高频",
+     "main": "陈述；声明",
+     "syn": "declaration"
+    },
+    {
+     "word": "outsider",
+     "ipa": "aʊtˈsaɪdə",
+     "tag": "",
+     "main": "局外人",
+     "syn": "stranger"
+    },
+    {
+     "word": "rate",
+     "ipa": "reɪt",
+     "tag": "熟词僻义",
+     "main": "打分；评级；比率",
+     "syn": "score"
+    },
+    {
+     "word": "climb",
+     "ipa": "klaɪm",
+     "tag": "六级高频",
+     "main": "攀升；上升；攀登",
+     "syn": "rise"
+    },
+    {
+     "word": "belong",
+     "ipa": "bɪˈlɒŋ",
+     "tag": "六级高频",
+     "main": "属于；归属",
+     "syn": "fit in"
+    },
+    {
+     "word": "reverse",
+     "ipa": "rɪˈvɜːs",
+     "tag": "六级高频",
+     "main": "逆转；颠倒",
+     "syn": "turn back"
+    },
+    {
+     "word": "striking",
+     "ipa": "ˈstraɪkɪŋ",
+     "tag": "六级高频",
+     "main": "惊人的；显著的",
+     "syn": "remarkable"
+    },
+    {
+     "word": "overtake",
+     "ipa": "ˌəʊvəˈteɪk",
+     "tag": "六级高频",
+     "main": "超过；赶上",
+     "syn": "pass"
+    },
+    {
+     "word": "expose",
+     "ipa": "ɪkˈspəʊz",
+     "tag": "六级高频",
+     "main": "使暴露；揭露",
+     "syn": "subject to"
+    },
+    {
+     "word": "socioeconomic",
+     "ipa": "ˌsəʊsiəʊˌiːkəˈnɒmɪk",
+     "tag": "",
+     "main": "社会经济的",
+     "syn": "social and economic"
+    },
+    {
+     "word": "better-off",
+     "ipa": "ˌbetər ˈɒf",
+     "tag": "",
+     "main": "较富裕的",
+     "syn": "wealthier"
+    },
+    {
+     "word": "suspect",
+     "ipa": "ˈsʌspekt",
+     "tag": "熟词僻义",
+     "main": "嫌疑因素；怀疑",
+     "syn": "possible cause"
+    },
+    {
+     "word": "migration",
+     "ipa": "maɪˈɡreɪʃn",
+     "tag": "六级高频",
+     "main": "迁移；移居",
+     "syn": "movement"
+    },
+    {
+     "word": "bullying",
+     "ipa": "ˈbʊliɪŋ",
+     "tag": "",
+     "main": "欺凌",
+     "syn": "harassment"
+    },
+    {
+     "word": "disengagement",
+     "ipa": "ˌdɪsɪnˈɡeɪdʒmənt",
+     "tag": "",
+     "main": "疏离；脱离",
+     "syn": "withdrawal"
+    },
+    {
+     "word": "compound",
+     "ipa": "kəmˈpaʊnd",
+     "tag": "熟词僻义",
+     "main": "越积越多；复合；院落",
+     "syn": "accumulate"
+    },
+    {
+     "word": "dataset",
+     "ipa": "ˈdeɪtəset",
+     "tag": "超纲词",
+     "main": "数据集",
+     "syn": "data collection"
+    },
+    {
+     "word": "crossover",
+     "ipa": "ˈkrɒsəʊvə",
+     "tag": "超纲词",
+     "main": "交叉；反超",
+     "syn": "crossing point"
+    }
+   ]
+  }
+ ]
+}

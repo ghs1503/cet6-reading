@@ -1,0 +1,1100 @@
+{
+ "date": "2026-12-07",
+ "n": 6,
+ "total_vocab": 132,
+ "pages": 13,
+ "pdf": "2026-12-07.pdf",
+ "trial": false,
+ "articles": [
+  {
+   "topic": "科技",
+   "title": "How Tardigrades Survive Losing All Their Water",
+   "source": "Nature",
+   "sdate": "2026-12-02",
+   "wc": 377,
+   "en": [
+    "Tardigrades, tiny eight-legged animals barely a millimetre long, can survive losing almost all the water in their bodies. Dried out, they shrink into a motionless ball called a tun, and can stay that way for years. Add water, and they wake up and walk away. Scientists have long wondered how their cells survive a state that would kill almost any other animal.",
+    "A study published in Nature on 2 December gives the clearest answer yet. An international team led by Max Perutz Labs in Vienna and the Max Planck Institute of Biophysics in Frankfurt studied the storage cells of Ramazzottius varieornatus, a species of tardigrade. Using cryo-electron microscopy, they built the first native single-cell model of this survival state, known as anhydrobiosis.",
+    "The key finding is that the cells are ready before drying even begins. Their dry-mass density is nearly three times that of human cells, and about 83 percent of their ribosomes — the machines that build proteins — are already locked in a hibernating state in healthy, well-fed animals. In other words, the cells do not react to water loss; they are prepared for it in advance.",
+    "The team identified five factors that lock the ribosomes in place. One of them, a protein called Cyp1, sits at the site where new proteins are normally made and blocks it. Together, the five factors cover the ribosome's working core, protecting it while the cell dries out. The researchers also found a new structure, which they call the tardisome, whose exact job is still unknown.",
+    "This preparation matters because drying is violent at the cellular level. As water leaves, molecules that are normally kept apart are forced together, and delicate structures can break or stick in the wrong places. A cell that is already dense and quiet, with its protein-making machinery switched off and shielded, is far less likely to suffer that kind of damage.",
+    "The work has limits. It covers one species and one cell type, and the function of one of the five factors, called Factor X, is still a mystery. Even so, the authors say the principle could reach beyond tardigrades: understanding how a cell can be put safely on pause may one day help scientists preserve human cells, tissues and medicines without freezing them."
+   ],
+   "trans": [
+    "缓步动物（水熊虫）是一种体长不足一毫米的八足小动物，几乎失去体内全部水分也能存活。干透后，它们会缩成一个静止不动的小球（称为“隐生体”），可以保持这种状态数年之久。加水之后，它们又会苏醒过来、继续爬行。科学家长期以来一直好奇，它们的细胞如何能在足以杀死几乎任何其他动物的状态下存活。",
+    "12 月 2 日发表在《自然》杂志上的一项研究给出了迄今为止最清晰的答案。由维也纳马克斯·佩鲁茨实验室和法兰克福马克斯·普朗克生物物理研究所领导的国际团队，研究了缓步动物 Ramazzottius varieornatus的储存细胞。他们利用冷冻电镜技术，建立了这种生存状态（称为“脱水隐生”）的首个原生单细胞模型。",
+    "关键发现是，这些细胞在脱水开始之前就已经做好了准备。它们的干物质密度接近人类细胞的三倍，而且约 83% 的核糖体——即合成蛋白质的机器——在健康、吃饱的动物体内就已经处于休眠锁定状态。换句话说，这些细胞不是对失水作出反应，而是事先就已经做好了准备。",
+    "研究团队找出了锁定核糖体的五个因子。其中一个名为 Cyp1 的蛋白质，位于新蛋白质通常合成的位置，并将其封住。五个因子合在一起，覆盖了核糖体的工作核心，在细胞变干的过程中保护它。研究人员还发现了一个新结构，他们称之为“水熊体”，其具体功能尚不清楚。",
+    "这种事先准备之所以重要，是因为脱水在细胞层面是非常剧烈的。随着水分流失，原本分隔开的分子会被迫挤在一起，脆弱的结构可能断裂或错误粘连。一个本身已经致密而安静、蛋白质合成机器已经关闭并受到保护的细胞，遭受这类损伤的可能性要小得多。",
+    "这项研究也有局限。它只涉及一个物种和一种细胞类型，而且五个因子之一（称为“X 因子”）的功能仍是谜。即便如此，作者表示，这一原理可能超越水熊虫本身：弄清如何让细胞安全地“暂停”，有朝一日可能帮助科学家在不冷冻的情况下保存人类细胞、组织和药物。"
+   ],
+   "vocab": [
+    {
+     "word": "microscopic",
+     "ipa": "ˌmaɪkrəˈskɒpɪk",
+     "tag": "六级高频",
+     "main": "微小的；显微镜下的",
+     "syn": "tiny"
+    },
+    {
+     "word": "survive",
+     "ipa": "səˈvaɪv",
+     "tag": "六级高频",
+     "main": "存活；幸存；幸免于",
+     "syn": "live through"
+    },
+    {
+     "word": "dehydration",
+     "ipa": "ˌdiːhaɪˈdreɪʃn",
+     "tag": "",
+     "main": "脱水；干燥",
+     "syn": "drying out"
+    },
+    {
+     "word": "motionless",
+     "ipa": "ˈməʊʃənləs",
+     "tag": "",
+     "main": "静止不动的",
+     "syn": "still"
+    },
+    {
+     "word": "publish",
+     "ipa": "ˈpʌblɪʃ",
+     "tag": "六级高频",
+     "main": "发表；出版",
+     "syn": "release"
+    },
+    {
+     "word": "storage",
+     "ipa": "ˈstɔːrɪdʒ",
+     "tag": "六级高频",
+     "main": "储存；贮藏",
+     "syn": "keeping"
+    },
+    {
+     "word": "density",
+     "ipa": "ˈdensəti",
+     "tag": "",
+     "main": "密度；浓度",
+     "syn": "thickness"
+    },
+    {
+     "word": "hibernate",
+     "ipa": "ˈhaɪbəneɪt",
+     "tag": "",
+     "main": "休眠；冬眠",
+     "syn": "lie dormant"
+    },
+    {
+     "word": "prepared",
+     "ipa": "prɪˈpeəd",
+     "tag": "六级高频",
+     "main": "做好准备的",
+     "syn": "ready"
+    },
+    {
+     "word": "factor",
+     "ipa": "ˈfæktə",
+     "tag": "六级高频",
+     "main": "因素；因子；系数",
+     "syn": "element"
+    },
+    {
+     "word": "block",
+     "ipa": "blɒk",
+     "tag": "六级高频",
+     "main": "阻挡；封住；街区",
+     "syn": "obstruct"
+    },
+    {
+     "word": "protect",
+     "ipa": "prəˈtekt",
+     "tag": "六级高频",
+     "main": "保护",
+     "syn": "shield"
+    },
+    {
+     "word": "delicate",
+     "ipa": "ˈdelɪkət",
+     "tag": "六级高频",
+     "main": "脆弱的；精细的",
+     "syn": "fragile"
+    },
+    {
+     "word": "damage",
+     "ipa": "ˈdæmɪdʒ",
+     "tag": "六级高频",
+     "main": "损害；损失；损坏",
+     "syn": "harm"
+    },
+    {
+     "word": "principle",
+     "ipa": "ˈprɪnsəpl",
+     "tag": "六级高频",
+     "main": "原理；原则",
+     "syn": "rule"
+    },
+    {
+     "word": "preserve",
+     "ipa": "prɪˈzɜːv",
+     "tag": "六级高频",
+     "main": "保存；保护",
+     "syn": "keep"
+    },
+    {
+     "word": "reveal",
+     "ipa": "rɪˈviːl",
+     "tag": "六级高频",
+     "main": "揭示；显示",
+     "syn": "show"
+    },
+    {
+     "word": "advance",
+     "ipa": "ədˈvɑːns",
+     "tag": "熟词僻义",
+     "main": "事先；提前；前进",
+     "syn": "beforehand"
+    },
+    {
+     "word": "mystery",
+     "ipa": "ˈmɪstəri",
+     "tag": "六级高频",
+     "main": "谜；神秘",
+     "syn": "puzzle"
+    },
+    {
+     "word": "violent",
+     "ipa": "ˈvaɪələnt",
+     "tag": "六级高频",
+     "main": "剧烈的；猛烈的；暴力的",
+     "syn": "severe"
+    },
+    {
+     "word": "ribosome",
+     "ipa": "ˈraɪbəsəʊm",
+     "tag": "超纲词",
+     "main": "核糖体",
+     "syn": "protein factory"
+    },
+    {
+     "word": "anhydrobiosis",
+     "ipa": "ænˌhaɪdrəʊbaɪˈəʊsɪs",
+     "tag": "超纲词",
+     "main": "脱水隐生",
+     "syn": "dried-out survival"
+    }
+   ]
+  },
+  {
+   "topic": "环境",
+   "title": "COP30 Ends With Money Agreed, But No Fossil-Fuel Exit Plan",
+   "source": "BBC / Carbon Brief",
+   "sdate": "2026-11-22",
+   "wc": 379,
+   "en": [
+    "The COP30 climate summit in Belém, Brazil, ended on Saturday 22 November with a deal that pleased almost no one completely. After two weeks of talks, 195 countries adopted the Belém Package: 29 decisions covering finance, adaptation, forests, trade and a fair transition for workers. The summit",
+    "had been billed as the COP of implementation — the moment when promises would turn into delivery.",
+    "The headline success was money. Countries agreed to mobilise at least $1.3 trillion a year by 2035 for climate action in developing nations. Within that total, adaptation finance — money to help communities cope with floods, droughts and heat — is meant to reach $120 billion a year from 2035. A new fund to pay for forest protection was also launched, a fitting result for a summit held at the gateway to the Amazon.",
+    "The headline failure was fossil fuels. More than 80 countries, including the European Union, backed a plan for a roadmap to phase out oil, gas and coal. Oil-producing nations, led by Saudi Arabia, opposed it, and the final text contains no such roadmap. It only repeats earlier promises to move away from fossil fuels, with no dates and no steps attached.",
+    "Reactions were sharply divided. UN climate chief Simon Stiell said a new economy is rising while the old polluting one is running out of road. The EU called the deal far from ideal. China's negotiator said success had been achieved in a very difficult situation, pointing to the finance gains. Colombia's president, Gustavo Petro, rejected the way the final meeting was handled.",
+    "The talks themselves were difficult. The conference was due to end on Friday 21 November but ran more than a day over, with a final session lasting 12 hours. Delegates also faced water shortages, a storm and a fire that damaged part of the venue — a reminder, some said, of the climate pressures the summit was meant to address.",
+    "The test now is delivery. The finance promises must turn into real money, and the argument over fossil fuels will return at the next summit. For the countries most exposed to rising seas and extreme heat, the question is whether a deal without an exit plan for oil, gas and coal can still keep warming within safe limits."
+   ],
+   "trans": [
+    "在巴西贝伦举行的第 30 届联合国气候大会（COP30）于 11 月 22日星期六落幕，达成的协议几乎没有让任何一方完全满意。经过两周谈判，195 个国家通过了“贝伦一揽子协议”：29项决定，涵盖资金、适应、森林、贸易和工人公正转型。这次大会被称为“落实之 COP”——即承诺变为行动的时刻。",
+    "最引人注目的成果是资金。各国同意到 2035 年，每年为发展中国家的气候行动筹集至少 1.3万亿美元。在这笔总额中，适应资金——即帮助社区应对洪水、干旱和高温的资金——从 2035 年起应达到每年 1200亿美元。大会还启动了一项为森林保护付费的新基金，对于在亚马逊门户城市举行的大会来说，这是一个恰当的结果。",
+    "最引人注目的失败是化石燃料问题。包括欧盟在内的 80 多个国家支持制定一份逐步淘汰石油、天然气和煤炭的路线图。以沙特阿拉伯为首的产油国表示反对，最终文本中没有这样的路线图。它只是重申了此前逐步摆脱化石燃料的承诺，没有日期，也没有具体步骤。",
+    "各方反应泾渭分明。联合国气候主管西蒙·斯蒂尔说，新的经济正在崛起，而旧的污染型经济正在走投无路。欧盟称这份协议远非理想。中国谈判代表说，在非常困难的情况下取得了成功，并指出资金方面的收获。哥伦比亚总统古斯塔沃·佩特罗则反对最后一次会议的处理方式。",
+    "谈判本身也很艰难。大会原定于 11 月 21 日星期五结束，但延长了一天多，最后一场会议持续了 12 小时。与会代表还遭遇了缺水、暴风雨和一场损坏了部分场馆的火灾——有人说，这正提醒着人们大会本应应对的气候压力。",
+    "现在的考验是落实。资金承诺必须变成真金白银，而关于化石燃料的争论将在下一届大会上重现。对于最容易受到海平面上升和极端高温影响的国家来说，问题在于，一份没有石油、天然气和煤炭退出计划的协议，是否仍能把升温控制在安全限度内。"
+   ],
+   "vocab": [
+    {
+     "word": "summit",
+     "ipa": "ˈsʌmɪt",
+     "tag": "六级高频",
+     "main": "峰会；首脑会议；山顶",
+     "syn": "conference"
+    },
+    {
+     "word": "adopt",
+     "ipa": "əˈdɒpt",
+     "tag": "六级高频",
+     "main": "通过；采纳；收养",
+     "syn": "approve"
+    },
+    {
+     "word": "package",
+     "ipa": "ˈpækɪdʒ",
+     "tag": "六级高频",
+     "main": "一揽子协议；包裹",
+     "syn": "set"
+    },
+    {
+     "word": "mobilise",
+     "ipa": "ˈməʊbəlaɪz",
+     "tag": "",
+     "main": "筹集；动员",
+     "syn": "raise"
+    },
+    {
+     "word": "adaptation",
+     "ipa": "ˌædæpˈteɪʃn",
+     "tag": "六级高频",
+     "main": "适应；改编",
+     "syn": "adjustment"
+    },
+    {
+     "word": "drought",
+     "ipa": "draʊt",
+     "tag": "六级高频",
+     "main": "干旱",
+     "syn": "dry spell"
+    },
+    {
+     "word": "launch",
+     "ipa": "lɔːntʃ",
+     "tag": "六级高频",
+     "main": "启动；发起；发射",
+     "syn": "start"
+    },
+    {
+     "word": "phase out",
+     "ipa": "feɪz aʊt",
+     "tag": "",
+     "main": "逐步淘汰",
+     "syn": "end gradually"
+    },
+    {
+     "word": "oppose",
+     "ipa": "əˈpəʊz",
+     "tag": "六级高频",
+     "main": "反对；对抗",
+     "syn": "resist"
+    },
+    {
+     "word": "repeat",
+     "ipa": "rɪˈpiːt",
+     "tag": "六级高频",
+     "main": "重复；重申",
+     "syn": "restate"
+    },
+    {
+     "word": "divided",
+     "ipa": "dɪˈvaɪdɪd",
+     "tag": "六级高频",
+     "main": "意见分歧的",
+     "syn": "split"
+    },
+    {
+     "word": "ideal",
+     "ipa": "aɪˈdɪəl",
+     "tag": "六级高频",
+     "main": "理想的",
+     "syn": "perfect"
+    },
+    {
+     "word": "negotiator",
+     "ipa": "nɪˈɡəʊʃieɪtə",
+     "tag": "",
+     "main": "谈判代表",
+     "syn": "talks delegate"
+    },
+    {
+     "word": "reject",
+     "ipa": "rɪˈdʒekt",
+     "tag": "六级高频",
+     "main": "拒绝；反对",
+     "syn": "refuse"
+    },
+    {
+     "word": "shortage",
+     "ipa": "ˈʃɔːtɪdʒ",
+     "tag": "六级高频",
+     "main": "短缺；不足",
+     "syn": "lack"
+    },
+    {
+     "word": "venue",
+     "ipa": "ˈvenjuː",
+     "tag": "六级高频",
+     "main": "会场；场地",
+     "syn": "site"
+    },
+    {
+     "word": "delivery",
+     "ipa": "dɪˈlɪvəri",
+     "tag": "六级高频",
+     "main": "落实；交付",
+     "syn": "implementation"
+    },
+    {
+     "word": "exposed",
+     "ipa": "ɪkˈspəʊzd",
+     "tag": "",
+     "main": "暴露在外的；易受影响的",
+     "syn": "vulnerable"
+    },
+    {
+     "word": "extreme",
+     "ipa": "ɪkˈstriːm",
+     "tag": "六级高频",
+     "main": "极端的",
+     "syn": "severe"
+    },
+    {
+     "word": "limit",
+     "ipa": "ˈlɪmɪt",
+     "tag": "六级高频",
+     "main": "限度；限制",
+     "syn": "boundary"
+    },
+    {
+     "word": "transition",
+     "ipa": "trænˈzɪʃn",
+     "tag": "六级高频",
+     "main": "转型；过渡",
+     "syn": "change"
+    },
+    {
+     "word": "fitting",
+     "ipa": "ˈfɪtɪŋ",
+     "tag": "",
+     "main": "恰当的；合适的",
+     "syn": "appropriate"
+    }
+   ]
+  },
+  {
+   "topic": "心理健康",
+   "title": "School Loneliness Is Rising Around the World",
+   "source": "Psychological Medicine",
+   "sdate": "2026-11-06",
+   "wc": 389,
+   "en": [
+    "Teenagers are feeling lonelier at school than they used to, and the trend is found in almost every country studied. A global study published in Psychological Medicine on 6 November analysed data from more than two million 15-year-olds in 87 countries, collected through the OECD's PISA surveys between 2000 and 2022. It is one of the largest studies of adolescent loneliness ever carried out.",
+    "The researchers built a school loneliness score from six statements, such as feeling like an outsider or left out of things. The average score rose steadily, from 10.8 in 2000 to 12.1 in 2022. The rise was not limited to one region or one group of countries; it appeared across the rich and the poor world alike, and it continued through the years before and after the pandemic.",
+    "The increase was sharpest for girls and for teenagers from poorer families in wealthy countries. In those countries, the gap between rich and poor pupils widened over time. The authors say this points to a double burden: being a girl, or being poor, already carried a higher risk of loneliness, and the disadvantage has grown rather than shrunk.",
+    "A second study, published on 1 December in Child and Adolescent Mental Health, helps explain what happens inside a school. Researchers in England studied more than 5,000 adolescents aged 11, 13 and 15. Among pupils who felt they did not belong, had little support from classmates and faced high pressure over schoolwork, 77.4 percent said they felt lonely most of the time or always.",
+    "Loneliness in adolescence is not a passing mood. The global study notes that lonely teenagers are more likely to smoke, drink, use other drugs and attempt suicide, and that the physical and mental health problems linked to loneliness can last into adulthood. Schools, the authors argue, are therefore not just places to learn; they are places where belonging is built or lost.",
+    "Both studies have limits. They rely on what teenagers report about themselves, and they cannot prove that school life causes loneliness — it may also work the other way round. The global study also has only one survey after the start of the pandemic. Even so, the authors call for targeted help: less crushing schoolwork pressure, stronger support from classmates, and attention to the girls and poorer pupils who are falling furthest behind."
+   ],
+   "trans": [
+    "与过去相比，青少年在学校里感到更加孤独，而且这一趋势几乎出现在所有被研究的国家。11 月 6日发表在《心理医学》上的一项全球研究，分析了 87 个国家 200 多万名 15岁青少年的数据，这些数据来自经济合作与发展组织 2000 年至 2022 年的 PISA调查。这是迄今为止规模最大的青少年孤独研究之一。",
+    "研究人员根据六项陈述（如感觉自己像个局外人、被排除在外）建立了一个校园孤独评分。平均分稳步上升，从 2000年的 10.8 分升至 2022 年的 12.1分。这一上升并不局限于某个地区或某类国家，富国和穷国都出现了，而且在疫情前后持续存在。",
+    "上升幅度最大的是女生，以及富裕国家中来自较贫困家庭的青少年。在这些国家，富裕学生与贫困学生之间的差距随时间不断拉大。作者表示，这指向一种双重负担：身为女生或家境贫困，本来就意味着更高的孤独风险，而这种不利处境不是缩小了，而是扩大了。",
+    "12 月 1 日发表在《儿童与青少年心理健康》上的第二项研究，有助于解释学校内部发生了什么。英格兰的研究人员调查了5000 多名 11 岁、13 岁和 15岁的青少年。在那些觉得自己没有归属感、很少得到同学支持、又面临沉重学业压力的学生中，77.4%表示自己大部分时间或总是感到孤独。",
+    "青少年时期的孤独不是一时的情绪。全球研究指出，孤独的青少年更可能吸烟、饮酒、使用其他药物并尝试自杀，而且与孤独相关的身心健康问题可能持续到成年。因此作者认为，学校不仅仅是学习的地方，也是归属感建立或丧失的地方。",
+    "两项研究都有局限。它们依赖青少年自己的报告，无法证明是学校生活导致了孤独——也可能是反过来。全球研究在疫情开始后也只有一次调查。即便如此，作者呼吁采取有针对性的帮助：减轻压得人喘不过气的学业压力、加强同学之间的支持，并关注那些落得最远的女生和贫困学生。"
+   ],
+   "vocab": [
+    {
+     "word": "lonely",
+     "ipa": "ˈləʊnli",
+     "tag": "六级高频",
+     "main": "孤独的；寂寞的",
+     "syn": "isolated"
+    },
+    {
+     "word": "trend",
+     "ipa": "trend",
+     "tag": "六级高频",
+     "main": "趋势；倾向",
+     "syn": "tendency"
+    },
+    {
+     "word": "analyse",
+     "ipa": "ˈænəlaɪz",
+     "tag": "六级高频",
+     "main": "分析",
+     "syn": "examine"
+    },
+    {
+     "word": "adolescent",
+     "ipa": "ˌædəˈlesnt",
+     "tag": "六级高频",
+     "main": "青少年",
+     "syn": "teenager"
+    },
+    {
+     "word": "outsider",
+     "ipa": "aʊtˈsaɪdə",
+     "tag": "",
+     "main": "局外人；外人",
+     "syn": "stranger"
+    },
+    {
+     "word": "steadily",
+     "ipa": "ˈstedɪli",
+     "tag": "六级高频",
+     "main": "稳步地；持续地",
+     "syn": "gradually"
+    },
+    {
+     "word": "sharp",
+     "ipa": "ʃɑːp",
+     "tag": "六级高频",
+     "main": "急剧的；锋利的",
+     "syn": "steep"
+    },
+    {
+     "word": "gap",
+     "ipa": "ɡæp",
+     "tag": "六级高频",
+     "main": "差距；缺口",
+     "syn": "divide"
+    },
+    {
+     "word": "burden",
+     "ipa": "ˈbɜːdn",
+     "tag": "六级高频",
+     "main": "负担；重担",
+     "syn": "load"
+    },
+    {
+     "word": "disadvantage",
+     "ipa": "ˌdɪsədˈvɑːntɪdʒ",
+     "tag": "六级高频",
+     "main": "不利；劣势",
+     "syn": "drawback"
+    },
+    {
+     "word": "belong",
+     "ipa": "bɪˈlɒŋ",
+     "tag": "六级高频",
+     "main": "属于；有归属感",
+     "syn": "fit in"
+    },
+    {
+     "word": "support",
+     "ipa": "səˈpɔːt",
+     "tag": "六级高频",
+     "main": "支持；帮助",
+     "syn": "backing"
+    },
+    {
+     "word": "pressure",
+     "ipa": "ˈpreʃə",
+     "tag": "六级高频",
+     "main": "压力；压迫",
+     "syn": "stress"
+    },
+    {
+     "word": "passing",
+     "ipa": "ˈpɑːsɪŋ",
+     "tag": "熟词僻义",
+     "main": "短暂的；一时的；经过的",
+     "syn": "brief"
+    },
+    {
+     "word": "attempt",
+     "ipa": "əˈtempt",
+     "tag": "六级高频",
+     "main": "尝试；企图",
+     "syn": "try"
+    },
+    {
+     "word": "targeted",
+     "ipa": "ˈtɑːɡɪtɪd",
+     "tag": "",
+     "main": "有针对性的",
+     "syn": "focused"
+    },
+    {
+     "word": "crushing",
+     "ipa": "ˈkrʌʃɪŋ",
+     "tag": "",
+     "main": "压得人喘不过气的",
+     "syn": "overwhelming"
+    },
+    {
+     "word": "rely",
+     "ipa": "rɪˈlaɪ",
+     "tag": "六级高频",
+     "main": "依赖；依靠",
+     "syn": "depend"
+    },
+    {
+     "word": "prove",
+     "ipa": "pruːv",
+     "tag": "六级高频",
+     "main": "证明；证实",
+     "syn": "show"
+    },
+    {
+     "word": "survey",
+     "ipa": "ˈsɜːveɪ",
+     "tag": "六级高频",
+     "main": "调查；勘测",
+     "syn": "poll"
+    },
+    {
+     "word": "widen",
+     "ipa": "ˈwaɪdn",
+     "tag": "六级高频",
+     "main": "扩大；加宽",
+     "syn": "broaden"
+    },
+    {
+     "word": "statement",
+     "ipa": "ˈsteɪtmənt",
+     "tag": "六级高频",
+     "main": "陈述；声明",
+     "syn": "remark"
+    }
+   ]
+  },
+  {
+   "topic": "经济",
+   "title": "The Fed Is Expected to Raise Rates Again on 9 December",
+   "source": "Reuters",
+   "sdate": "2026-12-02",
+   "wc": 379,
+   "en": [
+    "The United States Federal Reserve meets on 8 and 9 December, and almost everyone expects it to raise interest rates. In a Reuters poll carried out between 30 November and 2 December, all 93 economists surveyed predicted a quarter-point rise, taking the federal funds rate to a range of 4.00 to 4.25 percent. The decision will be announced at 2 p.m. Eastern time on Wednesday 9 December, followed by a news conference from Chair Kevin Warsh.",
+    "It would be the Fed's second increase of 2026, after a quarter-point rise in September — the first hike in three years. The central bank then held rates steady at its October meeting, keeping the range at 3.75 to 4.00 percent in a 10 to 2 vote, with two officials dissenting in favour of another rise.",
+    "The reason for tightening is inflation. The Fed's preferred measure, the personal consumption expenditures price index, rose 3.8 percent in October from a year earlier — a three-year high and nearly twice the central bank's 2 percent target. The latest jobs report added to the picture: employers cut 6,000 jobs in November, while unemployment fell to 4.0 percent because fewer people were looking for work.",
+    "Officials disagree about how fast to move. Governor Christopher Waller said in a television interview on 18 November that a half-point rise in December is probably necessary, and that the Fed may need to shock people. Others, including New York Fed President John Williams, favour a more gradual pace. No economist in the Reuters poll predicted a half-point move, though nearly half expected Waller to dissent in favour of one.",
+    "What happens after December is less certain. Nearly 60 percent of the economists polled — 52 of 93 — expect another increase after December, most likely by the end of March. A month ago, a similar share expected December to be the last hike. Markets are now pricing in possible rises in December, January and March.",
+    "For households and businesses, higher rates mean dearer borrowing: mortgages, car loans and credit cards all become more expensive. The December meeting also brings new economic projections, the first since September, when 16 of 18 officials expected another hike before the end of 2026. The question now is whether their outlook for 2027 moves higher still."
+   ],
+   "trans": [
+    "美国联邦储备委员会将于 12 月 8 日至 9 日开会，几乎所有人都预计它会加息。在 11 月 30 日至 12 月 2日进行的路透社调查中，受访的 93 位经济学家全部预测加息 25 个基点，联邦基金利率将升至 4.00% 至 4.25%的区间。决定将于 12 月 9 日星期三美国东部时间下午 2 点公布，随后由主席凯文·沃什举行新闻发布会。",
+    "这将是美联储 2026 年的第二次加息，此前 9 月加息 25 个基点——那是三年来首次加息。美联储随后在 10月会议上按兵不动，以 10 比 2 的投票结果将利率维持在 3.75% 至 4.00%的区间，其中两位官员持不同意见、主张再次加息。",
+    "收紧的原因是通胀。美联储最看重的指标——个人消费支出价格指数——10 月同比上涨3.8%，为三年来的最高水平，接近美联储 2% 目标的两倍。最新的就业报告也印证了这一局面：雇主 11 月裁减了 6000个岗位，而失业率降至 4.0%，原因是找工作的人变少了。",
+    "官员们对加息速度存在分歧。理事克里斯托弗·沃勒 11 月 18 日在电视采访中表示，12 月加息 50 个基点“很可能有必要”，美联储可能需要“震动市场”。包括纽约联储主席约翰·威廉姆斯在内的其他人则主张更加渐进的步伐。路透社调查中没有经济学家预测加息 50 个基点，不过近半数预计沃勒会为此投反对票。",
+    "12 月之后会怎样则不太确定。受访经济学家中近 60%（93 人中的 52 人）预计 12 月之后还会再加息一次，最可能在明年3 月底之前。一个月前，同样比例的人预计 12 月会是最后一次加息。市场目前预计 12 月、1 月和 3 月都可能加息。",
+    "对家庭和企业来说，利率上升意味着借贷更贵：房贷、车贷和信用卡都会变得更昂贵。12月会议还将公布新的经济预测，这是自 9 月以来的首次；9 月时 18 位官员中有 16 位预计 2026年底前还会再加息一次。现在的问题是，他们对 2027 年的展望是否会进一步上调。"
+   ],
+   "vocab": [
+    {
+     "word": "raise",
+     "ipa": "reɪz",
+     "tag": "六级高频",
+     "main": "提高；加息；筹集",
+     "syn": "lift"
+    },
+    {
+     "word": "benchmark",
+     "ipa": "ˈbentʃmɑːk",
+     "tag": "",
+     "main": "基准；标准",
+     "syn": "standard"
+    },
+    {
+     "word": "poll",
+     "ipa": "pəʊl",
+     "tag": "六级高频",
+     "main": "民意调查；投票",
+     "syn": "survey"
+    },
+    {
+     "word": "predict",
+     "ipa": "prɪˈdɪkt",
+     "tag": "六级高频",
+     "main": "预测；预言",
+     "syn": "forecast"
+    },
+    {
+     "word": "announce",
+     "ipa": "əˈnaʊns",
+     "tag": "六级高频",
+     "main": "宣布；公布",
+     "syn": "declare"
+    },
+    {
+     "word": "steady",
+     "ipa": "ˈstedi",
+     "tag": "六级高频",
+     "main": "稳定的；平稳的",
+     "syn": "stable"
+    },
+    {
+     "word": "dissent",
+     "ipa": "dɪˈsent",
+     "tag": "",
+     "main": "持不同意见；反对",
+     "syn": "disagree"
+    },
+    {
+     "word": "inflation",
+     "ipa": "ɪnˈfleɪʃn",
+     "tag": "六级高频",
+     "main": "通货膨胀",
+     "syn": "rising prices"
+    },
+    {
+     "word": "measure",
+     "ipa": "ˈmeʒə",
+     "tag": "六级高频",
+     "main": "指标；措施；测量",
+     "syn": "indicator"
+    },
+    {
+     "word": "preferred",
+     "ipa": "prɪˈfɜːd",
+     "tag": "六级高频",
+     "main": "首选的；更看重的",
+     "syn": "favoured"
+    },
+    {
+     "word": "target",
+     "ipa": "ˈtɑːɡɪt",
+     "tag": "六级高频",
+     "main": "目标",
+     "syn": "goal"
+    },
+    {
+     "word": "gradual",
+     "ipa": "ˈɡrædʒuəl",
+     "tag": "六级高频",
+     "main": "渐进的；缓慢的",
+     "syn": "slow"
+    },
+    {
+     "word": "shock",
+     "ipa": "ʃɒk",
+     "tag": "六级高频",
+     "main": "震动；冲击；休克",
+     "syn": "jolt"
+    },
+    {
+     "word": "pricing",
+     "ipa": "ˈpraɪsɪŋ",
+     "tag": "",
+     "main": "定价；计入预期",
+     "syn": "valuing"
+    },
+    {
+     "word": "projection",
+     "ipa": "prəˈdʒekʃn",
+     "tag": "六级高频",
+     "main": "预测；推算",
+     "syn": "forecast"
+    },
+    {
+     "word": "borrow",
+     "ipa": "ˈbɒrəʊ",
+     "tag": "六级高频",
+     "main": "借入；借贷",
+     "syn": "take a loan"
+    },
+    {
+     "word": "mortgage",
+     "ipa": "ˈmɔːɡɪdʒ",
+     "tag": "",
+     "main": "抵押贷款；房贷",
+     "syn": "home loan"
+    },
+    {
+     "word": "outlook",
+     "ipa": "ˈaʊtlʊk",
+     "tag": "六级高频",
+     "main": "展望；前景",
+     "syn": "prospect"
+    },
+    {
+     "word": "resilient",
+     "ipa": "rɪˈzɪliənt",
+     "tag": "",
+     "main": "有韧性的；能恢复的",
+     "syn": "tough"
+    },
+    {
+     "word": "favour",
+     "ipa": "ˈfeɪvə",
+     "tag": "六级高频",
+     "main": "赞成；偏爱",
+     "syn": "support"
+    },
+    {
+     "word": "consumer",
+     "ipa": "kənˈsjuːmə",
+     "tag": "六级高频",
+     "main": "消费者",
+     "syn": "buyer"
+    },
+    {
+     "word": "quarter-point",
+     "ipa": "ˈkwɔːtə pɔɪnt",
+     "tag": "超纲词",
+     "main": "25 个基点",
+     "syn": "0.25%"
+    }
+   ]
+  },
+  {
+   "topic": "职场",
+   "title": "FT Journalists Fight a Four-Day Office Order",
+   "source": "The Guardian",
+   "sdate": "2026-12-05",
+   "wc": 356,
+   "en": [
+    "Journalists at the Financial Times have voted to take a dispute over working from the office to Acas, the government-backed conciliation service. The row is over a plan to require editorial staff at the newspaper's London headquarters to work in the office four days a week, up from the current three. It is the first time such a step has been taken during the editorship of Roula Khalaf.",
+    "The policy would cover about 500 to 600 editorial staff at Bracken House, the FT's London base. Other staff at the headquarters, including workers in commercial, IT, events and human resources roles, would not be covered. Management wants the new pattern in place by the end of the year.",
+    "The National Union of Journalists, which represents the staff, says management has failed to present a business case for the change. The union argues that no evidence has been shown that working from home harms productivity or morale. It says the current three-day office model has been essential for recruitment and retention, particularly for staff with caring responsibilities, and that forcing them back for a fourth day would push some experienced journalists to look for work elsewhere.",
+    "If the Acas talks do not produce an agreement, the union may hold a ballot on strike action. That would be a rare step: the Financial Times has not seen a strike since 1982. The vote to involve Acas is the final step in the company's own dispute process, and union members backed it overwhelmingly.",
+    "The dispute is striking because the FT is doing well financially. The group reported 2025 revenue of £566 million, up 5 percent, and operating profit of £51.8 million, up 23 percent. For the union, those figures undercut the argument that the current way of working is failing.",
+    "The FT is not alone. Across media and technology, employers are pressing staff to spend more days in the office, while many workers say flexibility is now a central part of the job. The Acas talks will test whether a strong financial record and a demand for flexibility can outweigh a management push for more time together in one building."
+   ],
+   "trans": [
+    "《金融时报》的记者们投票决定，将一场关于到办公室上班的争议提交给政府支持的调解机构 Acas。争议源于一项计划：要求该报伦敦总部的编辑人员每周到办公室上班四天，高于目前的三天。这是在鲁拉·哈拉夫担任总编辑期间，首次采取这样的步骤。",
+    "这项政策将覆盖位于伦敦总部布拉肯大厦的约 500 至 600 名编辑人员。总部其他部门的员工，包括商业、技术、活动和人力资源岗位的员工，则不在覆盖范围内。管理层希望在年底前落实新的工作模式。",
+    "代表员工的全国记者工会表示，管理层未能为这一变化提供商业上的理由。工会认为，没有证据表明居家办公损害了生产力或士气。工会说，目前每周三天到办公室的模式对招聘和留人至关重要，尤其对承担照顾责任的员工而言。",
+    "如果 Acas 的谈判未能达成协议，工会可能就罢工行动举行投票。那将是罕见的一步：《金融时报》自 1982年以来从未发生过罢工。提交 Acas 是公司内部争议程序的最后一步，工会成员以压倒性多数支持了这一决定。",
+    "这场争议引人注目，因为《金融时报》的财务状况很好。该集团 2025 年收入为 5.66 亿英镑，增长 5%，营业利润为 5180万英镑，增长 23%。对工会来说，这些数字削弱了“目前的工作方式行不通”的说法。",
+    "《金融时报》并非个例。在媒体和科技行业，雇主都在要求员工更多天到办公室上班，而许多员工则表示，灵活性如今已成为这份工作的核心部分。Acas的谈判将检验：强劲的财务业绩和对灵活性的需求，能否胜过管理层要求大家更多时间聚在同一栋楼里的推动。"
+   ],
+   "vocab": [
+    {
+     "word": "dispute",
+     "ipa": "dɪˈspjuːt",
+     "tag": "六级高频",
+     "main": "争议；纠纷",
+     "syn": "row"
+    },
+    {
+     "word": "conciliation",
+     "ipa": "kənˌsɪliˈeɪʃn",
+     "tag": "",
+     "main": "调解；和解",
+     "syn": "mediation"
+    },
+    {
+     "word": "require",
+     "ipa": "rɪˈkwaɪə",
+     "tag": "六级高频",
+     "main": "要求；需要",
+     "syn": "demand"
+    },
+    {
+     "word": "editorial",
+     "ipa": "ˌedɪˈtɔːriəl",
+     "tag": "",
+     "main": "编辑的；社论的",
+     "syn": "newsroom"
+    },
+    {
+     "word": "headquarters",
+     "ipa": "ˌhedˈkwɔːtəz",
+     "tag": "六级高频",
+     "main": "总部",
+     "syn": "main office"
+    },
+    {
+     "word": "cover",
+     "ipa": "ˈkʌvə",
+     "tag": "六级高频",
+     "main": "覆盖；涉及",
+     "syn": "include"
+    },
+    {
+     "word": "present",
+     "ipa": "prɪˈzent",
+     "tag": "六级高频",
+     "main": "提出；呈现；出席的",
+     "syn": "put forward"
+    },
+    {
+     "word": "evidence",
+     "ipa": "ˈevɪdəns",
+     "tag": "六级高频",
+     "main": "证据；迹象",
+     "syn": "proof"
+    },
+    {
+     "word": "morale",
+     "ipa": "məˈrɑːl",
+     "tag": "",
+     "main": "士气；精神面貌",
+     "syn": "spirit"
+    },
+    {
+     "word": "recruitment",
+     "ipa": "rɪˈkruːtmənt",
+     "tag": "六级高频",
+     "main": "招聘；招募",
+     "syn": "hiring"
+    },
+    {
+     "word": "retention",
+     "ipa": "rɪˈtenʃn",
+     "tag": "",
+     "main": "留任；保留",
+     "syn": "keeping staff"
+    },
+    {
+     "word": "caring",
+     "ipa": "ˈkeərɪŋ",
+     "tag": "",
+     "main": "照顾的；照料的",
+     "syn": "looking after"
+    },
+    {
+     "word": "ballot",
+     "ipa": "ˈbælət",
+     "tag": "六级高频",
+     "main": "投票；表决",
+     "syn": "vote"
+    },
+    {
+     "word": "strike",
+     "ipa": "straɪk",
+     "tag": "六级高频",
+     "main": "罢工；打击",
+     "syn": "walkout"
+    },
+    {
+     "word": "overwhelmingly",
+     "ipa": "ˌəʊvəˈwelmɪŋli",
+     "tag": "",
+     "main": "压倒性地",
+     "syn": "by a large majority"
+    },
+    {
+     "word": "revenue",
+     "ipa": "ˈrevənjuː",
+     "tag": "六级高频",
+     "main": "收入；营业额",
+     "syn": "income"
+    },
+    {
+     "word": "operating",
+     "ipa": "ˈɒpəreɪtɪŋ",
+     "tag": "",
+     "main": "营业的；经营的",
+     "syn": "business"
+    },
+    {
+     "word": "undercut",
+     "ipa": "ˌʌndəˈkʌt",
+     "tag": "",
+     "main": "削弱；损害",
+     "syn": "weaken"
+    },
+    {
+     "word": "flexibility",
+     "ipa": "ˌfleksəˈbɪləti",
+     "tag": "六级高频",
+     "main": "灵活性",
+     "syn": "adaptability"
+    },
+    {
+     "word": "press",
+     "ipa": "pres",
+     "tag": "六级高频",
+     "main": "催促；施压；新闻界",
+     "syn": "push"
+    },
+    {
+     "word": "outweigh",
+     "ipa": "aʊtˈweɪ",
+     "tag": "",
+     "main": "胜过；超过",
+     "syn": "exceed"
+    },
+    {
+     "word": "essential",
+     "ipa": "ɪˈsenʃl",
+     "tag": "六级高频",
+     "main": "必不可少的；本质的",
+     "syn": "vital"
+    }
+   ]
+  },
+  {
+   "topic": "教育",
+   "title": "AI in Schools: A Plan to Prosper, Prepare and Protect",
+   "source": "Brookings Institution",
+   "sdate": "2026-01-15",
+   "wc": 1013,
+   "en": [
+    "In January 2026, the Brookings Institution published a year-long study with an uncomfortable conclusion: given the way generative artificial intelligence is currently being used, the risks to students outweigh the benefits. The report, called A New Direction for Students in an AI World: Prosper, Prepare, Protect, was written by the Center for Universal Education after interviews, focus groups and consultations with 505 students, teachers, education leaders and technologists in 50 countries, together with a review of more than 400 studies and a Delphi panel of experts.",
+    "The authors did not start by asking what AI can do. They started with a premortem: imagine that, ten years from now, AI has clearly damaged children's learning and development, and work backwards to find what went wrong. That exercise forced the team to look past the excitement about new tools and ask a harder question — what happens to a child's mind when a machine is always ready to answer, write and decide for them?",
+    "Their answer is that AI is neither a miracle nor a disaster in itself. It enriches learning when it expands what students, teachers and content can do together: a tutor that adapts to one pupil's gaps, a teacher freed from marking to spend more time talking with pupils, a shy student who practises speaking with a patient machine before speaking in class. In those cases, the technology deepens the human relationships at the heart of education.",
+    "The danger appears when AI replaces those relationships instead of strengthening them. When pupils hand their homework, their essays and even their thinking to a chatbot, they may produce better-looking work while learning less — a pattern other studies in 2026 have also found. Overreliance can weaken memory, attention and the willingness to struggle with a hard problem, the very struggle through which understanding grows.",
+    "The report looks beyond the classroom as well. Children are now growing up with AI friends and companions, and the authors warn that these relationships shape how young people learn to trust, to argue and to handle disagreement. A machine that always agrees, never gets tired and never says no is a poor model for friendship. Schools and families, the report says, need to talk openly about what AI companions are — and what they are not.",
+    "That is why the report's framework has three parts. Prosper means using AI to expand opportunity: better tutoring for pupils who have fallen behind, richer material for curious minds, and tools that help teachers reach every child. Prepare means teaching students to work with AI wisely: how to check its answers, how to spot its mistakes, and how to know when to think for themselves. Protect means setting limits: guarding children's data, keeping AI out of decisions it should not make, and making sure no child is left behind because their school cannot afford the tools.",
+    "The framework is aimed at everyone, not only at schools. Companies that build AI for children should design it with learning in mind, not only with engagement. Policymakers should set clear rules on data and on age-appropriate use, rather than leaving each school to negotiate alone with a large technology firm. Parents need honest information about what their children are using, and a real say in whether it enters the classroom.",
+    "The report is honest about what it does not know. Generative AI is still new, and much of the evidence is early and incomplete. The authors stress that their findings are based on people's experiences and on studies that are still emerging, and that the effects of AI will differ from place to place. What they",
+    "are sure of is the direction of travel: AI will not wait for schools to be ready, so schools must decide, deliberately, how they want to use it.",
+    "For a student preparing for an exam, the message is practical. AI can be a useful study partner — for testing yourself, for explaining a difficult idea in simpler words, for checking a translation — but it becomes a trap when it does the work that only you can do. The learning happens in the attempt, not in the answer.",
+    "The report also gives a picture of the better path in practice. A pupil who is stuck on a maths problem can ask an AI tutor to explain the idea step by step, in words the pupil understands, and then try a similar problem alone. A teacher can use AI to draft practice questions, and spend the time saved reading pupils' essays closely instead. In each case, the machine does the routine work, and the human work — judging, encouraging, discussing — stays with people.",
+    "AI 报告还描绘了更好路径在实践中的样子。一名被数学题难住的学生，可以请人工智能辅导老师用学生能听 懂的语言一步步解释这个概念，然后独自尝试一道类似的题目。教师可以用人工智能起草练习题，把省下来 的时间用来认真批阅学生的作文。在每一种情况下，机器做的是常规工作，而人的工作——判断、鼓励、讨 论——仍然留给人。",
+    "The second warning in the report concerns fairness. Schools with more money will buy better tools, train their teachers and protect their pupils' data; schools with less may get cheaper tools that collect more data and offer less protection. If that gap is left to grow, AI could widen the very inequalities that education is meant to narrow. Public investment and common standards, the authors argue, are the only way to keep the benefits shared.",
+    "报告中的第二个警告涉及公平。资金较多的学校会购买更好的工具、培训教师并保护学生数据；而资金较少 的学校可能只能得到更便宜的工具——这些工具收集更多数据、提供的保护却更少。如果任由这一差距扩大 ，人工智能可能加剧教育本应缩小的种种不平等。作者认为，公共投入和统一标准是让益处得以共享的唯一 途径。",
+    "Teachers, the report says, are at the centre of all of this. No tool can replace a teacher who notices that a pupil has gone quiet, or who knows when praise will help and when a challenge is needed. For AI to help rather than harm, teachers need training, time to practise, and a voice in choosing the tools they are asked to use. Without that, the report warns, schools will buy software first and ask teachers afterwards — the wrong order.",
+    "报告说，教师处于这一切的中心。没有任何工具能取代一位注意到学生突然沉默、或知道何时表扬有帮助、 何时需要挑战的教师。要让人工智能起到帮助而不是伤害作用，教师需要培训、练习的时间，以及在选择被 要求使用的工具时有发言权。报告警告说，如果没有这些，学校会先购买软件、事后再问教师——这是错误 的顺序。",
+    "The report ends where it began: with a choice. Schools can let AI drift into classrooms, tool by tool, and hope for the best. Or they can choose a direction — to prosper, to prepare and to protect — and bend the technology towards learning rather than away from it. The authors' warning is that the second path takes deliberate effort, and the time to start is now, before the habits of a generation are set."
+   ],
+   "trans": [
+    "2026 年 1 月，布鲁金斯学会发布了一项为期一年的研究，得出了一个令人不安的结论：就生成式人工智能目前的使用方式而言，它给学生带来的风险超过了益处。这份题为《人工智能世界中学生的新方向：繁荣、准备、保护》的报告，由普及教育中心撰写，基于对 50 个国家的 505 名学生、教师、教育领导者和技术人员的访谈、焦点小组和咨询，并结合了 400多项研究的综述和专家德尔菲小组的意见。",
+    "作者并不是先问人工智能能做什么，而是先做了一次“事前验尸”：设想十年后，人工智能已经明显损害了儿童的学习和发展，然后倒推找出哪里出了问题。这一做法迫使团队越过对新工具的兴奋，提出一个更难的问题——当一台机器随时准备替孩子回答、写作和做决定时，孩子的心智会发生什么？",
+    "他们的答案是，人工智能本身既不是奇迹，也不是灾难。当它拓展了学生、教师和教学内容共同能做的事情时，它能丰富学习：一位能针对某个学生薄弱环节调整的辅导老师、一位从批改作业中解放出来、有更多时间与学生交谈的教师、一个先与耐心的机器练习口语、再在课堂上开口的害羞学生。在这些情况下，技术深化了处于教育核心的人际关系。",
+    "危险出现在人工智能取代这些关系、而不是加强它们的时候。当学生把作业、作文甚至思考都交给聊天机器人时，他们可能交出看起来更好的作业，却学得更少——2026 年的其他研究也发现了这种模式。过度依赖会削弱记忆力、注意力和攻克难题的意愿，而恰恰是在攻克难题的挣扎中，理解才得以生长。",
+    "报告的视野也超出了课堂。孩子们如今在与人工智能朋友和伙伴一起长大，作者警告说，这些关系会塑造年轻人学习信任、争论和处理分歧的方式。一台永远赞同、从不疲倦、从不说“不”的机器，是友谊的糟糕榜样。报告说，学校和家庭需要坦诚地谈论人工智能伙伴是什么——以及它们不是什么。",
+    "正因如此，报告的框架包含三个部分。“繁荣”意味着用人工智能扩大机会：为掉队的学生提供更好的辅导，为好奇的心灵提供更丰富的材料，为教师提供帮助他们关注每个孩子的工具。“准备”意味着教会学生明智地使用人工智能：如何核查它的答案、如何发现它的错误、如何知道什么时候该自己思考。“保护”意味着设定界限：保护儿童数据、不让人工智能插手它不该做的决定、确保没有孩子因为学校买不起这些工具而掉队。",
+    "这一框架面向所有人，而不仅仅是学校。为儿童开发人工智能的公司，应该以学习为念来设计产品，而不仅仅以吸引用户为念。政策制定者应该就数据和适龄使用制定明确规则，而不是让每所学校独自与大型科技公司谈判。家长需要关于孩子正在使用什么的真实信息，并在它是否进入课堂的问题上有真正的发言权。",
+    "报告也坦诚地说明了它不知道的东西。生成式人工智能仍然很新，许多证据还处于早期、并不完整。作者强调，他们的发现基于人们的经验和仍在不断出现的研究，而且人工智能的影响会因地而异。他们确定的是发展方向：人工智能不会等学校准备好才到来，因此学校必须有意识地决定希望如何使用它。",
+    "对于正在备考的学生来说，这个信息很实际。人工智能可以成为有用的学习伙伴——用来自我测试、用更简单的语言解释一个难懂的概念、检查一篇翻译——但当它替你做了只有你自己能做的工作时，它就成了一个陷阱。学习发生在尝试之中，而不是发生在答案里。",
+    "报告在它开始的地方结束：一个选择。学校可以让人工智能一件工具一件工具地漂进课堂，然后听天由命。或者，它们可以选择一个方向——繁荣、准备、保护——并把技术引向学习，而不是引离学习。作者的警告是，第二条路需要有意识的努力，而开始的时间就是现在，在一代人的习惯定型之前。"
+   ],
+   "vocab": [
+    {
+     "word": "uncomfortable",
+     "ipa": "ʌnˈkʌmftəbl",
+     "tag": "六级高频",
+     "main": "令人不安的；不舒服的",
+     "syn": "disturbing"
+    },
+    {
+     "word": "outweigh",
+     "ipa": "aʊtˈweɪ",
+     "tag": "",
+     "main": "超过；胜过",
+     "syn": "exceed"
+    },
+    {
+     "word": "consultation",
+     "ipa": "ˌkɒnsʌlˈteɪʃn",
+     "tag": "六级高频",
+     "main": "咨询；磋商；会诊",
+     "syn": "discussion"
+    },
+    {
+     "word": "imagine",
+     "ipa": "ɪˈmædʒɪn",
+     "tag": "六级高频",
+     "main": "设想；想象",
+     "syn": "picture"
+    },
+    {
+     "word": "miracle",
+     "ipa": "ˈmɪrəkl",
+     "tag": "六级高频",
+     "main": "奇迹",
+     "syn": "wonder"
+    },
+    {
+     "word": "disaster",
+     "ipa": "dɪˈzɑːstə",
+     "tag": "六级高频",
+     "main": "灾难；灾祸",
+     "syn": "catastrophe"
+    },
+    {
+     "word": "expand",
+     "ipa": "ɪkˈspænd",
+     "tag": "六级高频",
+     "main": "扩大；拓展",
+     "syn": "broaden"
+    },
+    {
+     "word": "adapt",
+     "ipa": "əˈdæpt",
+     "tag": "六级高频",
+     "main": "适应；调整",
+     "syn": "adjust"
+    },
+    {
+     "word": "shy",
+     "ipa": "ʃaɪ",
+     "tag": "六级高频",
+     "main": "害羞的；胆怯的",
+     "syn": "timid"
+    },
+    {
+     "word": "replace",
+     "ipa": "rɪˈpleɪs",
+     "tag": "六级高频",
+     "main": "取代；代替",
+     "syn": "take the place of"
+    },
+    {
+     "word": "overreliance",
+     "ipa": "ˌəʊvərɪˈlaɪəns",
+     "tag": "",
+     "main": "过度依赖",
+     "syn": "too much dependence"
+    },
+    {
+     "word": "willingness",
+     "ipa": "ˈwɪlɪŋnəs",
+     "tag": "",
+     "main": "意愿；愿意",
+     "syn": "readiness"
+    },
+    {
+     "word": "struggle",
+     "ipa": "ˈstrʌɡl",
+     "tag": "六级高频",
+     "main": "挣扎；努力；斗争",
+     "syn": "fight"
+    },
+    {
+     "word": "companion",
+     "ipa": "kəmˈpæniən",
+     "tag": "六级高频",
+     "main": "伙伴；同伴",
+     "syn": "friend"
+    },
+    {
+     "word": "disagreement",
+     "ipa": "ˌdɪsəˈɡriːmənt",
+     "tag": "六级高频",
+     "main": "分歧；争论",
+     "syn": "dispute"
+    },
+    {
+     "word": "framework",
+     "ipa": "ˈfreɪmwɜːk",
+     "tag": "六级高频",
+     "main": "框架；结构",
+     "syn": "structure"
+    },
+    {
+     "word": "opportunity",
+     "ipa": "ˌɒpəˈtjuːnəti",
+     "tag": "六级高频",
+     "main": "机会；机遇",
+     "syn": "chance"
+    },
+    {
+     "word": "guard",
+     "ipa": "ɡɑːd",
+     "tag": "六级高频",
+     "main": "保护；守卫",
+     "syn": "protect"
+    },
+    {
+     "word": "deliberately",
+     "ipa": "dɪˈlɪbərətli",
+     "tag": "六级高频",
+     "main": "有意识地；故意地",
+     "syn": "on purpose"
+    },
+    {
+     "word": "emerging",
+     "ipa": "ɪˈmɜːdʒɪŋ",
+     "tag": "六级高频",
+     "main": "新兴的；出现的",
+     "syn": "developing"
+    },
+    {
+     "word": "trap",
+     "ipa": "træp",
+     "tag": "六级高频",
+     "main": "陷阱；圈套",
+     "syn": "snare"
+    },
+    {
+     "word": "premortem",
+     "ipa": "priːˈmɔːtəm",
+     "tag": "超纲词",
+     "main": "事前验尸；预先复盘",
+     "syn": "pre-mortem"
+    }
+   ]
+  }
+ ]
+}
