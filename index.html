@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>六级阅读精练 · CET-6 真题同源外刊精读</title>
+<meta name="description" content="六级阅读精练：CET-6 真题同源外刊精读，每天 6 篇，附词汇表与全文译文，A4 打印版 PDF。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">✦ CET-6 · 真题同源外刊精读 ✦</div>
+    <h1>六级阅读精练</h1>
+    <p class="subtitle">每天 6 篇 · 词汇表 + 全文译文 · A4 打印版</p>
+  </div>
+</header>
+
+<main>
+  <section class="stats" id="stats" aria-label="统计">
+    <div class="stat"><span class="stat-num" id="stat-editions">–</span><span class="stat-label">期数</span></div>
+    <div class="stat"><span class="stat-num" id="stat-articles">–</span><span class="stat-label">文章总数</span></div>
+    <div class="stat"><span class="stat-num" id="stat-vocab">–</span><span class="stat-label">词汇总量</span></div>
+  </section>
+
+  <section class="controls">
+    <input type="search" id="search" placeholder="搜索文章标题或话题…" aria-label="搜索文章">
+    <div class="chips" id="chips" role="group" aria-label="话题筛选"></div>
+  </section>
+
+  <p class="hint" id="hint"></p>
+  <div id="editions"></div>
+  <p class="empty" id="empty" hidden>没有找到匹配的文章，换个关键词试试～</p>
+</main>
+
+<footer>
+  <p>每期 PDF 均为 A4 打印版，含词汇表与全文译文，点击即可查看或下载打印。</p>
+  <p>联系：<a href="mailto:myloveher@guohs0824.cc.cd">myloveher@guohs0824.cc.cd</a></p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
