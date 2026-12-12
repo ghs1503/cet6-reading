@@ -356,6 +356,20 @@ footer .credit { font-weight: 700; color: #6b6390; letter-spacing: 1px; }
 }
 .fav-btn:hover { color: #f59e0b; transform: scale(1.15); }
 .fav-btn.saved { color: #f59e0b; }
+.speak-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 30px; height: 30px; padding: 5px; margin-left: 2px;
+  border: 1.5px solid var(--lav-deep); border-radius: 999px;
+  background: var(--accent-soft); color: var(--accent);
+  cursor: pointer; font-family: inherit; vertical-align: middle; flex-shrink: 0;
+}
+.speak-btn svg { width: 18px; height: 18px; fill: currentColor; pointer-events: none; }
+.speak-btn:hover { border-color: var(--accent); background: #fff; transform: scale(1.06); }
+.speak-btn:active { transform: scale(.96); }
+.speak-btn:focus-visible { outline: 3px solid rgba(139,124,246,.35); outline-offset: 2px; }
+.vocab-top .speak-btn { margin-left: auto; }
+.vocab-top .speak-btn + .fav-btn,
+.vocab-top .speak-btn + .wb-remove { margin-left: 0; }
 .vocab-top .fav-btn { margin-left: auto; }
 .vocab-table td.fav-cell { width: 1%; white-space: nowrap; text-align: center; padding-left: 2px; padding-right: 2px; }
 #reader-checkin { margin-top: 14px; }

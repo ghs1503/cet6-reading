@@ -62,6 +62,91 @@
     window.scrollTo(0, 0);
   }
 
+  /* ---------- 单词发音（Web Speech API） ---------- */
+
+  var speechSupported = typeof window !== 'undefined' &&
+    'speechSynthesis' in window &&
+    typeof window.SpeechSynthesisUtterance === 'function';
+  var speechVoice = null;
+
+  function chooseSpeechVoice() {
+    if (!speechSupported || typeof window.speechSynthesis.getVoices !== 'function') return null;
+    var voices = window.speechSynthesis.getVoices() || [];
+    function langOf(v) { return String(v && v.lang || '').replace(/_/g, '-').toLowerCase(); }
+    function find(pred) {
+      for (var i = 0; i < voices.length; i++) if (pred(langOf(voices[i]))) return voices[i];
+      return null;
+    }
+    speechVoice =
+      find(function (lang) { return lang === 'en-gb'; }) ||
+      find(function (lang) { return lang.indexOf('en-gb') === 0; }) ||
+      find(function (lang) { return lang === 'en-us'; }) ||
+      find(function (lang) { return lang.indexOf('en-us') === 0; }) ||
+      find(function (lang) { return lang === 'en' || lang.indexOf('en-') === 0; }) ||
+      null;
+    return speechVoice;
+  }
+
+  if (speechSupported) {
+    chooseSpeechVoice();
+    if (typeof window.speechSynthesis.addEventListener === 'function') {
+      window.speechSynthesis.addEventListener('voiceschanged', chooseSpeechVoice);
+    } else {
+      window.speechSynthesis.onvoiceschanged = chooseSpeechVoice;
+    }
+  }
+
+  function cleanSpokenWord(text) {
+    var word = String(text || '').trim()
+      .replace(/^[^A-Za-z]+|[^A-Za-z]+$/g, '');
+    return /^[A-Za-z]+(?:['’-][A-Za-z]+)*$/.test(word) ? word : '';
+  }
+
+  function speakWord(text) {
+    var word = cleanSpokenWord(text);
+    if (!speechSupported || !word) return false;
+    try {
+      window.speechSynthesis.cancel();
+      var utterance = new window.SpeechSynthesisUtterance(word);
+      var voice = speechVoice || chooseSpeechVoice();
+      if (voice) {
+        utterance.voice = voice;
+        utterance.lang = voice.lang;
+      } else {
+        utterance.lang = 'en-GB';
+      }
+      utterance.rate = 0.9;
+      window.speechSynthesis.speak(utterance);
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function speakBtn(word) {
+    if (!speechSupported) return null;
+    var b = el('button', 'speak-btn');
+    b.type = 'button';
+    b.title = '发音 ' + word;
+    b.setAttribute('aria-label', '朗读单词 ' + word);
+    b.setAttribute('data-speak-word', word);
+    b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
+      '<path d="M4 9v6h4l5 4V5L8 9H4z"></path>' +
+      '<path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>' +
+      '</svg>';
+    b.addEventListener('click', function (e) {
+      e.stopPropagation();
+      speakWord(word);
+    });
+    return b;
+  }
+
+  function appendSpeakBtn(parent, word) {
+    var b = speakBtn(word);
+    if (b) parent.appendChild(b);
+    return b;
+  }
+
   /* ---------- 档案馆 ---------- */
 
   function matches(a) {
@@ -189,7 +274,7 @@
       ? ('找到 ' + found.length + ' 个词')
       : ('共 ' + vocabData.length + ' 个不重复单词' +
         (state.data.length ? ('，来自 ' + state.data.length + ' 期 ' + totalArts + ' 篇文章') : '') +
-        ' · 点 ☆ 收藏到生词本，点出处看原文');
+        ' · 点 ☆ 收藏到生词本' + (speechSupported ? '，点喇叭听发音' : '') + '，点出处看原文');
     empty.hidden = found.length > 0;
     listEl.innerHTML = '';
     found.slice(0, vocabShown).forEach(function (v) {
@@ -198,6 +283,7 @@
       top.appendChild(el('span', 'vocab-word', v.word));
       if (v.ipa) top.appendChild(el('span', 'vocab-ipa', '/' + v.ipa + '/'));
       if (v.tag) top.appendChild(el('span', 'vocab-tag ' + tagClass(v.tag), v.tag));
+      appendSpeakBtn(top, v.word);
       top.appendChild(favBtn({
         word: v.word, ipa: v.ipa || '', meaning: v.main || '', synonym: v.syn || '',
         tag: v.tag || '', sourceDate: v.from[0].date, sourceTitle: v.from[0].title
@@ -275,7 +361,8 @@
     headEl.appendChild(el('div', 'reader-date', fmtDate(reader.date) + ' · 第 ' + (reader.idx + 1) + ' 篇'));
     var h = el('h2', 'reader-title', m.title);
     headEl.appendChild(h);
-    headEl.appendChild(el('div', 'reader-src', m.topic + ' · 来源 ' + m.source + ' · ' + m.sdate + ' · 约 ' + m.wc + ' 词'));
+    headEl.appendChild(el('div', 'reader-src', m.topic + ' · 来源 ' + m.source + ' · ' + m.sdate + ' · 约 ' + m.wc + ' 词' +
+      (speechSupported ? ' · 双击英文单词可发音' : '')));
     renderCheckin();
     bodyEl.innerHTML = '<p class="empty">加载中…</p>';
     tabsEl.innerHTML = '';
@@ -306,6 +393,7 @@
           td1.appendChild(el('span', 'vocab-word', v.word));
           if (v.ipa) td1.appendChild(el('span', 'vocab-ipa', ' /' + v.ipa + '/'));
           if (v.tag) td1.appendChild(el('span', 'vocab-tag ' + tagClass(v.tag), v.tag));
+          appendSpeakBtn(td1, v.word);
           tr.appendChild(td1);
           tr.appendChild(el('td', null, v.main));
           tr.appendChild(el('td', null, v.syn || '—'));
@@ -438,6 +526,7 @@
       top.appendChild(el('span', 'vocab-word', e.word));
       if (e.ipa) top.appendChild(el('span', 'vocab-ipa', '/' + e.ipa + '/'));
       if (e.tag) top.appendChild(el('span', 'vocab-tag ' + tagClass(e.tag), e.tag));
+      appendSpeakBtn(top, e.word);
       var rm = el('button', 'wb-remove', '移除');
       rm.type = 'button';
       rm.addEventListener('click', function () { toggleFav(e); });
@@ -617,6 +706,13 @@
   updateWordbookTab();
   renderWordbook();
   document.getElementById('reader-back').addEventListener('click', function () { showView('archive'); });
+  document.getElementById('reader-body').addEventListener('dblclick', function (e) {
+    if (!speechSupported || reader.tab !== 'en') return;
+    var target = e && e.target;
+    if (!target || typeof target.closest !== 'function' || !target.closest('.en-p')) return;
+    var selection = typeof window.getSelection === 'function' ? window.getSelection() : null;
+    speakWord(selection ? selection.toString() : '');
+  });
   document.getElementById('search').addEventListener('input', function (e) {
     state.query = e.target.value;
     render();
