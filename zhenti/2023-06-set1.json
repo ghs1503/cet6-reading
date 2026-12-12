@@ -1,0 +1,274 @@
+{
+  "id": "2023-06-set1",
+  "exam": "2023-06",
+  "examLabel": "2023年6月",
+  "set": 1,
+  "setLabel": "阅读第1套 · 写作3题",
+  "writing": {
+    "items": [
+      {
+        "label": "写作题 1",
+        "prompt": "Directions: For this part, you are allowed 30 minutes to write an essay that begins with the sentence “Today there is a growing awareness that mental well-being needs to be given as much attention as physical health.” You can make comments, cite examples or use your personal experiences to develop your essay. You should write at least 150 words but no more than 200 words.",
+        "sample": "Mental well-being is regarded as a state of health where a person is able to address normal stresses in daily life. Recently, this state has been grasped as much attention as physical health.\n\nObviously, there are several factors that affect people's mental well-being. Firstly, a strong contributor to mental well-being refers to the state of a person's usual environment. Adverse environmental circumstances can lead to negative effects on psychological wellness. Living in a positive social environment, in contrast, can provide protection against mental challenges. Secondly, people's lifestyle can also impact their mental health. Smoking, a poor diet, alcohol consumption, substance use, and risky sexual behavior may result in psychological harm. Worse, such behaviors have been linked to depression.\n\nIn conclusion, because mental health is so important to general wellness, it's important that you take care of your mental health. Talking therapy, meditation and maintaining a positive outlook on life all contribute to people's mental health. With a positive mental state, all areas of life will go towards active development.",
+        "sampleUrl": null
+      },
+      {
+        "label": "写作题 2",
+        "prompt": "Directions: For this part, you are allowed 30 minutes to write an essay that begins with the sentence “When faced with differing opinions, we should try to reach agreement through friendly discussion and reasonable argument.” You can make comments, cite examples or use your personal experiences to develop your essay. You should write at least 150 words but no more than 200 words.",
+        "sample": "When faced with differing opinions, we should try to reach agreement through friendly discussion and reasonable argument. In our daily life, it is common to see college students struggling with a polite and logical way when their views differ from others'. Apparently, this issue has sparked public concerns.\n\nFriendly discussion allows individuals to share their perspectives and opinions in a respectful manner. This can lead to a better understanding of each other's viewpoints and potentially even finding common ground. In addition, reasonable argument allows individuals to present evidence and logic to support their position, which can help persuade others to see their point of view. However, it is important to note that not all disagreements can be resolved through discussion and argument alone. In some cases, compromise may be necessary to reach a resolution that satisfies all parties involved.\n\nTo sum up, friendly discussion and reasonable argument, to a large extent, are of great use. We should be open-minded and engaged in such practices.",
+        "sampleUrl": null
+      },
+      {
+        "label": "写作题 3",
+        "prompt": "Directions: For this part, you are allowed 30 minutes to write an essay that begins with the sentence “It is widely accepted that an important goal of education is to help students learn how to learn.” You can make comments, cite examples or use your personal experiences to develop your essay. You should write at least 150 words but no more than 200 words.",
+        "sample": "Education has played an increasingly crucial role in modern society. We aim education on different levels at cultivating the to-be successors of our global village. One important goal that education is trying to achieve is to help students master the ways to acquire knowledge.\n\nOf all the capabilities one can develop to acquire knowledge in being educated, three sorts are of the greatest significance. First of all, students who are receiving education definitely know that they are always ignorant of some branches in the ocean of knowledge, which can keep them modest and more willing to explore their unfamiliar realms, even deeper if they've already done so. Moreover, students can imitate what their teachers or professors do in or out of class and then gradually acquire the ability to undertake more scientific research and intellectual inquiries alone. Last but not least, youngsters who are accustomed to being educated at school or college are more likely to keep studying as a life-long habit, which will have a substantially positive effect on their own life and the future of the human world.\n\nIn my perspective, education is one of the most marvelous social inventions that ever existed in human history. Without it, the whole globe can never continue developing further in a civilized and prosperous direction.",
+        "sampleUrl": null
+      }
+    ]
+  },
+  "listening": null,
+  "reading": {
+    "cloze": {
+      "passage": "Scientists recently examined studies on dog intelligence and compared them with research into the minds of other intelligent animals. The researchers found that dogs are among the more intelligent carnivores(食肉动物), social hunters and domestic animals, but that their intelligence does not (26) other intelligent animals in any of those categories. Though a significant body of research has examined dog cognition (27), the authors of this new study found little to warrant the (28) of work that has been devoted to the topic.\n\nStephen Lea, lead author of the new study, argues that many researchers seem to have designed their studies to (29) how clever dogs are, rather than simply to study dogs' brains. Lea and a colleague examined more than 300 studies of dog cognition, comparing the studies' results with those from research into other animals. The researchers made specific comparisons between the different species in different categories of intelligence. These comparisons (30) that dogs are intelligent, but their intelligence is not as (31) as some researchers might have believed.\n\nIn many areas, though, comparisons were not possible. For example, the researchers noted that both dogs and cats are known to be able to recognize and (32) human voices. But the investigators could not find any data to indicate which species can remember a greater number of (33) human voices, so it was impossible to compare the two on that front. However, not all researchers agree (34) with the findings of this study. Zachary Silver, an American researcher, believes the authors of the new study (35) the idea that an excessive amount of research has been devoted to dogs, as the field of dog cognition is young, and there is much to be learned about how dogs think.",
+      "options": {
+        "A": "affirmed",
+        "B": "approximately",
+        "C": "completely",
+        "D": "differentiate",
+        "E": "distinct",
+        "F": "domain",
+        "G": "formidable",
+        "H": "outperformed",
+        "I": "overstated",
+        "J": "pledge",
+        "K": "previously",
+        "L": "prospective",
+        "M": "prove",
+        "N": "surpass",
+        "O": "volume"
+      },
+      "answers": {
+        "26": "N",
+        "27": "K",
+        "28": "O",
+        "29": "M",
+        "30": "A",
+        "31": "G",
+        "32": "D",
+        "33": "E",
+        "34": "C",
+        "35": "I"
+      }
+    },
+    "matching": {
+      "passage": "The lifesaving power of gratitude\n\n[A] Gratitude may be more beneficial than we commonly suppose. One recent study asked participants to write a note of thanks to someone and then estimate how surprised and happy the recipient would feel—an impact that they consistently underestimated. Another study assessed the health benefits of writing thank-you notes. The researchers found that writing as few as three weekly thank-you notes over the course of three weeks improved life satisfaction, increased happy feelings and reduced symptoms of depression.\n\n[B] While this research into gratitude is relatively new, the principles involved are anything but. Students of mine in a political philosophy course at Indiana University are reading Daniel Defoe's 300-year-old Robinson Crusoe, often regarded as the first novel published in English. Left alone on an unknown island with no apparent prospect of rescue or escape, Crusoe has much to lament(悲叹). But instead of giving in to despair, he makes a list of things for which he is grateful, including the fact that he is the sole survivor from the shipwreck(海难) and has been able to salvage many useful items from the wreckage.\n\n[C] Defoe's masterpiece, which is often ranked as one of the world's greatest novels, provides a portrait of gratitude in action that is as timely and relevant today as it has ever been. It is also one with which contemporary psychology and medicine are just beginning to catch up. Simply put, for most of us, it is far more helpful to focus on the things in life for which we can express gratitude than those that incline us toward resentment and lamentation.\n\n[D] When we focus on the things we regret, such as failed relationships, family disputes, and setbacks in career and finance, we tend to become more regretful. Conversely, when we focus on the things we are grateful for, a greater sense of happiness tends to spread through our lives. And while no one would argue for cultivating a false sense of blessedness, there is mounting evidence that counting our blessings is one of the best habits we can develop to promote mental and physical health.\n\n[E] Gratitude has long enjoyed a privileged position in many of the world's cultural traditions. For example, some ancient Western philosophers counsel gratitude that is both enduring and complete, and some Eastern thinkers portray it as not merely an attitude but a virtue to be put into practice.\n\n[F] Recent scientific studies support these ancient teachings. Individuals who regularly engage in gratitude exercises, such as counting their blessings or expressing gratitude to others, exhibit increased satisfaction with relationships and fewer symptoms of physical illness. And the benefits are not only psychological and physical. They may also be moral—those who practice gratitude also view their lives less materialistically and suffer from less envy.\n\n[G] There are multiple explanations for such benefits of gratefulness. One is the fact that expressing gratitude encourages others to continue being generous, thus promoting a virtuous cycle of goodness in relationships. Similarly, grateful people may be more likely to reciprocate(回报) with acts of kindness of their own. Broadly speaking, a community in which people feel grateful to one another is likely to be a more pleasant place to live than one characterized by mutual suspicion and resentment. The beneficial effects of gratitude may extend even further. For example, when many people feel good about what someone else has done for them, they experience a sense of being lifted up, with a corresponding enhancement of their regard for humanity. Some are inspired to attempt to become better people themselves, doing more to help bring out the best in others and bringing more goodness into the world around them.\n\n[H] Gratitude also tends to strengthen a sense of connection with others. When people want to do good things that inspire gratitude, the level of dedication in relationships tends to grow and relationships seem to last longer. And when people feel more connected, they are more likely to choose to spend their time with one another and demonstrate their feelings of affection in daily acts.\n\n[I] Of course, acts of kindness can also foster discomfort. For example, if people feel they are not worthy of kindness or suspect that some ulterior(别有用心的) motive lies behind it, the benefits of gratitude will not be realized. Likewise, receiving a kindness can give rise to a sense of indebtedness, leaving beneficiaries feeling that they must now pay back whatever good they have received. Gratitude can flourish only if people are secure enough in themselves and sufficiently trusting to allow it to do so. Another obstacle to gratitude is often called a sense of entitlement. Instead of experiencing a benefaction(善行) as a good turn, people sometimes regard it as a mere payment of what they are owed, for which no one deserves any moral credit.\n\n[J] There are a number of practical steps anyone can take to promote a sense of gratitude. One is simply spending time on a regular basis thinking about someone who has made a difference, or perhaps writing a thank-you note or expressing such gratitude in person. Others are found in ancient religious disciplines, such as reflecting on benefactions received from another person or actually praying for the health and happiness of a benefactor. In addition to benefactions received, it is also possible to focus on opportunities to do good oneself, whether those acted on in the past or hoped for in the future. Some people are most grateful not for what others have done for them but for chances they enjoyed to help others. In regularly reflecting on the things in his life he is grateful for, Defoe's Crusoe believes that he becomes a far better person than he would have been had he remained in the society from which he originally set out on his voyage.\n\n[K] Reflecting on generosity and gratitude, the great basketball coach John Wooden once offered two counsels to his players and students. First, he said, \"It is impossible to have a perfect day unless you have done something for someone who will never be able to repay you.\" In saying this, Wooden sought to promote purely generous acts, as opposed to those performed with an expectation of reward. Second, he said, \"Give thanks for your blessings every day.\"\n\n[L] Some faith traditions incorporate such practices into the rhythm of daily life. For example, adherents of some religions offer prayers of thanksgiving every morning before rising and every night before lying down to sleep. Others offer thanks throughout the day, such as before meals. Other less frequent special events, such as births, deaths and marriages, may also be heralded by such prayers.\n\n[M] When Defoe depicted Robinson Crusoe making thanksgiving a daily part of his island life, he was anticipating findings in social science and medicine that would not appear for hundreds of years. Yet he was also reflecting the wisdom of religious and philosophical traditions that extend back thousands of years. Gratitude is one of the healthiest and most nourishing of all states of mind, and those who adopt it as a habit are enriching not only their own lives but also the lives of those around them.",
+      "statements": [
+        {
+          "no": 36,
+          "text": "It does us far more good to focus on things we can be grateful for than what makes us sad and resentful."
+        },
+        {
+          "no": 37,
+          "text": "The beneficial impacts of gratitude can extend from individuals to their community and to the wider society."
+        },
+        {
+          "no": 38,
+          "text": "The participants in a recent study repeatedly underestimated the positive effect on those who received thank-you notes."
+        },
+        {
+          "no": 39,
+          "text": "Good deeds can sometimes make people feel uncomfortable."
+        },
+        {
+          "no": 40,
+          "text": "People who regularly express gratitude can benefit in moral terms."
+        },
+        {
+          "no": 41,
+          "text": "A basketball coach advocated performing generous acts without expecting anything in return."
+        },
+        {
+          "no": 42,
+          "text": "More and more evidence shows it makes us mentally and physically healthier to routinely count our blessings."
+        },
+        {
+          "no": 43,
+          "text": "Of all states of mind, feeling grateful is considered one of the most healthy and beneficial."
+        },
+        {
+          "no": 44,
+          "text": "The principles underlying the research into gratitude are nothing new at all."
+        },
+        {
+          "no": 45,
+          "text": "Gratitude is likely to enhance one's sense of being connected with other people."
+        }
+      ],
+      "answers": {
+        "36": "C",
+        "37": "G",
+        "38": "A",
+        "39": "I",
+        "40": "F",
+        "41": "K",
+        "42": "D",
+        "43": "M",
+        "44": "B",
+        "45": "H"
+      }
+    },
+    "careful": [
+      {
+        "passage": "Technology is never a neutral tool for achieving human ends. Technological innovations reshape people as they use these innovations to control their environment. Artificial intelligence, for example, is altering humanity.\n\nWhile the term AI conjures up anxieties about killer robots or catastrophic levels of unemployment, there are other, deeper implications. As AI increasingly shapes the human experience, how does this change what it means to be human? Central to the problem is a person's capacity to make choices, particularly judgments that have moral implications.\n\nAristotle argued that the capacity for making practical judgments depends on regularly making them—on habit and practice. We see the emergence of machines as substitute judges in a variety of everyday contexts as a potential threat to people learning how to effectively exercise judgment themselves.\n\nIn the workplace, managers routinely make decisions about who to hire or fire and which loan to approve, to name a few. These are areas where algorithmic(算法的) prescription is replacing human judgment, and so people who might have had the chance to develop practical judgment in these areas no longer will.\n\nRecommendation engines, which are increasingly prevalent intermediaries in people's consumption of culture, may serve to constrain choice and minimize luck. By presenting consumers with algorithmically selected choices of what to watch, read, stream and visit next, companies are replacing human taste with machine taste. In one sense, this is helpful. After all, machines can survey a wider range of choices than any individual is likely to have the time or energy to do on their own.\n\nAt the same time, though, this selection is optimizing for what people are likely to prefer based on what they've preferred in the past. We think there is some risk that people's options will be constrained by their past in a new and unanticipated way.\n\nAs machine learning algorithms improve and as they train on more extensive data sets, larger parts of everyday life are likely to become utterly predictable. The predictions are going to get better and better, and they will ultimately make common experiences more efficient and pleasant.\n\nAlgorithms could soon—if they don't already—have a better idea about which show you'd like to watch next and which job candidate you should hire than you do. One day, humans may even find a way for machines to make these decisions without some of the biases that humans typically display.\n\nBut to the extent that unpredictability is part of how people understand themselves and part of what people like about themselves, humanity is in the process of losing something significant. As they become more and more predictable, the creatures inhabiting the increasingly AI-mediated world will become less and less like us.",
+        "questions": [
+          {
+            "no": 46,
+            "stem": "What do we learn about the deeper implications of AI?",
+            "options": {
+              "A": "It is causing catastrophic levels of unemployment.",
+              "B": "It is doing physical harm to human operators.",
+              "C": "It is altering moral judgments.",
+              "D": "It is reshaping humanity."
+            },
+            "answer": "D"
+          },
+          {
+            "no": 47,
+            "stem": "What is the consequence of algorithmic prescription replacing human judgment?",
+            "options": {
+              "A": "People lose the chance to cultivate the ability to make practical judgments.",
+              "B": "People are prevented from participating in making major decisions in the workplace.",
+              "C": "Managers no longer have the chance to decide which loan to approve.",
+              "D": "Managers do not need to take the trouble to determine who to hire or fire."
+            },
+            "answer": "A"
+          },
+          {
+            "no": 48,
+            "stem": "What may result from increasing application of recommendation engines in our consumption of culture?",
+            "options": {
+              "A": "Consumers will have much limited choice.",
+              "B": "Consumers will actually enjoy better luck.",
+              "C": "It will be easier to decide on what to enjoy.",
+              "D": "Humans will develop tastes similar to machines'."
+            },
+            "answer": "A"
+          },
+          {
+            "no": 49,
+            "stem": "What is likely to happen to larger parts of our daily life as machine learning algorithms improve?",
+            "options": {
+              "A": "They will turn out to be more pleasant.",
+              "B": "They will repeat our past experience.",
+              "C": "They can be completely anticipated.",
+              "D": "They may become better and better."
+            },
+            "answer": "C"
+          },
+          {
+            "no": 50,
+            "stem": "Why does the author say the creatures living in the more and more AI-mediated world will become increasingly unlike us?",
+            "options": {
+              "A": "They will have lost the most significant human element of being intelligent.",
+              "B": "They will no longer possess the human characteristic of being unpredictable.",
+              "C": "They will not be able to understand themselves as we can do today.",
+              "D": "They will be deprived of what their predecessors were proud of about themselves."
+            },
+            "answer": "B"
+          }
+        ]
+      },
+      {
+        "passage": "Phonics, which involves sounding out words syllable(音节) by syllable, is the best way to teach children to read. But in many classrooms, this can be a dirty word. So much so that some teachers have had to sneak phonics teaching materials into the classroom. Most American children are taught to read in a way that study after study has found to be wrong.\n\nThe consequences of this are striking. Less than half of all American adults were proficient readers in 2017. American fourth graders rank 15th on the Progress in International Literacy Study, an international exam.\n\nAmerica is stuck in a debate about teaching children to read that has been going on for decades. Some advocate teaching symbol-sound relationships (the sound k can be spelled as c, k, ck, or ch), known as phonics. Others support an immersive approach (using pictures of a cat to learn the word cat), known as \"whole language\". Most teachers today, almost three out of four according to a survey by the Ed Week Research Centre in 2019, use a mix called \"balanced literacy\". This combination of methods is ineffective. \"You can't sprinkle in a little phonics,\" says Tenette Smith, executive director of elementary education and reading at Mississippi's education department. \"It has to be systematic and explicitly taught.\"\n\nMississippi, often behind in social policy, has set an example here. In a state once notorious for its low reading scores, the Mississippi state legislature passed new literacy standards in 2013. Since then Mississippi has seen remarkable gains. Its fourth graders have moved from 49th (out of 50 states) to 29th on the National Assessment of Educational Progress, a nationwide exam. In 2019 it was the only state to improve its scores. For the first time since measurement began, Mississippi's pupils are now average readers, a remarkable achievement in such a poor state.\n\nMississippi's success is attributed to implementing reading methods supported by a body of research known as the science of reading. In 1997 Congress requested the National Institute of Child Health and Human Development and the Department of Education to convene a National Reading Panel to end the \"reading wars\" and synthesize the evidence. The panel found that phonics, along with explicit instruction in phonemic(音位的) awareness, fluency and comprehension, worked best.\n\nYet over two decades on, \"balanced literacy\" is still being taught in classrooms. But advances in statistics and brain imaging have disproved the whole-language method. To the teacher who is a proficient reader, literacy seems like a natural process that requires educated guessing, rather than the deliberate process emphasized by phonics. Teachers can imagine that they learned to read through osmosis(潜移默化) when they were children. Without proper training, they bring this to classrooms.",
+        "questions": [
+          {
+            "no": 51,
+            "stem": "What do we learn about phonics in many American classrooms?",
+            "options": {
+              "A": "It is ill reputed.",
+              "B": "It is mostly misapplied.",
+              "C": "It is arbitrarily excluded.",
+              "D": "It is misrepresented."
+            },
+            "answer": "A"
+          },
+          {
+            "no": 52,
+            "stem": "What has America been witnessing for decades?",
+            "options": {
+              "A": "An obsession with innovating teaching methodologies of reading.",
+              "B": "An enduring debate over the approach to teaching children to read.",
+              "C": "An increasing concern with many children's inadequacy in literacy.",
+              "D": "An ever-forceful advocacy of a combined method for teaching reading."
+            },
+            "answer": "B"
+          },
+          {
+            "no": 53,
+            "stem": "Why does Tenette Smith think a combination of teaching methods is ineffective?",
+            "options": {
+              "A": "Elementary schoolchildren will be frustrated when taught with several methods combined.",
+              "B": "Phonics has to be systematically applied and clearly taught to achieve the desired effect.",
+              "C": "Sprinkling in a little phonics deters the progress of even adequately motivated children.",
+              "D": "Balanced literacy fails to sustain children's interest in developing a good reading habit."
+            },
+            "answer": "B"
+          },
+          {
+            "no": 54,
+            "stem": "What does the author say Mississippi's success is attributed to?",
+            "options": {
+              "A": "Convening a National Reading Panel to synthesize research evidence.",
+              "B": "Placing sufficient emphasis upon both fluency and comprehension.",
+              "C": "Adopting scientifically grounded approaches to teaching reading.",
+              "D": "Obtaining support from Congress to upgrade teaching methods."
+            },
+            "answer": "C"
+          },
+          {
+            "no": 55,
+            "stem": "What have advances in statistics and brain imaging proved ineffective?",
+            "options": {
+              "A": "The teaching of symbol-sound relationships.",
+              "B": "Explicit instruction in phonemic awareness.",
+              "C": "Efforts to end the reading wars.",
+              "D": "The immersive approach."
+            },
+            "answer": "D"
+          }
+        ]
+      }
+    ]
+  },
+  "translation": {
+    "items": [
+      {
+        "label": "中国文化产品走向全球市场",
+        "prompt": "近年来，越来越多的中国文化产品走向全球市场，日益受到海外消费者的青睐。随着中国对外文化贸易的快速发展，中国文化产品出口额已持续多年位居世界前列，形成了一批具有国际影响力的文化企业、产品和品牌。数据显示，中国的出版物、影视作品、网络文学与动漫作品等在海外的销售量连年攀升。中国政府出台了一系列政策鼓励和支持更多具有中国元素的优秀文化产品走出国门，扩大海外市场份额，进一步提升中国文化的世界影响力。",
+        "reference": "In recent years, more and more Chinese culture products have appeared on the global market and gradually gained the favour of overseas consumers. With the rapid development of foreign culture trade, the export volume of Chinese culture products has been ranking high in the world for many years in a row, contributing to the establishment of a series of Chinese culture products and brands with international influence. Statistics show that the sales volume of the Chinese publications, films and TV programmes, internet literature and cartoon products has been on the rise for years. The Chinese government has introduced a series of policies to support and encourage more outstanding culture products with Chinese elements to go abroad and expand the oversea market shares to further raise the global influence of Chinese cultures.",
+        "referenceUrl": null
+      },
+      {
+        "label": "城市公共设施建设",
+        "prompt": "随着中国经济的快速发展和人们生活水平的稳步提高，城市居民对环境和生活品质的要求越来越高。中国地方政府更加注重公共设施的建设和改进，以更好地满足人们的需要。通过兴建新的广场、公园和公共绿地或对原有公共场地重新加以规划改造，许多城市为市民提供了更多休闲和社交的场所。如今，政府出资购置的健身器械和铺设的健身步道在不少城市随处可见，既明显改善了市民户外活动的条件，又使城市更加美丽。",
+        "reference": null,
+        "referenceUrl": null
+      },
+      {
+        "label": "城市高质量发展与人居环境",
+        "prompt": "近年来，中国城市加快发展，城市人居环境得到显著改善。许多城市努力探索中国特色的城市高质量发展之路，城市功能不断完善，治理水平明显提高。中国持续开展城市生态修复和功能修补，全面实施城镇老旧小区改造，大力推进城市园林绿化，消除污染；同时大力推进城市基础设施体系化建设，开展房屋建筑和市政设施普查以及安全隐患排查整治，努力为市民创造高品质的生活环境，让城市更美丽、更安全、更宜居。",
+        "reference": null,
+        "referenceUrl": null
+      }
+    ]
+  },
+  "sourceNote": "阅读1套、写作3题、翻译3题；听力题目未收录",
+  "parts": [
+    "writing",
+    "cloze",
+    "matching",
+    "careful",
+    "translation"
+  ],
+  "answerGaps": []
+}

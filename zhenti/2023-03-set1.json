@@ -1,0 +1,274 @@
+{
+  "id": "2023-03-set1",
+  "exam": "2023-03",
+  "examLabel": "2023年3月加考",
+  "set": 1,
+  "setLabel": "阅读第1套 · 写作3题",
+  "writing": {
+    "items": [
+      {
+        "label": "写作题 1",
+        "prompt": "Directions: For this part, you are allowed 30 minutes to write an essay that begins with the sentence “People are now increasingly aware of the danger of ‘appearance anxiety’ or being obsessed with one’s looks.” You can make comments, cite examples or use your personal experiences to develop your essay. You should write at least 150 words but no more than 200 words.",
+        "sample": "People are now increasingly aware of the danger of \"appearance anxiety\" or being obsessed with one's looks. In such a \"face-judging\" world, or a world of judging people by their appearance, many people, especially youngsters, have attached too much importance to their appearance. At the same time, people also come to realize the problems caused by appearance anxiety.\n\nIn my opinion, excessive appearance anxiety is harmful to both our physical and mental health. For one thing, in order to pursue so-called \"beauty\", some people are blindly dieting to lose weight, resulting in malnutrition, anorexia and other diseases; also some people regard cosmetic surgery as the quickest and the most effective way to make them more beautiful. However, in case cosmetic surgery fails, there is a price to pay. In fact, some people have already paid the price with their lives. For another, under the influence of the concepts such as \"the perfect body\" and \"the golden ratio of beauty\", people tend to have self-doubt, thus putting all their energy into how to become good-looking, instead of focusing on study and work.\n\nThere is a saying that the desire to look attractive is universal. But remember that appearance is not the only standard to measure one's value, and a person's inner beauty outweighs his/her appearance.",
+        "sampleUrl": null
+      },
+      {
+        "label": "写作题 2",
+        "prompt": "Directions: For this part, you are allowed 30 minutes to write an essay that begins with the sentence “People are now increasingly aware of the challenges in making a decision when faced with too many choices.” You can make comments, cite examples or use your personal experiences to develop your essay. You should write at least 150 words but no more than 200 words.",
+        "sample": "People are now increasingly aware of the challenges in making a decision when faced with too many choices. For undergraduates, they have to decide whether they after graduation find a job, go abroad for further studies, start their own business, or pursue higher education at home.\n\nIn order to achieve our desired goals and realize our dreams, everyone ought to choose the path which is suitable for himself. But sadly, the reality is not the case. Currently, a mass of college students just follow others' choices, ignoring their own features and other possibilities. This is partly due to the fact that most of them come from wealthy family, lacking the courage to explore the unknown world and confront the challenges, but also because modern people often live under peer pressure and feel safer when they follow suit.\n\nIn all, measures are to be taken to prevent this trend from worsening. In doing so, parents, teachers, and social media should make joint efforts to promote the idea that everyone should make choices based on their own features.",
+        "sampleUrl": null
+      },
+      {
+        "label": "写作题 3",
+        "prompt": "Directions: For this part, you are allowed 30 minutes to write an essay that begins with the sentence “People are now increasingly aware of the ‘digital gap’ or challenges the elderly face in a digital world.” You can make comments, give explanations, or cite examples to develop your essay. You should write at least 150 words but no more than 200 words.",
+        "sample": "People are now increasingly aware of the ‘digital gap’ or challenges the elderly face in a digital world. As technology reshapes daily life at a dizzying speed, many senior citizens find themselves left behind, struggling to keep pace with tools that younger generations take for granted.\n\nThis gap manifests itself in countless everyday scenes. For instance, an elderly man may stand helplessly before a restaurant that only accepts mobile payment, unable to scan the QR code. Similarly, when hospitals shift appointment booking online, or when a health code is required to enter public places, those unfamiliar with smartphones are effectively shut out. As a result, tasks that were once simple now become sources of anxiety and isolation.\n\nIn my view, no one should be excluded by the very technology meant to serve them. Therefore, families ought to patiently teach their parents digital skills, while service providers should retain user-friendly alternatives such as cash counters and manual registration. Only through such joint efforts can we bridge this gap and build a society that is inclusive of every generation.",
+        "sampleUrl": null
+      }
+    ]
+  },
+  "listening": null,
+  "reading": {
+    "cloze": {
+      "passage": "Unthinkable as it may be, humanity, every last person, could someday be wiped from the face of the Earth. We have learned to worry about asteroids(小行星) and super volcanoes, but the more likely (26), according to Nick Bostrom, a professor of philosophy at Oxford, is that we humans will destroy ourselves.\n\nProfessor Bostrom, who directs Oxford's Future of Humanity Institute, has argued over the course of several papers that human (27) risks are poorly understood and, worse still, (28) underestimated by society. Some of these existential risks are fairly well known, especially the natural ones. But others are (29) or even exotic. Most worrying to Bostrom is the subset of existential risks that (30) from human technology, a subset that he expects to grow in number and potency over the next century.\n\nDespite his concerns about the risks (31) to humans by technological progress, Bostrom is no luddite(科技进步反对者). In fact, he is a longtime (32) of trans-humanism—the effort to improve the human condition, and even human nature itself, through technological means. In the long run he sees technology as a bridge, a bridge we humans must cross with great care, in order to reach new and better modes of being. In his work, Bostrom uses the tools of philosophy and mathematics, in (33), probability theory, to try and determine how we as a (34) might achieve this safe passage. What follows is my conversation with Bostrom about some of the most interesting and worrying existential risks that humanity might (35) in the decades and centuries to come, and about what we can do to make sure we outlast them.",
+      "options": {
+        "A": "advocate",
+        "B": "arise",
+        "C": "emphasized",
+        "D": "encounter",
+        "E": "essential",
+        "F": "evaporation",
+        "G": "extinction",
+        "H": "obscure",
+        "I": "particular",
+        "J": "posed",
+        "K": "scenario",
+        "L": "severely",
+        "M": "shrewdly",
+        "N": "species",
+        "O": "variety"
+      },
+      "answers": {
+        "26": "K",
+        "27": "G",
+        "28": "L",
+        "29": "H",
+        "30": "B",
+        "31": "J",
+        "32": "A",
+        "33": "I",
+        "34": "N",
+        "35": "D"
+      }
+    },
+    "matching": {
+      "passage": "San Francisco Has Become One Huge Metaphor for Economic Inequality in America\n\n[A] The fog still chills the morning air and the cable cars still climb halfway to the stars. Yet on the ground, the Bay area has changed greatly since singer Tony Bennett left his heart here. Silicon Valley and the tech industry have led the region into a period of unprecedented wealth and innovation. But existing political and land limits have caused an alarming housing crisis and astronomical rise in social and economic difference.\n\n[B] While the residents of most cities display pride and support for their home industries, drastic market distortions in the San Francisco Bay Area have created boiling resentment in the region towards the tech industry. A vocal minority is even calling on officials to punish those who are benefitting from the economic and housing boom. If this boom and its consequences are not resolved, a drastic increase in social and economic difference may have a profound impact on the region for generations. A history and analysis of this transformation may hold invaluable insights about the opportunities. Perils of tech cities are currently being cultivated across the US, and indeed around the world.\n\n[C] According to a recent study, San Francisco ranks first in California for economic difference. The average income of the top 1% of households in the city averages $3.6 million. This is 44 times the average income of those at the bottom, which stands at $81,094. The top 1% of the San Francisco peninsula's share of total income now extends to 30.8% of the region's income. This was a dramatic jump from 1989, where it stood at 15.8%.\n\n[D] The region's economy has been fundamentally transformed by the technology industry springing from Silicon Valley. Policies pushed by Mayor Ed Lee provided tax breaks for tech companies to set up shop along the city's long-neglected Mid-Market area. The city is now home to Twitter, Uber, Airbnb, Pinterest, Dropbox and others. In short, the Bay Area has become a global magnet for those with specialized skills, which has in turn helped fuel economic enthusiasm, and this economic growth has reduced unemployment to 3.4%, an admirable feat.\n\n[E] In spite of all that, the strength of the recent job growth, combined with policies that have traditionally limited housing development in the city and throughout the peninsula, did not help ease the affordability crisis. In 2015 alone, the Bay Area added 64,000 in jobs. In the same year, only 5,000 new homes were built.\n\n[F] With the average house in the city costing over $1.25 million and average flat prices over $1.11 million, the minimum qualifying income to purchase a house has increased to $254,000. Considering that the average household income in the city currently stands at around $80,000, it is not an exaggeration to say that the dream of home ownership is now beyond the grasp of the vast majority of today's people who rent.\n\n[G] For generations, the stability and prosperity of the American middle class have been anchored by home ownership. Studies have consistently shown that the value of land has overtaken overall income growth, thus providing a huge advantage to property owners as a vehicle of wealth building. When home prices soar above the reach of most households, the gap between the rich and the poor dramatically increases.\n\n[H] If contributing factors leading to housing becoming less than affordable are not resolved over multiple generations, a small elite will control a vast share of the country's total wealth. The result? A society where the threat of class warfare would loom large. A society's level of happiness is tied less to measures of quantitative wealth and more to measures of qualitative wealth. This means that how a person judges their security in comparison to their neighbors' has more of an impact on their happiness than their objective standard of living. At the same time, when a system no longer provides opportunities for the majority to participate in wealth building, it not only robs those who are excluded from opportunities, but also deprives them of their dignity.\n\n[I] San Francisco and the Bay Area have long been committed to values which embrace inclusion and rejection of mainstream culture. To see these values coming apart so publicly adds insult to injury for a region once defined by its progressive social fabric. In the face of resentment, it is human to want revenge. But deteriorating policies such as heavily taxing technology companies or real estate developers are not likely to shift the balance.\n\n[J] The housing crisis is caused by two primary factors: the growing desirability of the Bay Area as a place to live due to its excellent economy, and our limited housing stock. Although the city is experiencing an unprecedented boom in new housing, more units are sorely needed. Protection policies were originally designed to suppress bad development and boost historic preservation in our urban areas. Now, too many developers are experiencing excessive delays. Meanwhile, there are the land limitations of the Bay Area to consider. The region is surrounded by water and mountains. Local governments need to aid development as well. This means increasing housing density throughout the region and building upwards while streamlining the approval process.\n\n[K] Real estate alone will not solve the problem, of course. Transportation, too, needs to be updated and infrastructure extended to link distant regions to Silicon Valley and the city. We need to build an effective high-speed commuting system linking the high-priced and crowded Bay Area with the low-priced and low-density Central Valley. This would dramatically reduce travel times. And based on the operating speeds of hovering trains used in countries such as Japan or Spain, high-speed rail could shorten the time to travel between San Francisco and California's capital, Sacramento, or from Stockton to San Jose, to under 30 minutes. This system would bring once distant regions within reasonable commute to heavy job centers. The city also needs to update existing transportation routes combined with smart home-building policies that dramatically increase housing density in areas surrounding high-speed rail stations. By doing so, we will be able to build affordable housing within acceptable commuting distances for a significant bulk of the workforce.\n\n[L] Our threatening housing crisis forces the difficult question of what type of society we would like to be. Will it be one where the elite command the vast bulk of wealth and regional culture is defined by an aggressive business world? We were recently treated to a taste of the latter, when local tech employee Justin Keller wrote an open letter to the city complaining about having to see homeless people on his way to work.\n\n[M] It doesn't have to be this way. But solutions need to be implemented now, before angry crowds grow from a nuisance to serious concern. It may take less than you might think. And in fact, the solutions to our housing crisis are already fairly clear. We need to increase the density of housing units. We need to use existing technology to shorten travel times and break the land limits. There is a way to solve complex social and economic problems without abandoning social responsibility. This is the Bay Area's opportunity to prove that it can innovate more than just technology.",
+      "statements": [
+        {
+          "no": 36,
+          "text": "The higher rate of employment, combined with limited housing supply, did not make it any easier to buy a house."
+        },
+        {
+          "no": 37,
+          "text": "One way to deal with the housing crisis is for the government to simplify approval procedures for housing projects."
+        },
+        {
+          "no": 38,
+          "text": "Residents of the San Francisco Bay Area strongly resent the tech industry because of the economic inequality it has contributed to."
+        },
+        {
+          "no": 39,
+          "text": "The fast rise in the prices of land and houses increases the economic inequality among people."
+        },
+        {
+          "no": 40,
+          "text": "San Francisco city government offered tax benefits to attract tech companies to establish operations in a less developed area."
+        },
+        {
+          "no": 41,
+          "text": "Innovative solutions to social and economic problems should be introduced before it is too late."
+        },
+        {
+          "no": 42,
+          "text": "When people compare their own living standard with others', it has a greater impact on their sense of contentment."
+        },
+        {
+          "no": 43,
+          "text": "San Francisco has been found to have the biggest income gap in California between the rich and the poor."
+        },
+        {
+          "no": 44,
+          "text": "Improved transport networks connecting the city to distant outlying areas will also help solve the housing crisis."
+        },
+        {
+          "no": 45,
+          "text": "Average incomes in the Bay Area make it virtually impossible for most tenant families to buy a home."
+        }
+      ],
+      "answers": {
+        "36": "E",
+        "37": "J",
+        "38": "B",
+        "39": "G",
+        "40": "D",
+        "41": "M",
+        "42": "H",
+        "43": "C",
+        "44": "K",
+        "45": "F"
+      }
+    },
+    "careful": [
+      {
+        "passage": "The ability to make inferences from same and different, once thought to be unique to humans, is viewed as a cornerstone of abstract intelligent thought. A new study, however, has shown that what psychologists call same-different discrimination is present in creatures generally seen as unintelligent: newborn ducklings(小鸭).\n\nThe study, published Thursday in Science, challenges our idea of what it means to have a birdbrain, said Edward Wasserman, an experimental psychologist at the University of Iowa who wrote an independent review of the study.\n\n\"In fact, birds are extremely intelligent and our problem pretty much lies in figuring out how to get them to 'talk' to us, or tell us how smart they really are,\" he said.\n\nAntone Martinho and Alex Kacelnik, co-authors of the new paper, devised a clever experiment to better test bird intelligence.\n\nFirst, they took 1-day-old ducklings and exposed them to a pair of moving objects. The two objects were either the same or different in shape or color. Then they exposed each duckling to two entirely new pairs of moving objects.\n\nThe researchers found that about 70% of the ducklings preferred to move toward the pair of objects that had the same shape or color relationship as the first objects they saw. A duckling that was first shown two green spheres, in other words, was more likely to move toward a pair of blue spheres than a mismatched pair of orange and purple spheres.\n\nDucklings go through a rapid learning process called imprinting shortly after birth—it's what allows them to identify and follow their mothers.\n\nThese findings suggest that ducklings use abstract relationships between sensory inputs like color, shape, sounds and odor to recognize their mothers, said Dr. Kacelnik.\n\nBy studying imprinting, the authors of this study have shown for the first time that an animal can learn relationships between concepts without training, said Jeffrey Katz, an experimental psychologist at Auburn University who was not involved in the study.\n\nPrevious studies have suggested that other animals, including pigeons, dolphins, honeybees and some primates(灵长类动物), can discern same from different, but only after extensive training.\n\nAdding ducklings to the list—particularly untrained newborn ducklings—suggests that the ability to compare abstract concepts \"is far more necessary to a wider variety of animals' survival than we previously thought,\" Dr. Martinho said. He believes the ability is so crucial because it helps animals consider context when identifying objects in their environment.\n\nIt's clear from this study and others like it that \"animals process and appreciate far more of the intricacies in their world than we've ever understood,\" Dr. Wasserman said. \"We are in a revolutionary phase in terms of our ability to understand the minds of other animals.\"",
+        "questions": [
+          {
+            "no": 46,
+            "stem": "In what way were humans thought to be unique?",
+            "options": {
+              "A": "Being a major source of animal intelligence.",
+              "B": "Being the cornerstone of the creative world.",
+              "C": "Being capable of same-different discrimination.",
+              "D": "Being able to distinguish abstract from concrete."
+            },
+            "answer": "C"
+          },
+          {
+            "no": 47,
+            "stem": "What do we learn from the study published in Science?",
+            "options": {
+              "A": "Our understanding of the bird world was biased.",
+              "B": "Our conception of birds' intelligence was wrong.",
+              "C": "Our communication with birds was far from adequate.",
+              "D": "Our knowledge about bird psychology needs updating."
+            },
+            "answer": "B"
+          },
+          {
+            "no": 48,
+            "stem": "What did the researchers discover about most ducklings from their experiment?",
+            "options": {
+              "A": "They could associate shape with color.",
+              "B": "They reacted quickly to moving objects.",
+              "C": "They preferred colored objects to colorless ones.",
+              "D": "They could tell whether the objects were the same."
+            },
+            "answer": "D"
+          },
+          {
+            "no": 49,
+            "stem": "What was novel about the experiment in the study reported in Science?",
+            "options": {
+              "A": "The animals used received no training.",
+              "B": "It used a number of colors and shapes.",
+              "C": "It was conducted by experimental psychologists.",
+              "D": "The ducklings were compared with other animals."
+            },
+            "answer": "A"
+          },
+          {
+            "no": 50,
+            "stem": "What do we learn from Dr. Wasserman's comment on the study of animal minds at the end of the passage?",
+            "options": {
+              "A": "It is getting more and more intricate.",
+              "B": "Research methods are being updated.",
+              "C": "It is attracting more public attention.",
+              "D": "Remarkable progress is being made."
+            },
+            "answer": "D"
+          }
+        ]
+      },
+      {
+        "passage": "The suggestion that people should aim for dietary diversity by trying to eat a variety of foods has been a basic public health recommendation for decades in the United States and elsewhere. Now, however, experts are warning that aiming for a diverse diet may actually lead to just eating more calories, and, thus, to obesity. One issue is that people may not interpret \"variety\" the way nutritionists intend. This problem is highlighted by new research conducted by the American Heart Association. Researchers reviewed all the evidence published related to dietary diversity and saw a correlation between dietary diversity and a greater intake of both healthy and unhealthy foods. This had implications for obesity, as researchers found a greater prevalence of obesity amongst people with a greater dietary diversity.\n\nOne author of the new study explained that their findings contradict standard dietary advice, as most dietary guidelines around the world include a statement of eating a variety of foods. But this advice does not seem to be supported by science, possibly because there is little agreement about the meaning of \"dietary diversity,\" which is not clearly and consistently defined. Some experts measure dietary diversity by counting the number of food groups eaten, while others look at the distribution of calories across individual foods, and still others measure how different the foods eaten are from each other.\n\nAlthough the findings of this new study contradict standard dietary advice, they do not come as a surprise to all of the researchers involved. Dr. Rao, one of the study authors, noted that, after 20 years of experience in the field of obesity, he has observed that people who have a regimented lifestyle and diet tend to be thinner and healthier than people with a wide variety of consumption. This anecdotal evidence matches the conclusions of the study, which found no evidence that dietary diversity promotes healthy body weight or optimal eating patterns, and limited evidence that eating a variety of foods is actually associated with consuming more calories, poor eating patterns and weight gain. Further, there is some evidence that a greater variety of food options in a single meal may delay people's feeling of fullness and actually increase how much they eat.\n\nBased on their findings, the researchers endorse a diet consisting of a limited number of healthy foods such as vegetables, fruits, grains, and poultry. They also recommend that people simultaneously endeavor to restrict consumption of sweets, sugar and red meat. The researchers stress, however, that their dietary recommendations do not imply dietary diversity is never positive, and that, in the past, diversity in diets of whole, unprocessed food may have actually been very beneficial.",
+        "questions": [
+          {
+            "no": 51,
+            "stem": "What has been a standard piece of dietary advice for decades?",
+            "options": {
+              "A": "People should cultivate a healthy eating habit.",
+              "B": "People should have a well-balanced diet.",
+              "C": "People should diversify what they eat.",
+              "D": "People should limit calorie intake to avoid obesity."
+            },
+            "answer": "C"
+          },
+          {
+            "no": 52,
+            "stem": "What did the new research by the American Heart Association find?",
+            "options": {
+              "A": "People seeking dietary diversity tend to eat more.",
+              "B": "Big eaters are more likely to become overweight.",
+              "C": "Dietary diversity is positively related to good health.",
+              "D": "Unhealthy food makes people gain weight more easily."
+            },
+            "answer": "A"
+          },
+          {
+            "no": 53,
+            "stem": "What could help to explain the contradiction between the new findings and the common public health recommendation?",
+            "options": {
+              "A": "Most dietary guidelines around the world contradict one another.",
+              "B": "Conventional wisdom about diet is seldom supported by science.",
+              "C": "The methods researchers use to measure nutrition vary greatly.",
+              "D": "There is little consensus on the definition of dietary diversity."
+            },
+            "answer": "D"
+          },
+          {
+            "no": 54,
+            "stem": "What did Dr. Rao find after 20 years of research on obesity?",
+            "options": {
+              "A": "Dietary diversity promotes healthy body weight.",
+              "B": "Eating patterns and weight gain go hand in hand.",
+              "C": "Diversified food intake may not contribute to health.",
+              "D": "There is no clear definition of optimal eating patterns."
+            },
+            "answer": "C"
+          },
+          {
+            "no": 55,
+            "stem": "What does the passage say about people who eat a great variety of food?",
+            "options": {
+              "A": "They tend to consume more sweets, sugar and red meat.",
+              "B": "They don't feel they have had enough until they overeat.",
+              "C": "They don't have any problems getting sufficient nutrition.",
+              "D": "They are more likely to eat foods beneficial to their health."
+            },
+            "answer": "B"
+          }
+        ]
+      }
+    ]
+  },
+  "translation": {
+    "items": [
+      {
+        "label": "张骞出使西域",
+        "prompt": "张骞(Zhang Qian)是中国第一个伟大的探险家。他不畏艰险，克服重重困难，两次出使西域，开通了中国同西亚和欧洲的通商关系，将中国的丝和丝织品运往西亚和欧洲，开拓了历史上著名的“丝绸之路”。同时，他又将西域的风土人情、地理文化以及特有物种等介绍到中原，极大地开阔了人们的视野。正如历史学家所指出的那样，如果没有张骞出使西域，就不可能有丝绸之路的开辟，也就不会有汉朝同西域或欧洲的文化交流。",
+        "reference": "Zhang Qian was the first great explorer in Chinese history. Braving dangers and overcoming numerous difficulties, he made two journeys to the Western Regions, opened up trade between China, West Asia and Europe, transported Chinese silk and silk fabrics there, and thereby pioneered the famous Silk Road in history. Meanwhile, he introduced the local customs, geography, culture and unique species of the Western Regions to the Central Plains, greatly broadening people's horizons. As historians have pointed out, without Zhang Qian's mission to the Western Regions, there would have been no opening of the Silk Road, nor any cultural exchanges between the Han Dynasty and the Western Regions or Europe.",
+        "referenceUrl": null
+      },
+      {
+        "label": "郑和下西洋",
+        "prompt": "郑和是中国历史上最杰出的航海家，在航海、外交、军事等诸多领域都表现出非凡的智慧和卓越的才能。他曾七次率领庞大的船队远航，访问了西太平洋和印度洋的许多国家和地区，加深了中国同东南亚、东非的相互了解。郑和下西洋对中外的经济和文化交流起到了十分积极的推进作用，也为维护区域和平做出了巨大贡献。为了永远铭记郑和及其丰功伟绩，7月11日，即郑和首次率船队远航启程的日子，被定为中国的航海节。",
+        "reference": "Zheng He was the most outstanding navigator in Chinese history, who demonstrated extraordinary wisdom and outstanding talent in many fields such as navigation, diplomacy and military affairs. He led his huge fleet on seven long voyages, visiting many countries and regions in the western Pacific Ocean and the Indian Ocean, which deepened the mutual understanding between China and both Southeast Asia and East Africa. Zheng He's voyages played a very positive role in promoting economic and cultural exchanges between China and foreign countries, and also made great contributions to maintaining regional peace. To commemorate Zheng He and his great achievements forever, July 11, the day when Zheng He set out on his first voyage, has been designated as China's Maritime Day.",
+        "referenceUrl": null
+      },
+      {
+        "label": "徐霞客游记",
+        "prompt": "徐霞客是中国明代的著名地理学家。他花费了三十多年的时间游遍了大半个中国。他主要靠徒步跋涉，寻访了许多荒远偏僻的地区。他把自己的见闻和考察结果详细记录下来，为后人留下了珍贵的考察资料。他通过对许多河流的实地调查，纠正了文献中关于水源的错误。他还详细地描述了地形、气候等因素对植物的影响，生动地描绘了各地的名胜古迹和风土人情。他的考察记录由后人整理成了《徐霞客游记》，在国内外产生了广泛的影响。",
+        "reference": "Xu Xiake was a famous geographer in the Ming Dynasty of China. He spent more than 30 years traveling across more than half of China. He explored many remote areas, mainly on foot. He wrote down his observations and investigation results in detail, leaving precious investigation materials for posterity. He corrected the mistakes about water sources in the literature through field investigations on many rivers. He also described in detail the effect of terrain, climate and other factors on plants, and vividly depicted the places of interest and local customs. His investigation records were compiled into The Travel Notes of Xu Xiake by later generations, which had a wide influence both at home and abroad.",
+        "referenceUrl": null
+      }
+    ]
+  },
+  "sourceNote": "阅读1套、写作3题、翻译3题；听力题目未收录",
+  "parts": [
+    "writing",
+    "cloze",
+    "matching",
+    "careful",
+    "translation"
+  ],
+  "answerGaps": []
+}

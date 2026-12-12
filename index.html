@@ -20,7 +20,7 @@
   document.documentElement.setAttribute('data-theme', t);
 })();
 </script>
-<link rel="stylesheet" href="style.css?v=20261213e">
+<link rel="stylesheet" href="style.css?v=20261213f">
 </head>
 <body>
 
@@ -110,6 +110,20 @@
     <div id="review-box"></div>
   </section>
 
+  <!-- ============ 真题题库 ============ -->
+  <section id="view-quiz" hidden>
+    <h2 class="view-title"><span class="section-deco">✦</span> 真题题库</h2>
+    <p class="hint quiz-intro">2023–2026 年六级真题：选词填空、长篇阅读、仔细阅读与听力可在线作答判分；写作与翻译附参考范文/译文。做题记录保存在本机浏览器。</p>
+    <div id="quiz-list"><p class="empty">题库加载中…</p></div>
+  </section>
+
+  <section id="view-quiz-set" hidden>
+    <button type="button" id="quiz-back" class="back-btn">← 回题库</button>
+    <div id="quiz-set-head"></div>
+    <div class="reader-tabs quiz-tabs" id="quiz-tabs" role="tablist" aria-label="真题部分"></div>
+    <div id="quiz-body"></div>
+  </section>
+
   <!-- ============ 内置阅读器 ============ -->
   <section id="view-reader" hidden>
     <button type="button" id="reader-back" class="back-btn">← 回档案馆</button>
@@ -133,7 +147,7 @@
 <!-- 轻提示（题库/更多学科等占位入口点击时出现） -->
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-<script src="app.js?v=20261213e"></script>
+<script src="app.js?v=20261213f"></script>
 <script>
 /* PWA：注册 service worker（离线缓存） */
 if ('serviceWorker' in navigator) {

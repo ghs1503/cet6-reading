@@ -1,16 +1,16 @@
 /* 六级阅读精练 service worker — 离线缓存
    策略：
-   - HTML 页面与 JSON 数据（editions/content/content-b/vocab）：network-first，保证新一期及时出现，断网时用缓存
+   - HTML 页面与 JSON 数据（editions/content/content-b/vocab/zhenti）：network-first，保证新一期与题库及时更新，断网时用缓存
    - 静态资源（css/js/icon/manifest）：cache-first；app.js/style.css 在 index.html 里带版本号，
      发新版时改版本号即换新 URL，不会被旧缓存卡住
    - PDF：只走网络不缓存（文件大，避免占满存储）
    发新版时同步 bump CACHE 版本名，activate 会清掉旧缓存。 */
-var CACHE = 'cet6-v20261213-5';
+var CACHE = 'cet6-v20261213-6';
 var APP_SHELL = [
   './',
   './index.html',
-  './style.css?v=20261213e',
-  './app.js?v=20261213e',
+  './style.css?v=20261213f',
+  './app.js?v=20261213f',
   './manifest.json',
   './icon.svg',
   './editions.json'

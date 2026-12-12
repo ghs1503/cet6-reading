@@ -15,6 +15,7 @@
   var LS_CHECKIN = 'cet6-checkin-v1';
   var LS_SRS = 'cet6-srs-v1';
   var LS_THEME = 'cet6-theme-v1';
+  var LS_ZHENTI = 'cet6-zhenti-v1';
 
   function lsLoad(key) {
     try {
@@ -40,6 +41,7 @@
   var readSet = lsLoad(LS_READ);
   var checkinDays = lsLoad(LS_CHECKIN);
   var srsData = lsLoadObj(LS_SRS);
+  var zhentiRecords = lsLoadObj(LS_ZHENTI);
   var wordbookQuery = '';
 
   var editionsEl = document.getElementById('editions');
@@ -50,6 +52,8 @@
   var viewWordbook = document.getElementById('view-wordbook');
   var viewReader = document.getElementById('view-reader');
   var viewReview = document.getElementById('view-review');
+  var viewQuiz = document.getElementById('view-quiz');
+  var viewQuizSet = document.getElementById('view-quiz-set');
 
   function fmtDate(iso) {
     var p = iso.split('-');
@@ -73,7 +77,10 @@
     viewWordbook.hidden = which !== 'wordbook';
     viewReader.hidden = which !== 'reader';
     if (viewReview) viewReview.hidden = which !== 'review';
-    var navView = which === 'reader' ? 'archive' : (which === 'review' ? 'wordbook' : which);
+    if (viewQuiz) viewQuiz.hidden = which !== 'quiz';
+    if (viewQuizSet) viewQuizSet.hidden = which !== 'quiz-set';
+    var navView = which === 'reader' ? 'archive'
+      : (which === 'review' ? 'wordbook' : (which === 'quiz-set' ? 'quiz' : which));
     var items = document.querySelectorAll('[data-nav-view]');
     for (var i = 0; i < items.length; i++) {
       items[i].classList.toggle('active', items[i].getAttribute('data-nav-view') === navView);
@@ -89,8 +96,7 @@
     { view: 'archive', label: '档案馆', short: '档案馆', icon: '🏠' },
     { view: 'vocab', label: '词汇汇总', short: '词汇', icon: '🔤' },
     { view: 'wordbook', label: '生词本', short: '生词本', icon: '⭐', count: true },
-    { view: 'quiz', label: '题库', short: '题库', icon: '📝', badge: '即将上线',
-      soon: '真题题库正在建设中，题目收齐核对后上线，敬请期待～' }
+    { view: 'quiz', label: '题库', short: '题库', icon: '📝' }
   ];
 
   var toastTimer = null;
@@ -111,6 +117,7 @@
   function goView(view) {
     if (view === 'vocab') { showView('vocab'); loadVocab(); }
     else if (view === 'wordbook') { showView('wordbook'); renderWordbook(); }
+    else if (view === 'quiz') { showView('quiz'); loadQuizList(); }
     else showView('archive');
   }
 
@@ -166,9 +173,9 @@
         }
         openReader(ed.date, idx, seriesOf(ed));
       } },
-    { id: 'quiz', icon: '📝', name: '真题题库', badge: '即将上线', soon: true,
-      desc: '近年真题阅读、写作与翻译，附答案', num: '建设中 · 敬请期待',
-      action: function () { showToast('真题题库正在建设中，题目收齐核对后上线，敬请期待～'); } },
+    { id: 'quiz', icon: '📝', name: '真题题库',
+      desc: '2023–2026 真题：阅读、听力判分，写作翻译附参考', num: '8 场 12 套 · 开始做题 →',
+      action: function () { goView('quiz'); } },
     { id: 'vocab', icon: '🔤', name: '词汇汇总', desc: '阅读精练、B辑、Roy核心词与我的单词',
       numId: 'mod-vocab-num', num: '加载中…',
       action: function () { goView('vocab'); } },
@@ -1431,6 +1438,458 @@
     ftTimer = setTimeout(function () { runFulltextSearch(q); }, 300);
   }
 
+  /* ---------- 真题题库 ---------- */
+  var zhentiIndex = null;
+  var zhentiIndexPromise = null;
+  var quizCurrent = null;
+  var quizSection = 'writing';
+  var quizAnswers = {};
+  var quizSubmitted = {};
+  var quizActiveBlank = null;
+  var QUIZ_LABELS = {
+    writing: '写作', listening: '听力', cloze: '选词填空',
+    matching: '长篇阅读', careful: '仔细阅读', translation: '翻译'
+  };
+
+  function quizRecordText(setId) {
+    var rec = zhentiRecords[setId] || {};
+    var parts = [];
+    ['listening', 'cloze', 'matching', 'careful'].forEach(function (sec) {
+      if (rec[sec]) parts.push(QUIZ_LABELS[sec] + ' ' + rec[sec].score + '/' + rec[sec].total);
+    });
+    return parts.length ? ('已做 · ' + parts.join(' · ')) : '未做';
+  }
+
+  function loadQuizList() {
+    var list = document.getElementById('quiz-list');
+    if (!list) return;
+    if (zhentiIndex) { renderQuizList(); return; }
+    if (!zhentiIndexPromise) {
+      zhentiIndexPromise = fetch('zhenti/index.json')
+        .then(function (r) { if (!r.ok) throw new Error('load'); return r.json(); })
+        .then(function (data) { zhentiIndex = data; return data; })
+        .catch(function (e) { zhentiIndexPromise = null; throw e; });
+    }
+    zhentiIndexPromise.then(renderQuizList).catch(function () {
+      list.innerHTML = '';
+      list.appendChild(el('p', 'empty', '题库加载失败，请刷新页面重试。'));
+    });
+  }
+
+  function renderQuizList() {
+    var list = document.getElementById('quiz-list');
+    if (!list || !zhentiIndex) return;
+    list.innerHTML = '';
+    zhentiIndex.exams.forEach(function (exam) {
+      var card = el('article', 'card quiz-exam-card');
+      var head = el('div', 'card-head');
+      head.appendChild(el('span', 'card-date', exam.label));
+      head.appendChild(el('span', 'badge', exam.sets.length + ' 套'));
+      card.appendChild(head);
+      var wrap = el('div', 'quiz-set-list');
+      exam.sets.forEach(function (meta) {
+        var btn = el('button', 'quiz-set-btn');
+        btn.type = 'button';
+        btn.setAttribute('data-quiz-set', meta.id);
+        var top = el('span', 'quiz-set-top');
+        top.appendChild(el('span', 'quiz-set-name', meta.label));
+        top.appendChild(el('span', 'tag', meta.hasListening ? '含听力' : '阅读/写作/翻译'));
+        btn.appendChild(top);
+        btn.appendChild(el('span', 'quiz-set-note', meta.sourceNote || ''));
+        var rec = el('span', 'quiz-record', quizRecordText(meta.id));
+        if (quizRecordText(meta.id) !== '未做') rec.classList.add('done');
+        btn.appendChild(rec);
+        if (meta.answerGaps && meta.answerGaps.length) {
+          btn.appendChild(el('span', 'quiz-gap', meta.answerGaps.join('；')));
+        }
+        btn.addEventListener('click', function () { openQuizSet(meta); });
+        wrap.appendChild(btn);
+      });
+      card.appendChild(wrap);
+      list.appendChild(card);
+    });
+  }
+
+  function openQuizSet(meta) {
+    showView('quiz-set');
+    var head = document.getElementById('quiz-set-head');
+    var tabs = document.getElementById('quiz-tabs');
+    var body = document.getElementById('quiz-body');
+    head.innerHTML = '';
+    tabs.innerHTML = '';
+    body.innerHTML = '';
+    body.appendChild(el('p', 'empty', '试卷加载中…'));
+    fetch(meta.file)
+      .then(function (r) { if (!r.ok) throw new Error('load'); return r.json(); })
+      .then(function (data) {
+        quizCurrent = data;
+        quizSection = 'writing';
+        quizAnswers = { listening: {}, cloze: {}, matching: {}, careful: {} };
+        quizSubmitted = {};
+        quizActiveBlank = null;
+        renderQuizSet();
+      })
+      .catch(function () {
+        body.innerHTML = '';
+        body.appendChild(el('p', 'empty', '试卷加载失败，请返回题库重试。'));
+      });
+  }
+
+  function renderQuizSet() {
+    if (!quizCurrent) return;
+    var head = document.getElementById('quiz-set-head');
+    head.innerHTML = '';
+    head.appendChild(el('div', 'reader-date', '大学英语六级真题'));
+    head.appendChild(el('h2', 'reader-title', quizCurrent.examLabel + ' · ' + quizCurrent.setLabel));
+    if (quizCurrent.sourceNote) head.appendChild(el('p', 'reader-src', quizCurrent.sourceNote));
+    if (quizCurrent.answerGaps && quizCurrent.answerGaps.length) {
+      head.appendChild(el('p', 'quiz-gap', quizCurrent.answerGaps.join('；')));
+    }
+    var tabs = document.getElementById('quiz-tabs');
+    tabs.innerHTML = '';
+    quizCurrent.parts.forEach(function (part) {
+      var b = el('button', 'rtab' + (part === quizSection ? ' active' : ''), QUIZ_LABELS[part]);
+      b.type = 'button';
+      b.setAttribute('data-quiz-section', part);
+      b.addEventListener('click', function () {
+        quizSection = part;
+        renderQuizSet();
+      });
+      tabs.appendChild(b);
+    });
+    renderQuizBody(false);
+  }
+
+  function quizAppendParas(parent, text, cls) {
+    splitParas(text).forEach(function (p) { parent.appendChild(el('p', cls || 'en-p', p)); });
+  }
+
+  function quizCorrectMap(section) {
+    var map = {};
+    if (!quizCurrent) return map;
+    if (section === 'listening' && quizCurrent.listening) {
+      quizCurrent.listening.questions.forEach(function (q) { map[q.no] = q.answer; });
+    } else if (section === 'cloze') {
+      map = quizCurrent.reading.cloze.answers || {};
+    } else if (section === 'matching') {
+      map = quizCurrent.reading.matching.answers || {};
+    } else if (section === 'careful') {
+      quizCurrent.reading.careful.forEach(function (passage) {
+        passage.questions.forEach(function (q) { map[q.no] = q.answer; });
+      });
+    }
+    return map;
+  }
+
+  function quizResult(section) {
+    var correct = quizCorrectMap(section);
+    var answers = quizAnswers[section] || {};
+    var total = Object.keys(correct).length;
+    var answered = 0, score = 0;
+    Object.keys(correct).forEach(function (no) {
+      if (answers[no]) answered++;
+      if (correct[no] && answers[no] === correct[no]) score++;
+    });
+    return { score: score, total: total, answered: answered, correct: correct };
+  }
+
+  function quizSubmitBar(parent, section) {
+    var bar = el('div', 'quiz-submit-bar');
+    var result = quizResult(section);
+    if (quizSubmitted[section]) {
+      bar.appendChild(el('span', 'quiz-score', '本节得分 ' + result.score + '/' + result.total));
+      var redo = el('button', 'wb-btn', '重做');
+      redo.type = 'button';
+      redo.addEventListener('click', function () {
+        quizAnswers[section] = {};
+        quizSubmitted[section] = false;
+        quizActiveBlank = null;
+        if (zhentiRecords[quizCurrent.id]) {
+          delete zhentiRecords[quizCurrent.id][section];
+          lsSave(LS_ZHENTI, zhentiRecords);
+        }
+        renderQuizBody(true);
+      });
+      bar.appendChild(redo);
+    } else {
+      var submit = el('button', 'checkin-btn quiz-submit', '提交判分');
+      submit.type = 'button';
+      submit.addEventListener('click', function () {
+        var now = quizResult(section);
+        var missing = now.total - now.answered;
+        if (missing > 0 && typeof window.confirm === 'function' &&
+            !window.confirm('还有 ' + missing + ' 题未答，确定提交吗？')) return;
+        quizSubmitted[section] = true;
+        if (!zhentiRecords[quizCurrent.id]) zhentiRecords[quizCurrent.id] = {};
+        zhentiRecords[quizCurrent.id][section] = {
+          score: now.score, total: now.total, at: new Date().toISOString()
+        };
+        lsSave(LS_ZHENTI, zhentiRecords);
+        renderQuizBody(true);
+      });
+      bar.appendChild(submit);
+      bar.appendChild(el('span', 'quiz-progress', '已答 ' + result.answered + '/' + result.total));
+    }
+    parent.appendChild(bar);
+  }
+
+  function quizFeedback(parent, section, no) {
+    if (!quizSubmitted[section]) return;
+    var correct = quizCorrectMap(section)[no];
+    var mine = (quizAnswers[section] || {})[no];
+    var text, cls;
+    if (!correct) { text = '答案待补'; cls = 'quiz-feedback pending'; }
+    else if (mine === correct) { text = '✓ 回答正确'; cls = 'quiz-feedback correct'; }
+    else { text = '✗ 正确答案：' + correct; cls = 'quiz-feedback wrong'; }
+    parent.appendChild(el('p', cls, text));
+  }
+
+  function renderQuizChoice(parent, section, q, stemText) {
+    var box = el('div', 'quiz-question');
+    box.appendChild(el('p', 'quiz-stem', q.no + '. ' + (stemText || '')));
+    var opts = el('div', 'quiz-options');
+    Object.keys(q.options).sort().forEach(function (letter) {
+      var b = el('button', 'quiz-option');
+      b.type = 'button';
+      b.setAttribute('data-quiz-option', section + '-' + q.no + '-' + letter);
+      b.appendChild(el('span', 'quiz-option-letter', letter));
+      b.appendChild(el('span', null, q.options[letter]));
+      var mine = (quizAnswers[section] || {})[q.no];
+      if (mine === letter) b.classList.add('selected');
+      if (quizSubmitted[section]) {
+        b.disabled = true;
+        if (q.answer === letter) b.classList.add('correct');
+        else if (mine === letter) b.classList.add('wrong');
+      }
+      b.addEventListener('click', function () {
+        if (quizSubmitted[section]) return;
+        quizAnswers[section][q.no] = letter;
+        renderQuizBody(true);
+      });
+      opts.appendChild(b);
+    });
+    box.appendChild(opts);
+    quizFeedback(box, section, q.no);
+    parent.appendChild(box);
+  }
+
+  function renderQuizReference(parent, item, kind) {
+    var isWriting = kind === 'writing';
+    var reference = isWriting ? item.sample : item.reference;
+    var url = isWriting ? item.sampleUrl : item.referenceUrl;
+    var label = isWriting ? '参考范文' : '参考译文';
+    if (reference) {
+      var box = el('div', 'quiz-reference');
+      box.hidden = true;
+      quizAppendParas(box, reference, isWriting ? 'en-p' : 'en-p');
+      var btn = el('button', 'wb-btn quiz-ref-btn', '查看' + label);
+      btn.type = 'button';
+      btn.addEventListener('click', function () {
+        box.hidden = !box.hidden;
+        btn.textContent = box.hidden ? ('查看' + label) : ('收起' + label);
+      });
+      parent.appendChild(btn);
+      parent.appendChild(box);
+    } else if (url) {
+      var link = el('a', 'wb-btn quiz-ref-link', '查看' + label + '（懒笔记）');
+      link.href = url;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      parent.appendChild(link);
+    } else {
+      parent.appendChild(el('p', 'quiz-gap', label + '待补'));
+    }
+  }
+
+  function renderQuizWriting(parent, kind) {
+    var items = quizCurrent[kind].items || [];
+    items.forEach(function (item, idx) {
+      var card = el('article', 'card quiz-paper-card');
+      card.appendChild(el('h3', 'quiz-card-title',
+        item.label || (kind === 'writing' ? '写作题' : '翻译题') +
+        (items.length > 1 ? ' ' + (idx + 1) : '')));
+      quizAppendParas(card, item.prompt, kind === 'writing' ? 'en-p' : 'zh-p');
+      renderQuizReference(card, item, kind);
+      parent.appendChild(card);
+    });
+  }
+
+  function renderQuizListening(parent) {
+    var data = quizCurrent.listening;
+    var card = el('article', 'card quiz-paper-card');
+    card.appendChild(el('h3', 'quiz-card-title', '听力理解（25 题）'));
+    if (data.sharedWithSet) {
+      card.appendChild(el('p', 'hint', '本套听力与第' + data.sharedWithSet + '套共用。'));
+    }
+    if (data.audioUrl) {
+      var link = el('a', 'pdf-btn quiz-audio-btn', '▶ 去懒笔记听听力音频');
+      link.href = data.audioUrl;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      card.appendChild(link);
+      card.appendChild(el('p', 'hint', '音频在懒笔记外部站点播放，进站后按考期/套次选择；听完回到这里作答。'));
+    }
+    parent.appendChild(card);
+    data.questions.forEach(function (q) { renderQuizChoice(parent, 'listening', q, ''); });
+    quizSubmitBar(parent, 'listening');
+  }
+
+  function renderQuizCloze(parent) {
+    var data = quizCurrent.reading.cloze;
+    var submitted = !!quizSubmitted.cloze;
+    parent.appendChild(el('p', 'hint quiz-instruction',
+      '先点正文中的空号，再点下方词库选词填入；已用词会置灰，再点已填的词可取消。'));
+    var card = el('article', 'card quiz-paper-card quiz-passage');
+    splitParas(data.passage).forEach(function (para) {
+      var p = el('p', 'en-p');
+      var re = /__\((2[6-9]|3[0-5])\)__|\((2[6-9]|3[0-5])\)/g;
+      var last = 0, m;
+      while ((m = re.exec(para)) !== null) {
+        if (m.index > last) p.appendChild(document.createTextNode(para.slice(last, m.index)));
+        (function (no) {
+          var mine = quizAnswers.cloze[no];
+          var b = el('button', 'quiz-blank');
+          b.type = 'button';
+          b.setAttribute('data-quiz-blank', String(no));
+          b.textContent = mine ? (no + ' ' + mine + '. ' + data.options[mine]) : ('(' + no + ') ______');
+          if (quizActiveBlank === no) b.classList.add('active');
+          if (submitted) {
+            b.disabled = true;
+            if (!data.answers[no]) b.classList.add('pending');
+            else b.classList.add(mine === data.answers[no] ? 'correct' : 'wrong');
+          }
+          b.addEventListener('click', function () {
+            quizActiveBlank = no;
+            renderQuizBody(true);
+          });
+          p.appendChild(b);
+        })(m[1] || m[2]);
+        last = m.index + m[0].length;
+      }
+      if (last < para.length) p.appendChild(document.createTextNode(para.slice(last)));
+      card.appendChild(p);
+    });
+    parent.appendChild(card);
+
+    var bank = el('div', 'quiz-word-bank');
+    var usedBy = {};
+    Object.keys(quizAnswers.cloze).forEach(function (no) { usedBy[quizAnswers.cloze[no]] = no; });
+    Object.keys(data.options).sort().forEach(function (letter) {
+      var b = el('button', 'quiz-word');
+      b.type = 'button';
+      b.setAttribute('data-quiz-word', letter);
+      b.appendChild(el('span', 'quiz-option-letter', letter));
+      b.appendChild(el('span', null, data.options[letter]));
+      var owner = usedBy[letter];
+      if (owner) b.classList.add('used');
+      if (submitted || (owner && owner !== quizActiveBlank)) b.disabled = true;
+      b.addEventListener('click', function () {
+        var target = quizActiveBlank;
+        if (!target) {
+          for (var no = 26; no <= 35; no++) {
+            if (!quizAnswers.cloze[String(no)]) { target = String(no); break; }
+          }
+        }
+        if (!target) return;
+        if (quizAnswers.cloze[target] === letter) {
+          delete quizAnswers.cloze[target];
+          quizActiveBlank = target;
+        } else {
+          quizAnswers.cloze[target] = letter;
+          quizActiveBlank = null;
+          for (var n = 26; n <= 35; n++) {
+            if (!quizAnswers.cloze[String(n)]) { quizActiveBlank = String(n); break; }
+          }
+        }
+        renderQuizBody(true);
+      });
+      bank.appendChild(b);
+    });
+    parent.appendChild(bank);
+    if (submitted) {
+      var fb = el('div', 'quiz-answer-list');
+      Object.keys(data.answers).sort().forEach(function (no) {
+        var ans = data.answers[no];
+        var line = el('p', 'quiz-feedback ' + (!ans ? 'pending' :
+          (quizAnswers.cloze[no] === ans ? 'correct' : 'wrong')),
+          no + '. ' + (ans ? (ans + '. ' + data.options[ans]) : '答案待补'));
+        fb.appendChild(line);
+      });
+      parent.appendChild(fb);
+    }
+    quizSubmitBar(parent, 'cloze');
+  }
+
+  function renderQuizMatching(parent) {
+    var data = quizCurrent.reading.matching;
+    var card = el('article', 'card quiz-paper-card quiz-passage');
+    quizAppendParas(card, data.passage, 'en-p');
+    parent.appendChild(card);
+    var letters = [];
+    data.passage.split('\n').forEach(function (line) {
+      var m = line.trim().match(/^\[?([A-O])[\]\)]/);
+      if (m && letters.indexOf(m[1]) === -1) letters.push(m[1]);
+    });
+    if (!letters.length) letters = 'ABCDEFGHIJKLMNO'.split('');
+    data.statements.forEach(function (s) {
+      var box = el('div', 'quiz-question');
+      box.appendChild(el('p', 'quiz-stem', s.no + '. ' + s.text));
+      var row = el('div', 'quiz-match-row');
+      row.appendChild(el('span', null, '所在段落：'));
+      var select = el('select', 'quiz-select');
+      select.setAttribute('aria-label', '第' + s.no + '题所在段落');
+      select.setAttribute('data-quiz-match', String(s.no));
+      var blank = el('option', null, '请选择');
+      blank.value = '';
+      select.appendChild(blank);
+      letters.forEach(function (letter) {
+        var opt = el('option', null, letter);
+        opt.value = letter;
+        select.appendChild(opt);
+      });
+      select.value = quizAnswers.matching[s.no] || '';
+      select.disabled = !!quizSubmitted.matching;
+      select.addEventListener('change', function () {
+        if (select.value) quizAnswers.matching[s.no] = select.value;
+        else delete quizAnswers.matching[s.no];
+        renderQuizBody(true);
+      });
+      row.appendChild(select);
+      box.appendChild(row);
+      quizFeedback(box, 'matching', s.no);
+      parent.appendChild(box);
+    });
+    quizSubmitBar(parent, 'matching');
+  }
+
+  function renderQuizCareful(parent) {
+    quizCurrent.reading.careful.forEach(function (passage, idx) {
+      var card = el('article', 'card quiz-paper-card quiz-passage');
+      card.appendChild(el('h3', 'quiz-card-title', 'Passage ' + (idx + 1)));
+      quizAppendParas(card, passage.passage, 'en-p');
+      parent.appendChild(card);
+      passage.questions.forEach(function (q) {
+        renderQuizChoice(parent, 'careful', q, q.stem);
+      });
+    });
+    quizSubmitBar(parent, 'careful');
+  }
+
+  function renderQuizBody(preserveScroll) {
+    if (!quizCurrent) return;
+    var y = preserveScroll && typeof window.scrollY === 'number' ? window.scrollY : 0;
+    var body = document.getElementById('quiz-body');
+    body.innerHTML = '';
+    if (quizSection === 'writing') renderQuizWriting(body, 'writing');
+    else if (quizSection === 'translation') renderQuizWriting(body, 'translation');
+    else if (quizSection === 'listening') renderQuizListening(body);
+    else if (quizSection === 'cloze') renderQuizCloze(body);
+    else if (quizSection === 'matching') renderQuizMatching(body);
+    else if (quizSection === 'careful') renderQuizCareful(body);
+    if (preserveScroll && typeof window.scrollTo === 'function') window.scrollTo(0, y);
+  }
+
+
   /* ---------- wiring ---------- */
 
   buildNav();
@@ -1446,6 +1905,8 @@
   updateWordbookTab();
   renderWordbook();
   document.getElementById('reader-back').addEventListener('click', function () { showView('archive'); });
+  var quizBack = document.getElementById('quiz-back');
+  if (quizBack) quizBack.addEventListener('click', function () { goView('quiz'); });
   document.getElementById('reader-body').addEventListener('dblclick', function (e) {
     if (!speechSupported || reader.tab !== 'en') return;
     var target = e && e.target;

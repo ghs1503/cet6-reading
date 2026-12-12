@@ -1,0 +1,274 @@
+{
+  "exams": [
+    {
+      "id": "2026-06",
+      "label": "2026年6月",
+      "sets": [
+        {
+          "id": "2026-06-set1",
+          "set": 1,
+          "label": "第1套",
+          "file": "zhenti/2026-06-set1.json",
+          "parts": [
+            "writing",
+            "listening",
+            "cloze",
+            "matching",
+            "careful",
+            "translation"
+          ],
+          "hasListening": true,
+          "writingCount": 1,
+          "translationCount": 1,
+          "sourceNote": "整套真题（含听力题目，音频在懒笔记外部站点播放）",
+          "answerGaps": []
+        },
+        {
+          "id": "2026-06-set2",
+          "set": 2,
+          "label": "第2套",
+          "file": "zhenti/2026-06-set2.json",
+          "parts": [
+            "writing",
+            "listening",
+            "cloze",
+            "matching",
+            "careful",
+            "translation"
+          ],
+          "hasListening": true,
+          "writingCount": 1,
+          "translationCount": 1,
+          "sourceNote": "整套真题（含听力题目，音频在懒笔记外部站点播放）",
+          "answerGaps": []
+        },
+        {
+          "id": "2026-06-set3",
+          "set": 3,
+          "label": "第3套",
+          "file": "zhenti/2026-06-set3.json",
+          "parts": [
+            "writing",
+            "listening",
+            "cloze",
+            "matching",
+            "careful",
+            "translation"
+          ],
+          "hasListening": true,
+          "writingCount": 1,
+          "translationCount": 1,
+          "sourceNote": "整套真题（含听力题目，音频在懒笔记外部站点播放）",
+          "answerGaps": []
+        }
+      ]
+    },
+    {
+      "id": "2025-12",
+      "label": "2025年12月",
+      "sets": [
+        {
+          "id": "2025-12-set1",
+          "set": 1,
+          "label": "第1套",
+          "file": "zhenti/2025-12-set1.json",
+          "parts": [
+            "writing",
+            "listening",
+            "cloze",
+            "matching",
+            "careful",
+            "translation"
+          ],
+          "hasListening": true,
+          "writingCount": 1,
+          "translationCount": 1,
+          "sourceNote": "整套真题（含听力题目，音频在懒笔记外部站点播放）",
+          "answerGaps": []
+        },
+        {
+          "id": "2025-12-set2",
+          "set": 2,
+          "label": "第2套",
+          "file": "zhenti/2025-12-set2.json",
+          "parts": [
+            "writing",
+            "listening",
+            "cloze",
+            "matching",
+            "careful",
+            "translation"
+          ],
+          "hasListening": true,
+          "writingCount": 1,
+          "translationCount": 1,
+          "sourceNote": "整套真题（含听力题目，音频在懒笔记外部站点播放）",
+          "answerGaps": []
+        },
+        {
+          "id": "2025-12-set3",
+          "set": 3,
+          "label": "第3套",
+          "file": "zhenti/2025-12-set3.json",
+          "parts": [
+            "writing",
+            "listening",
+            "cloze",
+            "matching",
+            "careful",
+            "translation"
+          ],
+          "hasListening": true,
+          "writingCount": 1,
+          "translationCount": 1,
+          "sourceNote": "整套真题（含听力题目，音频在懒笔记外部站点播放）",
+          "answerGaps": []
+        }
+      ]
+    },
+    {
+      "id": "2025-06",
+      "label": "2025年6月",
+      "sets": [
+        {
+          "id": "2025-06-set1",
+          "set": 1,
+          "label": "阅读第1套 · 写作3题",
+          "file": "zhenti/2025-06-set1.json",
+          "parts": [
+            "writing",
+            "cloze",
+            "matching",
+            "careful",
+            "translation"
+          ],
+          "hasListening": false,
+          "writingCount": 3,
+          "translationCount": 1,
+          "sourceNote": "阅读1套、写作3题、翻译1题；听力题目未收录",
+          "answerGaps": []
+        }
+      ]
+    },
+    {
+      "id": "2024-12",
+      "label": "2024年12月",
+      "sets": [
+        {
+          "id": "2024-12-set1",
+          "set": 1,
+          "label": "阅读第1套 · 写作3题",
+          "file": "zhenti/2024-12-set1.json",
+          "parts": [
+            "writing",
+            "cloze",
+            "matching",
+            "careful",
+            "translation"
+          ],
+          "hasListening": false,
+          "writingCount": 3,
+          "translationCount": 1,
+          "sourceNote": "阅读1套、写作3题、翻译1题；听力题目未收录",
+          "answerGaps": []
+        }
+      ]
+    },
+    {
+      "id": "2024-06",
+      "label": "2024年6月",
+      "sets": [
+        {
+          "id": "2024-06-set1",
+          "set": 1,
+          "label": "阅读第1套 · 写作3题",
+          "file": "zhenti/2024-06-set1.json",
+          "parts": [
+            "writing",
+            "cloze",
+            "matching",
+            "careful",
+            "translation"
+          ],
+          "hasListening": false,
+          "writingCount": 3,
+          "translationCount": 1,
+          "sourceNote": "阅读1套、写作3题、翻译1题；听力题目未收录",
+          "answerGaps": []
+        }
+      ]
+    },
+    {
+      "id": "2023-12",
+      "label": "2023年12月",
+      "sets": [
+        {
+          "id": "2023-12-set1",
+          "set": 1,
+          "label": "阅读第1套 · 写作3题",
+          "file": "zhenti/2023-12-set1.json",
+          "parts": [
+            "writing",
+            "cloze",
+            "matching",
+            "careful",
+            "translation"
+          ],
+          "hasListening": false,
+          "writingCount": 3,
+          "translationCount": 3,
+          "sourceNote": "阅读1套、写作3题、翻译3题；听力题目未收录",
+          "answerGaps": []
+        }
+      ]
+    },
+    {
+      "id": "2023-06",
+      "label": "2023年6月",
+      "sets": [
+        {
+          "id": "2023-06-set1",
+          "set": 1,
+          "label": "阅读第1套 · 写作3题",
+          "file": "zhenti/2023-06-set1.json",
+          "parts": [
+            "writing",
+            "cloze",
+            "matching",
+            "careful",
+            "translation"
+          ],
+          "hasListening": false,
+          "writingCount": 3,
+          "translationCount": 3,
+          "sourceNote": "阅读1套、写作3题、翻译3题；听力题目未收录",
+          "answerGaps": []
+        }
+      ]
+    },
+    {
+      "id": "2023-03",
+      "label": "2023年3月加考",
+      "sets": [
+        {
+          "id": "2023-03-set1",
+          "set": 1,
+          "label": "阅读第1套 · 写作3题",
+          "file": "zhenti/2023-03-set1.json",
+          "parts": [
+            "writing",
+            "cloze",
+            "matching",
+            "careful",
+            "translation"
+          ],
+          "hasListening": false,
+          "writingCount": 3,
+          "translationCount": 3,
+          "sourceNote": "阅读1套、写作3题、翻译3题；听力题目未收录",
+          "answerGaps": []
+        }
+      ]
+    }
+  ]
+}

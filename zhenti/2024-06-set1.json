@@ -1,0 +1,262 @@
+{
+  "id": "2024-06-set1",
+  "exam": "2024-06",
+  "examLabel": "2024年6月",
+  "set": 1,
+  "setLabel": "阅读第1套 · 写作3题",
+  "writing": {
+    "items": [
+      {
+        "label": "写作题 1",
+        "prompt": "Directions: For this part, you are allowed 30 minutes to write an essay that begins with the sentence \"There is a growing awareness of the importance of digital literacy and skills in today's world.\" You can make comments, cite examples or use your personal experiences to develop your essay. You should write at least 150 words but no more than 200 words. You should copy the sentence given in quotes at the beginning of your essay.",
+        "sample": "There is a growing awareness of the importance of digital literacy and skills in today's world. Some believe that digital literacy is the key to success, while others argue that it is not compulsory for everyone to learn. Personally, I find the former view more reasonable.\nFirstly, digital literacy is crucial for students in today's world. It enables students to develop critical thinking and problem-solving skills, preparing them for future careers in a technology-driven society. Secondly, digital skills are essential for success in the modern workplace. Employers increasingly require employees who can utilize technology to streamline processes, analyze data, and solve problems. For instance, the ability to use software applications such as Microsoft Office or data analysis tools like Excel can greatly enhance one's productivity and employability. Lastly, digital literacy is invaluable in daily life. From managing personal finances online to accessing information and services, digital skills are essential for navigating the digital world.\nIn conclusion, digital literacy and skills are of paramount importance in today's world. As technology continues to evolve, it is crucial that we invest in developing digital literacy skills to navigate and thrive in the digital age.",
+        "sampleUrl": null
+      },
+      {
+        "label": "写作题 2",
+        "prompt": "Directions: For this part, you are allowed 30 minutes to write an essay that begins with the sentence \"Nowadays more and more college students have come to realize social practice and academic learning are equally important.\" You can make comments, cite examples or use your personal experiences to develop your essay. You should write at least 150 words but no more than 200 words. You should copy the sentence given in quotes at the beginning of your essay.",
+        "sample": "There is a growing awareness of the equal importance of social practice and academic learning in today's world. Some believe that social practice is the key to success, while others argue that it is not compulsory for everyone to engage in. Personally, I find the former view more reasonable.\nFirstly, social practice is essential for students. It allows them to apply what they have learned in the classroom to real-life scenarios, enhancing their understanding and reinforcing their knowledge. For example, participating in internships or volunteer work can provide students with valuable insights into their chosen field and help them develop practical skills that cannot be learned from textbooks. Secondly, in the workplace, employers value individuals who can effectively collaborate, communicate, and adapt to different situations. Lastly, in daily life, social practice enables individuals to interact effectively with others, resolve conflicts, and make informed decisions.\nIn conclusion, social practice and academic learning are of equal importance in today's world. By recognizing and embracing the value of both, we can foster a society that values knowledge, practical skills, and social responsibility.",
+        "sampleUrl": null
+      },
+      {
+        "label": "写作题 3",
+        "prompt": "Directions: For this part, you are allowed 30 minutes to write an essay that begins with the sentence \"Nowadays, cultivating independent learning ability is becoming increasingly crucial for personal development.\" You can make comments, cite examples or use your personal experiences to develop your essay. You should write at least 150 words but no more than 200 words. (You should copy the sentence given in quotes at the beginning of your essay.)",
+        "sample": "Nowadays, cultivating independent learning ability is becoming increasingly crucial for personal development. As knowledge updates at an unprecedented pace, the skills we master at school can no longer carry us through an entire career, which makes the capacity to learn on our own a decisive advantage.\nTo begin with, self-directed learning keeps us competitive. Those who can teach themselves new tools quickly adapt to changing workplaces, while those who wait to be taught inevitably fall behind. Take my own experience: when our university suddenly shifted to online courses, I taught myself data analysis through free tutorials, and that skill later helped me stand out in an internship. Moreover, lifelong learning nurtures independent thinking, enabling us to judge information critically rather than swallow it blindly.\nIn conclusion, independent learning is far more than an academic skill; it is a lifelong engine that drives personal growth. Therefore, we should consciously develop this ability and treat every day as a chance to learn.",
+        "sampleUrl": null
+      }
+    ]
+  },
+  "listening": null,
+  "reading": {
+    "cloze": {
+      "passage": "It's quite remarkable how different genres of music can spark unique feelings, emotions, and memories. Studies have shown that music can reduce stress and anxiety before surgeries and we are all attracted toward our own unique life soundtrack.\nIf you're looking to (26) stress, you might want to give classical music a try.\nThe sounds of classical music produce a calming effect letting (27) pleasure-inducing dopamine(多巴胺) in the brain that helps control attention, learning and emotional responses. It can also turn down the body's stress response, resulting in an overall happier mood. It turns out a pleasant mood can lead to (28) in a person's thinking.\nAlthough there are many great (29) of classical music like Bach, Beethoven and Handel, none of these artists' music seems to have the same health effects as Mozart's does. According to researchers, listening to Mozart can increase brain wave activity and improve (30) function. Another study found that the distinctive features of Mozart's music trigger parts of the brain that are responsible for high-level mental functions. Even maternity (31) use Mozart to help newborn babies adapt to life outside of the mother's belly.\nIt has been found that listening to classical music (32) reduces a person's blood pressure. Researchers believe that the calming sounds of classical music may help your heart (33) from stress. Classical music can also be a great tool to help people who have trouble sleeping. One study found that students who had trouble sleeping slept better while they were listening to classical music.\nWhether classical music is something that you listen to on a regular basis or not, it wouldn't (34) to take time out of your day to listen to music that you find (35). You will be surprised at how good it makes you feel and the potentially positive change in your health.",
+      "options": {
+        "A": "alleviate",
+        "B": "clarity",
+        "C": "cognitive",
+        "D": "composers",
+        "E": "hurt",
+        "F": "inhibiting",
+        "G": "interrogation",
+        "H": "intrinsically",
+        "I": "loose",
+        "J": "majestic",
+        "K": "mandatory",
+        "L": "recover",
+        "M": "significantly",
+        "N": "soothing",
+        "O": "wards"
+      },
+      "answers": {
+        "26": "A",
+        "27": "I",
+        "28": "B",
+        "29": "D",
+        "30": "C",
+        "31": "O",
+        "32": "M",
+        "33": "L",
+        "34": "E",
+        "35": "N"
+      }
+    },
+    "matching": {
+      "passage": "The Curious Case of the Tree That Owns Itself\n[A] In the city of Athens, Georgia, there exists a rather curious local landmark—a large white oak that is almost universally stated to own itself. Because of this, it is considered one of the most famous trees in the world. So how did this tree come to own itself and the land around it?\n[B] Sometime in the 19th century a Georgian called Colonel William Jackson reportedly took a liking to the said tree and endeavored to protect it from any danger. As to why he loved it so, the earliest documented account of this story is an anonymously written front page article in the Athens Weekly Banner published on August 12, 1890. It states, \"Col. Jackson had watched the tree grow from his childhood, and grew to love it almost as he would a human. Its luxuriant leaves and sturdy limbs had often protected him from the heavy rains, and out of its highest branches he had many a time gotten the eggs of the feathered singers. He watched its growth, and when reaching a ripe old age he saw the tree standing in its magnificent proportions, he was pained to think that after his death it would fall into the hands of those who might destroy it.\"\n[C] Towards this end, Jackson transferred by means of a deed ownership of the tree and a little land around it to the tree itself. The deed read, \"W. H. Jackson for and in consideration of the great affection which he bears the said tree, and his great desire to see it protected has conveyed unto the said oak tree entire possession of itself and of all land within eight feet of it on all sides.\"\n[D] In time, the tree came to be something of a tourist attraction, known as The Tree That Owns Itself. However, in the early 20th century, the tree started showing signs of its slow death, with little that could be done about it. Father time comes for us all eventually, even our often long lived, tall and leafy fellow custodians(看管者) of Earth. Finally, on October 9, 1942, the over 30 meter tall and 200-400 year old tree fell, rumor has it, as a result of a severe windstorm and/or via having previously died and its roots rotted.\n[E] About four years later, members of the Junior Ladies Garden Club (who'd tended to the tree before its unfortunate death) tracked down a small tree grown from a nut taken from the original tree. And so it was that on October 9, 1946, under the direction of Professor Roy Bowden of the College of Agriculture at the University of Georgia, this little tree was transplanted to the location of its ancestor. A couple of months later, an official ceremony was held featuring none other than the Mayor of Athens, Robert L McWhorter, to commemorate the occasion.\n[F] This new tree became known as The Son of the Tree That Owns Itself and it was assumed that, as the original tree's heir, it naturally inherited the land it stood on. Of course, there are many dozens of other trees known to exist descending from the original, as people taking a nut from it to grow elsewhere was a certainty. That said, to date, none of the original tree's other children have petitioned the courts for their share of the land, so it seems all good. In any event, The Son of the Tree That Owns Itself still stands today, though often referred to simply as The Tree That Owns Itself.\n[G] This all brings us around to whether Jackson ever actually gave legal ownership of the tree to itself in the first place and whether such a deed is legally binding.\n[H] Well, to begin with, it turns out Jackson only spent about three years of his life in Athens, starting at the age of 43 from 1829 to 1832, sort of dismissing the idea that he loved the tree from spending time under it as a child and watching it grow, and then worrying about what would happen to it after he died. Further, an extensive search of land ownership records in Athens does not seem to indicate Jackson ever owned the land the tree sits on.\n[I] He did live on a lot of land directly next to it for those three years, but whether he owned that land or not isn't clear. Whatever the case, in 1832 a four acre parcel, which included the land the tree was on and the neighboring land Jackson lived on, among others, was sold to University professor Malthus A Ward. In the transaction, Ward was required to pay Jackson a sum of $1,200 (about $31,000 today), either for the property itself or simply in compensation for improvements Jackson had made on the lot. In the end, whether he ever owned the neighboring lot or was simply allowed to use it while he allegedly worked at the University, he definitely never owned the lot the tree grew on, which is the most important bit for the topic at hand.\n[J] After Professor Ward purchased the land, Jackson and his family purchased a 655 acre parcel a few miles away and moved there. Ten years later, in 1844, Jackson seemed to have come into financial difficulties and had his little plantation seized by the Clarke County Sheriff's office and auctioned off to settle the mortgage. Thus, had he owned some land in Athens itself, including the land the tree sat on, presumably he would have sold it to raise funds or otherwise had it taken as well.\n[K] And whatever the case there, Jackson would have known property taxes needed to be paid on the deeded land for the tree to be truly secure in its future. Yet no account or record indicates any trust or the like was set up to facilitate this.\n[L] On top of all this, there is no hard evidence such a deed ever existed, despite the fact that deed records in Athens go back many decades before Jackson's death in 1876 and that it was supposed to have existed in 1890 in the archives according to the original anonymous news reporter who claims to have seen it.\n[M] As you might imagine from all of this, few give credit to this side of the story. So how did all of this come about then?\n[N] It is speculated to have been invented by the imagination of the said anonymous author at the Athens Weekly Banner in the aforementioned 1890 front page article titled \"Deeded to Itself\", which by the way contained several elements that are much more easily proved to be false. As to why the author would do this, it's speculated perhaps it was a 19th century version of a click-bait thought exercise on whether it would be legal for someone to deed such a non-conscious living thing to itself or not.\n[O] Whatever the case, the next known instance of the Tree That Owns Itself being mentioned wasn't until 1901 in the Centennial Edition of that same paper, the Athens Weekly Banner. This featured another account very clearly just copying the original article published about a decade before, only slightly reworded. The next account was in 1906, again in the Athens Weekly Banner, again very clearly copying the original account, only slightly reworded, the 19th century equivalent of re-posts when the audience has forgotten about the original.",
+      "statements": [
+        {
+          "no": 36,
+          "text": "Jackson was said to have transferred his ownership of the oak tree to itself in order to protect it from being destroyed."
+        },
+        {
+          "no": 37,
+          "text": "No proof has been found from an extensive search that Jackson had ever owned the land where the oak tree grew."
+        },
+        {
+          "no": 38,
+          "text": "When it was raining heavily, Jackson often took shelter under a big tree that is said to own itself."
+        },
+        {
+          "no": 39,
+          "text": "There is no evidence that Jackson had made arrangements to pay property taxes for the land on which the oak tree sat."
+        },
+        {
+          "no": 40,
+          "text": "Professor Ward paid Jackson over one thousand dollars when purchasing a piece of land from him."
+        },
+        {
+          "no": 41,
+          "text": "It is said the tree that owned itself fell in a heavy windstorm."
+        },
+        {
+          "no": 42,
+          "text": "The story of the oak tree is suspected to have been invented as a thought exercise."
+        },
+        {
+          "no": 43,
+          "text": "Jackson's little plantation was auctioned off to settle his debt in the mid-19th century."
+        },
+        {
+          "no": 44,
+          "text": "An official ceremony was held to celebrate the transplanting of a small tree to where its ancestor had stood."
+        },
+        {
+          "no": 45,
+          "text": "The story of the Tree That Owns Itself appeared in the local paper several times, with slight alterations in wording."
+        }
+      ],
+      "answers": {
+        "36": "C",
+        "37": "H",
+        "38": "B",
+        "39": "K",
+        "40": "I",
+        "41": "D",
+        "42": "N",
+        "43": "J",
+        "44": "E",
+        "45": "O"
+      }
+    },
+    "careful": [
+      {
+        "passage": "It is irrefutable that employees know the difference between right and wrong. So why don't more employees intervene when they see someone exhibiting at-risk behavior in the workplace?\nThere are a number of factors that influence whether people intervene. First, they need to be able to see a risky situation beginning to unfold. Second, the company's culture needs to make them feel safe to speak up. And third, they need to have the communication skills to say something effectively.\nThis is not strictly a workplace problem; it's a growing problem off the job too. Every day people witness things on the street and choose to stand idly by. This is known as the bystander effect—the more people who witness an event, the less likely anyone in that group is to help the victim. The psychology behind this is called diffusion of responsibility. Basically, the larger the crowd, the more people assume that someone else will take care of it—meaning no one effectively intervenes or acts in a moment of need.\nThis crowd mentality is strong enough for people to evade their known responsibilities. But it's not only frontline workers who don't make safety interventions in the workplace. There are also instances where supervisors do not intervene either.\nWhen a group of employees sees unsafe behavior not being addressed at a leadership level it creates the precedent that this is how these situations should be addressed, thus defining the safety culture for everyone.\nDespite the fact that workers are encouraged to intervene when they observe unsafe operations, this happens less than half of the time. Fear is the ultimate factor in not intervening. There is a fear of penalty, a fear that they'll have to do more work if they intervene. Unsuccessful attempts in the past are another strong contributing factor to why people don't intervene—they tend to prefer to defer that action to someone else for all future situations.\nOn many worksites, competent workers must be appointed. Part of their job is to intervene when workers perform a task without the proper equipment or if the conditions are unsafe. Competent workers are also required to stop work from continuing when there's a danger.\nSupervisors also play a critical role. Even if a competent person isn't required, supervisors need a broad set of skills to not only identify and alleviate workplace hazards but also build a safety climate within their team that supports intervening and open communication among them.\nBeyond competent workers and supervisors, it's important to educate everyone within the organization that they are obliged to intervene if they witness a possible unsafe act, whether you're a designated competent person, a supervisor or a frontline worker.",
+        "questions": [
+          {
+            "no": 46,
+            "stem": "What is one of the factors contributing to failure of intervention in face of risky behavior in the workplace?",
+            "options": {
+              "A": "Slack supervision style.",
+              "B": "Unfavorable workplace culture.",
+              "C": "Unforeseeable risk.",
+              "D": "Blocked communication."
+            },
+            "answer": "B"
+          },
+          {
+            "no": 47,
+            "stem": "What does the author mean by \"diffusion of responsibility\" (Para. 3)?",
+            "options": {
+              "A": "The more people are around, the more they need to worry about their personal safety.",
+              "B": "The more people who witness an event, the less likely anyone will venture to [source truncated]",
+              "C": "The more people idling around on the street, the more likely they need taking care of.",
+              "D": "The more people are around, the less chance someone will step forward to intervene."
+            },
+            "answer": "D"
+          },
+          {
+            "no": 48,
+            "stem": "What happens when unsafe behavior at the workplace is not addressed by the leaders?",
+            "options": {
+              "A": "No one will intervene when they see similar behaviors.",
+              "B": "Everyone will see it as the easiest way to deal with crisis.",
+              "C": "Workers have to take extra caution executing their duties.",
+              "D": "Workers are left to take care of the emergency themselves."
+            },
+            "answer": "A"
+          },
+          {
+            "no": 49,
+            "stem": "What is the ultimate reason workers won't act when they see unsafe operations?",
+            "options": {
+              "A": "Preference of deferring the action to others.",
+              "B": "Anticipation of leadership intervention.",
+              "C": "Fear of being isolated by coworkers.",
+              "D": "Fear of having to do more work."
+            },
+            "answer": "D"
+          },
+          {
+            "no": 50,
+            "stem": "What is critical to ensuring workplace safety?",
+            "options": {
+              "A": "Workers be trained to operate their equipment properly.",
+              "B": "Workers exhibiting at-risk behavior be strictly disciplined.",
+              "C": "Supervisors create a safety environment for timely intervention.",
+              "D": "Supervisors conduct effective communication with frontline workers."
+            },
+            "answer": "C"
+          }
+        ]
+      },
+      {
+        "passage": "The term \"environmentalist\" can mean different things. It used to refer to people trying to protect wildlife and natural ecosystems. In the 21st century, the term has evolved to capture the need to combat human-made climate change.\nThe distinction between these two strands of environmentalism is the cause of a split within the scientific community about nuclear energy.\nOn one side are purists who believe nuclear power isn't worth the risk and the exclusive solution to the climate crisis is renewable energy. The opposing side agrees that renewables are crucial, but says society needs an amount of power available to meet consumers' basic demands when the sun isn't shining and the wind isn't blowing. Nuclear energy, being far cleaner than oil, gas and coal, is a natural option, especially where hydroelectric capacity is limited.\nLeon Clarke, who helped author reports for the UN's Intergovernmental Panel on Climate Change, isn't an uncritical supporter of nuclear energy, but says it's a valuable option to have if we're serious about reaching carbon neutrality.\n\"Core to all of this is the degree to which you think we can actually meet climate goals with 100% renewables,\" he said. \"If you don't believe we can do it, and you care about the climate, you are forced to think about something like nuclear.\"\nThe achievability of universal 100% renewability is similarly contentious. Cities such as Burlington, Vermont, have been \"100% renewable\" for years. But these cities often have small populations, occasionally still rely on fossil fuel energy and have significant renewable resources at their immediate disposal. Meanwhile, countries that manage to run off renewables typically do so thanks to extraordinary hydroelectric capabilities.\nGermany stands as the best case study for a large, industrialized country pushing into green energy. Chancellor Angela Merkel in 2011 announced Energiewende, an energy transition that would phase out nuclear and coal while phasing in renewables. Wind and solar power generation has increased over 400% since 2010, and renewables provided 46% of the country's electricity in 2019.\nBut progress has halted in recent years. The instability of renewables doesn't just mean energy is often not produced at night, but also that solar and wind can overwhelm the grid during the day, forcing utilities to pay customers to use their electricity. Lagging grid infrastructure struggles to transport this overabundance of green energy from Germany's north to its industrial south, meaning many factories still run on coal and gas. The political limit has also been reached in some places, with citizens meeting the construction of new wind turbines with loud protests.\nThe result is that Germany's greenhouse gas emissions have fallen by around 11.5% since 2010—slower than the EU average of 13.5%.",
+        "questions": [
+          {
+            "no": 51,
+            "stem": "What accounts for the divide within the scientific community about nuclear energy?",
+            "options": {
+              "A": "Attention to combating human-made climate change.",
+              "B": "Emphasis on protecting wildlife and natural ecosystems.",
+              "C": "Evolution of the term \"green energy\" over the last century.",
+              "D": "Adherence to different interpretations of environmentalism."
+            },
+            "answer": "D"
+          },
+          {
+            "no": 52,
+            "stem": "What is the solution to energy shortage proposed by purists' opponents?",
+            "options": {
+              "A": "Relying on renewables firmly and exclusively.",
+              "B": "Using fossil fuel and green energy alternately.",
+              "C": "Opting for nuclear energy when necessary.",
+              "D": "Limiting people's non-basic consumption."
+            },
+            "answer": "C"
+          },
+          {
+            "no": 53,
+            "stem": "What point does the author want to make with cities like Burlington as an example?",
+            "options": {
+              "A": "It is controversial whether the goal of the whole world's exclusive dependence on renewables is attainable.",
+              "B": "It is contentious whether cities with large populations have renewable resources at their immediate disposal.",
+              "C": "It is arguable whether cities that manage to run off renewables have sustainable hydroelectric capabilities.",
+              "D": "It is debatable whether traditional fossil fuel energy can be done away with entirely throughout the world."
+            },
+            "answer": "A"
+          },
+          {
+            "no": 54,
+            "stem": "What do we learn about Germany regarding renewable energy?",
+            "options": {
+              "A": "It has increased its wind and solar power generation four times over the last two decades.",
+              "B": "It represents a good example of a major industrialized country promoting green energy.",
+              "C": "It relies on renewable energy to generate more than half of its electricity.",
+              "D": "It has succeeded in reaching the goal of energy transition set by Merkel."
+            },
+            "answer": "B"
+          },
+          {
+            "no": 55,
+            "stem": "What may be one of the reasons for Germany's progress having halted in recent years?",
+            "options": {
+              "A": "Its grid infrastructure's capacity has fallen behind its development of green energy.",
+              "B": "Its overabundance of green energy has forced power plants to suspend operation during daytime.",
+              "C": "Its industrial south is used to running factories on conventional energy supplies.",
+              "D": "Its renewable energy supplies are unstable both at night and during the day."
+            },
+            "answer": "A"
+          }
+        ]
+      }
+    ]
+  },
+  "translation": {
+    "items": [
+      {
+        "label": null,
+        "prompt": "中国的传统婚礼习俗历史悠久，从周朝开始就逐渐形成了一套完整的婚礼仪式，有些一直沿用至今。如今的中式婚礼习俗已有很大变化，但婚礼庆典仍然十分隆重。婚礼场地经过精心装饰，以象征喜庆 (jubilance) 的红色为主色调，摆放着许多祝愿新人幸福的物件。在婚礼上，新人要拜天地 (bow to Heaven and Earth)、拜父母和相互对拜，然后设宴招待宾客，并向宾客敬酒致谢。今天，许多年轻人依然钟情于传统的中式婚礼，体验独特而美好的中国式浪漫。",
+        "reference": "China's traditional wedding customs have a long history. A complete set of wedding ceremonies gradually took shape as early as the Zhou Dynasty, some of which have been followed to this day. Today's Chinese wedding customs have changed greatly, but the wedding celebration remains very grand. The wedding venue is elaborately decorated, with red—the color symbolizing jubilance—as the main tone, and many objects wishing the couple happiness are placed around it. At the wedding, the couple bow to Heaven and Earth, to their parents and to each other, then hold a banquet to entertain the guests and propose a toast to thank them. Today, many young people are still fond of traditional Chinese weddings, experiencing the unique and wonderful Chinese-style romance.",
+        "referenceUrl": null
+      }
+    ]
+  },
+  "sourceNote": "阅读1套、写作3题、翻译1题；听力题目未收录",
+  "parts": [
+    "writing",
+    "cloze",
+    "matching",
+    "careful",
+    "translation"
+  ],
+  "answerGaps": []
+}
