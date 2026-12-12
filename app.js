@@ -5,6 +5,7 @@
   var contentCache = {};
   var vocabData = null;
   var vocabQuery = '';
+  var vocabSource = '全部';
   var vocabShown = 100;
   var reader = { date: null, idx: 0, tab: 'en', fontScale: 1 };
 
@@ -296,12 +297,38 @@
 
   /* ---------- 词汇汇总 ---------- */
 
+  var VOCAB_SOURCES = ['全部', '阅读精练', 'Roy核心词', '我的单词'];
+
+  function vocabSources(v) {
+    return (v.source && v.source.length) ? v.source : ['阅读精练'];
+  }
+
   function vocabMatches(v) {
+    if (vocabSource !== '全部' && vocabSources(v).indexOf(vocabSource) === -1) return false;
     var q = vocabQuery.trim().toLowerCase();
     if (!q) return true;
     return v.word.toLowerCase().indexOf(q) !== -1 ||
       v.main.toLowerCase().indexOf(q) !== -1 ||
       (v.syn && v.syn.toLowerCase().indexOf(q) !== -1);
+  }
+
+  function buildVocabChips() {
+    var wrap = document.getElementById('vocab-chips');
+    if (!wrap || !vocabData) return;
+    wrap.innerHTML = '';
+    VOCAB_SOURCES.forEach(function (s) {
+      var n = s === '全部' ? vocabData.length
+        : vocabData.filter(function (v) { return vocabSources(v).indexOf(s) !== -1; }).length;
+      var b = el('button', 'chip' + (vocabSource === s ? ' active' : ''), s + ' ' + n);
+      b.type = 'button';
+      b.addEventListener('click', function () {
+        vocabSource = s;
+        vocabShown = 100;
+        buildVocabChips();
+        renderVocab();
+      });
+      wrap.appendChild(b);
+    });
   }
 
   function tagClass(tag) {
@@ -321,12 +348,9 @@
       return;
     }
     var found = vocabData.filter(vocabMatches);
-    var totalArts = 0;
-    state.data.forEach(function (ed) { totalArts += ed.n; });
-    hint.textContent = vocabQuery.trim()
-      ? ('找到 ' + found.length + ' 个词')
-      : ('共 ' + vocabData.length + ' 个不重复单词' +
-        (state.data.length ? ('，来自 ' + state.data.length + ' 期 ' + totalArts + ' 篇文章') : '') +
+    hint.textContent = (vocabQuery.trim() || vocabSource !== '全部')
+      ? ('找到 ' + found.length + ' 个词' + (vocabSource !== '全部' ? '（' + vocabSource + '）' : ''))
+      : ('共 ' + vocabData.length + ' 个不重复单词（阅读精练 / Roy核心词 / 我的单词）' +
         ' · 点 ☆ 收藏到生词本' + (speechSupported ? '，点喇叭听发音' : '') + '，点出处看原文');
     empty.hidden = found.length > 0;
     listEl.innerHTML = '';
@@ -336,22 +360,29 @@
       top.appendChild(el('span', 'vocab-word', v.word));
       if (v.ipa) top.appendChild(el('span', 'vocab-ipa', '/' + v.ipa + '/'));
       if (v.tag) top.appendChild(el('span', 'vocab-tag ' + tagClass(v.tag), v.tag));
+      vocabSources(v).forEach(function (s) {
+        top.appendChild(el('span', 'vocab-tag src-tag src-' + (s === 'Roy核心词' ? 'roy' : s === '我的单词' ? 'mine' : 'reading'), s));
+      });
       appendSpeakBtn(top, v.word);
+      var firstFrom = (v.from && v.from.length) ? v.from[0] : null;
       top.appendChild(favBtn({
         word: v.word, ipa: v.ipa || '', meaning: v.main || '', synonym: v.syn || '',
-        tag: v.tag || '', sourceDate: v.from[0].date, sourceTitle: v.from[0].title
+        tag: v.tag || '',
+        sourceDate: firstFrom ? firstFrom.date : '',
+        sourceTitle: firstFrom ? firstFrom.title : vocabSources(v).join(' / ')
       }));
       row.appendChild(top);
       row.appendChild(el('div', 'vocab-main', v.main));
       if (v.syn) row.appendChild(el('div', 'vocab-syn', '同义：' + v.syn));
-      var src = el('div', 'vocab-src');
-      var first = v.from[0];
-      var link = el('button', 'vocab-link', '出自 ' + first.date + '《' + first.title + '》');
-      link.type = 'button';
-      link.addEventListener('click', function () { openReader(first.date, indexOfArticle(first.date, first.title)); });
-      src.appendChild(link);
-      if (v.from.length > 1) src.appendChild(el('span', 'vocab-more-src', ' 等 ' + v.from.length + ' 处'));
-      row.appendChild(src);
+      if (firstFrom) {
+        var src = el('div', 'vocab-src');
+        var link = el('button', 'vocab-link', '出自 ' + firstFrom.date + '《' + firstFrom.title + '》');
+        link.type = 'button';
+        link.addEventListener('click', function () { openReader(firstFrom.date, indexOfArticle(firstFrom.date, firstFrom.title)); });
+        src.appendChild(link);
+        if (v.from.length > 1) src.appendChild(el('span', 'vocab-more-src', ' 等 ' + v.from.length + ' 处'));
+        row.appendChild(src);
+      }
       listEl.appendChild(row);
     });
     moreBtn.hidden = found.length <= vocabShown;
@@ -380,9 +411,9 @@
   }
 
   function loadVocab() {
-    if (vocabData) { renderVocab(); return; }
+    if (vocabData) { buildVocabChips(); renderVocab(); return; }
     ensureVocab()
-      .then(function () { renderVocab(); })
+      .then(function () { buildVocabChips(); renderVocab(); })
       .catch(function () {
         document.getElementById('vocab-list').innerHTML = '<p class="empty">词汇加载失败，请刷新页面重试。</p>';
       });
@@ -1234,6 +1265,10 @@
       document.getElementById('stat-editions').textContent = data.length;
       document.getElementById('stat-articles').textContent = totalArticles;
       document.getElementById('stat-vocab').textContent = totalVocab;
+      /* 词汇总量以 vocab.json 不重复词数为准（含 Roy核心词 / 我的单词） */
+      ensureVocab().then(function (vdata) {
+        document.getElementById('stat-vocab').textContent = vdata.length;
+      }).catch(function () {});
       buildChips();
       render();
     })

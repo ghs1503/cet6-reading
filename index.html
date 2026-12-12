@@ -20,7 +20,7 @@
   document.documentElement.setAttribute('data-theme', t);
 })();
 </script>
-<link rel="stylesheet" href="style.css?v=20261213">
+<link rel="stylesheet" href="style.css?v=20261213c">
 </head>
 <body>
 <header class="hero">
@@ -61,6 +61,7 @@
   <section id="view-vocab" hidden>
     <section class="controls">
       <input type="search" id="vocab-search" placeholder="查单词、中文意思或同义词…（如 heritage / 遗产）" aria-label="查单词">
+      <div class="chips vocab-chips" id="vocab-chips" role="group" aria-label="词汇来源筛选"></div>
     </section>
     <p class="hint" id="vocab-hint"></p>
     <div id="vocab-list"></div>
@@ -107,7 +108,7 @@
   <p class="credit">✦ Made by Xiaoqi ✦</p>
 </footer>
 
-<script src="app.js?v=20261213b"></script>
+<script src="app.js?v=20261213c"></script>
 <script>
 /* PWA：注册 service worker（离线缓存） */
 if ('serviceWorker' in navigator) {

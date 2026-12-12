@@ -593,3 +593,12 @@ html[data-theme="dark"] .wb-summary { box-shadow: 0 8px 22px rgba(0,0,0,.35); }
   .theme-toggle { width: 38px; height: 38px; font-size: 17px; top: 10px; right: 10px; }
   .ft-box { padding: 14px 16px 6px; }
 }
+
+/* vocab source filter + labels */
+.vocab-chips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+.vocab-chips::-webkit-scrollbar { display: none; }
+.vocab-chips .chip { flex: 0 0 auto; white-space: nowrap; }
+.src-tag { font-weight: 600; }
+.src-reading { background: var(--surface); color: var(--sub); border: 1px solid var(--lav-deep); }
+.src-roy { background: var(--blue-tag-bg); color: var(--blue-tag-ink); border: 1px solid var(--blue-deep); }
+.src-mine { background: var(--pink-tag-bg); color: var(--pink-tag-ink); border: 1px solid var(--pink-tag-border); }
