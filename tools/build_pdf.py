@@ -11,6 +11,9 @@ trans/vocab) and writes pdfs/<date>.pdf with the established print layout:
 title + date on page 1 followed directly by the articles, grey source line,
 vocab table (word+IPA+tag / meaning / synonyms), translation directly after
 the vocab table, articles flowing continuously without forced page breaks.
+Every page carries the Xiaoqi watermark: faint diagonal "小柒 · Xiaoqi"
+(30 degrees, near-white grey so it barely shows in B&W print) tiled three
+times down the page, plus "Made by Xiaoqi" in the footer.
 
 Fonts: Noto Sans SC for Chinese/English body, DejaVu Sans for IPA.
 Paths are auto-detected for local runs (~/workspace/bili-words/fonts) and
@@ -216,11 +219,29 @@ def build(date, content_path, out_path):
 
     def footer(canvas, doc_):
         canvas.saveState()
+        # Xiaoqi watermark: faint diagonal wordmark tiled down the page.
+        # Drawn in the page-begin callback, so body text sits on top of it.
+        wm_grey = HexColor("#ECECEC")  # ~92% white: visible, never in the way
+        canvas.setFillColor(wm_grey)
+        for frac in (0.25, 0.5, 0.75):
+            canvas.saveState()
+            canvas.translate(A4[0] / 2, A4[1] * frac)
+            canvas.rotate(30)
+            zh, en = "小柒", " · Xiaoqi"
+            zh_w = pdfmetrics.stringWidth(zh, "NotoSC-Bold", 46)
+            en_w = pdfmetrics.stringWidth(en, "NotoSC", 34)
+            x = -(zh_w + en_w) / 2
+            canvas.setFont("NotoSC-Bold", 46)
+            canvas.drawString(x, -16, zh)
+            canvas.setFont("NotoSC", 34)
+            canvas.drawString(x + zh_w, -16, en)
+            canvas.restoreState()
         canvas.setFont("NotoSC", 8)
         canvas.setFillColor(grey)
         canvas.drawCentredString(
             A4[0] / 2, 10 * mm,
-            "六级阅读精练 · %s · 打印版 — 第 %d 页" % (date, doc_.page))
+            "六级阅读精练 · %s · 打印版 — 第 %d 页 · Made by Xiaoqi"
+            % (date, doc_.page))
         canvas.restoreState()
 
     doc.build(story, onFirstPage=footer, onLaterPages=footer)

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 200" role="img" aria-label="小柒 Xiaoqi">
+  <title>小柒 · Xiaoqi</title>
+  <defs>
+    <linearGradient id="badge" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#a78bfa"/>
+      <stop offset="0.55" stop-color="#f472b6"/>
+      <stop offset="1" stop-color="#60a5fa"/>
+    </linearGradient>
+    <linearGradient id="ink" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7c3aed"/>
+      <stop offset="1" stop-color="#db2777"/>
+    </linearGradient>
+  </defs>
+
+  <!-- badge: open book + sparkle, matching the site icon -->
+  <rect x="20" y="20" width="160" height="160" rx="38" fill="url(#badge)"/>
+  <g transform="translate(33.4 33.4) scale(0.26)">
+    <path d="M256 150c-34-26-84-36-140-30v242c56-6 106 4 140 30 34-26 84-36 140-30V120c-56-6-106 4-140 30z" fill="#ffffff"/>
+    <path d="M256 150v242" stroke="#c4b5fd" stroke-width="10" stroke-linecap="round"/>
+    <g stroke="#c4b5fd" stroke-width="13" stroke-linecap="round">
+      <path d="M146 176c30-3 58 1 82 12"/>
+      <path d="M146 222c30-3 58 1 82 12"/>
+      <path d="M146 268c30-3 58 1 82 12"/>
+      <path d="M284 188c24-11 52-15 82-12"/>
+      <path d="M284 234c24-11 52-15 82-12"/>
+      <path d="M284 280c24-11 52-15 82-12"/>
+    </g>
+    <path d="M404 84l9 24 24 9-24 9-9 24-9-24-24-9 24-9z" fill="#ffffff" opacity="0.95"/>
+  </g>
+
+  <!-- wordmark -->
+  <text x="212" y="108" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif"
+        font-size="82" font-weight="700" letter-spacing="6" fill="url(#ink)">小柒</text>
+  <path d="M414 52l5.5 15 15 5.5-15 5.5-5.5 15-5.5-15-15-5.5 15-5.5z" fill="#f472b6"/>
+  <text x="216" y="156" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif"
+        font-size="34" font-weight="500" letter-spacing="14" fill="#8b7bb8">XIAOQI</text>
+  <rect x="218" y="168" width="196" height="5" rx="2.5" fill="url(#badge)"/>
+</svg>
