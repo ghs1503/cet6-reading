@@ -5,12 +5,12 @@
      发新版时改版本号即换新 URL，不会被旧缓存卡住
    - PDF：只走网络不缓存（文件大，避免占满存储）
    发新版时同步 bump CACHE 版本名，activate 会清掉旧缓存。 */
-var CACHE = 'cet6-v20261213-1';
+var CACHE = 'cet6-v20261213-2';
 var APP_SHELL = [
   './',
   './index.html',
   './style.css?v=20261213',
-  './app.js?v=20261213',
+  './app.js?v=20261213b',
   './manifest.json',
   './icon.svg',
   './editions.json'

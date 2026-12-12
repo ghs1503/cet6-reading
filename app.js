@@ -80,15 +80,22 @@
   var speechSupported = typeof window !== 'undefined' &&
     'speechSynthesis' in window &&
     typeof window.SpeechSynthesisUtterance === 'function';
-  var speechVoice = null;
+  var speechVoice = null;   /* 预加载并缓存的 voice，点击时同步使用，不等待 */
+  var speechWarmed = false; /* 引擎是否已预热（只做一次） */
 
   function chooseSpeechVoice() {
     if (!speechSupported || typeof window.speechSynthesis.getVoices !== 'function') return null;
     var voices = window.speechSynthesis.getVoices() || [];
     function langOf(v) { return String(v && v.lang || '').replace(/_/g, '-').toLowerCase(); }
     function find(pred) {
-      for (var i = 0; i < voices.length; i++) if (pred(langOf(voices[i]))) return voices[i];
-      return null;
+      /* 同一语言档位内优先本地语音（localService），避免网络语音的加载延迟 */
+      var fallback = null;
+      for (var i = 0; i < voices.length; i++) {
+        if (!pred(langOf(voices[i]))) continue;
+        if (voices[i].localService) return voices[i];
+        if (!fallback) fallback = voices[i];
+      }
+      return fallback;
     }
     speechVoice =
       find(function (lang) { return lang === 'en-gb'; }) ||
@@ -100,13 +107,39 @@
     return speechVoice;
   }
 
+  /* 首次用户交互时预热语音引擎：发一条音量 0 的极短 utterance，
+     避免第一次点喇叭时引擎冷启动的停顿。只做一次；
+     若当时正在朗读则跳过预热，不打断正常发音。 */
+  function warmSpeech(e) {
+    if (!speechSupported || speechWarmed) return;
+    speechWarmed = true;
+    /* 首次交互就是点喇叭时不预热：紧接着的真实朗读本身即完成引擎启动，
+       避免预热 utterance 占住队列、迫使真实朗读先 cancel 造成停顿 */
+    var t = e && e.target;
+    if (t && typeof t.closest === 'function' && t.closest('.speak-btn')) return;
+    try {
+      var synth = window.speechSynthesis;
+      if (synth.speaking || synth.pending) return;
+      var u = new window.SpeechSynthesisUtterance('a');
+      if (speechVoice) { u.voice = speechVoice; u.lang = speechVoice.lang; }
+      else u.lang = 'en-GB';
+      u.volume = 0;
+      u.rate = 1;
+      synth.speak(u);
+    } catch (e) {}
+  }
+
   if (speechSupported) {
+    /* 页面加载即预加载语音列表并缓存选定的 voice */
     chooseSpeechVoice();
     if (typeof window.speechSynthesis.addEventListener === 'function') {
       window.speechSynthesis.addEventListener('voiceschanged', chooseSpeechVoice);
     } else {
       window.speechSynthesis.onvoiceschanged = chooseSpeechVoice;
     }
+    /* 任意首次 pointerdown/click 触发预热（passive，不阻塞点击处理） */
+    document.addEventListener('pointerdown', warmSpeech, { passive: true });
+    document.addEventListener('click', warmSpeech, { passive: true });
   }
 
   function cleanSpokenWord(text) {
@@ -119,7 +152,12 @@
     var word = cleanSpokenWord(text);
     if (!speechSupported || !word) return false;
     try {
-      window.speechSynthesis.cancel();
+      var synth = window.speechSynthesis;
+      /* 全同步路径：不加 setTimeout/防抖，点下立即 speak。
+         仅当正在朗读或队列中有待播时才 cancel——无条件 cancel 后立即 speak
+         在部分浏览器（尤其安卓 Chrome）会引入明显停顿甚至吞音。 */
+      if (synth.speaking || synth.pending) synth.cancel();
+      if (synth.paused && typeof synth.resume === 'function') synth.resume();
       var utterance = new window.SpeechSynthesisUtterance(word);
       var voice = speechVoice || chooseSpeechVoice();
       if (voice) {
@@ -129,7 +167,8 @@
         utterance.lang = 'en-GB';
       }
       utterance.rate = 0.9;
-      window.speechSynthesis.speak(utterance);
+      synth.speak(utterance);
+      speechWarmed = true; /* 真实朗读已启动引擎，无需再预热 */
       return true;
     } catch (e) {
       return false;
