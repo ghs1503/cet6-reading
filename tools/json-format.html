@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JSON 格式化在线免费 - JSON 格式化美化、压缩、校验并定位错误行列 | 实用工具站</title>
+<meta name="description" content="JSON 格式化美化、压缩、校验并定位错误行列，开发者调试好帮手。">
+<meta name="keywords" content="JSON格式化,JSON校验,JSON压缩,JSON美化">
+<link rel="canonical" href="https://guohs0824.cc.cd/tools/json-format.html">
+<link rel="stylesheet" href="assets/tools.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+<a class="logo" href="./">实用<span>工具站</span></a>
+<nav><a href="./">全部工具</a><a href="image-compress.html">图片压缩</a><a href="pdf-merge.html">PDF合并</a><a href="qrcode.html">二维码</a></nav>
+</div></header>
+<main class="wrap">
+<div class="crumb"><a href="./">全部工具</a> / JSON 格式化</div>
+<h1 class="page-title">🧩 JSON 格式化</h1>
+<p class="page-sub">JSON 格式化美化、压缩、校验并定位错误行列，开发者调试好帮手。</p>
+<div class="privacy-note">🔒 本地处理：文件只在你的浏览器里运算，不上传服务器。</div>
+<section class="card">
+<div class="field"><label>粘贴 JSON</label>
+<textarea id="input" rows="9" class="mono" placeholder='{"name":"示例","list":[1,2,3]}'></textarea></div>
+<div class="row">
+  <button class="btn" id="format">格式化</button>
+  <button class="btn ghost" id="minify">压缩</button>
+  <button class="btn ghost" id="validate">校验</button>
+  <select id="indent" style="width:auto"><option value="2">缩进 2 空格</option><option value="4">缩进 4 空格</option><option value="\t">缩进 Tab</option></select>
+</div>
+<div class="msg" id="msg"></div>
+<div class="field" style="margin-top:14px"><label>结果</label>
+<textarea id="output" rows="9" class="mono" readonly placeholder="格式化结果显示在这里"></textarea></div>
+<div class="row"><button class="btn ghost" id="copy">复制结果</button>
+<button class="btn ghost" id="download">下载 .json</button></div>
+</section>
+<section class="card faq"><h2>JSON 格式化使用说明与常见问题</h2><h3>报错里的行列怎么看？</h3><p>校验失败时会指出错误所在行列，常见原因是少逗号、多逗号、引号未闭合或用了中文标点。按提示位置检查附近字符即可。</p><h3>JSON 数据会上传吗？</h3><p>不会，格式化与校验都在浏览器本地完成，适合处理含敏感字段的接口数据。</p>
+<h3>我的文件会被上传到服务器吗？</h3>
+<p>不会。本站所有工具都在你的浏览器本地运行，文件和输入内容不会发送到任何服务器，关掉页面即清除，隐私安全。</p>
+<h3>收费吗？需要注册吗？</h3>
+<p>完全免费，无需注册登录，打开即用。</p></section>
+
+</main>
+<footer class="site-footer"><div class="footer-inner">
+<span>实用在线工具站 · 免费 · 无需注册</span>
+<span>🔒 所有文件均在浏览器本地处理，不上传服务器</span>
+</div></footer>
+<script src="assets/tools.js"></script>
+<script>
+
+var input=document.getElementById('input'),output=document.getElementById('output'),msg=document.getElementById('msg');
+function fail(r){
+  var where=r.line?('（第 '+r.line+' 行第 '+r.column+' 列附近）'):'';
+  Tools.showMsg(msg,'JSON 格式错误'+where+'：'+r.error,'err');
+}
+document.getElementById('format').onclick=function(){
+  var ind=document.getElementById('indent').value;
+  var r=Tools.formatJSON(input.value,ind==='\\t'?'\t':+ind);
+  if(!r.ok)return fail(r);
+  output.value=r.text;Tools.showMsg(msg,'格式化完成，JSON 合法。','ok');
+};
+document.getElementById('minify').onclick=function(){
+  var r=Tools.minifyJSON(input.value);
+  if(!r.ok)return fail(r);
+  output.value=r.text;Tools.showMsg(msg,'压缩完成，共 '+r.text.length+' 字符。','ok');
+};
+document.getElementById('validate').onclick=function(){
+  var r=Tools.parseJSONWithError(input.value);
+  if(!r.ok)return fail(r);
+  Tools.showMsg(msg,'校验通过，这是合法的 JSON。','ok');
+};
+document.getElementById('copy').onclick=function(){
+  if(output.value)Tools.copyText(output.value);else Tools.toast('暂无结果可复制');
+};
+document.getElementById('download').onclick=function(){
+  if(output.value)Tools.downloadText(output.value,'data.json','application/json');
+  else Tools.toast('暂无结果可下载');
+};
+
+</script>
+</body>
+</html>

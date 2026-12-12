@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>颜色转换在线免费 - HEX、RGB、HSL 颜色格式互转 | 实用工具站</title>
+<meta name="description" content="HEX、RGB、HSL 颜色格式互转，带取色器和色块预览，一键复制色值。">
+<meta name="keywords" content="颜色转换,HEX转RGB,RGB转HSL,取色器,色值转换">
+<link rel="canonical" href="https://guohs0824.cc.cd/tools/color-convert.html">
+<link rel="stylesheet" href="assets/tools.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+<a class="logo" href="./">实用<span>工具站</span></a>
+<nav><a href="./">全部工具</a><a href="image-compress.html">图片压缩</a><a href="pdf-merge.html">PDF合并</a><a href="qrcode.html">二维码</a></nav>
+</div></header>
+<main class="wrap">
+<div class="crumb"><a href="./">全部工具</a> / 颜色转换</div>
+<h1 class="page-title">🎨 颜色转换</h1>
+<p class="page-sub">HEX、RGB、HSL 颜色格式互转，带取色器和色块预览，一键复制色值。</p>
+<div class="privacy-note">🔒 本地处理：文件只在你的浏览器里运算，不上传服务器。</div>
+<section class="card">
+<div class="row" style="align-items:flex-start">
+  <div style="flex:1;min-width:220px">
+    <div class="swatch" id="swatch"></div>
+    <div class="field" style="margin-top:12px"><label>取色器</label>
+    <input type="color" id="picker" value="#2563eb"></div>
+  </div>
+  <div style="flex:2;min-width:260px">
+    <div class="field"><label>HEX</label><div class="copy-row">
+      <input type="text" id="hex" class="mono" value="#2563eb">
+      <button class="btn ghost small" data-copy="hex">复制</button></div></div>
+    <div class="field"><label>RGB</label><div class="copy-row">
+      <input type="text" id="rgb" class="mono">
+      <button class="btn ghost small" data-copy="rgb">复制</button></div></div>
+    <div class="field"><label>HSL</label><div class="copy-row">
+      <input type="text" id="hsl" class="mono">
+      <button class="btn ghost small" data-copy="hsl">复制</button></div></div>
+    <div class="field"><label>CSS 变量写法</label><div class="copy-row">
+      <input type="text" id="cssvar" class="mono" readonly>
+      <button class="btn ghost small" data-copy="cssvar">复制</button></div></div>
+  </div>
+</div>
+<div class="msg" id="msg"></div>
+</section>
+<section class="card faq"><h2>颜色转换使用说明与常见问题</h2><h3>HEX、RGB、HSL 有什么区别？</h3><p>都是同一颜色的不同写法：HEX 常用于网页 CSS，RGB 按红绿蓝三通道描述，HSL 按色相、饱和度、亮度描述，调明暗时更直观。</p><h3>能从图片里取色吗？</h3><p>当前版本支持取色器选色和手动输入色值互转，图片取色后续版本考虑加入。</p>
+<h3>我的文件会被上传到服务器吗？</h3>
+<p>不会。本站所有工具都在你的浏览器本地运行，文件和输入内容不会发送到任何服务器，关掉页面即清除，隐私安全。</p>
+<h3>收费吗？需要注册吗？</h3>
+<p>完全免费，无需注册登录，打开即用。</p></section>
+
+</main>
+<footer class="site-footer"><div class="footer-inner">
+<span>实用在线工具站 · 免费 · 无需注册</span>
+<span>🔒 所有文件均在浏览器本地处理，不上传服务器</span>
+</div></footer>
+<script src="assets/tools.js"></script>
+<script>
+
+var msg=document.getElementById('msg'),current={r:37,g:99,b:235};
+function render(source){
+  var hex=Tools.rgbToHex(current.r,current.g,current.b);
+  var hsl=Tools.rgbToHsl(current.r,current.g,current.b);
+  document.getElementById('swatch').style.background=hex;
+  document.getElementById('picker').value=hex;
+  if(source!=='hex')document.getElementById('hex').value=hex;
+  if(source!=='rgb')document.getElementById('rgb').value='rgb('+current.r+', '+current.g+', '+current.b+')';
+  if(source!=='hsl')document.getElementById('hsl').value='hsl('+hsl.h+', '+hsl.s+'%, '+hsl.l+'%)';
+  document.getElementById('cssvar').value='--color: '+hex+';';
+}
+document.getElementById('picker').addEventListener('input',function(){
+  var c=Tools.hexToRgb(this.value);if(c){current=c;render('picker');Tools.hideMsg(msg);}
+});
+document.getElementById('hex').addEventListener('input',function(){
+  var c=Tools.hexToRgb(this.value);
+  if(c){current=c;render('hex');Tools.hideMsg(msg);}
+  else Tools.showMsg(msg,'HEX 格式应为 #rrggbb 或 #rgb','err');
+});
+document.getElementById('rgb').addEventListener('input',function(){
+  var c=Tools.parseRgbString(this.value);
+  if(c){current=c;render('rgb');Tools.hideMsg(msg);}
+});
+document.getElementById('hsl').addEventListener('input',function(){
+  var h=Tools.parseHslString(this.value);
+  if(h){current=Tools.hslToRgb(h.h,h.s,h.l);render('hsl');Tools.hideMsg(msg);}
+});
+document.querySelectorAll('[data-copy]').forEach(function(b){
+  b.onclick=function(){Tools.copyText(document.getElementById(b.dataset.copy).value);};
+});
+render();
+
+</script>
+</body>
+</html>

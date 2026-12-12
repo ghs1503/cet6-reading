@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://guohs0824.cc.cd/tools/sitemap.xml

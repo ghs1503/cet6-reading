@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>图片格式转换在线免费 - PNG、JPG、WebP 格式互转 | 实用工具站</title>
+<meta name="description" content="PNG、JPG、WebP 格式互转，支持多张批量转换，逐个下载，本地处理不上传。">
+<meta name="keywords" content="图片格式转换,PNG转JPG,JPG转PNG,WebP转换,批量转换图片">
+<link rel="canonical" href="https://guohs0824.cc.cd/tools/image-convert.html">
+<link rel="stylesheet" href="assets/tools.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+<a class="logo" href="./">实用<span>工具站</span></a>
+<nav><a href="./">全部工具</a><a href="image-compress.html">图片压缩</a><a href="pdf-merge.html">PDF合并</a><a href="qrcode.html">二维码</a></nav>
+</div></header>
+<main class="wrap">
+<div class="crumb"><a href="./">全部工具</a> / 图片格式转换</div>
+<h1 class="page-title">🔄 图片格式转换</h1>
+<p class="page-sub">PNG、JPG、WebP 格式互转，支持多张批量转换，逐个下载，本地处理不上传。</p>
+<div class="privacy-note">🔒 本地处理：文件只在你的浏览器里运算，不上传服务器。</div>
+<section class="card">
+<div class="dropzone" id="zone">拖拽图片到这里，或<strong>点击选择图片</strong><br><small>可多选，批量转换 PNG / JPG / WebP</small></div>
+<input type="file" id="file" accept="image/*" multiple class="hidden">
+<div class="row" style="margin-top:16px">
+  <div class="field" style="flex:1;min-width:160px"><label>转换为</label>
+    <select id="format"><option value="image/png">PNG</option><option value="image/jpeg">JPG</option><option value="image/webp">WebP</option></select></div>
+  <div class="field" style="flex:1;min-width:160px"><label>质量（JPG/WebP，%）</label>
+    <input type="number" id="quality" value="92" min="10" max="100"></div>
+  <button class="btn" id="convert" disabled>开始转换</button>
+</div>
+<ul class="filelist" id="list"></ul>
+<div class="msg" id="msg"></div>
+</section>
+<section class="card faq"><h2>图片格式转换使用说明与常见问题</h2><h3>PNG、JPG、WebP 怎么选？</h3><p>照片选 JPG 体积小；需要透明背景选 PNG 或 WebP；WebP 兼顾体积与质量，但个别老软件不支持。转 JPG 时透明区域会变成白色。</p><h3>一次能转多少张？</h3><p>可以多选批量转换，数量不限（受浏览器内存影响，超大图片建议分批）。每张转换后单独点下载。</p>
+<h3>我的文件会被上传到服务器吗？</h3>
+<p>不会。本站所有工具都在你的浏览器本地运行，文件和输入内容不会发送到任何服务器，关掉页面即清除，隐私安全。</p>
+<h3>收费吗？需要注册吗？</h3>
+<p>完全免费，无需注册登录，打开即用。</p></section>
+
+</main>
+<footer class="site-footer"><div class="footer-inner">
+<span>实用在线工具站 · 免费 · 无需注册</span>
+<span>🔒 所有文件均在浏览器本地处理，不上传服务器</span>
+</div></footer>
+<script src="assets/tools.js"></script>
+<script>
+
+var files=[],zone=document.getElementById('zone'),input=document.getElementById('file'),
+    list=document.getElementById('list'),msg=document.getElementById('msg'),
+    btn=document.getElementById('convert');
+Tools.bindDropzone(zone,input,function(fs){
+  files=fs.filter(function(f){return /^image\//.test(f.type);});
+  if(!files.length){Tools.showMsg(msg,'没有可转换的图片文件','err');return;}
+  Tools.hideMsg(msg);render();btn.disabled=false;
+});
+function render(){
+  list.innerHTML=files.map(function(f,i){
+    return '<li><span class="name">'+Tools.escapeHtml(f.name)+'</span><span class="size">'+Tools.formatBytes(f.size)+'</span><span class="result" id="r'+i+'"></span></li>';
+  }).join('');
+}
+btn.onclick=function(){
+  var fmt=document.getElementById('format').value;
+  var q=Math.max(10,Math.min(100,+document.getElementById('quality').value||92))/100;
+  var ext=fmt==='image/png'?'png':fmt==='image/webp'?'webp':'jpg';
+  btn.disabled=true;btn.textContent='转换中…';
+  var done=0;
+  files.forEach(function(f,i){
+    var img=new Image();
+    img.onload=function(){
+      var c=document.createElement('canvas');c.width=img.naturalWidth;c.height=img.naturalHeight;
+      var ctx=c.getContext('2d');
+      if(fmt==='image/jpeg'){ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);}
+      ctx.drawImage(img,0,0);
+      c.toBlob(function(blob){
+        var slot=document.getElementById('r'+i);
+        if(blob){
+          var name=f.name.replace(/\.[^.]+$/,'')+'.'+ext;
+          var b=document.createElement('button');b.className='btn small';b.textContent='下载 '+Tools.formatBytes(blob.size);
+          b.onclick=function(){Tools.downloadBlob(blob,name);};
+          slot.innerHTML='';slot.appendChild(b);
+        }else slot.textContent='转换失败';
+        if(++done===files.length){btn.disabled=false;btn.textContent='开始转换';Tools.toast('转换完成');}
+      },fmt,q);
+    };
+    img.onerror=function(){document.getElementById('r'+i).textContent='读取失败';
+      if(++done===files.length){btn.disabled=false;btn.textContent='开始转换';}};
+    img.src=URL.createObjectURL(f);
+  });
+};
+
+</script>
+</body>
+</html>

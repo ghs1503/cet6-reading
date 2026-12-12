@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDF 拆分在线免费 - 按页码范围提取 PDF 页面生成新文件 | 实用工具站</title>
+<meta name="description" content="按页码范围提取 PDF 页面生成新文件，如 1-3,5，本地处理隐私安全。">
+<meta name="keywords" content="PDF拆分,PDF提取页面,PDF分割,拆分PDF">
+<link rel="canonical" href="https://guohs0824.cc.cd/tools/pdf-split.html">
+<link rel="stylesheet" href="assets/tools.css">
+<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+<a class="logo" href="./">实用<span>工具站</span></a>
+<nav><a href="./">全部工具</a><a href="image-compress.html">图片压缩</a><a href="pdf-merge.html">PDF合并</a><a href="qrcode.html">二维码</a></nav>
+</div></header>
+<main class="wrap">
+<div class="crumb"><a href="./">全部工具</a> / PDF 拆分</div>
+<h1 class="page-title">✂️ PDF 拆分</h1>
+<p class="page-sub">按页码范围提取 PDF 页面生成新文件，如 1-3,5，本地处理隐私安全。</p>
+<div class="privacy-note">🔒 本地处理：文件只在你的浏览器里运算，不上传服务器。</div>
+<section class="card">
+<div class="dropzone" id="zone">拖拽 PDF 到这里，或<strong>点击选择 PDF</strong><br><small>选择后显示总页数，再填写要提取的页码</small></div>
+<input type="file" id="file" accept="application/pdf" class="hidden">
+<div id="panel" class="hidden" style="margin-top:16px">
+  <p id="info" style="margin:0 0 12px"></p>
+  <div class="field"><label>页码范围（逗号分隔，如 1-3,5,8-10）</label>
+  <input type="text" id="range" placeholder="例如 1-3,5"></div>
+  <div class="row"><button class="btn" id="split">提取并下载</button>
+  <button class="btn ghost" id="all">提取全部页（另存一份）</button></div>
+</div>
+<div class="msg" id="msg"></div>
+</section>
+<section class="card faq"><h2>PDF 拆分使用说明与常见问题</h2><h3>页码范围怎么写？</h3><p>单个页码写数字，连续页写起止如 1-3，多个范围用逗号分隔如 1-3,5,8-10。重复页码会自动去重。</p><h3>拆分会改变原文件吗？</h3><p>不会。原 PDF 不受影响，提取的页面生成一个新 PDF 下载。</p>
+<h3>我的文件会被上传到服务器吗？</h3>
+<p>不会。本站所有工具都在你的浏览器本地运行，文件和输入内容不会发送到任何服务器，关掉页面即清除，隐私安全。</p>
+<h3>收费吗？需要注册吗？</h3>
+<p>完全免费，无需注册登录，打开即用。</p></section>
+
+</main>
+<footer class="site-footer"><div class="footer-inner">
+<span>实用在线工具站 · 免费 · 无需注册</span>
+<span>🔒 所有文件均在浏览器本地处理，不上传服务器</span>
+</div></footer>
+<script src="assets/tools.js"></script>
+<script>
+
+function pdfReady(msg){
+  if(typeof PDFLib==='undefined'){
+    Tools.showMsg(msg,'PDF 组件加载失败（CDN 未响应），请检查网络后刷新页面重试。','err');
+    return false;
+  }return true;
+}
+
+var file=null,total=0,zone=document.getElementById('zone'),input=document.getElementById('file'),
+    msg=document.getElementById('msg');
+Tools.bindDropzone(zone,input,async function(fs){
+  var f=fs[0];
+  if(!f||!/\.pdf$/i.test(f.name)){Tools.showMsg(msg,'请选择 PDF 文件','err');return;}
+  if(!pdfReady(msg))return;
+  try{
+    var doc=await PDFLib.PDFDocument.load(await f.arrayBuffer(),{ignoreEncryption:true});
+    file=f;total=doc.getPageCount();
+    document.getElementById('panel').classList.remove('hidden');
+    document.getElementById('info').textContent='文件：'+f.name+'（'+Tools.formatBytes(f.size)+'），共 '+total+' 页';
+    Tools.hideMsg(msg);
+  }catch(e){Tools.showMsg(msg,'PDF 读取失败，可能已加密或损坏：'+e.message,'err');}
+});
+async function extract(pages){
+  var doc=await PDFLib.PDFDocument.load(await file.arrayBuffer(),{ignoreEncryption:true});
+  var out=await PDFLib.PDFDocument.create();
+  var copied=await out.copyPages(doc,pages);
+  copied.forEach(function(p){out.addPage(p);});
+  var bytes=await out.save();
+  var name=file.name.replace(/\.pdf$/i,'')+'-pages.pdf';
+  Tools.downloadBlob(new Blob([bytes],{type:'application/pdf'}),name);
+  Tools.showMsg(msg,'提取完成，共 '+pages.length+' 页，已开始下载。','ok');
+}
+document.getElementById('split').onclick=async function(){
+  if(!file)return;
+  var r=Tools.parsePageRanges(document.getElementById('range').value,total);
+  if(!r.ok){Tools.showMsg(msg,r.error,'err');return;}
+  try{await extract(r.pages);}catch(e){Tools.showMsg(msg,'提取失败：'+e.message,'err');}
+};
+document.getElementById('all').onclick=async function(){
+  if(!file)return;
+  var pages=[];for(var i=0;i<total;i++)pages.push(i);
+  try{await extract(pages);}catch(e){Tools.showMsg(msg,'提取失败：'+e.message,'err');}
+};
+
+</script>
+</body>
+</html>
