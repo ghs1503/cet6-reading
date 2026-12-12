@@ -1,0 +1,1479 @@
+{
+ "issue_number": 11,
+ "issue_date": "2026-12-12",
+ "article_count": 6,
+ "articles": [
+  {
+   "position": 1,
+   "title_en": "Robots Must Remember They Are Machines",
+   "topic": "科技",
+   "source_name": "中国日报英文版",
+   "source_title": "Ethics 'safety valve' for robots takes shape",
+   "source_date": "2026-12-05",
+   "word_count": 400,
+   "kind": "adapted_open",
+   "format": "standard",
+   "passage_en": "A humanoid robot that works in a family home may soon have to keep reminding people of a simple fact: it is a machine. China has proposed mandatory ethics rules for such robots, and experts say the draft could act as a safety valve for an industry that is growing faster than its binding rules. The proposal, opened for public comment in early December, sets a common ethics baseline for the whole life of a product, from design and sale to repair and final disposal.\n\nUnder the draft, a robot would need clear disclosure of its machine identity after it is switched on. It would have to limit excessive emotional companionship, obtain explicit confirmation before intimate physical contact, and provide a one-touch way to shut down its emotional mode. Makers would also be barred from designing products to induce emotional dependence in users. This boundary matters most where robots already work close to people, including home companionship, elderly care, health care, childcare and public services.\n\nSupporters argue that ethics is not a brake on invention but a precondition for public trust. A law professor at Renmin University of China has said that governance must supply rules for specific situations, embed safety into technical design, and build mechanisms that forecast risk before harm occurs. In his view, protecting the legitimate rights of users should move ahead of, rather than behind, technological development, because a single scandal could damage confidence in the whole sector.\n\nIndustry executives make a similar point from a commercial angle. Clear mandatory standards, they say, allow companies to formulate plans early, lower the overall cost of evaluation and compliance, and avoid each manufacturer inventing its own approach. The head of Unitree Robotics has stressed a humanity-first and privacy-protecting red line, while also calling for unified task standards so that robots can actually perform useful work outside demonstrations.\n\nThe urgency is easy to see in the numbers. In the first half of 2026, shipments of humanoid robots from China exceeded 40,000 units, about 97 percent of global deliveries, according to the Chinese Institute of Electronics. Official projection puts full-year production above 100,000 units, and one bank expects the world market to reach about 6.48 million units by 2035. If machines are to enter bedrooms, hospitals and classrooms at that scale, the question is no longer only what they can do, but also what they should never pretend to be.",
+   "translation_zh": "一台在家庭中工作的人形机器人，可能很快就必须不断提醒人们一个简单的事实：它是一台机器。中国已提出针对这类机器人的强制性伦理规则，专家表示，该草案可以为一个增长速度快于其约束性规则的行业充当安全阀。这项于12月初公开征求意见的提案，为产品从设计、销售到维修和最终处置的整个生命周期设定了共同的伦理底线。\n\n根据草案，机器人开机后需要明确披露其机器身份。它必须限制过度的情感陪伴，在亲密身体接触前获得明确确认，并提供一键关闭情感模式的方式。制造商也被禁止设计诱使用户产生情感依赖的产品。这些边界在机器人已经与人密切工作的场景中最为重要，包括家庭陪伴、老年护理、医疗保健、儿童保育和公共服务。\n\n支持者认为，伦理不是发明的刹车，而是公众信任的前提。中国人民大学一位法学教授表示，治理必须为具体情境提供规则，将安全嵌入技术设计，并建立在伤害发生前预测风险的机制。在他看来，保护用户的合法权利应走在技术发展之前，而不是之后，因为一次丑闻就可能损害公众对整个行业的信心。\n\n行业高管从商业角度提出了类似观点。他们说，明确的强制性标准使企业能够及早制定计划，降低评估与合规的总体成本，并避免每个制造商自创一套做法。宇树科技负责人强调以人为本、保护隐私的红线，同时呼吁统一的任务标准，使机器人能够在演示之外真正完成有用的工作。\n\n从数字中很容易看出紧迫性。据中国电子学会统计，2026年上半年，中国人形机器人出货量超过4万台，约占全球交付量的97%。官方预测全年产量将超过10万台，一家银行预计到2035年全球市场将达到约648万台。如果机器要以这样的规模进入卧室、医院和教室，问题就不再只是它们能做什么，还包括它们永远不应假装成为什么。",
+   "vocab": [
+    {
+     "position": 1,
+     "word": "humanoid",
+     "phonetic": "/ˈhjuːmənɔɪd/",
+     "pos": "adj.",
+     "meaning": "人形的",
+     "other_meanings": "n. 人形机器人；类人生物",
+     "collocation": "humanoid robot",
+     "synonym": "human-like",
+     "tag": "beyond"
+    },
+    {
+     "position": 2,
+     "word": "mandatory",
+     "phonetic": "/ˈmændətəri/",
+     "pos": "adj.",
+     "meaning": "强制性的",
+     "other_meanings": "adj. 义务的；命令的",
+     "collocation": "mandatory standard",
+     "synonym": "compulsory",
+     "tag": "high_freq"
+    },
+    {
+     "position": 3,
+     "word": "ethics",
+     "phonetic": "/ˈeθɪks/",
+     "pos": "n.",
+     "meaning": "伦理；道德规范",
+     "other_meanings": "n. 伦理学",
+     "collocation": "ethics rules",
+     "synonym": "morality",
+     "tag": "none"
+    },
+    {
+     "position": 4,
+     "word": "disclosure",
+     "phonetic": "/dɪsˈkləʊʒə(r)/",
+     "pos": "n.",
+     "meaning": "披露；公开",
+     "other_meanings": "n. 揭露的事情",
+     "collocation": "identity disclosure",
+     "synonym": "revelation",
+     "tag": "none"
+    },
+    {
+     "position": 5,
+     "word": "companionship",
+     "phonetic": "/kəmˈpænjənʃɪp/",
+     "pos": "n.",
+     "meaning": "陪伴",
+     "other_meanings": "n. 友谊；交往",
+     "collocation": "emotional companionship",
+     "synonym": "company",
+     "tag": "beyond"
+    },
+    {
+     "position": 6,
+     "word": "intimate",
+     "phonetic": "/ˈɪntɪmət/",
+     "pos": "adj.",
+     "meaning": "亲密的",
+     "other_meanings": "adj. 私密的；n. 密友",
+     "collocation": "intimate contact",
+     "synonym": "close",
+     "tag": "none"
+    },
+    {
+     "position": 7,
+     "word": "induce",
+     "phonetic": "/ɪnˈdjuːs/",
+     "pos": "v.",
+     "meaning": "诱使；引起",
+     "other_meanings": "v. 引产；归纳",
+     "collocation": "induce dependence",
+     "synonym": "cause",
+     "tag": "high_freq"
+    },
+    {
+     "position": 8,
+     "word": "dependence",
+     "phonetic": "/dɪˈpendəns/",
+     "pos": "n.",
+     "meaning": "依赖",
+     "other_meanings": "n. 依靠；信赖",
+     "collocation": "emotional dependence",
+     "synonym": "reliance",
+     "tag": "none"
+    },
+    {
+     "position": 9,
+     "word": "legitimate",
+     "phonetic": "/lɪˈdʒɪtɪmət/",
+     "pos": "adj.",
+     "meaning": "合法的；正当的",
+     "other_meanings": "adj. 合乎情理的",
+     "collocation": "legitimate rights",
+     "synonym": "lawful",
+     "tag": "high_freq"
+    },
+    {
+     "position": 10,
+     "word": "precondition",
+     "phonetic": "/ˌpriːkənˈdɪʃn/",
+     "pos": "n.",
+     "meaning": "前提条件",
+     "other_meanings": "n. 先决条件",
+     "collocation": "precondition for trust",
+     "synonym": "prerequisite",
+     "tag": "beyond"
+    },
+    {
+     "position": 11,
+     "word": "projection",
+     "phonetic": "/prəˈdʒekʃn/",
+     "pos": "n.",
+     "meaning": "预测",
+     "other_meanings": "n. 投影；突出部分",
+     "collocation": "official projection",
+     "synonym": "forecast",
+     "tag": "none"
+    },
+    {
+     "position": 12,
+     "word": "evaluation",
+     "phonetic": "/ɪˌvæljuˈeɪʃn/",
+     "pos": "n.",
+     "meaning": "评估",
+     "other_meanings": "n. 评价",
+     "collocation": "cost of evaluation",
+     "synonym": "assessment",
+     "tag": "high_freq"
+    },
+    {
+     "position": 13,
+     "word": "executive",
+     "phonetic": "/ɪɡˈzekjətɪv/",
+     "pos": "n.",
+     "meaning": "高管",
+     "other_meanings": "adj. 执行的；行政的",
+     "collocation": "industry executives",
+     "synonym": "manager",
+     "tag": "none"
+    },
+    {
+     "position": 14,
+     "word": "formulate",
+     "phonetic": "/ˈfɔːmjuleɪt/",
+     "pos": "v.",
+     "meaning": "制定；构想",
+     "other_meanings": "v. 阐述；配制",
+     "collocation": "formulate plans",
+     "synonym": "devise",
+     "tag": "none"
+    },
+    {
+     "position": 15,
+     "word": "boundary",
+     "phonetic": "/ˈbaʊndri/",
+     "pos": "n.",
+     "meaning": "边界；界限",
+     "other_meanings": "n. 分界线",
+     "collocation": "set boundaries",
+     "synonym": "limit",
+     "tag": "none"
+    },
+    {
+     "position": 16,
+     "word": "excessive",
+     "phonetic": "/ɪkˈsesɪv/",
+     "pos": "adj.",
+     "meaning": "过度的",
+     "other_meanings": "adj. 过分的",
+     "collocation": "excessive companionship",
+     "synonym": "extreme",
+     "tag": "none"
+    },
+    {
+     "position": 17,
+     "word": "confirmation",
+     "phonetic": "/ˌkɒnfəˈmeɪʃn/",
+     "pos": "n.",
+     "meaning": "确认",
+     "other_meanings": "n. 证实；批准",
+     "collocation": "explicit confirmation",
+     "synonym": "approval",
+     "tag": "none"
+    },
+    {
+     "position": 18,
+     "word": "trust",
+     "phonetic": "/trʌst/",
+     "pos": "n.",
+     "meaning": "信任",
+     "other_meanings": "v. 信任；n. 信托",
+     "collocation": "public trust",
+     "synonym": "confidence",
+     "tag": "none"
+    },
+    {
+     "position": 19,
+     "word": "commercial",
+     "phonetic": "/kəˈmɜːʃl/",
+     "pos": "adj.",
+     "meaning": "商业的",
+     "other_meanings": "adj. 营利的；n. 广告",
+     "collocation": "commercial angle",
+     "synonym": "business",
+     "tag": "none"
+    },
+    {
+     "position": 20,
+     "word": "manufacturer",
+     "phonetic": "/ˌmænjuˈfæktʃərə(r)/",
+     "pos": "n.",
+     "meaning": "制造商",
+     "other_meanings": "n. 制造者",
+     "collocation": "each manufacturer",
+     "synonym": "producer",
+     "tag": "none"
+    },
+    {
+     "position": 21,
+     "word": "sector",
+     "phonetic": "/ˈsektə(r)/",
+     "pos": "n.",
+     "meaning": "行业；部门",
+     "other_meanings": "n. 扇形；区域",
+     "collocation": "the whole sector",
+     "synonym": "industry",
+     "tag": "none"
+    },
+    {
+     "position": 22,
+     "word": "binding",
+     "phonetic": "/ˈbaɪndɪŋ/",
+     "pos": "adj.",
+     "meaning": "有约束力的",
+     "other_meanings": "n. 装订；adj. 捆绑的",
+     "collocation": "binding rules",
+     "synonym": "obligatory",
+     "tag": "none"
+    }
+   ],
+   "sentences": [
+    {
+     "position": 1,
+     "sentence_en": "Supporters argue that ethics is not a brake on invention but a precondition for public trust.",
+     "breakdown_zh": "主干是「Supporters argue that...」，主语 Supporters，谓语 argue，宾语为 that 引导的宾语从句；从句内主干是 ethics is not a brake but a precondition，not...but...构成并列对比，on invention 与 for public trust 分别修饰 brake 与 precondition。",
+     "translation_zh": "支持者认为，伦理不是发明的刹车，而是公众信任的前提。"
+    },
+    {
+     "position": 2,
+     "sentence_en": "If machines are to enter bedrooms, hospitals and classrooms at that scale, the question is no longer only what they can do, but also what they should never pretend to be.",
+     "breakdown_zh": "主干是「the question is no longer only...but also...」，主语 the question，系动词 is，表语由 not only...but also...连接的两个 what 名词性从句构成；句首 If 引导条件状语从句，are to enter 表示将来安排，at that scale 为方式状语。",
+     "translation_zh": "如果机器要以这样的规模进入卧室、医院和教室，问题就不再只是它们能做什么，还包括它们永远不应假装成为什么。"
+    }
+   ]
+  },
+  {
+   "position": 2,
+   "title_en": "A Greener Mix for a Hungry Energy System",
+   "topic": "环境",
+   "source_name": "中国日报英文版",
+   "source_title": "Report: Non-fossil energy emerging as key source",
+   "source_date": "2026-12-10",
+   "word_count": 423,
+   "kind": "adapted_open",
+   "format": "standard",
+   "passage_en": "China's energy future will not be a simple story of using less. A new outlook report projects that primary energy demand will peak at 5.2 billion metric tons of oil equivalent in 2035 and then stay on an extended plateau, remaining above 4.7 billion tons through 2060. At the same time, the country's energy self-sufficiency rate is expected to climb to 95 percent by 2060, helped by expanding domestic output and stronger supply security.\n\nThe report, published by the economics and technology research institute of China National Petroleum Corp, argues that artificial intelligence, industrial upgrading and the rapid growth of new energy will accelerate demand over the next decade. Manufacturing strength and strategic emerging industries will keep consumption high even after the peak. In other words, the challenge is not only to produce more energy, but to change the mix from which that energy comes.\n\nThat shift is already visible. Non-fossil energy is growing quickly and becoming the mainstay of supply. In the first nine months of this year, cumulative wind and solar capacity reached 2.01 billion kilowatts, roughly half the global total, while solar capacity surpassed coal-fired power. By 2035, coal, oil and gas, and non-fossil fuels are expected to form a balanced three-pillar structure, a stability that planners hope will protect both growth and the climate.\n\nFossil fuels, however, will continue to anchor system security for some time. Output in the first three quarters reached 3.45 billion tons of raw coal, 165 million tons of crude oil and 196.7 billion cubic metres of natural gas, with oil and gas trade spanning nearly 50 countries. Officials say domestic supply and prices remained broadly stable despite volatility in global markets, and household energy use was unaffected.\n\nThe role of oil itself is also changing. Its consumption is shifting from fuel toward petrochemical feedstock, with total oil use projected to peak during the 2026-30 plan period and chemical feedstock use rising to more than half of oil demand around 2045. Meanwhile, electric vehicles, green hydrogen, high-standard buildings and high-end manufacturing will push end use toward electricity; the electrification rate may rise by 0.9 percentage points a year from 2035 to 2060, reaching 62 percent.\n\nThe report's wider lesson is that security, economic efficiency and the green transition must be balanced together. Ample and uninterrupted supply at home can underscore certainty for the world market, but long-term demand growth rarely disappears after a crisis. How China manages that hinge between old and new energy will shape prices, emissions and industrial choices far beyond its borders.",
+   "translation_zh": "中国的能源未来不会是一个简单地少用能源的故事。一份新的展望报告预测，一次能源需求将在2035年达到52亿吨油当量的峰值，随后保持在延长的平台期，到2060年仍高于47亿吨。与此同时，在国内产量扩大和供应安全增强的帮助下，中国能源自给率预计到2060年升至95%。\n\n这份由中国石油集团经济技术研究院发布的报告认为，人工智能、产业升级和新能源的快速增长将在未来十年加速需求。即使在峰值之后，制造业实力和战略性新兴产业也将使消费保持高位。换言之，挑战不仅是生产更多能源，还要改变能源来源的构成。\n\n这种转变已经显现。非化石能源快速增长，正在成为供应的支柱。今年前九个月，风电和太阳能累计装机容量达到20.1亿千瓦，约占全球总量的一半，太阳能装机超过煤电。到2035年，煤炭、油气和非化石燃料预计形成均衡的三支柱结构，规划者希望这种稳定性既保护增长，也保护气候。\n\n然而，化石燃料在一段时间内仍将锚定系统安全。前三季度产量达到原煤34.5亿吨、原油1.65亿吨、天然气1967亿立方米，油气贸易遍及近50个国家。官员表示，尽管全球市场波动，国内供应和价格总体保持稳定，居民用能未受影响。\n\n石油本身的作用也在变化。其消费正从燃料转向石化原料，石油总用量预计在2026—2030年规划期内达峰，化工原料用量到2045年前后升至石油需求的一半以上。与此同时，电动汽车、绿氢、高标准建筑和高端制造将推动终端用能走向电力；电气化率可能在2035至2060年间每年上升0.9个百分点，达到62%。\n\n该报告更广泛的启示是，安全、经济效率和绿色转型必须一并平衡。国内充足、不间断的供应可以为世界市场增添确定性，但危机之后长期需求增长很少消失。中国如何处理新旧能源之间的这一枢纽，将塑造远超其国界的价格、排放和产业选择。",
+   "vocab": [
+    {
+     "position": 1,
+     "word": "non-fossil",
+     "phonetic": "/ˌnɒnˈfɒsl/",
+     "pos": "adj.",
+     "meaning": "非化石的",
+     "other_meanings": "无其他常见义项",
+     "collocation": "non-fossil energy",
+     "synonym": "renewable",
+     "tag": "beyond"
+    },
+    {
+     "position": 2,
+     "word": "equivalent",
+     "phonetic": "/ɪˈkwɪvələnt/",
+     "pos": "adj.",
+     "meaning": "等值的；相当的",
+     "other_meanings": "n. 等价物；对应物",
+     "collocation": "oil equivalent",
+     "synonym": "equal",
+     "tag": "high_freq"
+    },
+    {
+     "position": 3,
+     "word": "plateau",
+     "phonetic": "/ˈplætəʊ/",
+     "pos": "n.",
+     "meaning": "平台期",
+     "other_meanings": "n. 高原；v. 停滞",
+     "collocation": "extended plateau",
+     "synonym": "stable period",
+     "tag": "beyond"
+    },
+    {
+     "position": 4,
+     "word": "crude",
+     "phonetic": "/kruːd/",
+     "pos": "adj.",
+     "meaning": "原油的；天然的",
+     "other_meanings": "adj. 粗糙的；粗鲁的",
+     "collocation": "crude oil",
+     "synonym": "raw",
+     "tag": "none"
+    },
+    {
+     "position": 5,
+     "word": "volatility",
+     "phonetic": "/ˌvɒləˈtɪləti/",
+     "pos": "n.",
+     "meaning": "波动性",
+     "other_meanings": "n. 易变",
+     "collocation": "market volatility",
+     "synonym": "instability",
+     "tag": "none"
+    },
+    {
+     "position": 6,
+     "word": "mainstay",
+     "phonetic": "/ˈmeɪnsteɪ/",
+     "pos": "n.",
+     "meaning": "支柱",
+     "other_meanings": "n. 主要依靠",
+     "collocation": "mainstay of supply",
+     "synonym": "pillar",
+     "tag": "beyond"
+    },
+    {
+     "position": 7,
+     "word": "cumulative",
+     "phonetic": "/ˈkjuːmjələtɪv/",
+     "pos": "adj.",
+     "meaning": "累计的",
+     "other_meanings": "adj. 渐增的",
+     "collocation": "cumulative capacity",
+     "synonym": "total",
+     "tag": "high_freq"
+    },
+    {
+     "position": 8,
+     "word": "anchor",
+     "phonetic": "/ˈæŋkə(r)/",
+     "pos": "v.",
+     "meaning": "锚定；使稳定",
+     "other_meanings": "n. 锚；v. 抛锚",
+     "collocation": "anchor security",
+     "synonym": "stabilise",
+     "tag": "familiar_uncommon"
+    },
+    {
+     "position": 9,
+     "word": "feedstock",
+     "phonetic": "/ˈfiːdstɒk/",
+     "pos": "n.",
+     "meaning": "原料",
+     "other_meanings": "n. 给料",
+     "collocation": "petrochemical feedstock",
+     "synonym": "raw material",
+     "tag": "beyond"
+    },
+    {
+     "position": 10,
+     "word": "petrochemical",
+     "phonetic": "/ˌpetrəʊˈkemɪkl/",
+     "pos": "adj.",
+     "meaning": "石化的",
+     "other_meanings": "n. 石化产品",
+     "collocation": "petrochemical feedstock",
+     "synonym": "chemical",
+     "tag": "beyond"
+    },
+    {
+     "position": 11,
+     "word": "ample",
+     "phonetic": "/ˈæmpl/",
+     "pos": "adj.",
+     "meaning": "充足的",
+     "other_meanings": "adj. 宽敞的",
+     "collocation": "ample supply",
+     "synonym": "plentiful",
+     "tag": "high_freq"
+    },
+    {
+     "position": 12,
+     "word": "uninterrupted",
+     "phonetic": "/ˌʌnɪntəˈrʌptɪd/",
+     "pos": "adj.",
+     "meaning": "不间断的",
+     "other_meanings": "adj. 连续的",
+     "collocation": "uninterrupted supply",
+     "synonym": "continuous",
+     "tag": "none"
+    },
+    {
+     "position": 13,
+     "word": "underscore",
+     "phonetic": "/ˌʌndəˈskɔː(r)/",
+     "pos": "v.",
+     "meaning": "强调；突出",
+     "other_meanings": "v. 在下划线",
+     "collocation": "underscore certainty",
+     "synonym": "emphasise",
+     "tag": "none"
+    },
+    {
+     "position": 14,
+     "word": "hinge",
+     "phonetic": "/hɪndʒ/",
+     "pos": "n.",
+     "meaning": "枢纽；关键",
+     "other_meanings": "n. 铰链；v. 取决于",
+     "collocation": "hinge between old and new",
+     "synonym": "pivot",
+     "tag": "familiar_uncommon"
+    },
+    {
+     "position": 15,
+     "word": "consumption",
+     "phonetic": "/kənˈsʌmpʃn/",
+     "pos": "n.",
+     "meaning": "消费；消耗",
+     "other_meanings": "n. 消耗量",
+     "collocation": "oil consumption",
+     "synonym": "use",
+     "tag": "high_freq"
+    },
+    {
+     "position": 16,
+     "word": "household",
+     "phonetic": "/ˈhaʊshəʊld/",
+     "pos": "adj.",
+     "meaning": "家庭的；居民的",
+     "other_meanings": "n. 家庭；一家人",
+     "collocation": "household energy use",
+     "synonym": "domestic",
+     "tag": "none"
+    },
+    {
+     "position": 17,
+     "word": "demand",
+     "phonetic": "/dɪˈmɑːnd/",
+     "pos": "n.",
+     "meaning": "需求",
+     "other_meanings": "v. 要求；n. 要求",
+     "collocation": "energy demand",
+     "synonym": "need",
+     "tag": "none"
+    },
+    {
+     "position": 18,
+     "word": "security",
+     "phonetic": "/sɪˈkjʊərəti/",
+     "pos": "n.",
+     "meaning": "安全；保障",
+     "other_meanings": "n. 证券；担保",
+     "collocation": "supply security",
+     "synonym": "safety",
+     "tag": "none"
+    },
+    {
+     "position": 19,
+     "word": "stability",
+     "phonetic": "/stəˈbɪləti/",
+     "pos": "n.",
+     "meaning": "稳定性",
+     "other_meanings": "n. 稳固",
+     "collocation": "a stability that planners hope for",
+     "synonym": "steadiness",
+     "tag": "none"
+    },
+    {
+     "position": 20,
+     "word": "domestic",
+     "phonetic": "/dəˈmestɪk/",
+     "pos": "adj.",
+     "meaning": "国内的",
+     "other_meanings": "adj. 家庭的；驯养的",
+     "collocation": "domestic output",
+     "synonym": "home",
+     "tag": "none"
+    },
+    {
+     "position": 21,
+     "word": "strategic",
+     "phonetic": "/strəˈtiːdʒɪk/",
+     "pos": "adj.",
+     "meaning": "战略性的",
+     "other_meanings": "adj. 战略上的",
+     "collocation": "strategic industries",
+     "synonym": "planned",
+     "tag": "none"
+    },
+    {
+     "position": 22,
+     "word": "emerging",
+     "phonetic": "/ɪˈmɜːdʒɪŋ/",
+     "pos": "adj.",
+     "meaning": "新兴的",
+     "other_meanings": "v. 出现",
+     "collocation": "emerging industries",
+     "synonym": "new",
+     "tag": "none"
+    }
+   ],
+   "sentences": [
+    {
+     "position": 1,
+     "sentence_en": "A new outlook report projects that primary energy demand will peak at 5.2 billion metric tons of oil equivalent in 2035 and then stay on an extended plateau, remaining above 4.7 billion tons through 2060.",
+     "breakdown_zh": "主干是「report projects that...」，主语 report，谓语 projects，宾语为 that 宾语从句；从句主语 demand，谓语 will peak 与 stay 并列，remaining...为现在分词短语作伴随状语，at...、in 2035、through 2060 为介词状语。",
+     "translation_zh": "一份新的展望报告预测，一次能源需求将在2035年达到52亿吨油当量的峰值，随后保持在延长的平台期，到2060年仍高于47亿吨。"
+    },
+    {
+     "position": 2,
+     "sentence_en": "How China manages that hinge between old and new energy will shape prices, emissions and industrial choices far beyond its borders.",
+     "breakdown_zh": "主干是「How...will shape prices...」，How 引导的主语从句作主语，从句内主干为 China manages that hinge，between old and new energy 修饰 hinge；主句谓语 will shape，宾语为 prices, emissions and choices，far beyond its borders 为状语。",
+     "translation_zh": "中国如何处理新旧能源之间的这一枢纽，将塑造远超其国界的价格、排放和产业选择。"
+    }
+   ]
+  },
+  {
+   "position": 3,
+   "title_en": "Learning to Question the Machine",
+   "topic": "教育",
+   "source_name": "中国日报英文版",
+   "source_title": "AI education in schools streamlined",
+   "source_date": "2026-12-01",
+   "word_count": 449,
+   "kind": "adapted_open",
+   "format": "standard",
+   "passage_en": "Artificial intelligence has entered the classroom faster than many school rules can follow. To give teachers a clearer map, China has introduced a framework for AI literacy among primary and secondary school students, guiding curriculum design, teaching, resource development and evaluation reform. The document was released by the Ministry of Education after local efforts were found to suffer from unclear goals, undefined requirements for different stages and weak guidance for classroom implementation.\n\nThe framework covers four areas: values, knowledge, skills and thinking. Its central value is that students should not treat AI literacy as mere tool operation. They are expected to uphold the principal role of humans, pursue technology for good, and support fair, inclusive, green and safe development. Basic knowledge should help them form a rational view of both the opportunities and the challenges that the technology brings to society.\n\nRequirements change with age. In primary school, the focus is perception and experience, so children build an initial understanding of AI and notice where it is applied. Middle school students move toward understanding and application, working with machines in collaborative tasks and learning responsible use. By high school, students should evaluate systems systematically, carry out innovative work on complex tasks and examine the impact of technology from several angles.\n\nPractical skills are described in concrete terms. Students should translate real problems into tasks that AI can help address, distinguish the roles of humans and machines, guide a system to understand requirements, and screen, assess and revise what it produces. Thinking ability means analysing effects, recognising limitations and ethical or safety risks, and avoiding both blind faith and technophobia. Risk prevention also covers resource consumption, information distortion, unequal access and the digital divide.\n\nLocal practice is already taking shape. Beijing requires general AI education in all primary and secondary schools from the autumn semester of 2025, with at least eight class hours in annual plans; Shandong sets six hours for grades one and two and eight for grades three to nine. In Hangzhou, Chunhui Primary School offers twelve AI classes a year in every grade, plus elective and after-school courses, and links classroom teaching with teacher development, school governance and a reconstruction of how lessons are organised.\n\nOne teacher there says online teachers make it easier to begin, because professional content can be left to them while she acts as an activity organizer. The remark captures the framework's larger ambition: not to replace teachers or independent thought, but to make AI a natural, questioned and useful part of education. If students learn when to trust a machine, when to check it and when to do the work themselves, the lesson will matter long after any single application is forgotten.",
+   "translation_zh": "人工智能进入课堂的速度，快于许多学校规则跟进的速度。为了给教师一张更清晰的地图，中国推出了中小学生人工智能素养框架，指导课程设计、教学、资源开发和评价改革。该文件由教育部发布，此前地方努力被发现存在目标不清、不同学段要求未定、课堂教学实施指导薄弱等问题。\n\n该框架涵盖四个领域：价值观、知识、技能和思维。其核心价值是，学生不应把人工智能素养仅仅看作工具操作。他们应坚持人的主体作用，追求科技向善，支持公平、包容、绿色和安全的发展。基础知识应帮助他们对技术给社会带来的机遇和挑战形成理性看法。\n\n要求随年龄而变化。小学阶段重点是感知和体验，让儿童初步理解人工智能并注意到它的应用场景。初中生转向理解和应用，在协作任务中与机器合作并学习负责任地使用。到了高中，学生应系统地评估系统，开展复杂任务的创新工作，并从多个角度审视技术的影响。\n\n实践技能被具体描述。学生应把真实问题转化为人工智能可以帮助处理的任务，区分人与机器的角色，引导系统理解要求，并筛选、评估和修改其产出。思维能力意味着分析影响，认识局限以及伦理或安全风险，避免盲目崇拜和技术恐惧。风险预防还涵盖资源消耗、信息失真、机会不均和数字鸿沟。\n\n地方实践已经成形。北京要求从2025年秋季起所有中小学开展通用人工智能教育，每学年至少八课时；山东规定一、二年级六课时，三至九年级八课时。在杭州，春晖小学每个年级每年开设十二节人工智能课，另有选修和课后课程，并将课堂教学与教师发展和学校治理联系起来。\n\n那里的一位教师说，在线教师让起步更容易，因为专业内容可以交给他们，而她担任活动组织者。这句话道出了框架更大的雄心：不是取代教师或独立思考，而是让人工智能成为教育中自然、受质疑且有用的一部分。如果学生学会何时信任机器、何时检查它、何时自己完成工作，这堂课将在任何单一应用被遗忘之后仍然重要。",
+   "vocab": [
+    {
+     "position": 1,
+     "word": "rational",
+     "phonetic": "/ˈræʃnəl/",
+     "pos": "adj.",
+     "meaning": "理性的",
+     "other_meanings": "adj. 合理的；有理数的",
+     "collocation": "rational view",
+     "synonym": "reasonable",
+     "tag": "high_freq"
+    },
+    {
+     "position": 2,
+     "word": "distinguish",
+     "phonetic": "/dɪˈstɪŋɡwɪʃ/",
+     "pos": "v.",
+     "meaning": "区分",
+     "other_meanings": "v. 辨别；使杰出",
+     "collocation": "distinguish roles",
+     "synonym": "differentiate",
+     "tag": "high_freq"
+    },
+    {
+     "position": 3,
+     "word": "revise",
+     "phonetic": "/rɪˈvaɪz/",
+     "pos": "v.",
+     "meaning": "修改；修订",
+     "other_meanings": "v. 复习",
+     "collocation": "revise outputs",
+     "synonym": "amend",
+     "tag": "none"
+    },
+    {
+     "position": 4,
+     "word": "assess",
+     "phonetic": "/əˈses/",
+     "pos": "v.",
+     "meaning": "评估",
+     "other_meanings": "v. 估价；征收",
+     "collocation": "assess content",
+     "synonym": "evaluate",
+     "tag": "high_freq"
+    },
+    {
+     "position": 5,
+     "word": "distortion",
+     "phonetic": "/dɪˈstɔːʃn/",
+     "pos": "n.",
+     "meaning": "失真；扭曲",
+     "other_meanings": "n. 变形",
+     "collocation": "information distortion",
+     "synonym": "misrepresentation",
+     "tag": "none"
+    },
+    {
+     "position": 6,
+     "word": "technophobia",
+     "phonetic": "/ˌteknəˈfəʊbiə/",
+     "pos": "n.",
+     "meaning": "技术恐惧",
+     "other_meanings": "无其他常见义项",
+     "collocation": "avoid technophobia",
+     "synonym": "fear of technology",
+     "tag": "beyond"
+    },
+    {
+     "position": 7,
+     "word": "elective",
+     "phonetic": "/ɪˈlektɪv/",
+     "pos": "adj.",
+     "meaning": "选修的",
+     "other_meanings": "n. 选修课",
+     "collocation": "elective courses",
+     "synonym": "optional",
+     "tag": "none"
+    },
+    {
+     "position": 8,
+     "word": "reconstruction",
+     "phonetic": "/ˌriːkənˈstrʌkʃn/",
+     "pos": "n.",
+     "meaning": "重构；重建",
+     "other_meanings": "n. 复原",
+     "collocation": "systematic reconstruction",
+     "synonym": "rebuilding",
+     "tag": "none"
+    },
+    {
+     "position": 9,
+     "word": "organizer",
+     "phonetic": "/ˈɔːɡənaɪzə(r)/",
+     "pos": "n.",
+     "meaning": "组织者",
+     "other_meanings": "n. 记事本",
+     "collocation": "activity organizer",
+     "synonym": "coordinator",
+     "tag": "none"
+    },
+    {
+     "position": 10,
+     "word": "application",
+     "phonetic": "/ˌæplɪˈkeɪʃn/",
+     "pos": "n.",
+     "meaning": "应用",
+     "other_meanings": "n. 申请；申请表",
+     "collocation": "where it is applied",
+     "synonym": "use",
+     "tag": "none"
+    },
+    {
+     "position": 11,
+     "word": "independent",
+     "phonetic": "/ˌɪndɪˈpendənt/",
+     "pos": "adj.",
+     "meaning": "独立的",
+     "other_meanings": "adj. 自主的",
+     "collocation": "independent thought",
+     "synonym": "self-reliant",
+     "tag": "high_freq"
+    },
+    {
+     "position": 12,
+     "word": "limitation",
+     "phonetic": "/ˌlɪmɪˈteɪʃn/",
+     "pos": "n.",
+     "meaning": "局限",
+     "other_meanings": "n. 限制",
+     "collocation": "recognise limitations",
+     "synonym": "restriction",
+     "tag": "none"
+    },
+    {
+     "position": 13,
+     "word": "divide",
+     "phonetic": "/dɪˈvaɪd/",
+     "pos": "n.",
+     "meaning": "鸿沟；分歧",
+     "other_meanings": "v. 分开；除",
+     "collocation": "digital divide",
+     "synonym": "gap",
+     "tag": "familiar_uncommon"
+    },
+    {
+     "position": 14,
+     "word": "operation",
+     "phonetic": "/ˌɒpəˈreɪʃn/",
+     "pos": "n.",
+     "meaning": "操作",
+     "other_meanings": "n. 手术；运营",
+     "collocation": "tool operation",
+     "synonym": "handling",
+     "tag": "none"
+    },
+    {
+     "position": 15,
+     "word": "implementation",
+     "phonetic": "/ˌɪmplɪmenˈteɪʃn/",
+     "pos": "n.",
+     "meaning": "实施",
+     "other_meanings": "n. 执行",
+     "collocation": "classroom implementation",
+     "synonym": "execution",
+     "tag": "none"
+    },
+    {
+     "position": 16,
+     "word": "stage",
+     "phonetic": "/steɪdʒ/",
+     "pos": "n.",
+     "meaning": "阶段",
+     "other_meanings": "n. 舞台；v. 上演",
+     "collocation": "different stages",
+     "synonym": "phase",
+     "tag": "none"
+    },
+    {
+     "position": 17,
+     "word": "semester",
+     "phonetic": "/sɪˈmestə(r)/",
+     "pos": "n.",
+     "meaning": "学期",
+     "other_meanings": "无其他常见义项",
+     "collocation": "autumn semester",
+     "synonym": "term",
+     "tag": "none"
+    },
+    {
+     "position": 18,
+     "word": "annual",
+     "phonetic": "/ˈænjuəl/",
+     "pos": "adj.",
+     "meaning": "每年的",
+     "other_meanings": "n. 年刊；一年生植物",
+     "collocation": "annual hours",
+     "synonym": "yearly",
+     "tag": "none"
+    },
+    {
+     "position": 19,
+     "word": "classroom",
+     "phonetic": "/ˈklɑːsruːm/",
+     "pos": "n.",
+     "meaning": "教室；课堂",
+     "other_meanings": "无其他常见义项",
+     "collocation": "classroom teaching",
+     "synonym": "schoolroom",
+     "tag": "none"
+    },
+    {
+     "position": 20,
+     "word": "primary",
+     "phonetic": "/ˈpraɪməri/",
+     "pos": "adj.",
+     "meaning": "小学的；主要的",
+     "other_meanings": "adj. 首要的；最初的",
+     "collocation": "primary school",
+     "synonym": "elementary",
+     "tag": "none"
+    },
+    {
+     "position": 21,
+     "word": "secondary",
+     "phonetic": "/ˈsekəndri/",
+     "pos": "adj.",
+     "meaning": "中学的；次要的",
+     "other_meanings": "adj. 第二的",
+     "collocation": "secondary school",
+     "synonym": "high-school",
+     "tag": "none"
+    },
+    {
+     "position": 22,
+     "word": "value",
+     "phonetic": "/ˈvæljuː/",
+     "pos": "n.",
+     "meaning": "价值观；价值",
+     "other_meanings": "v. 重视；估价",
+     "collocation": "central value",
+     "synonym": "principle",
+     "tag": "none"
+    }
+   ],
+   "sentences": [
+    {
+     "position": 1,
+     "sentence_en": "The document was released by the Ministry of Education after local efforts were found to suffer from unclear goals, undefined requirements for different stages and weak guidance for classroom implementation.",
+     "breakdown_zh": "主干是「The document was released by...」，主语 document，谓语 was released 被动语态；after 引导时间状语从句，从句主干为 local efforts were found to suffer from...，三个并列名词短语作 suffer from 的宾语。",
+     "translation_zh": "该文件由教育部发布，此前地方努力被发现存在目标不清、不同学段要求未定、课堂教学实施指导薄弱等问题。"
+    },
+    {
+     "position": 2,
+     "sentence_en": "If students learn when to trust a machine, when to check it and when to do the work themselves, the lesson will matter long after any single application is forgotten.",
+     "breakdown_zh": "主干是「the lesson will matter...」，主语 lesson，谓语 will matter；If 条件从句中 learn 的宾语是三个并列的 when to do 结构；long after 引导时间状语从句，application is forgotten 为被动语态。",
+     "translation_zh": "如果学生学会何时信任机器、何时检查它、何时自己完成工作，这堂课将在任何单一应用被遗忘之后仍然重要。"
+    }
+   ]
+  },
+  {
+   "position": 4,
+   "title_en": "A Reading Room Takes Root in an Old Lane",
+   "topic": "社会文化",
+   "source_name": "中国日报英文版",
+   "source_title": "A new chapter for Beijing's hutong heritage",
+   "source_date": "2026-12-08",
+   "word_count": 439,
+   "kind": "adapted_open",
+   "format": "standard",
+   "passage_en": "In a historical courtyard in Beijing's Xicheng district, a new reading space has opened its doors free of charge. The Hutong Roots Reading Space, at No 44 Zhuanta Hutong, began welcoming residents and visitors on December 6, offering books, traditional arts and community activities in a lane whose name and basic layout have remained largely unchanged for more than 700 years.\n\nCovering about 470 square metres, the renovated courtyard holds more than 7,000 books on children's literature, history, local culture and literature in general. There are reading areas, activity spaces, handicraft workshops and displays of cultural products. From a viewing area on the second floor, visitors can look over gray tile rooftops toward the nearby pagoda from which the hutong takes its name. The space is open from 9 a.m. to 9 p.m. daily and can hold about 40 people at a time.\n\nIts operator insists that the courtyard is not a commercial venue judged by revenue per square metre. Free public reading and community participation form the core, supported by limited sales of hutong-themed products, handicraft experiences and cultural events. That arrangement reflects a wider question for old neighbourhoods: how can historical buildings earn enough to survive without losing the quiet, everyday character that makes people value them?\n\nRenovation followed a principle of minimal intervention. The original layout and features, old brick walls, traditional gate piers and an ancient pagoda tree were retained, while safety and facilities for public use were improved. In its first year, the space plans parent-child reading sessions, newspaper reading for older residents and weekend cultural programmes. Links with nearby schools and community organizations will allow groups of students and residents to use the venue for their own activities.\n\nThe operator also hopes to gather the area's layered heritage in one place. Exhibitions and workshops may draw on Yuan Dynasty drama, the literary legacy of the influential Lu Xun, who once lived in Zhuanta Hutong, and the work of the poet Gu Taiqing. Such connections turn a small courtyard into a map of the city's memory, where a child doing homework after school sits only steps from stories by a writer that shaped Chinese opera and writing.\n\nAs the manager puts it, historical heritage should not simply be preserved in museums or records; it should become part of contemporary society and serve people's cultural lives. The hope is that nearby residents will treat the rooms as their own reading room. If that happens, preservation will not mean freezing the past behind glass, but giving it a root in daily life, which is fitting for a lane long described as the root of Beijing's hutongs.",
+   "translation_zh": "在北京西城区一座历史四合院里，一个新的阅读空间免费开放。位于砖塔胡同44号的“胡同根”阅读空间于12月6日开始迎接居民和访客，在一条名称和基本布局700多年来大体未变的胡同里提供书籍、传统艺术和社区活动。\n\n这座修缮后的四合院占地约470平方米，藏有7000多册儿童文学、历史、地方文化和一般文学书籍。这里有阅读区、活动空间、手工艺工作坊和文化产品展示。从二楼观景处，访客可以越过灰瓦屋顶，望向附近那座胡同得名的砖塔。该空间每天上午9点至晚上9点开放，可同时容纳约40人。\n\n运营方坚持认为，这座四合院不是以每平方米收入来评判的商业场所。免费公共阅读和社区活动构成核心，辅以胡同主题产品、手工艺体验和文化活动的有限销售。这种安排反映了老社区的一个更广泛问题：历史建筑如何赚取足够收入以生存，又不失去使人们珍视它的安静日常气质？\n\n修缮遵循最小干预原则。原有布局、旧砖墙、传统门墩和一棵古槐树被保留，同时改善了安全和公共使用设施。第一年，该空间计划举办亲子阅读、为老年居民读报和周末文化项目。与附近学校和社区组织的联系将使学生和居民团体能够使用该场所开展自己的活动。\n\n运营方还希望将该地区层层叠叠的遗产汇集一处。展览和工作坊可能借鉴元代戏剧、曾住在砖塔胡同的鲁迅的文学遗产，以及诗人顾太清的作品。这样的联系将一座小四合院变成城市记忆的地图，在那里放学后做作业的孩子，距离塑造中国写作的故事只有几步之遥。\n\n正如经理所说，历史遗产不应仅仅保存在博物馆或记录中；它应成为当代社会的一部分，服务人们的文化生活。希望附近居民把这些房间当作自己的阅览室。如果那样，保护就不意味着把过去冻结在玻璃之后，而是让它在日常生活中扎根，这对于一条长期被称为北京胡同之根的胡同来说再合适不过。",
+   "vocab": [
+    {
+     "position": 1,
+     "word": "rooftop",
+     "phonetic": "/ˈruːftɒp/",
+     "pos": "n.",
+     "meaning": "屋顶",
+     "other_meanings": "无其他常见义项",
+     "collocation": "tile rooftops",
+     "synonym": "roof",
+     "tag": "beyond"
+    },
+    {
+     "position": 2,
+     "word": "renovate",
+     "phonetic": "/ˈrenəveɪt/",
+     "pos": "v.",
+     "meaning": "修缮；翻新",
+     "other_meanings": "v. 修复；更新",
+     "collocation": "renovated courtyard",
+     "synonym": "restore",
+     "tag": "none"
+    },
+    {
+     "position": 3,
+     "word": "newspaper",
+     "phonetic": "/ˈnjuːzpeɪpə(r)/",
+     "pos": "n.",
+     "meaning": "报纸",
+     "other_meanings": "n. 报社",
+     "collocation": "newspaper reading",
+     "synonym": "paper",
+     "tag": "high_freq"
+    },
+    {
+     "position": 4,
+     "word": "pier",
+     "phonetic": "/pɪə(r)/",
+     "pos": "n.",
+     "meaning": "门墩；桥墩",
+     "other_meanings": "n. 码头",
+     "collocation": "gate piers",
+     "synonym": "pillar",
+     "tag": "beyond"
+    },
+    {
+     "position": 5,
+     "word": "participation",
+     "phonetic": "/pɑːˌtɪsɪˈpeɪʃn/",
+     "pos": "n.",
+     "meaning": "参与",
+     "other_meanings": "n. 分享",
+     "collocation": "community participation",
+     "synonym": "involvement",
+     "tag": "none"
+    },
+    {
+     "position": 6,
+     "word": "influential",
+     "phonetic": "/ˌɪnfluˈenʃl/",
+     "pos": "adj.",
+     "meaning": "有影响力的",
+     "other_meanings": "adj. 有势力的",
+     "collocation": "influential writer",
+     "synonym": "powerful",
+     "tag": "high_freq"
+    },
+    {
+     "position": 7,
+     "word": "community",
+     "phonetic": "/kəˈmjuːnəti/",
+     "pos": "n.",
+     "meaning": "社区",
+     "other_meanings": "n. 团体；共同体",
+     "collocation": "community activities",
+     "synonym": "neighbourhood",
+     "tag": "none"
+    },
+    {
+     "position": 8,
+     "word": "literature",
+     "phonetic": "/ˈlɪtrətʃə(r)/",
+     "pos": "n.",
+     "meaning": "文学",
+     "other_meanings": "n. 文献",
+     "collocation": "children's literature",
+     "synonym": "writing",
+     "tag": "high_freq"
+    },
+    {
+     "position": 9,
+     "word": "historical",
+     "phonetic": "/hɪˈstɒrɪkl/",
+     "pos": "adj.",
+     "meaning": "历史的",
+     "other_meanings": "adj. 史学的",
+     "collocation": "historical courtyard",
+     "synonym": "historic",
+     "tag": "none"
+    },
+    {
+     "position": 10,
+     "word": "visitor",
+     "phonetic": "/ˈvɪzɪtə(r)/",
+     "pos": "n.",
+     "meaning": "访客",
+     "other_meanings": "n. 参观者",
+     "collocation": "residents and visitors",
+     "synonym": "guest",
+     "tag": "none"
+    },
+    {
+     "position": 11,
+     "word": "layout",
+     "phonetic": "/ˈleɪaʊt/",
+     "pos": "n.",
+     "meaning": "布局",
+     "other_meanings": "n. 版面设计",
+     "collocation": "basic layout",
+     "synonym": "arrangement",
+     "tag": "none"
+    },
+    {
+     "position": 12,
+     "word": "feature",
+     "phonetic": "/ˈfiːtʃə(r)/",
+     "pos": "n.",
+     "meaning": "特征",
+     "other_meanings": "v. 以……为特色；n. 特写",
+     "collocation": "original features",
+     "synonym": "characteristic",
+     "tag": "none"
+    },
+    {
+     "position": 13,
+     "word": "safety",
+     "phonetic": "/ˈseɪfti/",
+     "pos": "n.",
+     "meaning": "安全",
+     "other_meanings": "n. 安全装置",
+     "collocation": "improve safety",
+     "synonym": "security",
+     "tag": "none"
+    },
+    {
+     "position": 14,
+     "word": "connection",
+     "phonetic": "/kəˈnekʃn/",
+     "pos": "n.",
+     "meaning": "联系",
+     "other_meanings": "n. 连接；关系",
+     "collocation": "such connections",
+     "synonym": "link",
+     "tag": "none"
+    },
+    {
+     "position": 15,
+     "word": "arrangement",
+     "phonetic": "/əˈreɪndʒmənt/",
+     "pos": "n.",
+     "meaning": "安排",
+     "other_meanings": "n. 布置；协议",
+     "collocation": "that arrangement",
+     "synonym": "plan",
+     "tag": "none"
+    },
+    {
+     "position": 16,
+     "word": "writer",
+     "phonetic": "/ˈraɪtə(r)/",
+     "pos": "n.",
+     "meaning": "作家",
+     "other_meanings": "n. 作者",
+     "collocation": "Chinese writing",
+     "synonym": "author",
+     "tag": "none"
+    },
+    {
+     "position": 17,
+     "word": "opera",
+     "phonetic": "/ˈɒprə/",
+     "pos": "n.",
+     "meaning": "戏剧；歌剧",
+     "other_meanings": "n. 歌剧院",
+     "collocation": "Yuan Dynasty drama and opera",
+     "synonym": "drama",
+     "tag": "none"
+    },
+    {
+     "position": 18,
+     "word": "museum",
+     "phonetic": "/mjuˈziːəm/",
+     "pos": "n.",
+     "meaning": "博物馆",
+     "other_meanings": "无其他常见义项",
+     "collocation": "preserved in museums",
+     "synonym": "gallery",
+     "tag": "none"
+    },
+    {
+     "position": 19,
+     "word": "cultural",
+     "phonetic": "/ˈkʌltʃərəl/",
+     "pos": "adj.",
+     "meaning": "文化的",
+     "other_meanings": "adj. 文化上的",
+     "collocation": "cultural lives",
+     "synonym": "artistic",
+     "tag": "none"
+    },
+    {
+     "position": 20,
+     "word": "tile",
+     "phonetic": "/taɪl/",
+     "pos": "n.",
+     "meaning": "瓦；瓷砖",
+     "other_meanings": "v. 铺砖",
+     "collocation": "gray tile rooftops",
+     "synonym": "slate",
+     "tag": "none"
+    },
+    {
+     "position": 21,
+     "word": "brick",
+     "phonetic": "/brɪk/",
+     "pos": "n.",
+     "meaning": "砖",
+     "other_meanings": "adj. 砖砌的",
+     "collocation": "brick walls",
+     "synonym": "block",
+     "tag": "none"
+    },
+    {
+     "position": 22,
+     "word": "root",
+     "phonetic": "/ruːt/",
+     "pos": "n.",
+     "meaning": "根；根源",
+     "other_meanings": "v. 扎根；n. 词根",
+     "collocation": "root of hutongs",
+     "synonym": "origin",
+     "tag": "familiar_uncommon"
+    }
+   ],
+   "sentences": [
+    {
+     "position": 1,
+     "sentence_en": "The Hutong Roots Reading Space, at No 44 Zhuanta Hutong, began welcoming residents and visitors on December 6, offering books, traditional arts and community activities in a lane whose name and basic layout have remained largely unchanged for more than 700 years.",
+     "breakdown_zh": "主干是「The Space began welcoming residents and visitors」，主语 Space，谓语 began welcoming；at No 44...为插入语，offering...为现在分词短语作伴随状语，whose 引导定语从句修饰 lane，从句主干为 name and layout have remained unchanged。",
+     "translation_zh": "位于砖塔胡同44号的“胡同根”阅读空间于12月6日开始迎接居民和访客，在一条名称和基本布局700多年来大体未变的胡同里提供书籍、传统艺术和社区活动。"
+    },
+    {
+     "position": 2,
+     "sentence_en": "If that happens, preservation will not mean freezing the past behind glass, but giving it a root in daily life, which is fitting for a lane long described as the root of Beijing's hutongs.",
+     "breakdown_zh": "主干是「preservation will not mean freezing..., but giving...」，主语 preservation，谓语 will mean，not...but...连接两个动名词短语作宾语；If 条件从句在前，which 非限定性定语从句补充说明整件事，long described as...为过去分词短语修饰 lane。",
+     "translation_zh": "如果那样，保护就不意味着把过去冻结在玻璃之后，而是让它在日常生活中扎根，这对于一条长期被称为北京胡同之根的胡同来说再合适不过。"
+    }
+   ]
+  },
+  {
+   "position": 5,
+   "title_en": "Old Crafts Find New Markets",
+   "topic": "传统文化",
+   "source_name": "中国日报英文版",
+   "source_title": "Reaching markets beyond villages",
+   "source_date": "2026-11-24",
+   "word_count": 472,
+   "kind": "adapted_open",
+   "format": "standard",
+   "passage_en": "A football covered in Zhuang brocade is not what most fans expect at a World Cup. Yet the traditional textile craft of the Zhuang ethnic group in Guangxi has entered the tournament's licensed merchandise range, giving rural craftswomen a connection to one of the world's most watched sporting events. Each licensed football brings its maker more than 20 yuan in processing fees, and experienced makers can earn an extra 3,000 to 5,000 yuan a month.\n\nTo turn skill into income, the regional women's federation has worked with the China Women's Development Foundation to build workshops for local crafts. Under one brand, nearly 50 workshops have been set up across Guangxi, creating employment near home and allowing women to work there, farm in busy seasons and practise handicrafts when agricultural work eases. Products now travel far beyond their villages through shops, tourism venues and online channels; brocade designs have appeared at international fashion events, while sachets, embroidered balls and tiger-head bags have reached cultural venues in Beijing.\n\nYoung consumers are a major force behind the change. Research cited in the report found that people born after 2000 made up nearly half of buyers of heritage-related cultural and creative products. For them, a handmade object can carry identity and story as well as use, provided the design speaks to everyday life rather than sitting like a souvenir in a cabinet.\n\nMuseums are trying a different route: performance. At the China Intangible Cultural Heritage Museum, a programme launched in 2025 brings traditional techniques and their practitioners onto the stage, inviting children and teenagers to perform. Its four seasonal chapters move from spring tea to summer porcelain, autumn dyeing and a winter festival, using more than 20 heritage practices through music, dance and drama.\n\nThe performers are largely nonprofessional: heritage practitioners, high school students and children. Young participants with little stage experience step into the spotlight after intensive training, while craft masters leave their workshops to teach and perform. In spring, students use movement to show tea buds emerging; in summer, clay shaped by a potter entering a kiln and being tempered by heat becomes a metaphor for growing through difficulty; in autumn, silkworms leave their cocoons; in winter, red lanterns and a bench dragon dance evoke the warmth of returning home for Spring Festival.\n\nFilm merchandise offers another path. An animated film drawn from the folk legend of the Eight Immortals has inspired products made with heritage techniques, including a folding fan, brocade buttons and a framed portrait woven with about 40,000 threads. Producers say cards and dolls serve the excitement of a release, while the heritage line aims at long-term cultural recognition and daily use; the two are complementary, not substitutes. A button seen and asked about every day, one producer notes, may spread culture more effectively than an ornament kept out of sight.",
+   "translation_zh": "一颗覆有壮锦的足球，并不是大多数球迷在世界杯上期待看到的。然而，广西壮族的传统纺织工艺已进入该赛事的授权商品系列，使农村女手工艺者与世界上最受关注的体育赛事之一建立了联系。每颗授权足球给制作者带来20多元加工费，经验丰富的制作者每月可多赚3000至5000元。\n\n为了把技能转化为收入，地区妇联与中国妇女发展基金会合作，为当地手工艺建立工作坊。在一个品牌下，广西各地已设立近50个工作坊，使妇女能够在家附近工作，忙时务农，农活清闲时从事手工艺。产品如今通过商店、旅游场所和在线渠道远销村外；壮锦设计已出现在国际时装活动上，香囊、绣球和虎头包也进入了北京的文化场所。\n\n年轻消费者是这一变化背后的主要力量。报告引用的研究发现，2000年后出生的人占非遗相关文创产品买家的近一半。对他们来说，一件手工物品除了用途，还能承载身份和故事，前提是设计贴近日常生活，而不是像纪念品一样摆在柜子里。\n\n博物馆正在尝试另一条路径：表演。在中国非物质文化遗产馆，一个2025年推出的项目将传统技艺及其传承人带上舞台，邀请儿童和青少年表演。其四个季节篇章从春茶到夏瓷、秋染和冬节，通过音乐、舞蹈和戏剧运用20多项非遗技艺。\n\n表演者大多是非专业的：非遗传承人、高中生和儿童。舞台经验很少的年轻参与者接受强化训练，工艺大师则离开工作坊来教学和表演。春天，学生用动作表现茶芽萌发；夏天，陶土进入窑中经受高温淬炼，成为在困难中成长的隐喻；秋天，蚕离开蚕茧；冬天，红灯笼和板凳龙舞唤起春节回家的温暖。\n\n电影周边提供了另一条路径。一部取材于八仙民间传说的动画电影，启发了用非遗技艺制作的产品，包括折扇、壮锦纽扣和一幅用约4万根线织成的装框肖像。制片方表示，卡片和玩偶服务于上映时的兴奋，而非遗系列旨在长期的文化认同和日常使用；两者互补，而非替代。一位制片人指出，一颗每天被看见、被问起的纽扣，可能比一件藏起来看不见的饰品更有效地传播文化。",
+   "vocab": [
+    {
+     "position": 1,
+     "word": "federation",
+     "phonetic": "/ˌfedəˈreɪʃn/",
+     "pos": "n.",
+     "meaning": "联合会；妇联",
+     "other_meanings": "n. 联邦",
+     "collocation": "women's federation",
+     "synonym": "association",
+     "tag": "none"
+    },
+    {
+     "position": 2,
+     "word": "employment",
+     "phonetic": "/ɪmˈplɔɪmənt/",
+     "pos": "n.",
+     "meaning": "就业",
+     "other_meanings": "n. 雇用；使用",
+     "collocation": "employment opportunities",
+     "synonym": "work",
+     "tag": "high_freq"
+    },
+    {
+     "position": 3,
+     "word": "rural",
+     "phonetic": "/ˈrʊərəl/",
+     "pos": "adj.",
+     "meaning": "农村的",
+     "other_meanings": "adj. 乡村的",
+     "collocation": "rural craftswomen",
+     "synonym": "countryside",
+     "tag": "none"
+    },
+    {
+     "position": 4,
+     "word": "consumer",
+     "phonetic": "/kənˈsjuːmə(r)/",
+     "pos": "n.",
+     "meaning": "消费者",
+     "other_meanings": "n. 用户",
+     "collocation": "young consumers",
+     "synonym": "buyer",
+     "tag": "high_freq"
+    },
+    {
+     "position": 5,
+     "word": "clay",
+     "phonetic": "/kleɪ/",
+     "pos": "n.",
+     "meaning": "陶土；黏土",
+     "other_meanings": "n. 泥土",
+     "collocation": "clay entering a kiln",
+     "synonym": "earth",
+     "tag": "none"
+    },
+    {
+     "position": 6,
+     "word": "potter",
+     "phonetic": "/ˈpɒtə(r)/",
+     "pos": "n.",
+     "meaning": "陶工",
+     "other_meanings": "v. 闲荡",
+     "collocation": "potter's craft",
+     "synonym": "ceramicist",
+     "tag": "beyond"
+    },
+    {
+     "position": 7,
+     "word": "lantern",
+     "phonetic": "/ˈlæntən/",
+     "pos": "n.",
+     "meaning": "灯笼",
+     "other_meanings": "n. 提灯",
+     "collocation": "red lanterns",
+     "synonym": "lamp",
+     "tag": "none"
+    },
+    {
+     "position": 8,
+     "word": "dragon",
+     "phonetic": "/ˈdræɡən/",
+     "pos": "n.",
+     "meaning": "龙",
+     "other_meanings": "n. 凶恶的人",
+     "collocation": "dragon dance",
+     "synonym": "mythical beast",
+     "tag": "none"
+    },
+    {
+     "position": 9,
+     "word": "nonprofessional",
+     "phonetic": "/ˌnɒnprəˈfeʃənl/",
+     "pos": "adj.",
+     "meaning": "非专业的",
+     "other_meanings": "n. 非专业人员",
+     "collocation": "nonprofessional performers",
+     "synonym": "amateur",
+     "tag": "beyond"
+    },
+    {
+     "position": 10,
+     "word": "spotlight",
+     "phonetic": "/ˈspɒtlaɪt/",
+     "pos": "n.",
+     "meaning": "聚光灯；关注中心",
+     "other_meanings": "v. 使突出",
+     "collocation": "moment in the spotlight",
+     "synonym": "attention",
+     "tag": "familiar_uncommon"
+    },
+    {
+     "position": 11,
+     "word": "metaphor",
+     "phonetic": "/ˈmetəfə(r)/",
+     "pos": "n.",
+     "meaning": "隐喻",
+     "other_meanings": "n. 象征",
+     "collocation": "becomes a metaphor for",
+     "synonym": "symbol",
+     "tag": "none"
+    },
+    {
+     "position": 12,
+     "word": "silkworm",
+     "phonetic": "/ˈsɪlkwɜːm/",
+     "pos": "n.",
+     "meaning": "蚕",
+     "other_meanings": "无其他常见义项",
+     "collocation": "silkworms leave cocoons",
+     "synonym": "larva",
+     "tag": "beyond"
+    },
+    {
+     "position": 13,
+     "word": "cocoon",
+     "phonetic": "/kəˈkuːn/",
+     "pos": "n.",
+     "meaning": "茧",
+     "other_meanings": "v. 把……包起来",
+     "collocation": "leave their cocoons",
+     "synonym": "case",
+     "tag": "none"
+    },
+    {
+     "position": 14,
+     "word": "evoke",
+     "phonetic": "/ɪˈvəʊk/",
+     "pos": "v.",
+     "meaning": "唤起",
+     "other_meanings": "v. 引起；召",
+     "collocation": "evoke the warmth",
+     "synonym": "arouse",
+     "tag": "high_freq"
+    },
+    {
+     "position": 15,
+     "word": "warmth",
+     "phonetic": "/wɔːmθ/",
+     "pos": "n.",
+     "meaning": "温暖",
+     "other_meanings": "n. 热情",
+     "collocation": "warmth of returning home",
+     "synonym": "heat",
+     "tag": "none"
+    },
+    {
+     "position": 16,
+     "word": "souvenir",
+     "phonetic": "/ˌsuːvəˈnɪə(r)/",
+     "pos": "n.",
+     "meaning": "纪念品",
+     "other_meanings": "n. 纪念物",
+     "collocation": "like a souvenir",
+     "synonym": "keepsake",
+     "tag": "none"
+    },
+    {
+     "position": 17,
+     "word": "folding",
+     "phonetic": "/ˈfəʊldɪŋ/",
+     "pos": "adj.",
+     "meaning": "可折叠的",
+     "other_meanings": "v. 折叠",
+     "collocation": "folding fan",
+     "synonym": "collapsible",
+     "tag": "none"
+    },
+    {
+     "position": 18,
+     "word": "button",
+     "phonetic": "/ˈbʌtn/",
+     "pos": "n.",
+     "meaning": "纽扣",
+     "other_meanings": "v. 扣上",
+     "collocation": "brocade buttons",
+     "synonym": "fastener",
+     "tag": "none"
+    },
+    {
+     "position": 19,
+     "word": "framed",
+     "phonetic": "/freɪmd/",
+     "pos": "adj.",
+     "meaning": "装框的",
+     "other_meanings": "v. 陷害；制定",
+     "collocation": "framed portrait",
+     "synonym": "mounted",
+     "tag": "familiar_uncommon"
+    },
+    {
+     "position": 20,
+     "word": "portrait",
+     "phonetic": "/ˈpɔːtreɪt/",
+     "pos": "n.",
+     "meaning": "肖像",
+     "other_meanings": "n. 描绘",
+     "collocation": "framed portrait",
+     "synonym": "picture",
+     "tag": "none"
+    },
+    {
+     "position": 21,
+     "word": "thread",
+     "phonetic": "/θred/",
+     "pos": "n.",
+     "meaning": "线",
+     "other_meanings": "v. 穿线；n. 线索",
+     "collocation": "40,000 threads",
+     "synonym": "yarn",
+     "tag": "none"
+    },
+    {
+     "position": 22,
+     "word": "complementary",
+     "phonetic": "/ˌkɒmplɪˈmentri/",
+     "pos": "adj.",
+     "meaning": "互补的",
+     "other_meanings": "adj. 补充的",
+     "collocation": "are complementary",
+     "synonym": "matching",
+     "tag": "none"
+    }
+   ],
+   "sentences": [
+    {
+     "position": 1,
+     "sentence_en": "Yet the traditional textile craft of the Zhuang ethnic group in Guangxi has entered the tournament's licensed merchandise range, giving rural craftswomen a connection to one of the world's most watched sporting events.",
+     "breakdown_zh": "主干是「craft has entered range」，主语 craft，谓语 has entered，宾语 range；traditional...in Guangxi 为定语修饰 craft，giving...为现在分词短语作结果状语，one of the world's most watched sporting events 为介词 to 的宾语。",
+     "translation_zh": "然而，广西壮族的传统纺织工艺已进入该赛事的授权商品系列，使农村女手工艺者与世界上最受关注的体育赛事之一建立了联系。"
+    },
+    {
+     "position": 2,
+     "sentence_en": "For them, a handmade object can carry identity and story as well as use, provided the design speaks to everyday life rather than sitting like a souvenir in a cabinet.",
+     "breakdown_zh": "主干是「object can carry identity and story as well as use」，主语 object，谓语 can carry，宾语为 identity and story 以及 as well as 连接的 use；provided 引导条件状语从句，rather than sitting...为介词短语表对比。",
+     "translation_zh": "对他们来说，一件手工物品除了用途，还能承载身份和故事，前提是设计贴近日常生活，而不是像纪念品一样摆在柜子里。"
+    }
+   ]
+  },
+  {
+   "position": 6,
+   "title_en": "Young Buyers, Young Creators",
+   "topic": "经济",
+   "source_name": "中国日报英文版",
+   "source_title": "Gen Z main drivers of new consumption",
+   "source_date": "2026-12-11",
+   "word_count": 1037,
+   "kind": "adapted_open",
+   "format": "long",
+   "passage_en": "China's Generation Z is often described as a group of buyers. A senior figure at the video platform Bilibili argues that this description is too small. Young people, he says, are also creators and trendsetters, and the youth economy they drive has become a major engine of new consumption. In 2024, that youth economy reached 4.3 trillion yuan, accounting for 68 percent of the country's new consumption sector, according to Wang Xin, deputy editor-in-chief of Bilibili, speaking at a recent forum.\n\nThe demographic background helps explain the claim. China's Gen Z population numbers about 260 million, less than 20 percent of the total population, yet it contributes roughly 40 percent of national consumption. Wang projected that the group will grow to 350 million by 2030, as the definition expands to include younger cohorts entering adulthood. Even if the exact figures are debated, the direction is clear: brands that ignore young consumers are ignoring a large share of future demand, and platforms that host young creators gain influence far beyond entertainment.\n\nYouth spending is not confined to a single niche. It spans trendy toys, cultural and creative products, interest-based communities, experiential socialising, digital entertainment and outdoor wellness. A blind box, a museum souvenir, a concert ticket, a hiking jacket and a paid online course may look unrelated, but they share a logic. Each purchase offers identity, belonging or a story that can be shared. For many young consumers, value lies not only in owning an object, but in joining a community that recognises what the object means.\n\nThat momentum has pushed content platforms beyond niche entertainment. Bilibili, listed on the Nasdaq in 2018 and in Hong Kong in 2021, will mark its eighteenth anniversary in 2027. It now has 394 million monthly active users, 86 percent of them under 35, with an average age of 24. About 65 percent of China's Gen Z use the platform, Wang said, spending an average of 121 minutes a day there. What began with animation and games now extends into livestreaming, advertising, e-commerce, esports, comics and offline events.\n\nOffline experience and intellectual property monetization have become key growth drivers. Bilibili World, the platform's flagship offline carnival in Shanghai in July, drew 400,000 visitors over three days, reaching the venue's capacity limit, with tickets selling out in 25 seconds. The daytime exhibition was paired with a large offline concert for fans of animation, comics, games and novels. Alongside a collectibles e-commerce business, the company uses more than 4,000 domestic original intellectual property assets to collaborate with local governments on cultural tourism, heritage projects and offline festivals.\n\nThe model matters because it reverses the old order of consumption. In a traditional shop, a product waits for a customer. In a creator community, attention comes first: a character, a song or a craft technique gathers fans, and only then do tickets, toys, clothing and travel follow. This can give small creators and regional cultures a route to market that advertising alone could not buy. It also creates risk. If attention moves on quickly, inventory, venues and local partners may be left with costs built for a moment that has passed.\n\nTechnology and knowledge content is expanding just as fast. Users often call Bilibili a university without walls, and Wang said it reaches nearly 99 percent of students at China's top-tier universities. Knowledge-related content accounted for nearly half of the platform's offerings over the past year, supported by nearly 700 scholars and educators. In the first eleven months of 2026, the number of tech-focused creators grew by 62 percent year on year, with founders and chairpersons of technology companies opening accounts to share views on scientific innovation.\n\nThis educational turn complicates the stereotype of young people as purely entertainment-driven. The same user who watches a game livestream at night may watch a lecture on semiconductors, a documentary about a river, or a tutorial on photography the next morning. Platforms therefore compete not only for leisure time, but for trust as places to learn. For universities and researchers, short video offers reach; for platforms, serious content offers legitimacy with parents, advertisers and regulators.\n\nChinese original content is also travelling abroad. Bilibili has produced more than 270 domestic original animation works, with 45 properties distributed across more than 190 countries and regions through major streaming platforms. It has launched over 3,000 documentaries, winning 107 domestic and international awards. At home, traditional Chinese culture has attracted a large following among young users, with 221 million young enthusiasts engaging with traditional-style content.\n\nThat last figure connects consumption with identity. Hanfu clothing, heritage crafts, museum products and historical dramas are not simply nostalgia; they are ways for young people to present themselves as modern and Chinese at the same time. Businesses have learned to design for that feeling, while local governments see festivals and heritage projects as tools for tourism and employment. The danger is that culture becomes a costume worn for a weekend, emptied of the skill and history that made it meaningful. The opportunity is that a generation fluent in video can carry old forms to audiences that textbooks never reached.\n\nBeyond content, the company has expanded social responsibility work, building one primary school a year in rural southwestern China and encouraging creators to volunteer there for six months to a year. Such programmes are small beside the scale of the platform, but they signal an awareness that influence brings obligations. A platform that shapes what young people buy, learn and admire will be judged not only by growth, but by what that growth does to attention, education and community life.\n\nFor economists, the lesson is that new consumption is not only a matter of income. It is also a matter of infrastructure: payment systems, logistics, creator tools, intellectual property protection and places, online or offline, where interests can meet. For young consumers themselves, the lesson is more personal. Every purchase is also a vote for a kind of culture. If Gen Z is indeed both buyer and creator, then the market they are making will reflect, with unusual directness, what they choose to value. That is why the habits of this generation deserve attention from teachers, parents, firms and policymakers alike, long before the next sales festival begins.",
+   "translation_zh": "中国的Z世代常被描述为一群买家。视频平台哔哩哔哩的一位高层认为，这种描述太狭窄。他说，年轻人也是创作者和潮流引领者，他们驱动的青年经济已成为新消费的主要引擎。据哔哩哔哩副总编辑王新在最近一个论坛上介绍，2024年青年经济达到4.3万亿元，占全国新消费领域的68%。\n\n人口背景有助于解释这一说法。中国Z世代人口约2.6亿，不到总人口的20%，却贡献了约40%的全国消费。王新预测，随着定义扩大到包括步入成年的更年轻群体，该群体到2030年将增长到3.5亿。即使确切数字有争议，方向也很明确：忽视年轻消费者的品牌，忽视的是未来需求的很大一部分；托管年轻创作者的平台，获得的影响力远超娱乐。\n\n青年消费并不局限于单一小众领域。它涵盖潮流玩具、文化创意产品、兴趣社区、体验式社交、数字娱乐和户外健康。一个盲盒、一件博物馆纪念品、一张演唱会门票、一件徒步夹克和一门付费在线课程看似无关，却共享一种逻辑。每一次购买都提供身份、归属感或一个可以分享的故事。对许多年轻消费者来说，价值不仅在于拥有一个物品，还在于加入一个理解该物品意义的社区。\n\n这种势头推动内容平台超越小众娱乐。2018年在纳斯达克上市、2021年在香港上市的哔哩哔哩，将于2027年迎来18周年。它现在有3.94亿月活跃用户，其中86%在35岁以下，平均年龄24岁。王新说，中国约65%的Z世代使用该平台，平均每天花费121分钟。最初以动画和游戏起步，如今扩展到直播、广告、电子商务、电子竞技、漫画和线下活动。\n\n线下体验和知识产权变现已成为关键增长驱动力。哔哩哔哩的旗舰线下嘉年华Bilibili World于7月在上海举行，三天吸引40万访客，达到场馆容量上限，门票25秒售罄。白天的展览与一场面向动画、漫画、游戏和小说粉丝的大型线下演唱会相配合。除了收藏品电商业务，该公司还利用4000多项国内原创知识产权，与地方政府合作开展文化旅游、非遗项目和线下节日。\n\n这一模式重要，是因为它颠倒了旧的消费顺序。在传统商店里，产品等待顾客。在创作者社区里，注意力先来：一个角色、一首歌或一项工艺聚集粉丝，然后门票、玩具、服装和旅行才跟上。这可以给小创作者和地域文化一条仅靠广告买不到的市场之路。它也带来风险。如果注意力迅速转移，库存、场馆和地方合作伙伴可能要承担为一个已过去的时刻所建的成本。\n\n科技和知识内容扩张同样迅速。用户常称哔哩哔哩为没有围墙的大学，王新说它触达中国顶尖大学近99%的学生。过去一年，知识相关内容占平台内容近一半，得到近700名学者和教育者的支持。2026年前11个月，科技类创作者数量同比增长62%，科技公司创始人和董事长开设账号分享对科学创新的看法。\n\n这种教育转向使年轻人纯粹由娱乐驱动的刻板印象变得复杂。同一个晚上看游戏直播的用户，第二天早上可能看半导体讲座、关于一条河的纪录片或摄影教程。因此平台竞争的不仅是休闲时间，还有作为学习场所的信任。对大学和研究者来说，短视频提供触达；对平台来说，严肃内容提供在家长、广告商和监管者面前的合法性。\n\n中国原创内容也在走向海外。哔哩哔哩已制作270多部国产原创动画作品，45个IP通过主要流媒体平台发行到190多个国家和地区。它推出了3000多部纪录片，获得107项国内外奖项。在国内，中国传统文化吸引了年轻用户的大量关注，2.21亿年轻爱好者参与传统风格内容。\n\n最后一个数字将消费与身份联系起来。汉服、非遗手工艺、博物馆产品和历史剧不仅仅是怀旧；它们是年轻人同时把自己呈现为现代人和中国人的方式。企业已学会为这种感受设计产品，地方政府则把节日和非遗项目视为旅游和就业的工具。危险在于文化变成周末穿的服装，失去了使它有意义的技能和历史。机会在于，精通视频的一代人可以把旧形式带给教科书从未触达的受众。\n\n在内容之外，该公司扩大了社会责任工作，每年在中国西南农村建一所小学，并鼓励创作者在那里志愿服务六个月到一年。这样的项目与平台规模相比很小，但表明一种意识：影响力带来义务。一个塑造年轻人买什么、学什么、崇拜什么的平台，将不仅按增长被评判，还按这种增长对注意力、教育和社区生活的影响被评判。\n\n对经济学家来说，教训是新消费不仅是收入问题。它也是基础设施问题：支付系统、物流、创作者工具、知识产权保护，以及兴趣可以相遇的线上或线下场所。对年轻消费者自己来说，教训更个人化。每一次购买也是为一种文化投票。如果Z世代确实既是买家又是创作者，那么他们正在创造的市场将以不同寻常的直接性，反映他们选择珍视什么。这就是为什么这一代人的习惯值得教师、家长、企业和政策制定者共同关注，早在下一个销售节开始之前。",
+   "vocab": [
+    {
+     "position": 1,
+     "word": "trendsetter",
+     "phonetic": "/ˈtrendsetə(r)/",
+     "pos": "n.",
+     "meaning": "潮流引领者",
+     "other_meanings": "无其他常见义项",
+     "collocation": "creators and trendsetters",
+     "synonym": "pioneer",
+     "tag": "beyond"
+    },
+    {
+     "position": 2,
+     "word": "monetization",
+     "phonetic": "/ˌmʌnɪtaɪˈzeɪʃn/",
+     "pos": "n.",
+     "meaning": "变现",
+     "other_meanings": "n. 货币化",
+     "collocation": "IP monetization",
+     "synonym": "commercialisation",
+     "tag": "beyond"
+    },
+    {
+     "position": 3,
+     "word": "carnival",
+     "phonetic": "/ˈkɑːnɪvl/",
+     "pos": "n.",
+     "meaning": "嘉年华",
+     "other_meanings": "n. 狂欢节",
+     "collocation": "offline carnival",
+     "synonym": "festival",
+     "tag": "none"
+    },
+    {
+     "position": 4,
+     "word": "livestreaming",
+     "phonetic": "/ˈlaɪvstriːmɪŋ/",
+     "pos": "n.",
+     "meaning": "直播",
+     "other_meanings": "无其他常见义项",
+     "collocation": "game livestreaming",
+     "synonym": "live broadcast",
+     "tag": "beyond"
+    },
+    {
+     "position": 5,
+     "word": "esports",
+     "phonetic": "/ˈiːspɔːts/",
+     "pos": "n.",
+     "meaning": "电子竞技",
+     "other_meanings": "无其他常见义项",
+     "collocation": "esports events",
+     "synonym": "gaming",
+     "tag": "beyond"
+    },
+    {
+     "position": 6,
+     "word": "documentary",
+     "phonetic": "/ˌdɒkjuˈmentri/",
+     "pos": "n.",
+     "meaning": "纪录片",
+     "other_meanings": "adj. 文件的",
+     "collocation": "launch documentaries",
+     "synonym": "nonfiction film",
+     "tag": "none"
+    },
+    {
+     "position": 7,
+     "word": "animation",
+     "phonetic": "/ˌænɪˈmeɪʃn/",
+     "pos": "n.",
+     "meaning": "动画",
+     "other_meanings": "n. 活力",
+     "collocation": "animation works",
+     "synonym": "cartoon",
+     "tag": "none"
+    },
+    {
+     "position": 8,
+     "word": "demographic",
+     "phonetic": "/ˌdeməˈɡræfɪk/",
+     "pos": "adj.",
+     "meaning": "人口的",
+     "other_meanings": "n. 人口群体",
+     "collocation": "demographic background",
+     "synonym": "population",
+     "tag": "none"
+    }
+   ],
+   "sentences": [
+    {
+     "position": 1,
+     "sentence_en": "In a creator community, attention comes first: a character, a song or a craft technique gathers fans, and only then do tickets, toys, clothing and travel follow.",
+     "breakdown_zh": "主干是「attention comes first」，主语 attention，谓语 comes，first 为状语；冒号后为解释性并列句，前半主干 technique gathers fans，后半 only then 引起部分倒装 do tickets...follow，主语为 tickets, toys, clothing and travel。",
+     "translation_zh": "在创作者社区里，注意力先来：一个角色、一首歌或一项工艺聚集粉丝，然后门票、玩具、服装和旅行才跟上。"
+    },
+    {
+     "position": 2,
+     "sentence_en": "If Gen Z is indeed both buyer and creator, then the market they are making will reflect, with unusual directness, what they choose to value.",
+     "breakdown_zh": "主干是「the market will reflect what...」，主语 market，谓语 will reflect，宾语为 what 引导的名词性从句；they are making 为省略关系代词的定语从句修饰 market，with unusual directness 为插入的状语，If 引导条件从句。",
+     "translation_zh": "如果Z世代确实既是买家又是创作者，那么他们正在创造的市场将以不同寻常的直接性，反映他们选择珍视什么。"
+    }
+   ]
+  }
+ ]
+}

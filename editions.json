@@ -55,6 +55,79 @@
     "sdate": "2026-11-26",
     "vocab": 22
    }
+  ],
+  "series": "A"
+ },
+ {
+  "date": "2026-12-12",
+  "series": "B",
+  "issue_number": 11,
+  "n": 6,
+  "total_vocab": 118,
+  "pages": 12,
+  "pdf": "2026-12-12-b.pdf",
+  "trial": false,
+  "articles": [
+   {
+    "topic": "科技",
+    "title": "Robots Must Remember They Are Machines",
+    "wc": 400,
+    "source": "中国日报英文版",
+    "sdate": "2026-12-05",
+    "vocab": 22,
+    "kind": "adapted_open",
+    "format": "standard"
+   },
+   {
+    "topic": "环境",
+    "title": "A Greener Mix for a Hungry Energy System",
+    "wc": 423,
+    "source": "中国日报英文版",
+    "sdate": "2026-12-10",
+    "vocab": 22,
+    "kind": "adapted_open",
+    "format": "standard"
+   },
+   {
+    "topic": "教育",
+    "title": "Learning to Question the Machine",
+    "wc": 449,
+    "source": "中国日报英文版",
+    "sdate": "2026-12-01",
+    "vocab": 22,
+    "kind": "adapted_open",
+    "format": "standard"
+   },
+   {
+    "topic": "社会文化",
+    "title": "A Reading Room Takes Root in an Old Lane",
+    "wc": 439,
+    "source": "中国日报英文版",
+    "sdate": "2026-12-08",
+    "vocab": 22,
+    "kind": "adapted_open",
+    "format": "standard"
+   },
+   {
+    "topic": "传统文化",
+    "title": "Old Crafts Find New Markets",
+    "wc": 472,
+    "source": "中国日报英文版",
+    "sdate": "2026-11-24",
+    "vocab": 22,
+    "kind": "adapted_open",
+    "format": "standard"
+   },
+   {
+    "topic": "经济",
+    "title": "Young Buyers, Young Creators",
+    "wc": 1037,
+    "source": "中国日报英文版",
+    "sdate": "2026-12-11",
+    "vocab": 8,
+    "kind": "adapted_open",
+    "format": "long"
+   }
   ]
  },
  {
@@ -112,6 +185,79 @@
     "source": "China Daily",
     "sdate": "2026-11-24",
     "vocab": 22
+   }
+  ],
+  "series": "A"
+ },
+ {
+  "date": "2026-12-11",
+  "series": "B",
+  "issue_number": 10,
+  "n": 6,
+  "total_vocab": 118,
+  "pages": 12,
+  "pdf": "2026-12-11-b.pdf",
+  "trial": false,
+  "articles": [
+   {
+    "topic": "科技",
+    "title": "Robots Enter the Energy Workplace",
+    "wc": 429,
+    "source": "中国日报英文版",
+    "sdate": "2026-12-02",
+    "vocab": 22,
+    "kind": "adapted_open",
+    "format": "standard"
+   },
+   {
+    "topic": "环境",
+    "title": "Green Power Beside a Bird Wetland",
+    "wc": 410,
+    "source": "中国日报英文版",
+    "sdate": "2026-12-07",
+    "vocab": 22,
+    "kind": "adapted_open",
+    "format": "standard"
+   },
+   {
+    "topic": "教育",
+    "title": "Health and Quality at the Centre of Education",
+    "wc": 420,
+    "source": "中国日报英文版",
+    "sdate": "2026-12-04",
+    "vocab": 22,
+    "kind": "adapted_open",
+    "format": "standard"
+   },
+   {
+    "topic": "心理健康",
+    "title": "Labour as a Path to Mental Wellness",
+    "wc": 393,
+    "source": "中国日报英文版",
+    "sdate": "2026-11-25",
+    "vocab": 22,
+    "kind": "adapted_open",
+    "format": "standard"
+   },
+   {
+    "topic": "传统文化",
+    "title": "Chinese Cuisine as Living Heritage",
+    "wc": 430,
+    "source": "中国日报英文版",
+    "sdate": "2026-12-04",
+    "vocab": 22,
+    "kind": "adapted_open",
+    "format": "standard"
+   },
+   {
+    "topic": "社会文化",
+    "title": "A Courtyard Reading Room Keeps a Hutong Alive",
+    "wc": 1060,
+    "source": "中国日报英文版",
+    "sdate": "2026-12-08",
+    "vocab": 8,
+    "kind": "adapted_open",
+    "format": "long"
    }
   ]
  },
@@ -171,6 +317,79 @@
     "sdate": "2026-11-23",
     "vocab": 22
    }
+  ],
+  "series": "A"
+ },
+ {
+  "date": "2026-12-10",
+  "series": "B",
+  "issue_number": 9,
+  "n": 6,
+  "total_vocab": 118,
+  "pages": 11,
+  "pdf": "2026-12-10-b.pdf",
+  "trial": false,
+  "articles": [
+   {
+    "topic": "科技",
+    "title": "When AI Learns to Pick Locks, Who Guards Our Secrets?",
+    "wc": 495,
+    "source": "BBC",
+    "sdate": "2026-12-09",
+    "vocab": 22,
+    "kind": "adapted_open",
+    "format": "standard"
+   },
+   {
+    "topic": "环境",
+    "title": "Five Ancient Baobabs Get a Second Chance",
+    "wc": 494,
+    "source": "Guardian",
+    "sdate": "2026-11-19",
+    "vocab": 22,
+    "kind": "adapted_open",
+    "format": "standard"
+   },
+   {
+    "topic": "教育",
+    "title": "Human Teachers Still Beat AI Tutors at Tough Maths",
+    "wc": 474,
+    "source": "BBC",
+    "sdate": "2026-11-28",
+    "vocab": 22,
+    "kind": "adapted_open",
+    "format": "standard"
+   },
+   {
+    "topic": "心理健康",
+    "title": "Nature as Medicine for the Mind",
+    "wc": 458,
+    "source": "Nature",
+    "sdate": "2026-05-28",
+    "vocab": 22,
+    "kind": "original_inspired",
+    "format": "standard"
+   },
+   {
+    "topic": "传统文化",
+    "title": "A Living Heritage Fair in Chongqing",
+    "wc": 395,
+    "source": "中国日报英文版",
+    "sdate": "2026-11-07",
+    "vocab": 22,
+    "kind": "adapted_open",
+    "format": "standard"
+   },
+   {
+    "topic": "社会文化",
+    "title": "Old Walls, New Life: Saving Suzhou's Historic Homes",
+    "wc": 1062,
+    "source": "中国日报英文版",
+    "sdate": "2026-11-10",
+    "vocab": 8,
+    "kind": "adapted_open",
+    "format": "long"
+   }
   ]
  },
  {
@@ -228,6 +447,79 @@
     "source": "Nippon Foundation-GEBCO Seabed 2030 / IHO",
     "sdate": "2026-04-28",
     "vocab": 22
+   }
+  ],
+  "series": "A"
+ },
+ {
+  "date": "2026-12-09",
+  "series": "B",
+  "issue_number": 8,
+  "n": 6,
+  "total_vocab": 119,
+  "pages": 11,
+  "pdf": "2026-12-09-b.pdf",
+  "trial": false,
+  "articles": [
+   {
+    "topic": "科技",
+    "title": "Smart Glasses Boost Blind Students' Independence",
+    "wc": 420,
+    "source": "BBC",
+    "sdate": "2026-12-02",
+    "vocab": 22,
+    "kind": "adapted_open",
+    "format": "standard"
+   },
+   {
+    "topic": "环境",
+    "title": "Beavers May Return to a Former Coal Town",
+    "wc": 498,
+    "source": "Guardian",
+    "sdate": "2026-12-07",
+    "vocab": 23,
+    "kind": "adapted_open",
+    "format": "standard"
+   },
+   {
+    "topic": "教育",
+    "title": "Five-Year-Olds to Learn Digital Skills in England",
+    "wc": 499,
+    "source": "Guardian",
+    "sdate": "2026-11-30",
+    "vocab": 22,
+    "kind": "adapted_open",
+    "format": "standard"
+   },
+   {
+    "topic": "心理健康",
+    "title": "Can Salsa Dancing Lift a Low Mood?",
+    "wc": 499,
+    "source": "Guardian",
+    "sdate": "2026-07-17",
+    "vocab": 22,
+    "kind": "adapted_open",
+    "format": "standard"
+   },
+   {
+    "topic": "传统文化",
+    "title": "Chinese Cuisine Wins World Heritage Honours",
+    "wc": 469,
+    "source": "中国日报英文版",
+    "sdate": "2026-12-03",
+    "vocab": 22,
+    "kind": "adapted_open",
+    "format": "standard"
+   },
+   {
+    "topic": "社会文化",
+    "title": "Lying Down Together: Korea's New Rest Culture",
+    "wc": 1187,
+    "source": "中国日报英文版",
+    "sdate": "2026-12-08",
+    "vocab": 8,
+    "kind": "adapted_open",
+    "format": "long"
    }
   ]
  },
@@ -287,6 +579,79 @@
     "sdate": "2026-12-07",
     "vocab": 22
    }
+  ],
+  "series": "A"
+ },
+ {
+  "date": "2026-12-08",
+  "series": "B",
+  "issue_number": 7,
+  "n": 6,
+  "total_vocab": 121,
+  "pages": 12,
+  "pdf": "2026-12-08-b.pdf",
+  "trial": false,
+  "articles": [
+   {
+    "topic": "科技",
+    "title": "When AI Meets the Codes That Guard Our Secrets",
+    "wc": 508,
+    "source": "BBC",
+    "sdate": "2026-12-03",
+    "vocab": 22,
+    "kind": "adapted_open",
+    "format": "standard"
+   },
+   {
+    "topic": "教育",
+    "title": "Reading for Pleasure, Back on the School Timetable",
+    "wc": 500,
+    "source": "BBC",
+    "sdate": "2026-11-28",
+    "vocab": 22,
+    "kind": "adapted_open",
+    "format": "standard"
+   },
+   {
+    "topic": "环境",
+    "title": "The Race to Save Five Ancient Baobabs",
+    "wc": 515,
+    "source": "Guardian",
+    "sdate": "2026-11-19",
+    "vocab": 24,
+    "kind": "adapted_open",
+    "format": "standard"
+   },
+   {
+    "topic": "心理健康",
+    "title": "A Once-in-a-Generation Test of the Social Media Ban",
+    "wc": 499,
+    "source": "Guardian",
+    "sdate": "2026-11-18",
+    "vocab": 22,
+    "kind": "adapted_open",
+    "format": "standard"
+   },
+   {
+    "topic": "传统文化",
+    "title": "Old Crafts Find New Markets — and New Fans",
+    "wc": 495,
+    "source": "中国日报英文版",
+    "sdate": "2026-11-24",
+    "vocab": 23,
+    "kind": "adapted_open",
+    "format": "standard"
+   },
+   {
+    "topic": "经济",
+    "title": "India's Long Road to Becoming a Chip Powerhouse",
+    "wc": 1230,
+    "source": "BBC",
+    "sdate": "2026-12-07",
+    "vocab": 8,
+    "kind": "adapted_open",
+    "format": "long"
+   }
   ]
  },
  {
@@ -344,6 +709,79 @@
     "source": "Brookings Institution",
     "sdate": "2026-01-15",
     "vocab": 22
+   }
+  ],
+  "series": "A"
+ },
+ {
+  "date": "2026-12-07",
+  "series": "B",
+  "issue_number": 6,
+  "n": 6,
+  "total_vocab": 120,
+  "pages": 12,
+  "pdf": "2026-12-07-b.pdf",
+  "trial": false,
+  "articles": [
+   {
+    "topic": "科技",
+    "title": "When AI Learns to Break Our Codes",
+    "wc": 499,
+    "source": "BBC",
+    "sdate": "2026-12-03",
+    "vocab": 23,
+    "kind": "adapted_open",
+    "format": "standard"
+   },
+   {
+    "topic": "环境",
+    "title": "River Hotels for Salmon",
+    "wc": 485,
+    "source": "Guardian",
+    "sdate": "2026-12-06",
+    "vocab": 22,
+    "kind": "adapted_open",
+    "format": "standard"
+   },
+   {
+    "topic": "教育",
+    "title": "Teaching Children to Spot Fake News",
+    "wc": 467,
+    "source": "Guardian",
+    "sdate": "2026-12-01",
+    "vocab": 22,
+    "kind": "adapted_open",
+    "format": "standard"
+   },
+   {
+    "topic": "传统文化",
+    "title": "A Bookstore Hidden in the Rice Terraces",
+    "wc": 511,
+    "source": "中国日报英文版",
+    "sdate": "2026-12-07",
+    "vocab": 22,
+    "kind": "adapted_open",
+    "format": "standard"
+   },
+   {
+    "topic": "心理健康",
+    "title": "When Money Worries Weigh on the Mind",
+    "wc": 479,
+    "source": "Guardian",
+    "sdate": "2026-11-22",
+    "vocab": 22,
+    "kind": "adapted_open",
+    "format": "standard"
+   },
+   {
+    "topic": "职场",
+    "title": "AI and the New Job Hunt",
+    "wc": 1258,
+    "source": "Guardian",
+    "sdate": "2026-12-04",
+    "vocab": 9,
+    "kind": "adapted_open",
+    "format": "long"
    }
   ]
  },
@@ -403,6 +841,79 @@
     "sdate": "2026-11-30",
     "vocab": 22
    }
+  ],
+  "series": "A"
+ },
+ {
+  "date": "2026-12-06",
+  "series": "B",
+  "issue_number": 5,
+  "n": 6,
+  "total_vocab": 127,
+  "pages": 12,
+  "pdf": "2026-12-06-b.pdf",
+  "trial": false,
+  "articles": [
+   {
+    "topic": "科技",
+    "title": "Ten Rules for Building AI",
+    "wc": 482,
+    "source": "BBC",
+    "sdate": "2026-12-04",
+    "vocab": 24,
+    "kind": "adapted_open",
+    "format": "standard"
+   },
+   {
+    "topic": "环境",
+    "title": "Electric Cars Overtake Petrol in Europe",
+    "wc": 509,
+    "source": "Guardian",
+    "sdate": "2026-12-02",
+    "vocab": 24,
+    "kind": "adapted_open",
+    "format": "standard"
+   },
+   {
+    "topic": "教育",
+    "title": "Teaching Students to Use AI Wisely",
+    "wc": 479,
+    "source": "中国日报英文版",
+    "sdate": "2026-11-30",
+    "vocab": 25,
+    "kind": "adapted_open",
+    "format": "standard"
+   },
+   {
+    "topic": "职场",
+    "title": "Flexibility Beats Pay for Jobseekers",
+    "wc": 490,
+    "source": "Guardian",
+    "sdate": "2026-11-19",
+    "vocab": 23,
+    "kind": "adapted_open",
+    "format": "standard"
+   },
+   {
+    "topic": "传统文化",
+    "title": "Old Crafts Find New Life",
+    "wc": 477,
+    "source": "中国日报英文版",
+    "sdate": "2026-11-12",
+    "vocab": 23,
+    "kind": "adapted_open",
+    "format": "standard"
+   },
+   {
+    "topic": "心理健康",
+    "title": "Awake but Unable to Move: The Truth About Sleep Paralysis",
+    "wc": 1386,
+    "source": "Guardian",
+    "sdate": "2026-11-11",
+    "vocab": 8,
+    "kind": "adapted_open",
+    "format": "long"
+   }
   ]
  },
  {
@@ -460,6 +971,79 @@
     "source": "Journal of Clinical Sleep Medicine",
     "sdate": "2026-10-05",
     "vocab": 22
+   }
+  ],
+  "series": "A"
+ },
+ {
+  "date": "2026-12-05",
+  "series": "B",
+  "issue_number": 4,
+  "n": 6,
+  "total_vocab": 120,
+  "pages": 12,
+  "pdf": "2026-12-05-b.pdf",
+  "trial": false,
+  "articles": [
+   {
+    "topic": "教育",
+    "title": "Human Teachers Still Beat AI Tutors at Hard Maths",
+    "wc": 485,
+    "source": "BBC",
+    "sdate": "2026-11-29",
+    "vocab": 24,
+    "kind": "adapted_open",
+    "format": "standard"
+   },
+   {
+    "topic": "环境",
+    "title": "November Breaks Through the 2C Barrier",
+    "wc": 404,
+    "source": "Guardian",
+    "sdate": "2026-12-02",
+    "vocab": 22,
+    "kind": "adapted_open",
+    "format": "standard"
+   },
+   {
+    "topic": "心理健康",
+    "title": "A Huge Study to Test the Social Media Ban",
+    "wc": 416,
+    "source": "BBC",
+    "sdate": "2026-11-18",
+    "vocab": 22,
+    "kind": "adapted_open",
+    "format": "standard"
+   },
+   {
+    "topic": "传统文化",
+    "title": "A Living Showcase of Heritage in Chongqing",
+    "wc": 365,
+    "source": "中国日报英文版",
+    "sdate": "2026-11-07",
+    "vocab": 22,
+    "kind": "adapted_open",
+    "format": "standard"
+   },
+   {
+    "topic": "职场",
+    "title": "Japan's Slow March Towards a Four-Day Week",
+    "wc": 488,
+    "source": "VOA",
+    "sdate": "2024-09-05",
+    "vocab": 22,
+    "kind": "adapted_open",
+    "format": "standard"
+   },
+   {
+    "topic": "社会文化",
+    "title": "Between Old Walls, New Stories Grow",
+    "wc": 1492,
+    "source": "中国日报英文版",
+    "sdate": "2026-11-10",
+    "vocab": 8,
+    "kind": "adapted_open",
+    "format": "long"
    }
   ]
  },
@@ -519,6 +1103,69 @@
     "sdate": "2026-12-03",
     "vocab": 22
    }
+  ],
+  "series": "A"
+ },
+ {
+  "date": "2026-12-04",
+  "series": "B",
+  "issue_number": 3,
+  "n": 5,
+  "total_vocab": 110,
+  "pages": 9,
+  "pdf": "2026-12-04-b.pdf",
+  "trial": false,
+  "articles": [
+   {
+    "topic": "科技",
+    "title": "Robots Take Centre Stage in the Shopping Festival",
+    "wc": 474,
+    "source": "中国日报英文版",
+    "sdate": "2026-11-17",
+    "vocab": 22,
+    "kind": "adapted_open",
+    "format": "standard"
+   },
+   {
+    "topic": "环境",
+    "title": "Plugging Into a Greener Future",
+    "wc": 456,
+    "source": "中国日报英文版",
+    "sdate": "2026-11-25",
+    "vocab": 22,
+    "kind": "adapted_open",
+    "format": "standard"
+   },
+   {
+    "topic": "职场",
+    "title": "New Jobs for Old Hands",
+    "wc": 498,
+    "source": "中国日报英文版",
+    "sdate": "2026-11-27",
+    "vocab": 22,
+    "kind": "adapted_open",
+    "format": "standard"
+   },
+   {
+    "topic": "传统文化",
+    "title": "The Powerful Beat That Travels the World",
+    "wc": 497,
+    "source": "中国日报英文版",
+    "sdate": "2026-11-20",
+    "vocab": 22,
+    "kind": "adapted_open",
+    "format": "standard"
+   },
+   {
+    "topic": "教育",
+    "title": "The Reading Rooms That Never Close",
+    "wc": 482,
+    "source": "中国日报英文版",
+    "sdate": "2026-11-21",
+    "vocab": 22,
+    "kind": "adapted_open",
+    "format": "standard"
+   }
   ]
  },
  {
@@ -577,7 +1224,8 @@
     "sdate": "2026-12-02",
     "vocab": 22
    }
-  ]
+  ],
+  "series": "A"
  },
  {
   "date": "2026-12-02",
@@ -635,7 +1283,8 @@
     "sdate": "2025-07-21",
     "vocab": 22
    }
-  ]
+  ],
+  "series": "A"
  },
  {
   "date": "2026-12-01",
@@ -693,7 +1342,8 @@
     "sdate": "2026-11-27",
     "vocab": 22
    }
-  ]
+  ],
+  "series": "A"
  },
  {
   "date": "2026-11-30",
@@ -751,6 +1401,69 @@
     "sdate": "2026年11月22日",
     "vocab": 22
    }
+  ],
+  "series": "A"
+ },
+ {
+  "date": "2026-11-29",
+  "series": "B",
+  "issue_number": 2,
+  "n": 5,
+  "total_vocab": 110,
+  "pages": 11,
+  "pdf": "2026-11-29-b.pdf",
+  "trial": false,
+  "articles": [
+   {
+    "topic": "环境",
+    "title": "Green Land in a Dry Summer",
+    "wc": 393,
+    "source": "Guardian",
+    "sdate": "2026-08-21",
+    "vocab": 22,
+    "kind": "adapted_open",
+    "format": "standard"
+   },
+   {
+    "topic": "教育",
+    "title": "Phones Out of the School Day",
+    "wc": 438,
+    "source": "BBC",
+    "sdate": "2026-11-10",
+    "vocab": 22,
+    "kind": "adapted_open",
+    "format": "standard"
+   },
+   {
+    "topic": "心理健康",
+    "title": "Screens in Bed, Sleep at Risk",
+    "wc": 400,
+    "source": "BBC",
+    "sdate": "2025-04-01",
+    "vocab": 22,
+    "kind": "adapted_open",
+    "format": "standard"
+   },
+   {
+    "topic": "职场",
+    "title": "AI Changed Jobs More Than It Cut Them",
+    "wc": 442,
+    "source": "Guardian",
+    "sdate": "2026-08-12",
+    "vocab": 22,
+    "kind": "adapted_open",
+    "format": "standard"
+   },
+   {
+    "topic": "传统文化",
+    "title": "Old Crafts, New Customers",
+    "wc": 460,
+    "source": "中国日报英文版",
+    "sdate": "2026-06-22",
+    "vocab": 22,
+    "kind": "adapted_open",
+    "format": "standard"
+   }
   ]
  },
  {
@@ -800,6 +1513,69 @@
     "source": "BBC",
     "sdate": "2026-11-18",
     "vocab": 28
+   }
+  ],
+  "series": "A"
+ },
+ {
+  "date": "2026-11-28",
+  "series": "B",
+  "issue_number": 1,
+  "n": 5,
+  "total_vocab": 110,
+  "pages": 18,
+  "pdf": "2026-11-28-b.pdf",
+  "trial": false,
+  "articles": [
+   {
+    "topic": "教育",
+    "title": "Young Creators in the Age of AI",
+    "wc": 440,
+    "source": "中国日报英文版",
+    "sdate": "2026-10-29",
+    "vocab": 22,
+    "kind": "adapted_open",
+    "format": "standard"
+   },
+   {
+    "topic": "职场",
+    "title": "Frontline Workers Reinvent Themselves",
+    "wc": 401,
+    "source": "中国日报英文版",
+    "sdate": "2026-11-27",
+    "vocab": 22,
+    "kind": "adapted_open",
+    "format": "standard"
+   },
+   {
+    "topic": "传统文化",
+    "title": "Where Technology Meets Culture",
+    "wc": 398,
+    "source": "中国日报英文版",
+    "sdate": "2026-11-16",
+    "vocab": 22,
+    "kind": "adapted_open",
+    "format": "standard"
+   },
+   {
+    "topic": "心理健康",
+    "title": "Finding Your Sleep Sweet Spot",
+    "wc": 411,
+    "source": "Nature",
+    "sdate": "2026-05-13",
+    "vocab": 22,
+    "kind": "original_inspired",
+    "format": "standard"
+   },
+   {
+    "topic": "环境",
+    "title": "Cooler Cities, Fairer Shade",
+    "wc": 414,
+    "source": "Nature",
+    "sdate": "2024-09-02",
+    "vocab": 22,
+    "kind": "original_inspired",
+    "format": "standard"
    }
   ]
  },
@@ -851,6 +1627,7 @@
     "sdate": "2026-11-25",
     "vocab": 30
    }
-  ]
+  ],
+  "series": "A"
  }
 ]

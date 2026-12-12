@@ -7,7 +7,7 @@
   var vocabQuery = '';
   var vocabSource = '全部';
   var vocabShown = 100;
-  var reader = { date: null, idx: 0, tab: 'en', fontScale: 1 };
+  var reader = { date: null, series: 'A', idx: 0, tab: 'en', fontScale: 1 };
 
   /* 学习数据（localStorage） */
   var LS_WORDBOOK = 'cet6-wordbook-v1';
@@ -63,6 +63,9 @@
     if (text !== undefined && text !== null) n.textContent = text;
     return n;
   }
+
+  /* A/B 两辑：editions 条目带 series 字段（旧数据无此字段时默认 A 辑） */
+  function seriesOf(ed) { return ed && ed.series === 'B' ? 'B' : 'A'; }
 
   function showView(which) {
     viewArchive.hidden = which !== 'archive';
@@ -159,14 +162,14 @@
         if (!ed) { showToast('内容加载中，稍等一下～'); return; }
         var idx = 0;
         for (var i = 0; i < ed.articles.length; i++) {
-          if (!isRead(ed.date, i)) { idx = i; break; }
+          if (!isRead(ed.date, i, seriesOf(ed))) { idx = i; break; }
         }
-        openReader(ed.date, idx);
+        openReader(ed.date, idx, seriesOf(ed));
       } },
     { id: 'quiz', icon: '📝', name: '真题题库', badge: '即将上线', soon: true,
       desc: '近年真题阅读、写作与翻译，附答案', num: '建设中 · 敬请期待',
       action: function () { showToast('真题题库正在建设中，题目收齐核对后上线，敬请期待～'); } },
-    { id: 'vocab', icon: '🔤', name: '词汇汇总', desc: '阅读精练、Roy核心词与我的单词',
+    { id: 'vocab', icon: '🔤', name: '词汇汇总', desc: '阅读精练、B辑、Roy核心词与我的单词',
       numId: 'mod-vocab-num', num: '加载中…',
       action: function () { goView('vocab'); } },
     { id: 'review', icon: '⭐', name: '生词本复习', desc: '收藏的生词按遗忘曲线翻卡复习',
@@ -214,7 +217,7 @@
     if (ed) {
       setNum('mod-read-num',
         ed.date.slice(5).replace('-', '/') + ' 最新一期 · 已读 ' +
-        readCountFor(ed.date) + '/' + ed.n + ' →');
+        readCountFor(ed.date, seriesOf(ed)) + '/' + ed.n + ' →');
     }
     if (vocabData) setNum('mod-vocab-num', '共 ' + vocabData.length + ' 词 →');
     var due = dueCountIn(wordbook);
@@ -351,9 +354,13 @@
 
   /* ---------- 档案馆 ---------- */
 
-  function matches(a) {
+  function matches(a, ed) {
     var q = state.query.trim().toLowerCase();
-    if (q && a.title.toLowerCase().indexOf(q) === -1 && a.topic.toLowerCase().indexOf(q) === -1) return false;
+    if (q && a.title.toLowerCase().indexOf(q) === -1 && a.topic.toLowerCase().indexOf(q) === -1) {
+      /* 搜「B辑」/「A辑」时整辑匹配 */
+      var label = seriesOf(ed) === 'B' ? 'b辑' : 'a辑';
+      if (label.indexOf(q) === -1) return false;
+    }
     if (state.topic !== '全部' && a.topic !== state.topic) return false;
     return true;
   }
@@ -362,19 +369,21 @@
     editionsEl.innerHTML = '';
     var shown = 0, shownArticles = 0;
     state.data.forEach(function (ed) {
-      var arts = ed.articles.filter(matches);
+      var series = seriesOf(ed);
+      var arts = ed.articles.filter(function (a) { return matches(a, ed); });
       if (!arts.length) return;
       shown++;
       shownArticles += arts.length;
 
-      var card = el('article', 'card');
+      var card = el('article', 'card' + (series === 'B' ? ' card-b' : ''));
 
       var head = el('div', 'card-head');
       head.appendChild(el('span', 'card-date', fmtDate(ed.date)));
+      if (series === 'B') head.appendChild(el('span', 'badge badge-b', 'B 辑'));
       if (ed.trial) head.appendChild(el('span', 'badge', '试刊'));
       card.appendChild(head);
 
-      var readN = readCountFor(ed.date);
+      var readN = readCountFor(ed.date, series);
       var meta = el('p', 'card-meta');
       meta.appendChild(document.createTextNode(
         ed.n + ' 篇 · ' + ed.total_vocab + ' 个词汇 · ' + ed.pages + ' 页 · '));
@@ -391,11 +400,13 @@
         var li = document.createElement('li');
         var btn = el('button', 'art-btn');
         btn.type = 'button';
-        btn.addEventListener('click', function () { openReader(ed.date, idx); });
+        btn.addEventListener('click', function () { openReader(ed.date, idx, series); });
         var top = el('div', 'art-top');
         top.appendChild(el('span', 'tag', a.topic));
-        if (a.wc >= 1000) top.appendChild(el('span', 'tag-long', '长文'));
-        if (isRead(ed.date, idx)) top.appendChild(el('span', 'tag-read', '✓ 已读'));
+        if (a.format === 'long') top.appendChild(el('span', 'tag-long', '长篇快速阅读'));
+        else if (a.wc >= 1000) top.appendChild(el('span', 'tag-long', '长文'));
+        if (a.kind === 'original_inspired') top.appendChild(el('span', 'tag-original', '原创改编练习文'));
+        if (isRead(ed.date, idx, series)) top.appendChild(el('span', 'tag-read', '✓ 已读'));
         top.appendChild(el('span', 'art-title', a.title));
         btn.appendChild(top);
         btn.appendChild(el('div', 'art-src', a.source + ' · ' + a.sdate + ' · 约 ' + a.wc + ' 词 · ' + a.vocab + ' 生词'));
@@ -418,7 +429,9 @@
     if (state.query.trim() || state.topic !== '全部') {
       hintEl.textContent = shown ? ('找到 ' + shown + ' 期，共 ' + shownArticles + ' 篇文章') : '';
     } else {
-      hintEl.textContent = '共 ' + state.data.length + ' 期，按日期倒序排列 · 点开文章看原文、词汇表和全文译文';
+      var bCount = state.data.filter(function (ed) { return seriesOf(ed) === 'B'; }).length;
+      hintEl.textContent = '共 ' + state.data.length + ' 期（A 辑 ' + (state.data.length - bCount) +
+        ' 期 + B 辑 ' + bCount + ' 期），按日期倒序排列 · 点开文章看原文、词汇表和全文译文';
     }
   }
 
@@ -446,7 +459,7 @@
 
   /* ---------- 词汇汇总 ---------- */
 
-  var VOCAB_SOURCES = ['全部', '阅读精练', 'Roy核心词', '我的单词'];
+  var VOCAB_SOURCES = ['全部', '阅读精练', 'B辑', 'Roy核心词', '我的单词'];
 
   function vocabSources(v) {
     return (v.source && v.source.length) ? v.source : ['阅读精练'];
@@ -499,7 +512,7 @@
     var found = vocabData.filter(vocabMatches);
     hint.textContent = (vocabQuery.trim() || vocabSource !== '全部')
       ? ('找到 ' + found.length + ' 个词' + (vocabSource !== '全部' ? '（' + vocabSource + '）' : ''))
-      : ('共 ' + vocabData.length + ' 个不重复单词（阅读精练 / Roy核心词 / 我的单词）' +
+      : ('共 ' + vocabData.length + ' 个不重复单词（阅读精练 / B辑 / Roy核心词 / 我的单词）' +
         ' · 点 ☆ 收藏到生词本' + (speechSupported ? '，点喇叭听发音' : '') + '，点出处看原文');
     empty.hidden = found.length > 0;
     listEl.innerHTML = '';
@@ -510,7 +523,8 @@
       if (v.ipa) top.appendChild(el('span', 'vocab-ipa', '/' + v.ipa + '/'));
       if (v.tag) top.appendChild(el('span', 'vocab-tag ' + tagClass(v.tag), v.tag));
       vocabSources(v).forEach(function (s) {
-        top.appendChild(el('span', 'vocab-tag src-tag src-' + (s === 'Roy核心词' ? 'roy' : s === '我的单词' ? 'mine' : 'reading'), s));
+        top.appendChild(el('span', 'vocab-tag src-tag src-' +
+          (s === 'Roy核心词' ? 'roy' : s === '我的单词' ? 'mine' : s === 'B辑' ? 'b' : 'reading'), s));
       });
       appendSpeakBtn(top, v.word);
       var firstFrom = (v.from && v.from.length) ? v.from[0] : null;
@@ -518,16 +532,23 @@
         word: v.word, ipa: v.ipa || '', meaning: v.main || '', synonym: v.syn || '',
         tag: v.tag || '',
         sourceDate: firstFrom ? firstFrom.date : '',
-        sourceTitle: firstFrom ? firstFrom.title : vocabSources(v).join(' / ')
+        sourceTitle: firstFrom ? firstFrom.title : vocabSources(v).join(' / '),
+        sourceSeries: firstFrom && firstFrom.series === 'B' ? 'B' : 'A'
       }));
       row.appendChild(top);
       row.appendChild(el('div', 'vocab-main', v.main));
       if (v.syn) row.appendChild(el('div', 'vocab-syn', '同义：' + v.syn));
       if (firstFrom) {
         var src = el('div', 'vocab-src');
-        var link = el('button', 'vocab-link', '出自 ' + firstFrom.date + '《' + firstFrom.title + '》');
+        var link = el('button', 'vocab-link',
+          '出自 ' + firstFrom.date + (firstFrom.series === 'B' ? ' B辑' : '') +
+          '《' + firstFrom.title + '》');
         link.type = 'button';
-        link.addEventListener('click', function () { openReader(firstFrom.date, indexOfArticle(firstFrom.date, firstFrom.title)); });
+        link.addEventListener('click', function () {
+          openReader(firstFrom.date,
+            indexOfArticle(firstFrom.date, firstFrom.title, firstFrom.series),
+            firstFrom.series === 'B' ? 'B' : 'A');
+        });
         src.appendChild(link);
         if (v.from.length > 1) src.appendChild(el('span', 'vocab-more-src', ' 等 ' + v.from.length + ' 处'));
         row.appendChild(src);
@@ -537,9 +558,10 @@
     moreBtn.hidden = found.length <= vocabShown;
   }
 
-  function indexOfArticle(date, title) {
+  function indexOfArticle(date, title, series) {
+    var want = series === 'B' ? 'B' : 'A';
     for (var i = 0; i < state.data.length; i++) {
-      if (state.data[i].date !== date) continue;
+      if (state.data[i].date !== date || seriesOf(state.data[i]) !== want) continue;
       for (var j = 0; j < state.data[i].articles.length; j++) {
         if (state.data[i].articles[j].title === title) return j;
       }
@@ -570,15 +592,55 @@
 
   /* ---------- 内置阅读器 ---------- */
 
-  function loadContent(date) {
-    if (contentCache[date]) return Promise.resolve(contentCache[date]);
-    return fetch('content/' + date + '.json')
-      .then(function (r) { return r.json(); })
-      .then(function (data) { contentCache[date] = data; return data; });
+  /* B 辑数据字段与 A 辑不同（title_en/passage_en/vocab[].phonetic 等），
+     读取时在此适配成与 A 辑一致的内部结构，原始数据文件不改字段。 */
+  var B_TAG_LABEL = { high_freq: '六级高频', familiar_uncommon: '熟词僻义', beyond: '超纲词' };
+  function splitParas(text) {
+    return String(text || '').split(/\n\s*\n/).map(function (p) { return p.trim(); })
+      .filter(function (p) { return p.length > 0; });
+  }
+  function normalizeArticle(a, series) {
+    if (series !== 'B') return a;
+    return {
+      topic: a.topic, title: a.title_en, source: a.source_name, sdate: a.source_date,
+      wc: a.word_count, kind: a.kind, format: a.format,
+      en: splitParas(a.passage_en),
+      trans: splitParas(a.translation_zh),
+      vocab: (a.vocab || []).map(function (v) {
+        return {
+          word: v.word,
+          ipa: String(v.phonetic || '').replace(/^\/|\/$/g, ''),
+          tag: B_TAG_LABEL[v.tag] || '',
+          main: v.meaning || '',
+          syn: v.synonym || '',
+          other: v.other_meanings || '',
+          collocation: v.collocation || '',
+          pos: v.pos || ''
+        };
+      }),
+      sentences: a.sentences || []
+    };
   }
 
-  function openReader(date, idx) {
+  function loadContent(date, series) {
+    var s = series === 'B' ? 'B' : 'A';
+    var key = s + ':' + date;
+    if (contentCache[key]) return Promise.resolve(contentCache[key]);
+    var path = (s === 'B' ? 'content-b/' : 'content/') + date + '.json';
+    return fetch(path)
+      .then(function (r) { return r.json(); })
+      .then(function (data) {
+        var norm = { articles: (data.articles || []).map(function (a) {
+          return normalizeArticle(a, s);
+        }) };
+        contentCache[key] = norm;
+        return norm;
+      });
+  }
+
+  function openReader(date, idx, series) {
     reader.date = date;
+    reader.series = series === 'B' ? 'B' : 'A';
     reader.idx = idx;
     reader.tab = 'en';
     reader.fontScale = 1;
@@ -586,9 +648,10 @@
     renderReader();
   }
 
-  function editionMeta(date) {
+  function editionMeta(date, series) {
+    var want = series === 'B' ? 'B' : 'A';
     for (var i = 0; i < state.data.length; i++) {
-      if (state.data[i].date === date) return state.data[i];
+      if (state.data[i].date === date && seriesOf(state.data[i]) === want) return state.data[i];
     }
     return null;
   }
@@ -598,25 +661,33 @@
     var tabsEl = document.getElementById('reader-tabs');
     var bodyEl = document.getElementById('reader-body');
     var navEl = document.getElementById('reader-nav');
-    var meta = editionMeta(reader.date);
+    var meta = editionMeta(reader.date, reader.series);
     if (!meta) return;
     var m = meta.articles[reader.idx];
     headEl.innerHTML = '';
-    headEl.appendChild(el('div', 'reader-date', fmtDate(reader.date) + ' · 第 ' + (reader.idx + 1) + ' 篇'));
+    var dateLine = el('div', 'reader-date',
+      fmtDate(reader.date) + (reader.series === 'B' ? ' · B 辑' : '') +
+      ' · 第 ' + (reader.idx + 1) + ' 篇');
+    headEl.appendChild(dateLine);
     var h = el('h2', 'reader-title', m.title);
     headEl.appendChild(h);
     headEl.appendChild(el('div', 'reader-src', m.topic + ' · 来源 ' + m.source + ' · ' + m.sdate + ' · 约 ' + m.wc + ' 词' +
+      (m.format === 'long' ? ' · 长篇快速阅读' : '') +
+      (m.kind === 'original_inspired' ? ' · 原创改编练习文' : '') +
       (speechSupported ? ' · 双击英文单词可发音' : '')));
     renderCheckin();
     bodyEl.innerHTML = '<p class="empty">加载中…</p>';
     tabsEl.innerHTML = '';
     navEl.innerHTML = '';
-    loadContent(reader.date).then(function (data) {
+    loadContent(reader.date, reader.series).then(function (data) {
       var a = data.articles[reader.idx];
       var hasTrans = a.trans && a.trans.length > 0;
+      var hasSent = a.sentences && a.sentences.length > 0;
       if (reader.tab === 'trans' && !hasTrans) reader.tab = 'en';
+      if (reader.tab === 'sent' && !hasSent) reader.tab = 'en';
       var tabs = [['en', '原文'], ['vocab', '词汇表 (' + a.vocab.length + ')']];
       if (hasTrans) tabs.push(['trans', '全文译文']);
+      if (hasSent) tabs.push(['sent', '长难句 (' + a.sentences.length + ')']);
       tabs.forEach(function (t) {
         var b = el('button', 'rtab' + (reader.tab === t[0] ? ' active' : ''), t[1]);
         b.type = 'button';
@@ -629,22 +700,43 @@
         a.en.forEach(function (p) { bodyEl.appendChild(el('p', 'en-p', p)); });
       } else if (reader.tab === 'trans') {
         a.trans.forEach(function (p) { bodyEl.appendChild(el('p', 'zh-p', p)); });
+      } else if (reader.tab === 'sent') {
+        a.sentences.forEach(function (s, i) {
+          var item = el('div', 'sentence-item');
+          item.appendChild(el('div', 'sentence-no', '长难句 ' + (i + 1)));
+          item.appendChild(el('p', 'en-p sentence-en', s.sentence_en));
+          var br = el('p', 'sentence-break');
+          br.appendChild(el('span', 'sentence-label', '结构拆解'));
+          br.appendChild(document.createTextNode(s.breakdown_zh || ''));
+          item.appendChild(br);
+          var tr = el('p', 'zh-p sentence-zh');
+          tr.appendChild(el('span', 'sentence-label', '译文'));
+          tr.appendChild(document.createTextNode(s.translation_zh || ''));
+          item.appendChild(tr);
+          bodyEl.appendChild(item);
+        });
       } else {
         var table = el('table', 'vocab-table');
         a.vocab.forEach(function (v) {
           var tr = document.createElement('tr');
           var td1 = document.createElement('td');
           td1.appendChild(el('span', 'vocab-word', v.word));
+          if (v.pos) td1.appendChild(el('span', 'vocab-pos', ' ' + v.pos));
           if (v.ipa) td1.appendChild(el('span', 'vocab-ipa', ' /' + v.ipa + '/'));
           if (v.tag) td1.appendChild(el('span', 'vocab-tag ' + tagClass(v.tag), v.tag));
           appendSpeakBtn(td1, v.word);
           tr.appendChild(td1);
-          tr.appendChild(el('td', null, v.main));
+          var tdMain = document.createElement('td');
+          tdMain.appendChild(document.createTextNode(v.main));
+          if (v.other) tdMain.appendChild(el('div', 'vocab-sub', '其他义：' + v.other));
+          if (v.collocation) tdMain.appendChild(el('div', 'vocab-sub', '搭配：' + v.collocation));
+          tr.appendChild(tdMain);
           tr.appendChild(el('td', null, v.syn || '—'));
           var tdFav = el('td', 'fav-cell');
           tdFav.appendChild(favBtn({
             word: v.word, ipa: v.ipa || '', meaning: v.main || '', synonym: v.syn || '',
-            tag: v.tag || '', sourceDate: reader.date, sourceTitle: m.title
+            tag: v.tag || '', sourceDate: reader.date, sourceTitle: m.title,
+            sourceSeries: reader.series
           }));
           tr.appendChild(tdFav);
           table.appendChild(tr);
@@ -783,10 +875,14 @@
       if (e.synonym) row.appendChild(el('div', 'vocab-syn', '同义：' + e.synonym));
       if (e.sourceDate) {
         var src = el('div', 'vocab-src');
-        var link = el('button', 'vocab-link', '出自 ' + e.sourceDate + '《' + (e.sourceTitle || '') + '》');
+        var link = el('button', 'vocab-link',
+          '出自 ' + e.sourceDate + (e.sourceSeries === 'B' ? ' B辑' : '') +
+          '《' + (e.sourceTitle || '') + '》');
         link.type = 'button';
         link.addEventListener('click', function () {
-          openReader(e.sourceDate, indexOfArticle(e.sourceDate, e.sourceTitle));
+          openReader(e.sourceDate,
+            indexOfArticle(e.sourceDate, e.sourceTitle, e.sourceSeries),
+            e.sourceSeries === 'B' ? 'B' : 'A');
         });
         src.appendChild(link);
         row.appendChild(src);
@@ -834,22 +930,28 @@
 
   /* ---------- 打卡 ---------- */
 
-  function readKey(date, idx) { return date + '#' + idx; }
-  function isRead(date, idx) { return readSet.indexOf(readKey(date, idx)) !== -1; }
-  function readCountFor(date) {
-    var n = 0, prefix = date + '#';
+  /* 已读 key：A 辑沿用旧格式 date#idx（兼容已有用户数据），
+     B 辑用 date-b#idx，与同日期 A 辑不冲突 */
+  function readKey(date, idx, series) {
+    return date + (series === 'B' ? '-b' : '') + '#' + idx;
+  }
+  function isRead(date, idx, series) {
+    return readSet.indexOf(readKey(date, idx, series)) !== -1;
+  }
+  function readCountFor(date, series) {
+    var n = 0, prefix = date + (series === 'B' ? '-b' : '') + '#';
     readSet.forEach(function (k) { if (k.indexOf(prefix) === 0) n++; });
     return n;
   }
 
-  function toggleRead(date, idx) {
-    var k = readKey(date, idx);
+  function toggleRead(date, idx, series) {
+    var k = readKey(date, idx, series);
     var i = readSet.indexOf(k);
     if (i !== -1) readSet.splice(i, 1); else readSet.push(k);
     lsSave(LS_READ, readSet);
-    // 打卡日同步：该期有任意已读则记该日，取消到无已读则移除
+    // 打卡日同步：该日 A/B 任一辑有已读则记该日，两辑都取消完才移除
     var ci = checkinDays.indexOf(date);
-    if (readCountFor(date) > 0) {
+    if (readCountFor(date, 'A') + readCountFor(date, 'B') > 0) {
       if (ci === -1) checkinDays.push(date);
     } else if (ci !== -1) {
       checkinDays.splice(ci, 1);
@@ -880,12 +982,12 @@
     var box = document.getElementById('reader-checkin');
     if (!box) return;
     box.innerHTML = '';
-    var done = isRead(reader.date, reader.idx);
+    var done = isRead(reader.date, reader.idx, reader.series);
     var b = el('button', 'checkin-btn' + (done ? ' done' : ''),
       done ? '✓ 已打卡（点击取消）' : '读完打卡');
     b.type = 'button';
     b.addEventListener('click', function () {
-      toggleRead(reader.date, reader.idx);
+      toggleRead(reader.date, reader.idx, reader.series);
       renderCheckin();
     });
     box.appendChild(b);
@@ -1016,7 +1118,8 @@
       word: v.word, ipa: v.ipa || '', meaning: v.main || '', synonym: v.syn || '',
       tag: v.tag || '',
       sourceDate: v.from && v.from[0] ? v.from[0].date : '',
-      sourceTitle: v.from && v.from[0] ? v.from[0].title : ''
+      sourceTitle: v.from && v.from[0] ? v.from[0].title : '',
+      sourceSeries: v.from && v.from[0] && v.from[0].series === 'B' ? 'B' : 'A'
     };
   }
 
@@ -1127,7 +1230,8 @@
       if (entry.synonym) card.appendChild(el('div', 'review-syn', '同义：' + entry.synonym));
       if (entry.sourceDate) {
         card.appendChild(el('div', 'review-src',
-          '出自 ' + entry.sourceDate + '《' + (entry.sourceTitle || '') + '》'));
+          '出自 ' + entry.sourceDate + (entry.sourceSeries === 'B' ? ' B辑' : '') +
+          '《' + (entry.sourceTitle || '') + '》'));
       }
     }
     card.addEventListener('click', function () {
@@ -1226,10 +1330,10 @@
     if (fullIndex) return Promise.resolve(fullIndex);
     if (!fullIndexPromise) {
       fullIndexPromise = Promise.all(state.data.map(function (ed) {
-        return loadContent(ed.date).then(function (data) {
+        return loadContent(ed.date, seriesOf(ed)).then(function (data) {
           return data.articles.map(function (a, idx) {
             return {
-              date: ed.date, idx: idx, title: a.title, topic: a.topic,
+              date: ed.date, series: seriesOf(ed), idx: idx, title: a.title, topic: a.topic,
               en: (a.en || []).join('\n'),
               trans: (a.trans || []).join('\n')
             };
@@ -1295,6 +1399,7 @@
         item.type = 'button';
         var top = el('div', 'ft-item-top');
         top.appendChild(el('span', 'ft-date', h.a.date));
+        if (h.a.series === 'B') top.appendChild(el('span', 'badge badge-b', 'B 辑'));
         top.appendChild(el('span', 'tag', h.a.topic));
         top.appendChild(el('span', 'ft-art-title', h.a.title));
         top.appendChild(el('span', 'ft-where',
@@ -1304,7 +1409,7 @@
         var node = snippetNode(h.useTrans ? h.a.trans : h.a.en, q);
         if (node) snip.appendChild(node);
         item.appendChild(snip);
-        item.addEventListener('click', function () { openReader(h.a.date, h.a.idx); });
+        item.addEventListener('click', function () { openReader(h.a.date, h.a.idx, h.a.series); });
         wrap2.appendChild(item);
       });
       if (hits.length > 30) {

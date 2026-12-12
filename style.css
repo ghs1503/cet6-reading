@@ -818,3 +818,33 @@ html[data-theme="dark"] .wb-summary { box-shadow: 0 8px 22px rgba(0,0,0,.35); }
   .module-desc { font-size: 12.5px; }
   .brand-text { font-size: 16px; }
 }
+
+/* ---------- B 辑合并 ---------- */
+.badge-b {
+  background: linear-gradient(135deg, #f59e0b, #f472b6);
+  color: #fff; border: 1px solid transparent;
+  letter-spacing: .05em;
+}
+.card-b { border-color: var(--pink-deep); }
+.tag-original {
+  font-size: 12px; font-weight: 700; padding: 2px 9px; border-radius: 999px;
+  background: var(--hf-bg); color: var(--hf-ink); border: 1px solid var(--hf-border);
+  flex-shrink: 0;
+}
+.src-b { background: var(--green-bg); color: var(--green-ink); border: 1px solid var(--green-border); }
+.vocab-pos { color: var(--muted); font-size: .85em; font-style: italic; }
+.vocab-sub { margin-top: 2px; font-size: .88em; color: var(--muted); line-height: 1.55; }
+.sentence-item {
+  border-top: 1px dashed var(--line);
+  padding: 14px 0 6px;
+}
+.sentence-item:first-child { border-top: none; padding-top: 2px; }
+.sentence-no { font-size: 13px; font-weight: 800; color: var(--accent); margin-bottom: 6px; }
+.sentence-en { font-weight: 600; }
+.sentence-break, .sentence-zh { line-height: 1.75; }
+.sentence-label {
+  display: inline-block; font-size: 11.5px; font-weight: 700;
+  padding: 1px 8px; margin-right: 8px; border-radius: 999px;
+  background: var(--accent-soft); color: var(--tag-ink); border: 1px solid var(--tag-border);
+  vertical-align: 1px;
+}

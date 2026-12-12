@@ -1,0 +1,1479 @@
+{
+ "issue_number": 10,
+ "issue_date": "2026-12-11",
+ "article_count": 6,
+ "articles": [
+  {
+   "position": 1,
+   "title_en": "Robots Enter the Energy Workplace",
+   "topic": "科技",
+   "source_name": "中国日报英文版",
+   "source_title": "Embodied AI expands real-world operations",
+   "source_date": "2026-12-02",
+   "word_count": 429,
+   "kind": "adapted_open",
+   "format": "standard",
+   "passage_en": "Robots that can see, move and handle objects are leaving exhibition halls and entering some of the most demanding workplaces in the energy industry. A newly approved joint venture between the equipment manufacturing arm of China National Petroleum Corp and Unitree Robotics shows how embodied artificial intelligence is being tested where mistakes can be costly. The venture, which also involves a Beijing company specialising in intelligence models, has received unconditional clearance from the market regulator to develop industrial robot solutions.\n\nOwnership of the new entity reflects the strengths that each partner brings. CNPC Kunlun Manufacturing and a related capital company will together hold a 60 percent stake, while Unitree Robotics and Beijing Fanjie Intelligent Technology will each hold 20 percent. Such an arrangement gives the energy group industrial scale, gives the robotics firm a real setting in which to improve its machines, and gives the model developer access to problems that cannot be reproduced easily in a laboratory.\n\nThe first target scenarios include inspection and emergency work in oilfields, refinery sites, storage sites and smart energy stations. These places may contain explosive gases, toxic substances and equipment operating at high temperatures. Human workers must follow strict safety rules, yet some tasks still require them to approach dangerous machinery. A rugged robot equipped with sensors could patrol a site, read instruments, carry tools and warn operators before a small fault becomes a serious accident.\n\nFor CNPC, the value lies not only in replacing people on hazardous jobs. If embodied systems are built into drilling and extraction machinery, equipment may become able to adjust itself, predict wear and coordinate with other machines. Data collected during daily operations can then be sent back to engineers, who use it to refine both hardware and software. In this way, a pilot project becomes a learning process rather than a one-off demonstration.\n\nExperts nevertheless warn that enthusiasm should not be confused with proof. A robot that performs well in a controlled test may struggle when dust, noise, uneven ground and unexpected obstacles appear together. Companies must show that the technology can raise production efficiency, reduce downtime and operate safely over long periods. They must also train workers to supervise machines, interpret warnings and intervene when automated judgement is uncertain.\n\nThe venture therefore represents a broader shift in manufacturing. Instead of selling a machine and leaving the buyer to use it, producers and users are building systems together and sharing operational data. If the experiment succeeds, embodied intelligence may translate from an impressive concept into a practical tool for industries where safety and precision matter most.",
+   "translation_zh": "能够看、移动并处理物体的机器人正在离开展厅，进入能源行业一些要求最高的工作场所。中国石油天然气集团公司装备制造部门与宇树科技新获批的合资企业表明，具身人工智能正在失误代价高昂的场所接受检验。该合资企业还涉及一家专注于智能模型的北京公司，已获得市场监管部门的无条件批准，以开发工业机器人解决方案。\n\n新实体的股权结构反映了各方带来的优势。中石油昆仑制造与一家关联资本公司将共同持有60%的股份，宇树科技和北京泛捷智能科技将各持有20%。这种安排使能源集团拥有工业规模，使机器人企业获得改进机器的真实场景，也使模型开发商能够接触实验室中不易复制的问题。\n\n首批目标场景包括油田、炼油厂、储存设施和智慧能源站的巡检与应急工作。这些场所可能含有易燃易爆气体、有毒物质以及高温运行的设备。人类工人必须遵守严格的安全规则，但有些任务仍要求他们接近危险机械。配备传感器的坚固机器人可以巡逻现场、读取仪表、搬运工具，并在小故障变成严重事故之前向操作人员发出警告。\n\n对中石油而言，其价值不仅在于替代人们从事危险工作。如果具身系统被装入钻井和开采机械，设备可能能够自我调节、预测磨损并与其他机器协调。日常运行中收集的数据随后可传回工程师，用于改进硬件和软件。这样，试点项目就成为一个学习过程，而不是一次性的演示。\n\n然而，专家警告说，热情不应与证据混为一谈。在受控测试中表现良好的机器人，当灰尘、噪声、不平地面和意外障碍同时出现时，可能会遇到困难。企业必须证明该技术能够提高生产效率、减少停机时间并长期安全运行。它们还必须培训工人监督机器、解读警告，并在自动判断不确定时进行干预。\n\n因此，这家合资企业代表了制造业更广泛的转变。生产者和使用者不再只是销售机器、任由买家使用，而是共同构建系统并共享运行数据。如果实验成功，具身智能可能从一个令人印象深刻的概念转化为一种实用工具，服务于最重视安全与精度的行业。",
+   "vocab": [
+    {
+     "position": 1,
+     "word": "embodied",
+     "phonetic": "/ɪmˈbɒdid/",
+     "pos": "adj.",
+     "meaning": "具身的；有实体的",
+     "other_meanings": "v. embody 体现；使具体化",
+     "collocation": "embodied intelligence 具身智能",
+     "synonym": "physical",
+     "tag": "beyond"
+    },
+    {
+     "position": 2,
+     "word": "venture",
+     "phonetic": "/ˈventʃə(r)/",
+     "pos": "n.",
+     "meaning": "合资企业；冒险事业",
+     "other_meanings": "v. 冒险；敢于",
+     "collocation": "joint venture 合资企业",
+     "synonym": "enterprise",
+     "tag": "none"
+    },
+    {
+     "position": 3,
+     "word": "clearance",
+     "phonetic": "/ˈklɪərəns/",
+     "pos": "n.",
+     "meaning": "批准；许可",
+     "other_meanings": "n. 清除；间隙",
+     "collocation": "receive clearance 获得批准",
+     "synonym": "approval",
+     "tag": "none"
+    },
+    {
+     "position": 4,
+     "word": "entity",
+     "phonetic": "/ˈentəti/",
+     "pos": "n.",
+     "meaning": "实体；机构",
+     "other_meanings": "n. 存在；本体",
+     "collocation": "new entity 新实体",
+     "synonym": "organisation",
+     "tag": "none"
+    },
+    {
+     "position": 5,
+     "word": "stake",
+     "phonetic": "/steɪk/",
+     "pos": "n.",
+     "meaning": "股份；利害关系",
+     "other_meanings": "n. 桩；赌注；v. 以……打赌",
+     "collocation": "hold a stake 持有股份",
+     "synonym": "share",
+     "tag": "none"
+    },
+    {
+     "position": 6,
+     "word": "inspection",
+     "phonetic": "/ɪnˈspekʃn/",
+     "pos": "n.",
+     "meaning": "检查；巡检",
+     "other_meanings": "n. 视察；审查",
+     "collocation": "safety inspection 安全检查",
+     "synonym": "examination",
+     "tag": "high_freq"
+    },
+    {
+     "position": 7,
+     "word": "refinery",
+     "phonetic": "/rɪˈfaɪnəri/",
+     "pos": "n.",
+     "meaning": "炼油厂",
+     "other_meanings": "n. 精炼厂",
+     "collocation": "oil refinery 炼油厂",
+     "synonym": "plant",
+     "tag": "beyond"
+    },
+    {
+     "position": 8,
+     "word": "explosive",
+     "phonetic": "/ɪkˈspləʊsɪv/",
+     "pos": "adj.",
+     "meaning": "易爆炸的",
+     "other_meanings": "n. 炸药；adj. 一触即发的",
+     "collocation": "explosive gas 易爆气体",
+     "synonym": "volatile",
+     "tag": "none"
+    },
+    {
+     "position": 9,
+     "word": "toxic",
+     "phonetic": "/ˈtɒksɪk/",
+     "pos": "adj.",
+     "meaning": "有毒的",
+     "other_meanings": "adj. 恶毒的；有害的",
+     "collocation": "toxic substance 有毒物质",
+     "synonym": "poisonous",
+     "tag": "none"
+    },
+    {
+     "position": 10,
+     "word": "machinery",
+     "phonetic": "/məˈʃiːnəri/",
+     "pos": "n.",
+     "meaning": "机械；机器设备",
+     "other_meanings": "n. 机构；机制",
+     "collocation": "industrial machinery 工业机械",
+     "synonym": "equipment",
+     "tag": "high_freq"
+    },
+    {
+     "position": 11,
+     "word": "rugged",
+     "phonetic": "/ˈrʌɡɪd/",
+     "pos": "adj.",
+     "meaning": "坚固耐用的",
+     "other_meanings": "adj. 崎岖的；粗犷的",
+     "collocation": "rugged robot 坚固的机器人",
+     "synonym": "sturdy",
+     "tag": "none"
+    },
+    {
+     "position": 12,
+     "word": "sensor",
+     "phonetic": "/ˈsensə(r)/",
+     "pos": "n.",
+     "meaning": "传感器",
+     "other_meanings": "n. 感应器",
+     "collocation": "equip with sensors 配备传感器",
+     "synonym": "detector",
+     "tag": "high_freq"
+    },
+    {
+     "position": 13,
+     "word": "patrol",
+     "phonetic": "/pəˈtrəʊl/",
+     "pos": "v.",
+     "meaning": "巡逻；巡查",
+     "other_meanings": "n. 巡逻队；巡逻",
+     "collocation": "patrol a site 巡逻现场",
+     "synonym": "inspect",
+     "tag": "none"
+    },
+    {
+     "position": 14,
+     "word": "hazardous",
+     "phonetic": "/ˈhæzədəs/",
+     "pos": "adj.",
+     "meaning": "危险的；有害的",
+     "other_meanings": "adj. 冒险的",
+     "collocation": "hazardous job 危险工作",
+     "synonym": "dangerous",
+     "tag": "beyond"
+    },
+    {
+     "position": 15,
+     "word": "drilling",
+     "phonetic": "/ˈdrɪlɪŋ/",
+     "pos": "n.",
+     "meaning": "钻井；钻探",
+     "other_meanings": "v. drill 钻孔；训练",
+     "collocation": "drilling machinery 钻井机械",
+     "synonym": "boring",
+     "tag": "none"
+    },
+    {
+     "position": 16,
+     "word": "extraction",
+     "phonetic": "/ɪkˈstrækʃn/",
+     "pos": "n.",
+     "meaning": "开采；提取",
+     "other_meanings": "n. 拔出；抽取",
+     "collocation": "oil extraction 石油开采",
+     "synonym": "removal",
+     "tag": "none"
+    },
+    {
+     "position": 17,
+     "word": "pilot",
+     "phonetic": "/ˈpaɪlət/",
+     "pos": "n.",
+     "meaning": "试点项目",
+     "other_meanings": "n. 飞行员；adj. 试点的",
+     "collocation": "pilot project 试点项目",
+     "synonym": "trial",
+     "tag": "familiar_uncommon"
+    },
+    {
+     "position": 18,
+     "word": "hardware",
+     "phonetic": "/ˈhɑːdweə(r)/",
+     "pos": "n.",
+     "meaning": "硬件",
+     "other_meanings": "n. 五金器具",
+     "collocation": "refine hardware 改进硬件",
+     "synonym": "equipment",
+     "tag": "none"
+    },
+    {
+     "position": 19,
+     "word": "downtime",
+     "phonetic": "/ˈdaʊntaɪm/",
+     "pos": "n.",
+     "meaning": "停机时间",
+     "other_meanings": "n. 休息时间",
+     "collocation": "reduce downtime 减少停机时间",
+     "synonym": "shutdown",
+     "tag": "none"
+    },
+    {
+     "position": 20,
+     "word": "supervise",
+     "phonetic": "/ˈsuːpəvaɪz/",
+     "pos": "v.",
+     "meaning": "监督；管理",
+     "other_meanings": "v. 指导",
+     "collocation": "supervise machines 监督机器",
+     "synonym": "oversee",
+     "tag": "none"
+    },
+    {
+     "position": 21,
+     "word": "operational",
+     "phonetic": "/ˌɒpəˈreɪʃənl/",
+     "pos": "adj.",
+     "meaning": "运行的；运营的",
+     "other_meanings": "adj. 可使用的",
+     "collocation": "operational data 运行数据",
+     "synonym": "working",
+     "tag": "none"
+    },
+    {
+     "position": 22,
+     "word": "translate",
+     "phonetic": "/trænsˈleɪt/",
+     "pos": "v.",
+     "meaning": "转化为；转变为",
+     "other_meanings": "v. 翻译；解释",
+     "collocation": "translate into 转化为",
+     "synonym": "convert",
+     "tag": "familiar_uncommon"
+    }
+   ],
+   "sentences": [
+    {
+     "position": 1,
+     "sentence_en": "A robot that performs well in a controlled test may struggle when dust, noise, uneven ground and unexpected obstacles appear together.",
+     "breakdown_zh": "主干是「主语 A robot + 谓语 may struggle」；that performs well in a controlled test 是定语从句，修饰 robot；when dust, noise, uneven ground and unexpected obstacles appear together 是时间状语从句，说明可能遇到困难的条件。",
+     "translation_zh": "在受控测试中表现良好的机器人，当灰尘、噪声、不平地面和意外障碍同时出现时，可能会遇到困难。"
+    },
+    {
+     "position": 2,
+     "sentence_en": "Instead of selling a machine and leaving the buyer to use it, producers and users are building systems together and sharing operational data.",
+     "breakdown_zh": "主干是「主语 producers and users + 谓语 are building and sharing + 宾语 systems and operational data」；Instead of selling... and leaving... 是介词短语作状语，与主句行为形成对照；together 修饰 building。",
+     "translation_zh": "生产者和使用者不再只是销售机器、任由买家使用，而是共同构建系统并共享运行数据。"
+    }
+   ]
+  },
+  {
+   "position": 2,
+   "title_en": "Green Power Beside a Bird Wetland",
+   "topic": "环境",
+   "source_name": "中国日报英文版",
+   "source_title": "Balancing Tianjin's wetland protection, new-energy growth",
+   "source_date": "2026-12-07",
+   "word_count": 410,
+   "kind": "adapted_open",
+   "format": "standard",
+   "passage_en": "Beside the Qilihai Wetland in Tianjin's Ninghe district, rows of transmission towers carry electricity from wind and solar projects across a landscape that hundreds of thousands of migratory birds use as a stopover. The proximity of clean power and fragile nature creates a practical question: how can a district expand green energy while minimizing danger to the birds that return each spring and autumn?\n\nQilihai is one of the world's major ancient coastal wetlands and a key point on the East Asian-Australasian Flyway. Between 500,000 and 600,000 birds rest and refuel there during migration seasons. Ninghe, meanwhile, has connected 33 new-energy projects to the grid, and local plans aim to add 2,260 megawatts of wind and solar capacity. Wind output is especially strong at night, so reliable transmission channels are essential if that power is not to be wasted.\n\nProtection begins with maps. The reserve is divided into a core zone, where construction is forbidden, a buffer zone for scientific research and an experimental zone open to moderate use. Planners compare the power-grid map with the wetland zoning map and move routes away from sensitive areas. This early coordination is cheaper and more effective than trying to repair damage after towers have been built.\n\nBirds themselves create another set of risks. Oriental storks, an endangered species with fewer than 10,000 individuals worldwide, like to build a nest on towers 20 to 30 metres high. Twigs and iron wire may touch conductors and cause short circuits, while droppings can damage insulators. Birds may also be injured when they fly through narrow gaps between lines and towers.\n\nEngineers have responded with insulated baffles that separate birds from dangerous parts, together with infrared monitoring devices that watch nests and send warnings when behaviour becomes risky. More than 20,000 anti-dropping baffles have been installed across Tianjin. Maintenance is also timed to avoid peak migration and breeding periods, so routine work causes less disturbance.\n\nPublic education completes the system. Volunteers visit communities and schools with illustrated handbooks, explaining bird habits and the safety rules around power facilities. Their project holds more than 50 events a year, reaches over 70,000 people and has helped rescue more than 600 rare birds. The return of red-crowned cranes and other species to the reed marsh suggests that development and conservation need not be enemies. When routes are planned around nature rather than through it, green power can protect the climate without sacrificing the wildlife that makes a wetland alive.",
+   "translation_zh": "在天津宁河区的七里海湿地旁，一排排输电塔将风能和太阳能项目产生的电力输送过一片土地，数十万只候鸟把这里用作停歇地。清洁电力与脆弱自然如此接近，带来了一个实际问题：一个地区如何扩大绿色能源，同时尽量减少对每年春秋返回的鸟类的危险？\n\n七里海是世界主要古代滨海湿地之一，也是东亚—澳大利西亚迁飞路线上的关键节点。迁徙季节有50万至60万只鸟在此休息和补充能量。与此同时，宁河已有33个新能源项目并网，当地计划再增加2260兆瓦风电和光伏装机。夜间风力发电尤其强，因此如果不想浪费这些电力，可靠的输电通道至关重要。\n\n保护从地图开始。保护区分为禁止建设的核心区、用于科学研究的缓冲区和可适度利用的实验区。规划人员将电网地图与湿地分区地图进行比较，把线路移离敏感区域。这种早期协调比在输电塔建成后再修复破坏更便宜、更有效。\n\n鸟类本身也带来另一类风险。东方白鹳是全球数量不足1万只的濒危物种，喜欢在20至30米高的输电塔上筑巢。树枝和铁丝可能触碰导线并造成短路，鸟粪则可能损坏绝缘子。鸟类飞过线路与输电塔之间的狭窄空隙时也可能受伤。\n\n工程师的应对措施包括用绝缘挡板把鸟类与危险部位隔开，并安装红外监测设备观察鸟巢，在行为变得危险时发出警告。天津已安装2万多块防鸟粪挡板。维护工作也安排在避开迁徙和繁殖高峰的时段，使日常工作造成的干扰更少。\n\n公众教育使这一体系更加完整。志愿者带着图文手册走进社区和学校，讲解鸟类习性以及电力设施周围的安全规则。他们的项目每年举办50多场活动，覆盖7万多人，并帮助救助了600多只珍稀鸟类。丹顶鹤等物种重返芦苇沼泽表明，发展与保护不必成为敌人。当线路绕开自然而不是穿过自然规划时，绿色电力既能保护气候，也不会牺牲使湿地充满生机的野生动物。",
+   "vocab": [
+    {
+     "position": 1,
+     "word": "migratory",
+     "phonetic": "/ˈmaɪɡrətri/",
+     "pos": "adj.",
+     "meaning": "迁徙的；候鸟的",
+     "other_meanings": "adj. 流动的",
+     "collocation": "migratory bird 候鸟",
+     "synonym": "migrating",
+     "tag": "beyond"
+    },
+    {
+     "position": 2,
+     "word": "stopover",
+     "phonetic": "/ˈstɒpəʊvə(r)/",
+     "pos": "n.",
+     "meaning": "停歇地；中途停留",
+     "other_meanings": "n. 中途停留地",
+     "collocation": "use as a stopover 用作停歇地",
+     "synonym": "resting place",
+     "tag": "beyond"
+    },
+    {
+     "position": 3,
+     "word": "transmission",
+     "phonetic": "/trænzˈmɪʃn/",
+     "pos": "n.",
+     "meaning": "输电；传输",
+     "other_meanings": "n. 传播；播送",
+     "collocation": "transmission tower 输电塔",
+     "synonym": "transfer",
+     "tag": "high_freq"
+    },
+    {
+     "position": 4,
+     "word": "ancient",
+     "phonetic": "/ˈeɪnʃənt/",
+     "pos": "adj.",
+     "meaning": "古代的；古老的",
+     "other_meanings": "adj. 古旧的",
+     "collocation": "ancient wetland 古代湿地",
+     "synonym": "old",
+     "tag": "none"
+    },
+    {
+     "position": 5,
+     "word": "reliable",
+     "phonetic": "/rɪˈlaɪəbl/",
+     "pos": "adj.",
+     "meaning": "可靠的",
+     "other_meanings": "adj. 可信赖的",
+     "collocation": "reliable channels 可靠的通道",
+     "synonym": "dependable",
+     "tag": "high_freq"
+    },
+    {
+     "position": 6,
+     "word": "refuel",
+     "phonetic": "/ˌriːˈfjuːəl/",
+     "pos": "v.",
+     "meaning": "补充能量；加油",
+     "other_meanings": "v. 重新加燃料",
+     "collocation": "rest and refuel 休息补充能量",
+     "synonym": "recharge",
+     "tag": "none"
+    },
+    {
+     "position": 7,
+     "word": "buffer",
+     "phonetic": "/ˈbʌfə(r)/",
+     "pos": "n.",
+     "meaning": "缓冲区",
+     "other_meanings": "n. 缓冲物；v. 缓冲",
+     "collocation": "buffer zone 缓冲区",
+     "synonym": "cushion",
+     "tag": "none"
+    },
+    {
+     "position": 8,
+     "word": "nest",
+     "phonetic": "/nest/",
+     "pos": "n.",
+     "meaning": "鸟巢",
+     "other_meanings": "v. 筑巢；n. 窝",
+     "collocation": "build a nest 筑巢",
+     "synonym": "home",
+     "tag": "none"
+    },
+    {
+     "position": 9,
+     "word": "insulator",
+     "phonetic": "/ˈɪnsjuleɪtə(r)/",
+     "pos": "n.",
+     "meaning": "绝缘子；绝缘体",
+     "other_meanings": "n. 隔热材料",
+     "collocation": "damage insulators 损坏绝缘子",
+     "synonym": "insulating material",
+     "tag": "beyond"
+    },
+    {
+     "position": 10,
+     "word": "baffle",
+     "phonetic": "/ˈbæfl/",
+     "pos": "n.",
+     "meaning": "挡板",
+     "other_meanings": "v. 使困惑",
+     "collocation": "insulated baffle 绝缘挡板",
+     "synonym": "barrier",
+     "tag": "beyond"
+    },
+    {
+     "position": 11,
+     "word": "infrared",
+     "phonetic": "/ˌɪnfrəˈred/",
+     "pos": "adj.",
+     "meaning": "红外的",
+     "other_meanings": "n. 红外线",
+     "collocation": "infrared monitoring 红外监测",
+     "synonym": "heat-sensing",
+     "tag": "none"
+    },
+    {
+     "position": 12,
+     "word": "maintenance",
+     "phonetic": "/ˈmeɪntənəns/",
+     "pos": "n.",
+     "meaning": "维护；保养",
+     "other_meanings": "n. 维持；生活费",
+     "collocation": "routine maintenance 日常维护",
+     "synonym": "upkeep",
+     "tag": "high_freq"
+    },
+    {
+     "position": 13,
+     "word": "disturbance",
+     "phonetic": "/dɪˈstɜːbəns/",
+     "pos": "n.",
+     "meaning": "干扰；扰动",
+     "other_meanings": "n. 骚乱；不安",
+     "collocation": "cause disturbance 造成干扰",
+     "synonym": "disruption",
+     "tag": "none"
+    },
+    {
+     "position": 14,
+     "word": "handbook",
+     "phonetic": "/ˈhændbʊk/",
+     "pos": "n.",
+     "meaning": "手册；指南",
+     "other_meanings": "n. 概览",
+     "collocation": "illustrated handbook 图文手册",
+     "synonym": "manual",
+     "tag": "none"
+    },
+    {
+     "position": 15,
+     "word": "marsh",
+     "phonetic": "/mɑːʃ/",
+     "pos": "n.",
+     "meaning": "沼泽；湿地",
+     "other_meanings": "n. 沼泽地",
+     "collocation": "reed marsh 芦苇沼泽",
+     "synonym": "swamp",
+     "tag": "none"
+    },
+    {
+     "position": 16,
+     "word": "conservation",
+     "phonetic": "/ˌkɒnsəˈveɪʃn/",
+     "pos": "n.",
+     "meaning": "保护；保存",
+     "other_meanings": "n. 节约",
+     "collocation": "wildlife conservation 野生动物保护",
+     "synonym": "protection",
+     "tag": "high_freq"
+    },
+    {
+     "position": 17,
+     "word": "stork",
+     "phonetic": "/stɔːk/",
+     "pos": "n.",
+     "meaning": "鹳",
+     "other_meanings": "无其他常见义项",
+     "collocation": "Oriental stork 东方白鹳",
+     "synonym": "wading bird",
+     "tag": "beyond"
+    },
+    {
+     "position": 18,
+     "word": "output",
+     "phonetic": "/ˈaʊtpʊt/",
+     "pos": "n.",
+     "meaning": "输出；产量",
+     "other_meanings": "v. 输出",
+     "collocation": "wind output 风力发电量",
+     "synonym": "production",
+     "tag": "none"
+    },
+    {
+     "position": 19,
+     "word": "reserve",
+     "phonetic": "/rɪˈzɜːv/",
+     "pos": "n.",
+     "meaning": "保护区",
+     "other_meanings": "v. 预订；保留；n. 储备",
+     "collocation": "nature reserve 自然保护区",
+     "synonym": "protected area",
+     "tag": "familiar_uncommon"
+    },
+    {
+     "position": 20,
+     "word": "core",
+     "phonetic": "/kɔː(r)/",
+     "pos": "adj.",
+     "meaning": "核心的",
+     "other_meanings": "n. 核心；果核",
+     "collocation": "core zone 核心区",
+     "synonym": "central",
+     "tag": "none"
+    },
+    {
+     "position": 21,
+     "word": "zoning",
+     "phonetic": "/ˈzəʊnɪŋ/",
+     "pos": "n.",
+     "meaning": "分区；区域划分",
+     "other_meanings": "v. zone 划分区域",
+     "collocation": "wetland zoning 湿地分区",
+     "synonym": "division",
+     "tag": "none"
+    },
+    {
+     "position": 22,
+     "word": "return",
+     "phonetic": "/rɪˈtɜːn/",
+     "pos": "n.",
+     "meaning": "重返；返回",
+     "other_meanings": "v. 返回；归还",
+     "collocation": "return of cranes 鹤的重返",
+     "synonym": "comeback",
+     "tag": "familiar_uncommon"
+    }
+   ],
+   "sentences": [
+    {
+     "position": 1,
+     "sentence_en": "The proximity of clean power and fragile nature creates a practical question: how can a district expand green energy while minimizing danger to the birds that return each spring and autumn?",
+     "breakdown_zh": "主干是「主语 The proximity of clean power and fragile nature + 谓语 creates + 宾语 a practical question」；冒号后 how can a district expand... 是宾语从句式的问题展开；while minimizing danger 是省略主语的状语结构；that return each spring and autumn 是定语从句修饰 birds。",
+     "translation_zh": "清洁电力与脆弱自然如此接近，带来了一个实际问题：一个地区如何扩大绿色能源，同时尽量减少对每年春秋返回的鸟类的危险？"
+    },
+    {
+     "position": 2,
+     "sentence_en": "When routes are planned around nature rather than through it, green power can protect the climate without sacrificing the wildlife that makes a wetland alive.",
+     "breakdown_zh": "主干是「主语 green power + 谓语 can protect + 宾语 the climate」；When routes are planned... 是时间状语从句，rather than through it 与 around nature 对照；without sacrificing... 是介词短语作伴随状语；that makes a wetland alive 是定语从句修饰 wildlife。",
+     "translation_zh": "当线路绕开自然而不是穿过自然规划时，绿色电力既能保护气候，也不会牺牲使湿地充满生机的野生动物。"
+    }
+   ]
+  },
+  {
+   "position": 3,
+   "title_en": "Health and Quality at the Centre of Education",
+   "topic": "教育",
+   "source_name": "中国日报英文版",
+   "source_title": "China sets ambitious goals for education reform by 2035",
+   "source_date": "2026-12-04",
+   "word_count": 420,
+   "kind": "adapted_open",
+   "format": "standard",
+   "passage_en": "China has set new goals for basic education that place student health, fair access and quality teaching at the centre of reform. A guideline issued in December looks ahead to 2030 and 2035. By 2030, nine-year compulsory education should become more balanced and of higher quality, free education should cover a wider range, and more places should be available in regular senior high schools. By 2035, basic public education services are expected to be stronger still.\n\nThe document is notable for what it says about health. Schools are asked to provide more health education and outdoor activity, while public sports venues should open to students free of charge or at reduced prices on weekends and holidays. School sports facilities should also be available to pupils rather than standing idle. Stronger mental-health work, regular food-safety supervision and continued limits on off-campus academic training form part of the same message: academic results should not be bought at the cost of children's bodies and minds.\n\nThat message extends to how success is rewarded. The guideline prohibits rewarding schools, teachers or students simply because of top examination scores, elite-school rates or enrollment rates. Such measures can encourage narrow competition and push schools to focus on a small group of high performers. A healthier system, by contrast, asks whether ordinary students are learning well, developing interests and gaining the confidence to continue.\n\nResources will also be reorganised. Small-class teaching is to be introduced in an orderly way, more combined middle schools and twelve-year schools will expand public places, and idle campuses may become bases for labour and practical learning. China will explore extending compulsory education, increase senior-high enrollment and encourage high schools to develop distinctive strengths. Admission should become more varied, and reform of the high-school entrance examination should proceed carefully.\n\nCurriculum changes point in the same direction. Students may study fewer separate subjects, while physical education, arts and labour receive a larger share of time. Science and humanities should be coordinated rather than treated as rivals. Artificial intelligence must be used prudently in teaching and school governance, and students need the literacy to understand both its power and its limits. Teachers, meanwhile, should receive a wage no lower than that of local civil servants, and their non-teaching burdens should be reduced.\n\nThe scale is immense: 220 million students, 433,000 schools and 15.77 million teachers. Yet the central idea is simple. Education reform will be judged not only by scores, but by whether children become healthier, more curious and better prepared for a changing society.",
+   "translation_zh": "中国为基础教育设定了新目标，将学生健康、公平入学和优质教学置于改革中心。一份12月发布的指导文件展望2030年和2035年。到2030年，九年义务教育应更加均衡、质量更高，免费教育覆盖范围应扩大，普通高中学位应增加。到2035年，基本公共教育服务预计将进一步增强。\n\n该文件关于健康的表述值得注意。学校被要求提供更多健康教育和户外活动，公共体育场馆应在周末和节假日免费或低价向学生开放。学校体育设施也应供学生使用，而不是闲置。加强心理健康工作、定期食品安全监督以及继续限制校外学科培训，都是同一信息的一部分：学业成绩不应以儿童的身心为代价换取。\n\n这一信息也延伸到如何奖励成功。指导文件禁止仅因考试最高分、名校率或升学率奖励学校、教师或学生。这类指标可能鼓励狭隘竞争，并促使学校关注一小群高分学生。相比之下，更健康的体系会询问普通学生是否学得好、是否发展兴趣并获得继续学习的信心。\n\n资源也将重新组织。小班教学将有序推行，更多完全中学和十二年一贯制学校将扩大公办学位，闲置校园可成为劳动和实践学习基地。中国将探索延长义务教育，增加高中招生，并鼓励高中发展特色优势。招生应更加多样，中考改革应谨慎推进。\n\n课程变化指向同一方向。学生可能学习更少的独立科目，而体育、艺术和劳动获得更多时间。科学与人文应相互协调，而不是被视为对手。人工智能必须在教学和学校治理中谨慎使用，学生需要具备理解其力量与局限的素养。同时，教师工资不应低于当地公务员，非教学负担应减轻。\n\n其规模巨大：2.2亿名学生、43.3万所学校和1577万名教师。然而核心思想很简单。教育改革不仅将由分数评判，还将由儿童是否变得更健康、更有好奇心、更好地为变化中的社会做好准备来评判。",
+   "vocab": [
+    {
+     "position": 1,
+     "word": "guideline",
+     "phonetic": "/ˈɡaɪdlaɪn/",
+     "pos": "n.",
+     "meaning": "指导文件；准则",
+     "other_meanings": "n. 指导方针",
+     "collocation": "issue a guideline 发布指导文件",
+     "synonym": "principle",
+     "tag": "none"
+    },
+    {
+     "position": 2,
+     "word": "balanced",
+     "phonetic": "/ˈbælənst/",
+     "pos": "adj.",
+     "meaning": "均衡的",
+     "other_meanings": "adj. 平衡的；公正的",
+     "collocation": "balanced education 均衡教育",
+     "synonym": "even",
+     "tag": "none"
+    },
+    {
+     "position": 3,
+     "word": "senior",
+     "phonetic": "/ˈsiːniə(r)/",
+     "pos": "adj.",
+     "meaning": "高中的；年长的",
+     "other_meanings": "adj. 高级的；n. 高年级学生",
+     "collocation": "senior high school 高中",
+     "synonym": "upper",
+     "tag": "none"
+    },
+    {
+     "position": 4,
+     "word": "venue",
+     "phonetic": "/ˈvenjuː/",
+     "pos": "n.",
+     "meaning": "场馆；场所",
+     "other_meanings": "n. 举办地点",
+     "collocation": "sports venue 体育场馆",
+     "synonym": "site",
+     "tag": "none"
+    },
+    {
+     "position": 5,
+     "word": "idle",
+     "phonetic": "/ˈaɪdl/",
+     "pos": "adj.",
+     "meaning": "闲置的",
+     "other_meanings": "adj. 懒散的；无意义的",
+     "collocation": "stand idle 闲置",
+     "synonym": "unused",
+     "tag": "familiar_uncommon"
+    },
+    {
+     "position": 6,
+     "word": "supervision",
+     "phonetic": "/ˌsuːpəˈvɪʒn/",
+     "pos": "n.",
+     "meaning": "监督；管理",
+     "other_meanings": "n. 指导",
+     "collocation": "food-safety supervision 食品安全监督",
+     "synonym": "oversight",
+     "tag": "none"
+    },
+    {
+     "position": 7,
+     "word": "narrow",
+     "phonetic": "/ˈnærəʊ/",
+     "pos": "adj.",
+     "meaning": "狭隘的；狭窄的",
+     "other_meanings": "v. 使变窄",
+     "collocation": "narrow competition 狭隘竞争",
+     "synonym": "limited",
+     "tag": "familiar_uncommon"
+    },
+    {
+     "position": 8,
+     "word": "elite",
+     "phonetic": "/eɪˈliːt/",
+     "pos": "adj.",
+     "meaning": "精英的；名校的",
+     "other_meanings": "n. 精英",
+     "collocation": "elite school 名校",
+     "synonym": "top",
+     "tag": "none"
+    },
+    {
+     "position": 9,
+     "word": "enrollment",
+     "phonetic": "/ɪnˈrəʊlmənt/",
+     "pos": "n.",
+     "meaning": "招生；入学人数",
+     "other_meanings": "n. 注册；登记",
+     "collocation": "enrollment rate 升学率",
+     "synonym": "admission intake",
+     "tag": "none"
+    },
+    {
+     "position": 10,
+     "word": "distinctive",
+     "phonetic": "/dɪˈstɪŋktɪv/",
+     "pos": "adj.",
+     "meaning": "有特色的；独特的",
+     "other_meanings": "adj. 区别性的",
+     "collocation": "distinctive strengths 特色优势",
+     "synonym": "unique",
+     "tag": "high_freq"
+    },
+    {
+     "position": 11,
+     "word": "humanities",
+     "phonetic": "/hjuːˈmænətiz/",
+     "pos": "n.",
+     "meaning": "人文科学",
+     "other_meanings": "n. 人性；仁慈",
+     "collocation": "science and humanities 科学与人文",
+     "synonym": "liberal arts",
+     "tag": "beyond"
+    },
+    {
+     "position": 12,
+     "word": "prudent",
+     "phonetic": "/ˈpruːdnt/",
+     "pos": "adj.",
+     "meaning": "谨慎的",
+     "other_meanings": "adj. 精明的；节俭的",
+     "collocation": "prudent use 谨慎使用",
+     "synonym": "careful",
+     "tag": "beyond"
+    },
+    {
+     "position": 13,
+     "word": "governance",
+     "phonetic": "/ˈɡʌvənəns/",
+     "pos": "n.",
+     "meaning": "治理；管理",
+     "other_meanings": "n. 统治",
+     "collocation": "school governance 学校治理",
+     "synonym": "management",
+     "tag": "beyond"
+    },
+    {
+     "position": 14,
+     "word": "wage",
+     "phonetic": "/weɪdʒ/",
+     "pos": "n.",
+     "meaning": "工资",
+     "other_meanings": "v. 发动；开展",
+     "collocation": "receive a wage 获得工资",
+     "synonym": "salary",
+     "tag": "high_freq"
+    },
+    {
+     "position": 15,
+     "word": "servant",
+     "phonetic": "/ˈsɜːvənt/",
+     "pos": "n.",
+     "meaning": "公务员；仆人",
+     "other_meanings": "n. 雇员",
+     "collocation": "civil servant 公务员",
+     "synonym": "official",
+     "tag": "none"
+    },
+    {
+     "position": 16,
+     "word": "wide",
+     "phonetic": "/waɪd/",
+     "pos": "adj.",
+     "meaning": "广泛的；宽的",
+     "other_meanings": "adv. 广泛地",
+     "collocation": "wider range 更广范围",
+     "synonym": "broad",
+     "tag": "none"
+    },
+    {
+     "position": 17,
+     "word": "public",
+     "phonetic": "/ˈpʌblɪk/",
+     "pos": "adj.",
+     "meaning": "公共的；公众的",
+     "other_meanings": "n. 公众",
+     "collocation": "public education 公共教育",
+     "synonym": "communal",
+     "tag": "high_freq"
+    },
+    {
+     "position": 18,
+     "word": "outdoor",
+     "phonetic": "/ˈaʊtdɔː(r)/",
+     "pos": "adj.",
+     "meaning": "户外的",
+     "other_meanings": "adj. 喜欢户外的",
+     "collocation": "outdoor activity 户外活动",
+     "synonym": "outside",
+     "tag": "none"
+    },
+    {
+     "position": 19,
+     "word": "reward",
+     "phonetic": "/rɪˈwɔːd/",
+     "pos": "v.",
+     "meaning": "奖励",
+     "other_meanings": "n. 奖励；报酬",
+     "collocation": "reward students 奖励学生",
+     "synonym": "honour",
+     "tag": "none"
+    },
+    {
+     "position": 20,
+     "word": "explore",
+     "phonetic": "/ɪkˈsplɔː(r)/",
+     "pos": "v.",
+     "meaning": "探索",
+     "other_meanings": "v. 勘探；仔细检查",
+     "collocation": "explore extending 探索延长",
+     "synonym": "investigate",
+     "tag": "none"
+    },
+    {
+     "position": 21,
+     "word": "extend",
+     "phonetic": "/ɪkˈstend/",
+     "pos": "v.",
+     "meaning": "延长；扩大",
+     "other_meanings": "v. 伸出；提供",
+     "collocation": "extend education 延长教育",
+     "synonym": "lengthen",
+     "tag": "none"
+    },
+    {
+     "position": 22,
+     "word": "curious",
+     "phonetic": "/ˈkjʊəriəs/",
+     "pos": "adj.",
+     "meaning": "有好奇心的",
+     "other_meanings": "adj. 奇怪的",
+     "collocation": "become curious 变得好奇",
+     "synonym": "inquisitive",
+     "tag": "none"
+    }
+   ],
+   "sentences": [
+    {
+     "position": 1,
+     "sentence_en": "A healthier system, by contrast, asks whether ordinary students are learning well, developing interests and gaining the confidence to continue.",
+     "breakdown_zh": "主干是「主语 A healthier system + 谓语 asks + 宾语从句 whether ordinary students are learning..., developing... and gaining...」；by contrast 是插入语，表示对比；宾语从句中三个并列的现在分词结构共享主语 students。",
+     "translation_zh": "相比之下，更健康的体系会询问普通学生是否学得好、是否发展兴趣并获得继续学习的信心。"
+    },
+    {
+     "position": 2,
+     "sentence_en": "Education reform will be judged not only by scores, but by whether children become healthier, more curious and better prepared for a changing society.",
+     "breakdown_zh": "主干是「主语 Education reform + 谓语 will be judged」；not only by scores, but by whether... 是并列介词结构作方式状语；whether children become... 是介词 by 的宾语从句，healthier、more curious、better prepared 为并列补语。",
+     "translation_zh": "教育改革不仅将由分数评判，还将由儿童是否变得更健康、更有好奇心、更好地为变化中的社会做好准备来评判。"
+    }
+   ]
+  },
+  {
+   "position": 4,
+   "title_en": "Labour as a Path to Mental Wellness",
+   "topic": "心理健康",
+   "source_name": "中国日报英文版",
+   "source_title": "Shanghai universities explore leveraging labor education to enhance mental health",
+   "source_date": "2026-11-25",
+   "word_count": 393,
+   "kind": "adapted_open",
+   "format": "standard",
+   "passage_en": "When students feel trapped by examinations, deadlines and uncertain futures, advice to simply relax rarely helps. Universities in Shanghai are therefore exploring a more practical idea: labour education may support psychological wellness. At a recent exchange event at East China University of Science and Technology, more than 20 schools and universities discussed how physical work, campus service and mental-health programmes can operate in tandem rather than as separate tasks.\n\nThe argument begins with the principle of health first. Physical fitness matters, but psychological well-being cannot be treated as an afterthought. Labour gives students a channel through which emotions can be adjusted. Cleaning a shared space, growing vegetables, repairing equipment or helping in a community project produces a visible result. Unlike an examination score, which may arrive weeks later, the result of work can be seen and touched at once.\n\nSuch experiences can also build self-efficacy, the belief that one can handle a task and influence an outcome. A student who plans a job, cooperates with others and finishes it gains evidence of personal ability. That evidence may be modest, but it is concrete. Labour also creates relationships. Students who might never speak in a lecture can talk naturally while working side by side, and a shared task lowers the pressure to perform socially.\n\nInstitutions at the event presented different ways of merging labour with mental wellness. One university staged a psychological drama, allowing students to act out conflicts and view them from a distance. Tongji University and Shanghai University of Traditional Chinese Medicine shared their own approaches. East China University of Science and Technology renamed its psychological counseling centre to signal a broader model of holistic development and appointed mentors from diverse fields.\n\nTwo forums examined coordination across educational levels and mental-health education in the digital age. The timing was significant because the centre was marking its thirtieth anniversary. Over three decades, student problems have changed: online comparison, information overload and constant messaging now shape emotion as powerfully as classroom competition.\n\nLabour education is not a cure for serious psychological illness, and it should never replace professional counseling. Its value lies in prevention and daily adjustment. By giving the mind a rest from abstract worry and the body a meaningful task, universities may help students recover a sense of control. Sometimes well-being begins not with doing nothing, but with doing something useful together.",
+   "translation_zh": "当学生感到被考试、截止日期和不确定的未来困住时，简单让他们放松的建议很少有帮助。因此，上海的大学正在探索一个更实际的想法：劳动教育可能支持心理健康。在华东理工大学最近的一次交流活动中，20多所学校和大学讨论了体力劳动、校园服务和心理健康项目如何协同运作，而不是作为彼此分离的任务。\n\n这一论点始于健康第一的原则。身体健康很重要，但心理健康不能被视为事后才考虑的事情。劳动为学生提供了一个调节情绪的渠道。清理共享空间、种植蔬菜、修理设备或参与社区项目都会产生可见的结果。与可能数周后才公布的考试分数不同，劳动的结果可以立即看到和触摸。\n\n这类经历也能建立自我效能感，即相信自己能够处理任务并影响结果。一个计划工作、与他人合作并完成工作的学生获得了个人能力的证据。这种证据可能不大，但很具体。劳动也能建立关系。在讲座中可能从不说话的学生，可以在并肩工作时自然交谈，共同任务降低了社交表现的压力。\n\n活动中的机构介绍了将劳动与心理健康融合的不同方式。一所大学上演了心理剧，让学生表演冲突并从远处审视它们。同济大学和上海中医药大学分享了各自的方法。华东理工大学将其心理咨询中心更名，以表明更广泛的全面发展模式，并任命了来自不同领域的导师。\n\n两个论坛探讨了不同教育阶段之间的协调以及数字时代的心理健康教育。时机意义重大，因为该中心正在庆祝成立30周年。三十年来，学生的问题已经改变：网络比较、信息过载和持续不断的信息现在与课堂竞争一样有力地塑造着情绪。\n\n劳动教育不是严重心理疾病的疗法，也永远不应取代专业咨询。它的价值在于预防和日常调节。通过让头脑从抽象忧虑中休息，让身体承担有意义的任务，大学可能帮助学生恢复控制感。有时，幸福不是从什么都不做开始，而是从一起做有用的事开始。",
+   "vocab": [
+    {
+     "position": 1,
+     "word": "trap",
+     "phonetic": "/træp/",
+     "pos": "v.",
+     "meaning": "使陷入困境；困住",
+     "other_meanings": "n. 陷阱；圈套",
+     "collocation": "feel trapped 感到被困",
+     "synonym": "catch",
+     "tag": "none"
+    },
+    {
+     "position": 2,
+     "word": "psychological",
+     "phonetic": "/ˌsaɪkəˈlɒdʒɪkl/",
+     "pos": "adj.",
+     "meaning": "心理的",
+     "other_meanings": "adj. 心理学的",
+     "collocation": "psychological wellness 心理健康",
+     "synonym": "mental",
+     "tag": "high_freq"
+    },
+    {
+     "position": 3,
+     "word": "wellness",
+     "phonetic": "/ˈwelnəs/",
+     "pos": "n.",
+     "meaning": "健康；幸福状态",
+     "other_meanings": "n. 养生",
+     "collocation": "mental wellness 心理健康",
+     "synonym": "well-being",
+     "tag": "none"
+    },
+    {
+     "position": 4,
+     "word": "tandem",
+     "phonetic": "/ˈtændəm/",
+     "pos": "n.",
+     "meaning": "协同；串联",
+     "other_meanings": "adj. 串联的",
+     "collocation": "in tandem 协同地",
+     "synonym": "together",
+     "tag": "beyond"
+    },
+    {
+     "position": 5,
+     "word": "deadline",
+     "phonetic": "/ˈdedlaɪn/",
+     "pos": "n.",
+     "meaning": "截止日期",
+     "other_meanings": "n. 最后期限",
+     "collocation": "meet a deadline 赶上截止日期",
+     "synonym": "time limit",
+     "tag": "none"
+    },
+    {
+     "position": 6,
+     "word": "modest",
+     "phonetic": "/ˈmɒdɪst/",
+     "pos": "adj.",
+     "meaning": "不大的；适度的",
+     "other_meanings": "adj. 谦虚的；朴素的",
+     "collocation": "modest evidence 不大的证据",
+     "synonym": "small",
+     "tag": "familiar_uncommon"
+    },
+    {
+     "position": 7,
+     "word": "cooperate",
+     "phonetic": "/kəʊˈɒpəreɪt/",
+     "pos": "v.",
+     "meaning": "合作",
+     "other_meanings": "v. 配合",
+     "collocation": "cooperate with others 与他人合作",
+     "synonym": "work together",
+     "tag": "none"
+    },
+    {
+     "position": 8,
+     "word": "drama",
+     "phonetic": "/ˈdrɑːmə/",
+     "pos": "n.",
+     "meaning": "戏剧；心理剧",
+     "other_meanings": "n. 戏剧性事件",
+     "collocation": "psychological drama 心理剧",
+     "synonym": "play",
+     "tag": "none"
+    },
+    {
+     "position": 9,
+     "word": "online",
+     "phonetic": "/ˌɒnˈlaɪn/",
+     "pos": "adj.",
+     "meaning": "网络的；在线的",
+     "other_meanings": "adv. 在线地",
+     "collocation": "online comparison 网络比较",
+     "synonym": "internet-based",
+     "tag": "none"
+    },
+    {
+     "position": 10,
+     "word": "counseling",
+     "phonetic": "/ˈkaʊnsəlɪŋ/",
+     "pos": "n.",
+     "meaning": "咨询；辅导",
+     "other_meanings": "v. counsel 劝告",
+     "collocation": "psychological counseling 心理咨询",
+     "synonym": "guidance",
+     "tag": "none"
+    },
+    {
+     "position": 11,
+     "word": "holistic",
+     "phonetic": "/həˈlɪstɪk/",
+     "pos": "adj.",
+     "meaning": "全面的；整体的",
+     "other_meanings": "adj. 整体论的",
+     "collocation": "holistic development 全面发展",
+     "synonym": "comprehensive",
+     "tag": "beyond"
+    },
+    {
+     "position": 12,
+     "word": "mentor",
+     "phonetic": "/ˈmentɔː(r)/",
+     "pos": "n.",
+     "meaning": "导师；指导者",
+     "other_meanings": "v. 指导",
+     "collocation": "appoint mentors 任命导师",
+     "synonym": "guide",
+     "tag": "none"
+    },
+    {
+     "position": 13,
+     "word": "forum",
+     "phonetic": "/ˈfɔːrəm/",
+     "pos": "n.",
+     "meaning": "论坛",
+     "other_meanings": "n. 公共讨论场所",
+     "collocation": "hold a forum 举办论坛",
+     "synonym": "conference",
+     "tag": "none"
+    },
+    {
+     "position": 14,
+     "word": "digital",
+     "phonetic": "/ˈdɪdʒɪtl/",
+     "pos": "adj.",
+     "meaning": "数字的",
+     "other_meanings": "adj. 手指的",
+     "collocation": "digital age 数字时代",
+     "synonym": "electronic",
+     "tag": "high_freq"
+    },
+    {
+     "position": 15,
+     "word": "anniversary",
+     "phonetic": "/ˌænɪˈvɜːsəri/",
+     "pos": "n.",
+     "meaning": "周年纪念",
+     "other_meanings": "n. 周年纪念日",
+     "collocation": "thirtieth anniversary 30周年",
+     "synonym": "celebration",
+     "tag": "none"
+    },
+    {
+     "position": 16,
+     "word": "emotion",
+     "phonetic": "/ɪˈməʊʃn/",
+     "pos": "n.",
+     "meaning": "情绪；情感",
+     "other_meanings": "n. 激动",
+     "collocation": "shape emotion 塑造情绪",
+     "synonym": "feeling",
+     "tag": "high_freq"
+    },
+    {
+     "position": 17,
+     "word": "relationship",
+     "phonetic": "/rɪˈleɪʃnʃɪp/",
+     "pos": "n.",
+     "meaning": "关系",
+     "other_meanings": "n. 亲属关系",
+     "collocation": "build relationships 建立关系",
+     "synonym": "connection",
+     "tag": "none"
+    },
+    {
+     "position": 18,
+     "word": "institution",
+     "phonetic": "/ˌɪnstɪˈtjuːʃn/",
+     "pos": "n.",
+     "meaning": "机构；院校",
+     "other_meanings": "n. 制度；设立",
+     "collocation": "educational institution 教育机构",
+     "synonym": "organisation",
+     "tag": "none"
+    },
+    {
+     "position": 19,
+     "word": "rename",
+     "phonetic": "/ˌriːˈneɪm/",
+     "pos": "v.",
+     "meaning": "更名；重新命名",
+     "other_meanings": "v. 改名",
+     "collocation": "rename a centre 为中心更名",
+     "synonym": "call differently",
+     "tag": "none"
+    },
+    {
+     "position": 20,
+     "word": "adjust",
+     "phonetic": "/əˈdʒʌst/",
+     "pos": "v.",
+     "meaning": "调节；调整",
+     "other_meanings": "v. 适应",
+     "collocation": "adjust emotions 调节情绪",
+     "synonym": "regulate",
+     "tag": "none"
+    },
+    {
+     "position": 21,
+     "word": "fitness",
+     "phonetic": "/ˈfɪtnəs/",
+     "pos": "n.",
+     "meaning": "身体健康；健身",
+     "other_meanings": "n. 适合",
+     "collocation": "physical fitness 身体健康",
+     "synonym": "health",
+     "tag": "none"
+    },
+    {
+     "position": 22,
+     "word": "concrete",
+     "phonetic": "/ˈkɒŋkriːt/",
+     "pos": "adj.",
+     "meaning": "具体的",
+     "other_meanings": "n. 混凝土；adj. 实体的",
+     "collocation": "concrete evidence 具体证据",
+     "synonym": "specific",
+     "tag": "familiar_uncommon"
+    }
+   ],
+   "sentences": [
+    {
+     "position": 1,
+     "sentence_en": "Unlike an examination score, which may arrive weeks later, the result of work can be seen and touched at once.",
+     "breakdown_zh": "主干是「主语 the result of work + 谓语 can be seen and touched」；Unlike an examination score 是介词短语作状语形成对比；which may arrive weeks later 是非限制性定语从句修饰 score；at once 修饰谓语。",
+     "translation_zh": "与可能数周后才公布的考试分数不同，劳动的结果可以立即看到和触摸。"
+    },
+    {
+     "position": 2,
+     "sentence_en": "By giving the mind a rest from abstract worry and the body a meaningful task, universities may help students recover a sense of control.",
+     "breakdown_zh": "主干是「主语 universities + 谓语 may help + 宾语 students + 宾补 recover a sense of control」；By giving... and... 是方式状语，giving 的两个宾语分别是 the mind 和 the body，后接各自的补足成分。",
+     "translation_zh": "通过让头脑从抽象忧虑中休息，让身体承担有意义的任务，大学可能帮助学生恢复控制感。"
+    }
+   ]
+  },
+  {
+   "position": 5,
+   "title_en": "Chinese Cuisine as Living Heritage",
+   "topic": "传统文化",
+   "source_name": "中国日报英文版",
+   "source_title": "Chinese cuisine: Serving centuries of wisdom to the world",
+   "source_date": "2026-12-04",
+   "word_count": 430,
+   "kind": "adapted_open",
+   "format": "standard",
+   "passage_en": "A bowl of noodles can tell a story, and a plate of dumplings can carry a family's hopes. On 1 December, UNESCO inscribed Chinese cuisine on its Representative List of the Intangible Cultural Heritage of Humanity at a session in Xiamen. The decision brought China's total number of listed elements to 46, the highest of any country, following earlier recognition of tea-making practices and the Spring Festival.\n\nThe inscription does not honour a single dish. It recognises a whole system of knowledge: how ingredients are chosen, how flavours are balanced, how meals are shared and how skills pass from one generation to the next. Heritage, in this view, is not confined to monuments or manuscripts. It lives in kitchens, markets, neighbourhood restaurants and the ordinary act of eating together.\n\nRegional diversity is central to that system. Sichuan, Guangdong, Shandong, Jiangsu, Zhejiang, Fujian, Hunan and Anhui are known as eight major culinary traditions, each shaped by local geography and resources. Sichuan cooking is famous for bold spice, Cantonese dishes for freshness, Fujian for seafood and Jiangsu for refined technique. Such variety does not weaken a shared identity; it expresses harmony without uniformity.\n\nChinese cuisine also reflects ideas about humanity and nature. Steaming, stir-frying, braising and fermentation developed through long experimentation. Seasonal ingredients and balanced flavours show respect for natural rhythms, while dining etiquette expresses hospitality and responsibility. The philosopher Laozi compared governing a large country to cooking a small fish, suggesting that restraint and patience matter in both.\n\nFood carries memory as well as flavour. Dumplings at Spring Festival symbolize prosperity, mooncakes at Mid-Autumn Festival suggest reunion, and longevity noodles express wishes for a long life. These customs turn ingredients into a language of affection and collective memory.\n\nThe economic scale is also large. China's catering revenue reached about 5.8 trillion yuan in 2025. Local traditions such as Shaxian snacks can support jobs, small businesses and rural development, while visitors who taste regional food encounter Chinese culture in a direct and welcoming way. For many people abroad, a Chinese restaurant is still a first introduction to China, making cuisine a quiet form of diplomacy.\n\nRecognition brings responsibility. Urban life, standardised chains and convenience food can weaken the transmission of skills. Apprenticeships, culinary education and digital records can help, but living heritage survives only when people continue to practise it. The greatest value of the UNESCO decision is therefore not another honour on a list. It is a reminder that wisdom accumulated over centuries still nourishes daily life, and that a shared meal can build a bridge where formal words sometimes fail.",
+   "translation_zh": "一碗面条可以讲述一个故事，一盘饺子可以承载一个家庭的希望。12月1日，联合国教科文组织在厦门举行的会议上将中国菜列入《人类非物质文化遗产代表作名录》。这一决定使中国列入名录的项目总数达到46项，为各国之最，此前制茶技艺和春节也已获得认可。\n\n这一列入荣誉的不是一道菜。它认可的是一个完整的知识体系：如何选择食材、如何平衡味道、如何分享餐食，以及技能如何代代相传。在这种观点下，遗产并不局限于古迹或手稿。它存在于厨房、市场、街坊餐馆和一起吃饭的日常行为中。\n\n地域多样性是这一体系的核心。四川、广东、山东、江苏、浙江、福建、湖南和安徽被称为八大菜系，每一种都受到当地地理和资源的影响。川菜以浓烈辛辣闻名，粤菜以新鲜著称，福建菜以海鲜见长，江苏菜以精细技艺闻名。这种多样性不会削弱共同身份；它表达了和而不同。\n\n中国菜也反映了关于人与自然的思想。蒸、炒、炖和发酵是通过长期实验发展起来的。时令食材和平衡的味道显示了对自然节律的尊重，饮食礼仪则表达了好客与责任。哲学家老子将治理大国比作烹小鲜，表明克制和耐心在两者中都很重要。\n\n食物承载着记忆，也承载着味道。春节的饺子象征繁荣，中秋的月饼寓意团圆，长寿面表达长寿的愿望。这些习俗把食材变成情感和集体记忆的语言。\n\n其经济规模也很大。2025年中国餐饮收入达到约5.8万亿元。沙县小吃等地方传统可以支持就业、小企业和乡村发展，而品尝地方美食的游客则以直接、友好的方式接触中国文化。对许多海外人士来说，中餐馆仍然是他们初识中国的窗口，使美食成为一种安静的外交形式。\n\n认可带来了责任。城市生活、标准化连锁店和方便食品可能削弱技能传承。学徒制、烹饪教育和数字记录可以有所帮助，但活态遗产只有在人们继续实践时才能生存。因此，联合国教科文组织决定的最大价值不是名录上的又一项荣誉。它提醒人们，数世纪积累的智慧仍在滋养日常生活，一顿共享的饭菜可以架起正式言语有时无法架起的桥梁。",
+   "vocab": [
+    {
+     "position": 1,
+     "word": "cuisine",
+     "phonetic": "/kwɪˈziːn/",
+     "pos": "n.",
+     "meaning": "菜肴；烹饪风格",
+     "other_meanings": "n. 厨房；烹饪法",
+     "collocation": "Chinese cuisine 中国菜",
+     "synonym": "cooking",
+     "tag": "none"
+    },
+    {
+     "position": 2,
+     "word": "inscription",
+     "phonetic": "/ɪnˈskrɪpʃn/",
+     "pos": "n.",
+     "meaning": "列入名录；题字",
+     "other_meanings": "n. 碑文；铭刻",
+     "collocation": "UNESCO inscription 联合国教科文组织列入",
+     "synonym": "listing",
+     "tag": "beyond"
+    },
+    {
+     "position": 3,
+     "word": "dumpling",
+     "phonetic": "/ˈdʌmplɪŋ/",
+     "pos": "n.",
+     "meaning": "饺子；汤团",
+     "other_meanings": "n. 面团布丁",
+     "collocation": "plate of dumplings 一盘饺子",
+     "synonym": "filled pastry",
+     "tag": "none"
+    },
+    {
+     "position": 4,
+     "word": "noodle",
+     "phonetic": "/ˈnuːdl/",
+     "pos": "n.",
+     "meaning": "面条",
+     "other_meanings": "n. 笨蛋（俚语）",
+     "collocation": "bowl of noodles 一碗面条",
+     "synonym": "pasta",
+     "tag": "none"
+    },
+    {
+     "position": 5,
+     "word": "neighbourhood",
+     "phonetic": "/ˈneɪbəhʊd/",
+     "pos": "n.",
+     "meaning": "街坊；社区",
+     "other_meanings": "n. 附近地区",
+     "collocation": "neighbourhood restaurant 街坊餐馆",
+     "synonym": "district",
+     "tag": "none"
+    },
+    {
+     "position": 6,
+     "word": "monument",
+     "phonetic": "/ˈmɒnjumənt/",
+     "pos": "n.",
+     "meaning": "古迹；纪念碑",
+     "other_meanings": "n. 纪念物",
+     "collocation": "ancient monument 古代古迹",
+     "synonym": "landmark structure",
+     "tag": "none"
+    },
+    {
+     "position": 7,
+     "word": "manuscript",
+     "phonetic": "/ˈmænjuskrɪpt/",
+     "pos": "n.",
+     "meaning": "手稿",
+     "other_meanings": "adj. 手写的",
+     "collocation": "historical manuscript 历史手稿",
+     "synonym": "document",
+     "tag": "beyond"
+    },
+    {
+     "position": 8,
+     "word": "philosopher",
+     "phonetic": "/fɪˈlɒsəfə(r)/",
+     "pos": "n.",
+     "meaning": "哲学家",
+     "other_meanings": "n. 思想家",
+     "collocation": "ancient philosopher 古代哲学家",
+     "synonym": "thinker",
+     "tag": "high_freq"
+    },
+    {
+     "position": 9,
+     "word": "harmony",
+     "phonetic": "/ˈhɑːməni/",
+     "pos": "n.",
+     "meaning": "和谐",
+     "other_meanings": "n. 和声；融洽",
+     "collocation": "harmony without uniformity 和而不同",
+     "synonym": "balance",
+     "tag": "high_freq"
+    },
+    {
+     "position": 10,
+     "word": "regional",
+     "phonetic": "/ˈriːdʒənl/",
+     "pos": "adj.",
+     "meaning": "地域的；地区的",
+     "other_meanings": "adj. 区域性的",
+     "collocation": "regional diversity 地域多样性",
+     "synonym": "local",
+     "tag": "high_freq"
+    },
+    {
+     "position": 11,
+     "word": "spice",
+     "phonetic": "/spaɪs/",
+     "pos": "n.",
+     "meaning": "香料；辛辣味",
+     "other_meanings": "v. 给……调味",
+     "collocation": "bold spice 浓烈辛辣",
+     "synonym": "seasoning",
+     "tag": "none"
+    },
+    {
+     "position": 12,
+     "word": "refined",
+     "phonetic": "/rɪˈfaɪnd/",
+     "pos": "adj.",
+     "meaning": "精细的；精炼的",
+     "other_meanings": "adj. 优雅的",
+     "collocation": "refined technique 精细技艺",
+     "synonym": "delicate",
+     "tag": "none"
+    },
+    {
+     "position": 13,
+     "word": "uniformity",
+     "phonetic": "/ˌjuːnɪˈfɔːməti/",
+     "pos": "n.",
+     "meaning": "一致性；统一",
+     "other_meanings": "n. 单调一致",
+     "collocation": "without uniformity 而不同",
+     "synonym": "sameness",
+     "tag": "none"
+    },
+    {
+     "position": 14,
+     "word": "restraint",
+     "phonetic": "/rɪˈstreɪnt/",
+     "pos": "n.",
+     "meaning": "克制；约束",
+     "other_meanings": "n. 限制；安全带",
+     "collocation": "show restraint 表现出克制",
+     "synonym": "self-control",
+     "tag": "none"
+    },
+    {
+     "position": 15,
+     "word": "prosperity",
+     "phonetic": "/prɒˈsperəti/",
+     "pos": "n.",
+     "meaning": "繁荣；兴旺",
+     "other_meanings": "n. 成功",
+     "collocation": "symbolize prosperity 象征繁荣",
+     "synonym": "wealth",
+     "tag": "none"
+    },
+    {
+     "position": 16,
+     "word": "reunion",
+     "phonetic": "/ˌriːˈjuːniən/",
+     "pos": "n.",
+     "meaning": "团圆；重聚",
+     "other_meanings": "n. 聚会",
+     "collocation": "family reunion 家庭团圆",
+     "synonym": "gathering",
+     "tag": "none"
+    },
+    {
+     "position": 17,
+     "word": "longevity",
+     "phonetic": "/lɒnˈdʒevəti/",
+     "pos": "n.",
+     "meaning": "长寿",
+     "other_meanings": "n. 持久性",
+     "collocation": "longevity noodles 长寿面",
+     "synonym": "long life",
+     "tag": "none"
+    },
+    {
+     "position": 18,
+     "word": "symbolize",
+     "phonetic": "/ˈsɪmbəlaɪz/",
+     "pos": "v.",
+     "meaning": "象征",
+     "other_meanings": "v. 用符号表示",
+     "collocation": "symbolize prosperity 象征繁荣",
+     "synonym": "represent",
+     "tag": "none"
+    },
+    {
+     "position": 19,
+     "word": "revenue",
+     "phonetic": "/ˈrevənjuː/",
+     "pos": "n.",
+     "meaning": "收入；收益",
+     "other_meanings": "n. 税收",
+     "collocation": "catering revenue 餐饮收入",
+     "synonym": "income",
+     "tag": "none"
+    },
+    {
+     "position": 20,
+     "word": "diplomacy",
+     "phonetic": "/dɪˈpləʊməsi/",
+     "pos": "n.",
+     "meaning": "外交",
+     "other_meanings": "n. 交际手腕",
+     "collocation": "quiet diplomacy 安静的外交",
+     "synonym": "negotiation",
+     "tag": "beyond"
+    },
+    {
+     "position": 21,
+     "word": "hospitality",
+     "phonetic": "/ˌhɒspɪˈtæləti/",
+     "pos": "n.",
+     "meaning": "好客；款待",
+     "other_meanings": "n. 酒店业",
+     "collocation": "express hospitality 表达好客",
+     "synonym": "welcome",
+     "tag": "none"
+    },
+    {
+     "position": 22,
+     "word": "fermentation",
+     "phonetic": "/ˌfɜːmenˈteɪʃn/",
+     "pos": "n.",
+     "meaning": "发酵",
+     "other_meanings": "n. 骚动",
+     "collocation": "traditional fermentation 传统发酵",
+     "synonym": "fermenting process",
+     "tag": "beyond"
+    }
+   ],
+   "sentences": [
+    {
+     "position": 1,
+     "sentence_en": "It recognises a whole system of knowledge: how ingredients are chosen, how flavours are balanced, how meals are shared and how skills pass from one generation to the next.",
+     "breakdown_zh": "主干是「主语 It + 谓语 recognises + 宾语 a whole system of knowledge」；冒号后四个 how 引导的宾语从句并列，解释 knowledge 的具体内容，前三句用被动语态，最后一句用主动语态。",
+     "translation_zh": "它认可的是一个完整的知识体系：如何选择食材、如何平衡味道、如何分享餐食，以及技能如何代代相传。"
+    },
+    {
+     "position": 2,
+     "sentence_en": "It is a reminder that wisdom accumulated over centuries still nourishes daily life, and that a shared meal can build a bridge where formal words sometimes fail.",
+     "breakdown_zh": "主干是「主语 It + 谓语 is + 表语 a reminder」；that wisdom... 和 that a shared meal... 是两个并列的同位语从句，说明 reminder 的内容；accumulated over centuries 是过去分词短语修饰 wisdom；where formal words sometimes fail 是地点状语从句。",
+     "translation_zh": "它提醒人们，数世纪积累的智慧仍在滋养日常生活，一顿共享的饭菜可以架起正式言语有时无法架起的桥梁。"
+    }
+   ]
+  },
+  {
+   "position": 6,
+   "title_en": "A Courtyard Reading Room Keeps a Hutong Alive",
+   "topic": "社会文化",
+   "source_name": "中国日报英文版",
+   "source_title": "A new chapter for Beijing's hutong heritage",
+   "source_date": "2026-12-08",
+   "word_count": 1060,
+   "kind": "adapted_open",
+   "format": "long",
+   "passage_en": "In a narrow lane in Beijing's Xicheng district, a historic courtyard has begun a second life as a public reading space. The Hutong Roots Reading Space at No 44 Zhuanta Hutong opened on 6 December, offering residents and visitors a free place to read, learn traditional arts and take part in community activities. At first sight, it is simply a renovated courtyard with bookshelves, tables and a small viewing area. Yet its importance lies in a larger question that many old cities now face: how can heritage remain part of everyday life instead of becoming only a scene for photographs?\n\nZhuanta Hutong is often described as the root of Beijing's hutong because its name and basic street layout have remained largely unchanged for more than 700 years. The lane takes its name from the nearby Wansong Laoren Pagoda, a brick structure that still rises above the gray-tiled rooftops. Around it, generations of residents have lived, worked, written and performed. To preserve such a place, it is not enough to repair walls and then close the gate. A living neighbourhood needs reasons for people to enter, stay and return.\n\nThe reading space covers about 470 square metres and holds more than 7,000 books. Its collection includes children's literature, history, local culture and general literature. There are areas for quiet reading, rooms for activities, workshops for handicraft and displays of cultural products. From the second floor, visitors can look across traditional rooftops towards the pagoda. The space is open free of charge from 9 in the morning until 9 in the evening, with room for about 40 people at a time.\n\nThat modest capacity is part of its character. The operator has said that the space is not positioned as a commercial venue whose value should be measured only by revenue per square metre. Free reading and community activities come first, supported by limited sales of hutong-themed products, handicraft experiences and cultural events. The model recognises a tension in heritage work. Without income, a public space may struggle to pay staff and maintain an old building. With too much commercial pressure, however, the residents whom the project claims to serve may feel that the place is no longer theirs.\n\nRenovation followed a principle of minimal intervention. The original courtyard layout was retained, along with old brick walls, traditional gate piers and an ancient pagoda tree. Safety and facilities were improved so that the public could use the space comfortably. This approach differs from rebuilding an old site to look new. Traces of age are not treated as defects to be hidden, but as evidence of the lives that passed through the courtyard. A reader sitting beside an old wall is reminded that history is not an abstract subject in a book; it is the material setting of the present.\n\nCommunity participation will decide whether the experiment succeeds. In its first year, the space plans regular parent-child reading sessions, newspaper-reading activities for older residents and weekend cultural programmes. It has established connections with nearby schools and community organisations, so groups of students and residents can arrange activities there. The hope is that neighbours will regard the courtyard as their own reading room and that children will have somewhere welcoming to go after school.\n\nSuch plans may sound ordinary, but ordinary use is exactly what protects heritage. A museum object can survive behind glass even if nobody touches it. A courtyard, by contrast, needs cleaning, heating, repair and social attention. When parents read with children there, when older residents discuss the morning paper, and when students learn a craft from a local teacher, the building gains defenders. People protect places that hold their memories.\n\nThe space also tries to bring together several layers of cultural legacy. The area is connected with Yuan Dynasty drama, reflecting its long association with traditional performing arts. Lu Xun, one of modern China's most influential writers, once lived in Zhuanta Hutong. Gu Taiqing, a poet of the Qing Dynasty, is also part of its literary memory. Exhibitions, handicrafts and community activities can introduce these figures not as distant names in textbooks, but as people linked to streets that residents still walk every day.\n\nThis local project reflects a wider change in how cities think about reading. In an age of phones and short videos, a physical reading room might seem unnecessary. Information is available everywhere, and many books can be downloaded in seconds. Yet people still need places where attention is protected. A quiet courtyard offers something a screen cannot: the presence of other readers, the chance of an unexpected conversation and the feeling that learning belongs to the neighbourhood. For children, seeing adults read may matter as much as any formal lesson. For older people, a familiar room can reduce isolation without requiring them to ask for help.\n\nThere are risks. A beautiful heritage space can become popular with visitors while local residents are crowded out. Cultural products can turn memory into decoration. Programmes can be designed for publicity rather than for the slow building of habits. The operators will therefore need to listen carefully, keep access genuinely free and measure success by repeat visits from the community, not only by visitor numbers or sales.\n\nFor now, the opening of the Hutong Roots Reading Space offers a hopeful model. It treats an old courtyard neither as a frozen relic nor as a shop with a historic theme. Instead, it becomes a shared room where books, craft, memory and daily life meet. If children who read there grow up to tell their own children why the lane matters, preservation will have achieved more than the repair of bricks and tiles. It will have kept a root alive by allowing new branches to grow.\n\nThe reading space also shows how small public places can answer large urban needs. Not every cultural project must attract crowds or create a famous landmark. Some succeed by being near, familiar and open at the hours when residents actually need them. A parent can stop after work, a student can finish homework before dinner, and an older neighbour can read the paper without travelling across the city. Such convenience sounds modest, yet it determines whether culture is a special event or part of weekly life. When a historic lane provides that kind of service, preservation stops being an abstract duty and becomes a shared habit.",
+   "translation_zh": "在北京西城区一条狭窄的胡同里，一座历史四合院开始了作为公共阅读空间的第二次生命。位于砖塔胡同44号的“胡同根”阅读空间于12月6日开放，为居民和游客提供一个免费读书、学习传统艺术和参加社区活动的地方。乍一看，它只是一座有书架、桌子和小观景区的翻新四合院。然而，它的重要性在于许多老城现在面临的一个更大问题：遗产如何继续成为日常生活的一部分，而不是只成为拍照的场景？\n\n砖塔胡同常被称为北京胡同之根，因为它的名称和基本街道布局700多年来基本未变。这条胡同因附近的万松老人塔得名，这座砖塔仍矗立在灰瓦屋顶之上。在它周围，几代居民生活、工作、写作和表演。要保护这样一个地方，仅修复墙壁然后关上大门是不够的。一个有生命力的街区需要让人们进入、停留和返回的理由。\n\n阅读空间占地约470平方米，藏书7000多册。藏书包括儿童文学、历史、地方文化和一般文学。这里有安静阅读区、活动室、手工艺工作坊和文化产品展示区。从二楼，游客可以越过传统屋顶望向砖塔。该空间每天上午9点至晚上9点免费开放，一次可容纳约40人。\n\n这种适度的容量是其特色的一部分。运营方表示，该空间的定位不是一个只能用每平方米收入衡量价值的商业场所。免费阅读和社区活动优先，辅以有限的胡同主题产品销售、手工艺体验和文化活动。这种模式认识到遗产工作中的一种张力。没有收入，公共空间可能难以支付员工工资和维护老建筑。然而，商业压力过大时，项目声称要服务的居民可能会觉得这个地方不再属于他们。\n\n翻新遵循最小干预原则。原有四合院布局得以保留，老砖墙、传统门墩和一棵古槐树也得以保留。安全和设施得到改善，以便公众舒适地使用该空间。这种方法不同于把旧址重建成看起来崭新的样子。岁月的痕迹不被视为需要隐藏的缺陷，而是穿过四合院的生活的证据。坐在老墙边阅读的人会想起，历史不是书中抽象的主题；它是当下的物质环境。\n\n社区参与将决定实验是否成功。在第一年，该空间计划定期举办亲子阅读活动、为老年居民举办读报活动和周末文化项目。它已与附近学校和社区组织建立联系，学生和居民团体可以在那里安排活动。希望邻居们把四合院视为自己的阅览室，孩子们放学后有一个受欢迎的去处。\n\n这些计划可能听起来普通，但普通使用正是保护遗产的关键。博物馆物品即使无人触摸，也能在玻璃后保存。相比之下，四合院需要清洁、供暖、维修和社会关注。当父母在那里与孩子一起阅读，当老年居民讨论晨报，当学生向当地老师学习手艺时，建筑就获得了守护者。人们会保护承载他们记忆的地方。\n\n该空间还试图汇集多层文化遗产。该地区与元代戏剧有关，反映了它与传统表演艺术的长期联系。现代中国最有影响力的作家之一鲁迅曾住在砖塔胡同。清代诗人顾太清也是其文学记忆的一部分。展览、手工艺和社区活动可以介绍这些人物，不是作为教科书中遥远的名字，而是作为与居民每天仍行走的街道相连的人。\n\n这个地方项目反映了城市思考阅读方式的更广泛变化。在手机和短视频时代，实体阅览室可能显得没有必要。信息无处不在，许多书可以在几秒内下载。然而，人们仍然需要注意力受到保护的地方。安静的四合院提供了屏幕无法提供的东西：其他读者的存在、意外交谈的机会，以及学习属于街区的感觉。对孩子来说，看到成年人阅读可能与任何正式课程同样重要。对老年人来说，一个熟悉的房间可以减少孤立，而无需他们求助。\n\n风险也存在。一个美丽的遗产空间可能受到游客欢迎，而当地居民却被挤出。文化产品可能把记忆变成装饰。项目可能为宣传而设计，而不是为了缓慢培养习惯。因此，运营者需要仔细倾听，保持真正免费的准入，并以社区的重复到访而不仅仅是游客数量或销售额来衡量成功。\n\n目前，“胡同根”阅读空间的开放提供了一个充满希望的模式。它既不把老四合院视为冻结的遗迹，也不视为带有历史主题的商店。相反，它成为一个共享房间，书籍、手艺、记忆和日常生活在此相遇。如果在那里读书的孩子长大后告诉自己的孩子这条胡同为何重要，保护所取得的成就将超过修复砖瓦。它将通过允许新枝生长而使根保持活力。\n\n阅读空间还表明，小型公共场所如何满足城市的重大需求。并非每个文化项目都必须吸引人群或创造著名地标。有些项目成功的关键在于距离近、熟悉，并在居民真正需要的时间开放。家长可以在下班后停留，学生可以在晚饭前完成作业，年长的邻居可以不用穿越城市就读报。这种便利听起来不大，却决定了文化是特殊活动还是每周生活的一部分。当一条历史胡同提供这种服务时，保护不再是抽象的责任，而成为共同的习惯。",
+   "vocab": [
+    {
+     "position": 1,
+     "word": "hutong",
+     "phonetic": "/ˈhuːtɒŋ/",
+     "pos": "n.",
+     "meaning": "胡同",
+     "other_meanings": "无其他常见义项",
+     "collocation": "Zhuanta Hutong 砖塔胡同",
+     "synonym": "lane",
+     "tag": "beyond"
+    },
+    {
+     "position": 2,
+     "word": "courtyard",
+     "phonetic": "/ˈkɔːtjɑːd/",
+     "pos": "n.",
+     "meaning": "四合院；庭院",
+     "other_meanings": "n. 院子",
+     "collocation": "historic courtyard 历史四合院",
+     "synonym": "yard",
+     "tag": "beyond"
+    },
+    {
+     "position": 3,
+     "word": "pagoda",
+     "phonetic": "/pəˈɡəʊdə/",
+     "pos": "n.",
+     "meaning": "塔；宝塔",
+     "other_meanings": "无其他常见义项",
+     "collocation": "brick pagoda 砖塔",
+     "synonym": "tower",
+     "tag": "beyond"
+    },
+    {
+     "position": 4,
+     "word": "handicraft",
+     "phonetic": "/ˈhændikrɑːft/",
+     "pos": "n.",
+     "meaning": "手工艺；手工艺品",
+     "other_meanings": "n. 手工技能",
+     "collocation": "handicraft workshop 手工艺工作坊",
+     "synonym": "craft",
+     "tag": "beyond"
+    },
+    {
+     "position": 5,
+     "word": "minimal",
+     "phonetic": "/ˈmɪnɪməl/",
+     "pos": "adj.",
+     "meaning": "最小的；极少的",
+     "other_meanings": "adj. 最低限度的",
+     "collocation": "minimal intervention 最小干预",
+     "synonym": "smallest",
+     "tag": "none"
+    },
+    {
+     "position": 6,
+     "word": "intervention",
+     "phonetic": "/ˌɪntəˈvenʃn/",
+     "pos": "n.",
+     "meaning": "干预；介入",
+     "other_meanings": "n. 调停",
+     "collocation": "minimal intervention 最小干预",
+     "synonym": "involvement",
+     "tag": "none"
+    },
+    {
+     "position": 7,
+     "word": "legacy",
+     "phonetic": "/ˈleɡəsi/",
+     "pos": "n.",
+     "meaning": "遗产；遗留物",
+     "other_meanings": "n. 遗赠",
+     "collocation": "cultural legacy 文化遗产",
+     "synonym": "heritage",
+     "tag": "none"
+    },
+    {
+     "position": 8,
+     "word": "poet",
+     "phonetic": "/ˈpəʊɪt/",
+     "pos": "n.",
+     "meaning": "诗人",
+     "other_meanings": "n. 抒情诗人",
+     "collocation": "Qing Dynasty poet 清代诗人",
+     "synonym": "verse writer",
+     "tag": "none"
+    }
+   ],
+   "sentences": [
+    {
+     "position": 1,
+     "sentence_en": "Yet its importance lies in a larger question that many old cities now face: how can heritage remain part of everyday life instead of becoming only a scene for photographs?",
+     "breakdown_zh": "主干是「主语 its importance + 谓语 lies in + 宾语 a larger question」；that many old cities now face 是定语从句修饰 question；冒号后 how can heritage remain... 展开问题内容，instead of becoming... 表示对照。",
+     "translation_zh": "然而，它的重要性在于许多老城现在面临的一个更大问题：遗产如何继续成为日常生活的一部分，而不是只成为拍照的场景？"
+    },
+    {
+     "position": 2,
+     "sentence_en": "If children who read there grow up to tell their own children why the lane matters, preservation will have achieved more than the repair of bricks and tiles.",
+     "breakdown_zh": "主干是「主语 preservation + 谓语 will have achieved + 宾语 more than the repair of bricks and tiles」；If children... 是条件状语从句，其中 who read there 是定语从句修饰 children，why the lane matters 是 tell 的宾语从句。",
+     "translation_zh": "如果在那里读书的孩子长大后告诉自己的孩子这条胡同为何重要，保护所取得的成就将超过修复砖瓦。"
+    }
+   ]
+  }
+ ]
+}
