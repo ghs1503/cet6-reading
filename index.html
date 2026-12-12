@@ -5,10 +5,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>六级阅读精练 · CET-6 真题同源外刊精读</title>
 <meta name="description" content="六级阅读精练：CET-6 真题同源外刊精读，每天 6 篇，附词汇表与全文译文，A4 打印版 PDF。点开文章在线阅读，词汇汇总可查全部单词。">
-<link rel="stylesheet" href="style.css">
+<meta name="theme-color" content="#8b7cf6">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<script>
+/* 夜间模式预置：避免首屏闪烁。优先用户选择，其次系统偏好 */
+(function () {
+  var t = null;
+  try { t = localStorage.getItem('cet6-theme-v1'); } catch (e) {}
+  if (t !== 'dark' && t !== 'light') {
+    t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+  }
+  document.documentElement.setAttribute('data-theme', t);
+})();
+</script>
+<link rel="stylesheet" href="style.css?v=20261213">
 </head>
 <body>
 <header class="hero">
+  <button type="button" id="theme-toggle" class="theme-toggle" aria-label="切换夜间模式" title="切换夜间模式">🌙</button>
   <div class="hero-inner">
     <div class="hero-badge">✦ CET-6 · 真题同源外刊精读 ✦</div>
     <h1>六级阅读精练</h1>
@@ -32,10 +48,11 @@
   <section id="view-archive">
     <div class="study-strip" id="study-strip" aria-label="学习记录"></div>
     <section class="controls">
-      <input type="search" id="search" placeholder="搜索文章标题或话题…" aria-label="搜索文章">
+      <input type="search" id="search" placeholder="搜索标题、话题或全文内容…" aria-label="搜索文章">
       <div class="chips" id="chips" role="group" aria-label="话题筛选"></div>
     </section>
 
+    <div id="fulltext-results" hidden></div>
     <p class="hint" id="hint"></p>
     <div id="editions"></div>
     <p class="empty" id="empty" hidden>没有找到匹配的文章，换个关键词试试～</p>
@@ -53,6 +70,10 @@
 
   <section id="view-wordbook" hidden>
     <div class="wb-summary" id="wordbook-summary"></div>
+    <div class="review-actions">
+      <button type="button" id="review-start" class="review-btn">开始复习</button>
+      <button type="button" id="review-start-all" class="review-btn review-btn-soft">用全部词汇复习</button>
+    </div>
     <section class="controls">
       <input type="search" id="wordbook-search" placeholder="在生词本里搜索…" aria-label="搜索生词本">
       <div class="wb-actions">
@@ -63,6 +84,11 @@
     <p class="hint" id="wordbook-hint"></p>
     <div id="wordbook-list"></div>
     <p class="empty" id="wordbook-empty" hidden>生词本还是空的～去阅读器的词汇表或词汇汇总里，点单词旁边的 ☆ 就能收藏到这里。</p>
+  </section>
+
+  <section id="view-review" hidden>
+    <button type="button" id="review-back" class="back-btn">← 回生词本</button>
+    <div id="review-box"></div>
   </section>
 
   <section id="view-reader" hidden>
@@ -81,6 +107,14 @@
   <p class="credit">✦ Made by Xiaoqi ✦</p>
 </footer>
 
-<script src="app.js"></script>
+<script src="app.js?v=20261213"></script>
+<script>
+/* PWA：注册 service worker（离线缓存） */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js').catch(function () {});
+  });
+}
+</script>
 </body>
 </html>

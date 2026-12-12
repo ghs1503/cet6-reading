@@ -12,6 +12,8 @@
   var LS_WORDBOOK = 'cet6-wordbook-v1';
   var LS_READ = 'cet6-read-v1';
   var LS_CHECKIN = 'cet6-checkin-v1';
+  var LS_SRS = 'cet6-srs-v1';
+  var LS_THEME = 'cet6-theme-v1';
 
   function lsLoad(key) {
     try {
@@ -21,6 +23,14 @@
       return Array.isArray(v) ? v : [];
     } catch (e) { return []; }
   }
+  function lsLoadObj(key) {
+    try {
+      var raw = localStorage.getItem(key);
+      if (!raw) return {};
+      var v = JSON.parse(raw);
+      return (v && typeof v === 'object' && !Array.isArray(v)) ? v : {};
+    } catch (e) { return {}; }
+  }
   function lsSave(key, v) {
     try { localStorage.setItem(key, JSON.stringify(v)); } catch (e) {}
   }
@@ -28,6 +38,7 @@
   var wordbook = lsLoad(LS_WORDBOOK);
   var readSet = lsLoad(LS_READ);
   var checkinDays = lsLoad(LS_CHECKIN);
+  var srsData = lsLoadObj(LS_SRS);
   var wordbookQuery = '';
 
   var editionsEl = document.getElementById('editions');
@@ -37,6 +48,7 @@
   var viewVocab = document.getElementById('view-vocab');
   var viewWordbook = document.getElementById('view-wordbook');
   var viewReader = document.getElementById('view-reader');
+  var viewReview = document.getElementById('view-review');
 
   function fmtDate(iso) {
     var p = iso.split('-');
@@ -56,9 +68,10 @@
     viewVocab.hidden = which !== 'vocab';
     viewWordbook.hidden = which !== 'wordbook';
     viewReader.hidden = which !== 'reader';
+    if (viewReview) viewReview.hidden = which !== 'review';
     document.getElementById('tab-archive').classList.toggle('active', which === 'archive');
     document.getElementById('tab-vocab').classList.toggle('active', which === 'vocab');
-    document.getElementById('tab-wordbook').classList.toggle('active', which === 'wordbook');
+    document.getElementById('tab-wordbook').classList.toggle('active', which === 'wordbook' || which === 'review');
     window.scrollTo(0, 0);
   }
 
@@ -211,7 +224,8 @@
       editionsEl.appendChild(card);
     });
 
-    emptyEl.hidden = shown > 0;
+    /* 有关键词时由全文搜索区汇报结果，不再显示标题无匹配提示 */
+    emptyEl.hidden = shown > 0 || !!state.query.trim();
     if (state.query.trim() || state.topic !== '全部') {
       hintEl.textContent = shown ? ('找到 ' + shown + ' 期，共 ' + shownArticles + ' 篇文章') : '';
     } else {
@@ -314,11 +328,22 @@
     return 0;
   }
 
+  var vocabPromise = null;
+  function ensureVocab() {
+    if (vocabData) return Promise.resolve(vocabData);
+    if (!vocabPromise) {
+      vocabPromise = fetch('vocab.json')
+        .then(function (r) { return r.json(); })
+        .then(function (data) { vocabData = data; return data; })
+        .catch(function (e) { vocabPromise = null; throw e; });
+    }
+    return vocabPromise;
+  }
+
   function loadVocab() {
     if (vocabData) { renderVocab(); return; }
-    fetch('vocab.json')
-      .then(function (r) { return r.json(); })
-      .then(function (data) { vocabData = data; renderVocab(); })
+    ensureVocab()
+      .then(function () { renderVocab(); })
       .catch(function () {
         document.getElementById('vocab-list').innerHTML = '<p class="empty">词汇加载失败，请刷新页面重试。</p>';
       });
@@ -546,6 +571,7 @@
       }
       listEl.appendChild(row);
     });
+    renderReviewButtons();
   }
 
   function exportWordbook() {
@@ -691,6 +717,410 @@
     box.appendChild(dots);
   }
 
+  /* ---------- 夜间模式 ---------- */
+
+  function currentTheme() {
+    return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+  }
+  function applyTheme(t, save) {
+    document.documentElement.setAttribute('data-theme', t);
+    var btn = document.getElementById('theme-toggle');
+    if (btn) {
+      btn.textContent = t === 'dark' ? '☀️' : '🌙';
+      btn.title = t === 'dark' ? '切换到浅色模式' : '切换到夜间模式';
+      btn.setAttribute('aria-label', btn.title);
+    }
+    if (save) {
+      try { localStorage.setItem(LS_THEME, t); } catch (e) {}
+    }
+  }
+  function initTheme() {
+    /* index.html 头部脚本已按用户选择/系统偏好预置 data-theme，这里只同步按钮图标 */
+    applyTheme(currentTheme(), false);
+    if (typeof window.matchMedia === 'function') {
+      var mq = window.matchMedia('(prefers-color-scheme: dark)');
+      var onChange = function (e) {
+        var saved = null;
+        try { saved = localStorage.getItem(LS_THEME); } catch (err) {}
+        if (saved !== 'dark' && saved !== 'light') applyTheme(e.matches ? 'dark' : 'light', false);
+      };
+      if (typeof mq.addEventListener === 'function') mq.addEventListener('change', onChange);
+      else if (typeof mq.addListener === 'function') mq.addListener(onChange);
+    }
+  }
+
+  /* ---------- 单词卡片复习（间隔重复） ---------- */
+
+  var SRS_INTERVALS = [1, 2, 4, 7, 15, 30]; /* 认识升一级后的间隔天数 */
+  var SRS_MAX_LEVEL = SRS_INTERVALS.length;
+  var REVIEW_ROUND_MAX = 20;
+  var review = null; /* {source, queue, idx, flipped, answered, known, unknown, seen:{}, requeues:{}} */
+
+  function addDaysStr(base, days) {
+    var d = new Date(base.getFullYear(), base.getMonth(), base.getDate() + days);
+    return dateStr(d);
+  }
+  function srsKey(word) { return String(word || '').toLowerCase(); }
+  function srsRecord(word) { return srsData[srsKey(word)] || null; }
+  function isDueToday(word) {
+    var r = srsRecord(word);
+    return !!r && r.due <= dateStr(new Date());
+  }
+  function dueCountIn(entries) {
+    var n = 0;
+    entries.forEach(function (e) { if (isDueToday(e.word)) n++; });
+    return n;
+  }
+
+  function shuffle(arr) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  /* 一轮队列 = 到期词 + 未学新词，总数上限 REVIEW_ROUND_MAX */
+  function buildReviewQueue(entries) {
+    var today = dateStr(new Date());
+    var due = [], fresh = [];
+    entries.forEach(function (e) {
+      var r = srsRecord(e.word);
+      if (!r) fresh.push(e);
+      else if (r.due <= today) due.push(e);
+    });
+    var queue = shuffle(due).slice(0, REVIEW_ROUND_MAX);
+    if (queue.length < REVIEW_ROUND_MAX) {
+      queue = queue.concat(shuffle(fresh).slice(0, REVIEW_ROUND_MAX - queue.length));
+    }
+    return queue;
+  }
+
+  function nextDueDate(entries) {
+    var today = dateStr(new Date()), best = null;
+    entries.forEach(function (e) {
+      var r = srsRecord(e.word);
+      if (r && r.due > today && (!best || r.due < best)) best = r.due;
+    });
+    return best;
+  }
+
+  function vocabToEntry(v) {
+    return {
+      word: v.word, ipa: v.ipa || '', meaning: v.main || '', synonym: v.syn || '',
+      tag: v.tag || '',
+      sourceDate: v.from && v.from[0] ? v.from[0].date : '',
+      sourceTitle: v.from && v.from[0] ? v.from[0].title : ''
+    };
+  }
+
+  function renderReviewButtons() {
+    var btn = document.getElementById('review-start');
+    if (!btn) return;
+    if (!wordbook.length) {
+      btn.textContent = '开始复习（先收藏生词）';
+    } else {
+      var due = dueCountIn(wordbook);
+      btn.textContent = '开始复习' + (due ? '（今日到期 ' + due + ' 词）' : '（生词本 ' + wordbook.length + ' 词）');
+    }
+  }
+
+  function startReview(source) {
+    if (source === 'all') {
+      showView('review');
+      var box = document.getElementById('review-box');
+      box.innerHTML = '';
+      box.appendChild(el('p', 'empty', '词汇加载中…'));
+      ensureVocab().then(function (data) {
+        beginReview('all', data.map(vocabToEntry));
+      }).catch(function () {
+        box.innerHTML = '';
+        box.appendChild(el('p', 'empty', '词汇加载失败，请刷新页面重试。'));
+      });
+      return;
+    }
+    showView('review');
+    beginReview('wordbook', wordbook.slice());
+  }
+
+  function beginReview(source, entries) {
+    var box = document.getElementById('review-box');
+    box.innerHTML = '';
+    if (!entries.length) {
+      var emptyBox = el('div', 'review-summary');
+      emptyBox.appendChild(el('h3', null, '生词本还是空的'));
+      emptyBox.appendChild(el('p', null, '先去阅读器的词汇表或词汇汇总里，点 ☆ 收藏几个生词，再回来复习。也可以直接用全部词汇复习。'));
+      var btns = el('div', 'review-btns');
+      var allBtn = el('button', 'review-answer review-known', '用全部词汇复习');
+      allBtn.type = 'button';
+      allBtn.addEventListener('click', function () { startReview('all'); });
+      var backBtn = el('button', 'review-answer review-unknown', '回生词本');
+      backBtn.type = 'button';
+      backBtn.addEventListener('click', function () { showView('wordbook'); renderWordbook(); });
+      btns.appendChild(allBtn);
+      btns.appendChild(backBtn);
+      emptyBox.appendChild(btns);
+      box.appendChild(emptyBox);
+      review = null;
+      return;
+    }
+    var queue = buildReviewQueue(entries);
+    if (!queue.length) {
+      var doneBox = el('div', 'review-summary');
+      doneBox.appendChild(el('h3', null, '🎉 今天的复习都完成啦'));
+      var nd = nextDueDate(entries);
+      doneBox.appendChild(el('p', null, nd
+        ? ('这批词下次到期是 ' + nd + '，到时再来复习效果最好。')
+        : '这批词都已经掌握了。'));
+      var btns2 = el('div', 'review-btns');
+      if (source === 'wordbook') {
+        var allBtn2 = el('button', 'review-answer review-known', '用全部词汇复习');
+        allBtn2.type = 'button';
+        allBtn2.addEventListener('click', function () { startReview('all'); });
+        btns2.appendChild(allBtn2);
+      }
+      var backBtn2 = el('button', 'review-answer review-unknown', '回生词本');
+      backBtn2.type = 'button';
+      backBtn2.addEventListener('click', function () { showView('wordbook'); renderWordbook(); });
+      btns2.appendChild(backBtn2);
+      doneBox.appendChild(btns2);
+      box.appendChild(doneBox);
+      review = null;
+      return;
+    }
+    review = {
+      source: source, entries: entries, queue: queue, idx: 0, flipped: false,
+      answered: 0, known: 0, unknown: 0, seen: {}, requeues: {}
+    };
+    renderReviewCard();
+  }
+
+  function renderReviewCard() {
+    var box = document.getElementById('review-box');
+    if (!box || !review) return;
+    box.innerHTML = '';
+    var entry = review.queue[review.idx];
+    var remain = review.queue.length - review.idx;
+    box.appendChild(el('div', 'review-progress',
+      '本轮已答 ' + review.answered + ' · 还剩 ' + remain + ' 张' +
+      (review.source === 'all' ? ' · 全部词汇' : ' · 生词本')));
+    var card = el('div', 'review-card');
+    card.setAttribute('role', 'button');
+    card.setAttribute('aria-label', review.flipped ? '单词卡背面' : '点击翻面看释义');
+    var wordLine = el('div', 'review-word', entry.word);
+    card.appendChild(wordLine);
+    var sub = el('div', 'review-ipa');
+    if (entry.ipa) sub.appendChild(document.createTextNode('/' + entry.ipa + '/ '));
+    if (entry.tag) sub.appendChild(el('span', 'vocab-tag ' + tagClass(entry.tag), entry.tag));
+    appendSpeakBtn(sub, entry.word);
+    card.appendChild(sub);
+    if (!review.flipped) {
+      card.appendChild(el('div', 'review-flip-hint', '想一想意思，点击卡片翻面'));
+    } else {
+      card.appendChild(el('div', 'review-meaning', entry.meaning || ''));
+      if (entry.synonym) card.appendChild(el('div', 'review-syn', '同义：' + entry.synonym));
+      if (entry.sourceDate) {
+        card.appendChild(el('div', 'review-src',
+          '出自 ' + entry.sourceDate + '《' + (entry.sourceTitle || '') + '》'));
+      }
+    }
+    card.addEventListener('click', function () {
+      if (!review.flipped) { review.flipped = true; renderReviewCard(); }
+    });
+    box.appendChild(card);
+    if (!review.flipped) {
+      var flipBtn = el('button', 'review-flip-btn', '显示释义');
+      flipBtn.type = 'button';
+      flipBtn.addEventListener('click', function () {
+        review.flipped = true;
+        renderReviewCard();
+      });
+      box.appendChild(flipBtn);
+    } else {
+      var btns = el('div', 'review-btns');
+      var noBtn = el('button', 'review-answer review-unknown', '不认识');
+      noBtn.type = 'button';
+      noBtn.addEventListener('click', function () { answerReview(false); });
+      var yesBtn = el('button', 'review-answer review-known', '认识');
+      yesBtn.type = 'button';
+      yesBtn.addEventListener('click', function () { answerReview(true); });
+      btns.appendChild(noBtn);
+      btns.appendChild(yesBtn);
+      box.appendChild(btns);
+    }
+  }
+
+  function answerReview(known) {
+    if (!review || !review.flipped) return;
+    var entry = review.queue[review.idx];
+    var key = srsKey(entry.word);
+    var rec = srsData[key] || { level: 0, due: dateStr(new Date()) };
+    if (known) {
+      rec.level = Math.min((rec.level || 0) + 1, SRS_MAX_LEVEL);
+      rec.due = addDaysStr(new Date(), SRS_INTERVALS[rec.level - 1]);
+      review.known++;
+    } else {
+      rec.level = 0;
+      rec.due = dateStr(new Date());
+      review.unknown++;
+      /* 不认识当天再现：排到本轮队尾，每词每轮最多重现 3 次防死循环 */
+      review.requeues[key] = (review.requeues[key] || 0) + 1;
+      if (review.requeues[key] <= 3) review.queue.push(entry);
+    }
+    srsData[key] = rec;
+    lsSave(LS_SRS, srsData);
+    review.seen[key] = true;
+    review.answered++;
+    review.idx++;
+    review.flipped = false;
+    if (review.idx >= review.queue.length) renderReviewSummary();
+    else renderReviewCard();
+  }
+
+  function renderReviewSummary() {
+    var box = document.getElementById('review-box');
+    if (!box || !review) return;
+    var source = review.source, entries = review.entries;
+    var unique = Object.keys(review.seen).length;
+    box.innerHTML = '';
+    var sum = el('div', 'review-summary');
+    sum.appendChild(el('h3', null, '本轮复习完成 🎉'));
+    sum.appendChild(el('p', null,
+      '复习了 ' + unique + ' 个词（共答 ' + review.answered + ' 次，含不认识的重现）'));
+    sum.appendChild(el('p', null,
+      '认识 ' + review.known + ' 次 · 不认识 ' + review.unknown + ' 次'));
+    sum.appendChild(el('p', null, '认识的词已按 1/2/4/7/15/30 天间隔排好下次复习，不认识的明天还会出现。'));
+    var btns = el('div', 'review-btns');
+    var again = el('button', 'review-answer review-known', '再来一轮');
+    again.type = 'button';
+    again.addEventListener('click', function () { beginReview(source, entries); });
+    var back = el('button', 'review-answer review-unknown', '回生词本');
+    back.type = 'button';
+    back.addEventListener('click', function () {
+      review = null;
+      showView('wordbook');
+      renderWordbook();
+    });
+    btns.appendChild(again);
+    btns.appendChild(back);
+    sum.appendChild(btns);
+    box.appendChild(sum);
+    review = null;
+    renderReviewButtons();
+  }
+
+  /* ---------- 全文搜索 ---------- */
+
+  var fullIndex = null;      /* [{date, idx, title, topic, en, trans}] */
+  var fullIndexPromise = null;
+  var ftToken = 0;
+  var ftTimer = null;
+
+  function loadFullIndex() {
+    if (fullIndex) return Promise.resolve(fullIndex);
+    if (!fullIndexPromise) {
+      fullIndexPromise = Promise.all(state.data.map(function (ed) {
+        return loadContent(ed.date).then(function (data) {
+          return data.articles.map(function (a, idx) {
+            return {
+              date: ed.date, idx: idx, title: a.title, topic: a.topic,
+              en: (a.en || []).join('\n'),
+              trans: (a.trans || []).join('\n')
+            };
+          });
+        }).catch(function () { return []; });
+      })).then(function (parts) {
+        fullIndex = [];
+        parts.forEach(function (p) { fullIndex = fullIndex.concat(p); });
+        return fullIndex;
+      }).catch(function (e) { fullIndexPromise = null; throw e; });
+    }
+    return fullIndexPromise;
+  }
+
+  function snippetNode(text, q) {
+    var lower = text.toLowerCase();
+    var at = lower.indexOf(q);
+    if (at === -1) return null;
+    var start = Math.max(0, at - 40);
+    var end = Math.min(text.length, at + q.length + 40);
+    var span = el('span');
+    if (start > 0) span.appendChild(document.createTextNode('…'));
+    span.appendChild(document.createTextNode(text.slice(start, at)));
+    span.appendChild(el('mark', null, text.slice(at, at + q.length)));
+    span.appendChild(document.createTextNode(text.slice(at + q.length, end)));
+    if (end < text.length) span.appendChild(document.createTextNode('…'));
+    return span;
+  }
+
+  function runFulltextSearch(rawQuery) {
+    var box = document.getElementById('fulltext-results');
+    if (!box) return;
+    var q = String(rawQuery || '').trim().toLowerCase();
+    var token = ++ftToken;
+    if (!q) { box.hidden = true; box.innerHTML = ''; return; }
+    box.hidden = false;
+    box.innerHTML = '';
+    var wrap = el('div', 'ft-box');
+    wrap.appendChild(el('p', 'ft-title', '全文匹配'));
+    wrap.appendChild(el('div', 'ft-status',
+      fullIndex ? '搜索中…' : '首次全文搜索，正在加载全部文章…'));
+    box.appendChild(wrap);
+    loadFullIndex().then(function (index) {
+      if (token !== ftToken) return; /* 已有更新的搜索，丢弃旧结果 */
+      var preferTrans = /[\u4e00-\u9fff]/.test(q);
+      var hits = [];
+      index.forEach(function (a) {
+        var inEn = a.en.toLowerCase().indexOf(q) !== -1;
+        var inTrans = a.trans.toLowerCase().indexOf(q) !== -1;
+        if (!inEn && !inTrans) return;
+        var useTrans = preferTrans ? inTrans : !inEn;
+        hits.push({ a: a, inEn: inEn, inTrans: inTrans, useTrans: useTrans });
+      });
+      box.innerHTML = '';
+      var wrap2 = el('div', 'ft-box');
+      wrap2.appendChild(el('p', 'ft-title', '全文匹配 ' + hits.length + ' 篇'));
+      if (!hits.length) {
+        wrap2.appendChild(el('div', 'ft-status',
+          '全文里没有找到「' + rawQuery.trim() + '」，换个关键词试试～'));
+      }
+      hits.slice(0, 30).forEach(function (h) {
+        var item = el('button', 'ft-item');
+        item.type = 'button';
+        var top = el('div', 'ft-item-top');
+        top.appendChild(el('span', 'ft-date', h.a.date));
+        top.appendChild(el('span', 'tag', h.a.topic));
+        top.appendChild(el('span', 'ft-art-title', h.a.title));
+        top.appendChild(el('span', 'ft-where',
+          h.inEn && h.inTrans ? '原文+译文' : (h.useTrans ? '译文' : '原文')));
+        item.appendChild(top);
+        var snip = el('div', 'ft-snippet');
+        var node = snippetNode(h.useTrans ? h.a.trans : h.a.en, q);
+        if (node) snip.appendChild(node);
+        item.appendChild(snip);
+        item.addEventListener('click', function () { openReader(h.a.date, h.a.idx); });
+        wrap2.appendChild(item);
+      });
+      if (hits.length > 30) {
+        wrap2.appendChild(el('div', 'ft-status', '只显示前 30 篇，关键词再具体一点能缩小范围。'));
+      }
+      box.appendChild(wrap2);
+    }).catch(function () {
+      if (token !== ftToken) return;
+      box.innerHTML = '';
+      var wrap3 = el('div', 'ft-box');
+      wrap3.appendChild(el('p', 'ft-title', '全文匹配'));
+      wrap3.appendChild(el('div', 'ft-status', '全文加载失败，请刷新页面重试。'));
+      box.appendChild(wrap3);
+    });
+  }
+
+  function scheduleFulltextSearch(q) {
+    if (ftTimer) clearTimeout(ftTimer);
+    ftTimer = setTimeout(function () { runFulltextSearch(q); }, 300);
+  }
+
   /* ---------- wiring ---------- */
 
   document.getElementById('tab-archive').addEventListener('click', function () { showView('archive'); });
@@ -716,6 +1146,32 @@
   document.getElementById('search').addEventListener('input', function (e) {
     state.query = e.target.value;
     render();
+    scheduleFulltextSearch(state.query);
+  });
+  var themeBtn = document.getElementById('theme-toggle');
+  if (themeBtn) {
+    themeBtn.addEventListener('click', function () {
+      applyTheme(currentTheme() === 'dark' ? 'light' : 'dark', true);
+    });
+  }
+  initTheme();
+  document.getElementById('review-start').addEventListener('click', function () { startReview('wordbook'); });
+  document.getElementById('review-start-all').addEventListener('click', function () { startReview('all'); });
+  document.getElementById('review-back').addEventListener('click', function () {
+    review = null;
+    showView('wordbook');
+    renderWordbook();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (!review || !viewReview || viewReview.hidden) return;
+    if (e.key === ' ' || e.key === 'Spacebar') {
+      e.preventDefault();
+      if (!review.flipped) { review.flipped = true; renderReviewCard(); }
+    } else if (e.key === 'ArrowRight') {
+      if (review.flipped) answerReview(true);
+    } else if (e.key === 'ArrowLeft') {
+      if (review.flipped) answerReview(false);
+    }
   });
   document.getElementById('vocab-search').addEventListener('input', function (e) {
     vocabQuery = e.target.value;
