@@ -1,4 +1,4 @@
-/* 六级阅读精练 — 档案馆 + 内置阅读器 + 词汇汇总 */
+/* 六级阅读精练 — 档案馆 + 内置阅读器 + 词汇汇总 + 生词本/打卡 */
 (function () {
   var WEEKDAYS = ['星期日','星期一','星期二','星期三','星期四','星期五','星期六'];
   var state = { data: [], query: '', topic: '全部' };
@@ -8,11 +8,34 @@
   var vocabShown = 100;
   var reader = { date: null, idx: 0, tab: 'en', fontScale: 1 };
 
+  /* 学习数据（localStorage） */
+  var LS_WORDBOOK = 'cet6-wordbook-v1';
+  var LS_READ = 'cet6-read-v1';
+  var LS_CHECKIN = 'cet6-checkin-v1';
+
+  function lsLoad(key) {
+    try {
+      var raw = localStorage.getItem(key);
+      if (!raw) return [];
+      var v = JSON.parse(raw);
+      return Array.isArray(v) ? v : [];
+    } catch (e) { return []; }
+  }
+  function lsSave(key, v) {
+    try { localStorage.setItem(key, JSON.stringify(v)); } catch (e) {}
+  }
+
+  var wordbook = lsLoad(LS_WORDBOOK);
+  var readSet = lsLoad(LS_READ);
+  var checkinDays = lsLoad(LS_CHECKIN);
+  var wordbookQuery = '';
+
   var editionsEl = document.getElementById('editions');
   var emptyEl = document.getElementById('empty');
   var hintEl = document.getElementById('hint');
   var viewArchive = document.getElementById('view-archive');
   var viewVocab = document.getElementById('view-vocab');
+  var viewWordbook = document.getElementById('view-wordbook');
   var viewReader = document.getElementById('view-reader');
 
   function fmtDate(iso) {
@@ -31,9 +54,11 @@
   function showView(which) {
     viewArchive.hidden = which !== 'archive';
     viewVocab.hidden = which !== 'vocab';
+    viewWordbook.hidden = which !== 'wordbook';
     viewReader.hidden = which !== 'reader';
     document.getElementById('tab-archive').classList.toggle('active', which === 'archive');
     document.getElementById('tab-vocab').classList.toggle('active', which === 'vocab');
+    document.getElementById('tab-wordbook').classList.toggle('active', which === 'wordbook');
     window.scrollTo(0, 0);
   }
 
@@ -62,8 +87,13 @@
       if (ed.trial) head.appendChild(el('span', 'badge', '试刊'));
       card.appendChild(head);
 
-      card.appendChild(el('p', 'card-meta',
-        ed.n + ' 篇 · ' + ed.total_vocab + ' 个词汇 · ' + ed.pages + ' 页'));
+      var readN = readCountFor(ed.date);
+      var meta = el('p', 'card-meta');
+      meta.appendChild(document.createTextNode(
+        ed.n + ' 篇 · ' + ed.total_vocab + ' 个词汇 · ' + ed.pages + ' 页 · '));
+      meta.appendChild(el('span', 'read-progress' + (readN >= ed.n ? ' full' : ''),
+        '已读 ' + readN + '/' + ed.n));
+      card.appendChild(meta);
       if (ed.trial) {
         card.appendChild(el('p', 'card-note', '试刊：附词汇表，无全文译文'));
       }
@@ -78,6 +108,7 @@
         var top = el('div', 'art-top');
         top.appendChild(el('span', 'tag', a.topic));
         if (a.wc >= 1000) top.appendChild(el('span', 'tag-long', '长文'));
+        if (isRead(ed.date, idx)) top.appendChild(el('span', 'tag-read', '✓ 已读'));
         top.appendChild(el('span', 'art-title', a.title));
         btn.appendChild(top);
         btn.appendChild(el('div', 'art-src', a.source + ' · ' + a.sdate + ' · 约 ' + a.wc + ' 词 · ' + a.vocab + ' 生词'));
@@ -152,9 +183,13 @@
       return;
     }
     var found = vocabData.filter(vocabMatches);
+    var totalArts = 0;
+    state.data.forEach(function (ed) { totalArts += ed.n; });
     hint.textContent = vocabQuery.trim()
       ? ('找到 ' + found.length + ' 个词')
-      : ('共 ' + vocabData.length + ' 个不重复单词，来自 14 期 82 篇文章 · 点出处理解出处');
+      : ('共 ' + vocabData.length + ' 个不重复单词' +
+        (state.data.length ? ('，来自 ' + state.data.length + ' 期 ' + totalArts + ' 篇文章') : '') +
+        ' · 点 ☆ 收藏到生词本，点出处看原文');
     empty.hidden = found.length > 0;
     listEl.innerHTML = '';
     found.slice(0, vocabShown).forEach(function (v) {
@@ -163,6 +198,10 @@
       top.appendChild(el('span', 'vocab-word', v.word));
       if (v.ipa) top.appendChild(el('span', 'vocab-ipa', '/' + v.ipa + '/'));
       if (v.tag) top.appendChild(el('span', 'vocab-tag ' + tagClass(v.tag), v.tag));
+      top.appendChild(favBtn({
+        word: v.word, ipa: v.ipa || '', meaning: v.main || '', synonym: v.syn || '',
+        tag: v.tag || '', sourceDate: v.from[0].date, sourceTitle: v.from[0].title
+      }));
       row.appendChild(top);
       row.appendChild(el('div', 'vocab-main', v.main));
       if (v.syn) row.appendChild(el('div', 'vocab-syn', '同义：' + v.syn));
@@ -237,6 +276,7 @@
     var h = el('h2', 'reader-title', m.title);
     headEl.appendChild(h);
     headEl.appendChild(el('div', 'reader-src', m.topic + ' · 来源 ' + m.source + ' · ' + m.sdate + ' · 约 ' + m.wc + ' 词'));
+    renderCheckin();
     bodyEl.innerHTML = '<p class="empty">加载中…</p>';
     tabsEl.innerHTML = '';
     navEl.innerHTML = '';
@@ -269,6 +309,12 @@
           tr.appendChild(td1);
           tr.appendChild(el('td', null, v.main));
           tr.appendChild(el('td', null, v.syn || '—'));
+          var tdFav = el('td', 'fav-cell');
+          tdFav.appendChild(favBtn({
+            word: v.word, ipa: v.ipa || '', meaning: v.main || '', synonym: v.syn || '',
+            tag: v.tag || '', sourceDate: reader.date, sourceTitle: m.title
+          }));
+          tr.appendChild(tdFav);
           table.appendChild(tr);
         });
         bodyEl.appendChild(table);
@@ -308,10 +354,268 @@
     });
   }
 
+  /* ---------- 生词本 ---------- */
+
+  function favIndex(word) {
+    var w = String(word || '').toLowerCase();
+    for (var i = 0; i < wordbook.length; i++) {
+      if (String(wordbook[i].word || '').toLowerCase() === w) return i;
+    }
+    return -1;
+  }
+  function isFav(word) { return favIndex(word) !== -1; }
+
+  function toggleFav(entry) {
+    var i = favIndex(entry.word);
+    if (i !== -1) {
+      wordbook.splice(i, 1);
+    } else {
+      entry.addedAt = new Date().toISOString();
+      wordbook.push(entry);
+    }
+    lsSave(LS_WORDBOOK, wordbook);
+    syncFavButtons(entry.word);
+    renderWordbook();
+    renderStudyStrip();
+    updateWordbookTab();
+  }
+
+  function favBtn(entry) {
+    var saved = isFav(entry.word);
+    var b = el('button', 'fav-btn' + (saved ? ' saved' : ''), saved ? '★' : '☆');
+    b.type = 'button';
+    b.title = saved ? '取消收藏' : '收藏到生词本';
+    b.setAttribute('aria-label', b.title + ' ' + entry.word);
+    b.setAttribute('data-fav-word', String(entry.word).toLowerCase());
+    b.addEventListener('click', function (e) {
+      e.stopPropagation();
+      toggleFav(entry);
+    });
+    return b;
+  }
+
+  function syncFavButtons(word) {
+    var w = String(word || '').toLowerCase();
+    var saved = isFav(word);
+    var btns = document.querySelectorAll('[data-fav-word]');
+    for (var i = 0; i < btns.length; i++) {
+      if (btns[i].getAttribute('data-fav-word') !== w) continue;
+      btns[i].classList.toggle('saved', saved);
+      btns[i].textContent = saved ? '★' : '☆';
+      btns[i].title = saved ? '取消收藏' : '收藏到生词本';
+    }
+  }
+
+  function updateWordbookTab() {
+    var t = document.getElementById('tab-wordbook');
+    if (t) t.textContent = '生词本' + (wordbook.length ? ' (' + wordbook.length + ')' : '');
+  }
+
+  function renderWordbook() {
+    var listEl = document.getElementById('wordbook-list');
+    if (!listEl) return;
+    renderWordbookSummary();
+    var hint = document.getElementById('wordbook-hint');
+    var empty = document.getElementById('wordbook-empty');
+    var q = wordbookQuery.trim().toLowerCase();
+    var items = wordbook.slice().reverse().filter(function (e) {
+      if (!q) return true;
+      return e.word.toLowerCase().indexOf(q) !== -1 ||
+        (e.meaning || '').toLowerCase().indexOf(q) !== -1 ||
+        (e.synonym || '').toLowerCase().indexOf(q) !== -1;
+    });
+    hint.textContent = wordbook.length
+      ? ('共收藏 ' + wordbook.length + ' 个生词' + (q ? '，匹配 ' + items.length + ' 个' : ''))
+      : '';
+    empty.hidden = wordbook.length > 0;
+    listEl.innerHTML = '';
+    if (wordbook.length && !items.length) {
+      listEl.appendChild(el('p', 'empty', '生词本里没有匹配的词，换个关键词试试～'));
+    }
+    items.forEach(function (e) {
+      var row = el('div', 'vocab-row');
+      var top = el('div', 'vocab-top');
+      top.appendChild(el('span', 'vocab-word', e.word));
+      if (e.ipa) top.appendChild(el('span', 'vocab-ipa', '/' + e.ipa + '/'));
+      if (e.tag) top.appendChild(el('span', 'vocab-tag ' + tagClass(e.tag), e.tag));
+      var rm = el('button', 'wb-remove', '移除');
+      rm.type = 'button';
+      rm.addEventListener('click', function () { toggleFav(e); });
+      top.appendChild(rm);
+      row.appendChild(top);
+      row.appendChild(el('div', 'vocab-main', e.meaning || ''));
+      if (e.synonym) row.appendChild(el('div', 'vocab-syn', '同义：' + e.synonym));
+      if (e.sourceDate) {
+        var src = el('div', 'vocab-src');
+        var link = el('button', 'vocab-link', '出自 ' + e.sourceDate + '《' + (e.sourceTitle || '') + '》');
+        link.type = 'button';
+        link.addEventListener('click', function () {
+          openReader(e.sourceDate, indexOfArticle(e.sourceDate, e.sourceTitle));
+        });
+        src.appendChild(link);
+        row.appendChild(src);
+      }
+      listEl.appendChild(row);
+    });
+  }
+
+  function exportWordbook() {
+    if (!wordbook.length) return;
+    var lines = wordbook.map(function (e) {
+      var parts = [e.word];
+      if (e.ipa) parts.push('/' + e.ipa + '/');
+      if (e.meaning) parts.push(e.meaning);
+      if (e.synonym) parts.push(e.synonym);
+      return parts.join(' ');
+    });
+    var blob = new Blob(['\ufeff' + lines.join('\n')], { type: 'text/plain;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = '生词本.txt';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  }
+
+  function clearWordbook() {
+    if (!wordbook.length) return;
+    if (!window.confirm('确定要清空生词本吗？共 ' + wordbook.length + ' 个生词，清空后不能恢复。')) return;
+    wordbook = [];
+    lsSave(LS_WORDBOOK, wordbook);
+    var btns = document.querySelectorAll('[data-fav-word]');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].classList.remove('saved');
+      btns[i].textContent = '☆';
+      btns[i].title = '收藏到生词本';
+    }
+    renderWordbook();
+    renderStudyStrip();
+    updateWordbookTab();
+  }
+
+  /* ---------- 打卡 ---------- */
+
+  function readKey(date, idx) { return date + '#' + idx; }
+  function isRead(date, idx) { return readSet.indexOf(readKey(date, idx)) !== -1; }
+  function readCountFor(date) {
+    var n = 0, prefix = date + '#';
+    readSet.forEach(function (k) { if (k.indexOf(prefix) === 0) n++; });
+    return n;
+  }
+
+  function toggleRead(date, idx) {
+    var k = readKey(date, idx);
+    var i = readSet.indexOf(k);
+    if (i !== -1) readSet.splice(i, 1); else readSet.push(k);
+    lsSave(LS_READ, readSet);
+    // 打卡日同步：该期有任意已读则记该日，取消到无已读则移除
+    var ci = checkinDays.indexOf(date);
+    if (readCountFor(date) > 0) {
+      if (ci === -1) checkinDays.push(date);
+    } else if (ci !== -1) {
+      checkinDays.splice(ci, 1);
+    }
+    checkinDays.sort();
+    lsSave(LS_CHECKIN, checkinDays);
+    render();
+    renderStudyStrip();
+    renderWordbookSummary();
+  }
+
+  function dateStr(d) {
+    var m = d.getMonth() + 1, day = d.getDate();
+    return d.getFullYear() + '-' + (m < 10 ? '0' : '') + m + '-' + (day < 10 ? '0' : '') + day;
+  }
+
+  function streakDays() {
+    var set = {};
+    checkinDays.forEach(function (d) { set[d] = true; });
+    var cur = new Date();
+    if (!set[dateStr(cur)]) cur.setDate(cur.getDate() - 1);
+    var n = 0;
+    while (set[dateStr(cur)]) { n++; cur.setDate(cur.getDate() - 1); }
+    return n;
+  }
+
+  function renderCheckin() {
+    var box = document.getElementById('reader-checkin');
+    if (!box) return;
+    box.innerHTML = '';
+    var done = isRead(reader.date, reader.idx);
+    var b = el('button', 'checkin-btn' + (done ? ' done' : ''),
+      done ? '✓ 已打卡（点击取消）' : '读完打卡');
+    b.type = 'button';
+    b.addEventListener('click', function () {
+      toggleRead(reader.date, reader.idx);
+      renderCheckin();
+    });
+    box.appendChild(b);
+  }
+
+  function studyItem(label, num, unit) {
+    var s = el('span', 'study-item');
+    s.appendChild(document.createTextNode(label + ' '));
+    s.appendChild(el('strong', null, String(num)));
+    s.appendChild(document.createTextNode(' ' + unit));
+    return s;
+  }
+
+  function renderStudyStrip() {
+    var strip = document.getElementById('study-strip');
+    if (!strip) return;
+    strip.innerHTML = '';
+    strip.appendChild(studyItem('连续打卡', streakDays(), '天'));
+    strip.appendChild(studyItem('累计已读', readSet.length, '篇'));
+    strip.appendChild(studyItem('生词本', wordbook.length, '词'));
+  }
+
+  function renderWordbookSummary() {
+    var box = document.getElementById('wordbook-summary');
+    if (!box) return;
+    box.innerHTML = '';
+    var stats = el('div', 'wb-stats');
+    [['连续打卡', streakDays() + ' 天'],
+     ['累计打卡', checkinDays.length + ' 天'],
+     ['累计已读', readSet.length + ' 篇']].forEach(function (s) {
+      var d = el('div', 'wb-stat');
+      d.appendChild(el('span', 'wb-stat-num', s[1]));
+      d.appendChild(el('span', 'wb-stat-label', s[0]));
+      stats.appendChild(d);
+    });
+    box.appendChild(stats);
+    box.appendChild(el('div', 'wb-dots-title', '最近 30 天打卡'));
+    var set = {};
+    checkinDays.forEach(function (d) { set[d] = true; });
+    var dots = el('div', 'wb-dots');
+    var today = new Date();
+    for (var i = 29; i >= 0; i--) {
+      var d = new Date(today.getFullYear(), today.getMonth(), today.getDate() - i);
+      var ds = dateStr(d);
+      var cell = el('div', 'wb-dot-cell' + (i === 0 ? ' today' : ''));
+      cell.title = ds + (set[ds] ? ' 已打卡' : ' 未打卡');
+      cell.appendChild(el('span', 'wb-dot' + (set[ds] ? ' on' : '')));
+      cell.appendChild(el('span', 'wb-dot-label', (d.getMonth() + 1) + '/' + d.getDate()));
+      dots.appendChild(cell);
+    }
+    box.appendChild(dots);
+  }
+
   /* ---------- wiring ---------- */
 
   document.getElementById('tab-archive').addEventListener('click', function () { showView('archive'); });
   document.getElementById('tab-vocab').addEventListener('click', function () { showView('vocab'); loadVocab(); });
+  document.getElementById('tab-wordbook').addEventListener('click', function () { showView('wordbook'); renderWordbook(); });
+  document.getElementById('wordbook-search').addEventListener('input', function (e) {
+    wordbookQuery = e.target.value;
+    renderWordbook();
+  });
+  document.getElementById('wordbook-export').addEventListener('click', exportWordbook);
+  document.getElementById('wordbook-clear').addEventListener('click', clearWordbook);
+  renderStudyStrip();
+  updateWordbookTab();
+  renderWordbook();
   document.getElementById('reader-back').addEventListener('click', function () { showView('archive'); });
   document.getElementById('search').addEventListener('input', function (e) {
     state.query = e.target.value;

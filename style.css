@@ -279,7 +279,7 @@ footer .credit { font-weight: 700; color: #6b6390; letter-spacing: 1px; }
 .tag-cg { background: #fce7f3; color: #be185d; border: 1px solid #f9a8d4; }
 
 /* vocab index */
-#vocab-search {
+#vocab-search, #wordbook-search {
   width: 100%;
   padding: 13px 18px;
   font-size: 16px;
@@ -290,7 +290,7 @@ footer .credit { font-weight: 700; color: #6b6390; letter-spacing: 1px; }
   border-radius: 999px;
   outline: none;
 }
-#vocab-search:focus { border-color: var(--accent); box-shadow: 0 0 0 4px rgba(139,124,246,.18); }
+#vocab-search:focus, #wordbook-search:focus { border-color: var(--accent); box-shadow: 0 0 0 4px rgba(139,124,246,.18); }
 .vocab-row {
   background: #fff;
   border: 1px solid var(--line);
@@ -332,4 +332,74 @@ footer .credit { font-weight: 700; color: #6b6390; letter-spacing: 1px; }
   #reader-body { padding: 16px 18px; }
   .reader-title { font-size: 20px; }
   .vocab-table td:first-child { white-space: normal; }
+}
+
+/* 学习功能：生词本 + 打卡 */
+.study-strip {
+  display: flex; flex-wrap: wrap; gap: 8px 22px;
+  background: #fff; border: 1px solid var(--line); border-radius: 16px;
+  margin-top: 18px; padding: 13px 18px;
+  box-shadow: 0 6px 16px rgba(139,124,246,.08);
+  font-size: 14px; color: #6b6390;
+}
+.study-item strong { color: var(--accent); font-size: 16px; }
+.read-progress.full { color: #059669; font-weight: 700; }
+.tag-read {
+  font-size: 12px; font-weight: 700; padding: 2px 9px; border-radius: 999px;
+  background: #d1fae5; color: #059669; border: 1px solid #6ee7b7;
+  flex-shrink: 0;
+}
+.fav-btn {
+  background: none; border: none; cursor: pointer;
+  font-size: 19px; line-height: 1; padding: 2px 4px;
+  color: #c9c3e8; font-family: inherit;
+}
+.fav-btn:hover { color: #f59e0b; transform: scale(1.15); }
+.fav-btn.saved { color: #f59e0b; }
+.vocab-top .fav-btn { margin-left: auto; }
+.vocab-table td.fav-cell { width: 1%; white-space: nowrap; text-align: center; padding-left: 2px; padding-right: 2px; }
+#reader-checkin { margin-top: 14px; }
+.checkin-btn {
+  padding: 9px 20px; font-size: 14.5px; font-weight: 700; font-family: inherit;
+  color: #fff; background: linear-gradient(135deg, #a78bfa, #f472b6);
+  border: none; border-radius: 999px; cursor: pointer;
+  box-shadow: 0 4px 12px rgba(167,139,250,.4);
+}
+.checkin-btn.done {
+  background: #d1fae5; color: #059669; box-shadow: none;
+  border: 2px solid #6ee7b7; padding: 7px 18px;
+}
+.wb-summary {
+  background: #fff; border: 1px solid var(--line); border-radius: 20px;
+  margin-top: 22px; padding: 18px 20px 14px;
+  box-shadow: 0 8px 22px rgba(139,124,246,.10);
+}
+.wb-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; text-align: center; }
+.wb-stat-num { display: block; font-size: 24px; font-weight: 800; color: var(--accent); line-height: 1.15; }
+.wb-stat-label { font-size: 13px; color: var(--muted); }
+.wb-dots-title { margin-top: 16px; font-size: 13.5px; font-weight: 700; color: #6b6390; }
+.wb-dots { display: flex; flex-wrap: wrap; gap: 8px 6px; margin-top: 10px; }
+.wb-dot-cell { display: flex; flex-direction: column; align-items: center; gap: 3px; width: 38px; }
+.wb-dot { width: 15px; height: 15px; border-radius: 50%; border: 2px solid var(--lav-deep); background: #fff; }
+.wb-dot.on { background: linear-gradient(135deg, #a78bfa, #f472b6); border-color: transparent; }
+.wb-dot-cell.today .wb-dot { box-shadow: 0 0 0 3px rgba(139,124,246,.3); }
+.wb-dot-label { font-size: 10px; color: var(--muted); }
+.wb-actions { display: flex; gap: 10px; margin-top: 12px; }
+.wb-btn {
+  padding: 9px 20px; font-size: 14px; font-weight: 700; font-family: inherit;
+  color: #6b6390; background: #fff; border: 2px solid var(--lav-deep);
+  border-radius: 999px; cursor: pointer;
+}
+.wb-btn:hover { border-color: var(--accent); color: var(--accent); }
+.wb-btn-danger:hover { border-color: #f9a8d4; color: #be185d; }
+.wb-remove {
+  margin-left: auto; background: none; border: 1.5px solid var(--line); color: var(--muted);
+  font-size: 12.5px; font-family: inherit; padding: 3px 12px; border-radius: 999px; cursor: pointer;
+}
+.wb-remove:hover { border-color: #f9a8d4; color: #be185d; }
+
+@media (max-width: 560px) {
+  .view-tab { font-size: 14.5px; padding: 10px 0; }
+  .wb-dot-cell { width: 34px; }
+  .study-strip { gap: 6px 16px; font-size: 13.5px; }
 }

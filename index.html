@@ -26,9 +26,11 @@
   <nav class="view-tabs" aria-label="页面切换">
     <button type="button" id="tab-archive" class="view-tab active">档案馆</button>
     <button type="button" id="tab-vocab" class="view-tab">词汇汇总</button>
+    <button type="button" id="tab-wordbook" class="view-tab">生词本</button>
   </nav>
 
   <section id="view-archive">
+    <div class="study-strip" id="study-strip" aria-label="学习记录"></div>
     <section class="controls">
       <input type="search" id="search" placeholder="搜索文章标题或话题…" aria-label="搜索文章">
       <div class="chips" id="chips" role="group" aria-label="话题筛选"></div>
@@ -49,9 +51,24 @@
     <div class="more-wrap"><button type="button" id="vocab-more" class="more-btn" hidden>显示更多</button></div>
   </section>
 
+  <section id="view-wordbook" hidden>
+    <div class="wb-summary" id="wordbook-summary"></div>
+    <section class="controls">
+      <input type="search" id="wordbook-search" placeholder="在生词本里搜索…" aria-label="搜索生词本">
+      <div class="wb-actions">
+        <button type="button" id="wordbook-export" class="wb-btn">导出 txt</button>
+        <button type="button" id="wordbook-clear" class="wb-btn wb-btn-danger">清空</button>
+      </div>
+    </section>
+    <p class="hint" id="wordbook-hint"></p>
+    <div id="wordbook-list"></div>
+    <p class="empty" id="wordbook-empty" hidden>生词本还是空的～去阅读器的词汇表或词汇汇总里，点单词旁边的 ☆ 就能收藏到这里。</p>
+  </section>
+
   <section id="view-reader" hidden>
     <button type="button" id="reader-back" class="back-btn">← 回档案馆</button>
     <div id="reader-head"></div>
+    <div id="reader-checkin"></div>
     <div class="reader-tabs" id="reader-tabs" role="tablist" aria-label="阅读内容"></div>
     <div id="reader-body"></div>
     <div id="reader-nav"></div>
