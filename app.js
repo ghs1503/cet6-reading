@@ -70,10 +70,159 @@
     viewWordbook.hidden = which !== 'wordbook';
     viewReader.hidden = which !== 'reader';
     if (viewReview) viewReview.hidden = which !== 'review';
-    document.getElementById('tab-archive').classList.toggle('active', which === 'archive');
-    document.getElementById('tab-vocab').classList.toggle('active', which === 'vocab');
-    document.getElementById('tab-wordbook').classList.toggle('active', which === 'wordbook' || which === 'review');
+    var navView = which === 'reader' ? 'archive' : (which === 'review' ? 'wordbook' : which);
+    var items = document.querySelectorAll('[data-nav-view]');
+    for (var i = 0; i < items.length; i++) {
+      items[i].classList.toggle('active', items[i].getAttribute('data-nav-view') === navView);
+    }
     window.scrollTo(0, 0);
+  }
+
+  /* ---------- 导航与首页门户 ----------
+     导航项与模块卡片都由配置生成：以后加学科/新模块，
+     只需在 NAV_ITEMS / MODULES 里加一项，顶栏、底部栏、首页同步出现。
+     soon 项为占位入口：显示「即将上线」徽标，点击轻提示，不跳空白页。 */
+  var NAV_ITEMS = [
+    { view: 'archive', label: '档案馆', short: '档案馆', icon: '🏠' },
+    { view: 'vocab', label: '词汇汇总', short: '词汇', icon: '🔤' },
+    { view: 'wordbook', label: '生词本', short: '生词本', icon: '⭐', count: true },
+    { view: 'quiz', label: '题库', short: '题库', icon: '📝', badge: '即将上线',
+      soon: '真题题库正在建设中，题目收齐核对后上线，敬请期待～' }
+  ];
+
+  var toastTimer = null;
+  function showToast(msg) {
+    var t = document.getElementById('toast');
+    if (!t) return;
+    t.textContent = msg;
+    t.hidden = false;
+    void t.offsetWidth; /* 触发过渡动画 */
+    t.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      t.classList.remove('show');
+      setTimeout(function () { t.hidden = true; }, 240);
+    }, 2600);
+  }
+
+  function goView(view) {
+    if (view === 'vocab') { showView('vocab'); loadVocab(); }
+    else if (view === 'wordbook') { showView('wordbook'); renderWordbook(); }
+    else showView('archive');
+  }
+
+  function navBadges(item, parent) {
+    if (item.badge) parent.appendChild(el('span', 'nav-badge', item.badge));
+    if (item.count) {
+      var c = el('span', 'nav-count', String(wordbook.length));
+      c.setAttribute('data-nav-count', item.view);
+      c.hidden = !wordbook.length;
+      parent.appendChild(c);
+    }
+  }
+
+  function buildNav() {
+    var top = document.getElementById('top-nav');
+    var bottom = document.getElementById('bottom-nav');
+    NAV_ITEMS.forEach(function (item) {
+      var onClick = function () {
+        if (item.soon) { showToast(item.soon); return; }
+        goView(item.view);
+      };
+      if (top) {
+        var b = el('button', 'nav-item' + (item.view === 'archive' ? ' active' : ''));
+        b.type = 'button';
+        b.setAttribute('data-nav-view', item.view);
+        b.appendChild(el('span', null, item.label));
+        navBadges(item, b);
+        b.addEventListener('click', onClick);
+        top.appendChild(b);
+      }
+      if (bottom) {
+        var bb = el('button', 'bottom-item' + (item.view === 'archive' ? ' active' : ''));
+        bb.type = 'button';
+        bb.setAttribute('data-nav-view', item.view);
+        bb.appendChild(el('span', 'bottom-icon', item.icon));
+        bb.appendChild(el('span', null, item.short));
+        navBadges(item, bb);
+        bb.addEventListener('click', onClick);
+        bottom.appendChild(bb);
+      }
+    });
+  }
+
+  var MODULES = [
+    { id: 'read', icon: '📖', name: '今日阅读', desc: '最新一期 6 篇外刊精读，点开接着读',
+      numId: 'mod-read-num', num: '加载中…',
+      action: function () {
+        var ed = state.data.length ? state.data[0] : null;
+        if (!ed) { showToast('内容加载中，稍等一下～'); return; }
+        var idx = 0;
+        for (var i = 0; i < ed.articles.length; i++) {
+          if (!isRead(ed.date, i)) { idx = i; break; }
+        }
+        openReader(ed.date, idx);
+      } },
+    { id: 'quiz', icon: '📝', name: '真题题库', badge: '即将上线', soon: true,
+      desc: '近年真题阅读、写作与翻译，附答案', num: '建设中 · 敬请期待',
+      action: function () { showToast('真题题库正在建设中，题目收齐核对后上线，敬请期待～'); } },
+    { id: 'vocab', icon: '🔤', name: '词汇汇总', desc: '阅读精练、Roy核心词与我的单词',
+      numId: 'mod-vocab-num', num: '加载中…',
+      action: function () { goView('vocab'); } },
+    { id: 'review', icon: '⭐', name: '生词本复习', desc: '收藏的生词按遗忘曲线翻卡复习',
+      numId: 'mod-review-num', num: '',
+      action: function () { goView('wordbook'); } },
+    { id: 'checkin', icon: '🔥', name: '学习打卡', desc: '读完打卡，看看连续坚持了几天',
+      numId: 'mod-checkin-num', num: '',
+      action: function () { goView('wordbook'); } },
+    { id: 'more', icon: '✨', name: '更多学科', placeholder: true,
+      desc: '数学、物理等学科正在规划中', num: '敬请期待',
+      action: function () { showToast('更多学科正在规划中，以后会在这里出现～'); } }
+  ];
+
+  function buildModules() {
+    var grid = document.getElementById('module-grid');
+    if (!grid) return;
+    MODULES.forEach(function (m) {
+      var card = el('button', 'module-card mod-' + m.id +
+        (m.soon ? ' is-soon' : '') + (m.placeholder ? ' is-placeholder' : ''));
+      card.type = 'button';
+      card.appendChild(el('span', 'module-icon', m.icon));
+      var name = el('span', 'module-name');
+      name.appendChild(el('span', null, m.name));
+      if (m.badge) name.appendChild(el('span', 'nav-badge', m.badge));
+      card.appendChild(name);
+      card.appendChild(el('span', 'module-desc', m.desc));
+      var num = el('span', 'module-num', m.num);
+      if (m.numId) num.id = m.numId;
+      card.appendChild(num);
+      card.addEventListener('click', m.action);
+      grid.appendChild(card);
+    });
+  }
+
+  /* 首页门户数字：Hero 连续打卡 + 模块卡片关键数字，全部动态计算 */
+  function renderPortal() {
+    var streak = streakDays();
+    var ss = document.getElementById('stat-streak');
+    if (ss) ss.textContent = streak + ' 天';
+    function setNum(id, text) {
+      var n = document.getElementById(id);
+      if (n) n.textContent = text;
+    }
+    var ed = state.data.length ? state.data[0] : null;
+    if (ed) {
+      setNum('mod-read-num',
+        ed.date.slice(5).replace('-', '/') + ' 最新一期 · 已读 ' +
+        readCountFor(ed.date) + '/' + ed.n + ' →');
+    }
+    if (vocabData) setNum('mod-vocab-num', '共 ' + vocabData.length + ' 词 →');
+    var due = dueCountIn(wordbook);
+    setNum('mod-review-num', wordbook.length
+      ? ('收藏 ' + wordbook.length + ' 词' + (due ? ' · 今日到期 ' + due : '') + ' →')
+      : '收藏生词后在这里复习 →');
+    setNum('mod-checkin-num',
+      '连续 ' + streak + ' 天 · 累计已读 ' + readSet.length + ' 篇 →');
   }
 
   /* ---------- 单词发音（Web Speech API） ---------- */
@@ -559,7 +708,7 @@
     lsSave(LS_WORDBOOK, wordbook);
     syncFavButtons(entry.word);
     renderWordbook();
-    renderStudyStrip();
+    renderPortal();
     updateWordbookTab();
   }
 
@@ -590,8 +739,11 @@
   }
 
   function updateWordbookTab() {
-    var t = document.getElementById('tab-wordbook');
-    if (t) t.textContent = '生词本' + (wordbook.length ? ' (' + wordbook.length + ')' : '');
+    var badges = document.querySelectorAll('[data-nav-count="wordbook"]');
+    for (var i = 0; i < badges.length; i++) {
+      badges[i].textContent = String(wordbook.length);
+      badges[i].hidden = !wordbook.length;
+    }
   }
 
   function renderWordbook() {
@@ -676,7 +828,7 @@
       btns[i].title = '收藏到生词本';
     }
     renderWordbook();
-    renderStudyStrip();
+    renderPortal();
     updateWordbookTab();
   }
 
@@ -705,7 +857,7 @@
     checkinDays.sort();
     lsSave(LS_CHECKIN, checkinDays);
     render();
-    renderStudyStrip();
+    renderPortal();
     renderWordbookSummary();
   }
 
@@ -737,23 +889,6 @@
       renderCheckin();
     });
     box.appendChild(b);
-  }
-
-  function studyItem(label, num, unit) {
-    var s = el('span', 'study-item');
-    s.appendChild(document.createTextNode(label + ' '));
-    s.appendChild(el('strong', null, String(num)));
-    s.appendChild(document.createTextNode(' ' + unit));
-    return s;
-  }
-
-  function renderStudyStrip() {
-    var strip = document.getElementById('study-strip');
-    if (!strip) return;
-    strip.innerHTML = '';
-    strip.appendChild(studyItem('连续打卡', streakDays(), '天'));
-    strip.appendChild(studyItem('累计已读', readSet.length, '篇'));
-    strip.appendChild(studyItem('生词本', wordbook.length, '词'));
   }
 
   function renderWordbookSummary() {
@@ -1193,16 +1328,16 @@
 
   /* ---------- wiring ---------- */
 
-  document.getElementById('tab-archive').addEventListener('click', function () { showView('archive'); });
-  document.getElementById('tab-vocab').addEventListener('click', function () { showView('vocab'); loadVocab(); });
-  document.getElementById('tab-wordbook').addEventListener('click', function () { showView('wordbook'); renderWordbook(); });
+  buildNav();
+  buildModules();
+  document.getElementById('brand').addEventListener('click', function () { showView('archive'); });
   document.getElementById('wordbook-search').addEventListener('input', function (e) {
     wordbookQuery = e.target.value;
     renderWordbook();
   });
   document.getElementById('wordbook-export').addEventListener('click', exportWordbook);
   document.getElementById('wordbook-clear').addEventListener('click', clearWordbook);
-  renderStudyStrip();
+  renderPortal();
   updateWordbookTab();
   renderWordbook();
   document.getElementById('reader-back').addEventListener('click', function () { showView('archive'); });
@@ -1268,9 +1403,11 @@
       /* 词汇总量以 vocab.json 不重复词数为准（含 Roy核心词 / 我的单词） */
       ensureVocab().then(function (vdata) {
         document.getElementById('stat-vocab').textContent = vdata.length;
+        renderPortal();
       }).catch(function () {});
       buildChips();
       render();
+      renderPortal();
     })
     .catch(function () {
       editionsEl.innerHTML = '<p class="empty">数据加载失败，请刷新页面重试。</p>';

@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>六级阅读精练 · CET-6 真题同源外刊精读</title>
 <meta name="description" content="六级阅读精练：CET-6 真题同源外刊精读，每天 6 篇，附词汇表与全文译文，A4 打印版 PDF。点开文章在线阅读，词汇汇总可查全部单词。">
 <meta name="theme-color" content="#8b7cf6">
@@ -20,34 +20,47 @@
   document.documentElement.setAttribute('data-theme', t);
 })();
 </script>
-<link rel="stylesheet" href="style.css?v=20261213c">
+<link rel="stylesheet" href="style.css?v=20261213d">
 </head>
 <body>
-<header class="hero">
-  <button type="button" id="theme-toggle" class="theme-toggle" aria-label="切换夜间模式" title="切换夜间模式">🌙</button>
-  <div class="hero-inner">
-    <div class="hero-badge">✦ CET-6 · 真题同源外刊精读 ✦</div>
-    <h1>六级阅读精练</h1>
-    <p class="subtitle">每天 6 篇 · 词汇表 + 全文译文 · A4 打印版</p>
+
+<!-- 顶部导航栏（sticky）：站点名 + 模块导航 + 夜间模式。导航项由 app.js 的 NAV_ITEMS 生成，
+     以后加学科/新模块只需在 NAV_ITEMS 里加一项，顶栏与移动端底部栏同步出现。 -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <button type="button" class="brand" id="brand" aria-label="回到首页">
+      <img class="brand-icon" src="icon.svg" alt="" width="34" height="34">
+      <span class="brand-text">六级阅读精练</span>
+    </button>
+    <nav class="top-nav" id="top-nav" aria-label="主导航"></nav>
+    <button type="button" id="theme-toggle" class="theme-toggle" aria-label="切换夜间模式" title="切换夜间模式">🌙</button>
   </div>
 </header>
 
 <main>
-  <section class="stats" id="stats" aria-label="统计">
-    <div class="stat"><span class="stat-num" id="stat-editions">–</span><span class="stat-label">期数</span></div>
-    <div class="stat"><span class="stat-num" id="stat-articles">–</span><span class="stat-label">文章总数</span></div>
-    <div class="stat"><span class="stat-num" id="stat-vocab">–</span><span class="stat-label">词汇总量</span></div>
-  </section>
-
-  <nav class="view-tabs" aria-label="页面切换">
-    <button type="button" id="tab-archive" class="view-tab active">档案馆</button>
-    <button type="button" id="tab-vocab" class="view-tab">词汇汇总</button>
-    <button type="button" id="tab-wordbook" class="view-tab">生词本</button>
-  </nav>
-
+  <!-- ============ 首页 / 档案馆（门户式布局） ============ -->
   <section id="view-archive">
-    <div class="study-strip" id="study-strip" aria-label="学习记录"></div>
-    <section class="controls">
+    <div class="hero">
+      <div class="hero-inner">
+        <div class="hero-badge">✦ CET-6 · 真题同源外刊精读 ✦</div>
+        <h1>六级阅读精练</h1>
+        <p class="subtitle">每天 6 篇外刊精读 · 词汇表 + 全文译文 · 生词本与打卡复习</p>
+      </div>
+      <section class="stats" id="stats" aria-label="统计">
+        <div class="stat"><span class="stat-num" id="stat-editions">–</span><span class="stat-label">期数</span></div>
+        <div class="stat"><span class="stat-num" id="stat-articles">–</span><span class="stat-label">文章总数</span></div>
+        <div class="stat"><span class="stat-num" id="stat-vocab">–</span><span class="stat-label">词汇总量</span></div>
+        <div class="stat"><span class="stat-num" id="stat-streak">–</span><span class="stat-label">连续打卡</span></div>
+      </section>
+    </div>
+
+    <h2 class="section-title"><span class="section-deco">✦</span> 学习模块 <span class="section-deco">✦</span></h2>
+    <!-- 模块入口卡片由 app.js 的 MODULES 配置生成，数字动态填充；
+         以后加新模块/学科在 MODULES 里加一项即可。 -->
+    <div class="module-grid" id="module-grid"></div>
+
+    <h2 class="section-title"><span class="section-deco">✦</span> 往期档案 <span class="section-deco">✦</span></h2>
+    <section class="controls archive-controls">
       <input type="search" id="search" placeholder="搜索标题、话题或全文内容…" aria-label="搜索文章">
       <div class="chips" id="chips" role="group" aria-label="话题筛选"></div>
     </section>
@@ -58,7 +71,9 @@
     <p class="empty" id="empty" hidden>没有找到匹配的文章，换个关键词试试～</p>
   </section>
 
+  <!-- ============ 词汇汇总 ============ -->
   <section id="view-vocab" hidden>
+    <h2 class="view-title"><span class="section-deco">✦</span> 词汇汇总</h2>
     <section class="controls">
       <input type="search" id="vocab-search" placeholder="查单词、中文意思或同义词…（如 heritage / 遗产）" aria-label="查单词">
       <div class="chips vocab-chips" id="vocab-chips" role="group" aria-label="词汇来源筛选"></div>
@@ -69,7 +84,9 @@
     <div class="more-wrap"><button type="button" id="vocab-more" class="more-btn" hidden>显示更多</button></div>
   </section>
 
+  <!-- ============ 生词本 ============ -->
   <section id="view-wordbook" hidden>
+    <h2 class="view-title"><span class="section-deco">✦</span> 生词本</h2>
     <div class="wb-summary" id="wordbook-summary"></div>
     <div class="review-actions">
       <button type="button" id="review-start" class="review-btn">开始复习</button>
@@ -87,11 +104,13 @@
     <p class="empty" id="wordbook-empty" hidden>生词本还是空的～去阅读器的词汇表或词汇汇总里，点单词旁边的 ☆ 就能收藏到这里。</p>
   </section>
 
+  <!-- ============ 单词卡片复习 ============ -->
   <section id="view-review" hidden>
     <button type="button" id="review-back" class="back-btn">← 回生词本</button>
     <div id="review-box"></div>
   </section>
 
+  <!-- ============ 内置阅读器 ============ -->
   <section id="view-reader" hidden>
     <button type="button" id="reader-back" class="back-btn">← 回档案馆</button>
     <div id="reader-head"></div>
@@ -108,7 +127,13 @@
   <p class="credit">✦ Made by Xiaoqi ✦</p>
 </footer>
 
-<script src="app.js?v=20261213c"></script>
+<!-- 移动端底部导航栏（桌面端隐藏），由 app.js 的 NAV_ITEMS 生成 -->
+<nav class="bottom-nav" id="bottom-nav" aria-label="底部导航"></nav>
+
+<!-- 轻提示（题库/更多学科等占位入口点击时出现） -->
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="app.js?v=20261213d"></script>
 <script>
 /* PWA：注册 service worker（离线缓存） */
 if ('serviceWorker' in navigator) {
