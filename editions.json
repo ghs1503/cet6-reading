@@ -1,5 +1,63 @@
 [
  {
+  "date": "2026-12-12",
+  "n": 6,
+  "total_vocab": 132,
+  "pages": 13,
+  "pdf": "2026-12-12.pdf",
+  "trial": false,
+  "articles": [
+   {
+    "topic": "科技",
+    "title": "Solid-State Batteries Finally Reach the Factory Floor",
+    "wc": 427,
+    "source": "New Market Pitch",
+    "sdate": "2026-10-16",
+    "vocab": 22
+   },
+   {
+    "topic": "环境",
+    "title": "The River That Remembered Its Fish",
+    "wc": 390,
+    "source": "Maine Department of Marine Resources",
+    "sdate": "2026-10-12",
+    "vocab": 22
+   },
+   {
+    "topic": "教育",
+    "title": "The Toolbelt Generation Chooses a Trade",
+    "wc": 389,
+    "source": "National Student Clearinghouse",
+    "sdate": "2026-11-22",
+    "vocab": 22
+   },
+   {
+    "topic": "心理健康",
+    "title": "Vitamin S: The Case for Talking to Strangers",
+    "wc": 420,
+    "source": "WebMD",
+    "sdate": "2024-04-08",
+    "vocab": 22
+   },
+   {
+    "topic": "经济",
+    "title": "Second-Hand Is the New First Choice",
+    "wc": 392,
+    "source": "ThredUp / GlobalData",
+    "sdate": "2026-04-01",
+    "vocab": 22
+   },
+   {
+    "topic": "传统文化",
+    "title": "How Chinese Tea Took Over the World's Cafés",
+    "wc": 1047,
+    "source": "China Daily",
+    "sdate": "2026-11-26",
+    "vocab": 22
+   }
+  ]
+ },
+ {
   "date": "2026-12-11",
   "n": 6,
   "total_vocab": 132,

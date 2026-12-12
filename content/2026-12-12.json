@@ -1,0 +1,1098 @@
+{
+ "date": "2026-12-12",
+ "n": 6,
+ "total_vocab": 132,
+ "pages": 13,
+ "pdf": "2026-12-12.pdf",
+ "trial": false,
+ "articles": [
+  {
+   "topic": "科技",
+   "title": "Solid-State Batteries Finally Reach the Factory Floor",
+   "source": "New Market Pitch",
+   "sdate": "2026-10-16",
+   "wc": 427,
+   "en": [
+    "For thirty years, the solid-state battery has been the electric car industry's favourite promise: always five years away. In September 2026, that promise quietly changed tense. ProLogium, a Taiwanese manufacturer, announced that its third-generation all-solid-state cells had entered mass production — not a pilot line turning out samples, but a factory producing batteries for paying customers.",
+    "The appeal is easy to state. Today's lithium-ion batteries store energy in a flammable liquid, which is why a damaged pack can catch fire. Replace that liquid with a solid layer, and the battery can hold far more energy in the same space, charge faster, and shrug off the fires that occasionally make headlines. ProLogium's cells store about 381 watt-hours per kilogram, roughly half as much again as a good conventional battery. In a car, that is the difference between stopping twice on a long journey and stopping once.",
+    "ProLogium is not alone. In the United States, Factorial Energy's cells have already powered a Mercedes-Benz test car for 1,205 kilometres on a single charge, and the company has begun taking orders for a premium sports car due in late 2027. In China, Greater Bay Technology, backed by the carmaker GAC, says its all-solid-state battery exceeds 400 watt-hours per kilogram and could give a car a range of more than 1,000 kilometres; it is aiming for large-scale production by the end of 2026. Toyota, which holds more solid-state patents than any rival, plans to follow in 2027 or 2028.",
+    "Why has it taken so long? A solid layer must touch the electrodes perfectly, everywhere, for years, while the battery swells and shrinks with every charge. Tiny cracks raise resistance, and raised resistance wastes energy as heat. Making millions of identical cells without those cracks, at a price drivers can afford, is a manufacturing problem more than a chemistry problem. That is why the industry's recent milestones are measured in factory output rather than laboratory records.",
+    "Sceptics note the scale. Even the largest solid-state plant makes a tiny fraction of what a single gigafactory produces in conventional cells, and the first cars to use the technology will be expensive flagships, not family hatchbacks. Costs must fall by an order of magnitude before the average buyer notices any difference at the showroom.",
+    "Still, something has shifted. A technology that lived in press releases now lives on production lines, in three countries at once. The five-year promise has not been kept exactly — it has taken closer to thirty. But for the first time, the question is no longer whether solid-state batteries can be built. It is how fast factories can learn to build them cheaply."
+   ],
+   "trans": [
+    "三十年来，固态电池一直是电动汽车行业最爱许的承诺：永远还有五年。2026年9月，这个承诺悄悄换了时态。台湾制造商辉能科技宣布，其第三代全固态电芯已进入量产——不是一条生产样品的试验线，而是一座为付费客户生产电池的工厂。",
+    "它的吸引力很容易说清。今天的锂离子电池把能量储存在易燃的液体里，这正是电池包受损后可能起火的原因。把液体换成固态层，电池就能在同样空间里储存多得多的能量，充电更快，也不再怕那些偶尔登上头条的火灾。辉能的电芯能量密度约为每公斤381瓦时，比一块好的传统电池高出约一半。放在汽车上，这就是长途旅行停两次和停一次的区别。",
+    "辉能并不孤单。在美国，Factorial Energy的电芯已经驱动一辆梅赛德斯-奔驰测试车单次充电行驶了1205公里，该公司也已开始接受一款将于2027年底上市的高端跑车的订单。在中国，由广汽集团支持的大湾区科技表示，其全固态电池能量密度超过每公斤400瓦时，可让汽车续航超过1000公里，并计划在2026年底前实现大规模生产。拥有固态电池专利数量超过任何对手的丰田，计划在2027年或2028年跟进。",
+    "为什么花了这么久？固态层必须在每一个位置都与电极完美贴合，而且要持续多年，同时电池在每次充放电时都会膨胀和收缩。微小的裂纹会增大电阻，电阻增大又会把能量以热量的形式浪费掉。以驾驶者负担得起的价格，生产出数百万块没有裂纹的完全一致的电芯，与其说是化学问题，不如说是制造问题。这正是为什么该行业近期的里程碑是以工厂产量而不是实验室纪录来衡量的。",
+    "怀疑者指出了规模问题。即使是最大的固态电池工厂，其产量也只是单座超级工厂传统电芯产量的极小一部分，而首批使用这项技术的汽车将是昂贵的旗舰车型，不是家用两厢车。成本必须下降一个数量级，普通买家才会在展厅里感受到差别。",
+    "尽管如此，有些东西已经改变了。一项曾经只存在于新闻稿里的技术，如今同时存在于三个国家的生产线上。五年的承诺并没有被准确兑现——它花了将近三十年。但第一次，问题不再是固态电池能不能造出来，而是工厂能多快学会便宜地造出来。"
+   ],
+   "vocab": [
+    {
+     "word": "manufacturer",
+     "ipa": "ˌmænjəˈfæktʃərə(r)",
+     "tag": "六级高频",
+     "main": "制造商",
+     "syn": "producer"
+    },
+    {
+     "word": "waste",
+     "ipa": "weɪst",
+     "tag": "六级高频",
+     "main": "浪费",
+     "syn": "squander"
+    },
+    {
+     "word": "identical",
+     "ipa": "aɪˈdentɪkl",
+     "tag": "",
+     "main": "完全相同的",
+     "syn": "same"
+    },
+    {
+     "word": "appeal",
+     "ipa": "əˈpiːl",
+     "tag": "六级高频",
+     "main": "吸引力；呼吁；上诉",
+     "syn": "attraction"
+    },
+    {
+     "word": "layer",
+     "ipa": "ˈleɪə(r)",
+     "tag": "六级高频",
+     "main": "层",
+     "syn": "sheet"
+    },
+    {
+     "word": "shrug off",
+     "ipa": "ʃrʌɡ ɒf",
+     "tag": "",
+     "main": "对…不屑一顾；摆脱",
+     "syn": "dismiss"
+    },
+    {
+     "word": "tense",
+     "ipa": "tens",
+     "tag": "熟词僻义",
+     "main": "时态；紧张的",
+     "syn": "verb form"
+    },
+    {
+     "word": "plant",
+     "ipa": "plɑːnt",
+     "tag": "熟词僻义",
+     "main": "工厂；植物；种植",
+     "syn": "factory"
+    },
+    {
+     "word": "range",
+     "ipa": "reɪndʒ",
+     "tag": "熟词僻义",
+     "main": "续航里程；范围；一系列",
+     "syn": "distance"
+    },
+    {
+     "word": "patent",
+     "ipa": "ˈpætnt",
+     "tag": "",
+     "main": "专利",
+     "syn": "exclusive right"
+    },
+    {
+     "word": "journey",
+     "ipa": "ˈdʒɜːni",
+     "tag": "",
+     "main": "旅程",
+     "syn": "trip"
+    },
+    {
+     "word": "swell",
+     "ipa": "swel",
+     "tag": "",
+     "main": "膨胀；增大；肿胀",
+     "syn": "expand"
+    },
+    {
+     "word": "laboratory",
+     "ipa": "ləˈbɒrətri",
+     "tag": "",
+     "main": "实验室",
+     "syn": "lab"
+    },
+    {
+     "word": "crack",
+     "ipa": "kræk",
+     "tag": "",
+     "main": "裂纹；破裂；破解",
+     "syn": "split"
+    },
+    {
+     "word": "resistance",
+     "ipa": "rɪˈzɪstəns",
+     "tag": "",
+     "main": "电阻；阻力；抵抗",
+     "syn": "opposition"
+    },
+    {
+     "word": "afford",
+     "ipa": "əˈfɔːd",
+     "tag": "六级高频",
+     "main": "负担得起",
+     "syn": "manage"
+    },
+    {
+     "word": "expensive",
+     "ipa": "ɪkˈspensɪv",
+     "tag": "",
+     "main": "昂贵的",
+     "syn": "costly"
+    },
+    {
+     "word": "sceptic",
+     "ipa": "ˈskeptɪk",
+     "tag": "",
+     "main": "怀疑者",
+     "syn": "doubter"
+    },
+    {
+     "word": "order",
+     "ipa": "ˈɔːdə(r)",
+     "tag": "熟词僻义",
+     "main": "订单；顺序；命令",
+     "syn": "booking"
+    },
+    {
+     "word": "hatchback",
+     "ipa": "ˈhætʃbæk",
+     "tag": "超纲词",
+     "main": "两厢车",
+     "syn": "compact car"
+    },
+    {
+     "word": "electrode",
+     "ipa": "ɪˈlektrəʊd",
+     "tag": "超纲词",
+     "main": "电极",
+     "syn": "terminal"
+    },
+    {
+     "word": "flagship",
+     "ipa": "ˈflæɡʃɪp",
+     "tag": "超纲词",
+     "main": "旗舰产品",
+     "syn": "leading product"
+    }
+   ]
+  },
+  {
+   "topic": "环境",
+   "title": "The River That Remembered Its Fish",
+   "source": "Maine Department of Marine Resources",
+   "sdate": "2026-10-12",
+   "wc": 390,
+   "en": [
+    "Every spring, river herring leave the Atlantic Ocean and swim up Maine's Penobscot River to spawn in the fresh water where they were born. For most of the twentieth century, almost none of them made it. Two old dams blocked the lower river, and between 1978 and 2012 the annual count of returning herring averaged just 556 fish — a remnant of runs that once darkened the water from bank to bank.",
+    "In 2012 and 2013, the Great Works and Veazie dams were demolished, part of a restoration project that reopened about 15 kilometres of the main channel. At a third dam, engineers installed a fish lift, essentially an elevator that carries migrating fish over the barrier. The hydropower turbines kept turning; the river, for the first time in a century, was connected again from the sea to its upper reaches.",
+    "The fish responded faster than anyone predicted. Counts passed 180,000 in 2014 and reached about 2.3 million by 2018. By 12 October 2026, Maine's Department of Marine Resources had recorded 5,852,487 river herring at the Milford fish lift — more than ten thousand times the old average. A study comparing the river before and after restoration found the biggest changes exactly where the dams had stood: migratory species, nearly absent for decades, had become common again.",
+    "Why does one small fish matter so much? River herring are a moving bridge between ocean and river. They carry marine nutrients inland, feed everything from eagles to otters, and their young drift back to sea as food for larger fish. When the bridge collapses, the whole food web thins out. When it is rebuilt, recovery can be startlingly quick — provided the habitat upstream is still there to receive them.",
+    "Not every species has bounced back. Atlantic salmon, the river's most famous fish, still return in low numbers, a reminder that removing a barrier is a beginning rather than a guarantee. Water quality, warming seas and fishing pressure all play their parts, and some recoveries are measured in generations, not seasons.",
+    "Even so, the Penobscot has become a reference point for restoration projects worldwide, from the Klamath River in California, where four dams came down in 2024, to small weirs being removed in England. Its lesson is simple enough to fit on a sign beside the fish lift: rivers remember. Give a migration route back, and the migrants — after a century of absence — may still know the way home."
+   ],
+   "trans": [
+    "每年春天，河鲱离开大西洋，溯游而上进入缅因州的佩诺布斯科特河，在它们出生的淡水里产卵。在二十世纪的大部分时间里，几乎没有一条能到达。两座老水坝堵住了河流下游，1978年至2012年间，洄游河鲱的年均数量仅为556条——而它们曾经的鱼群一度让整条河从一岸到另一岸都变暗。",
+    "2012年和2013年，大沃克斯坝和维齐坝被拆除，这是一个修复项目的一部分，重新打开了约15公里的主河道。在第三座水坝，工程师安装了鱼梯升降机，本质上是一部把洄游鱼类运过障碍的电梯。水力涡轮机继续转动；而这条河在一个世纪以来第一次，从大海到上游重新连通了。",
+    "鱼类的反应比任何人预想的都快。数量在2014年突破18万条，到2018年达到约230万条。截至2026年10月12日，缅因州海洋资源部在米尔福德鱼梯升降机处记录了5,852,487条河鲱——是旧年均数量的一万多倍。一项对比修复前后河流状况的研究发现，最大的变化恰恰发生在水坝曾经矗立的地方：几十年来几乎绝迹的洄游物种，重新变得常见了。",
+    "为什么一种小鱼如此重要？河鲱是海洋与河流之间一座移动的桥梁。它们把海洋养分带到内陆，喂养从鹰到水獭的一切生物，它们的幼鱼又漂回大海，成为大鱼的食物。当这座桥梁倒塌，整个食物网都会变得稀薄。当它被重建，恢复可以快得惊人——前提是上游的栖息地还在，能接纳它们。",
+    "并非每个物种都恢复了。大西洋鲑是这条河最著名的鱼，洄游数量仍然很低，这提醒人们，拆除障碍只是开始，而不是保证。水质、海洋变暖和捕捞压力都起着作用，有些恢复是以世代而不是季节来衡量的。",
+    "即便如此，佩诺布斯科特河已成为全球修复项目的参照点，从2024年拆除了四座水坝的加利福尼亚克拉马斯河，到英格兰正在拆除的小型堰坝。它的启示简单得可以写在鱼梯升降机旁的一块牌子上：河流是有记忆的。把洄游路线还给它们，洄游者们——在缺席一个世纪之后——也许仍然记得回家的路。"
+   ],
+   "vocab": [
+    {
+     "word": "remnant",
+     "ipa": "ˈremnənt",
+     "tag": "",
+     "main": "残余部分",
+     "syn": "remainder"
+    },
+    {
+     "word": "demolish",
+     "ipa": "dɪˈmɒlɪʃ",
+     "tag": "",
+     "main": "拆除",
+     "syn": "tear down"
+    },
+    {
+     "word": "restoration",
+     "ipa": "ˌrestəˈreɪʃn",
+     "tag": "",
+     "main": "修复；恢复",
+     "syn": "recovery"
+    },
+    {
+     "word": "elevator",
+     "ipa": "ˈelɪveɪtə(r)",
+     "tag": "",
+     "main": "电梯",
+     "syn": "lift"
+    },
+    {
+     "word": "migratory",
+     "ipa": "ˈmaɪɡrətri",
+     "tag": "",
+     "main": "洄游的；迁徙的",
+     "syn": "migrating"
+    },
+    {
+     "word": "quality",
+     "ipa": "ˈkwɒləti",
+     "tag": "六级高频",
+     "main": "质量；品质",
+     "syn": "standard"
+    },
+    {
+     "word": "absent",
+     "ipa": "ˈæbsənt",
+     "tag": "",
+     "main": "缺席的；不存在的",
+     "syn": "missing"
+    },
+    {
+     "word": "decade",
+     "ipa": "ˈdekeɪd",
+     "tag": "六级高频",
+     "main": "十年",
+     "syn": "ten years"
+    },
+    {
+     "word": "nutrient",
+     "ipa": "ˈnjuːtriənt",
+     "tag": "",
+     "main": "养分",
+     "syn": "nourishment"
+    },
+    {
+     "word": "inland",
+     "ipa": "ˈɪnlənd",
+     "tag": "",
+     "main": "内陆的；向内陆",
+     "syn": "interior"
+    },
+    {
+     "word": "upstream",
+     "ipa": "ˌʌpˈstriːm",
+     "tag": "",
+     "main": "上游；向上游",
+     "syn": "upper reaches"
+    },
+    {
+     "word": "habitat",
+     "ipa": "ˈhæbɪtæt",
+     "tag": "六级高频",
+     "main": "栖息地",
+     "syn": "home"
+    },
+    {
+     "word": "bounce back",
+     "ipa": "baʊns bæk",
+     "tag": "",
+     "main": "恢复；反弹",
+     "syn": "recover"
+    },
+    {
+     "word": "reminder",
+     "ipa": "rɪˈmaɪndə(r)",
+     "tag": "",
+     "main": "提醒；提示物",
+     "syn": "warning"
+    },
+    {
+     "word": "lesson",
+     "ipa": "ˈlesn",
+     "tag": "熟词僻义",
+     "main": "教训；课",
+     "syn": "moral"
+    },
+    {
+     "word": "worldwide",
+     "ipa": "ˌwɜːldˈwaɪd",
+     "tag": "",
+     "main": "全世界的",
+     "syn": "global"
+    },
+    {
+     "word": "reference",
+     "ipa": "ˈrefrəns",
+     "tag": "熟词僻义",
+     "main": "参照；提及；参考",
+     "syn": "standard"
+    },
+    {
+     "word": "migrant",
+     "ipa": "ˈmaɪɡrənt",
+     "tag": "",
+     "main": "洄游动物；移民",
+     "syn": "traveller"
+    },
+    {
+     "word": "channel",
+     "ipa": "ˈtʃænl",
+     "tag": "熟词僻义",
+     "main": "河道；渠道；频道",
+     "syn": "waterway"
+    },
+    {
+     "word": "spawn",
+     "ipa": "spɔːn",
+     "tag": "超纲词",
+     "main": "产卵",
+     "syn": "breed"
+    },
+    {
+     "word": "turbine",
+     "ipa": "ˈtɜːbaɪn",
+     "tag": "超纲词",
+     "main": "涡轮机",
+     "syn": "engine"
+    },
+    {
+     "word": "weir",
+     "ipa": "wɪə(r)",
+     "tag": "超纲词",
+     "main": "堰；拦河坝",
+     "syn": "small dam"
+    }
+   ]
+  },
+  {
+   "topic": "教育",
+   "title": "The Toolbelt Generation Chooses a Trade",
+   "source": "National Student Clearinghouse",
+   "sdate": "2026-11-22",
+   "wc": 389,
+   "en": [
+    "For decades, American teenagers heard the same advice: get a four-year degree, whatever it costs. A growing number are now politely declining. Enrolment at public two-year colleges with a strong vocational focus reached about 871,000 students in spring 2025 and rose another 2.8 per cent in spring 2026 — up nearly 38 per cent in five years, according to the National Student Clearinghouse. The fastest-growing programmes train mechanics, electricians and construction workers. Computer science enrolment, meanwhile, has fallen.",
+    "Surveys suggest this is a calculation, not a rejection of education. In a June 2026 poll of Americans aged 18 to 29, 34 per cent named trade school or an apprenticeship as the path most likely to bring",
+    "financial stability by age 30, ahead of a four-year degree at 23 per cent. Nearly half said they would choose trade school if they were deciding today. Commentators have dubbed them the toolbelt generation.",
+    "Three motives recur. The first is debt: apprentices earn wages from day one, while degree students borrow against an uncertain future. The second is demand: retirements and construction leave hundreds of thousands of skilled openings each year, and experienced tradespeople command solid incomes. The third is new — artificial intelligence. As software absorbs entry-level office work, jobs that require hands, judgement and physical presence look unusually safe. As one college president put it, AI can sketch design options for a carpenter, but it cannot build the deck.",
+    "Employers have noticed. General Motors' chief executive told Fortune in September 2026 that America has a societal problem in how it values skilled trades, noting that dealer technicians can earn 80,000 to 90,000 dollars or more. The company has put over 250 million dollars into trades training in five years, and other large employers are quietly expanding their own apprenticeship schemes.",
+    "Analysts add a caution: part of the growth is demographic, as a large generation reaches college age, and four-year enrolment has also risen in some recent terms. This is a shift in emphasis, not an exodus from universities. Many students still want degrees; they are simply no longer treating the degree as the only respectable route.",
+    "Still, the direction is clear. A generation that watched older siblings graduate into debt and automated job queues is repricing the value of a degree — and rediscovering that the person who can fix the heating, wire the house or repair the car holds a kind of security no algorithm can easily copy."
+   ],
+   "trans": [
+    "几十年来，美国青少年听到的都是同一条建议：无论花多少钱，都要拿到四年制学位。如今，越来越多的人礼貌地拒绝了。据美国国家学生信息交换中心的数据，以职业教育为主的公立两年制学院的入学人数在2025年春季达到约87.1万人，2026年春季又增长了2.8%——五年内增长近38%。增长最快的专业是培养机械师、电工和建筑工人的专业。与此同时，计算机科学的入学人数却下降了。",
+    "调查显示，这是一种算计，而不是对教育的拒绝。在2026年6月一项针对18至29岁美国人的民调中，34%的人认为技校或学徒制是最可能在30岁前带来财务稳定的路径，高于四年制学位的23%。近一半的人表示，如果今天让他们选择，他们会选技校。评论者把他们称为“工具腰带一代”。",
+    "有三个动机反复出现。第一个是债务：学徒从第一天起就拿工资，而学位生则要为不确定的未来借贷。第二个是需求：退休和建筑业每年留下数十万个技术岗位空缺，经验丰富的技工收入可观。第三个是新出现的——人工智能。随着软件吸收入门级的办公室工作，那些需要双手、判断力和亲身在场的工作显得异常安全。正如一位学院院长所说，人工智能可以为木匠勾勒设计方案，但它建不了露台。",
+    "雇主们已经注意到了。通用汽车首席执行官在2026年9月告诉《财富》杂志，美国在如何看待技术工种方面存在一个“社会问题”，他指出经销商技师的收入可以达到8万到9万美元甚至更多。该公司五年来已投入超过2.5亿美元用于技工培训，其他大型雇主也在悄悄扩大自己的学徒计划。",
+    "分析人士提醒道：部分增长源于人口结构，因为庞大的一代人正步入大学年龄，而且四年制入学人数在最近几个学期也有所上升。这是一种重心的转移，而不是逃离大学。许多学生仍然想要学位；他们只是不再把学位视为唯一体面的出路。",
+    "尽管如此，方向是明确的。这一代人看着哥哥姐姐们毕业后背负债务、排队等候被自动化取代的工作，正在重新评估学位的价值——并重新发现，那个能修暖气、给房子布线或修理汽车的人，拥有一种任何算法都难以复制的安全感。"
+   ],
+   "vocab": [
+    {
+     "word": "meanwhile",
+     "ipa": "ˈmiːnwaɪl",
+     "tag": "",
+     "main": "与此同时",
+     "syn": "at the same time"
+    },
+    {
+     "word": "construction",
+     "ipa": "kənˈstrʌkʃn",
+     "tag": "",
+     "main": "建筑；建设",
+     "syn": "building"
+    },
+    {
+     "word": "uncertain",
+     "ipa": "ʌnˈsɜːtn",
+     "tag": "",
+     "main": "不确定的",
+     "syn": "unsure"
+    },
+    {
+     "word": "mechanic",
+     "ipa": "məˈkænɪk",
+     "tag": "",
+     "main": "机械师",
+     "syn": "repairman"
+    },
+    {
+     "word": "electrician",
+     "ipa": "ɪˌlekˈtrɪʃn",
+     "tag": "",
+     "main": "电工",
+     "syn": "electrical worker"
+    },
+    {
+     "word": "calculation",
+     "ipa": "ˌkælkjuˈleɪʃn",
+     "tag": "",
+     "main": "算计；计算",
+     "syn": "reckoning"
+    },
+    {
+     "word": "sibling",
+     "ipa": "ˈsɪblɪŋ",
+     "tag": "",
+     "main": "兄弟姐妹",
+     "syn": "brother or sister"
+    },
+    {
+     "word": "apprenticeship",
+     "ipa": "əˈprentɪsʃɪp",
+     "tag": "",
+     "main": "学徒制",
+     "syn": "training"
+    },
+    {
+     "word": "stability",
+     "ipa": "stəˈbɪləti",
+     "tag": "六级高频",
+     "main": "稳定",
+     "syn": "steadiness"
+    },
+    {
+     "word": "algorithm",
+     "ipa": "ˈælɡərɪðəm",
+     "tag": "",
+     "main": "算法",
+     "syn": "formula"
+    },
+    {
+     "word": "motive",
+     "ipa": "ˈməʊtɪv",
+     "tag": "六级高频",
+     "main": "动机",
+     "syn": "reason"
+    },
+    {
+     "word": "recur",
+     "ipa": "rɪˈkɜː(r)",
+     "tag": "",
+     "main": "反复出现",
+     "syn": "repeat"
+    },
+    {
+     "word": "debt",
+     "ipa": "det",
+     "tag": "六级高频",
+     "main": "债务",
+     "syn": "liability"
+    },
+    {
+     "word": "presence",
+     "ipa": "ˈprezns",
+     "tag": "",
+     "main": "在场；存在",
+     "syn": "attendance"
+    },
+    {
+     "word": "command",
+     "ipa": "kəˈmɑːnd",
+     "tag": "熟词僻义",
+     "main": "博得；值得；命令；指挥",
+     "syn": "earn"
+    },
+    {
+     "word": "emphasis",
+     "ipa": "ˈemfəsɪs",
+     "tag": "六级高频",
+     "main": "强调；重心",
+     "syn": "stress"
+    },
+    {
+     "word": "entry-level",
+     "ipa": "ˈentri levl",
+     "tag": "",
+     "main": "入门级的",
+     "syn": "junior"
+    },
+    {
+     "word": "carpenter",
+     "ipa": "ˈkɑːpəntə(r)",
+     "tag": "",
+     "main": "木匠",
+     "syn": "woodworker"
+    },
+    {
+     "word": "technician",
+     "ipa": "tekˈnɪʃn",
+     "tag": "",
+     "main": "技师",
+     "syn": "specialist"
+    },
+    {
+     "word": "dub",
+     "ipa": "dʌb",
+     "tag": "超纲词",
+     "main": "把…称为",
+     "syn": "call"
+    },
+    {
+     "word": "demographic",
+     "ipa": "ˌdeməˈɡræfɪk",
+     "tag": "超纲词",
+     "main": "人口结构的",
+     "syn": "population"
+    },
+    {
+     "word": "exodus",
+     "ipa": "ˈeksədəs",
+     "tag": "超纲词",
+     "main": "大批离开",
+     "syn": "departure"
+    }
+   ]
+  },
+  {
+   "topic": "心理健康",
+   "title": "Vitamin S: The Case for Talking to Strangers",
+   "source": "WebMD",
+   "sdate": "2024-04-08",
+   "wc": 420,
+   "en": [
+    "Most of us treat strangers as scenery: people to navigate around, not to talk to. Psychologists are beginning to argue that this is a nutritional error. Paul van Lange of Vrije Universiteit Amsterdam calls social contact vitamin S — and like other vitamins, we may be getting less of it than we need.",
+    "The evidence starts with a famous misjudgement. In experiments on London trains and in waiting rooms, commuters predicted that talking to a stranger would be awkward and unpleasant, and that solitude would be preferable. Instructed to chat anyway, they reported the opposite: the conversation was easy, and their mood lifted. People, it turns out, systematically underestimate how much they will enjoy brief contact with someone new, and overestimate how badly it will go.",
+    "Even minimal contact counts. In one study of 856 commuters, those who simply greeted, thanked or wished their shuttle driver well reported greater life satisfaction than those who stayed silent; an experimental version of the study, with 265 participants, confirmed that the boost was caused by the interaction itself, not by the personalities of the people who chose to speak. In another experiment, coffee-shop customers assigned to smile, make eye contact and chat with the cashier left feeling more",
+    "cheerful and more included in their community than customers told to be efficient and move on.",
+    "The benefits may extend beyond mood. A 2022 study found that people with the most varied social interactions — family, colleagues, classmates and strangers alike — reported better physical health. In Finland, people with strong close relationships but few weaker ties faced a 28 per cent higher risk of early death than those who also connected with acquaintances and strangers. Close bonds, it seems, are necessary but not sufficient; the wider web matters too.",
+    "Why should thirty seconds with a cashier matter? Researchers suspect that small interactions remind us we belong to a wider community, and that most strangers, most of the time, are benign. The fear that a greeting will be rejected is usually larger than the rejection itself, which is why our predictions about these encounters are so reliably wrong.",
+    "None of this requires becoming an extrovert. The prescription is modest: thank the driver, ask the barista how the morning is going, comment on the weather to the person beside you. Vitamin S, unlike most supplements, is free, has no side effects, and is available on every bus ride. The only obstacle is the story we tell ourselves before we open our mouths — and the evidence suggests that story is almost always too pessimistic."
+   ],
+   "trans": [
+    "我们大多数人把陌生人当作背景：是要绕开的人，而不是交谈的对象。心理学家开始认为，这是一种营养学上的错误。阿姆斯特丹自由大学的保罗·范·朗格把社交接触称为“维生素S”——而像其他维生素一样，我们摄入的量可能少于所需。",
+    "证据始于一个著名的误判。在伦敦火车和候诊室的实验中，通勤者预测与陌生人交谈会尴尬而不愉快，独处会更可取。但当他们被要求照样聊天时，他们报告了相反的结果：交谈很轻松，心情也变好了。事实证明，人们系统性地低估了自己会多么享受与新人的短暂接触，又高估了它会进行得多糟糕。",
+    "即使是最微小的接触也算数。在一项有856名通勤者参与的研究中，那些只是向班车司机打招呼、道谢或送上祝福的人，报告的生活满意度高于保持沉默的人；该研究的实验版本有265名参与者，证实这种提升是由互动本身引起的，而不是由选择开口的人的性格决定的。在另一项实验中，被分配去微笑、眼神接触并与收银员聊天的咖啡店顾客，离开时比被要求高效行事、赶紧走人的顾客感到更愉快、更融入社区。",
+    "益处可能不止于心情。2022年的一项研究发现，社交互动最多样化的人——家人、同事、同学和陌生人都包括在内——报告的身体健康状况更好。在芬兰，那些亲密关系牢固但弱联系很少的人，早逝风险比那些也与熟人和陌生人联系的人高出28%。看来，亲密纽带是必要的，但并不充分；更广泛的网络同样重要。",
+    "为什么与收银员的三十秒如此重要？研究人员推测，小互动提醒我们属于一个更广泛的社区，而且大多数陌生人在大多数时候都是友善的。对问候被拒绝的恐惧通常比拒绝本身更大，这就是为什么我们对这类相遇的预测总是如此可靠地出错。",
+    "这一切都不需要你变成外向的人。处方很温和：感谢司机，问咖啡师早上过得怎么样，和身边的人聊聊天气。维生素S不像大多数补充剂，它是免费的，没有副作用，每次乘车都能获得。唯一的障碍是我们开口前给自己讲的故事——而证据表明，那个故事几乎总是过于悲观。"
+   ],
+   "vocab": [
+    {
+     "word": "scenery",
+     "ipa": "ˈsiːnəri",
+     "tag": "",
+     "main": "风景；背景",
+     "syn": "landscape"
+    },
+    {
+     "word": "navigate",
+     "ipa": "ˈnævɪɡeɪt",
+     "tag": "",
+     "main": "绕行；穿行；导航；驾驶",
+     "syn": "steer"
+    },
+    {
+     "word": "nutritional",
+     "ipa": "njuˈtrɪʃənl",
+     "tag": "",
+     "main": "营养的",
+     "syn": "dietary"
+    },
+    {
+     "word": "misjudgement",
+     "ipa": "ˌmɪsˈdʒʌdʒmənt",
+     "tag": "",
+     "main": "误判",
+     "syn": "error"
+    },
+    {
+     "word": "commuter",
+     "ipa": "kəˈmjuːtə(r)",
+     "tag": "",
+     "main": "通勤者",
+     "syn": "traveller"
+    },
+    {
+     "word": "awkward",
+     "ipa": "ˈɔːkwəd",
+     "tag": "六级高频",
+     "main": "尴尬的",
+     "syn": "uncomfortable"
+    },
+    {
+     "word": "solitude",
+     "ipa": "ˈsɒlətjuːd",
+     "tag": "",
+     "main": "独处；孤独",
+     "syn": "loneliness"
+    },
+    {
+     "word": "underestimate",
+     "ipa": "ˌʌndərˈestɪmeɪt",
+     "tag": "",
+     "main": "低估",
+     "syn": "undervalue"
+    },
+    {
+     "word": "minimal",
+     "ipa": "ˈmɪnɪml",
+     "tag": "六级高频",
+     "main": "极小的；最低限度的",
+     "syn": "slight"
+    },
+    {
+     "word": "greet",
+     "ipa": "ɡriːt",
+     "tag": "",
+     "main": "打招呼；问候",
+     "syn": "welcome"
+    },
+    {
+     "word": "boost",
+     "ipa": "buːst",
+     "tag": "六级高频",
+     "main": "提升；促进；推动",
+     "syn": "increase"
+    },
+    {
+     "word": "instruct",
+     "ipa": "ɪnˈstrʌkt",
+     "tag": "",
+     "main": "指示；教导",
+     "syn": "direct"
+    },
+    {
+     "word": "cashier",
+     "ipa": "kæˈʃɪə(r)",
+     "tag": "",
+     "main": "收银员",
+     "syn": "clerk"
+    },
+    {
+     "word": "varied",
+     "ipa": "ˈveərid",
+     "tag": "",
+     "main": "多样化的",
+     "syn": "diverse"
+    },
+    {
+     "word": "personality",
+     "ipa": "ˌpɜːsəˈnæləti",
+     "tag": "",
+     "main": "性格；个性",
+     "syn": "character"
+    },
+    {
+     "word": "bond",
+     "ipa": "bɒnd",
+     "tag": "熟词僻义",
+     "main": "纽带；联系；债券",
+     "syn": "tie"
+    },
+    {
+     "word": "benign",
+     "ipa": "bɪˈnaɪn",
+     "tag": "",
+     "main": "友善的；良性的",
+     "syn": "harmless"
+    },
+    {
+     "word": "rejection",
+     "ipa": "rɪˈdʒekʃn",
+     "tag": "",
+     "main": "拒绝",
+     "syn": "refusal"
+    },
+    {
+     "word": "efficient",
+     "ipa": "ɪˈfɪʃnt",
+     "tag": "六级高频",
+     "main": "高效的",
+     "syn": "effective"
+    },
+    {
+     "word": "supplement",
+     "ipa": "ˈsʌplɪmənt",
+     "tag": "",
+     "main": "补充剂；补充",
+     "syn": "addition"
+    },
+    {
+     "word": "pessimistic",
+     "ipa": "ˌpesɪˈmɪstɪk",
+     "tag": "六级高频",
+     "main": "悲观的",
+     "syn": "negative"
+    },
+    {
+     "word": "extrovert",
+     "ipa": "ˈekstrəvɜːt",
+     "tag": "超纲词",
+     "main": "外向的人",
+     "syn": "outgoing person"
+    }
+   ]
+  },
+  {
+   "topic": "经济",
+   "title": "Second-Hand Is the New First Choice",
+   "source": "ThredUp / GlobalData",
+   "sdate": "2026-04-01",
+   "wc": 392,
+   "en": [
+    "Somewhere between the charity shop and the luxury boutique, second-hand shopping lost its stigma. In 2025 the global market for used clothing, shoes and accessories reached about 257 billion dollars — roughly a tenth of everything the world spent on apparel. ThredUp, the American resale platform, expects it to reach 393 billion dollars by 2030, growing about twice as fast as the clothing market as a whole.",
+    "The American numbers are larger still once furniture, electronics and cars are counted. OfferUp and GlobalData estimate that US spending on second-hand goods across all categories will reach 246.7 billion dollars in 2026, up 7.9 per cent in a year and equal to about 7.5 per cent of all retail spending. What was once a fringe habit, associated with tight budgets and charity shops, now rivals entire industries in size.",
+    "Who is buying? In ThredUp's survey, 59 per cent of consumers worldwide shopped for second-hand apparel in 2025, up seven points in three years, and nearly three-quarters said rising prices were squeezing their clothing budgets. Generation Z and millennials are expected to drive 71 per cent of the market's growth through 2030, much of it from people buying used goods for the first time. For younger shoppers especially, hunting for a bargain has become a form of entertainment, even a badge of taste.",
+    "Price is only part of the story. Platforms have removed the old frictions: searchable inventories, authenticated luxury goods, buyer protection and one-tap payment. Brands that once feared resale now run their own trade-in programmes, hoping to keep customers inside their ecosystems. Even luxury houses, long hostile to discounting, have learned that a healthy second-hand price supports",
+    "the value of a new bag, and several now certify pre-owned pieces themselves.",
+    "There are caveats. Estimates vary wildly depending on what is counted — apparel only, or everything — and the environmental benefit depends on whether a used purchase replaces a new one or merely adds to the pile. Shipping millions of individual parcels across the country carries its own footprint, and the cheapest fast-fashion items are often too flimsy to survive a second owner.",
+    "But the cultural shift seems durable. For a generation raised on marketplaces, pre-owned no longer signals compromise; it signals sense. The wardrobe of the future may be assembled less from shop windows than from other people's closets — and the retailers who understand that earliest will be the ones still standing when the novelty wears off."
+   ],
+   "trans": [
+    "在慈善商店和奢侈品精品店之间的某个地方，二手购物失去了它的污名。2025年，全球二手服装、鞋类和配饰市场达到了约2570亿美元——大约占全球服装支出的十分之一。美国转售平台ThredUp预计，到2030年这一市场将达到3930亿美元，增速约为整个服装市场的两倍。",
+    "如果把家具、电子产品和汽车也算进来，美国的数字还要更大。OfferUp和GlobalData估计，2026年美国各类二手商品的支出将达到2467亿美元，一年内增长7.9%，约占全部零售支出的7.5%。曾经与拮据预算和慈善商店联系在一起的边缘习惯，如今在规模上已可与整个行业相匹敌。",
+    "谁在购买？在ThredUp的调查中，2025年全球59%的消费者购买过二手服装，三年内上升了七个百分点，近四分之三的人表示物价上涨正在挤压他们的服装预算。预计到2030年，Z世代和千禧一代将贡献该市场71%的增长，其中很大一部分来自首次购买二手商品的人。尤其对年轻购物者来说，淘便宜货已成为一种娱乐，甚至是品味的标志。",
+    "价格只是故事的一部分。平台消除了旧日的摩擦：可搜索的库存、经鉴定的奢侈品、买家保护和一键支付。曾经害怕转售的品牌如今运营自己的以旧换新计划，希望把顾客留在自己的生态系统内。就连长期敌视打折的奢侈品牌也认识到，健康的二手价格支撑着新包的价值，其中几家现在亲自为二手商品做认证。",
+    "也有需要注意的地方。估计数字因统计范围不同而差异巨大——是只算服装，还是算一切——而环境效益取决于二手购买是替代了新品，还是只是往堆里再添一件。在全国范围内运送数百万个单独包裹本身就有碳足迹，而最便宜的快时尚单品往往太不结实，经不起第二任主人。",
+    "但文化转变似乎是持久的。对于在电商平台上长大的一代人来说，“二手”不再意味着妥协，而是意味着明智。未来的衣橱可能更多地由别人的衣柜拼凑而成，而不是来自橱窗——而最早理解这一点的零售商，将是新鲜感消退后仍然屹立的那些。"
+   ],
+   "vocab": [
+    {
+     "word": "charity",
+     "ipa": "ˈtʃærəti",
+     "tag": "六级高频",
+     "main": "慈善；慈善机构",
+     "syn": "donation"
+    },
+    {
+     "word": "apparel",
+     "ipa": "əˈpærəl",
+     "tag": "",
+     "main": "服装",
+     "syn": "clothing"
+    },
+    {
+     "word": "resale",
+     "ipa": "ˈriːseɪl",
+     "tag": "",
+     "main": "转售",
+     "syn": "reselling"
+    },
+    {
+     "word": "fringe",
+     "ipa": "frɪndʒ",
+     "tag": "熟词僻义",
+     "main": "边缘的；刘海；边缘",
+     "syn": "marginal"
+    },
+    {
+     "word": "badge",
+     "ipa": "bædʒ",
+     "tag": "",
+     "main": "标志；徽章",
+     "syn": "symbol"
+    },
+    {
+     "word": "furniture",
+     "ipa": "ˈfɜːnɪtʃə(r)",
+     "tag": "",
+     "main": "家具",
+     "syn": "furnishings"
+    },
+    {
+     "word": "millennial",
+     "ipa": "mɪˈleniəl",
+     "tag": "",
+     "main": "千禧一代",
+     "syn": "Generation Y"
+    },
+    {
+     "word": "bargain",
+     "ipa": "ˈbɑːɡən",
+     "tag": "",
+     "main": "便宜货；交易",
+     "syn": "good deal"
+    },
+    {
+     "word": "protection",
+     "ipa": "prəˈtekʃn",
+     "tag": "六级高频",
+     "main": "保护",
+     "syn": "defence"
+    },
+    {
+     "word": "payment",
+     "ipa": "ˈpeɪmənt",
+     "tag": "",
+     "main": "支付；付款",
+     "syn": "transaction"
+    },
+    {
+     "word": "hostile",
+     "ipa": "ˈhɒstaɪl",
+     "tag": "六级高频",
+     "main": "敌视的",
+     "syn": "opposed"
+    },
+    {
+     "word": "certify",
+     "ipa": "ˈsɜːtɪfaɪ",
+     "tag": "",
+     "main": "认证；证明",
+     "syn": "confirm"
+    },
+    {
+     "word": "entertainment",
+     "ipa": "ˌentəˈteɪnmənt",
+     "tag": "",
+     "main": "娱乐",
+     "syn": "amusement"
+    },
+    {
+     "word": "parcel",
+     "ipa": "ˈpɑːsl",
+     "tag": "",
+     "main": "包裹",
+     "syn": "package"
+    },
+    {
+     "word": "footprint",
+     "ipa": "ˈfʊtprɪnt",
+     "tag": "熟词僻义",
+     "main": "碳足迹；足迹",
+     "syn": "impact"
+    },
+    {
+     "word": "flimsy",
+     "ipa": "ˈflɪmzi",
+     "tag": "",
+     "main": "不结实的",
+     "syn": "weak"
+    },
+    {
+     "word": "caveat",
+     "ipa": "ˈkæviæt",
+     "tag": "",
+     "main": "注意事项；警告",
+     "syn": "warning"
+    },
+    {
+     "word": "wardrobe",
+     "ipa": "ˈwɔːdrəʊb",
+     "tag": "",
+     "main": "衣橱；全部衣物",
+     "syn": "closet"
+    },
+    {
+     "word": "compromise",
+     "ipa": "ˈkɒmprəmaɪz",
+     "tag": "六级高频",
+     "main": "妥协；危害",
+     "syn": "concession"
+    },
+    {
+     "word": "boutique",
+     "ipa": "buːˈtiːk",
+     "tag": "超纲词",
+     "main": "精品店",
+     "syn": "small shop"
+    },
+    {
+     "word": "stigma",
+     "ipa": "ˈstɪɡmə",
+     "tag": "超纲词",
+     "main": "污名",
+     "syn": "shame"
+    },
+    {
+     "word": "authenticate",
+     "ipa": "ɔːˈθentɪkeɪt",
+     "tag": "超纲词",
+     "main": "鉴定真伪",
+     "syn": "verify"
+    }
+   ]
+  },
+  {
+   "topic": "传统文化",
+   "title": "How Chinese Tea Took Over the World's Cafés",
+   "source": "China Daily",
+   "sdate": "2026-11-26",
+   "wc": 1047,
+   "en": [
+    "On a March morning in Times Square, the queue outside a tea shop stretched down the block. The shop was HeyTea, a Chinese chain, and it sold more than 3,500 cups on its first day — with average daily sales since then above 2,000 cups. For comparison, a busy Starbucks sells up to 700 drinks a day, and an independent coffee shop perhaps 200 to 300. A few streets away, customers were lining up for Mixue, where an ice-cream cone costs 1.19 dollars and fresh lemonade 1.99, in a city where a cup of coffee typically costs six or seven. When Chagee opened its first American store, it sold more than 5,000 cups of tea in a single day.",
+    "These scenes would have puzzled an earlier generation of Chinese tea merchants. Tea is China's gift to the world — the word itself, in almost every language, traces back to Chinese — yet for a century the global café was ruled by coffee, and tea abroad mostly meant a teabag in hot water. That hierarchy is now being rearranged, cup by cup, by a wave of Chinese new-style tea brands: HeyTea, Chagee, Mixue, Naisnow, Molly Tea and dozens more. By June 2026, Chinese freshly made tea and coffee brands operated more than 15,100 stores overseas, adding 107 new outlets abroad in that month alone.",
+    "To understand the phenomenon, it helps to remember what tea means at home. China has cultivated and drunk tea for thousands of years, and the culture around it is elaborate: leaves are graded by mountain and season, water temperature is adjusted by variety, and the pouring itself is a small ceremony. Chagee's flagship teahouse in Hong Kong, an 11,000-square-foot space, is built around five ancient preparation techniques — boiling, brewing, whisking, steeping and extraction — presented as an immersive journey through millennia of tea culture. Visitors, the company says, make special trips to experience it.",
+    "The new-style brands took that inheritance and rebuilt it for the age of the smartphone. Instead of a quiet teapot, they offer jasmine milk tea, peach oolong, cheese foam and fruit teas in sealed cups, ordered by app, photographed for social media and priced for students. The drinks are recognisably",
+    "tea — the base is still brewed leaves — but the format is pure contemporary retail: bright stores, limited editions, collaborations with fashion and entertainment brands. The market they created is enormous. China's new-style tea beverage market reached 360 billion yuan last year and is forecast to reach 650 billion yuan by 2029.",
+    "Expansion abroad followed a deliberate route. Southeast Asia came first: Mixue opened its first overseas store in Hanoi in 2018 and now runs more than 4,700 stores outside China, most of them in the region. There, brands learned to adapt — adding tropical fruit, raising sweetness to local taste, and pairing Chinese tea bases with flavours the neighbourhood already loved. ChaPanda, founded in Sichuan in 2008, entered Thailand in 2024 and now operates in South Korea, the United States, France and Australia; about 40 per cent of its roughly 70 overseas branches are in Southeast Asia. The region's coffee and tea market, worth 9.9 billion dollars last year, rewarded the experiment.",
+    "Then came the symbolic markets. HeyTea entered Singapore in 2018, opened in New York in late 2023, and by 2026 ran more than 130 stores overseas, over 45 of them in the United States. Its drinks average around ten dollars — hardly cheap — yet the queues persist, suggesting customers are buying novelty and identity as much as refreshment. Observers note two forces behind the push: fierce competition at home, which squeezes margins and sends brands looking abroad, and a genuine curiosity among younger consumers worldwide about global food and drink cultures. An American flagship is also a certificate of arrival for a Chinese consumer brand.",
+    "The fusion works in the other direction too. Across Asia, cafés now blend East and West on the same menu: emblica Americanos, red bean lattes, espresso poured over traditional loose-leaf tea. What began as a beverage has become a private retreat from frenzied work and life, a place to sit, photograph and linger. Tea cafés were the fastest-growing restaurant category tracked by Technomic in 2026, with sales rising about 21 per cent to 17.7 billion dollars across the Asia-Pacific region.",
+    "Behind the brands stands a much older story. Tea was being cultivated in China more than two thousand years ago, and the techniques for processing it — picking, withering, rolling, fermenting, roasting — were refined over centuries into hundreds of regional varieties, from the green teas of Zhejiang to the dark fermented teas of Yunnan. In 2022, UNESCO added China's traditional tea processing techniques and associated social practices to its list of the intangible cultural heritage of humanity, recognising not just a drink but a whole way of gathering, greeting and slowing down. The new-style chains are, in effect, exporting that heritage in a plastic cup.",
+    "Young consumers are the engine. For them, a tea drink is an affordable luxury, a small daily ceremony that fits between lectures or after work, and — not incidentally — a photogenic object. Limited-edition cups are collected, collaborations sell out in hours, and a new store opening is treated as an event rather than a shop. Brands design for the camera as carefully as for the palate: layered colours, visible fruit, foam that holds its shape. Critics call it marketing; the queues call it lunch.",
+    "Challenges remain. Rents in New York are not rents in Chengdu; supply chains for fresh fruit and milk must be rebuilt country by country; and tastes that delight in Bangkok may flop in Berlin. Some brands will over-expand and retreat, as restaurant chains usually do. There is also a subtler question: when tea becomes a sugary, photogenic, app-ordered drink, how much of the old culture survives the journey?",
+    "The brands' answer is that culture travels by being tasted. A teenager in Seoul who queues for jasmine milk tea today may ask tomorrow where jasmine tea comes from, how it is scented, and why the leaves matter. HeyTea says its aim is to become a global brand by introducing younger consumers to Chinese tea through new products and experiences. Judging by the queues — in Times Square, in Seoul, where one opening drew 600 online orders in five minutes — the introduction is going well. The world's cafés were built on a bean from Ethiopia and a ritual from Italy. They are now making room, cup by cup, for a leaf from China."
+   ],
+   "trans": [
+    "三月的一个早晨，时代广场一家茶饮店外的队伍排到了街区尽头。这家店是中国的连锁品牌喜茶，开业第一天就卖出了3500多杯——此后日均销量超过2000杯。相比之下，一家繁忙的星巴克每天最多卖700杯，独立咖啡店大约200到300杯。几条街外，顾客们在蜜雪冰城排队，那里的冰淇淋蛋筒售价1.19美元，新鲜柠檬水1.99美元，而在这座城市，一杯咖啡通常要六七美元。霸王茶姬美国首店开业时，一天卖出了5000多杯茶。",
+    "这些场景会让老一代中国茶商感到困惑。茶是中国送给世界的礼物——几乎每种语言中的“茶”字都可以追溯到中文——然而一个世纪以来，全球咖啡馆由咖啡统治，国外的茶大多意味着热水里泡一个茶包。这一格局如今正被一波中国新式茶饮品牌一杯一杯地重新排列：喜茶、霸王茶姬、蜜雪冰城、奈雪的茶、茉莉奶白，还有几十个其他品牌。截至2026年6月，中国现制茶饮和咖啡品牌在海外经营着超过15100家门店，仅当月就在海外新增了107家。",
+    "要理解这一现象，不妨回想茶在国内意味着什么。中国种植和饮用茶叶已有数千年历史，围绕茶的文化十分讲究：茶叶按山场和季节分级，水温随品种调整，冲泡本身就是一场小小的仪式。霸王茶姬位于香港的旗舰茶馆占地11000平方英尺，围绕五种古老的制茶技艺——煮、泡、点、萃、提——打造沉浸式的千年茶文化之旅。该公司表示，访客们会专程前来体验。",
+    "新式茶饮品牌继承了这份遗产，并为智能手机时代重建了它。它们提供的不是安静的茶壶，而是茉莉奶茶、桃香乌龙、芝士奶盖和密封杯装的水果茶，通过应用程序下单，拍照发社交媒体，定价面向学生。这些饮品仍然可以辨认出是茶——基底仍是冲泡的茶叶——但形式是纯粹的当代零售：明亮的门店、限量款、与时尚和娱乐品牌的联名。它们创造的市场是巨大的。中国新式茶饮市场去年达到3600亿元，预计到2029年将达到6500亿元。",
+    "海外扩张遵循了一条深思熟虑的路线。东南亚是第一站：蜜雪冰城2018年在河内开设了首家海外门店，如今在中国境外经营着4700多家门店，大部分在该地区。在那里，品牌学会了适应——加入热带水果、把甜度提高到当地口味、将中国茶底与街区已经喜爱的风味搭配。2008年在四川创立的茶百道2024年进入泰国，如今在韩国、美国、法国和澳大利亚都有业务；其约70家海外分店中约40%位于东南亚。该地区去年价值99亿美元的咖啡和茶市场回报了这一实验。",
+    "然后是具有象征意义的市场。喜茶2018年进入新加坡，2023年底在纽约开业，到2026年已在海外经营130多家门店，其中45多家在美国。它的饮品平均约10美元——并不便宜——但队伍依然存在，表明顾客购买的既是新奇和身份认同，也是清凉。观察人士指出这一扩张背后的两种力量：国内激烈的竞争挤压利润，迫使品牌向海外寻找出路；以及全球年轻消费者对世界饮食文化的真正好奇。对中国消费品牌来说，一家美国旗舰店也是一张“抵达”的证书。",
+    "这种融合也向另一个方向运作。在亚洲各地，咖啡馆如今在同一份菜单上融合东西方：油柑美式、红豆拿铁、把浓缩咖啡浇在传统散茶上。最初只是一种饮品，如今已成为逃离忙碌的工作和生活的私人避风港，一个可以坐下、拍照和流连的地方。茶饮咖啡馆是Technomic在2026年追踪的增长最快的餐饮类别，亚太地区销售额增长约21%，达到177亿美元。",
+    "品牌背后是一个古老得多的故事。两千多年前，中国就已经开始种植茶叶，制茶技艺——采摘、萎凋、揉捻、发酵、烘焙——经过几个世纪的精炼，发展出数百个地方品种，从浙江的绿茶到云南的黑茶。2022年，联合国教科文组织将中国传统制茶技艺及其相关习俗列入人类非物质文化遗产名录，认可的不仅是一种饮品，更是一整套相聚、问候和放慢脚步的方式。新式茶饮连锁实际上是在用塑料杯出口这份遗产。",
+    "年轻消费者是引擎。对他们来说，一杯茶饮是负担得起的奢侈，是课间或下班后的一场小小日常仪式，而且——并非偶然地——是一个上镜的物件。限量款杯子被收藏，联名款几小时售罄，新店开业被当作活动而非商店。品牌为镜头设计得和为味蕾设计一样用心：分层的颜色、看得见的果肉、能保持形状的奶盖。批评者称之为营销；排队的人称之为午餐。",
+    "挑战依然存在。纽约的租金不是成都的租金；新鲜水果和牛奶的供应链必须逐国重建；在曼谷大受欢迎的口味在柏林可能无人问津。一些品牌会过度扩张然后撤退，就像餐饮连锁通常做的那样。还有一个更微妙的问题：当茶变成一种含糖的、上镜的、通过应用程序下单的饮品时，古老的文化在旅途中能保留多少？",
+    "品牌的回答是：文化通过被品尝而传播。今天在首尔排队买茉莉奶茶的青少年，明天可能会问茉莉花茶从哪里来、如何窨制、为什么茶叶重要。喜茶表示，其目标是通过新产品和体验向年轻消费者介绍中国茶，从而成为全球品牌。从排队的情况判断——在时代广场，在首尔，那里一家门店开业五分钟内就收到了600个线上订单——这次介绍进展顺利。世界的咖啡馆建立在埃塞俄比亚的咖啡豆和意大利的仪式之上。如今，它们正一杯一杯地为一片来自中国的叶子腾出空间。"
+   ],
+   "vocab": [
+    {
+     "word": "queue",
+     "ipa": "kjuː",
+     "tag": "六级高频",
+     "main": "排队；队伍",
+     "syn": "line"
+    },
+    {
+     "word": "ancient",
+     "ipa": "ˈeɪnʃənt",
+     "tag": "",
+     "main": "古老的",
+     "syn": "old"
+    },
+    {
+     "word": "phenomenon",
+     "ipa": "fɪˈnɒmɪnən",
+     "tag": "六级高频",
+     "main": "现象",
+     "syn": "occurrence"
+    },
+    {
+     "word": "elaborate",
+     "ipa": "ɪˈlæbərət",
+     "tag": "",
+     "main": "讲究的；复杂的；详细说明",
+     "syn": "detailed"
+    },
+    {
+     "word": "inheritance",
+     "ipa": "ɪnˈherɪtəns",
+     "tag": "",
+     "main": "遗产；继承",
+     "syn": "heritage"
+    },
+    {
+     "word": "contemporary",
+     "ipa": "kənˈtemprəri",
+     "tag": "六级高频",
+     "main": "当代的",
+     "syn": "modern"
+    },
+    {
+     "word": "technique",
+     "ipa": "tekˈniːk",
+     "tag": "",
+     "main": "技艺；技巧",
+     "syn": "method"
+    },
+    {
+     "word": "beverage",
+     "ipa": "ˈbevərɪdʒ",
+     "tag": "六级高频",
+     "main": "饮料",
+     "syn": "drink"
+    },
+    {
+     "word": "smartphone",
+     "ipa": "ˈsmɑːtfəʊn",
+     "tag": "",
+     "main": "智能手机",
+     "syn": "mobile phone"
+    },
+    {
+     "word": "competition",
+     "ipa": "ˌkɒmpəˈtɪʃn",
+     "tag": "六级高频",
+     "main": "竞争",
+     "syn": "rivalry"
+    },
+    {
+     "word": "certificate",
+     "ipa": "səˈtɪfɪkət",
+     "tag": "",
+     "main": "证书",
+     "syn": "licence"
+    },
+    {
+     "word": "branch",
+     "ipa": "brɑːntʃ",
+     "tag": "熟词僻义",
+     "main": "分店；分支；树枝",
+     "syn": "outlet"
+    },
+    {
+     "word": "symbolic",
+     "ipa": "sɪmˈbɒlɪk",
+     "tag": "",
+     "main": "象征性的",
+     "syn": "representative"
+    },
+    {
+     "word": "novelty",
+     "ipa": "ˈnɒvlti",
+     "tag": "",
+     "main": "新奇",
+     "syn": "newness"
+    },
+    {
+     "word": "identity",
+     "ipa": "aɪˈdentəti",
+     "tag": "六级高频",
+     "main": "身份认同；身份",
+     "syn": "character"
+    },
+    {
+     "word": "blend",
+     "ipa": "blend",
+     "tag": "",
+     "main": "融合；混合",
+     "syn": "mix"
+    },
+    {
+     "word": "curiosity",
+     "ipa": "ˌkjʊəriˈɒsəti",
+     "tag": "六级高频",
+     "main": "好奇心",
+     "syn": "interest"
+    },
+    {
+     "word": "cultivate",
+     "ipa": "ˈkʌltɪveɪt",
+     "tag": "六级高频",
+     "main": "种植；培养",
+     "syn": "grow"
+    },
+    {
+     "word": "export",
+     "ipa": "ɪkˈspɔːt",
+     "tag": "",
+     "main": "出口；输出",
+     "syn": "sell abroad"
+    },
+    {
+     "word": "linger",
+     "ipa": "ˈlɪŋɡə(r)",
+     "tag": "",
+     "main": "流连；徘徊",
+     "syn": "stay"
+    },
+    {
+     "word": "hierarchy",
+     "ipa": "ˈhaɪərɑːki",
+     "tag": "超纲词",
+     "main": "等级制度；层级",
+     "syn": "ranking"
+    },
+    {
+     "word": "photogenic",
+     "ipa": "ˌfəʊtəʊˈdʒenɪk",
+     "tag": "超纲词",
+     "main": "上镜的",
+     "syn": "camera-friendly"
+    }
+   ]
+  }
+ ]
+}

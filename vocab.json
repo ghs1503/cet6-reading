@@ -39,6 +39,19 @@
   ]
  },
  {
+  "word": "absent",
+  "ipa": "ˈæbsənt",
+  "tag": "",
+  "main": "缺席的；不存在的",
+  "syn": "missing",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "The River That Remembered Its Fish"
+   }
+  ]
+ },
+ {
   "word": "absorb",
   "ipa": "əbˈzɔːb",
   "tag": "六级高频",
@@ -591,6 +604,19 @@
   ]
  },
  {
+  "word": "afford",
+  "ipa": "əˈfɔːd",
+  "tag": "六级高频",
+  "main": "负担得起",
+  "syn": "manage",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "Solid-State Batteries Finally Reach the Factory Floor"
+   }
+  ]
+ },
+ {
   "word": "agree",
   "ipa": "əˈɡriː",
   "tag": "六级高频",
@@ -682,6 +708,19 @@
    {
     "date": "2026-12-08",
     "title": "Antarctic Sea Ice Hits a Record Low — Again"
+   }
+  ]
+ },
+ {
+  "word": "algorithm",
+  "ipa": "ˈælɡərɪðəm",
+  "tag": "",
+  "main": "算法",
+  "syn": "formula",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "The Toolbelt Generation Chooses a Trade"
    }
   ]
  },
@@ -816,6 +855,19 @@
   ]
  },
  {
+  "word": "ancient",
+  "ipa": "ˈeɪnʃənt",
+  "tag": "",
+  "main": "古老的",
+  "syn": "old",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "How Chinese Tea Took Over the World's Cafés"
+   }
+  ]
+ },
+ {
   "word": "anhydrobiosis",
   "ipa": "ænˌhaɪdrəʊbaɪˈəʊsɪs",
   "tag": "超纲词",
@@ -876,6 +928,19 @@
   ]
  },
  {
+  "word": "apparel",
+  "ipa": "əˈpærəl",
+  "tag": "",
+  "main": "服装",
+  "syn": "clothing",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "Second-Hand Is the New First Choice"
+   }
+  ]
+ },
+ {
   "word": "apparent",
   "ipa": "əˈpærənt",
   "tag": "",
@@ -885,6 +950,19 @@
    {
     "date": "2026-12-01",
     "title": "The Ocean Fund That Lost £200m"
+   }
+  ]
+ },
+ {
+  "word": "appeal",
+  "ipa": "əˈpiːl",
+  "tag": "六级高频",
+  "main": "吸引力；呼吁；上诉",
+  "syn": "attraction",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "Solid-State Batteries Finally Reach the Factory Floor"
    }
   ]
  },
@@ -963,6 +1041,19 @@
    {
     "date": "2026-12-05",
     "title": "Later School Bells, Longer Sleep: The Case for Letting Teenagers Sleep In"
+   }
+  ]
+ },
+ {
+  "word": "apprenticeship",
+  "ipa": "əˈprentɪsʃɪp",
+  "tag": "",
+  "main": "学徒制",
+  "syn": "training",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "The Toolbelt Generation Chooses a Trade"
    }
   ]
  },
@@ -1311,6 +1402,19 @@
   ]
  },
  {
+  "word": "authenticate",
+  "ipa": "ɔːˈθentɪkeɪt",
+  "tag": "超纲词",
+  "main": "鉴定真伪",
+  "syn": "verify",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "Second-Hand Is the New First Choice"
+   }
+  ]
+ },
+ {
   "word": "authority",
   "ipa": "ɔːˈθɒrəti",
   "tag": "六级高频",
@@ -1427,6 +1531,19 @@
   ]
  },
  {
+  "word": "awkward",
+  "ipa": "ˈɔːkwəd",
+  "tag": "六级高频",
+  "main": "尴尬的",
+  "syn": "uncomfortable",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "Vitamin S: The Case for Talking to Strangers"
+   }
+  ]
+ },
+ {
   "word": "backbone",
   "ipa": "ˈbækˌbəʊn",
   "tag": "",
@@ -1488,6 +1605,19 @@
    {
     "date": "2026-12-01",
     "title": "Workers Now Rank Flexibility Above Pay"
+   }
+  ]
+ },
+ {
+  "word": "badge",
+  "ipa": "bædʒ",
+  "tag": "",
+  "main": "标志；徽章",
+  "syn": "symbol",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "Second-Hand Is the New First Choice"
    }
   ]
  },
@@ -1561,6 +1691,19 @@
    {
     "date": "2026-12-04",
     "title": "From Scarcity to Surplus: The Coffee Cycle Turns"
+   }
+  ]
+ },
+ {
+  "word": "bargain",
+  "ipa": "ˈbɑːɡən",
+  "tag": "",
+  "main": "便宜货；交易",
+  "syn": "good deal",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "Second-Hand Is the New First Choice"
    }
   ]
  },
@@ -1740,6 +1883,19 @@
   ]
  },
  {
+  "word": "benign",
+  "ipa": "bɪˈnaɪn",
+  "tag": "",
+  "main": "友善的；良性的",
+  "syn": "harmless",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "Vitamin S: The Case for Talking to Strangers"
+   }
+  ]
+ },
+ {
   "word": "bet",
   "ipa": "bet",
   "tag": "六级高频",
@@ -1762,6 +1918,19 @@
    {
     "date": "2026-12-04",
     "title": "School Loneliness Is Rising Around the World"
+   }
+  ]
+ },
+ {
+  "word": "beverage",
+  "ipa": "ˈbevərɪdʒ",
+  "tag": "六级高频",
+  "main": "饮料",
+  "syn": "drink",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "How Chinese Tea Took Over the World's Cafés"
    }
   ]
  },
@@ -1861,6 +2030,19 @@
    {
     "date": "2026-12-09",
     "title": "We Know Mars Better Than Our Own Ocean Floor"
+   }
+  ]
+ },
+ {
+  "word": "blend",
+  "ipa": "blend",
+  "tag": "",
+  "main": "融合；混合",
+  "syn": "mix",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "How Chinese Tea Took Over the World's Cafés"
    }
   ]
  },
@@ -1969,6 +2151,19 @@
   ]
  },
  {
+  "word": "bond",
+  "ipa": "bɒnd",
+  "tag": "熟词僻义",
+  "main": "纽带；联系；债券",
+  "syn": "tie",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "Vitamin S: The Case for Talking to Strangers"
+   }
+  ]
+ },
+ {
   "word": "boom",
   "ipa": "buːm",
   "tag": "六级高频",
@@ -1982,6 +2177,19 @@
    {
     "date": "2026-12-03",
     "title": "Workers Take the Smallest Slice of the Pie in Nearly a Century"
+   }
+  ]
+ },
+ {
+  "word": "boost",
+  "ipa": "buːst",
+  "tag": "六级高频",
+  "main": "提升；促进；推动",
+  "syn": "increase",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "Vitamin S: The Case for Talking to Strangers"
    }
   ]
  },
@@ -2038,6 +2246,19 @@
   ]
  },
  {
+  "word": "bounce back",
+  "ipa": "baʊns bæk",
+  "tag": "",
+  "main": "恢复；反弹",
+  "syn": "recover",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "The River That Remembered Its Fish"
+   }
+  ]
+ },
+ {
   "word": "boundary",
   "ipa": "ˈbaʊndri",
   "tag": "",
@@ -2047,6 +2268,32 @@
    {
     "date": "2026-12-01",
     "title": "The Young Hikers Finding Friendship Off the Screen"
+   }
+  ]
+ },
+ {
+  "word": "boutique",
+  "ipa": "buːˈtiːk",
+  "tag": "超纲词",
+  "main": "精品店",
+  "syn": "small shop",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "Second-Hand Is the New First Choice"
+   }
+  ]
+ },
+ {
+  "word": "branch",
+  "ipa": "brɑːntʃ",
+  "tag": "熟词僻义",
+  "main": "分店；分支；树枝",
+  "syn": "outlet",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "How Chinese Tea Took Over the World's Cafés"
    }
   ]
  },
@@ -2270,6 +2517,19 @@
   ]
  },
  {
+  "word": "calculation",
+  "ipa": "ˌkælkjuˈleɪʃn",
+  "tag": "",
+  "main": "算计；计算",
+  "syn": "reckoning",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "The Toolbelt Generation Chooses a Trade"
+   }
+  ]
+ },
+ {
   "word": "calm",
   "ipa": "kɑːm",
   "tag": "",
@@ -2459,6 +2719,19 @@
   ]
  },
  {
+  "word": "carpenter",
+  "ipa": "ˈkɑːpəntə(r)",
+  "tag": "",
+  "main": "木匠",
+  "syn": "woodworker",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "The Toolbelt Generation Chooses a Trade"
+   }
+  ]
+ },
+ {
   "word": "carrier",
   "ipa": "ˈkæriə",
   "tag": "",
@@ -2481,6 +2754,19 @@
    {
     "date": "2026-12-06",
     "title": "China's Living Traditions Find New Life"
+   }
+  ]
+ },
+ {
+  "word": "cashier",
+  "ipa": "kæˈʃɪə(r)",
+  "tag": "",
+  "main": "收银员",
+  "syn": "clerk",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "Vitamin S: The Case for Talking to Strangers"
    }
   ]
  },
@@ -2592,6 +2878,19 @@
   ]
  },
  {
+  "word": "caveat",
+  "ipa": "ˈkæviæt",
+  "tag": "",
+  "main": "注意事项；警告",
+  "syn": "warning",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "Second-Hand Is the New First Choice"
+   }
+  ]
+ },
+ {
   "word": "cede",
   "ipa": "siːd",
   "tag": "熟词僻义考点",
@@ -2683,6 +2982,19 @@
   ]
  },
  {
+  "word": "certificate",
+  "ipa": "səˈtɪfɪkət",
+  "tag": "",
+  "main": "证书",
+  "syn": "licence",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "How Chinese Tea Took Over the World's Cafés"
+   }
+  ]
+ },
+ {
   "word": "certified",
   "ipa": "ˈsɜːtɪfaɪd",
   "tag": "",
@@ -2696,6 +3008,19 @@
    {
     "date": "2026-12-02",
     "title": "Young Hands, Old Crafts: Heritage Finds New Life"
+   }
+  ]
+ },
+ {
+  "word": "certify",
+  "ipa": "ˈsɜːtɪfaɪ",
+  "tag": "",
+  "main": "认证；证明",
+  "syn": "confirm",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "Second-Hand Is the New First Choice"
    }
   ]
  },
@@ -2756,6 +3081,19 @@
   ]
  },
  {
+  "word": "channel",
+  "ipa": "ˈtʃænl",
+  "tag": "熟词僻义",
+  "main": "河道；渠道；频道",
+  "syn": "waterway",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "The River That Remembered Its Fish"
+   }
+  ]
+ },
+ {
   "word": "chaos",
   "ipa": "ˈkeɪɒs",
   "tag": "",
@@ -2795,6 +3133,19 @@
    {
     "date": "2026-12-04",
     "title": "A Thousand Hands Keep the Old Crafts Alive"
+   }
+  ]
+ },
+ {
+  "word": "charity",
+  "ipa": "ˈtʃærəti",
+  "tag": "六级高频",
+  "main": "慈善；慈善机构",
+  "syn": "donation",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "Second-Hand Is the New First Choice"
    }
   ]
  },
@@ -3185,6 +3536,19 @@
   ]
  },
  {
+  "word": "command",
+  "ipa": "kəˈmɑːnd",
+  "tag": "熟词僻义",
+  "main": "博得；值得；命令；指挥",
+  "syn": "earn",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "The Toolbelt Generation Chooses a Trade"
+   }
+  ]
+ },
+ {
   "word": "commercial",
   "ipa": "kəˈmɜːʃl",
   "tag": "六级高频",
@@ -3263,6 +3627,19 @@
    {
     "date": "2026-12-01",
     "title": "Workers Now Rank Flexibility Above Pay"
+   }
+  ]
+ },
+ {
+  "word": "commuter",
+  "ipa": "kəˈmjuːtə(r)",
+  "tag": "",
+  "main": "通勤者",
+  "syn": "traveller",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "Vitamin S: The Case for Talking to Strangers"
    }
   ]
  },
@@ -3391,6 +3768,19 @@
   ]
  },
  {
+  "word": "competition",
+  "ipa": "ˌkɒmpəˈtɪʃn",
+  "tag": "六级高频",
+  "main": "竞争",
+  "syn": "rivalry",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "How Chinese Tea Took Over the World's Cafés"
+   }
+  ]
+ },
+ {
   "word": "competitive",
   "ipa": "kəmˈpetətɪv",
   "tag": "",
@@ -3504,6 +3894,19 @@
    {
     "date": "2026-12-11",
     "title": "The Four-Day Week's Second Act"
+   }
+  ]
+ },
+ {
+  "word": "compromise",
+  "ipa": "ˈkɒmprəmaɪz",
+  "tag": "六级高频",
+  "main": "妥协；危害",
+  "syn": "concession",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "Second-Hand Is the New First Choice"
    }
   ]
  },
@@ -3827,6 +4230,19 @@
   ]
  },
  {
+  "word": "construction",
+  "ipa": "kənˈstrʌkʃn",
+  "tag": "",
+  "main": "建筑；建设",
+  "syn": "building",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "The Toolbelt Generation Chooses a Trade"
+   }
+  ]
+ },
+ {
   "word": "consultancy",
   "ipa": "kənˈsʌltənsi",
   "tag": "超纲词",
@@ -3883,6 +4299,19 @@
    {
     "date": "2026-12-04",
     "title": "From Scarcity to Surplus: The Coffee Cycle Turns"
+   }
+  ]
+ },
+ {
+  "word": "contemporary",
+  "ipa": "kənˈtemprəri",
+  "tag": "六级高频",
+  "main": "当代的",
+  "syn": "modern",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "How Chinese Tea Took Over the World's Cafés"
    }
   ]
  },
@@ -4098,6 +4527,19 @@
    {
     "date": "2026-12-07",
     "title": "FT Journalists Fight a Four-Day Office Order"
+   }
+  ]
+ },
+ {
+  "word": "crack",
+  "ipa": "kræk",
+  "tag": "",
+  "main": "裂纹；破裂；破解",
+  "syn": "split",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "Solid-State Batteries Finally Reach the Factory Floor"
    }
   ]
  },
@@ -4374,6 +4816,19 @@
   ]
  },
  {
+  "word": "cultivate",
+  "ipa": "ˈkʌltɪveɪt",
+  "tag": "六级高频",
+  "main": "种植；培养",
+  "syn": "grow",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "How Chinese Tea Took Over the World's Cafés"
+   }
+  ]
+ },
+ {
   "word": "cultural",
   "ipa": "ˈkʌltʃərəl",
   "tag": "六级高频",
@@ -4396,6 +4851,19 @@
    {
     "date": "2026-12-02",
     "title": "Phone-Free Schools: Small Gains, Honest Limits"
+   }
+  ]
+ },
+ {
+  "word": "curiosity",
+  "ipa": "ˌkjʊəriˈɒsəti",
+  "tag": "六级高频",
+  "main": "好奇心",
+  "syn": "interest",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "How Chinese Tea Took Over the World's Cafés"
    }
   ]
  },
@@ -4576,6 +5044,19 @@
   ]
  },
  {
+  "word": "debt",
+  "ipa": "det",
+  "tag": "六级高频",
+  "main": "债务",
+  "syn": "liability",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "The Toolbelt Generation Chooses a Trade"
+   }
+  ]
+ },
+ {
   "word": "debut",
   "ipa": "ˈdeɪbjuː",
   "tag": "",
@@ -4585,6 +5066,19 @@
    {
     "date": "2026-12-11",
     "title": "Old Hands, New Audiences: China's Crafts Find a Second Life"
+   }
+  ]
+ },
+ {
+  "word": "decade",
+  "ipa": "ˈdekeɪd",
+  "tag": "六级高频",
+  "main": "十年",
+  "syn": "ten years",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "The River That Remembered Its Fish"
    }
   ]
  },
@@ -4877,6 +5371,32 @@
    {
     "date": "2026-11-30",
     "title": "Small Changes, a Healthier Heart"
+   }
+  ]
+ },
+ {
+  "word": "demographic",
+  "ipa": "ˌdeməˈɡræfɪk",
+  "tag": "超纲词",
+  "main": "人口结构的",
+  "syn": "population",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "The Toolbelt Generation Chooses a Trade"
+   }
+  ]
+ },
+ {
+  "word": "demolish",
+  "ipa": "dɪˈmɒlɪʃ",
+  "tag": "",
+  "main": "拆除",
+  "syn": "tear down",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "The River That Remembered Its Fish"
    }
   ]
  },
@@ -5881,6 +6401,19 @@
   ]
  },
  {
+  "word": "dub",
+  "ipa": "dʌb",
+  "tag": "超纲词",
+  "main": "把…称为",
+  "syn": "call",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "The Toolbelt Generation Chooses a Trade"
+   }
+  ]
+ },
+ {
   "word": "due",
   "ipa": "djuː",
   "tag": "六级高频",
@@ -6058,6 +6591,58 @@
   ]
  },
  {
+  "word": "efficient",
+  "ipa": "ɪˈfɪʃnt",
+  "tag": "六级高频",
+  "main": "高效的",
+  "syn": "effective",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "Vitamin S: The Case for Talking to Strangers"
+   }
+  ]
+ },
+ {
+  "word": "elaborate",
+  "ipa": "ɪˈlæbərət",
+  "tag": "",
+  "main": "讲究的；复杂的；详细说明",
+  "syn": "detailed",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "How Chinese Tea Took Over the World's Cafés"
+   }
+  ]
+ },
+ {
+  "word": "electrician",
+  "ipa": "ɪˌlekˈtrɪʃn",
+  "tag": "",
+  "main": "电工",
+  "syn": "electrical worker",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "The Toolbelt Generation Chooses a Trade"
+   }
+  ]
+ },
+ {
+  "word": "electrode",
+  "ipa": "ɪˈlektrəʊd",
+  "tag": "超纲词",
+  "main": "电极",
+  "syn": "terminal",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "Solid-State Batteries Finally Reach the Factory Floor"
+   }
+  ]
+ },
+ {
   "word": "element",
   "ipa": "ˈelɪmənt",
   "tag": "六级高频",
@@ -6080,6 +6665,19 @@
    {
     "date": "2026-12-03",
     "title": "One in Three Young People Turn to AI for Friendship"
+   }
+  ]
+ },
+ {
+  "word": "elevator",
+  "ipa": "ˈelɪveɪtə(r)",
+  "tag": "",
+  "main": "电梯",
+  "syn": "lift",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "The River That Remembered Its Fish"
    }
   ]
  },
@@ -6188,6 +6786,19 @@
    {
     "date": "2026-12-09",
     "title": "We Know Mars Better Than Our Own Ocean Floor"
+   }
+  ]
+ },
+ {
+  "word": "emphasis",
+  "ipa": "ˈemfəsɪs",
+  "tag": "六级高频",
+  "main": "强调；重心",
+  "syn": "stress",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "The Toolbelt Generation Chooses a Trade"
    }
   ]
  },
@@ -6394,6 +7005,19 @@
   ]
  },
  {
+  "word": "entertainment",
+  "ipa": "ˌentəˈteɪnmənt",
+  "tag": "",
+  "main": "娱乐",
+  "syn": "amusement",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "Second-Hand Is the New First Choice"
+   }
+  ]
+ },
+ {
   "word": "enthusiasm",
   "ipa": "ɪnˈθjuːziæzəm",
   "tag": "六级高频",
@@ -6468,6 +7092,19 @@
    {
     "date": "2026-12-05",
     "title": "Better Homework, Worse Exams: The AI Learning Penalty"
+   }
+  ]
+ },
+ {
+  "word": "entry-level",
+  "ipa": "ˈentri levl",
+  "tag": "",
+  "main": "入门级的",
+  "syn": "junior",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "The Toolbelt Generation Chooses a Trade"
    }
   ]
  },
@@ -6767,6 +7404,19 @@
   ]
  },
  {
+  "word": "exodus",
+  "ipa": "ˈeksədəs",
+  "tag": "超纲词",
+  "main": "大批离开",
+  "syn": "departure",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "The Toolbelt Generation Chooses a Trade"
+   }
+  ]
+ },
+ {
   "word": "exoplanet",
   "ipa": "ˌeksəʊˈplænɪt",
   "tag": "超纲词",
@@ -6866,6 +7516,19 @@
   ]
  },
  {
+  "word": "expensive",
+  "ipa": "ɪkˈspensɪv",
+  "tag": "",
+  "main": "昂贵的",
+  "syn": "costly",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "Solid-State Batteries Finally Reach the Factory Floor"
+   }
+  ]
+ },
+ {
   "word": "experience",
   "ipa": "ɪkˈspɪəriəns",
   "tag": "六级高频",
@@ -6918,6 +7581,19 @@
    {
     "date": "2026-12-03",
     "title": "Is AI Becoming Too Big to Slow Down?"
+   }
+  ]
+ },
+ {
+  "word": "export",
+  "ipa": "ɪkˈspɔːt",
+  "tag": "",
+  "main": "出口；输出",
+  "syn": "sell abroad",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "How Chinese Tea Took Over the World's Cafés"
    }
   ]
  },
@@ -7059,6 +7735,19 @@
    {
     "date": "2026-12-08",
     "title": "Antarctic Sea Ice Hits a Record Low — Again"
+   }
+  ]
+ },
+ {
+  "word": "extrovert",
+  "ipa": "ˈekstrəvɜːt",
+  "tag": "超纲词",
+  "main": "外向的人",
+  "syn": "outgoing person",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "Vitamin S: The Case for Talking to Strangers"
    }
   ]
  },
@@ -7547,6 +8236,19 @@
   ]
  },
  {
+  "word": "flagship",
+  "ipa": "ˈflæɡʃɪp",
+  "tag": "超纲词",
+  "main": "旗舰产品",
+  "syn": "leading product",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "Solid-State Batteries Finally Reach the Factory Floor"
+   }
+  ]
+ },
+ {
   "word": "flammable",
   "ipa": "ˈflæməbl",
   "tag": "",
@@ -7625,6 +8327,19 @@
    {
     "date": "2026-12-11",
     "title": "Quantum Computers Learn to Fix Their Own Mistakes"
+   }
+  ]
+ },
+ {
+  "word": "flimsy",
+  "ipa": "ˈflɪmzi",
+  "tag": "",
+  "main": "不结实的",
+  "syn": "weak",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "Second-Hand Is the New First Choice"
    }
   ]
  },
@@ -7716,6 +8431,19 @@
    {
     "date": "2026-12-09",
     "title": "Black Friday Breaks Records — But Shoppers Bought Essentials"
+   }
+  ]
+ },
+ {
+  "word": "footprint",
+  "ipa": "ˈfʊtprɪnt",
+  "tag": "熟词僻义",
+  "main": "碳足迹；足迹",
+  "syn": "impact",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "Second-Hand Is the New First Choice"
    }
   ]
  },
@@ -7955,6 +8683,19 @@
   ]
  },
  {
+  "word": "fringe",
+  "ipa": "frɪndʒ",
+  "tag": "熟词僻义",
+  "main": "边缘的；刘海；边缘",
+  "syn": "marginal",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "Second-Hand Is the New First Choice"
+   }
+  ]
+ },
+ {
   "word": "frontier",
   "ipa": "ˈfrʌntɪə",
   "tag": "六级高频",
@@ -7981,6 +8722,19 @@
    {
     "date": "2026-12-03",
     "title": "Electric Cars Overtake Petrol in Europe — For a Whole Year"
+   }
+  ]
+ },
+ {
+  "word": "furniture",
+  "ipa": "ˈfɜːnɪtʃə(r)",
+  "tag": "",
+  "main": "家具",
+  "syn": "furnishings",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "Second-Hand Is the New First Choice"
    }
   ]
  },
@@ -8401,6 +9155,19 @@
   ]
  },
  {
+  "word": "greet",
+  "ipa": "ɡriːt",
+  "tag": "",
+  "main": "打招呼；问候",
+  "syn": "welcome",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "Vitamin S: The Case for Talking to Strangers"
+   }
+  ]
+ },
+ {
   "word": "grip",
   "ipa": "ɡrɪp",
   "tag": "熟词僻义",
@@ -8509,6 +9276,19 @@
    {
     "date": "2026-12-05",
     "title": "AI Toys Are Facing Extinction This Christmas"
+   }
+  ]
+ },
+ {
+  "word": "habitat",
+  "ipa": "ˈhæbɪtæt",
+  "tag": "六级高频",
+  "main": "栖息地",
+  "syn": "home",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "The River That Remembered Its Fish"
    }
   ]
  },
@@ -8634,6 +9414,19 @@
    {
     "date": "2026-11-26",
     "title": "Can AI Actually Help the Climate? Nations Want to Harness the Technology to Cut Emissions"
+   }
+  ]
+ },
+ {
+  "word": "hatchback",
+  "ipa": "ˈhætʃbæk",
+  "tag": "超纲词",
+  "main": "两厢车",
+  "syn": "compact car",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "Solid-State Batteries Finally Reach the Factory Floor"
    }
   ]
  },
@@ -8831,6 +9624,19 @@
   ]
  },
  {
+  "word": "hierarchy",
+  "ipa": "ˈhaɪərɑːki",
+  "tag": "超纲词",
+  "main": "等级制度；层级",
+  "syn": "ranking",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "How Chinese Tea Took Over the World's Cafés"
+   }
+  ]
+ },
+ {
   "word": "highlight",
   "ipa": "ˈhaɪlaɪt",
   "tag": "",
@@ -8961,6 +9767,19 @@
   ]
  },
  {
+  "word": "hostile",
+  "ipa": "ˈhɒstaɪl",
+  "tag": "六级高频",
+  "main": "敌视的",
+  "syn": "opposed",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "Second-Hand Is the New First Choice"
+   }
+  ]
+ },
+ {
   "word": "household",
   "ipa": "ˈhaʊshəʊld",
   "tag": "六级高频",
@@ -9030,6 +9849,19 @@
   ]
  },
  {
+  "word": "identical",
+  "ipa": "aɪˈdentɪkl",
+  "tag": "",
+  "main": "完全相同的",
+  "syn": "same",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "Solid-State Batteries Finally Reach the Factory Floor"
+   }
+  ]
+ },
+ {
   "word": "identify",
   "ipa": "aɪˈdentɪfaɪ",
   "tag": "六级高频",
@@ -9043,6 +9875,19 @@
    {
     "date": "2026-11-30",
     "title": "England Rewrites Its School Curriculum"
+   }
+  ]
+ },
+ {
+  "word": "identity",
+  "ipa": "aɪˈdentəti",
+  "tag": "六级高频",
+  "main": "身份认同；身份",
+  "syn": "character",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "How Chinese Tea Took Over the World's Cafés"
    }
   ]
  },
@@ -9465,6 +10310,19 @@
   ]
  },
  {
+  "word": "inheritance",
+  "ipa": "ɪnˈherɪtəns",
+  "tag": "",
+  "main": "遗产；继承",
+  "syn": "heritage",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "How Chinese Tea Took Over the World's Cafés"
+   }
+  ]
+ },
+ {
   "word": "inheritor",
   "ipa": "ɪnˈherɪtə",
   "tag": "六级高频",
@@ -9478,6 +10336,19 @@
    {
     "date": "2026-12-02",
     "title": "Young Hands, Old Crafts: Heritage Finds New Life"
+   }
+  ]
+ },
+ {
+  "word": "inland",
+  "ipa": "ˈɪnlənd",
+  "tag": "",
+  "main": "内陆的；向内陆",
+  "syn": "interior",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "The River That Remembered Its Fish"
    }
   ]
  },
@@ -9595,6 +10466,19 @@
    {
     "date": "2026-12-09",
     "title": "AI Is Everywhere in Classrooms — But Students Still Aren't Fluent"
+   }
+  ]
+ },
+ {
+  "word": "instruct",
+  "ipa": "ɪnˈstrʌkt",
+  "tag": "",
+  "main": "指示；教导",
+  "syn": "direct",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "Vitamin S: The Case for Talking to Strangers"
    }
   ]
  },
@@ -9866,6 +10750,19 @@
   ]
  },
  {
+  "word": "journey",
+  "ipa": "ˈdʒɜːni",
+  "tag": "",
+  "main": "旅程",
+  "syn": "trip",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "Solid-State Batteries Finally Reach the Factory Floor"
+   }
+  ]
+ },
+ {
   "word": "judge",
   "ipa": "dʒʌdʒ",
   "tag": "六级高频",
@@ -9944,6 +10841,19 @@
    {
     "date": "2026-11-28",
     "title": "The four-day week: working less, living better?"
+   }
+  ]
+ },
+ {
+  "word": "laboratory",
+  "ipa": "ləˈbɒrətri",
+  "tag": "",
+  "main": "实验室",
+  "syn": "lab",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "Solid-State Batteries Finally Reach the Factory Floor"
    }
   ]
  },
@@ -10098,6 +11008,19 @@
   ]
  },
  {
+  "word": "layer",
+  "ipa": "ˈleɪə(r)",
+  "tag": "六级高频",
+  "main": "层",
+  "syn": "sheet",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "Solid-State Batteries Finally Reach the Factory Floor"
+   }
+  ]
+ },
+ {
   "word": "layoff",
   "ipa": "ˈleɪɒf",
   "tag": "",
@@ -10189,6 +11112,19 @@
    {
     "date": "2026-12-04",
     "title": "A Thousand Hands Keep the Old Crafts Alive"
+   }
+  ]
+ },
+ {
+  "word": "lesson",
+  "ipa": "ˈlesn",
+  "tag": "熟词僻义",
+  "main": "教训；课",
+  "syn": "moral",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "The River That Remembered Its Fish"
    }
   ]
  },
@@ -10335,6 +11271,19 @@
    {
     "date": "2026-11-30",
     "title": "The Two-Hour Marathon Falls at Last"
+   }
+  ]
+ },
+ {
+  "word": "linger",
+  "ipa": "ˈlɪŋɡə(r)",
+  "tag": "",
+  "main": "流连；徘徊",
+  "syn": "stay",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "How Chinese Tea Took Over the World's Cafés"
    }
   ]
  },
@@ -10679,6 +11628,19 @@
   ]
  },
  {
+  "word": "manufacturer",
+  "ipa": "ˌmænjəˈfæktʃərə(r)",
+  "tag": "六级高频",
+  "main": "制造商",
+  "syn": "producer",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "Solid-State Batteries Finally Reach the Factory Floor"
+   }
+  ]
+ },
+ {
   "word": "manufacturing",
   "ipa": "ˌmænjəˈfæktʃərɪŋ",
   "tag": "六级高频",
@@ -10765,6 +11727,19 @@
   ]
  },
  {
+  "word": "meanwhile",
+  "ipa": "ˈmiːnwaɪl",
+  "tag": "",
+  "main": "与此同时",
+  "syn": "at the same time",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "The Toolbelt Generation Chooses a Trade"
+   }
+  ]
+ },
+ {
   "word": "measure",
   "ipa": "ˈmeʒə",
   "tag": "六级高频",
@@ -10803,6 +11778,19 @@
    {
     "date": "2026-12-08",
     "title": "Gaia's New Map Charts Two Billion Stars"
+   }
+  ]
+ },
+ {
+  "word": "mechanic",
+  "ipa": "məˈkænɪk",
+  "tag": "",
+  "main": "机械师",
+  "syn": "repairman",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "The Toolbelt Generation Chooses a Trade"
    }
   ]
  },
@@ -10950,6 +11938,19 @@
   ]
  },
  {
+  "word": "migrant",
+  "ipa": "ˈmaɪɡrənt",
+  "tag": "",
+  "main": "洄游动物；移民",
+  "syn": "traveller",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "The River That Remembered Its Fish"
+   }
+  ]
+ },
+ {
   "word": "migration",
   "ipa": "maɪˈɡreɪʃn",
   "tag": "六级高频",
@@ -10959,6 +11960,19 @@
    {
     "date": "2026-12-04",
     "title": "School Loneliness Is Rising Around the World"
+   }
+  ]
+ },
+ {
+  "word": "migratory",
+  "ipa": "ˈmaɪɡrətri",
+  "tag": "",
+  "main": "洄游的；迁徙的",
+  "syn": "migrating",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "The River That Remembered Its Fish"
    }
   ]
  },
@@ -10976,6 +11990,32 @@
    {
     "date": "2026-12-03",
     "title": "Electric Cars Overtake Petrol in Europe — For a Whole Year"
+   }
+  ]
+ },
+ {
+  "word": "millennial",
+  "ipa": "mɪˈleniəl",
+  "tag": "",
+  "main": "千禧一代",
+  "syn": "Generation Y",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "Second-Hand Is the New First Choice"
+   }
+  ]
+ },
+ {
+  "word": "minimal",
+  "ipa": "ˈmɪnɪml",
+  "tag": "六级高频",
+  "main": "极小的；最低限度的",
+  "syn": "slight",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "Vitamin S: The Case for Talking to Strangers"
    }
   ]
  },
@@ -11002,6 +12042,19 @@
    {
     "date": "2026-11-30",
     "title": "England Rewrites Its School Curriculum"
+   }
+  ]
+ },
+ {
+  "word": "misjudgement",
+  "ipa": "ˌmɪsˈdʒʌdʒmənt",
+  "tag": "",
+  "main": "误判",
+  "syn": "error",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "Vitamin S: The Case for Talking to Strangers"
    }
   ]
  },
@@ -11208,6 +12261,19 @@
   ]
  },
  {
+  "word": "motive",
+  "ipa": "ˈməʊtɪv",
+  "tag": "六级高频",
+  "main": "动机",
+  "syn": "reason",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "The Toolbelt Generation Chooses a Trade"
+   }
+  ]
+ },
+ {
   "word": "movement",
   "ipa": "ˈmuːvmənt",
   "tag": "六级高频",
@@ -11308,6 +12374,19 @@
    {
     "date": "2026-12-06",
     "title": "AI Spots Kidney Cancer Before Any Symptoms"
+   }
+  ]
+ },
+ {
+  "word": "navigate",
+  "ipa": "ˈnævɪɡeɪt",
+  "tag": "",
+  "main": "绕行；穿行；导航；驾驶",
+  "syn": "steer",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "Vitamin S: The Case for Talking to Strangers"
    }
   ]
  },
@@ -11506,6 +12585,19 @@
   ]
  },
  {
+  "word": "novelty",
+  "ipa": "ˈnɒvlti",
+  "tag": "",
+  "main": "新奇",
+  "syn": "newness",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "How Chinese Tea Took Over the World's Cafés"
+   }
+  ]
+ },
+ {
   "word": "nursery",
   "ipa": "ˈnɜːsəri",
   "tag": "熟词僻义",
@@ -11515,6 +12607,32 @@
    {
     "date": "2026-12-08",
     "title": "Gaia's New Map Charts Two Billion Stars"
+   }
+  ]
+ },
+ {
+  "word": "nutrient",
+  "ipa": "ˈnjuːtriənt",
+  "tag": "",
+  "main": "养分",
+  "syn": "nourishment",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "The River That Remembered Its Fish"
+   }
+  ]
+ },
+ {
+  "word": "nutritional",
+  "ipa": "njuˈtrɪʃənl",
+  "tag": "",
+  "main": "营养的",
+  "syn": "dietary",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "Vitamin S: The Case for Talking to Strangers"
    }
   ]
  },
@@ -11821,6 +12939,19 @@
    {
     "date": "2026-12-09",
     "title": "Artemis II Crew Returns After First Lunar Flyby Since 1972"
+   }
+  ]
+ },
+ {
+  "word": "order",
+  "ipa": "ˈɔːdə(r)",
+  "tag": "熟词僻义",
+  "main": "订单；顺序；命令",
+  "syn": "booking",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "Solid-State Batteries Finally Reach the Factory Floor"
    }
   ]
  },
@@ -12336,6 +13467,19 @@
   ]
  },
  {
+  "word": "parcel",
+  "ipa": "ˈpɑːsl",
+  "tag": "",
+  "main": "包裹",
+  "syn": "package",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "Second-Hand Is the New First Choice"
+   }
+  ]
+ },
+ {
   "word": "participant",
   "ipa": "pɑːˈtɪsɪpənt",
   "tag": "六级高频",
@@ -12427,6 +13571,19 @@
   ]
  },
  {
+  "word": "patent",
+  "ipa": "ˈpætnt",
+  "tag": "",
+  "main": "专利",
+  "syn": "exclusive right",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "Solid-State Batteries Finally Reach the Factory Floor"
+   }
+  ]
+ },
+ {
   "word": "patrol",
   "ipa": "pəˈtrəʊl",
   "tag": "",
@@ -12494,6 +13651,19 @@
    {
     "date": "2026-12-03",
     "title": "Workers Take the Smallest Slice of the Pie in Nearly a Century"
+   }
+  ]
+ },
+ {
+  "word": "payment",
+  "ipa": "ˈpeɪmənt",
+  "tag": "",
+  "main": "支付；付款",
+  "syn": "transaction",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "Second-Hand Is the New First Choice"
    }
   ]
  },
@@ -12660,6 +13830,19 @@
   ]
  },
  {
+  "word": "personality",
+  "ipa": "ˌpɜːsəˈnæləti",
+  "tag": "",
+  "main": "性格；个性",
+  "syn": "character",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "Vitamin S: The Case for Talking to Strangers"
+   }
+  ]
+ },
+ {
   "word": "perspective",
   "ipa": "pəˈspektɪv",
   "tag": "六级高频",
@@ -12669,6 +13852,19 @@
    {
     "date": "2026-11-26",
     "title": "London's People-First Approach to Smart-City Development"
+   }
+  ]
+ },
+ {
+  "word": "pessimistic",
+  "ipa": "ˌpesɪˈmɪstɪk",
+  "tag": "六级高频",
+  "main": "悲观的",
+  "syn": "negative",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "Vitamin S: The Case for Talking to Strangers"
    }
   ]
  },
@@ -12712,6 +13908,19 @@
   ]
  },
  {
+  "word": "phenomenon",
+  "ipa": "fɪˈnɒmɪnən",
+  "tag": "六级高频",
+  "main": "现象",
+  "syn": "occurrence",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "How Chinese Tea Took Over the World's Cafés"
+   }
+  ]
+ },
+ {
   "word": "philosopher",
   "ipa": "fɪˈlɒsəfə",
   "tag": "",
@@ -12721,6 +13930,19 @@
    {
     "date": "2026-12-03",
     "title": "Is AI Becoming Too Big to Slow Down?"
+   }
+  ]
+ },
+ {
+  "word": "photogenic",
+  "ipa": "ˌfəʊtəʊˈdʒenɪk",
+  "tag": "超纲词",
+  "main": "上镜的",
+  "syn": "camera-friendly",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "How Chinese Tea Took Over the World's Cafés"
    }
   ]
  },
@@ -12846,6 +14068,19 @@
    {
     "date": "2026-12-03",
     "title": "One in Three Young People Turn to AI for Friendship"
+   }
+  ]
+ },
+ {
+  "word": "plant",
+  "ipa": "plɑːnt",
+  "tag": "熟词僻义",
+  "main": "工厂；植物；种植",
+  "syn": "factory",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "Solid-State Batteries Finally Reach the Factory Floor"
    }
   ]
  },
@@ -13311,6 +14546,19 @@
   ]
  },
  {
+  "word": "presence",
+  "ipa": "ˈprezns",
+  "tag": "",
+  "main": "在场；存在",
+  "syn": "attendance",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "The Toolbelt Generation Chooses a Trade"
+   }
+  ]
+ },
+ {
   "word": "present",
   "ipa": "prɪˈzent",
   "tag": "六级高频",
@@ -13671,6 +14919,19 @@
   ]
  },
  {
+  "word": "protection",
+  "ipa": "prəˈtekʃn",
+  "tag": "六级高频",
+  "main": "保护",
+  "syn": "defence",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "Second-Hand Is the New First Choice"
+   }
+  ]
+ },
+ {
   "word": "prove",
   "ipa": "pruːv",
   "tag": "六级高频",
@@ -13808,6 +15069,19 @@
   ]
  },
  {
+  "word": "quality",
+  "ipa": "ˈkwɒləti",
+  "tag": "六级高频",
+  "main": "质量；品质",
+  "syn": "standard",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "The River That Remembered Its Fish"
+   }
+  ]
+ },
+ {
   "word": "quarter",
   "ipa": "ˈkwɔːtə",
   "tag": "",
@@ -13847,6 +15121,19 @@
    {
     "date": "2026-12-11",
     "title": "Quantum Computers Learn to Fix Their Own Mistakes"
+   }
+  ]
+ },
+ {
+  "word": "queue",
+  "ipa": "kjuː",
+  "tag": "六级高频",
+  "main": "排队；队伍",
+  "syn": "line",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "How Chinese Tea Took Over the World's Cafés"
    }
   ]
  },
@@ -13938,6 +15225,19 @@
    {
     "date": "2026-12-05",
     "title": "Better Homework, Worse Exams: The AI Learning Penalty"
+   }
+  ]
+ },
+ {
+  "word": "range",
+  "ipa": "reɪndʒ",
+  "tag": "熟词僻义",
+  "main": "续航里程；范围；一系列",
+  "syn": "distance",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "Solid-State Batteries Finally Reach the Factory Floor"
    }
   ]
  },
@@ -14273,6 +15573,19 @@
   ]
  },
  {
+  "word": "recur",
+  "ipa": "rɪˈkɜː(r)",
+  "tag": "",
+  "main": "反复出现",
+  "syn": "repeat",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "The Toolbelt Generation Chooses a Trade"
+   }
+  ]
+ },
+ {
   "word": "redesign",
   "ipa": "ˌriːdɪˈzaɪn",
   "tag": "",
@@ -14312,6 +15625,19 @@
    {
     "date": "2026-11-28",
     "title": "A 'low-gear' economy leaves young people stuck at the door"
+   }
+  ]
+ },
+ {
+  "word": "reference",
+  "ipa": "ˈrefrəns",
+  "tag": "熟词僻义",
+  "main": "参照；提及；参考",
+  "syn": "standard",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "The River That Remembered Its Fish"
    }
   ]
  },
@@ -14505,6 +15831,19 @@
   ]
  },
  {
+  "word": "rejection",
+  "ipa": "rɪˈdʒekʃn",
+  "tag": "",
+  "main": "拒绝",
+  "syn": "refusal",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "Vitamin S: The Case for Talking to Strangers"
+   }
+  ]
+ },
+ {
   "word": "release",
   "ipa": "rɪˈliːs",
   "tag": "六级高频",
@@ -14664,6 +16003,32 @@
    {
     "date": "2026-12-01",
     "title": "The Ocean Fund That Lost £200m"
+   }
+  ]
+ },
+ {
+  "word": "reminder",
+  "ipa": "rɪˈmaɪndə(r)",
+  "tag": "",
+  "main": "提醒；提示物",
+  "syn": "warning",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "The River That Remembered Its Fish"
+   }
+  ]
+ },
+ {
+  "word": "remnant",
+  "ipa": "ˈremnənt",
+  "tag": "",
+  "main": "残余部分",
+  "syn": "remainder",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "The River That Remembered Its Fish"
    }
   ]
  },
@@ -14832,6 +16197,19 @@
   ]
  },
  {
+  "word": "resale",
+  "ipa": "ˈriːseɪl",
+  "tag": "",
+  "main": "转售",
+  "syn": "reselling",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "Second-Hand Is the New First Choice"
+   }
+  ]
+ },
+ {
   "word": "reserve",
   "ipa": "rɪˈzɜːv",
   "tag": "",
@@ -14897,6 +16275,19 @@
    {
     "date": "2026-12-03",
     "title": "Hiring Picks Up, But Pay Still Trails Prices"
+   }
+  ]
+ },
+ {
+  "word": "resistance",
+  "ipa": "rɪˈzɪstəns",
+  "tag": "",
+  "main": "电阻；阻力；抵抗",
+  "syn": "opposition",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "Solid-State Batteries Finally Reach the Factory Floor"
    }
   ]
  },
@@ -14970,6 +16361,19 @@
    {
     "date": "2026-12-08",
     "title": "Japan's Central Bank Prepares Its Third Rate Rise of the Year"
+   }
+  ]
+ },
+ {
+  "word": "restoration",
+  "ipa": "ˌrestəˈreɪʃn",
+  "tag": "",
+  "main": "修复；恢复",
+  "syn": "recovery",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "The River That Remembered Its Fish"
    }
   ]
  },
@@ -15801,6 +17205,32 @@
   ]
  },
  {
+  "word": "scenery",
+  "ipa": "ˈsiːnəri",
+  "tag": "",
+  "main": "风景；背景",
+  "syn": "landscape",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "Vitamin S: The Case for Talking to Strangers"
+   }
+  ]
+ },
+ {
+  "word": "sceptic",
+  "ipa": "ˈskeptɪk",
+  "tag": "",
+  "main": "怀疑者",
+  "syn": "doubter",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "Solid-State Batteries Finally Reach the Factory Floor"
+   }
+  ]
+ },
+ {
   "word": "scepticism",
   "ipa": "ˈskeptɪsɪzəm",
   "tag": "",
@@ -16396,6 +17826,19 @@
   ]
  },
  {
+  "word": "shrug off",
+  "ipa": "ʃrʌɡ ɒf",
+  "tag": "",
+  "main": "对…不屑一顾；摆脱",
+  "syn": "dismiss",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "Solid-State Batteries Finally Reach the Factory Floor"
+   }
+  ]
+ },
+ {
   "word": "shy",
   "ipa": "ʃaɪ",
   "tag": "六级高频",
@@ -16405,6 +17848,19 @@
    {
     "date": "2026-12-07",
     "title": "AI in Schools: A Plan to Prosper, Prepare and Protect"
+   }
+  ]
+ },
+ {
+  "word": "sibling",
+  "ipa": "ˈsɪblɪŋ",
+  "tag": "",
+  "main": "兄弟姐妹",
+  "syn": "brother or sister",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "The Toolbelt Generation Chooses a Trade"
    }
   ]
  },
@@ -16539,6 +17995,19 @@
   ]
  },
  {
+  "word": "smartphone",
+  "ipa": "ˈsmɑːtfəʊn",
+  "tag": "",
+  "main": "智能手机",
+  "syn": "mobile phone",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "How Chinese Tea Took Over the World's Cafés"
+   }
+  ]
+ },
+ {
   "word": "snare",
   "ipa": "sneə",
   "tag": "六级高频",
@@ -16578,6 +18047,19 @@
    {
     "date": "2026-11-28",
     "title": "Will a social media ban help young minds? Britain is preparing to find out"
+   }
+  ]
+ },
+ {
+  "word": "solitude",
+  "ipa": "ˈsɒlətjuːd",
+  "tag": "",
+  "main": "独处；孤独",
+  "syn": "loneliness",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "Vitamin S: The Case for Talking to Strangers"
    }
   ]
  },
@@ -16660,6 +18142,19 @@
    {
     "date": "2026-11-26",
     "title": "London's People-First Approach to Smart-City Development"
+   }
+  ]
+ },
+ {
+  "word": "spawn",
+  "ipa": "spɔːn",
+  "tag": "超纲词",
+  "main": "产卵",
+  "syn": "breed",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "The River That Remembered Its Fish"
    }
   ]
  },
@@ -16819,6 +18314,19 @@
    {
     "date": "2026-11-26",
     "title": "Number of International Students Arriving in US Plunges - Worrying Scientists"
+   }
+  ]
+ },
+ {
+  "word": "stability",
+  "ipa": "stəˈbɪləti",
+  "tag": "六级高频",
+  "main": "稳定",
+  "syn": "steadiness",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "The Toolbelt Generation Chooses a Trade"
    }
   ]
  },
@@ -17107,6 +18615,19 @@
    {
     "date": "2026-12-10",
     "title": "Why Are Boys Falling Behind at School?"
+   }
+  ]
+ },
+ {
+  "word": "stigma",
+  "ipa": "ˈstɪɡmə",
+  "tag": "超纲词",
+  "main": "污名",
+  "syn": "shame",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "Second-Hand Is the New First Choice"
    }
   ]
  },
@@ -17648,6 +19169,19 @@
   ]
  },
  {
+  "word": "supplement",
+  "ipa": "ˈsʌplɪmənt",
+  "tag": "",
+  "main": "补充剂；补充",
+  "syn": "addition",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "Vitamin S: The Case for Talking to Strangers"
+   }
+  ]
+ },
+ {
   "word": "supplier",
   "ipa": "səˈplaɪə",
   "tag": "",
@@ -17981,6 +19515,19 @@
   ]
  },
  {
+  "word": "swell",
+  "ipa": "swel",
+  "tag": "",
+  "main": "膨胀；增大；肿胀",
+  "syn": "expand",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "Solid-State Batteries Finally Reach the Factory Floor"
+   }
+  ]
+ },
+ {
   "word": "swing",
   "ipa": "swɪŋ",
   "tag": "六级高频",
@@ -18033,6 +19580,19 @@
    {
     "date": "2026-12-01",
     "title": "The Ocean Fund That Lost £200m"
+   }
+  ]
+ },
+ {
+  "word": "symbolic",
+  "ipa": "sɪmˈbɒlɪk",
+  "tag": "",
+  "main": "象征性的",
+  "syn": "representative",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "How Chinese Tea Took Over the World's Cafés"
    }
   ]
  },
@@ -18192,6 +19752,32 @@
   ]
  },
  {
+  "word": "technician",
+  "ipa": "tekˈnɪʃn",
+  "tag": "",
+  "main": "技师",
+  "syn": "specialist",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "The Toolbelt Generation Chooses a Trade"
+   }
+  ]
+ },
+ {
+  "word": "technique",
+  "ipa": "tekˈniːk",
+  "tag": "",
+  "main": "技艺；技巧",
+  "syn": "method",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "How Chinese Tea Took Over the World's Cafés"
+   }
+  ]
+ },
+ {
   "word": "teddy",
   "ipa": "ˈtedi",
   "tag": "",
@@ -18240,6 +19826,19 @@
    {
     "date": "2026-12-06",
     "title": "English Universities Face a £1.4bn Hole"
+   }
+  ]
+ },
+ {
+  "word": "tense",
+  "ipa": "tens",
+  "tag": "熟词僻义",
+  "main": "时态；紧张的",
+  "syn": "verb form",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "Solid-State Batteries Finally Reach the Factory Floor"
    }
   ]
  },
@@ -18919,6 +20518,19 @@
   ]
  },
  {
+  "word": "turbine",
+  "ipa": "ˈtɜːbaɪn",
+  "tag": "超纲词",
+  "main": "涡轮机",
+  "syn": "engine",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "The River That Remembered Its Fish"
+   }
+  ]
+ },
+ {
   "word": "turn out",
   "ipa": "tɜːn aʊt",
   "tag": "",
@@ -19001,6 +20613,19 @@
   ]
  },
  {
+  "word": "uncertain",
+  "ipa": "ʌnˈsɜːtn",
+  "tag": "",
+  "main": "不确定的",
+  "syn": "unsure",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "The Toolbelt Generation Chooses a Trade"
+   }
+  ]
+ },
+ {
   "word": "uncertainty",
   "ipa": "ʌnˈsɜːtnti",
   "tag": "六级高频",
@@ -19036,6 +20661,19 @@
    {
     "date": "2026-12-07",
     "title": "FT Journalists Fight a Four-Day Office Order"
+   }
+  ]
+ },
+ {
+  "word": "underestimate",
+  "ipa": "ˌʌndərˈestɪmeɪt",
+  "tag": "",
+  "main": "低估",
+  "syn": "undervalue",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "Vitamin S: The Case for Talking to Strangers"
    }
   ]
  },
@@ -19182,6 +20820,19 @@
   ]
  },
  {
+  "word": "upstream",
+  "ipa": "ˌʌpˈstriːm",
+  "tag": "",
+  "main": "上游；向上游",
+  "syn": "upper reaches",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "The River That Remembered Its Fish"
+   }
+  ]
+ },
+ {
   "word": "urgency",
   "ipa": "/ˈɜːdʒənsi/",
   "tag": "",
@@ -19311,6 +20962,19 @@
    {
     "date": "2026-12-02",
     "title": "LangYa 2.0: Teaching AI to Read the Ocean"
+   }
+  ]
+ },
+ {
+  "word": "varied",
+  "ipa": "ˈveərid",
+  "tag": "",
+  "main": "多样化的",
+  "syn": "diverse",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "Vitamin S: The Case for Talking to Strangers"
    }
   ]
  },
@@ -19711,6 +21375,19 @@
   ]
  },
  {
+  "word": "wardrobe",
+  "ipa": "ˈwɔːdrəʊb",
+  "tag": "",
+  "main": "衣橱；全部衣物",
+  "syn": "closet",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "Second-Hand Is the New First Choice"
+   }
+  ]
+ },
+ {
   "word": "warehousing",
   "ipa": "ˈweəhaʊzɪŋ",
   "tag": "",
@@ -19754,6 +21431,19 @@
    {
     "date": "2026-12-10",
     "title": "The Big Stay: Why Nobody Is Quitting Any More"
+   }
+  ]
+ },
+ {
+  "word": "waste",
+  "ipa": "weɪst",
+  "tag": "六级高频",
+  "main": "浪费",
+  "syn": "squander",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "Solid-State Batteries Finally Reach the Factory Floor"
    }
   ]
  },
@@ -19892,6 +21582,19 @@
    {
     "date": "2026-12-11",
     "title": "The Amazon's Record Low — and the Smoke That Followed"
+   }
+  ]
+ },
+ {
+  "word": "weir",
+  "ipa": "wɪə(r)",
+  "tag": "超纲词",
+  "main": "堰；拦河坝",
+  "syn": "small dam",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "The River That Remembered Its Fish"
    }
   ]
  },
@@ -20103,6 +21806,19 @@
    {
     "date": "2026-12-04",
     "title": "A Thousand Hands Keep the Old Crafts Alive"
+   }
+  ]
+ },
+ {
+  "word": "worldwide",
+  "ipa": "ˌwɜːldˈwaɪd",
+  "tag": "",
+  "main": "全世界的",
+  "syn": "global",
+  "from": [
+   {
+    "date": "2026-12-12",
+    "title": "The River That Remembered Its Fish"
    }
   ]
  },
