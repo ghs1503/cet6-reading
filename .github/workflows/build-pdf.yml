@@ -1,0 +1,154 @@
+name: Build print PDF
+
+# When a new edition's content/<date>.json is pushed, generate the print
+# PDF into pdfs/<date>.pdf automatically. The bot only commits pdfs/, and
+# the trigger paths only include content/*.json, so it cannot self-trigger.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "content/*.json"
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "Edition date to (re)build, e.g. 2026-12-13"
+        required: true
+        type: string
+      force:
+        description: "Overwrite pdfs/<date>.pdf if it already exists"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-pdf
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Determine edition dates
+        id: dates
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_DATE: ${{ inputs.date }}
+          INPUT_FORCE: ${{ inputs.force }}
+          BEFORE_SHA: ${{ github.event.before }}
+          AFTER_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          dates=""
+          force="false"
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            dates="$INPUT_DATE"
+            force="$INPUT_FORCE"
+          else
+            if [ -n "$BEFORE_SHA" ] && [ "$BEFORE_SHA" != "0000000000000000000000000000000000000000" ] \
+               && git cat-file -e "$BEFORE_SHA" 2>/dev/null; then
+              changed=$(git diff --name-only "$BEFORE_SHA" "$AFTER_SHA" -- 'content/*.json' || true)
+            else
+              changed=$(git diff --name-only HEAD~1 HEAD -- 'content/*.json' || true)
+            fi
+            for f in $changed; do
+              d=$(basename "$f" .json)
+              if echo "$d" | grep -Eq '^[0-9]{4}-[0-9]{2}-[0-9]{2}$'; then
+                dates="$dates $d"
+              fi
+            done
+          fi
+          dates=$(echo "$dates" | tr ' ' '\n' | sort -u | tr '\n' ' ' | sed 's/^ //;s/ $//')
+          echo "dates: [$dates] force: $force"
+          echo "dates=$dates" >> "$GITHUB_OUTPUT"
+          echo "force=$force" >> "$GITHUB_OUTPUT"
+
+      - name: Set up Python
+        if: steps.dates.outputs.dates != ''
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Cache Noto Sans SC fonts
+        if: steps.dates.outputs.dates != ''
+        id: font-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/cet6-fonts
+          key: cet6-fonts-notosanssc-v1
+
+      - name: Install dependencies and fonts
+        if: steps.dates.outputs.dates != ''
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-dejavu-core
+          pip install --quiet reportlab fonttools
+          if [ ! -f ~/.cache/cet6-fonts/NotoSansSC-Regular.ttf ] \
+             || [ ! -f ~/.cache/cet6-fonts/NotoSansSC-Bold.ttf ]; then
+            # apt fonts-noto-cjk is CFF-outline .ttc, which reportlab cannot
+            # embed. Download the glyf variable TTF from google/fonts and
+            # instantiate static Regular/Bold instead.
+            mkdir -p ~/.cache/cet6-fonts
+            curl -sL --fail --retry 3 -o /tmp/NotoSansSC-var.ttf \
+              "https://github.com/google/fonts/raw/main/ofl/notosanssc/NotoSansSC%5Bwght%5D.ttf"
+            python3 -m fontTools.varLib.instancer /tmp/NotoSansSC-var.ttf \
+              wght=400 -o ~/.cache/cet6-fonts/NotoSansSC-Regular.ttf
+            python3 -m fontTools.varLib.instancer /tmp/NotoSansSC-var.ttf \
+              wght=700 -o ~/.cache/cet6-fonts/NotoSansSC-Bold.ttf
+          fi
+          ls -l ~/.cache/cet6-fonts
+
+      - name: Generate PDFs
+        if: steps.dates.outputs.dates != ''
+        env:
+          DATES: ${{ steps.dates.outputs.dates }}
+          FORCE: ${{ steps.dates.outputs.force }}
+          CET6_FONT_REGULAR: /home/runner/.cache/cet6-fonts/NotoSansSC-Regular.ttf
+          CET6_FONT_BOLD: /home/runner/.cache/cet6-fonts/NotoSansSC-Bold.ttf
+          CET6_FONT_DEJAVU: /usr/share/fonts/truetype/dejavu/DejaVuSans.ttf
+        run: |
+          set -euo pipefail
+          for d in $DATES; do
+            if [ ! -f "content/$d.json" ]; then
+              echo "skip $d: content/$d.json not found (deleted?)"
+              continue
+            fi
+            if [ -f "pdfs/$d.pdf" ] && [ "$FORCE" != "true" ]; then
+              echo "skip $d: pdfs/$d.pdf already exists (use force to overwrite)"
+              continue
+            fi
+            echo "building pdfs/$d.pdf"
+            python3 tools/build_pdf.py "$d"
+          done
+
+      - name: Commit and push PDFs
+        if: steps.dates.outputs.dates != ''
+        env:
+          DATES: ${{ steps.dates.outputs.dates }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add pdfs/
+          if git diff --cached --quiet; then
+            echo "no PDF changes to commit"
+            exit 0
+          fi
+          git commit -m "Auto-build print PDF for $DATES"
+          for attempt in 1 2 3; do
+            if git pull --rebase origin main && git push origin main; then
+              echo "pushed on attempt $attempt"
+              exit 0
+            fi
+            echo "push attempt $attempt failed, retrying"
+            sleep 5
+          done
+          echo "failed to push after 3 attempts"
+          exit 1
