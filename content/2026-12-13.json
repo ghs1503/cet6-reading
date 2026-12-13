@@ -1,0 +1,1096 @@
+{
+ "date": "2026-12-13",
+ "n": 6,
+ "total_vocab": 132,
+ "pages": 14,
+ "pdf": "2026-12-13.pdf",
+ "trial": false,
+ "articles": [
+  {
+   "topic": "科技",
+   "title": "Tech Giants Urge a Swift Move to Post-Quantum Security",
+   "source": "BBC News",
+   "sdate": "2026-12-03",
+   "wc": 433,
+   "en": [
+    "Eight technology giants have issued a joint warning about the future of online security. Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle rarely speak with one voice, yet they have now endorsed official guidance from United States security agencies. Their message is simple: organisations should migrate to new post-quantum standards as soon as possible, rather than wait until older systems fail.",
+    "The warning followed a federal announcement in early December. The National Security Agency and a national cyber security agency said frontier artificial intelligence laboratories had shared a recent finding with the government. No detail was made public, but officials said the discovery affects existing encryption systems. Such systems protect bank transfers, private messages, hospital records and government data, so attackers who exploit even a small vulnerability could cause wide harm.",
+    "For years, experts have discussed a moment sometimes called Q-Day. On that day, a sufficiently powerful quantum computer would be able to decode information protected by today's public-key methods. Many specialists once expected that moment near the end of this decade. The new guidance does not say that Q-Day is imminent, and officials stressed that there is no immediate and widespread threat. Still, the tone has changed, and companies are being urged to act swiftly.",
+    "One reason is a practice described as harvest now, decrypt later. An adversary may collect encrypted data today, even if it cannot read it, and store it for years. When stronger machines arrive, the stored material could be opened and confidential secrets exposed. The National Security Agency has warned that opponents are already gathering such data. Waiting, therefore, does not keep old information safe; it may simply give attackers more time.",
+    "The recommended replacement comes from the National Institute of Standards and Technology, known as NIST. Its post-quantum standards use mathematical problems that are believed to be hard even for quantum computers. Cloudflare's chief executive, Matthew Prince, put the advice bluntly: \"Do not ignore this.\" An executive order issued in June already requires federal systems to upgrade by 2030, and private organisations are now being told to follow a similar timetable.",
+    "Changing a cipher across the internet will not be quick. Software, phones, payment systems and industrial equipment all rely on older methods, and each must be tested before new ones are switched on. That scale is precisely why officials want work to begin early. The aim is not to cause panic, but to prompt careful planning while there is still time. If the migration is done well, most users may notice nothing at all, except that their data remains protected in a new technological age."
+   ],
+   "trans": [
+    "八家科技巨头就网络安全的未来发出了联合警告。Amazon、Anthropic、Apple、Cloudflare、Google、Microsoft、OpenAI 和 Oracle 很少以同一个声音发声，但它们如今已支持美国安全机构的官方指引。它们传达的信息很简单：各组织应尽快迁移到新的后量子标准，而不是等到旧系统失效。",
+    "这一警告是在 12 月初一项联邦公告之后发出的。美国国家安全局和一家国家网络安全机构表示，前沿人工智能实验室已向政府分享了一项近期发现。细节尚未公开，但官员表示，这一发现会影响现有的加密系统。这类系统保护银行转账、私人信息、医院记录和政府数据，因此攻击者只要利用一个小漏洞，就可能造成广泛危害。",
+    "多年来，专家们一直在讨论一个有时被称为“Q 日”的时刻。到了那一天，一台足够强大的量子计算机将能够解码受当今公钥方法保护的信息。许多专家曾预计这一时刻会在本十年末左右到来。新的指引并没有说“Q 日”迫在眉睫，官员也强调，目前不存在即时而广泛的威胁。不过，语气已经发生变化，企业正被敦促迅速行动。",
+    "原因之一是一种被称为“先收集、后解密”的做法。对手今天可能收集加密数据，即使现在还读不懂，也会将其保存多年。当更强大的机器出现时，这些保存的材料就可能被打开，机密秘密也会暴露。美国国家安全局已警告说，对手已经在收集这类数据。因此，等待并不能让旧信息保持安全；它可能只是给攻击者更多时间。",
+    "推荐的替代方案来自美国国家标准与技术研究院，即 NIST。它的后量子标准使用一些被认为即使对量子计算机也很难解决的数学问题。Cloudflare 首席执行官 Matthew Prince 直截了当地给出了建议：“不要忽视这一点。”今年 6 月发布的一项行政令已经要求联邦系统在 2030 年前完成升级，私营组织现在也被要求遵循类似的时间表。",
+    "在整个互联网上更换一种密码算法不会很快。软件、手机、支付系统和工业设备都依赖旧方法，每一种方法在启用新方法之前都必须经过测试。正因为规模如此之大，官员才希望工作尽早开始。其目的不是引发恐慌，而是在还有时间的时候促使人们认真规划。如果迁移做得好，大多数用户可能什么都不会察觉，只是他们的数据在新的技术时代仍会受到保护。"
+   ],
+   "vocab": [
+    {
+     "word": "migrate",
+     "ipa": "ˈmaɪɡreɪt",
+     "tag": "六级高频",
+     "main": "迁移；迁徙",
+     "syn": "move"
+    },
+    {
+     "word": "vulnerability",
+     "ipa": "ˌvʌlnərəˈbɪləti",
+     "tag": "",
+     "main": "漏洞；脆弱性",
+     "syn": "weakness"
+    },
+    {
+     "word": "adversary",
+     "ipa": "ˈædvəsəri",
+     "tag": "",
+     "main": "对手；敌手",
+     "syn": "opponent"
+    },
+    {
+     "word": "confidential",
+     "ipa": "ˌkɒnfɪˈdenʃl",
+     "tag": "六级高频",
+     "main": "机密的；保密的",
+     "syn": "secret"
+    },
+    {
+     "word": "imminent",
+     "ipa": "ˈɪmɪnənt",
+     "tag": "六级高频",
+     "main": "迫在眉睫的；即将发生的",
+     "syn": "approaching"
+    },
+    {
+     "word": "exploit",
+     "ipa": "ɪkˈsplɔɪt",
+     "tag": "六级高频",
+     "main": "利用；剥削",
+     "syn": "use"
+    },
+    {
+     "word": "decode",
+     "ipa": "ˌdiːˈkəʊd",
+     "tag": "",
+     "main": "解码；译解",
+     "syn": "decipher"
+    },
+    {
+     "word": "federal",
+     "ipa": "ˈfedərəl",
+     "tag": "六级高频",
+     "main": "联邦的；联邦政府的",
+     "syn": "national"
+    },
+    {
+     "word": "institute",
+     "ipa": "ˈɪnstɪtjuːt",
+     "tag": "六级高频",
+     "main": "研究院；机构",
+     "syn": "institution"
+    },
+    {
+     "word": "joint",
+     "ipa": "dʒɔɪnt",
+     "tag": "熟词僻义",
+     "main": "联合的；关节",
+     "syn": "combined"
+    },
+    {
+     "word": "message",
+     "ipa": "ˈmesɪdʒ",
+     "tag": "",
+     "main": "信息；消息",
+     "syn": "statement"
+    },
+    {
+     "word": "official",
+     "ipa": "əˈfɪʃl",
+     "tag": "六级高频",
+     "main": "官方的；官员",
+     "syn": "formal"
+    },
+    {
+     "word": "prompt",
+     "ipa": "prɒmpt",
+     "tag": "熟词僻义",
+     "main": "促使；迅速的",
+     "syn": "cause"
+    },
+    {
+     "word": "swiftly",
+     "ipa": "ˈswɪftli",
+     "tag": "",
+     "main": "迅速地",
+     "syn": "quickly"
+    },
+    {
+     "word": "agency",
+     "ipa": "ˈeɪdʒənsi",
+     "tag": "六级高频",
+     "main": "机构；代理处",
+     "syn": "organization"
+    },
+    {
+     "word": "harvest",
+     "ipa": "ˈhɑːvɪst",
+     "tag": "熟词僻义",
+     "main": "收集；收割",
+     "syn": "gather"
+    },
+    {
+     "word": "finding",
+     "ipa": "ˈfaɪndɪŋ",
+     "tag": "",
+     "main": "发现；调查结果",
+     "syn": "discovery"
+    },
+    {
+     "word": "giant",
+     "ipa": "ˈdʒaɪənt",
+     "tag": "",
+     "main": "巨头；巨人",
+     "syn": "leader"
+    },
+    {
+     "word": "urge",
+     "ipa": "ɜːdʒ",
+     "tag": "六级高频",
+     "main": "敦促；强烈要求",
+     "syn": "press"
+    },
+    {
+     "word": "detail",
+     "ipa": "ˈdiːteɪl",
+     "tag": "",
+     "main": "细节；详情",
+     "syn": "particular"
+    },
+    {
+     "word": "cipher",
+     "ipa": "ˈsaɪfə",
+     "tag": "超纲词",
+     "main": "密码算法；密码",
+     "syn": "code"
+    },
+    {
+     "word": "decrypt",
+     "ipa": "ˌdiːˈkrɪpt",
+     "tag": "超纲词",
+     "main": "解密",
+     "syn": "decode"
+    }
+   ]
+  },
+  {
+   "topic": "环境",
+   "title": "2027 Is Almost Certain to Be the Warmest Year on Record",
+   "source": "BBC News",
+   "sdate": "2026-12-10",
+   "wc": 455,
+   "en": [
+    "The year 2027 is almost certain to be the warmest since records began in 1850, according to a forecast from Britain's Met Office. Scientists expect the global temperature to be between 1.58 and 1.82 degrees Celsius above the pre-industrial average for 1850 to 1900. The central figure is 1.70 degrees, a level that would set a new record for the planet.",
+    "Two forces are pushing temperatures upward together. The first is the long-term warming caused by greenhouse gases, especially carbon dioxide from burning fossil fuels since the industrial age began. As the concentration of these gases in the atmosphere rises, more heat is trapped near the Earth's surface. The second force is El Niño, a natural warming of surface water in the tropical Pacific Ocean. That warm water releases extra heat into the air and can lift global temperatures in the following year.",
+    "This El Niño is described as the strongest since observations began in 1950. Adam Scaife, who leads long-range forecasting at the Met Office, said its strength helps explain why 2027 looks so exceptional. A rough rule used by scientists is that for every one degree of warming in the Pacific, the global average rises by about 0.1 degrees in the next year. Even without El Niño, however, background warming would probably make 2027 one of the warmest years on record.",
+    "The forecast continues a striking run. The year 2026 is expected to be about 1.5 degrees above pre-industrial levels, and November has already set a global record for that month. If the prediction is correct, 2027 will be the fifth consecutive year at least 1.4 degrees warmer than the pre-industrial period. Such a sequence would once have seemed unprecedented, but it is becoming the new pattern of a changing climate.",
+    "These figures matter because governments agreed in Paris to try to limit long-term warming to 1.5 degrees. One or two years above that level do not by themselves break the target, which refers to an average over decades. Yet each spike brings real effects: hotter heatwaves, heavier rainfall in some regions, faster melting of ice, and greater pressure on water supplies, farming and health. A single warm year can therefore cause damage even if the long-term average remains slightly lower.",
+    "The Met Office forecast is not a promise that every place will be hot every day. Weather will still vary, and some regions may see cold spells or floods while the global average climbs. The value of the warning lies in preparation. Cities can plan for extreme heat, farmers can think about water, and governments can judge whether mitigation efforts are moving fast enough. The anomaly in the Pacific will eventually fade, but the warming beneath it will remain unless emissions fall."
+   ],
+   "trans": [
+    "根据英国气象局的预测，2027 年几乎肯定将成为自 1850 年有记录以来最热的一年。科学家预计，全球气温将比 1850 年至 1900 年工业化前的平均水平高出 1.58 至 1.82 摄氏度。中心估计值为 1.70 度，这一水平将为地球创下新纪录。",
+    "两种力量正共同推高气温。第一种是温室气体造成的长期变暖，尤其是自工业时代开始以来燃烧化石燃料产生的二氧化碳。随着这些气体在大气中的浓度上升，更多热量被困在地球表面附近。第二种力量是厄尔尼诺，即热带太平洋海水表面的自然变暖。温暖的海水向空气中释放额外热量，并可能在下一年推高全球气温。",
+    "这次厄尔尼诺被描述为自 1950 年有观测记录以来最强的一次。英国气象局长期预报负责人 Adam Scaife 表示，其强度有助于解释为什么 2027 年看起来如此不同寻常。科学家使用的一条粗略规则是：太平洋每变暖一度，次年全球平均气温约上升 0.1 度。然而，即使没有厄尔尼诺，背景变暖也很可能使 2027 年成为有记录以来最暖的年份之一。",
+    "这一预测延续了一连串引人注目的年份。2026 年预计将比工业化前水平高约 1.5 度，而 11 月已经创下该月的全球纪录。如果预测正确，2027 年将是连续第五年比工业化前时期至少高出 1.4 度。这样的连续年份曾经似乎前所未有，但它正在成为气候变化的新模式。",
+    "这些数字之所以重要，是因为各国政府在巴黎达成协议，试图将长期变暖限制在 1.5 度以内。一两年超过这一水平本身并不意味着突破目标，因为该目标指的是几十年的平均值。然而，每一次气温激增都会带来实际影响：更炎热的热浪、一些地区更强的降雨、冰层更快融化，以及供水、农业和健康面临更大压力。因此，即使长期平均值略低，单个暖年也可能造成损害。",
+    "英国气象局的预测并不保证每个地方每天都会炎热。天气仍会变化，在全球平均气温上升的同时，一些地区可能出现寒潮或洪水。这一警告的价值在于做好准备。城市可以为极端高温做规划，农民可以考虑用水问题，政府可以判断减缓气候变化的努力是否足够快。太平洋的异常现象最终会消退，但如果排放不下降，其背后的变暖仍将持续。"
+   ],
+   "vocab": [
+    {
+     "word": "temperature",
+     "ipa": "ˈtemprətʃə",
+     "tag": "六级高频",
+     "main": "气温；温度",
+     "syn": "heat level"
+    },
+    {
+     "word": "atmosphere",
+     "ipa": "ˈætməsfɪə",
+     "tag": "六级高频",
+     "main": "大气；气氛",
+     "syn": "air"
+    },
+    {
+     "word": "ocean",
+     "ipa": "ˈəʊʃn",
+     "tag": "六级高频",
+     "main": "海洋；大洋",
+     "syn": "sea"
+    },
+    {
+     "word": "consecutive",
+     "ipa": "kənˈsekjətɪv",
+     "tag": "六级高频",
+     "main": "连续的",
+     "syn": "successive"
+    },
+    {
+     "word": "carbon",
+     "ipa": "ˈkɑːbən",
+     "tag": "六级高频",
+     "main": "碳",
+     "syn": "element"
+    },
+    {
+     "word": "concentration",
+     "ipa": "ˌkɒnsnˈtreɪʃn",
+     "tag": "六级高频",
+     "main": "浓度；集中",
+     "syn": "density"
+    },
+    {
+     "word": "rainfall",
+     "ipa": "ˈreɪnfɔːl",
+     "tag": "",
+     "main": "降雨；降雨量",
+     "syn": "rain"
+    },
+    {
+     "word": "heat",
+     "ipa": "hiːt",
+     "tag": "熟词僻义",
+     "main": "热量；高温",
+     "syn": "warmth"
+    },
+    {
+     "word": "warm",
+     "ipa": "wɔːm",
+     "tag": "六级高频",
+     "main": "温暖的；变暖",
+     "syn": "heated"
+    },
+    {
+     "word": "climate",
+     "ipa": "ˈklaɪmət",
+     "tag": "六级高频",
+     "main": "气候",
+     "syn": "weather pattern"
+    },
+    {
+     "word": "industrial",
+     "ipa": "ɪnˈdʌstriəl",
+     "tag": "六级高频",
+     "main": "工业的；产业的",
+     "syn": "manufacturing"
+    },
+    {
+     "word": "scientist",
+     "ipa": "ˈsaɪəntɪst",
+     "tag": "",
+     "main": "科学家",
+     "syn": "researcher"
+    },
+    {
+     "word": "planet",
+     "ipa": "ˈplænɪt",
+     "tag": "",
+     "main": "地球；行星",
+     "syn": "world"
+    },
+    {
+     "word": "figure",
+     "ipa": "ˈfɪɡə",
+     "tag": "熟词僻义",
+     "main": "数字；人物",
+     "syn": "number"
+    },
+    {
+     "word": "central",
+     "ipa": "ˈsentrəl",
+     "tag": "",
+     "main": "中心的；主要的",
+     "syn": "main"
+    },
+    {
+     "word": "unprecedented",
+     "ipa": "ʌnˈpresɪdentɪd",
+     "tag": "",
+     "main": "前所未有的",
+     "syn": "unmatched"
+    },
+    {
+     "word": "spike",
+     "ipa": "spaɪk",
+     "tag": "熟词僻义",
+     "main": "激增；尖刺",
+     "syn": "surge"
+    },
+    {
+     "word": "region",
+     "ipa": "ˈriːdʒən",
+     "tag": "",
+     "main": "地区；区域",
+     "syn": "area"
+    },
+    {
+     "word": "melt",
+     "ipa": "melt",
+     "tag": "",
+     "main": "融化；熔化",
+     "syn": "thaw"
+    },
+    {
+     "word": "anomaly",
+     "ipa": "əˈnɒməli",
+     "tag": "超纲词",
+     "main": "异常现象",
+     "syn": "irregularity"
+    },
+    {
+     "word": "dioxide",
+     "ipa": "daɪˈɒksaɪd",
+     "tag": "超纲词",
+     "main": "二氧化物",
+     "syn": "compound"
+    },
+    {
+     "word": "mitigation",
+     "ipa": "ˌmɪtɪˈɡeɪʃn",
+     "tag": "超纲词",
+     "main": "减缓；减轻",
+     "syn": "reduction"
+    }
+   ]
+  },
+  {
+   "topic": "教育",
+   "title": "England to Ease the Pressure of School Inspections",
+   "source": "The Guardian",
+   "sdate": "2026-12-07",
+   "wc": 429,
+   "en": [
+    "England's school inspectorate, Ofsted, is preparing to change the way it visits schools, in a move intended to reduce the intense pressure that many headteachers say inspections now create. Under the planned reforms, inspectors would no longer arrive during the Sats tests taken by primary pupils, nor in the final week before the Christmas break. Schools facing exceptional circumstances would also find it easier to postpone a visit.",
+    "The package, drawn up jointly by Ofsted and the Department for Education, is expected to be announced by the education secretary, Lucy Powell. It also promises a clearer timetable for repeat inspections, so that schools are not left guessing when inspectors might return. Another important shift is that judgments should take greater account of a school's context, including high proportions of disadvantaged pupils or children with special educational needs.",
+    "The changes follow sustained complaints from school leaders that the current system, introduced only a year ago, has increased stress rather than relieved it. Many argue that a single visit can damage a school's reputation, affect recruitment and leave staff feeling demoralised for months. Some have described sleepless nights, anxiety and a constant sense of being watched, even when their schools are performing well.",
+    "A survey by the National Education Union suggests that dissatisfaction is widespread. Two-thirds of respondents who had been inspected under the new arrangements said the experience was as bad as, or worse than, the old system. Three-quarters reported a negative impact on their mental health. The union says confidence in Ofsted has collapsed among many of its members and has warned that it could ballot teachers on strike action unless deeper reform follows.",
+    "The present framework was itself meant to be an improvement. It was introduced after the death in 2023 of headteacher Ruth Perry, who took her own life following a critical inspection of her school. Ministers and inspectors promised a fairer, more humane approach, with greater emphasis on support rather than punishment. Yet critics now claim that the revised process has reproduced many of the same fears, while adding fresh uncertainty about how judgments are reached.",
+    "Whether the latest reforms will restore trust remains to be seen. Headteachers are likely to welcome the protected periods around tests and Christmas, as well as clearer rules on deferral. But unions and many school leaders argue that timing alone will not solve the underlying problem: a high-stakes system in which one inspection can define a school. For them, the real test is whether Ofsted can become a body that helps schools improve, rather than one that staff primarily fear."
+   ],
+   "trans": [
+    "英格兰学校督导机构 Ofsted 正准备改变其进校检查的方式，旨在减轻许多校长所说的检查如今带来的巨大压力。根据计划中的改革，督导员将不再在小学生参加 Sats 考试期间到校，也不会在圣诞假期前的最后一周到校。面临特殊情况的学校也将更容易推迟检查。",
+    "这一揽子改革由 Ofsted 与教育部共同制定，预计将由教育大臣 Lucy Powell 宣布。改革还承诺为重复检查制定更清晰的时间表，以免学校猜测督导员何时可能再次到访。另一个重要转变是，评判应更多考虑学校的具体背景，包括贫困生比例高或有特殊教育需求儿童较多的情况。",
+    "这些变化源于学校领导者持续不断的投诉：一年前才引入的现行制度非但没有缓解压力，反而加剧了压力。许多人认为，一次检查就可能损害学校声誉、影响招聘，并让教职员工数月士气低落。一些人描述了失眠的夜晚、焦虑，以及即使学校表现良好也持续存在的被监视感。",
+    "全国教育工会的一项调查表明，不满情绪十分普遍。在新制度下接受过检查的受访者中，三分之二表示这段经历与旧制度一样糟糕，甚至更糟。四分之三的人称其心理健康受到了负面影响。工会表示，许多成员对 Ofsted 的信心已经崩塌，并警告说，除非进行更深入的改革，否则可能就罢工行动对教师进行投票。",
+    "现行框架本身本意是一种改进。它是在 2023 年校长 Ruth Perry 去世后引入的；她在学校受到严厉检查后结束了自己的生命。部长和督导员曾承诺采取更公平、更人道的方法，更多强调支持而非惩罚。然而批评者现在声称，修订后的过程重现了许多同样的恐惧，同时又增加了评判如何得出这一新的不确定性。",
+    "最新改革能否恢复信任仍有待观察。校长们很可能欢迎考试和圣诞节前后的保护期，以及更清晰的延期规则。但工会和许多学校领导者认为，仅靠时间安排无法解决根本问题：在这个高风险制度中，一次检查就能定义一所学校。对他们而言，真正的考验在于 Ofsted 能否成为一个帮助学校改进的机构，而不是一个主要令教职员工恐惧的机构。"
+   ],
+   "vocab": [
+    {
+     "word": "pupil",
+     "ipa": "ˈpjuːpl",
+     "tag": "熟词僻义",
+     "main": "学生；瞳孔",
+     "syn": "student"
+    },
+    {
+     "word": "secretary",
+     "ipa": "ˈsekrətri",
+     "tag": "熟词僻义",
+     "main": "大臣；秘书",
+     "syn": "official"
+    },
+    {
+     "word": "proportion",
+     "ipa": "prəˈpɔːʃn",
+     "tag": "六级高频",
+     "main": "比例",
+     "syn": "ratio"
+    },
+    {
+     "word": "context",
+     "ipa": "ˈkɒntekst",
+     "tag": "六级高频",
+     "main": "背景；上下文",
+     "syn": "background"
+    },
+    {
+     "word": "affect",
+     "ipa": "əˈfekt",
+     "tag": "六级高频",
+     "main": "影响",
+     "syn": "influence"
+    },
+    {
+     "word": "constant",
+     "ipa": "ˈkɒnstənt",
+     "tag": "六级高频",
+     "main": "持续不断的；常数",
+     "syn": "continuous"
+    },
+    {
+     "word": "negative",
+     "ipa": "ˈneɡətɪv",
+     "tag": "六级高频",
+     "main": "负面的；否定的",
+     "syn": "harmful"
+    },
+    {
+     "word": "underlying",
+     "ipa": "ˌʌndəˈlaɪɪŋ",
+     "tag": "六级高频",
+     "main": "根本的",
+     "syn": "fundamental"
+    },
+    {
+     "word": "reputation",
+     "ipa": "ˌrepjuˈteɪʃn",
+     "tag": "六级高频",
+     "main": "名誉",
+     "syn": "standing"
+    },
+    {
+     "word": "process",
+     "ipa": "ˈprəʊses",
+     "tag": "六级高频",
+     "main": "过程；处理",
+     "syn": "procedure"
+    },
+    {
+     "word": "improvement",
+     "ipa": "ɪmˈpruːvmənt",
+     "tag": "六级高频",
+     "main": "改进",
+     "syn": "progress"
+    },
+    {
+     "word": "demoralised",
+     "ipa": "dɪˈmɒrəlaɪzd",
+     "tag": "",
+     "main": "士气低落的",
+     "syn": "discouraged"
+    },
+    {
+     "word": "sleepless",
+     "ipa": "ˈsliːpləs",
+     "tag": "",
+     "main": "失眠的",
+     "syn": "wakeful"
+    },
+    {
+     "word": "dissatisfaction",
+     "ipa": "dɪsˌsætɪsˈfækʃn",
+     "tag": "",
+     "main": "不满",
+     "syn": "discontent"
+    },
+    {
+     "word": "respondent",
+     "ipa": "rɪˈspɒndənt",
+     "tag": "",
+     "main": "受访者",
+     "syn": "interviewee"
+    },
+    {
+     "word": "humane",
+     "ipa": "hjuːˈmeɪn",
+     "tag": "",
+     "main": "人道的",
+     "syn": "compassionate"
+    },
+    {
+     "word": "punishment",
+     "ipa": "ˈpʌnɪʃmənt",
+     "tag": "",
+     "main": "惩罚",
+     "syn": "penalty"
+    },
+    {
+     "word": "educational",
+     "ipa": "ˌedʒuˈkeɪʃənl",
+     "tag": "",
+     "main": "教育的",
+     "syn": "scholastic"
+    },
+    {
+     "word": "revised",
+     "ipa": "rɪˈvaɪzd",
+     "tag": "",
+     "main": "修订后的",
+     "syn": "amended"
+    },
+    {
+     "word": "inspectorate",
+     "ipa": "ɪnˈspektərət",
+     "tag": "超纲词",
+     "main": "督导机构",
+     "syn": "inspection body"
+    },
+    {
+     "word": "headteacher",
+     "ipa": "ˌhedˈtiːtʃə",
+     "tag": "超纲词",
+     "main": "校长",
+     "syn": "principal"
+    },
+    {
+     "word": "deferral",
+     "ipa": "dɪˈfɜːrəl",
+     "tag": "超纲词",
+     "main": "延期",
+     "syn": "postponement"
+    }
+   ]
+  },
+  {
+   "topic": "心理健康",
+   "title": "A Regular Bedtime May Protect the Mind",
+   "source": "Scientific Reports",
+   "sdate": "2026-11-12",
+   "wc": 419,
+   "en": [
+    "Keeping a regular sleep schedule may be as important for mental health as getting enough hours in bed, according to a large study of adults who wore smart rings to track their rest. Researchers at the University of California, San Diego, and the University of California, San Francisco, analysed data from 22,894 adults, each contributing an average of 154 days of sleep records.",
+    "The data came from TemPredict, a project originally designed to detect Covid-19 early through wearable devices. The team measured consistency with a Sleep Regularity Index, scored from 0 to 100. A higher score means that a person tends to fall asleep and wake up at similar times each day, while a lower score indicates a more erratic routine.",
+    "The pattern was strikingly consistent. People with no or minimal symptoms of depression averaged about 84 on the index, compared with 83 for mild depression, 81 for moderate depression and 75 for severe depression. A similar gradient appeared for anxiety, from roughly 84 among those with normal levels to about 79 among those with severe anxiety. Loneliness followed the same direction, with scores near 82 for people reporting high loneliness and 84 for those reporting low levels.",
+    "The differences may sound small, but they represent meaningful shifts in daily life. A score of 84 roughly corresponds to going to bed and waking within about an hour of one's usual times. The researchers note that even a variation of half an hour in sleep timing could be associated with mood. In other words, repeatedly staying up much later at weekends and then forcing an early start on Monday may leave a mark beyond simple tiredness.",
+    "One possible explanation involves circadian rhythms, the body's internal clock, which coordinates sleep, hormones and alertness across the day. When bedtimes drift, this system may become misaligned with daylight and social demands, making emotional regulation harder. Senior author Ashley Mason and first author Severine Soltani emphasise, however, that the study was observational. It cannot prove that irregular sleep causes depression or anxiety; psychological distress could equally disrupt a person's routine.",
+    "The sample also had limits. Participants were mostly middle-aged, white users of wearable devices in North America and Europe, and their mood symptoms were self-reported rather than clinically assessed. The next step, the researchers say, is to test whether deliberately stabilising sleep and wake times can improve mood. If trials confirm a benefit, advice on mental health may need to stress not only how long people sleep, but also how regularly they do so."
+   ],
+   "trans": [
+    "一项针对佩戴智能戒指追踪休息情况的成年人的大型研究表明，保持规律的睡眠作息对心理健康的重要性，可能不亚于保证足够的睡眠时长。加州大学圣迭戈分校和加州大学旧金山分校的研究人员分析了 22,894 名成年人的数据，每人平均提供了 154 天的睡眠记录。",
+    "这些数据来自 TemPredict 项目，该项目最初旨在通过可穿戴设备早期发现新冠病毒。研究团队用“睡眠规律指数”衡量作息一致性，该指数为 0 到 100 分。分数越高，意味着一个人每天入睡和醒来的时间越相近；分数越低，则表明作息越不稳定。",
+    "这一模式出奇地一致。无抑郁症状或症状极轻的人该指数平均约为 84 分，轻度抑郁者为 83 分，中度为 81 分，重度为 75 分。焦虑也呈现类似的阶梯关系：焦虑水平正常者约为 84 分，重度焦虑者约为 79 分。孤独感也遵循同一方向，孤独感高者约为 82 分，低者约为 84 分。",
+    "这些差异听起来可能很小，但它们代表着日常生活中 有意义的变化。84 分大约相当于入睡和起床时间都在平时时间前后一小时以内。研究人员指出，即使睡眠时间只有半小时的波动，也可能与情绪有关。换句话说，周末反复熬夜到很晚、周一又强迫自己早起，留下的影响可能不止是简单的疲倦。",
+    "一种可能的解释涉及昼夜节律，即人体内部时钟，它协调全天的睡眠、激素和警觉性。当就寝时间漂移时，这一系统可能与日光和社会需求错位，使情绪调节变得更困难。不过，资深作者 Ashley Mason 和第一作者 Severine Soltani 强调，这是一项观察性研究。它不能证明不规律睡眠导致抑郁或焦虑；心理痛苦同样可能扰乱一个人的作息。",
+    "该样本也存在局限。参与者大多是北美和欧洲的中年白人可穿戴设备用户，其情绪症状为自报，而非经临床评估。研究人员表示，下一步是试验有意稳定睡眠和起床时间能否改善情绪。如果试验确认有益，心理健康建议可能需要强调的不仅是人们睡多久，还有他们睡得多规律。"
+   ],
+   "vocab": [
+    {
+     "word": "ring",
+     "ipa": "rɪŋ",
+     "tag": "熟词僻义",
+     "main": "戒指；铃声",
+     "syn": "band"
+    },
+    {
+     "word": "clock",
+     "ipa": "klɒk",
+     "tag": "熟词僻义",
+     "main": "（体内）时钟；钟表",
+     "syn": "timer"
+    },
+    {
+     "word": "consistency",
+     "ipa": "kənˈsɪstənsi",
+     "tag": "六级高频",
+     "main": "一致性",
+     "syn": "regularity"
+    },
+    {
+     "word": "indicate",
+     "ipa": "ˈɪndɪkeɪt",
+     "tag": "六级高频",
+     "main": "表明",
+     "syn": "show"
+    },
+    {
+     "word": "severe",
+     "ipa": "sɪˈvɪə",
+     "tag": "六级高频",
+     "main": "严重的",
+     "syn": "serious"
+    },
+    {
+     "word": "variation",
+     "ipa": "ˌveəriˈeɪʃn",
+     "tag": "六级高频",
+     "main": "变化；波动",
+     "syn": "fluctuation"
+    },
+    {
+     "word": "internal",
+     "ipa": "ɪnˈtɜːnl",
+     "tag": "六级高频",
+     "main": "内部的",
+     "syn": "inner"
+    },
+    {
+     "word": "regulation",
+     "ipa": "ˌreɡjuˈleɪʃn",
+     "tag": "六级高频",
+     "main": "调节；规定",
+     "syn": "control"
+    },
+    {
+     "word": "irregular",
+     "ipa": "ɪˈreɡjələ",
+     "tag": "六级高频",
+     "main": "不规律的",
+     "syn": "uneven"
+    },
+    {
+     "word": "distress",
+     "ipa": "dɪˈstres",
+     "tag": "六级高频",
+     "main": "痛苦；忧伤",
+     "syn": "suffering"
+    },
+    {
+     "word": "sample",
+     "ipa": "ˈsɑːmpl",
+     "tag": "六级高频",
+     "main": "样本；样品",
+     "syn": "specimen"
+    },
+    {
+     "word": "originally",
+     "ipa": "əˈrɪdʒənəli",
+     "tag": "",
+     "main": "最初",
+     "syn": "initially"
+    },
+    {
+     "word": "detect",
+     "ipa": "dɪˈtekt",
+     "tag": "",
+     "main": "发现；察觉",
+     "syn": "identify"
+    },
+    {
+     "word": "strikingly",
+     "ipa": "ˈstraɪkɪŋli",
+     "tag": "",
+     "main": "显著地",
+     "syn": "remarkably"
+    },
+    {
+     "word": "mild",
+     "ipa": "maɪld",
+     "tag": "",
+     "main": "轻度的；温和的",
+     "syn": "slight"
+    },
+    {
+     "word": "loneliness",
+     "ipa": "ˈləʊnlinəs",
+     "tag": "",
+     "main": "孤独感",
+     "syn": "isolation"
+    },
+    {
+     "word": "correspond",
+     "ipa": "ˌkɒrəˈspɒnd",
+     "tag": "",
+     "main": "相当于；对应",
+     "syn": "match"
+    },
+    {
+     "word": "hormone",
+     "ipa": "ˈhɔːməʊn",
+     "tag": "",
+     "main": "激素",
+     "syn": "chemical signal"
+    },
+    {
+     "word": "daylight",
+     "ipa": "ˈdeɪlaɪt",
+     "tag": "",
+     "main": "日光",
+     "syn": "sunlight"
+    },
+    {
+     "word": "circadian",
+     "ipa": "sɜːˈkeɪdiən",
+     "tag": "超纲词",
+     "main": "昼夜节律的",
+     "syn": "daily-cycle"
+    },
+    {
+     "word": "misaligned",
+     "ipa": "ˌmɪsəˈlaɪnd",
+     "tag": "超纲词",
+     "main": "错位的；不对齐的",
+     "syn": "out of sync"
+    },
+    {
+     "word": "erratic",
+     "ipa": "ɪˈrætɪk",
+     "tag": "超纲词",
+     "main": "不稳定的；飘忽不定的",
+     "syn": "unpredictable"
+    }
+   ]
+  },
+  {
+   "topic": "职场",
+   "title": "A Four-Day Week Can Mean Two Different Things",
+   "source": "Nature Human Behaviour",
+   "sdate": "2025-10",
+   "wc": 434,
+   "en": [
+    "When a job advertisement promises a four-day week, applicants should clarify which model is actually on offer, because the same label can describe two very different contracts. In one version, employees work 32 hours over four days but keep their full salary. In the other, the familiar 40 hours are simply squeezed into four longer days of ten hours each. The first reduces working time; the second mainly rearranges it.",
+    "The shorter version is often summed up as “100-80-100”: 100 per cent of pay, 80 per cent of the time and 100 per cent of the output. To make the arithmetic work, organisations typically streamline meetings, cut low-value tasks and reduce distractions and interruptions, protecting longer stretches of concentration and creativity. Supporters argue that rested staff can do in four focused days what tired staff previously spread over five.",
+    "The largest study so far, published in Nature Human Behaviour in October 2025, consisted of 141 organisations and 2,896 employees across Australia, Canada, Ireland, New Zealand, the United Kingdom and the United States. For six months, the experiment involved a four-day week with no cut in pay, while 12 comparable companies kept their usual pattern. Staff in the trial reported less exhaustion and burnout, greater job satisfaction and engagement, and better mental and physical health. No similar improvements appeared in the comparison companies.",
+    "The results indicate that the benefits were linked to people feeling more capable at work, sleeping better and feeling less tired. More than 90 per cent of the organisations kept the four-day arrangement after the experiment ended, which suggests that most employers did not regard it as a costly failure. Even so, the study has clear limits. The companies chose to take part, the outcomes were largely self-reported, and the researchers did not evaluate the productivity of each company as a whole.",
+    "Those caveats matter, because a policy that works for enthusiastic volunteers may behave differently when it is imposed everywhere. Whether shorter weeks also reduce absenteeism or presenteeism—turning up while unwell and working badly—remains a question for future research. Nor does the evidence settle what happens in hospitals, factories or other workplaces where someone must always be present.",
+    "In the United States, federal legislation still treats 40 hours as the point at which overtime rules begin, and no law mandates a 32-hour week. So the practical advice is simple: before accepting a “four-day” job, ask whether total hours fall or only the number of days, how hourly pay and salary are calculated, and what happens to holidays and workload. A shorter week and a longer day are not the same gift."
+   ],
+   "trans": [
+    "当一则招聘广告承诺“四天工作制”时，求职者应当弄清它到底提供的是哪一种模式，因为同一个说法可以指两种截然不同的合同。一种版本是，员工四天工作32小时，但保留全额薪水；另一种则是把熟悉的40小时简单地压缩进四天，每天工作10小时。前者减少了工作时间，后者主要是重新安排了工作时间。",
+    "较短的那种版本常被概括为“100-80-100”：100%的工资、80%的时间、100%的产出。为了让这笔账算得过来，组织通常会精简会议、砍掉低价值的工作、减少分心因素和打扰，从而保护更长时间的专注与创造力。支持者认为，休息充分的员工用四个专注的工作日，就能完成疲惫的员工过去摊在五天里做的工作。",
+    "迄今规模最大的一项研究于2025年10月发表在《自然·人类行为》上，由澳大利亚、加拿大、爱尔兰、新西兰、英国和美国的141家组织和2,896名员工组成。六个月里，这项试验涉及不减薪的四天工作制，而12家可比的公司则维持原有模式。参加试验的员工报告说，他们的精疲力竭和倦怠感减轻，工作满意度和投入度提高，身心健康也更好。对照公司则没有出现类似的改善。",
+    "结果表明，这些益处与人们在工作中感觉更有能力、睡眠更好、疲劳感更轻有关。试验结束后，90%以上的组织保留了四天工作制，这表明大多数雇主并不认为它是一次代价高昂的失败。即便如此，这项研究也有明显的局限：参加的公司是自愿报名的，结果在很大程度上来自自我报告，而且研究人员没有评估每家公司整体的生产率。",
+    "这些提醒很重要，因为一项对热情的志愿者有效的政策，在被强行推广到所有地方时，表现可能并不相同。缩短工时是否也能减少缺勤或带病出勤——即身体不适仍来上班且工作状态不佳——仍是未来研究需要回答的问题。现有证据也没有解决医院、工厂等必须始终有人在岗的场所该怎么办。",
+    "在美国，联邦法律仍把40小时视为加班规则开始生效的界线，也没有任何法律强制实行32小时工作周。所以实用的建议很简单：在接受一份“四天制”工作之前，先问清是总工时减少了，还是只是天数减少了；按小时计酬的工资和薪水如何计算；假期和工作量又会如何变化。更短的一周和更长的一天，并不是同一份礼物。"
+   ],
+   "vocab": [
+    {
+     "word": "mandate",
+     "ipa": "ˈmændeɪt",
+     "tag": "六级高频",
+     "main": "强制规定；授权",
+     "syn": "require"
+    },
+    {
+     "word": "evaluate",
+     "ipa": "ɪˈvæljueɪt",
+     "tag": "六级高频",
+     "main": "评估；评价",
+     "syn": "assess"
+    },
+    {
+     "word": "experiment",
+     "ipa": "ɪkˈsperɪmənt",
+     "tag": "六级高频",
+     "main": "实验；试验",
+     "syn": "trial"
+    },
+    {
+     "word": "consist",
+     "ipa": "kənˈsɪst",
+     "tag": "六级高频",
+     "main": "由……组成",
+     "syn": "comprise"
+    },
+    {
+     "word": "involve",
+     "ipa": "ɪnˈvɒlv",
+     "tag": "六级高频",
+     "main": "涉及；使参与",
+     "syn": "include"
+    },
+    {
+     "word": "salary",
+     "ipa": "ˈsæləri",
+     "tag": "六级高频",
+     "main": "薪水",
+     "syn": "pay"
+    },
+    {
+     "word": "contract",
+     "ipa": "ˈkɒntrækt",
+     "tag": "六级高频",
+     "main": "合同；收缩",
+     "syn": "agreement"
+    },
+    {
+     "word": "employee",
+     "ipa": "ɪmˈplɔɪiː",
+     "tag": "六级高频",
+     "main": "雇员，员工",
+     "syn": "worker"
+    },
+    {
+     "word": "legislation",
+     "ipa": "ˌledʒɪsˈleɪʃn",
+     "tag": "六级高频",
+     "main": "立法；法律",
+     "syn": "law"
+    },
+    {
+     "word": "engagement",
+     "ipa": "ɪnˈɡeɪdʒmənt",
+     "tag": "熟词僻义",
+     "main": "工作投入度；订婚，约会",
+     "syn": "involvement"
+    },
+    {
+     "word": "model",
+     "ipa": "ˈmɒdl",
+     "tag": "熟词僻义",
+     "main": "模式；模型，模特",
+     "syn": "pattern"
+    },
+    {
+     "word": "exhaustion",
+     "ipa": "ɪɡˈzɔːstʃən",
+     "tag": "",
+     "main": "精疲力竭",
+     "syn": "tiredness"
+    },
+    {
+     "word": "distraction",
+     "ipa": "dɪˈstrækʃn",
+     "tag": "",
+     "main": "使人分心的事；分心",
+     "syn": "disturbance"
+    },
+    {
+     "word": "research",
+     "ipa": "rɪˈsɜːtʃ",
+     "tag": "",
+     "main": "研究；调查",
+     "syn": "study"
+    },
+    {
+     "word": "interruption",
+     "ipa": "ˌɪntəˈrʌpʃn",
+     "tag": "",
+     "main": "打扰；中断",
+     "syn": "break"
+    },
+    {
+     "word": "creativity",
+     "ipa": "ˌkriːeɪˈtɪvəti",
+     "tag": "",
+     "main": "创造力",
+     "syn": "inventiveness"
+    },
+    {
+     "word": "hourly",
+     "ipa": "ˈaʊəli",
+     "tag": "",
+     "main": "按小时计酬的；每小时地",
+     "syn": "by the hour"
+    },
+    {
+     "word": "clarify",
+     "ipa": "ˈklærəfaɪ",
+     "tag": "",
+     "main": "弄清；澄清",
+     "syn": "explain"
+    },
+    {
+     "word": "applicant",
+     "ipa": "ˈæplɪkənt",
+     "tag": "",
+     "main": "求职者；申请人",
+     "syn": "candidate"
+    },
+    {
+     "word": "absenteeism",
+     "ipa": "ˌæbsənˈtiːɪzəm",
+     "tag": "超纲词",
+     "main": "缺勤现象",
+     "syn": "absence"
+    },
+    {
+     "word": "streamline",
+     "ipa": "ˈstriːmlaɪn",
+     "tag": "超纲词",
+     "main": "精简；使成流线型",
+     "syn": "simplify"
+    },
+    {
+     "word": "presenteeism",
+     "ipa": "ˌpreznˈtiːɪzəm",
+     "tag": "超纲词",
+     "main": "带病出勤",
+     "syn": "working while ill"
+    }
+   ]
+  },
+  {
+   "topic": "传统文化",
+   "title": "Chinese Cuisine Joins the World's Living Heritage",
+   "source": "China Daily",
+   "sdate": "2026-12-08",
+   "wc": 1050,
+   "en": [
+    "On 1 December 2026, at a meeting in Xiamen, Fujian Province, UNESCO added a new entry to its Representative List of the Intangible Cultural Heritage of Humanity. Its name is long and deliberate: “Chinese cuisine: knowledge and practices of food preparation and sharing in China”. The wording matters, because what has been recognised is not a single famous dish, but a whole way of choosing, preparing, cooking and sharing food that Chinese communities have developed and handed down over generations.",
+    "The decision was made during the 21st session of the Intergovernmental Committee for the Safeguarding of the Intangible Cultural Heritage, held in Xiamen from 30 November to 5 December. More than 2,000 participants from 128 countries attended, and it was the first time China had hosted the meeting. During the session, three elements were placed on the list of heritage in need of urgent safeguarding and 56 on the Representative List. With the new inscription, China now has 46 elements on UNESCO's intangible heritage lists and register of good safeguarding practices, more than any other country.",
+    "It would be easy to assume that the honour belongs to celebrated dishes such as mapo tofu or dumplings. In fact, neither dish was singled out. The entry covers the knowledge behind them: how ingredients are selected in season, how flavours are matched, how heat is controlled, and how a meal is arranged so that people eat together rather than alone. In other words, UNESCO has recognised a living system of practice, not a menu. Its value lies in diversity as much as in any particular recipe.",
+    "Six broad techniques illustrate that system. Cooks marinate and season ingredients to build flavour before cooking begins; they ferment beans, grains and vegetables to create sauces and pickles with deep, complex tastes. Foods are air-dried so that they keep through winter and gain a concentrated savour. At the opposite extreme, ingredients are stir-fried over fierce heat for a few moments, keeping their colour and freshness. Steaming cooks gently and preserves the original taste of fish, buns and vegetables, while slow simmering and the method to braise meat in seasoned liquid turn tough cuts tender and allow spices to soak in over hours.",
+    "These techniques are combined differently across a vast country. China's eight major regional cuisines are often mentioned as a shorthand: Sichuan cooking is known for its spicy chilli heat and the tingling of Sichuan pepper, while Cantonese cooking prizes freshness and a light, clear flavour that lets the main ingredient speak. Other regions favour vinegar, fermented beans, slow soups or wheat-based foods. The point is not that one style is better than another, but that climate, geography and local produce have produced many answers to the same questions of how to eat well.",
+    "Just as important is the occasion. In Chinese life, food is rarely only fuel. A wedding banquet, a birthday meal and a festival table all use dishes to express good wishes, respect for elders and joy at being together. Seating, the order in which dishes arrive, who is served first and how a toast is offered are governed by etiquette that guests learn almost without noticing. The communal table, with shared dishes in the middle, turns eating into conversation: people reach, offer, recommend and remember together.",
+    "Much of this knowledge is transmitted at home. A grandmother shows a child how much seasoning a soup needs by tasting, not by weighing. Parents teach which vegetables belong to which season, and a family dish becomes a small archive of memory, repeated at festivals until the younger generation can make it unaided. Such home cooking rarely appears in restaurant guides, yet it is where most people first learn that preparation is an act of care as well as a skill.",
+    "Professional kitchens pass on knowledge in another way, through apprenticeship. A young cook may spend years washing, chopping and watching before being trusted with the wok, learning timing and heat from a master rather than from a book. This master-and-apprentice relationship protects techniques that are hard to write down: the sound oil makes at the right temperature, the moment a sauce thickens, the feel of dough under the hand. Written recipes help, but practice beside an experienced cook turns information into judgement.",
+    "This is why intangible heritage is different from a monument. A building can be fenced off and preserved as it is, but a living tradition survives only if people keep doing it, teaching it and adapting it. Under UNESCO's convention on intangible cultural heritage, safeguarding therefore means supporting the communities who carry a practice, not freezing it in a museum. Preservation succeeds when a tradition still gives people a sense of identity and continuity, even as ingredients, tools and tastes change around it.",
+    "Chinese cuisine joins other Chinese entries that many readers will know. Traditional tea-making techniques were inscribed in 2022, and the Spring Festival, the social practices of the Chinese people in celebration of the traditional new year, followed in 2024. Each entry protects something people do together: making tea, welcoming a new year, and now preparing and sharing food. Together they suggest that heritage is not only found in palaces and artefacts, but also in kitchens, markets and family dining rooms.",
+    "The recognition was celebrated beyond Xiamen. On 9 December, a celebration was held at UNESCO headquarters in Paris, where guests tasted Chinese dishes and heard about the traditions behind them. Some experts expressed the hope that Chinese restaurants overseas would introduce more regional styles, so that diners abroad could appreciate the range of Chinese cooking rather than meeting only a narrow selection of familiar dishes. Food, in this view, is a form of dialogue that needs no translation, though a little explanation helps.",
+    "Xiamen itself offered a fitting setting. The city lies in the Minnan cultural region, whose Nanyin music and Wangchuan ceremony have already been inscribed as intangible heritage. For visitors, the lesson of the week was therefore close at hand: culture lives in songs, rituals and meals that communities repeat because they matter. The new listing does not mean Chinese food needed permission to be valued. It means the world has formally agreed that how people prepare and share food is part of humanity's shared heritage, worthy of respect, study and, above all, another place at the table."
+   ],
+   "trans": [
+    "2026年12月1日，在福建厦门举行的一次会议上，联合国教科文组织在其人类非物质文化遗产代表作名录中新增了一个项目。它的名称很长，而且是经过斟酌的：“中国菜：中国人关于食物制备与享用的知识和实践”。这个措辞很重要，因为获得认可的不是某一道名菜，而是中国各地社区经过世代发展与传承形成的、关于选材、备料、烹饪与共享食物的整套方式。",
+    "这一决定是在11月30日至12月5日在厦门举行的保护非物质文化遗产政府间委员会第21届会议期间作出的。来自128个国家的2000多名参与者出席了会议，这是中国首次承办该会议。本届会议期间，3个项目被列入急需保护的非物质文化遗产名录，56个项目被列入代表作名录。随着这一新项目列入，中国目前在联合国教科文组织非遗名录及优秀保护实践名册上共有46个项目，为各国之最。",
+    "人们很容易以为，这份荣誉属于麻婆豆腐或饺子等名菜。事实上，这两道菜都没有被单独挑出来。该项目涵盖的是它们背后的知识：如何按季节挑选食材，如何搭配风味，如何控制火候，以及如何安排一餐饭，让人们聚在一起吃而不是独自进食。换句话说，联合国教科文组织认可的是一套活的实践体系，而不是一张菜单。它的价值既在于多样性，也在于任何一份具体的食谱。",
+    "六大类技法可以说明这套体系。厨师在烹饪开始前先腌制食材并调味，以奠定风味；他们发酵豆类、谷物和蔬菜，制成味道深厚复杂的酱料和腌菜。食物经过风干，可以保存过冬，并获得浓缩的鲜味。与此相反，食材在猛火上爆炒片刻，以保持色泽和新鲜。蒸制温和地烹熟食物，保留鱼、包子和蔬菜的原味；而慢炖以及在调味汁中卤制肉类的方法，则能让坚韧的部位变得软嫩，让香料在数小时中慢慢渗入。",
+    "这些技法在一个幅员辽阔的国家里以不同方式组合。中国八大菜系常被作为一种简略说法提及：川菜以辣椒的辣和花椒的麻著称，粤菜则讲究新鲜和清淡明净的风味，让主料本身说话。其他地区偏爱醋、发酵豆制品、慢炖的汤或面食。关键不在于哪一种风格比另一种更好，而在于气候、地理和本地物产为“如何吃好”这一相同问题提供了许多答案。",
+    "同样重要的是场合。在中国人的生活中，食物很少只是燃料。婚宴、生日餐和节日餐桌都用菜肴表达美好祝愿、对长辈的尊重和相聚的喜悦。座位安排、上菜顺序、谁先被夹菜、如何敬酒，都受着宾客几乎不知不觉就学会的礼仪约束。共享菜肴摆在中间的合餐桌，把吃饭变成了交谈：人们伸手夹菜、互相让菜、推荐菜品，也一起回忆往事。",
+    "这类知识有许多是在家中传承的。祖母靠品尝而不是称量，来向孩子演示一锅汤需要多少调味。父母教孩子哪些蔬菜属于哪个季节，一道家常菜便成为一座小小的记忆档案，在节日里反复出现，直到年轻一代能独立做出来。这样的家常烹饪很少出现在餐馆指南中，但大多数人正是在这里第一次懂得，备料既是一种技艺，也是一种关怀。",
+    "专业厨房则以另一种方式传授知识：学徒制。一名年轻厨师可能要花数年时间洗菜、切菜和观察，才会被信任掌勺，从师傅那里而不是从书本里学习时机与火候。这种师徒关系保护着难以写下来的技法：油温恰到好处时的声响、酱汁变稠的那一刻、面团在手中的感觉。写下来的食谱有帮助，但在有经验的厨师身边实践，才能把信息变成判断力。",
+    "这正是非物质文化遗产与一座纪念建筑的不同之处。建筑可以被围起来、原样保存，但活的传统只有在人们不断实践、传授并加以调整时才能存续。因此，在联合国教科文组织关于非物质文化遗产的公约下，保护意味着支持传承某一实践的社区，而不是把它冻结在博物馆里。当一种传统即便在食材、工具和口味不断变化时，仍能给人们带来认同感和延续感，保护便取得了成功。",
+    "中国菜加入了许多读者熟悉的其他中国项目。中国传统制茶技艺于2022年列入，春节——中国人庆祝传统新年的社会实践——于2024年随后列入。每一个项目保护的都是人们共同做的事情：制茶、迎新年，以及如今的备菜与共享食物。它们共同表明，遗产不仅存在于宫殿和文物中，也存在于厨房、市场和家庭餐厅里。",
+    "这一认可在厦门之外也得到了庆祝。12月9日，联合国教科文组织巴黎总部举行了庆祝活动，嘉宾们品尝了中国菜，并了解了其背后的传统。一些专家表示，希望海外中餐馆能介绍更多地方菜系，让国外的食客能够欣赏中国烹饪的丰富多样，而不是只接触到少数熟悉菜肴。在这种看来，食物是一种无需翻译的对话，尽管稍加解释会有所帮助。",
+    "厦门本身就是一个恰当的举办地。这座城市位于闽南文化区，当地的南音和送王船仪式此前已被列入非物质文化遗产。因此，对来访者而言，这一周的启示就在身边：文化活在社区因为珍视而不断重复的歌曲、仪式和饭菜中。这一新的列入并不意味着中国菜需要得到许可才有价值。它意味着世界正式认同：人们如何制备和共享食物，是人类共同遗产的一部分，值得尊重、研究，最重要的是，值得在餐桌旁再添一个位置。"
+   ],
+   "vocab": [
+    {
+     "word": "diversity",
+     "ipa": "daɪˈvɜːsəti",
+     "tag": "六级高频",
+     "main": "多样性",
+     "syn": "variety"
+    },
+    {
+     "word": "knowledge",
+     "ipa": "ˈnɒlɪdʒ",
+     "tag": "六级高频",
+     "main": "知识",
+     "syn": "understanding"
+    },
+    {
+     "word": "skill",
+     "ipa": "skɪl",
+     "tag": "六级高频",
+     "main": "技艺；技能",
+     "syn": "ability"
+    },
+    {
+     "word": "festival",
+     "ipa": "ˈfestɪvl",
+     "tag": "六级高频",
+     "main": "节日；庆典",
+     "syn": "celebration"
+    },
+    {
+     "word": "respect",
+     "ipa": "rɪˈspekt",
+     "tag": "六级高频",
+     "main": "尊重；方面",
+     "syn": "regard"
+    },
+    {
+     "word": "introduce",
+     "ipa": "ˌɪntrəˈdjuːs",
+     "tag": "六级高频",
+     "main": "介绍，引进；使初次体验",
+     "syn": "present"
+    },
+    {
+     "word": "appreciate",
+     "ipa": "əˈpriːʃieɪt",
+     "tag": "六级高频",
+     "main": "欣赏，重视；感激",
+     "syn": "value"
+    },
+    {
+     "word": "practice",
+     "ipa": "ˈpræktɪs",
+     "tag": "六级高频",
+     "main": "实践，做法；练习",
+     "syn": "custom"
+    },
+    {
+     "word": "preparation",
+     "ipa": "ˌprepəˈreɪʃn",
+     "tag": "六级高频",
+     "main": "备料，准备；制剂",
+     "syn": "groundwork"
+    },
+    {
+     "word": "convention",
+     "ipa": "kənˈvenʃn",
+     "tag": "熟词僻义",
+     "main": "公约；惯例，大会",
+     "syn": "agreement"
+    },
+    {
+     "word": "dish",
+     "ipa": "dɪʃ",
+     "tag": "熟词僻义",
+     "main": "菜肴；盘子",
+     "syn": "course"
+    },
+    {
+     "word": "preservation",
+     "ipa": "ˌprezəˈveɪʃn",
+     "tag": "",
+     "main": "保护，保存",
+     "syn": "conservation"
+    },
+    {
+     "word": "seasoning",
+     "ipa": "ˈsiːzənɪŋ",
+     "tag": "",
+     "main": "调味；调味料",
+     "syn": "flavouring"
+    },
+    {
+     "word": "communal",
+     "ipa": "kəˈmjuːnl",
+     "tag": "",
+     "main": "共同的，集体的",
+     "syn": "shared"
+    },
+    {
+     "word": "banquet",
+     "ipa": "ˈbæŋkwɪt",
+     "tag": "",
+     "main": "宴会",
+     "syn": "feast"
+    },
+    {
+     "word": "wedding",
+     "ipa": "ˈwedɪŋ",
+     "tag": "",
+     "main": "婚礼",
+     "syn": "marriage"
+    },
+    {
+     "word": "flavour",
+     "ipa": "ˈfleɪvə",
+     "tag": "",
+     "main": "风味；味道",
+     "syn": "taste"
+    },
+    {
+     "word": "spicy",
+     "ipa": "ˈspaɪsi",
+     "tag": "",
+     "main": "辛辣的",
+     "syn": "hot"
+    },
+    {
+     "word": "etiquette",
+     "ipa": "ˈetɪket",
+     "tag": "",
+     "main": "礼仪",
+     "syn": "manners"
+    },
+    {
+     "word": "safeguarding",
+     "ipa": "ˈseɪfɡɑːdɪŋ",
+     "tag": "超纲词",
+     "main": "保护（非物质文化遗产）",
+     "syn": "protection"
+    },
+    {
+     "word": "marinate",
+     "ipa": "ˈmærɪneɪt",
+     "tag": "超纲词",
+     "main": "腌制",
+     "syn": "soak"
+    },
+    {
+     "word": "braise",
+     "ipa": "breɪz",
+     "tag": "超纲词",
+     "main": "炖，卤制",
+     "syn": "stew"
+    }
+   ]
+  }
+ ]
+}

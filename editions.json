@@ -1,5 +1,64 @@
 [
  {
+  "date": "2026-12-13",
+  "n": 6,
+  "total_vocab": 132,
+  "pages": 14,
+  "pdf": "2026-12-13.pdf",
+  "trial": false,
+  "articles": [
+   {
+    "topic": "科技",
+    "title": "Tech Giants Urge a Swift Move to Post-Quantum Security",
+    "wc": 433,
+    "source": "BBC News",
+    "sdate": "2026-12-03",
+    "vocab": 22
+   },
+   {
+    "topic": "环境",
+    "title": "2027 Is Almost Certain to Be the Warmest Year on Record",
+    "wc": 455,
+    "source": "BBC News",
+    "sdate": "2026-12-10",
+    "vocab": 22
+   },
+   {
+    "topic": "教育",
+    "title": "England to Ease the Pressure of School Inspections",
+    "wc": 429,
+    "source": "The Guardian",
+    "sdate": "2026-12-07",
+    "vocab": 22
+   },
+   {
+    "topic": "心理健康",
+    "title": "A Regular Bedtime May Protect the Mind",
+    "wc": 419,
+    "source": "Scientific Reports",
+    "sdate": "2026-11-12",
+    "vocab": 22
+   },
+   {
+    "topic": "职场",
+    "title": "A Four-Day Week Can Mean Two Different Things",
+    "wc": 434,
+    "source": "Nature Human Behaviour",
+    "sdate": "2025-10",
+    "vocab": 22
+   },
+   {
+    "topic": "传统文化",
+    "title": "Chinese Cuisine Joins the World's Living Heritage",
+    "wc": 1050,
+    "source": "China Daily",
+    "sdate": "2026-12-08",
+    "vocab": 22
+   }
+  ],
+  "series": "A"
+ },
+ {
   "date": "2026-12-12",
   "n": 6,
   "total_vocab": 132,
