@@ -186,6 +186,22 @@
   ]
  },
  {
+  "word": "academia",
+  "ipa": "ˌækəˈdiːmiə",
+  "tag": "超纲词",
+  "main": "学术界",
+  "syn": "academic world",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "Tech Giants Back Ten Principles for Human-Centred AI"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "academic",
   "ipa": "ˌækəˈdemɪk",
   "tag": "六级高频",
@@ -353,6 +369,22 @@
   ]
  },
  {
+  "word": "accompany",
+  "ipa": "əˈkʌmpəni",
+  "tag": "六级高频",
+  "main": "陪伴；伴随",
+  "syn": "escort",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "Paid Company for the Lonely: China's Growing Companionship Business"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "accomplish",
   "ipa": "ɐkˈɒmplɪʃ",
   "tag": "",
@@ -405,6 +437,22 @@
    {
     "date": "2026-11-28",
     "title": "Plastic litter turns a turtle paradise into a deadly trap"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
+  "word": "accountability",
+  "ipa": "əˌkaʊntəˈbɪləti",
+  "tag": "六级高频",
+  "main": "问责；责任承担",
+  "syn": "responsibility",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "Tech Giants Back Ten Principles for Human-Centred AI"
    }
   ],
   "source": [
@@ -1964,6 +2012,38 @@
   ]
  },
  {
+  "word": "apartment",
+  "ipa": "əˈpɑːtmənt",
+  "tag": "",
+  "main": "公寓；套房",
+  "syn": "flat",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "Paid Company for the Lonely: China's Growing Companionship Business"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
+  "word": "apnea",
+  "ipa": "ˈæpniə",
+  "tag": "超纲词",
+  "main": "呼吸暂停",
+  "syn": "apnoea",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "Why a Regular Bedtime May Matter as Much as Eight Hours of Sleep"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "apologise",
   "ipa": "ɐpˈɒlədʒˌaɪz",
   "tag": "",
@@ -2251,8 +2331,14 @@
   "tag": "",
   "main": "合适的，恰当的；拨款；盗用",
   "syn": "",
-  "from": [],
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "Free AI Tools on Campus Come With New Rules"
+   }
+  ],
   "source": [
+   "阅读精练",
    "Roy核心词"
   ]
  },
@@ -2604,6 +2690,22 @@
   ]
  },
  {
+  "word": "assist",
+  "ipa": "əˈsɪst",
+  "tag": "六级高频",
+  "main": "帮助；协助",
+  "syn": "help",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "Free AI Tools on Campus Come With New Rules"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "associate",
   "ipa": "əˈsəʊʃieɪt",
   "tag": "",
@@ -2895,6 +2997,22 @@
   ]
  },
  {
+  "word": "audit",
+  "ipa": "ˈɔːdɪt",
+  "tag": "",
+  "main": "审查；审计",
+  "syn": "inspect",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "Tech Giants Back Ten Principles for Human-Centred AI"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "authenticate",
   "ipa": "ɔːˈθentɪkeɪt",
   "tag": "超纲词",
@@ -2904,6 +3022,22 @@
    {
     "date": "2026-12-12",
     "title": "Second-Hand Is the New First Choice"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
+  "word": "author",
+  "ipa": "ˈɔːθə(r)",
+  "tag": "",
+  "main": "作者；创作者",
+  "syn": "writer",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "Free AI Tools on Campus Come With New Rules"
    }
   ],
   "source": [
@@ -3080,6 +3214,22 @@
    {
     "date": "2026-11-28",
     "title": "Will a social media ban help young minds? Britain is preparing to find out"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
+  "word": "aware",
+  "ipa": "əˈweə(r)",
+  "tag": "六级高频",
+  "main": "意识到的；知道的",
+  "syn": "conscious",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "Free AI Tools on Campus Come With New Rules"
    }
   ],
   "source": [
@@ -3538,6 +3688,22 @@
   ]
  },
  {
+  "word": "basic",
+  "ipa": "ˈbeɪsɪk",
+  "tag": "",
+  "main": "基本的；基础的",
+  "syn": "fundamental",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "Free AI Tools on Campus Come With New Rules"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "bear",
   "ipa": "beə",
   "tag": "熟词僻义",
@@ -3581,6 +3747,22 @@
   ]
  },
  {
+  "word": "bedtime",
+  "ipa": "ˈbedtaɪm",
+  "tag": "",
+  "main": "就寝时间",
+  "syn": "lights-out",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "Why a Regular Bedtime May Matter as Much as Eight Hours of Sleep"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "behave",
   "ipa": "bɪˈheɪv",
   "tag": "六级高频",
@@ -3620,6 +3802,22 @@
   "source": [
    "阅读精练",
    "B辑"
+  ]
+ },
+ {
+  "word": "belonging",
+  "ipa": "bɪˈlɒŋɪŋ",
+  "tag": "",
+  "main": "归属感；所属物",
+  "syn": "inclusion",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "Paid Company for the Lonely: China's Growing Companionship Business"
+   }
+  ],
+  "source": [
+   "阅读精练"
   ]
  },
  {
@@ -3668,6 +3866,38 @@
    {
     "date": "2026-12-06",
     "title": "The Strongest El Niño on Record"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
+  "word": "beneficial",
+  "ipa": "ˌbenɪˈfɪʃl",
+  "tag": "",
+  "main": "有益的",
+  "syn": "advantageous",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "Tech Giants Back Ten Principles for Human-Centred AI"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
+  "word": "beneficiary",
+  "ipa": "ˌbenɪˈfɪʃəri",
+  "tag": "",
+  "main": "受益人；受惠者",
+  "syn": "recipient",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "Free AI Tools on Campus Come With New Rules"
    }
   ],
   "source": [
@@ -4718,6 +4948,22 @@
   ]
  },
  {
+  "word": "browse",
+  "ipa": "braʊz",
+  "tag": "熟词僻义",
+  "main": "（动物）啃食嫩枝叶；浏览",
+  "syn": "graze",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "World's Largest Wildlife Bridge Opens Near Los Angeles"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "budget",
   "ipa": "ˈbʌdʒɪt",
   "tag": "",
@@ -4807,8 +5053,14 @@
   "tag": "",
   "main": "局",
   "syn": "",
-  "from": [],
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "A Cooling Job Market Sends Mixed Signals"
+   }
+  ],
   "source": [
+   "阅读精练",
    "Roy核心词"
   ]
  },
@@ -4920,6 +5172,22 @@
   ]
  },
  {
+  "word": "caffeine",
+  "ipa": "ˈkæfiːn",
+  "tag": "",
+  "main": "咖啡因",
+  "syn": "stimulant",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "Why a Regular Bedtime May Matter as Much as Eight Hours of Sleep"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "calculate",
   "ipa": "kˈælkjʊlˌeɪt",
   "tag": "",
@@ -4971,6 +5239,22 @@
   ]
  },
  {
+  "word": "camouflage",
+  "ipa": "ˈkæməflɑːʒ",
+  "tag": "",
+  "main": "伪装；掩饰",
+  "syn": "disguise",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "World's Largest Wildlife Bridge Opens Near Los Angeles"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "campaign",
   "ipa": "kæmˈpeɪn",
   "tag": "六级高频",
@@ -4996,6 +5280,22 @@
    {
     "date": "2026-12-01",
     "title": "The Ocean Fund That Lost £200m"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
+  "word": "campus",
+  "ipa": "ˈkæmpəs",
+  "tag": "",
+  "main": "校园",
+  "syn": "university grounds",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "Free AI Tools on Campus Come With New Rules"
    }
   ],
   "source": [
@@ -5079,6 +5379,22 @@
   "source": [
    "阅读精练",
    "B辑"
+  ]
+ },
+ {
+  "word": "capability",
+  "ipa": "ˌkeɪpəˈbɪləti",
+  "tag": "",
+  "main": "能力",
+  "syn": "ability",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "Tech Giants Back Ten Principles for Human-Centred AI"
+   }
+  ],
+  "source": [
+   "阅读精练"
   ]
  },
  {
@@ -5201,6 +5517,38 @@
   "source": [
    "阅读精练",
    "B辑"
+  ]
+ },
+ {
+  "word": "career",
+  "ipa": "kəˈrɪə",
+  "tag": "六级高频",
+  "main": "事业；职业生涯",
+  "syn": "profession",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "Paid Company for the Lonely: China's Growing Companionship Business"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
+  "word": "caregiver",
+  "ipa": "ˈkeəɡɪvə",
+  "tag": "",
+  "main": "照护者；护理人员",
+  "syn": "carer",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "Paid Company for the Lonely: China's Growing Companionship Business"
+   }
+  ],
+  "source": [
+   "阅读精练"
   ]
  },
  {
@@ -5472,6 +5820,22 @@
   ],
   "source": [
    "B辑"
+  ]
+ },
+ {
+  "word": "causation",
+  "ipa": "kɔːˈzeɪʃn",
+  "tag": "",
+  "main": "因果关系；起因",
+  "syn": "causality",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "Why a Regular Bedtime May Matter as Much as Eight Hours of Sleep"
+   }
+  ],
+  "source": [
+   "阅读精练"
   ]
  },
  {
@@ -5957,6 +6321,22 @@
   "source": [
    "阅读精练",
    "B辑"
+  ]
+ },
+ {
+  "word": "chat",
+  "ipa": "tʃæt",
+  "tag": "",
+  "main": "聊天；闲谈",
+  "syn": "talk",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "Paid Company for the Lonely: China's Growing Companionship Business"
+   }
+  ],
+  "source": [
+   "阅读精练"
   ]
  },
  {
@@ -6677,6 +7057,22 @@
   ]
  },
  {
+  "word": "cohort",
+  "ipa": "ˈkəʊhɔːt",
+  "tag": "",
+  "main": "队列；一组人",
+  "syn": "group",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "Why a Regular Bedtime May Matter as Much as Eight Hours of Sleep"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "collaboration",
   "ipa": "kəˌlæbəˈreɪʃn",
   "tag": "六级高频",
@@ -6754,6 +7150,22 @@
   "from": [],
   "source": [
    "Roy核心词"
+  ]
+ },
+ {
+  "word": "colleague",
+  "ipa": "ˈkɒliːɡ",
+  "tag": "",
+  "main": "同事；同僚",
+  "syn": "coworker",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "Free AI Tools on Campus Come With New Rules"
+   }
+  ],
+  "source": [
+   "阅读精练"
   ]
  },
  {
@@ -6913,6 +7325,22 @@
   ]
  },
  {
+  "word": "commerce",
+  "ipa": "ˈkɒmɜːs",
+  "tag": "",
+  "main": "商业；贸易",
+  "syn": "trade",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "A Cooling Job Market Sends Mixed Signals"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "commercial",
   "ipa": "kəˈmɜːʃl",
   "tag": "六级高频",
@@ -7006,6 +7434,22 @@
   "source": [
    "阅读精练",
    "Roy核心词"
+  ]
+ },
+ {
+  "word": "commodity",
+  "ipa": "kəˈmɒdəti",
+  "tag": "六级高频",
+  "main": "商品；日用品",
+  "syn": "goods",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "Paid Company for the Lonely: China's Growing Companionship Business"
+   }
+  ],
+  "source": [
+   "阅读精练"
   ]
  },
  {
@@ -7159,6 +7603,22 @@
   ],
   "source": [
    "B辑"
+  ]
+ },
+ {
+  "word": "company",
+  "ipa": "ˈkʌmpəni",
+  "tag": "",
+  "main": "公司；陪伴",
+  "syn": "firm",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "A Cooling Job Market Sends Mixed Signals"
+   }
+  ],
+  "source": [
+   "阅读精练"
   ]
  },
  {
@@ -7440,6 +7900,22 @@
   ]
  },
  {
+  "word": "compliance",
+  "ipa": "kəmˈplaɪəns",
+  "tag": "六级高频",
+  "main": "遵守；顺从",
+  "syn": "adherence",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "Tech Giants Back Ten Principles for Human-Centred AI"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "complicate",
   "ipa": "ˈkɒmplɪkeɪt",
   "tag": "六级高频",
@@ -7449,6 +7925,22 @@
    {
     "date": "2026-12-05",
     "title": "America Lost Jobs in November — and Pay Fell Further Behind Prices"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
+  "word": "component",
+  "ipa": "kəmˈpəʊnənt",
+  "tag": "六级高频",
+  "main": "组成部分；部件",
+  "syn": "part",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "Free AI Tools on Campus Come With New Rules"
    }
   ],
   "source": [
@@ -7598,6 +8090,22 @@
   ]
  },
  {
+  "word": "concentrated",
+  "ipa": "ˈkɒnsntreɪtɪd",
+  "tag": "六级高频",
+  "main": "集中的；专注的",
+  "syn": "focused",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "A Cooling Job Market Sends Mixed Signals"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "concentration",
   "ipa": "ˌkɒnsnˈtreɪʃn",
   "tag": "六级高频",
@@ -7607,6 +8115,22 @@
    {
     "date": "2026-12-13",
     "title": "2027 Is Almost Certain to Be the Warmest Year on Record"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
+  "word": "concept",
+  "ipa": "ˈkɒnsept",
+  "tag": "六级高频",
+  "main": "概念；观念",
+  "syn": "idea",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "Free AI Tools on Campus Come With New Rules"
    }
   ],
   "source": [
@@ -8845,6 +9369,22 @@
   ]
  },
  {
+  "word": "convenience",
+  "ipa": "kənˈviːniəns",
+  "tag": "六级高频",
+  "main": "便利，方便；便利设施",
+  "syn": "ease",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "Free AI Tools on Campus Come With New Rules"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "convenient",
   "ipa": "kənˈviːniənt",
   "tag": "",
@@ -9022,6 +9562,22 @@
   ]
  },
  {
+  "word": "coping",
+  "ipa": "ˈkəʊpɪŋ",
+  "tag": "",
+  "main": "应对；处理",
+  "syn": "managing",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "Why a Regular Bedtime May Matter as Much as Eight Hours of Sleep"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "core",
   "ipa": "kˈɔː",
   "tag": "",
@@ -9133,6 +9689,38 @@
   ]
  },
  {
+  "word": "cortisol",
+  "ipa": "ˈkɔːtɪsɒl",
+  "tag": "超纲词",
+  "main": "皮质醇",
+  "syn": "hydrocortisone",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "Why a Regular Bedtime May Matter as Much as Eight Hours of Sleep"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
+  "word": "cost",
+  "ipa": "kɒst",
+  "tag": "",
+  "main": "成本；费用",
+  "syn": "expense",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "A Cooling Job Market Sends Mixed Signals"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "costume",
   "ipa": "ˈkɒstjuːm",
   "tag": "六级高频",
@@ -9174,6 +9762,22 @@
   ],
   "source": [
    "B辑"
+  ]
+ },
+ {
+  "word": "counselling",
+  "ipa": "ˈkaʊnsəlɪŋ",
+  "tag": "",
+  "main": "心理咨询；辅导",
+  "syn": "guidance",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "Why a Regular Bedtime May Matter as Much as Eight Hours of Sleep"
+   }
+  ],
+  "source": [
+   "阅读精练"
   ]
  },
  {
@@ -9253,6 +9857,22 @@
    {
     "date": "2026-12-07",
     "title": "FT Journalists Fight a Four-Day Office Order"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
+  "word": "coyote",
+  "ipa": "kɔɪˈəʊti",
+  "tag": "超纲词",
+  "main": "郊狼",
+  "syn": "prairie wolf",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "World's Largest Wildlife Bridge Opens Near Los Angeles"
    }
   ],
   "source": [
@@ -9918,6 +10538,22 @@
   ]
  },
  {
+  "word": "curb",
+  "ipa": "kɜːb",
+  "tag": "",
+  "main": "抑制；约束；路缘",
+  "syn": "restrain",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "Tech Giants Back Ten Principles for Human-Centred AI"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "cure",
   "ipa": "kjʊə",
   "tag": "",
@@ -10145,6 +10781,22 @@
    {
     "date": "2026-12-02",
     "title": "LangYa 2.0: Teaching AI to Read the Ocean"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
+  "word": "darkness",
+  "ipa": "ˈdɑːknəs",
+  "tag": "",
+  "main": "黑暗；漆黑",
+  "syn": "dark",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "Why a Regular Bedtime May Matter as Much as Eight Hours of Sleep"
    }
   ],
   "source": [
@@ -11065,6 +11717,22 @@
   ]
  },
  {
+  "word": "department",
+  "ipa": "dɪˈpɑːtmənt",
+  "tag": "",
+  "main": "部门；部",
+  "syn": "division",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "A Cooling Job Market Sends Mixed Signals"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "depend",
   "ipa": "dɪˈpend",
   "tag": "",
@@ -11453,6 +12121,22 @@
   ]
  },
  {
+  "word": "determine",
+  "ipa": "dɪˈtɜːmɪn",
+  "tag": "六级高频",
+  "main": "决定；确定",
+  "syn": "decide",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "A Cooling Job Market Sends Mixed Signals"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "determined",
   "ipa": "dɪˈtɜːmɪnd",
   "tag": "六级高频",
@@ -11483,6 +12167,22 @@
   ],
   "source": [
    "B辑"
+  ]
+ },
+ {
+  "word": "develop",
+  "ipa": "dɪˈveləp",
+  "tag": "",
+  "main": "开发；发展",
+  "syn": "create",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "A Cooling Job Market Sends Mixed Signals"
+   }
+  ],
+  "source": [
+   "阅读精练"
   ]
  },
  {
@@ -11586,6 +12286,38 @@
    "阅读精练",
    "我的单词",
    "B辑"
+  ]
+ },
+ {
+  "word": "diagnosis",
+  "ipa": "ˌdaɪəɡˈnəʊsɪs",
+  "tag": "六级高频",
+  "main": "诊断；判断",
+  "syn": "identification",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "Why a Regular Bedtime May Matter as Much as Eight Hours of Sleep"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
+  "word": "dialogue",
+  "ipa": "ˈdaɪəlɒɡ",
+  "tag": "",
+  "main": "对话；讨论",
+  "syn": "conversation",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "Free AI Tools on Campus Come With New Rules"
+   }
+  ],
+  "source": [
+   "阅读精练"
   ]
  },
  {
@@ -12018,6 +12750,22 @@
   ]
  },
  {
+  "word": "discipline",
+  "ipa": "ˈdɪsəplɪn",
+  "tag": "熟词僻义",
+  "main": "学科；纪律，自制力",
+  "syn": "subject",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "Free AI Tools on Campus Come With New Rules"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "disclose",
   "ipa": "dɪsˈkləʊz",
   "tag": "",
@@ -12099,6 +12847,22 @@
    {
     "date": "2026-12-08",
     "title": "Young Readers Are Bringing Print Back"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
+  "word": "discrimination",
+  "ipa": "dɪˌskrɪmɪˈneɪʃn",
+  "tag": "",
+  "main": "歧视；辨别力，识别力",
+  "syn": "bias",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "Tech Giants Back Ten Principles for Human-Centred AI"
    }
   ],
   "source": [
@@ -12536,6 +13300,22 @@
   "source": [
    "阅读精练",
    "B辑"
+  ]
+ },
+ {
+  "word": "distribution",
+  "ipa": "ˌdɪstrɪˈbjuːʃn",
+  "tag": "六级高频",
+  "main": "分配；分布",
+  "syn": "allocation",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "Tech Giants Back Ten Principles for Human-Centred AI"
+   }
+  ],
+  "source": [
+   "阅读精练"
   ]
  },
  {
@@ -13275,6 +14055,22 @@
   ]
  },
  {
+  "word": "drowsy",
+  "ipa": "ˈdraʊzi",
+  "tag": "",
+  "main": "昏昏欲睡的；困倦的",
+  "syn": "sleepy",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "Why a Regular Bedtime May Matter as Much as Eight Hours of Sleep"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "dual",
   "ipa": "djˈuːəl",
   "tag": "",
@@ -13571,6 +14367,22 @@
   ]
  },
  {
+  "word": "economy",
+  "ipa": "ɪˈkɒnəmi",
+  "tag": "六级高频",
+  "main": "经济；经济体",
+  "syn": "economic system",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "A Cooling Job Market Sends Mixed Signals"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "ecosystem",
   "ipa": "ˈiːkəʊsɪstəm",
   "tag": "",
@@ -13699,6 +14511,22 @@
    {
     "date": "2026-12-12",
     "title": "How Chinese Tea Took Over the World's Cafés"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
+  "word": "elderly",
+  "ipa": "ˈeldəli",
+  "tag": "六级高频",
+  "main": "年长的；老年人",
+  "syn": "old",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "Paid Company for the Lonely: China's Growing Companionship Business"
    }
   ],
   "source": [
@@ -14278,6 +15106,22 @@
   ]
  },
  {
+  "word": "encourage",
+  "ipa": "ɪnˈkʌrɪdʒ",
+  "tag": "",
+  "main": "鼓励；促进",
+  "syn": "urge",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "Free AI Tools on Campus Come With New Rules"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "encouraging",
   "ipa": "ɪnˈkʌrɪdʒɪŋ",
   "tag": "",
@@ -14318,6 +15162,22 @@
   "source": [
    "阅读精练",
    "B辑"
+  ]
+ },
+ {
+  "word": "endangered",
+  "ipa": "ɪnˈdeɪndʒəd",
+  "tag": "六级高频",
+  "main": "濒危的",
+  "syn": "at risk of extinction",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "World's Largest Wildlife Bridge Opens Near Los Angeles"
+   }
+  ],
+  "source": [
+   "阅读精练"
   ]
  },
  {
@@ -14392,6 +15252,22 @@
   ],
   "source": [
    "B辑"
+  ]
+ },
+ {
+  "word": "enforce",
+  "ipa": "ɪnˈfɔːs",
+  "tag": "六级高频",
+  "main": "强制执行；实施",
+  "syn": "implement",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "Tech Giants Back Ten Principles for Human-Centred AI"
+   }
+  ],
+  "source": [
+   "阅读精练"
   ]
  },
  {
@@ -14931,6 +15807,22 @@
   ]
  },
  {
+  "word": "equitable",
+  "ipa": "ˈekwɪtəbl",
+  "tag": "",
+  "main": "公平的",
+  "syn": "fair",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "Tech Giants Back Ten Principles for Human-Centred AI"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "equity",
   "ipa": "ˈekwəti",
   "tag": "",
@@ -15330,8 +16222,14 @@
   "tag": "",
   "main": "进化；演变；发展",
   "syn": "",
-  "from": [],
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "World's Largest Wildlife Bridge Opens Near Los Angeles"
+   }
+  ],
   "source": [
+   "阅读精练",
    "Roy核心词"
   ]
  },
@@ -15583,6 +16481,22 @@
    {
     "date": "2026-12-08",
     "title": "Australia's Social-Media Ban, One Year On"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
+  "word": "exercise",
+  "ipa": "ˈeksəsaɪz",
+  "tag": "六级高频",
+  "main": "锻炼；练习",
+  "syn": "workout",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "Why a Regular Bedtime May Matter as Much as Eight Hours of Sleep"
    }
   ],
   "source": [
@@ -16396,8 +17310,14 @@
   "tag": "",
   "main": "大学全体教师；功能；能力",
   "syn": "",
-  "from": [],
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "Free AI Tools on Campus Come With New Rules"
+   }
+  ],
   "source": [
+   "阅读精练",
    "Roy核心词"
   ]
  },
@@ -17141,6 +18061,22 @@
    {
     "date": "2026-12-02",
     "title": "Young Hands, Old Crafts: Heritage Finds New Life"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
+  "word": "firm",
+  "ipa": "fɜːm",
+  "tag": "熟词僻义",
+  "main": "公司；坚固的，坚定的",
+  "syn": "business",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "Paid Company for the Lonely: China's Growing Companionship Business"
    }
   ],
   "source": [
@@ -18059,6 +18995,22 @@
   ]
  },
  {
+  "word": "fragmentation",
+  "ipa": "ˌfræɡmenˈteɪʃn",
+  "tag": "六级高频",
+  "main": "碎片化；分裂",
+  "syn": "division",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "World's Largest Wildlife Bridge Opens Near Los Angeles"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "fragmented",
   "ipa": "fræɡˈmentɪd",
   "tag": "",
@@ -18202,6 +19154,22 @@
   ]
  },
  {
+  "word": "freeway",
+  "ipa": "ˈfriːweɪ",
+  "tag": "",
+  "main": "高速公路",
+  "syn": "motorway",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "World's Largest Wildlife Bridge Opens Near Los Angeles"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "freeze",
   "ipa": "friːz",
   "tag": "熟词僻义",
@@ -18271,8 +19239,14 @@
   "tag": "",
   "main": "（大学）一年级新生",
   "syn": "",
-  "from": [],
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "Free AI Tools on Campus Come With New Rules"
+   }
+  ],
   "source": [
+   "阅读精练",
    "Roy核心词"
   ]
  },
@@ -18733,6 +19707,22 @@
   ]
  },
  {
+  "word": "generosity",
+  "ipa": "ˌdʒenəˈrɒsəti",
+  "tag": "",
+  "main": "慷慨；大方",
+  "syn": "kindness",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "Paid Company for the Lonely: China's Growing Companionship Business"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "generous",
   "ipa": "dʒˈɛnəɹəs",
   "tag": "",
@@ -18748,6 +19738,22 @@
   "source": [
    "Roy核心词",
    "B辑"
+  ]
+ },
+ {
+  "word": "genetic",
+  "ipa": "dʒəˈnetɪk",
+  "tag": "六级高频",
+  "main": "遗传的",
+  "syn": "hereditary",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "World's Largest Wildlife Bridge Opens Near Los Angeles"
+   }
+  ],
+  "source": [
+   "阅读精练"
   ]
  },
  {
@@ -18947,6 +19953,22 @@
   ],
   "source": [
    "B辑"
+  ]
+ },
+ {
+  "word": "government",
+  "ipa": "ˈɡʌvənmənt",
+  "tag": "",
+  "main": "政府",
+  "syn": "administration",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "A Cooling Job Market Sends Mixed Signals"
+   }
+  ],
+  "source": [
+   "阅读精练"
   ]
  },
  {
@@ -20295,6 +21317,38 @@
   ]
  },
  {
+  "word": "hire",
+  "ipa": "ˈhaɪə",
+  "tag": "",
+  "main": "雇用；租用",
+  "syn": "employ",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "Paid Company for the Lonely: China's Growing Companionship Business"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
+  "word": "hiring",
+  "ipa": "ˈhaɪərɪŋ",
+  "tag": "",
+  "main": "招聘；雇用",
+  "syn": "recruiting",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "A Cooling Job Market Sends Mixed Signals"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "historical",
   "ipa": "hɪˈstɒrɪkl",
   "tag": "",
@@ -20550,6 +21604,22 @@
   ],
   "source": [
    "B辑"
+  ]
+ },
+ {
+  "word": "humanity",
+  "ipa": "hjuːˈmænəti",
+  "tag": "",
+  "main": "人类；人性",
+  "syn": "mankind",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "Tech Giants Back Ten Principles for Human-Centred AI"
+   }
+  ],
+  "source": [
+   "阅读精练"
   ]
  },
  {
@@ -21247,6 +22317,22 @@
   ]
  },
  {
+  "word": "inbreeding",
+  "ipa": "ˈɪnbriːdɪŋ",
+  "tag": "",
+  "main": "近亲繁殖",
+  "syn": "breeding among relatives",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "World's Largest Wildlife Bridge Opens Near Los Angeles"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "incentive",
   "ipa": "ɪnsˈɛntɪv",
   "tag": "",
@@ -21286,6 +22372,22 @@
   ]
  },
  {
+  "word": "inclusive",
+  "ipa": "ɪnˈkluːsɪv",
+  "tag": "",
+  "main": "包容的；包括一切的",
+  "syn": "comprehensive",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "Tech Giants Back Ten Principles for Human-Centred AI"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "income",
   "ipa": "ˈɪnkʌm",
   "tag": "六级高频",
@@ -21295,6 +22397,22 @@
    {
     "date": "2026-12-10",
     "title": "Why Are Boys Falling Behind at School?"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
+  "word": "inconsistency",
+  "ipa": "ˌɪnkənˈsɪstənsi",
+  "tag": "",
+  "main": "不一致；不规律",
+  "syn": "irregularity",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "Why a Regular Bedtime May Matter as Much as Eight Hours of Sleep"
    }
   ],
   "source": [
@@ -21803,6 +22921,22 @@
   ]
  },
  {
+  "word": "initially",
+  "ipa": "ɪˈnɪʃəli",
+  "tag": "",
+  "main": "最初；起初",
+  "syn": "at first",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "A Cooling Job Market Sends Mixed Signals"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "initiative",
   "ipa": "ɪnˈɪʃiətˌɪv",
   "tag": "",
@@ -22223,6 +23357,22 @@
   ]
  },
  {
+  "word": "insulation",
+  "ipa": "ˌɪnsjəˈleɪʃn",
+  "tag": "",
+  "main": "隔音材料；绝缘",
+  "syn": "soundproofing",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "World's Largest Wildlife Bridge Opens Near Los Angeles"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "insulator",
   "ipa": "ˈɪnsjuleɪtə(r)",
   "tag": "超纲词",
@@ -22508,6 +23658,22 @@
   ],
   "source": [
    "B辑"
+  ]
+ },
+ {
+  "word": "interdisciplinary",
+  "ipa": "ˌɪntəˈdɪsəplɪnəri",
+  "tag": "超纲词",
+  "main": "跨学科的",
+  "syn": "cross-disciplinary",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "Free AI Tools on Campus Come With New Rules"
+   }
+  ],
+  "source": [
+   "阅读精练"
   ]
  },
  {
@@ -22853,6 +24019,38 @@
   ]
  },
  {
+  "word": "irreversible",
+  "ipa": "ˌɪrɪˈvɜːsəbl",
+  "tag": "六级高频",
+  "main": "不可逆转的",
+  "syn": "unchangeable",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "Tech Giants Back Ten Principles for Human-Centred AI"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
+  "word": "irritability",
+  "ipa": "ˌɪrɪtəˈbɪləti",
+  "tag": "",
+  "main": "易怒；烦躁",
+  "syn": "touchiness",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "Why a Regular Bedtime May Matter as Much as Eight Hours of Sleep"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "irritable",
   "ipa": "ˈɪrɪtəbl",
   "tag": "超纲词",
@@ -23184,6 +24382,22 @@
    {
     "date": "2026-11-28",
     "title": "The four-day week: working less, living better?"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
+  "word": "labor",
+  "ipa": "ˈleɪbə(r)",
+  "tag": "",
+  "main": "劳动；劳工",
+  "syn": "work",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "A Cooling Job Market Sends Mixed Signals"
    }
   ],
   "source": [
@@ -23793,6 +25007,22 @@
    {
     "date": "2026-12-01",
     "title": "California Sues OpenAI Over Runaway AI Agents"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
+  "word": "liberty",
+  "ipa": "ˈlɪbəti",
+  "tag": "六级高频",
+  "main": "自由",
+  "syn": "freedom",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "Tech Giants Back Ten Principles for Human-Centred AI"
    }
   ],
   "source": [
@@ -24867,6 +26097,22 @@
   ]
  },
  {
+  "word": "market",
+  "ipa": "ˈmɑːkɪt",
+  "tag": "六级高频",
+  "main": "市场；行情",
+  "syn": "marketplace",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "A Cooling Job Market Sends Mixed Signals"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "marsh",
   "ipa": "mɑːʃ",
   "tag": "",
@@ -24989,6 +26235,22 @@
   "from": [],
   "source": [
    "Roy核心词"
+  ]
+ },
+ {
+  "word": "meal",
+  "ipa": "miːl",
+  "tag": "",
+  "main": "一餐；膳食",
+  "syn": "dinner",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "Paid Company for the Lonely: China's Growing Companionship Business"
+   }
+  ],
+  "source": [
+   "阅读精练"
   ]
  },
  {
@@ -25247,6 +26509,22 @@
   ],
   "source": [
    "B辑"
+  ]
+ },
+ {
+  "word": "memory",
+  "ipa": "ˈmeməri",
+  "tag": "六级高频",
+  "main": "记忆；记忆力",
+  "syn": "recall",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "Why a Regular Bedtime May Matter as Much as Eight Hours of Sleep"
+   }
+  ],
+  "source": [
+   "阅读精练"
   ]
  },
  {
@@ -26075,6 +27353,22 @@
   ]
  },
  {
+  "word": "monitoring",
+  "ipa": "ˈmɒnɪtərɪŋ",
+  "tag": "",
+  "main": "监测",
+  "syn": "observation",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "World's Largest Wildlife Bridge Opens Near Los Angeles"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "monopoly",
   "ipa": "məˈnɒpəli",
   "tag": "",
@@ -26084,6 +27378,22 @@
    {
     "date": "2026-12-09",
     "title": "AI Is Everywhere in Classrooms — But Students Still Aren't Fluent"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
+  "word": "monthly",
+  "ipa": "ˈmʌnθli",
+  "tag": "",
+  "main": "每月的；月度的",
+  "syn": "each month",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "A Cooling Job Market Sends Mixed Signals"
    }
   ],
   "source": [
@@ -26394,6 +27704,22 @@
   ]
  },
  {
+  "word": "nap",
+  "ipa": "næp",
+  "tag": "",
+  "main": "小睡；打盹",
+  "syn": "doze",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "Why a Regular Bedtime May Matter as Much as Eight Hours of Sleep"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "narrative",
   "ipa": "ˈnærətɪv",
   "tag": "",
@@ -26431,6 +27757,22 @@
    "阅读精练",
    "Roy核心词",
    "B辑"
+  ]
+ },
+ {
+  "word": "native",
+  "ipa": "ˈneɪtɪv",
+  "tag": "六级高频",
+  "main": "本地的；土生土长的",
+  "syn": "indigenous",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "World's Largest Wildlife Bridge Opens Near Los Angeles"
+   }
+  ],
+  "source": [
+   "阅读精练"
   ]
  },
  {
@@ -26625,6 +27967,22 @@
    {
     "date": "2026-11-30",
     "title": "COP31 Ends in Failure After Record Overtime"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
+  "word": "neighbour",
+  "ipa": "ˈneɪbə",
+  "tag": "",
+  "main": "邻居；邻近的人",
+  "syn": "neighbor",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "Paid Company for the Lonely: China's Growing Companionship Business"
    }
   ],
   "source": [
@@ -27355,6 +28713,22 @@
    {
     "date": "2026-11-26",
     "title": "Can AI Actually Help the Climate? Nations Want to Harness the Technology to Cut Emissions"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
+  "word": "offspring",
+  "ipa": "ˈɒfsprɪŋ",
+  "tag": "六级高频",
+  "main": "后代",
+  "syn": "young",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "World's Largest Wildlife Bridge Opens Near Los Angeles"
    }
   ],
   "source": [
@@ -28311,6 +29685,22 @@
   ]
  },
  {
+  "word": "overpass",
+  "ipa": "ˈəʊvəpɑːs",
+  "tag": "",
+  "main": "高架桥；天桥",
+  "syn": "bridge",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "World's Largest Wildlife Bridge Opens Near Los Angeles"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "overreliance",
   "ipa": "ˌəʊvərɪˈlaɪəns",
   "tag": "",
@@ -28877,6 +30267,22 @@
    {
     "date": "2026-12-01",
     "title": "Prices Rise Again — and Energy Bills Are Next"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
+  "word": "passage",
+  "ipa": "ˈpæsɪdʒ",
+  "tag": "",
+  "main": "通道；段落",
+  "syn": "route",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "World's Largest Wildlife Bridge Opens Near Los Angeles"
    }
   ],
   "source": [
@@ -29726,6 +31132,38 @@
   "source": [
    "阅读精练",
    "Roy核心词"
+  ]
+ },
+ {
+  "word": "philanthropist",
+  "ipa": "fɪˈlænθrəpɪst",
+  "tag": "超纲词",
+  "main": "慈善家",
+  "syn": "benefactor",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "World's Largest Wildlife Bridge Opens Near Los Angeles"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
+  "word": "philanthropy",
+  "ipa": "fɪˈlænθrəpi",
+  "tag": "超纲词",
+  "main": "慈善事业",
+  "syn": "charity",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "Tech Giants Back Ten Principles for Human-Centred AI"
+   }
+  ],
+  "source": [
+   "阅读精练"
   ]
  },
  {
@@ -31263,6 +32701,22 @@
   ]
  },
  {
+  "word": "prevention",
+  "ipa": "prɪˈvenʃn",
+  "tag": "六级高频",
+  "main": "预防；防止",
+  "syn": "avoidance",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "Why a Regular Bedtime May Matter as Much as Eight Hours of Sleep"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "previous",
   "ipa": "ˈpriːviəs",
   "tag": "六级高频",
@@ -31292,6 +32746,22 @@
    {
     "date": "2026-12-05",
     "title": "Better Homework, Worse Exams: The AI Learning Penalty"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
+  "word": "prey",
+  "ipa": "preɪ",
+  "tag": "",
+  "main": "猎物；受害者",
+  "syn": "victim",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "World's Largest Wildlife Bridge Opens Near Los Angeles"
    }
   ],
   "source": [
@@ -31455,6 +32925,22 @@
   "source": [
    "阅读精练",
    "B辑"
+  ]
+ },
+ {
+  "word": "private",
+  "ipa": "ˈpraɪvət",
+  "tag": "",
+  "main": "私营的；私人的",
+  "syn": "non-state",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "A Cooling Job Market Sends Mixed Signals"
+   }
+  ],
+  "source": [
+   "阅读精练"
   ]
  },
  {
@@ -31626,6 +33112,22 @@
    {
     "date": "2026-12-03",
     "title": "Is AI Becoming Too Big to Slow Down?"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
+  "word": "project",
+  "ipa": "ˈprɒdʒekt",
+  "tag": "",
+  "main": "项目；课题",
+  "syn": "assignment",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "Free AI Tools on Campus Come With New Rules"
    }
   ],
   "source": [
@@ -31991,6 +33493,22 @@
   ]
  },
  {
+  "word": "prudence",
+  "ipa": "ˈpruːdns",
+  "tag": "",
+  "main": "谨慎；审慎",
+  "syn": "caution",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "Tech Giants Back Ten Principles for Human-Centred AI"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "prudent",
   "ipa": "ˈpruːdnt",
   "tag": "超纲词",
@@ -32118,6 +33636,22 @@
    {
     "date": "2026-12-13",
     "title": "England to Ease the Pressure of School Inspections"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
+  "word": "purchase",
+  "ipa": "ˈpɜːtʃəs",
+  "tag": "",
+  "main": "购买；购买的东西",
+  "syn": "buy",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "A Cooling Job Market Sends Mixed Signals"
    }
   ],
   "source": [
@@ -32933,6 +34467,22 @@
   ]
  },
  {
+  "word": "reciprocity",
+  "ipa": "ˌresɪˈprɒsəti",
+  "tag": "超纲词",
+  "main": "互惠；相互性",
+  "syn": "mutuality",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "Paid Company for the Lonely: China's Growing Companionship Business"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "recognise",
   "ipa": "ˈrekəɡnaɪz",
   "tag": "六级高频",
@@ -33009,6 +34559,22 @@
   ],
   "source": [
    "B辑"
+  ]
+ },
+ {
+  "word": "reconnect",
+  "ipa": "ˌriːkəˈnekt",
+  "tag": "",
+  "main": "重新连接",
+  "syn": "relink",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "World's Largest Wildlife Bridge Opens Near Los Angeles"
+   }
+  ],
+  "source": [
+   "阅读精练"
   ]
  },
  {
@@ -33183,6 +34749,22 @@
    {
     "date": "2026-12-12",
     "title": "The Toolbelt Generation Chooses a Trade"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
+  "word": "redefine",
+  "ipa": "ˌriːdɪˈfaɪn",
+  "tag": "",
+  "main": "重新定义",
+  "syn": "reinterpret",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "Tech Giants Back Ten Principles for Human-Centred AI"
    }
   ],
   "source": [
@@ -33814,6 +35396,22 @@
   ]
  },
  {
+  "word": "relapse",
+  "ipa": "rɪˈlæps",
+  "tag": "",
+  "main": "复发；故态复萌",
+  "syn": "recurrence",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "Why a Regular Bedtime May Matter as Much as Eight Hours of Sleep"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "relationship",
   "ipa": "rɪˈleɪʃnʃɪp",
   "tag": "",
@@ -34034,6 +35632,22 @@
   ],
   "source": [
    "B辑"
+  ]
+ },
+ {
+  "word": "reluctance",
+  "ipa": "rɪˈlʌktəns",
+  "tag": "",
+  "main": "不情愿；勉强",
+  "syn": "unwillingness",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "Paid Company for the Lonely: China's Growing Companionship Business"
+   }
+  ],
+  "source": [
+   "阅读精练"
   ]
  },
  {
@@ -35309,6 +36923,22 @@
   ]
  },
  {
+  "word": "retire",
+  "ipa": "rɪˈtaɪə",
+  "tag": "六级高频",
+  "main": "退休；退下",
+  "syn": "withdraw",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "Paid Company for the Lonely: China's Growing Companionship Business"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "retired",
   "ipa": "rɪˈtaɪəd",
   "tag": "",
@@ -35803,6 +37433,22 @@
   ]
  },
  {
+  "word": "rigorous",
+  "ipa": "ˈrɪɡərəs",
+  "tag": "六级高频",
+  "main": "严格的；严谨的",
+  "syn": "strict",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "Tech Giants Back Ten Principles for Human-Centred AI"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "ring",
   "ipa": "rɪŋ",
   "tag": "熟词僻义",
@@ -35883,6 +37529,22 @@
   "from": [],
   "source": [
    "Roy核心词"
+  ]
+ },
+ {
+  "word": "ritual",
+  "ipa": "ˈrɪtʃuəl",
+  "tag": "",
+  "main": "仪式；惯例",
+  "syn": "ceremony",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "Paid Company for the Lonely: China's Growing Companionship Business"
+   }
+  ],
+  "source": [
+   "阅读精练"
   ]
  },
  {
@@ -37672,6 +39334,22 @@
   ]
  },
  {
+  "word": "shed",
+  "ipa": "ʃed",
+  "tag": "熟词僻义",
+  "main": "裁减（员工）；棚屋，脱落",
+  "syn": "cut",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "A Cooling Job Market Sends Mixed Signals"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "shelf",
   "ipa": "ʃelf",
   "tag": "六级高频",
@@ -37911,6 +39589,38 @@
   "from": [],
   "source": [
    "Roy核心词"
+  ]
+ },
+ {
+  "word": "shortcut",
+  "ipa": "ˈʃɔːtkʌt",
+  "tag": "",
+  "main": "捷径；近路",
+  "syn": "quick way",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "Free AI Tools on Campus Come With New Rules"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
+  "word": "shoulder",
+  "ipa": "ˈʃəʊldə",
+  "tag": "熟词僻义",
+  "main": "承担；肩膀",
+  "syn": "bear",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "Tech Giants Back Ten Principles for Human-Centred AI"
+   }
+  ],
+  "source": [
+   "阅读精练"
   ]
  },
  {
@@ -38164,6 +39874,22 @@
   "source": [
    "阅读精练",
    "B辑"
+  ]
+ },
+ {
+  "word": "silence",
+  "ipa": "ˈsaɪləns",
+  "tag": "六级高频",
+  "main": "沉默，寂静；使安静",
+  "syn": "quietness",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "Paid Company for the Lonely: China's Growing Companionship Business"
+   }
+  ],
+  "source": [
+   "阅读精练"
   ]
  },
  {
@@ -38492,6 +40218,22 @@
   "source": [
    "Roy核心词",
    "B辑"
+  ]
+ },
+ {
+  "word": "societal",
+  "ipa": "səˈsaɪətl",
+  "tag": "",
+  "main": "社会的",
+  "syn": "social",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "Tech Giants Back Ten Principles for Human-Centred AI"
+   }
+  ],
+  "source": [
+   "阅读精练"
   ]
  },
  {
@@ -39519,6 +41261,22 @@
   ]
  },
  {
+  "word": "statistics",
+  "ipa": "stəˈtɪstɪks",
+  "tag": "",
+  "main": "统计数据；统计学",
+  "syn": "data",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "A Cooling Job Market Sends Mixed Signals"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "statutory",
   "ipa": "ˈstætʃətri",
   "tag": "超纲词",
@@ -39875,6 +41633,22 @@
   ],
   "source": [
    "B辑"
+  ]
+ },
+ {
+  "word": "stranger",
+  "ipa": "ˈstreɪndʒə",
+  "tag": "",
+  "main": "陌生人；外来者",
+  "syn": "outsider",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "Paid Company for the Lonely: China's Growing Companionship Business"
+   }
+  ],
+  "source": [
+   "阅读精练"
   ]
  },
  {
@@ -40464,6 +42238,22 @@
   ]
  },
  {
+  "word": "suburb",
+  "ipa": "ˈsʌbɜːb",
+  "tag": "",
+  "main": "郊区；城郊",
+  "syn": "outskirts",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "Paid Company for the Lonely: China's Growing Companionship Business"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "suburban",
   "ipa": "səbˈɜːbən",
   "tag": "",
@@ -40639,6 +42429,22 @@
    {
     "date": "2026-12-02",
     "title": "COP30: Money for Forests, Silence on Fossil Fuels"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
+  "word": "sunlight",
+  "ipa": "ˈsʌnlaɪt",
+  "tag": "",
+  "main": "阳光；日光",
+  "syn": "sunshine",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "Why a Regular Bedtime May Matter as Much as Eight Hours of Sleep"
    }
   ],
   "source": [
@@ -42239,6 +44045,22 @@
   ]
  },
  {
+  "word": "therapy",
+  "ipa": "ˈθerəpi",
+  "tag": "六级高频",
+  "main": "治疗；疗法",
+  "syn": "treatment",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "Why a Regular Bedtime May Matter as Much as Eight Hours of Sleep"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "think",
   "ipa": "θɪŋk",
   "tag": "",
@@ -42350,6 +44172,22 @@
   "source": [
    "阅读精练",
    "Roy核心词"
+  ]
+ },
+ {
+  "word": "threatened",
+  "ipa": "ˈθretnd",
+  "tag": "",
+  "main": "受威胁的",
+  "syn": "at risk",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "World's Largest Wildlife Bridge Opens Near Los Angeles"
+   }
+  ],
+  "source": [
+   "阅读精练"
   ]
  },
  {
@@ -42786,6 +44624,22 @@
   ]
  },
  {
+  "word": "trajectory",
+  "ipa": "trəˈdʒektəri",
+  "tag": "超纲词",
+  "main": "轨迹；发展趋势",
+  "syn": "path",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "Paid Company for the Lonely: China's Growing Companionship Business"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "transboundary",
   "ipa": "ˌtrænzˈbaʊndəri",
   "tag": "超纲词",
@@ -43086,6 +44940,22 @@
   ]
  },
  {
+  "word": "treatment",
+  "ipa": "ˈtriːtmənt",
+  "tag": "六级高频",
+  "main": "治疗；处理方式",
+  "syn": "therapy",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "Why a Regular Bedtime May Matter as Much as Eight Hours of Sleep"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "trend",
   "ipa": "trend",
   "tag": "六级高频",
@@ -43305,6 +45175,22 @@
    {
     "date": "2026-12-06",
     "title": "The Strongest El Niño on Record"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
+  "word": "troubleshoot",
+  "ipa": "ˈtrʌblʃuːt",
+  "tag": "超纲词",
+  "main": "排查故障；解决问题",
+  "syn": "diagnose",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "Free AI Tools on Campus Come With New Rules"
    }
   ],
   "source": [
@@ -43765,6 +45651,22 @@
   ]
  },
  {
+  "word": "undergraduate",
+  "ipa": "ˌʌndəˈɡrædʒuət",
+  "tag": "",
+  "main": "本科生；本科的",
+  "syn": "bachelor's student",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "Free AI Tools on Campus Come With New Rules"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "underground",
   "ipa": "",
   "tag": "",
@@ -43924,6 +45826,22 @@
   ],
   "source": [
    "B辑"
+  ]
+ },
+ {
+  "word": "unexpected",
+  "ipa": "ˌʌnɪkˈspektɪd",
+  "tag": "",
+  "main": "出乎意料的",
+  "syn": "surprising",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "A Cooling Job Market Sends Mixed Signals"
+   }
+  ],
+  "source": [
+   "阅读精练"
   ]
  },
  {
@@ -44119,6 +46037,22 @@
   ]
  },
  {
+  "word": "unwilling",
+  "ipa": "ʌnˈwɪlɪŋ",
+  "tag": "",
+  "main": "不愿意的；勉强的",
+  "syn": "reluctant",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "A Cooling Job Market Sends Mixed Signals"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "unwind",
   "ipa": "ʌnˈwaɪnd",
   "tag": "六级高频",
@@ -44180,6 +46114,22 @@
   ],
   "source": [
    "B辑"
+  ]
+ },
+ {
+  "word": "uphold",
+  "ipa": "ʌpˈhəʊld",
+  "tag": "六级高频",
+  "main": "维护；支持",
+  "syn": "defend",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "Tech Giants Back Ten Principles for Human-Centred AI"
+   }
+  ],
+  "source": [
+   "阅读精练"
   ]
  },
  {
@@ -44255,6 +46205,22 @@
   ]
  },
  {
+  "word": "urban",
+  "ipa": "ˈɜːbən",
+  "tag": "六级高频",
+  "main": "城市的",
+  "syn": "city",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "World's Largest Wildlife Bridge Opens Near Los Angeles"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "urbanisation",
   "ipa": "ˌɜːbənaɪˈzeɪʃn",
   "tag": "",
@@ -44269,6 +46235,22 @@
   ],
   "source": [
    "B辑"
+  ]
+ },
+ {
+  "word": "urbanization",
+  "ipa": "ˌɜːbənaɪˈzeɪʃn",
+  "tag": "六级高频",
+  "main": "城市化",
+  "syn": "urbanisation",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "Paid Company for the Lonely: China's Growing Companionship Business"
+   }
+  ],
+  "source": [
+   "阅读精练"
   ]
  },
  {
@@ -44600,6 +46582,22 @@
    {
     "date": "2026-12-08",
     "title": "Gaia's New Map Charts Two Billion Stars"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
+  "word": "vegetation",
+  "ipa": "ˌvedʒəˈteɪʃn",
+  "tag": "六级高频",
+  "main": "植被",
+  "syn": "plant life",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "World's Largest Wildlife Bridge Opens Near Los Angeles"
    }
   ],
   "source": [
@@ -45185,6 +47183,22 @@
   ]
  },
  {
+  "word": "voucher",
+  "ipa": "ˈvaʊtʃə(r)",
+  "tag": "",
+  "main": "凭证；代金券",
+  "syn": "coupon",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "Free AI Tools on Campus Come With New Rules"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "vow",
   "ipa": "vaʊ",
   "tag": "",
@@ -45291,6 +47305,22 @@
    {
     "date": "2026-12-01",
     "title": "Prices Rise Again — and Energy Bills Are Next"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
+  "word": "wake",
+  "ipa": "weɪk",
+  "tag": "熟词僻义",
+  "main": "醒来；守灵，尾迹",
+  "syn": "awake",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "Why a Regular Bedtime May Matter as Much as Eight Hours of Sleep"
    }
   ],
   "source": [
@@ -45823,6 +47853,22 @@
   ]
  },
  {
+  "word": "wholesale",
+  "ipa": "ˈhəʊlseɪl",
+  "tag": "超纲词",
+  "main": "批发的；大规模的",
+  "syn": "bulk",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "A Cooling Job Market Sends Mixed Signals"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "wide",
   "ipa": "waɪd",
   "tag": "",
@@ -45904,6 +47950,22 @@
    {
     "date": "2026-12-02",
     "title": "Gold's Wild Year: Central Banks Buy While Funds Sell"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
+  "word": "wildlife",
+  "ipa": "ˈwaɪldlaɪf",
+  "tag": "六级高频",
+  "main": "野生动植物",
+  "syn": "wild animals and plants",
+  "from": [
+   {
+    "date": "2026-12-14",
+    "title": "World's Largest Wildlife Bridge Opens Near Los Angeles"
    }
   ],
   "source": [

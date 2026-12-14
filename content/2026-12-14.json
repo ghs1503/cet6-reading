@@ -1,0 +1,1078 @@
+{
+ "date": "2026-12-14",
+ "n": 6,
+ "total_vocab": 132,
+ "pages": 13,
+ "pdf": "2026-12-14.pdf",
+ "trial": false,
+ "articles": [
+  {
+   "topic": "科技",
+   "title": "Tech Giants Back Ten Principles for Human-Centred AI",
+   "source": "BBC News",
+   "sdate": "2026-12-04",
+   "wc": 395,
+   "en": [
+    "Some of the world's most powerful technology companies have agreed to ten principles intended to guide the development of artificial intelligence. The Dumfries House Principles were launched on 4 December at a reception at Buckingham Palace hosted by King Charles III. Firms including Google DeepMind, Nvidia, OpenAI, Anthropic, Microsoft and Amazon helped to draw them up, alongside people from government, academia, civil society and philanthropy. The Ditchley Foundation facilitated the talks, which began when the King brought leading AI figures together at Dumfries House in Ayrshire, Scotland, in September.",
+    "The principles present AI as an important engine of human progress, but they also stress prudence at the frontier of the technology. Systems should serve humanity and the environment, and those who hold power over them should not escape accountability. Where the stakes are highest, a human being must remain answerable for decisions that could affect liberty, safety or life itself. That caution matters because the most capable models may cause irreversible harm if they are released without rigorous testing and sensible precaution. In other words, speed should not become an excuse for reckless behaviour.",
+    "The guidance applies to the physical world as well as to software, from robots and vehicles to tools used in hospitals and classrooms. AI should be safe, honest and transparent by design, while its growing capability should bring beneficial change rather than deeper division. The distribution of both gains and burdens should be equitable and inclusive, so that no group is left to shoulder the costs while others collect the rewards. The principles also say AI should expand fulfilling work, widen access to education, and avoid discrimination, even as it begins to redefine jobs and wider societal expectations.",
+    "Yet the agreement is voluntary. The Ditchley Foundation says it is not meant to be a regulatory system, and no new body has been created to audit companies, enforce the rules or curb behaviour that falls short. That absence has fed scepticism among observers who ask how compliance will be measured and who will uphold the principles when commercial pressure points the other way. Supporters reply that a shared statement of expectations is still a useful starting point, especially when rival firms sign up to the same language. Whether these ten lines change how AI is built, however, will depend less on the ceremony in London than on the choices companies make afterwards."
+   ],
+   "trans": [
+    "全球一些最具影响力的科技公司已经同意十项旨在指导人工智能发展的原则。《邓弗里斯宫原则》于12月4日在白金汉宫发布，发布招待会由国王查尔斯三世主持。谷歌 DeepMind、英伟达、OpenAI、Anthropic、微软和亚马逊等公司参与了原则的制定，参与者还包括来自政府、学术界、公民社会和慈善界的人士。迪奇利基金会主持了相关讨论；讨论始于今年9月，国王在苏格兰艾尔郡的邓弗里斯宫召集了人工智能领域的领军人物。",
+    "这些原则把人工智能视为推动人类进步的重要引擎，但也强调在技术前沿保持审慎。人工智能系统应当服务于人类和环境，掌握其权力的人不应逃避问责。在利害关系最为重大的场合，必须仍由人对可能影响自由、安全乃至生命本身的决定负责。这种谨慎十分重要，因为最强大的模型如果未经严格测试、缺乏合理预防就被发布，可能造成不可逆转的伤害。换句话说，速度不应成为鲁莽行为的借口。",
+    "这份指导既适用于软件，也适用于现实世界，从机器人和车辆到医院与课堂中使用的工具皆在其列。人工智能在设计上应当安全、诚实、透明，其不断增强的能力应当带来有益的变化，而不是加深分化。收益与负担的分配应当公平且包容，不能让某个群体承担成本，而其他群体坐享回报。原则还指出，人工智能应当增加有意义的工作、扩大受教育机会、避免歧视，即便它正在重新定义就业和更广泛的社会预期。",
+    "然而，这项协议是自愿性质的。迪奇利基金会表示，它并非要成为一套监管体系，也没有设立新机构来审查企业、强制执行规则或约束不合规行为。这种缺位加深了观察者的怀疑：他们质问，遵守情况将如何衡量，当商业压力指向相反方向时，又由谁来维护这些原则。支持者则回应说，一份共同的预期声明仍是有用的起点，尤其当相互竞争的公司都认同同一套表述时。不过，这十条原则能否改变人工智能的构建方式，将较少取决于伦敦的仪式，而更多取决于企业此后作出的选择。"
+   ],
+   "vocab": [
+    {
+     "word": "prudence",
+     "ipa": "ˈpruːdns",
+     "tag": "",
+     "main": "谨慎；审慎",
+     "syn": "caution"
+    },
+    {
+     "word": "accountability",
+     "ipa": "əˌkaʊntəˈbɪləti",
+     "tag": "六级高频",
+     "main": "问责；责任承担",
+     "syn": "responsibility"
+    },
+    {
+     "word": "compliance",
+     "ipa": "kəmˈplaɪəns",
+     "tag": "六级高频",
+     "main": "遵守；顺从",
+     "syn": "adherence"
+    },
+    {
+     "word": "rigorous",
+     "ipa": "ˈrɪɡərəs",
+     "tag": "六级高频",
+     "main": "严格的；严谨的",
+     "syn": "strict"
+    },
+    {
+     "word": "irreversible",
+     "ipa": "ˌɪrɪˈvɜːsəbl",
+     "tag": "六级高频",
+     "main": "不可逆转的",
+     "syn": "unchangeable"
+    },
+    {
+     "word": "liberty",
+     "ipa": "ˈlɪbəti",
+     "tag": "六级高频",
+     "main": "自由",
+     "syn": "freedom"
+    },
+    {
+     "word": "uphold",
+     "ipa": "ʌpˈhəʊld",
+     "tag": "六级高频",
+     "main": "维护；支持",
+     "syn": "defend"
+    },
+    {
+     "word": "curb",
+     "ipa": "kɜːb",
+     "tag": "",
+     "main": "抑制；约束；路缘",
+     "syn": "restrain"
+    },
+    {
+     "word": "enforce",
+     "ipa": "ɪnˈfɔːs",
+     "tag": "六级高频",
+     "main": "强制执行；实施",
+     "syn": "implement"
+    },
+    {
+     "word": "audit",
+     "ipa": "ˈɔːdɪt",
+     "tag": "",
+     "main": "审查；审计",
+     "syn": "inspect"
+    },
+    {
+     "word": "equitable",
+     "ipa": "ˈekwɪtəbl",
+     "tag": "",
+     "main": "公平的",
+     "syn": "fair"
+    },
+    {
+     "word": "inclusive",
+     "ipa": "ɪnˈkluːsɪv",
+     "tag": "",
+     "main": "包容的；包括一切的",
+     "syn": "comprehensive"
+    },
+    {
+     "word": "capability",
+     "ipa": "ˌkeɪpəˈbɪləti",
+     "tag": "",
+     "main": "能力",
+     "syn": "ability"
+    },
+    {
+     "word": "beneficial",
+     "ipa": "ˌbenɪˈfɪʃl",
+     "tag": "",
+     "main": "有益的",
+     "syn": "advantageous"
+    },
+    {
+     "word": "distribution",
+     "ipa": "ˌdɪstrɪˈbjuːʃn",
+     "tag": "六级高频",
+     "main": "分配；分布",
+     "syn": "allocation"
+    },
+    {
+     "word": "redefine",
+     "ipa": "ˌriːdɪˈfaɪn",
+     "tag": "",
+     "main": "重新定义",
+     "syn": "reinterpret"
+    },
+    {
+     "word": "discrimination",
+     "ipa": "dɪˌskrɪmɪˈneɪʃn",
+     "tag": "",
+     "main": "歧视；辨别力，识别力",
+     "syn": "bias"
+    },
+    {
+     "word": "humanity",
+     "ipa": "hjuːˈmænəti",
+     "tag": "",
+     "main": "人类；人性",
+     "syn": "mankind"
+    },
+    {
+     "word": "societal",
+     "ipa": "səˈsaɪətl",
+     "tag": "",
+     "main": "社会的",
+     "syn": "social"
+    },
+    {
+     "word": "shoulder",
+     "ipa": "ˈʃəʊldə",
+     "tag": "熟词僻义",
+     "main": "承担；肩膀",
+     "syn": "bear"
+    },
+    {
+     "word": "philanthropy",
+     "ipa": "fɪˈlænθrəpi",
+     "tag": "超纲词",
+     "main": "慈善事业",
+     "syn": "charity"
+    },
+    {
+     "word": "academia",
+     "ipa": "ˌækəˈdiːmiə",
+     "tag": "超纲词",
+     "main": "学术界",
+     "syn": "academic world"
+    }
+   ]
+  },
+  {
+   "topic": "环境",
+   "title": "World's Largest Wildlife Bridge Opens Near Los Angeles",
+   "source": "The Guardian",
+   "sdate": "2026-12-03",
+   "wc": 403,
+   "en": [
+    "The world's largest wildlife crossing has opened above a busy freeway near Los Angeles, giving animals a safer passage between two parts of the Santa Monica Mountains. The Wallis Annenberg Wildlife Crossing, in Agoura Hills, stretches over ten lanes of Highway 101, where about 300,000 vehicles pass each day. The bridge is roughly 210 feet long and 174 feet wide, covers nearly 13 acres, and cost about $114 million. Its purpose is simple to state but hard to achieve: to reconnect habitats that roads have kept apart for decades, even in a heavily urban landscape.",
+    "Highways do more than block movement. Habitat fragmentation can trap small populations in one area, limiting their search for food, mates and new territory. In the Santa Monica Mountains, only about 10 to 15 adult and subadult mountain lions were thought to live south of the freeway. Cut off from other lions, they faced inbreeding, weaker genetic diversity and, eventually, local extinction. The problem became widely known through P-22, a mountain lion photographed beneath the Hollywood sign in 2013. He died in 2022, but his story helped build support for a crossing that could also help deer, bobcats and other threatened or endangered species find prey and raise offspring.",
+    "From above, the structure is meant to look less like a bridge and more like a piece of hillside. Soil, native vegetation and camouflage help it blend with the land on either side, while insulation reduces the roar of traffic below. That quiet matters: an animal that feels exposed is unlikely to linger, let alone cross. Monitoring cameras have already recorded coyotes, raccoons and other creatures using or approaching the overpass, and deer can browse on planted growth near its entrances. No mountain lion had yet been recorded making the full crossing when it opened, although a mother and her cubs had recently been filmed nearby.",
+    "About a third of the money came from private donations, led by philanthropist Wallis Annenberg, with public funds supplying much of the rest. California officials say the crossing is the centrepiece of a wider effort that has delivered more than 75 wildlife connectivity projects on state highways. One bridge cannot undo a century of development, nor can it guarantee that evolution will favour the lions that remain. But by restoring a route across concrete and noise, it gives wildlife a chance to move as wildlife must: widely, quietly and on its own terms."
+   ],
+   "trans": [
+    "全球最大的野生动物通道已在洛杉矶附近一条繁忙的高速公路上方开放，为动物在圣莫尼卡山脉两部分之间往来提供了一条更安全的通道。位于阿古拉山丘的沃利斯·安纳伯格野生动物通道横跨101号公路的十条车道，该路段每天约有30万辆车通过。这座桥长约210英尺、宽174英尺，占地近13英亩，造价约1.14亿美元。它的目标说起来简单，实现起来却很难：即使在高度城市化的景观中，也要重新连接被道路分隔了数十年的栖息地。",
+    "高速公路造成的影响不只是阻挡动物移动。栖息地碎片化会把小种群困在一个区域内，限制它们寻找食物、配偶和新领地。在圣莫尼卡山脉，人们认为高速公路以南只生活着约10到15只成年和亚成年美洲狮。与其他美洲狮隔绝后，它们面临近亲繁殖、遗传多样性减弱，并最终可能在当地灭绝。这一问题因P-22而广为人知：这只美洲狮2013年在好莱坞标志下方被拍到。它于2022年死亡，但它的故事帮助凝聚了对这条通道的支持；通道也能帮助鹿、短尾猫以及其他受威胁或濒危物种寻找猎物、养育后代。",
+    "从上方看，这座建筑意在看起来不像一座桥，而更像一片山坡。土壤、本地植被和伪装设计使它与两侧土地融为一体，隔音材料则降低了下方车流的轰鸣。这种安静很重要：一只感到暴露的动物不太可能停留，更不用说穿越了。监测摄像头已经记录到郊狼、浣熊和其他动物使用或接近这座高架桥，鹿也能在入口附近啃食种植的嫩枝叶。通道开放时，尚无美洲狮被记录完整穿越，不过最近曾拍到一只母狮带着幼崽出现在附近。",
+    "约三分之一的资金来自私人捐赠，以慈善家沃利斯·安纳伯格为首，其余大部分由公共资金提供。加利福尼亚州官员表示，这条通道是一项更广泛努力的核心，该州高速公路上已建成75多个野生动物连通项目。一座桥无法消除一个世纪的发展，也无法保证进化会眷顾留下的美洲狮。但通过恢复一条穿越混凝土与噪声的路线，它让野生动物有机会按其天性移动：广阔地、安静地，并按照自己的方式。"
+   ],
+   "vocab": [
+    {
+     "word": "wildlife",
+     "ipa": "ˈwaɪldlaɪf",
+     "tag": "六级高频",
+     "main": "野生动植物",
+     "syn": "wild animals and plants"
+    },
+    {
+     "word": "reconnect",
+     "ipa": "ˌriːkəˈnekt",
+     "tag": "",
+     "main": "重新连接",
+     "syn": "relink"
+    },
+    {
+     "word": "fragmentation",
+     "ipa": "ˌfræɡmenˈteɪʃn",
+     "tag": "六级高频",
+     "main": "碎片化；分裂",
+     "syn": "division"
+    },
+    {
+     "word": "inbreeding",
+     "ipa": "ˈɪnbriːdɪŋ",
+     "tag": "",
+     "main": "近亲繁殖",
+     "syn": "breeding among relatives"
+    },
+    {
+     "word": "genetic",
+     "ipa": "dʒəˈnetɪk",
+     "tag": "六级高频",
+     "main": "遗传的",
+     "syn": "hereditary"
+    },
+    {
+     "word": "overpass",
+     "ipa": "ˈəʊvəpɑːs",
+     "tag": "",
+     "main": "高架桥；天桥",
+     "syn": "bridge"
+    },
+    {
+     "word": "freeway",
+     "ipa": "ˈfriːweɪ",
+     "tag": "",
+     "main": "高速公路",
+     "syn": "motorway"
+    },
+    {
+     "word": "camouflage",
+     "ipa": "ˈkæməflɑːʒ",
+     "tag": "",
+     "main": "伪装；掩饰",
+     "syn": "disguise"
+    },
+    {
+     "word": "insulation",
+     "ipa": "ˌɪnsjəˈleɪʃn",
+     "tag": "",
+     "main": "隔音材料；绝缘",
+     "syn": "soundproofing"
+    },
+    {
+     "word": "vegetation",
+     "ipa": "ˌvedʒəˈteɪʃn",
+     "tag": "六级高频",
+     "main": "植被",
+     "syn": "plant life"
+    },
+    {
+     "word": "monitoring",
+     "ipa": "ˈmɒnɪtərɪŋ",
+     "tag": "",
+     "main": "监测",
+     "syn": "observation"
+    },
+    {
+     "word": "threatened",
+     "ipa": "ˈθretnd",
+     "tag": "",
+     "main": "受威胁的",
+     "syn": "at risk"
+    },
+    {
+     "word": "endangered",
+     "ipa": "ɪnˈdeɪndʒəd",
+     "tag": "六级高频",
+     "main": "濒危的",
+     "syn": "at risk of extinction"
+    },
+    {
+     "word": "native",
+     "ipa": "ˈneɪtɪv",
+     "tag": "六级高频",
+     "main": "本地的；土生土长的",
+     "syn": "indigenous"
+    },
+    {
+     "word": "urban",
+     "ipa": "ˈɜːbən",
+     "tag": "六级高频",
+     "main": "城市的",
+     "syn": "city"
+    },
+    {
+     "word": "passage",
+     "ipa": "ˈpæsɪdʒ",
+     "tag": "",
+     "main": "通道；段落",
+     "syn": "route"
+    },
+    {
+     "word": "prey",
+     "ipa": "preɪ",
+     "tag": "",
+     "main": "猎物；受害者",
+     "syn": "victim"
+    },
+    {
+     "word": "offspring",
+     "ipa": "ˈɒfsprɪŋ",
+     "tag": "六级高频",
+     "main": "后代",
+     "syn": "young"
+    },
+    {
+     "word": "evolution",
+     "ipa": "ˌiːvəˈluːʃn",
+     "tag": "",
+     "main": "进化；演变",
+     "syn": "development"
+    },
+    {
+     "word": "browse",
+     "ipa": "braʊz",
+     "tag": "熟词僻义",
+     "main": "（动物）啃食嫩枝叶；浏览",
+     "syn": "graze"
+    },
+    {
+     "word": "coyote",
+     "ipa": "kɔɪˈəʊti",
+     "tag": "超纲词",
+     "main": "郊狼",
+     "syn": "prairie wolf"
+    },
+    {
+     "word": "philanthropist",
+     "ipa": "fɪˈlænθrəpɪst",
+     "tag": "超纲词",
+     "main": "慈善家",
+     "syn": "benefactor"
+    }
+   ]
+  },
+  {
+   "topic": "教育",
+   "title": "Free AI Tools on Campus Come With New Rules",
+   "source": "China Daily",
+   "sdate": "2026-11-25",
+   "wc": 444,
+   "en": [
+    "Several universities in Beijing are giving students free access to artificial intelligence tools, while also setting clearer rules for how those tools may be used in study. Since the autumn term began, Beijing University of Posts and Telecommunications has offered every freshman more than a dozen large AI models through its campus computing service. Students can also build simple AI agents there, turning a basic idea into a working program without first buying expensive software or renting powerful computers on their own.",
+    "Peking University has taken a similar step. In October it announced that faculty members and students would receive one year of free use of AI coding assistants, with a monthly allowance for each authorised user. At Tsinghua University, each beneficiary of a new computing voucher scheme receives an initial allowance worth 1,000 yuan. The university plans to provide computing resources worth 30 million yuan over three years, hoping that wider access will help researchers test ideas sooner and help undergraduates join real projects earlier.",
+    "Supporters say the change can make learning more equal. In the past, students with money could pay for stronger models and faster machines, while their colleagues had to wait or make do with weaker tools. A shared campus service is one component of a fairer system and reduces that gap. It can assist a student who is stuck on code, summarise a long paper before a seminar, or help a class compare different explanations of the same concept. Used well, the technology becomes a patient tutor rather than a machine that simply hands over answers.",
+    "Yet the same convenience creates a risk. If a tool writes an essay, solves every problem, or designs an experiment, the student may learn little from the task. Beijing University of Posts and Telecommunications therefore requires students to state clearly how much help they received in assignments, laboratory reports and papers. Teachers are also being encouraged to set project work based on real problems from industry, where students must explain choices, check results and defend their reasoning in dialogue with others.",
+    "Tsinghua places another limit on its vouchers: they may be used only for coursework, academic research and innovation, not for commercial activity. That boundary reflects a wider lesson for every discipline. The question is not whether students will use AI, but whether they remain aware of its limits and use it in an appropriate way. An author must still understand and own the final work. If universities teach that habit now, free tools can widen opportunity without turning education into a shortcut. They can also support interdisciplinary work, as students from different fields learn to troubleshoot problems together instead of working alone."
+   ],
+   "trans": [
+    "北京多所高校正向学生免费开放人工智能工具，同时也为这些工具在学习中的使用制定更明确的规则。自秋季学期开始以来，北京邮电大学已通过校园计算服务向每名大一新生提供十多个大模型。学生还可以在那里构建简单的 AI 智能体，无需先购买昂贵软件或自行租用高性能计算机，就能把一个基本想法变成可运行的程序。",
+    "北京大学也采取了类似举措。今年 10 月，该校宣布教师和学生将获得为期一年的 AI 编程助手免费使用权，每位授权用户都有月度额度。清华大学新的算力券计划中，每位受益人可获得价值 1000 元的初始额度。该校计划在三年内提供价值 3000 万元的计算资源，希望更广泛的使用机会能帮助研究人员更早验证想法，也帮助本科生更早参与真实项目。",
+    "支持者认为，这一变化能让学习更加公平。过去，有钱的学生可以购买更强的模型和更快的机器，而他们的同学只能等待或凑合使用较弱的工具。共享的校园服务缩小了这一差距。它能帮助卡在代码上的学生，在研讨课前概括长篇论文，或帮助一个班级比较同一概念的不同解释。用得好时，这项技术会成为耐心的导师，而不是简单交出答案的机器。",
+    "然而，同样的便利也带来了风险。如果工具写完论文、解决所有问题或设计实验，学生可能从任务中学不到什么。因此，北京邮电大学要求学生在作业、实验报告和论文中清楚说明自己得到了多少帮助。学校还鼓励教师布置基于行业真实问题的项目作业，让学生必须解释选择、核查结果，并在与他人对话中为自己的推理辩护。",
+    "清华大学对其算力券设置了另一条限制：只能用于课程作业、学术研究和创新，不能用于商业活动。这一界限反映了每个学科都要面对的更广泛课题。问题不在于学生是否会使用 AI，而在于他们是否始终意识到其局限，并以恰当方式使用它。作者仍必须理解并对最终作品负责。如果高校现在就培养这种习惯，免费工具就能扩大机会，而不会把教育变成捷径。它们还能支持跨学科工作，让不同领域的学生学会共同排查问题，而不是独自工作。"
+   ],
+   "vocab": [
+    {
+     "word": "convenience",
+     "ipa": "kənˈviːniəns",
+     "tag": "六级高频",
+     "main": "便利，方便；便利设施",
+     "syn": "ease"
+    },
+    {
+     "word": "freshman",
+     "ipa": "ˈfreʃmən",
+     "tag": "",
+     "main": "大学一年级学生；新生",
+     "syn": "first-year student"
+    },
+    {
+     "word": "campus",
+     "ipa": "ˈkæmpəs",
+     "tag": "",
+     "main": "校园",
+     "syn": "university grounds"
+    },
+    {
+     "word": "basic",
+     "ipa": "ˈbeɪsɪk",
+     "tag": "",
+     "main": "基本的；基础的",
+     "syn": "fundamental"
+    },
+    {
+     "word": "faculty",
+     "ipa": "ˈfækəlti",
+     "tag": "",
+     "main": "全体教师；院系",
+     "syn": "teaching staff"
+    },
+    {
+     "word": "beneficiary",
+     "ipa": "ˌbenɪˈfɪʃəri",
+     "tag": "",
+     "main": "受益人；受惠者",
+     "syn": "recipient"
+    },
+    {
+     "word": "voucher",
+     "ipa": "ˈvaʊtʃə(r)",
+     "tag": "",
+     "main": "凭证；代金券",
+     "syn": "coupon"
+    },
+    {
+     "word": "undergraduate",
+     "ipa": "ˌʌndəˈɡrædʒuət",
+     "tag": "",
+     "main": "本科生；本科的",
+     "syn": "bachelor's student"
+    },
+    {
+     "word": "colleague",
+     "ipa": "ˈkɒliːɡ",
+     "tag": "",
+     "main": "同事；同僚",
+     "syn": "coworker"
+    },
+    {
+     "word": "assist",
+     "ipa": "əˈsɪst",
+     "tag": "六级高频",
+     "main": "帮助；协助",
+     "syn": "help"
+    },
+    {
+     "word": "concept",
+     "ipa": "ˈkɒnsept",
+     "tag": "六级高频",
+     "main": "概念；观念",
+     "syn": "idea"
+    },
+    {
+     "word": "encourage",
+     "ipa": "ɪnˈkʌrɪdʒ",
+     "tag": "",
+     "main": "鼓励；促进",
+     "syn": "urge"
+    },
+    {
+     "word": "project",
+     "ipa": "ˈprɒdʒekt",
+     "tag": "",
+     "main": "项目；课题",
+     "syn": "assignment"
+    },
+    {
+     "word": "dialogue",
+     "ipa": "ˈdaɪəlɒɡ",
+     "tag": "",
+     "main": "对话；讨论",
+     "syn": "conversation"
+    },
+    {
+     "word": "discipline",
+     "ipa": "ˈdɪsəplɪn",
+     "tag": "熟词僻义",
+     "main": "学科；纪律，自制力",
+     "syn": "subject"
+    },
+    {
+     "word": "aware",
+     "ipa": "əˈweə(r)",
+     "tag": "六级高频",
+     "main": "意识到的；知道的",
+     "syn": "conscious"
+    },
+    {
+     "word": "appropriate",
+     "ipa": "əˈprəʊpriət",
+     "tag": "六级高频",
+     "main": "恰当的；合适的",
+     "syn": "suitable"
+    },
+    {
+     "word": "author",
+     "ipa": "ˈɔːθə(r)",
+     "tag": "",
+     "main": "作者；创作者",
+     "syn": "writer"
+    },
+    {
+     "word": "shortcut",
+     "ipa": "ˈʃɔːtkʌt",
+     "tag": "",
+     "main": "捷径；近路",
+     "syn": "quick way"
+    },
+    {
+     "word": "component",
+     "ipa": "kəmˈpəʊnənt",
+     "tag": "六级高频",
+     "main": "组成部分；部件",
+     "syn": "part"
+    },
+    {
+     "word": "interdisciplinary",
+     "ipa": "ˌɪntəˈdɪsəplɪnəri",
+     "tag": "超纲词",
+     "main": "跨学科的",
+     "syn": "cross-disciplinary"
+    },
+    {
+     "word": "troubleshoot",
+     "ipa": "ˈtrʌblʃuːt",
+     "tag": "超纲词",
+     "main": "排查故障；解决问题",
+     "syn": "diagnose"
+    }
+   ]
+  },
+  {
+   "topic": "经济",
+   "title": "A Cooling Job Market Sends Mixed Signals",
+   "source": "The Guardian",
+   "sdate": "2026-12-04",
+   "wc": 432,
+   "en": [
+    "The United States economy lost 6,000 jobs in November, an unexpected decrease that nevertheless surprised forecasters who had expected a clear increase. Figures released by the Labor Department's Bureau of Labor Statistics on 4 December showed that private employers added only 6,000 positions, while government employment fell by 12,000. The result was far below the gain of roughly 86,000 to 90,000 jobs that many economists had predicted before the report appeared.",
+    "The weakness was concentrated in services. Payrolls there fell by 15,000, even though some other parts of the market continued to hire. Earlier data were also revised downward: October's increase was reduced from 165,000 to 144,000, and September's figure was cut sharply as well. Together, those changes removed 78,000 jobs from the earlier record, suggesting that hiring had been slower for several months than officials initially believed.",
+    "At first sight, the unemployment rate told a calmer story. It dipped from 4.1 per cent in October to 4.0 per cent in November, rather than rising as a fall in payrolls might suggest. One reason is that the two measures come from different surveys and can move in opposite directions in a single month. Another is that people who stop looking for work are no longer counted as unemployed, so a lower rate does not always mean that every worker has found a suitable job.",
+    "Pay also gave households little comfort. Average hourly earnings rose by 0.2 per cent in November, while annual wage growth slowed to 3.0 per cent, the weakest pace since May 2021. With inflation still near 3.8 per cent, many workers saw their pay lose ground in real terms. That matters for commerce because families whose budgets are squeezed tend to delay large purchases, and a company that sells to cautious customers may then postpone its own hiring plans.",
+    "The figures arrived just before the Federal Reserve's final meeting of the year, adding to debate over interest rates. A cooling labor market can argue for lower borrowing costs, since expensive credit makes it harder for firms to expand and develop new products. But inflation above the central bank's 2 per cent target argues for care. For now, the monthly data describe an economy that is not collapsing, yet is losing speed: employers are reluctant to shed staff on a large scale, but they are also unwilling to add many new ones. Prices and demand will determine whether that balance can hold, and it will depend on prices, consumer demand and the cost of credit in the months ahead, including in wholesale trade and other parts of the supply chain."
+   ],
+   "trans": [
+    "美国经济 11 月减少了 6000 个就业岗位。尽管降幅不大，却令原本预计就业明显增加的预测者感到意外。劳工统计局 12 月 4 日发布的数据显示，私营雇主仅增加了 6000 个岗位，而政府就业减少了 12000 个。这一结果远低于许多经济学家在报告发布前预测的约 86000 至 90000 个岗位增幅。",
+    "疲软主要集中在服务业。尽管劳动力市场的其他一些部分仍在招聘，服务业就业人数却减少了 15000 人。此前的数据也被下修：10 月的增幅从 165000 人下调至 144000 人，9 月的数据也被大幅削减。两项修正合计从此前记录中抹去了 78000 个岗位，表明几个月来招聘速度一直比官员最初认为的更慢。",
+    "乍看之下，失业率讲述的是一个更平静的故事。它从 10 月的 4.1% 降至 11 月的 4.0%，而不是像就业人数下降可能暗示的那样上升。原因之一是，这两项指标来自不同调查，在单个月份可能朝相反方向变动。另一个原因是，停止找工作的人不再计入失业者，因此失业率下降并不总是意味着每位劳动者都找到了合适工作。",
+    "薪酬也没有给家庭带来多少安慰。11 月平均时薪上涨 0.2%，而年工资增速放缓至 3.0%，为 2021 年 5 月以来最弱。由于通胀仍接近 3.8%，许多劳动者的实际收入出现了缩水。这对商业很重要，因为预算吃紧的家庭往往推迟大额购买，而向谨慎消费者销售产品的公司随后也可能推迟自己的招聘计划。",
+    "这些数据恰在美联储年内最后一次会议前公布，加剧了关于利率的争论。劳动力市场降温可能支持降低借贷成本，因为昂贵的信贷会使企业更难扩张和开发新产品。但通胀高于央行 2% 的目标，又要求保持谨慎。目前，月度数据描绘的经济并未崩溃，却在失去速度：雇主不愿大规模裁员，但也不愿增加许多新员工。这种平衡能否维持，将取决于未来几个月的物价、消费者需求和信贷成本，包括批发贸易和供应链的其他环节。"
+   ],
+   "vocab": [
+    {
+     "word": "economy",
+     "ipa": "ɪˈkɒnəmi",
+     "tag": "六级高频",
+     "main": "经济；经济体",
+     "syn": "economic system"
+    },
+    {
+     "word": "purchase",
+     "ipa": "ˈpɜːtʃəs",
+     "tag": "",
+     "main": "购买；购买的东西",
+     "syn": "buy"
+    },
+    {
+     "word": "private",
+     "ipa": "ˈpraɪvət",
+     "tag": "",
+     "main": "私营的；私人的",
+     "syn": "non-state"
+    },
+    {
+     "word": "government",
+     "ipa": "ˈɡʌvənmənt",
+     "tag": "",
+     "main": "政府",
+     "syn": "administration"
+    },
+    {
+     "word": "bureau",
+     "ipa": "ˈbjʊərəʊ",
+     "tag": "",
+     "main": "局；办事处",
+     "syn": "office"
+    },
+    {
+     "word": "labor",
+     "ipa": "ˈleɪbə(r)",
+     "tag": "",
+     "main": "劳动；劳工",
+     "syn": "work"
+    },
+    {
+     "word": "statistics",
+     "ipa": "stəˈtɪstɪks",
+     "tag": "",
+     "main": "统计数据；统计学",
+     "syn": "data"
+    },
+    {
+     "word": "department",
+     "ipa": "dɪˈpɑːtmənt",
+     "tag": "",
+     "main": "部门；部",
+     "syn": "division"
+    },
+    {
+     "word": "concentrated",
+     "ipa": "ˈkɒnsntreɪtɪd",
+     "tag": "六级高频",
+     "main": "集中的；专注的",
+     "syn": "focused"
+    },
+    {
+     "word": "market",
+     "ipa": "ˈmɑːkɪt",
+     "tag": "六级高频",
+     "main": "市场；行情",
+     "syn": "marketplace"
+    },
+    {
+     "word": "initially",
+     "ipa": "ɪˈnɪʃəli",
+     "tag": "",
+     "main": "最初；起初",
+     "syn": "at first"
+    },
+    {
+     "word": "commerce",
+     "ipa": "ˈkɒmɜːs",
+     "tag": "",
+     "main": "商业；贸易",
+     "syn": "trade"
+    },
+    {
+     "word": "company",
+     "ipa": "ˈkʌmpəni",
+     "tag": "",
+     "main": "公司；陪伴",
+     "syn": "firm"
+    },
+    {
+     "word": "hiring",
+     "ipa": "ˈhaɪərɪŋ",
+     "tag": "",
+     "main": "招聘；雇用",
+     "syn": "recruiting"
+    },
+    {
+     "word": "monthly",
+     "ipa": "ˈmʌnθli",
+     "tag": "",
+     "main": "每月的；月度的",
+     "syn": "each month"
+    },
+    {
+     "word": "develop",
+     "ipa": "dɪˈveləp",
+     "tag": "",
+     "main": "开发；发展",
+     "syn": "create"
+    },
+    {
+     "word": "determine",
+     "ipa": "dɪˈtɜːmɪn",
+     "tag": "六级高频",
+     "main": "决定；确定",
+     "syn": "decide"
+    },
+    {
+     "word": "unwilling",
+     "ipa": "ʌnˈwɪlɪŋ",
+     "tag": "",
+     "main": "不愿意的；勉强的",
+     "syn": "reluctant"
+    },
+    {
+     "word": "cost",
+     "ipa": "kɒst",
+     "tag": "",
+     "main": "成本；费用",
+     "syn": "expense"
+    },
+    {
+     "word": "unexpected",
+     "ipa": "ˌʌnɪkˈspektɪd",
+     "tag": "",
+     "main": "出乎意料的",
+     "syn": "surprising"
+    },
+    {
+     "word": "shed",
+     "ipa": "ʃed",
+     "tag": "熟词僻义",
+     "main": "裁减（员工）；棚屋，脱落",
+     "syn": "cut"
+    },
+    {
+     "word": "wholesale",
+     "ipa": "ˈhəʊlseɪl",
+     "tag": "超纲词",
+     "main": "批发的；大规模的",
+     "syn": "bulk"
+    }
+   ]
+  },
+  {
+   "topic": "社会文化",
+   "title": "Paid Company for the Lonely: China's Growing Companionship Business",
+   "source": "BBC News",
+   "sdate": "2026-10-13",
+   "wc": 485,
+   "en": [
+    "In some of China's largest cities, elderly people who live alone are beginning to hire strangers simply to keep them company. The visitors may share a meal, chat over tea, accompany a client on a hospital trip or sit beside a client during an afternoon walk. What looks at first like an unusual private arrangement has become a recognisable business, often described as part of a growing loneliness economy.",
+    "The demand reflects changes brought by urbanization. Many adult offspring have moved far from their parents to build a career in another city, while smaller families mean there may be no brother or sister nearby to share the duty of care. A retired teacher in a Beijing suburb, for example, may see her son only a few times a year, even though millions of neighbours live in the same apartment blocks around her. Physical closeness, in other words, does not always produce a feeling of belonging.",
+    "Some small firms now employ teams who visit clients twice a day. They bring hot food, check whether medicine has been taken and stay long enough for a proper conversation. One operator says his workers try to behave like community children, treating clients as they would their own parents. The service can cost less than a full-time caregiver, and it may help older people remain in their own homes rather than move into a care institution. Operators say demand has risen quickly, although reliable figures for the whole sector are still hard to find. One securities firm estimated that related services were worth about 7.4 billion dollars in 2025, and the trajectory is expected to continue upward as the population ages.",
+    "The customers are not only elderly. Some are in their twenties, newly arrived in a big city for work, with few friends and a reluctance to ask colleagues for personal help. In a culture where reciprocity matters, requesting company can feel like creating a debt that must later be repaid. Paying a stranger removes that pressure: the time, place and purpose are agreed in advance, and neither side has to pretend that the meeting is something else. For a hospital appointment or a difficult family ritual, that clarity can be a relief.",
+    "Critics may worry that companionship is being turned into a commodity, something bought by the hour like cleaning or delivery. Yet the popularity of these services also reveals generosity on both sides, as workers learn clients' habits and clients begin to trust them with stories they tell nobody else. The deeper question is why ordinary social life has become so difficult to arrange. Paid company cannot replace family, friendship or a caring neighbourhood, but for people who would otherwise spend the day alone, a scheduled visit may be better than silence. It is a market answer to a human need, and its growth says as much about modern cities as it does about the people who pay."
+   ],
+   "trans": [
+    "在中国一些大城市，独居的老人开始雇陌生人，只为陪伴自己。来访者可能一起吃一顿饭、喝茶聊天、陪着去医院，或在下午散步时坐在客户身边。这种起初看似不寻常的私人安排，已成为一种可辨认的生意，常被描述为不断增长的“孤独经济”的一部分。",
+    "这种需求反映了城市化带来的变化。许多成年子女远离父母，到另一座城市打拼事业，而家庭规模变小意味着附近可能没有兄弟姐妹分担照护责任。例如，北京郊区一位退休教师可能一年只见儿子几次，尽管她周围的公寓楼里住着数以百万计的邻居。换言之，身体上的接近并不总能带来归属感。",
+    "一些小公司如今雇用团队，每天两次上门探访客户。他们送来热饭，确认药物是否服用，并停留足够久，进行一次像样的交谈。一位经营者说，他的员工努力像社区的孩子一样行事，像对待自己的父母那样对待客户。这项服务费用可能低于全职照护者，并可能帮助老人留在自己家中，而不是搬进养老机构。经营者称需求增长迅速，尽管整个行业的可靠数据仍难以获得。一家证券公司估计，2025年相关服务价值约74亿美元，随着人口老龄化，这一轨迹预计将继续上升。",
+    "客户并不只有老人。有些人二十多岁，刚到大城市工作，朋友很少，也不愿向同事请求私人帮助。在重视互惠的文化中，请求陪伴可能让人觉得欠下一份日后必须偿还的人情。付钱给陌生人消除了这种压力：时间、地点和目的事先商定，双方都不必假装这次见面是别的什么。对于就医预约或一场艰难的家庭仪式，这种清晰可能是一种解脱。",
+    "批评者可能担心陪伴正变成一种商品，像保洁或配送一样按小时购买。然而，这些服务的受欢迎也展现了双方的慷慨，因为工作人员了解客户的习惯，客户也开始信任他们，讲述不告诉任何人的故事。更深层的问题是，为什么普通的社交生活变得如此难以安排。付费陪伴不能取代家庭、友谊或关怀的邻里，但对于否则要独自度过一天的人来说，一次预定的探访可能好过沉默。这是市场对人类需求的回应，它的增长所揭示的关于现代城市的信息，不亚于它所揭示的关于付费者的信息。"
+   ],
+   "vocab": [
+    {
+     "word": "elderly",
+     "ipa": "ˈeldəli",
+     "tag": "六级高频",
+     "main": "年长的；老年人",
+     "syn": "old"
+    },
+    {
+     "word": "accompany",
+     "ipa": "əˈkʌmpəni",
+     "tag": "六级高频",
+     "main": "陪伴；伴随",
+     "syn": "escort"
+    },
+    {
+     "word": "hire",
+     "ipa": "ˈhaɪə",
+     "tag": "",
+     "main": "雇用；租用",
+     "syn": "employ"
+    },
+    {
+     "word": "stranger",
+     "ipa": "ˈstreɪndʒə",
+     "tag": "",
+     "main": "陌生人；外来者",
+     "syn": "outsider"
+    },
+    {
+     "word": "chat",
+     "ipa": "tʃæt",
+     "tag": "",
+     "main": "聊天；闲谈",
+     "syn": "talk"
+    },
+    {
+     "word": "meal",
+     "ipa": "miːl",
+     "tag": "",
+     "main": "一餐；膳食",
+     "syn": "dinner"
+    },
+    {
+     "word": "caregiver",
+     "ipa": "ˈkeəɡɪvə",
+     "tag": "",
+     "main": "照护者；护理人员",
+     "syn": "carer"
+    },
+    {
+     "word": "retire",
+     "ipa": "rɪˈtaɪə",
+     "tag": "六级高频",
+     "main": "退休；退下",
+     "syn": "withdraw"
+    },
+    {
+     "word": "neighbour",
+     "ipa": "ˈneɪbə",
+     "tag": "",
+     "main": "邻居；邻近的人",
+     "syn": "neighbor"
+    },
+    {
+     "word": "suburb",
+     "ipa": "ˈsʌbɜːb",
+     "tag": "",
+     "main": "郊区；城郊",
+     "syn": "outskirts"
+    },
+    {
+     "word": "apartment",
+     "ipa": "əˈpɑːtmənt",
+     "tag": "",
+     "main": "公寓；套房",
+     "syn": "flat"
+    },
+    {
+     "word": "silence",
+     "ipa": "ˈsaɪləns",
+     "tag": "六级高频",
+     "main": "沉默，寂静；使安静",
+     "syn": "quietness"
+    },
+    {
+     "word": "career",
+     "ipa": "kəˈrɪə",
+     "tag": "六级高频",
+     "main": "事业；职业生涯",
+     "syn": "profession"
+    },
+    {
+     "word": "reluctance",
+     "ipa": "rɪˈlʌktəns",
+     "tag": "",
+     "main": "不情愿；勉强",
+     "syn": "unwillingness"
+    },
+    {
+     "word": "urbanization",
+     "ipa": "ˌɜːbənaɪˈzeɪʃn",
+     "tag": "六级高频",
+     "main": "城市化",
+     "syn": "urbanisation"
+    },
+    {
+     "word": "commodity",
+     "ipa": "kəˈmɒdəti",
+     "tag": "六级高频",
+     "main": "商品；日用品",
+     "syn": "goods"
+    },
+    {
+     "word": "generosity",
+     "ipa": "ˌdʒenəˈrɒsəti",
+     "tag": "",
+     "main": "慷慨；大方",
+     "syn": "kindness"
+    },
+    {
+     "word": "ritual",
+     "ipa": "ˈrɪtʃuəl",
+     "tag": "",
+     "main": "仪式；惯例",
+     "syn": "ceremony"
+    },
+    {
+     "word": "belonging",
+     "ipa": "bɪˈlɒŋɪŋ",
+     "tag": "",
+     "main": "归属感；所属物",
+     "syn": "inclusion"
+    },
+    {
+     "word": "firm",
+     "ipa": "fɜːm",
+     "tag": "熟词僻义",
+     "main": "公司；坚固的，坚定的",
+     "syn": "business"
+    },
+    {
+     "word": "reciprocity",
+     "ipa": "ˌresɪˈprɒsəti",
+     "tag": "超纲词",
+     "main": "互惠；相互性",
+     "syn": "mutuality"
+    },
+    {
+     "word": "trajectory",
+     "ipa": "trəˈdʒektəri",
+     "tag": "超纲词",
+     "main": "轨迹；发展趋势",
+     "syn": "path"
+    }
+   ]
+  },
+  {
+   "topic": "心理健康",
+   "title": "Why a Regular Bedtime May Matter as Much as Eight Hours of Sleep",
+   "source": "Nature",
+   "sdate": "2026-11-12",
+   "wc": 1086,
+   "en": [
+    "For years, advice about sleep has centred on a single number: eight hours. A large study published in November 2026 suggests that the clock may matter as much as the total. People whose bedtime and waking time moved around from day to day reported more severe symptoms of depression and anxiety than people with steadier routines, even when their average amount of sleep was similar. The finding shifts attention from how long we sleep to how regularly we sleep.",
+    "The researchers, from universities in California, analysed records from 22,894 adults who wore smart rings that tracked sleep over periods of up to seven months. On average, each person contributed about five months of data from ordinary life, including holidays, busy weeks and nights disturbed by illness or worry. Every month, participants also completed standard questionnaires about depression, anxiety and loneliness. From the ring records, the team built a sleep regularity index scored from zero to one hundred. A higher score meant that sleep began and ended at more consistent times from one day to the next.",
+    "The pattern was graded rather than sudden. People with few or no depressive symptoms scored about 84 on the index. Those with mild symptoms averaged about 83, those with moderate symptoms about 81, and those with severe symptoms about 75. A similar gap appeared for anxiety: participants within normal limits scored about 84, while those with severe anxiety scored about 79. People who felt lonelier also tended to have less regular sleep, although the difference there was smaller. In practical terms, the researchers estimated that a score of 84 corresponds to roughly an hour of daily variation in bedtime and waking time, whereas a score of 75 corresponds to about an hour and a half. The distance between the steadiest sleepers and the group with severe depression was therefore only about thirty extra minutes of nightly drift.",
+    "That detail is part of what makes the study interesting. It does not claim that everyone must go to bed early, nor that a single late night will damage mental health. Inconsistency, repeated over weeks, was the signal. A student who sleeps from midnight to eight during the week but from three in the morning until noon at weekends may still collect plenty of hours, yet the body's internal clock receives conflicting instructions. The same applies to workers whose shifts change, parents of young children, and anyone who tries to repay a sleep debt with a long nap late in the afternoon and then cannot fall asleep at night.",
+    "Biologists have long known that the brain and body follow daily rhythms. Light is the strongest signal for setting that clock: bright sunlight in the morning tells the body that the day has begun, while darkness in the evening allows sleep-promoting hormones to rise. When bedtime keeps moving, systems involved in mood, appetite, memory and stress control, including cortisol release, may be pushed out of alignment with one another. Poor sleep can then leave people drowsy, less able to concentrate and more prone to irritability the next day. Over time, researchers suspect, this strain could make coping with ordinary setbacks harder and could deepen existing symptoms.",
+    "None of this proves causation. The study was observational, meaning that nobody was assigned a sleep schedule by the researchers. Depression itself can break sleep into pieces, anxiety can keep the mind racing after lights-out, and loneliness can remove the social routines that anchor a day. The relationship probably runs in both directions: irregular sleep may worsen mental health, and poor mental health may make sleep irregular. The sample also had limits. Most participants were middle-aged wearable-device users in North America and Europe, so the results may not describe teenagers, older adults or people in very different working conditions equally well. The authors were careful to present regularity as a promising target for further testing, not as a proven treatment.",
+    "Even so, the idea fits with other evidence. A separate cohort analysis of about 100,000 participants in the United Kingdom linked irregular sleep timing with a greater chance of later mental health conditions, including depression. Clinicians who treat insomnia have also noticed that patients often feel better when they keep a fixed waking time, even before their total sleep increases. Sleep therapy programmes commonly ask people to rise at the same time each morning, get outdoor light soon after they wake, and avoid long daytime naps. The new data give those habits a measurable form: small changes in timing, repeated daily, may matter more than an occasional heroic effort to sleep for ten hours.",
+    "For people living with depression or anxiety, such advice must be handled gently. Telling someone who is exhausted and distressed simply to keep a better routine can sound like blame, and regularity is not a substitute for diagnosis, counselling, medication or other professional treatment. Some disorders, including sleep apnea, need medical attention in their own right. Shift workers and carers may also have little control over their schedules, so prevention cannot rest only on individual discipline. Employers, schools and health services all shape the hours people keep, whether through early start times, unpredictable rotas or appointments that assume everyone is free in the middle of the day.",
+    "Still, for many people a steadier schedule is one of the few low-cost changes that can be tried safely alongside other care. Specialists suggest choosing a waking time that can be kept on most days, including weekends, and then letting bedtime follow from feeling sleepy rather than from a rigid command. Morning sunlight, regular exercise, and limiting caffeine after midday can all support the clock, while a cool, dark bedroom reduces interruptions. If symptoms are severe, persistent or worsening, professional help should come first; improving sleep is best seen as one part of recovery and as a possible guard against relapse, not as a test of character.",
+    "The wider lesson is that mental health is built from repeated daily patterns, not only from major interventions. The study does not reduce depression to a matter of bedtime, and it would be wrong to read it that way. But it does suggest that the body's clock is part of the story. Eight hours remains a useful guide, yet when those hours occur may be almost as important. In a culture that treats sleep as flexible filler between work and entertainment, keeping roughly the same hours each day could be a quiet form of self-care, one that supports the mind precisely because it asks so little drama from the day."
+   ],
+   "trans": [
+    "多年来，关于睡眠的建议一直围绕一个数字：八小时。2026年11月发表的一项大型研究表明，作息时刻可能与总时长同样重要。那些就寝和起床时间每天变动的人，报告的抑郁和焦虑症状比作息更稳定的人更严重，即使他们的平均睡眠量相似。这一发现将注意力从睡多久转移到睡得多规律。",
+    "来自加利福尼亚州各大学的研究人员分析了22894名成年人的记录，他们佩戴智能戒指，在长达七个月的时间里追踪睡眠。平均而言，每人贡献了约五个月的日常生活数据，包括假期、忙碌的周和被疾病或忧虑打扰的夜晚。参与者每月还填写关于抑郁、焦虑和孤独感的标准问卷。研究团队根据戒指记录构建了一个从零到一百的睡眠规律指数。分数越高，意味着睡眠开始和结束的时间逐日越一致。",
+    "这种模式是渐进的而非突变的。几乎没有或没有抑郁症状的人在该指数上得分约84。轻度症状者平均约83，中度症状者约81，重度症状者约75。焦虑方面也出现类似差距：处于正常范围的参与者得分约84，而重度焦虑者约79。感到更孤独的人也倾向于睡眠较不规律，尽管那里的差异较小。实际而言，研究人员估计，84分大致对应就寝和起床时间每天约一小时的变动，而75分对应约一个半小时。因此，最稳定的睡眠者与重度抑郁组之间的距离，仅是每晚多约三十分钟的漂移。",
+    "这一细节正是该研究有趣之处的一部分。它并不声称每个人都必须早睡，也不声称偶尔熬夜就会损害心理健康。数周重复出现的不一致，才是信号。一名学生工作日从午夜睡到八点，周末却从凌晨三点睡到中午，可能仍然睡够了小时数，但身体的内部时钟却收到相互冲突的指令。轮班变动的工作者、幼儿的父母，以及任何试图用下午长时间小睡偿还睡眠债、然后晚上无法入睡的人，同样如此。",
+    "生物学家早就知道，大脑和身体遵循日常节律。光是设定这一时钟的最强信号：清晨明亮的阳光告诉身体一天已经开始，而傍晚的黑暗则让促进睡眠的激素上升。当就寝时间不断变动时，参与情绪、食欲、记忆和压力控制（包括皮质醇释放）的系统可能彼此失去协调。睡眠不佳随后会让人第二天昏昏欲睡、更难集中注意力、更容易烦躁。研究人员怀疑，久而久之，这种压力可能使人更难应对日常挫折，并可能加深已有症状。",
+    "这一切都不能证明因果关系。该研究是观察性的，意味着研究人员没有给任何人指定睡眠时间表。抑郁本身会把睡眠打碎，焦虑会让思绪在熄灯后仍飞转，孤独感会移除锚定一天的社会日常。这种关系可能双向运行：不规律睡眠可能恶化心理健康，而心理健康不佳可能使睡眠不规律。样本也有局限。大多数参与者是北美和欧洲的中年可穿戴设备用户，因此结果可能无法同等程度地描述青少年、老年人或工作条件非常不同的人。作者谨慎地将规律性呈现为值得进一步检验的有前景目标，而非已证实的治疗方法。",
+    "即便如此，这一想法与其他证据相符。英国约10万名参与者的一项单独的队列分析将不规律的睡眠时间与日后出现包括抑郁在内的心理健康状况的更大可能性联系起来。治疗失眠的临床医生也注意到，患者在保持固定起床时间时往往感觉更好，甚至在总睡眠增加之前。睡眠治疗项目通常要求人们每天早上同一时间起床，醒后不久接触户外光线，并避免白天长时间小睡。新数据为这些习惯提供了一种可测量的形式：时间上的小改变，每日重复，可能比偶尔拼命睡十小时更重要。",
+    "对于患有抑郁或焦虑的人，这类建议必须温和处理。告诉一个精疲力竭、痛苦不堪的人简单地保持更好的作息，听起来可能像责备，而且规律性不能替代诊断、心理咨询、药物或其他专业治疗。某些疾病，包括睡眠呼吸暂停，本身就需要医疗关注。轮班工作者和照护者也可能几乎无法控制自己的时间表，因此预防不能仅靠个人自律。雇主、学校和医疗服务都塑造着人们的作息，无论是通过过早的开始时间、不可预测的排班，还是假定每个人白天都有空的预约。",
+    "尽管如此，对许多人来说，更稳定的时间表是可以与其他照护一起安全尝试的少数低成本改变之一。专家建议选择一个大多数日子包括周末都能保持的起床时间，然后让就寝时间跟随困意，而不是僵硬的命令。清晨阳光、规律锻炼、午后限制咖啡因都能支持生物钟，而凉爽、黑暗的卧室可减少打扰。如果症状严重、持续或恶化，应首先寻求专业帮助；改善睡眠最好被视为康复的一部分和预防复发的可能屏障，而不是品格的考验。",
+    "更广泛的启示是，心理健康由重复的日常模式构建，而不仅仅由重大干预构建。该研究并未把抑郁简化为就寝时间的问题，那样解读是错误的。但它确实表明身体时钟是故事的一部分。八小时仍是有用的指南，然而那些小时何时发生可能几乎同样重要。在一种把睡眠视为工作与娱乐之间灵活填充物的文化中，每天保持大致相同的作息可能是一种安静的自我照护，它支持心灵，恰恰因为它对一天所要求的戏剧性如此之少。"
+   ],
+   "vocab": [
+    {
+     "word": "bedtime",
+     "ipa": "ˈbedtaɪm",
+     "tag": "",
+     "main": "就寝时间",
+     "syn": "lights-out"
+    },
+    {
+     "word": "inconsistency",
+     "ipa": "ˌɪnkənˈsɪstənsi",
+     "tag": "",
+     "main": "不一致；不规律",
+     "syn": "irregularity"
+    },
+    {
+     "word": "drowsy",
+     "ipa": "ˈdraʊzi",
+     "tag": "",
+     "main": "昏昏欲睡的；困倦的",
+     "syn": "sleepy"
+    },
+    {
+     "word": "irritability",
+     "ipa": "ˌɪrɪtəˈbɪləti",
+     "tag": "",
+     "main": "易怒；烦躁",
+     "syn": "touchiness"
+    },
+    {
+     "word": "coping",
+     "ipa": "ˈkəʊpɪŋ",
+     "tag": "",
+     "main": "应对；处理",
+     "syn": "managing"
+    },
+    {
+     "word": "therapy",
+     "ipa": "ˈθerəpi",
+     "tag": "六级高频",
+     "main": "治疗；疗法",
+     "syn": "treatment"
+    },
+    {
+     "word": "counselling",
+     "ipa": "ˈkaʊnsəlɪŋ",
+     "tag": "",
+     "main": "心理咨询；辅导",
+     "syn": "guidance"
+    },
+    {
+     "word": "diagnosis",
+     "ipa": "ˌdaɪəɡˈnəʊsɪs",
+     "tag": "六级高频",
+     "main": "诊断；判断",
+     "syn": "identification"
+    },
+    {
+     "word": "treatment",
+     "ipa": "ˈtriːtmənt",
+     "tag": "六级高频",
+     "main": "治疗；处理方式",
+     "syn": "therapy"
+    },
+    {
+     "word": "relapse",
+     "ipa": "rɪˈlæps",
+     "tag": "",
+     "main": "复发；故态复萌",
+     "syn": "recurrence"
+    },
+    {
+     "word": "prevention",
+     "ipa": "prɪˈvenʃn",
+     "tag": "六级高频",
+     "main": "预防；防止",
+     "syn": "avoidance"
+    },
+    {
+     "word": "cohort",
+     "ipa": "ˈkəʊhɔːt",
+     "tag": "",
+     "main": "队列；一组人",
+     "syn": "group"
+    },
+    {
+     "word": "causation",
+     "ipa": "kɔːˈzeɪʃn",
+     "tag": "",
+     "main": "因果关系；起因",
+     "syn": "causality"
+    },
+    {
+     "word": "caffeine",
+     "ipa": "ˈkæfiːn",
+     "tag": "",
+     "main": "咖啡因",
+     "syn": "stimulant"
+    },
+    {
+     "word": "sunlight",
+     "ipa": "ˈsʌnlaɪt",
+     "tag": "",
+     "main": "阳光；日光",
+     "syn": "sunshine"
+    },
+    {
+     "word": "darkness",
+     "ipa": "ˈdɑːknəs",
+     "tag": "",
+     "main": "黑暗；漆黑",
+     "syn": "dark"
+    },
+    {
+     "word": "nap",
+     "ipa": "næp",
+     "tag": "",
+     "main": "小睡；打盹",
+     "syn": "doze"
+    },
+    {
+     "word": "memory",
+     "ipa": "ˈmeməri",
+     "tag": "六级高频",
+     "main": "记忆；记忆力",
+     "syn": "recall"
+    },
+    {
+     "word": "exercise",
+     "ipa": "ˈeksəsaɪz",
+     "tag": "六级高频",
+     "main": "锻炼；练习",
+     "syn": "workout"
+    },
+    {
+     "word": "wake",
+     "ipa": "weɪk",
+     "tag": "熟词僻义",
+     "main": "醒来；守灵，尾迹",
+     "syn": "awake"
+    },
+    {
+     "word": "cortisol",
+     "ipa": "ˈkɔːtɪsɒl",
+     "tag": "超纲词",
+     "main": "皮质醇",
+     "syn": "hydrocortisone"
+    },
+    {
+     "word": "apnea",
+     "ipa": "ˈæpniə",
+     "tag": "超纲词",
+     "main": "呼吸暂停",
+     "syn": "apnoea"
+    }
+   ]
+  }
+ ]
+}

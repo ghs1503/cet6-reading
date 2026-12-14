@@ -1,5 +1,64 @@
 [
  {
+  "date": "2026-12-14",
+  "n": 6,
+  "total_vocab": 132,
+  "pages": 13,
+  "pdf": "2026-12-14.pdf",
+  "trial": false,
+  "articles": [
+   {
+    "topic": "科技",
+    "title": "Tech Giants Back Ten Principles for Human-Centred AI",
+    "wc": 395,
+    "source": "BBC News",
+    "sdate": "2026-12-04",
+    "vocab": 22
+   },
+   {
+    "topic": "环境",
+    "title": "World's Largest Wildlife Bridge Opens Near Los Angeles",
+    "wc": 403,
+    "source": "The Guardian",
+    "sdate": "2026-12-03",
+    "vocab": 22
+   },
+   {
+    "topic": "教育",
+    "title": "Free AI Tools on Campus Come With New Rules",
+    "wc": 444,
+    "source": "China Daily",
+    "sdate": "2026-11-25",
+    "vocab": 22
+   },
+   {
+    "topic": "经济",
+    "title": "A Cooling Job Market Sends Mixed Signals",
+    "wc": 432,
+    "source": "The Guardian",
+    "sdate": "2026-12-04",
+    "vocab": 22
+   },
+   {
+    "topic": "社会文化",
+    "title": "Paid Company for the Lonely: China's Growing Companionship Business",
+    "wc": 485,
+    "source": "BBC News",
+    "sdate": "2026-10-13",
+    "vocab": 22
+   },
+   {
+    "topic": "心理健康",
+    "title": "Why a Regular Bedtime May Matter as Much as Eight Hours of Sleep",
+    "wc": 1086,
+    "source": "Nature",
+    "sdate": "2026-11-12",
+    "vocab": 22
+   }
+  ],
+  "series": "A"
+ },
+ {
   "date": "2026-12-13",
   "n": 6,
   "total_vocab": 132,
