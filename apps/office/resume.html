@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>简历制作 · 实时预览</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#e8edf3;color:#1e293b}
+header{background:#0f172a;color:#fff;padding:20px 18px}header h1{margin:0;font-size:23px}header p{margin:6px 0 0;color:#cbd5e1;font-size:14px}
+.wrap{max-width:1180px;margin:16px auto;padding:0 14px 40px;display:grid;grid-template-columns:420px 1fr;gap:18px;align-items:start}
+.card{background:#fff;border-radius:16px;padding:18px;box-shadow:0 4px 20px rgba(15,23,42,.08)}
+label{display:block;font-size:13px;font-weight:700;margin:12px 0 6px;color:#475569}
+input,textarea,select{width:100%;padding:10px 12px;border:1px solid #cbd5e1;border-radius:10px;font-size:15px;font-family:inherit}
+textarea{min-height:92px;resize:vertical;line-height:1.65}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btns{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}button{border:0;border-radius:10px;padding:11px 15px;font-weight:700;cursor:pointer;background:#2563eb;color:#fff;font-size:14px}
+button.sec{background:#e2e8f0;color:#334155}.hint{font-size:12px;color:#94a3b8;line-height:1.6}
+.colors{display:flex;gap:8px}.sw{width:34px;height:34px;border-radius:50%;cursor:pointer;border:3px solid transparent}.sw.on{border-color:#0f172a}
+/* A4 preview */
+#sheet{background:#fff;width:100%;max-width:794px;margin:0 auto;padding:44px 48px;box-shadow:0 8px 32px rgba(15,23,42,.16);min-height:1000px}
+#sheet h1{margin:0;font-size:32px;letter-spacing:2px}#sheet .role{font-size:16px;margin-top:6px;font-weight:700}
+#sheet .contact{margin-top:10px;font-size:13px;color:#475569;line-height:1.8;word-break:break-all}
+#sheet .bar{height:4px;border-radius:2px;margin:16px 0 4px}
+#sheet h2{font-size:17px;margin:24px 0 10px;padding-bottom:6px;border-bottom:2px solid #e2e8f0;letter-spacing:1px}
+#sheet .body{white-space:pre-wrap;line-height:1.85;font-size:14.5px}
+#sheet .tags{display:flex;flex-wrap:wrap;gap:8px}.tag{background:#f1f5f9;border-radius:999px;padding:5px 12px;font-size:13px}
+.empty{color:#b6c2d2}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}#sheet{padding:28px 22px;min-height:auto}#sheet h1{font-size:26px}}
+@page{size:A4;margin:12mm}
+@media print{header,.formcard{display:none!important}body{background:#fff}.wrap{display:block;margin:0;padding:0}#sheet{box-shadow:none;max-width:none;min-height:auto;padding:0}}
+</style></head><body>
+<header><h1>简历制作</h1><p>左侧填写，右侧实时预览 · 点「打印 / 存 PDF」即可导出 A4 简历</p></header>
+<div class="wrap">
+<section class="card formcard"><div class="hint">内容自动保存在本机浏览器，刷新不丢失。经历建议用「时间 | 公司/学校 | 职位」开头，每行一条成就。</div>
+<div class="row"><div><label>姓名 *</label><input id="name" placeholder="张小明"></div><div><label>求职意向 / 职位</label><input id="role" placeholder="前端开发工程师"></div></div>
+<div class="row"><div><label>电话</label><input id="phone" type="tel" placeholder="138 0000 0000"></div><div><label>邮箱</label><input id="email" type="email" placeholder="name@example.com"></div></div>
+<div class="row"><div><label>城市</label><input id="city" placeholder="上海"></div><div><label>网站 / GitHub</label><input id="site" placeholder="github.com/xxx"></div></div>
+<label>主题色</label><div class="colors" id="colors"></div>
+<label>个人简介</label><textarea id="summary" placeholder="2–3 句话概括经验、擅长领域与求职目标"></textarea>
+<label>工作 / 实习经历</label><textarea id="experience" style="min-height:150px" placeholder="2023.07–至今 | 某科技公司 | 前端开发&#10;- 负责核心页面开发，首屏加载提升 40%&#10;- ..."></textarea>
+<label>项目经历</label><textarea id="projects" placeholder="项目名 | 你的角色&#10;- 做了什么、用了什么技术、结果如何"></textarea>
+<label>教育背景</label><textarea id="education" style="min-height:64px" placeholder="2019–2023 | 某大学 | 计算机科学与技术 本科"></textarea>
+<label>技能（逗号分隔，生成标签）</label><input id="skills" placeholder="JavaScript, Vue, Python, 英语六级">
+<label>证书 / 荣誉 / 其他（可空）</label><textarea id="extra" style="min-height:56px"></textarea>
+<div class="btns"><button onclick="window.print()">打印 / 存 PDF</button><button class="sec" id="sampleBtn">填入示例</button><button class="sec" id="clearBtn">清空</button></div>
+<p class="hint">导出 PDF：在打印窗口选「另存为 PDF」，纸张 A4，取消勾选页眉页脚效果最佳。</p></section>
+<section><div id="sheet"></div></section>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const fields=['name','role','phone','email','city','site','summary','experience','projects','education','skills','extra'];
+let color='#2563eb';const palette=['#2563eb','#0f766e','#7c3aed','#b45309','#be123c','#0f172a'];
+palette.forEach(c=>{const s=document.createElement('div');s.className='sw'+(c===color?' on':'');s.style.background=c;s.title=c;
+ s.onclick=()=>{color=c;document.querySelectorAll('.sw').forEach(x=>x.classList.toggle('on',x===s));render()};$('colors').appendChild(s)});
+function esc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function sec(title,val){if(!val.trim())return '';return '<h2 style="color:'+color+'">'+title+'</h2><div class="body">'+esc(val.trim())+'</div>'}
+function render(){const v={};fields.forEach(f=>v[f]=$(f).value);
+ const contact=[v.phone,v.email,v.city,v.site].map(x=>x.trim()).filter(Boolean).map(esc).join('　·　');
+ const tags=v.skills.split(/[,，、]/).map(x=>x.trim()).filter(Boolean);
+ let h='<h1>'+esc(v.name.trim()||'你的姓名')+'</h1>';
+ if(v.role.trim())h+='<div class="role" style="color:'+color+'">'+esc(v.role.trim())+'</div>';
+ if(contact)h+='<div class="contact">'+contact+'</div>';
+ h+='<div class="bar" style="background:'+color+'"></div>';
+ h+=sec('个人简介',v.summary)+sec('工作经历',v.experience)+sec('项目经历',v.projects)+sec('教育背景',v.education);
+ if(tags.length)h+='<h2 style="color:'+color+'">技能</h2><div class="tags">'+tags.map(t=>'<span class="tag">'+esc(t)+'</span>').join('')+'</div>';
+ h+=sec('证书与荣誉',v.extra);
+ if(!v.summary&&!v.experience&&!v.education)h+='<p class="body empty">在左侧填写内容，这里会实时生成简历预览……</p>';
+ $('sheet').innerHTML=h;
+ try{localStorage.setItem('resume-draft',JSON.stringify({v:v,color:color}))}catch(e){}}
+fields.forEach(f=>$(f).addEventListener('input',render));
+$('sampleBtn').onclick=()=>{const s={name:'张小明',role:'前端开发工程师',phone:'138 0000 0000',email:'xiaoming@example.com',city:'上海',site:'github.com/xiaoming',
+ summary:'3 年前端开发经验，熟悉 Vue / React 生态，主导过日活 10 万级产品的前端重构，注重性能与可维护性。',
+ experience:'2023.07–至今 | 某科技公司 | 前端开发工程师\n- 负责核心业务页面开发与性能优化，首屏加载时间降低 40%\n- 搭建组件库，覆盖 30+ 业务组件，团队复用率 85%\n\n2022.07–2023.06 | 某互联网公司 | 前端实习生\n- 参与活动页开发，独立交付 12 个营销页面',
+ projects:'个人博客系统 | 独立开发\n- Vue 3 + Node.js 实现，支持 Markdown 写作与全文搜索，GitHub 800+ Star',
+ education:'2018–2022 | 某大学 | 计算机科学与技术 本科',skills:'JavaScript, TypeScript, Vue 3, React, Node.js, 英语六级',extra:'校级优秀毕业生（2022）'};
+ fields.forEach(f=>$(f).value=s[f]||'');render()};
+$('clearBtn').onclick=()=>{if(!confirm('确定清空简历内容？'))return;fields.forEach(f=>$(f).value='');try{localStorage.removeItem('resume-draft')}catch(e){}render()};
+(function init(){try{const d=JSON.parse(localStorage.getItem('resume-draft')||'null');
+ if(d&&d.v){fields.forEach(f=>$(f).value=d.v[f]||'');if(d.color){color=d.color;
+  document.querySelectorAll('.sw').forEach((x,i)=>x.classList.toggle('on',palette[i]===color))}}}catch(e){}
+ render()})();
+</script></body></html>

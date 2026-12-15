@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>绩点 GPA 计算</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:#f3f6fb;color:#172033}
+header{background:linear-gradient(135deg,#059669,#2563eb);color:#fff;padding:22px 16px}
+header h1{margin:0;font-size:24px}header p{margin:6px 0 0;opacity:.92;font-size:14px}
+main{max-width:900px;margin:auto;padding:14px}
+.card{background:#fff;border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 4px 20px rgba(15,23,42,.07)}
+h2{margin:0 0 12px;font-size:18px}
+.seg{display:flex;background:#e8eefb;border-radius:12px;padding:4px;gap:4px}
+.seg button{flex:1;border:0;background:transparent;padding:11px;border-radius:9px;font-size:16px;cursor:pointer;color:#334155}
+.seg button.active{background:#2563eb;color:#fff;font-weight:700}
+.result{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px;text-align:center}
+.result div{background:#eff6ff;border-radius:14px;padding:14px 6px}
+.result b{display:block;font-size:28px;color:#1d4ed8}.result span{font-size:13px;color:#64748b}
+.row{display:grid;grid-template-columns:1.6fr .8fr .9fr .8fr 42px;gap:8px;align-items:end;margin-bottom:10px}
+label{font-size:12px;color:#64748b;display:block}
+input{width:100%;margin-top:4px;padding:11px 9px;border:1px solid #d7deea;border-radius:10px;font-size:16px}
+.point{padding:11px 4px;text-align:center;background:#f0fdf4;border-radius:10px;font-weight:700;color:#047857}
+button{border:0;border-radius:10px;padding:11px 15px;font-size:15px;cursor:pointer;background:#2563eb;color:#fff}
+button.secondary{background:#e8eefb;color:#1d4ed8}button.danger{background:#fee2e2;color:#b91c1c;padding:11px 0}
+.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}
+.note{font-size:13px;color:#64748b;line-height:1.7}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{border:1px solid #e5eaf2;padding:7px;text-align:center}th{background:#f8fafc}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(80px);background:#172033;color:#fff;padding:11px 16px;border-radius:999px;transition:.25s;z-index:9}
+.toast.show{transform:translateX(-50%)}
+@media(max-width:600px){
+  main{padding:10px}.card{padding:13px}
+  .row{grid-template-columns:1fr 1fr 42px;grid-template-areas:"name name del" "credit score point";border:1px solid #e5eaf2;border-radius:12px;padding:10px}
+  .f-name{grid-area:name}.f-credit{grid-area:credit}.f-score{grid-area:score}.f-point{grid-area:point}.f-del{grid-area:del}
+  .result b{font-size:22px}
+}
+</style>
+</head>
+<body>
+<header><h1>🎓 绩点 GPA 计算</h1><p>按学分加权计算，支持 4.0 / 5.0 两种绩点制。</p></header>
+<main>
+<section class="card">
+<h2>选择绩点制</h2>
+<div class="seg">
+<button id="btn40" class="active">4.0 制</button>
+<button id="btn50">5.0 制</button>
+</div>
+<div class="result">
+<div><b id="gpa">—</b><span>加权 GPA</span></div>
+<div><b id="credits">0</b><span>总学分</span></div>
+<div><b id="avg">—</b><span>加权平均分</span></div>
+</div>
+<p class="note" id="formula"></p>
+</section>
+
+<section class="card">
+<h2>课程成绩</h2>
+<div id="rows"></div>
+<div class="actions">
+<button id="addBtn">＋ 添加一门课</button>
+<button class="secondary" id="sampleBtn">填入示例</button>
+<button class="secondary" id="clearBtn" style="background:#fee2e2;color:#b91c1c">清空</button>
+</div>
+<p class="note">成绩填百分制（0–100）。不及格（&lt;60）绩点记 0，但学分仍计入分母；如学校规定不同，请以教务处规则为准。数据自动保存在本机浏览器。</p>
+</section>
+
+<section class="card">
+<h2>换算表（本页采用）</h2>
+<div style="overflow:auto"><table id="scaleTable"></table></div>
+<p class="note">各校换算规则不完全一致，本表为常见分段制，仅供估算。</p>
+</section>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+"use strict";
+const KEY="campus_gpa_v1";
+const SCALES={
+  "4.0":[[90,4.0],[85,3.7],[82,3.3],[78,3.0],[75,2.7],[72,2.3],[68,2.0],[64,1.7],[60,1.3],[0,0]],
+  "5.0":[[95,5.0],[90,4.5],[85,4.0],[80,3.5],[75,3.0],[70,2.5],[65,2.0],[60,1.0],[0,0]]
+};
+let system="4.0", rows=[];
+const $=id=>document.getElementById(id);
+function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2000);}
+function pointOf(score){
+  if(score===""||score===null||isNaN(score))return null;
+  for(const [min,p] of SCALES[system]) if(score>=min)return p;
+  return 0;
+}
+function save(){localStorage.setItem(KEY,JSON.stringify({system,rows}));}
+function load(){
+  try{const d=JSON.parse(localStorage.getItem(KEY)||"null");
+    if(d&&Array.isArray(d.rows)){rows=d.rows;system=d.system==="5.0"?"5.0":"4.0";}
+  }catch(e){}
+  if(!rows.length)rows=[{name:"",credit:"",score:""},{name:"",credit:"",score:""},{name:"",credit:"",score:""}];
+}
+function render(){
+  $("btn40").classList.toggle("active",system==="4.0");
+  $("btn50").classList.toggle("active",system==="5.0");
+  $("rows").innerHTML=rows.map((r,i)=>{
+    const p=pointOf(r.score===""?"":+r.score);
+    return "<div class='row'>"+
+    "<label class='f-name'>课程名<input data-i='"+i+"' data-k='name' value='"+esc(r.name)+"' placeholder='如：高等数学'></label>"+
+    "<label class='f-credit'>学分<input data-i='"+i+"' data-k='credit' type='number' min='0' step='0.5' inputmode='decimal' value='"+esc(r.credit)+"' placeholder='3'></label>"+
+    "<label class='f-score'>成绩(百分制)<input data-i='"+i+"' data-k='score' type='number' min='0' max='100' step='0.1' inputmode='decimal' value='"+esc(r.score)+"' placeholder='88'></label>"+
+    "<label class='f-point'>单科绩点<div class='point'>"+(p===null?"—":p.toFixed(1))+"</div></label>"+
+    "<button class='danger f-del' data-del='"+i+"' title='删除'>✕</button></div>";
+  }).join("");
+  document.querySelectorAll("#rows input").forEach(inp=>{
+    inp.addEventListener("input",()=>{
+      rows[+inp.dataset.i][inp.dataset.k]=inp.value;save();calc();
+      const i=+inp.dataset.i,p=pointOf(rows[i].score===""?"":+rows[i].score);
+      document.querySelectorAll(".point")[i].textContent=p===null?"—":p.toFixed(1);
+    });
+  });
+  document.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{
+    rows.splice(+b.dataset.del,1);
+    if(!rows.length)rows=[{name:"",credit:"",score:""}];
+    save();render();
+  });
+  const sc=SCALES[system];
+  $("scaleTable").innerHTML="<tr><th>分数段</th>"+sc.map((s,i)=>{
+    const hi=i===0?100:sc[i-1][0]-1;
+    return "<td>"+(s[0]===0?"&lt;60":s[0]+"–"+hi)+"</td>";
+  }).join("")+"</tr><tr><th>绩点</th>"+sc.map(s=>"<td><b>"+s[1].toFixed(1)+"</b></td>").join("")+"</tr>";
+  calc();
+}
+function calc(){
+  let tc=0,tp=0,ts=0,valid=0;
+  rows.forEach(r=>{
+    const c=parseFloat(r.credit),s=parseFloat(r.score);
+    if(c>0&&s>=0&&s<=100){tc+=c;tp+=c*pointOf(s);ts+=c*s;valid++;}
+  });
+  $("gpa").textContent=tc?(tp/tc).toFixed(3):"—";
+  $("credits").textContent=tc?String(Math.round(tc*10)/10):"0";
+  $("avg").textContent=tc?(ts/tc).toFixed(1):"—";
+  $("formula").textContent=tc
+    ?"计算：GPA = Σ(学分 × 单科绩点) ÷ 总学分 = "+tp.toFixed(2)+" ÷ "+(Math.round(tc*10)/10)+"（共 "+valid+" 门有效课程，"+system+" 制）"
+    :"填写学分和成绩后自动计算。";
+}
+function setSystem(s){system=s;save();render();}
+$("btn40").onclick=()=>setSystem("4.0");
+$("btn50").onclick=()=>setSystem("5.0");
+$("addBtn").onclick=()=>{rows.push({name:"",credit:"",score:""});save();render();
+  const inputs=document.querySelectorAll("#rows .f-name input");inputs[inputs.length-1].focus();};
+$("sampleBtn").onclick=()=>{
+  rows=[{name:"高等数学",credit:5,score:88},{name:"大学英语",credit:3,score:92},
+        {name:"程序设计",credit:3,score:95},{name:"大学物理",credit:4,score:76}];
+  save();render();toast("已填入示例");
+};
+$("clearBtn").onclick=()=>{if(confirm("确定清空全部课程吗？")){
+  rows=[{name:"",credit:"",score:""},{name:"",credit:"",score:""}];save();render();}};
+load();render();
+</script>
+</body>
+</html>

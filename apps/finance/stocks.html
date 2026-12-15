@@ -1,0 +1,139 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A股盯盘 · 持仓盈亏</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#f4f6f9;color:#1a2233}
+.wrap{max-width:980px;margin:auto;padding:16px}h1{font-size:22px;margin:4px 0}.sub{color:#68738a;font-size:13px;line-height:1.6}
+.card{background:#fff;border-radius:14px;padding:16px;margin:14px 0;box-shadow:0 1px 4px #0001}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.stat{background:#f7f9fc;border-radius:10px;padding:12px}
+.stat b{display:block;font-size:20px;margin-top:4px}.stat span{font-size:12px;color:#68738a}
+button{background:#1769e0;color:#fff;border:0;border-radius:9px;padding:10px 16px;font-size:15px;cursor:pointer}
+button.ghost{background:#e8eef7;color:#1769e0}label{font-size:13px;color:#68738a}
+input,select{font-size:16px;padding:8px;border:1px solid #ccd4e2;border-radius:8px;width:100%}
+.tbl{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:760px;font-size:14px}
+th,td{padding:9px 8px;border-bottom:1px solid #edf0f5;text-align:right;white-space:nowrap}th{color:#68738a;font-weight:600}
+td:first-child,th:first-child{text-align:left}.up{color:#d92d20}.down{color:#079455}.flat{color:#68738a}
+td input{width:82px;padding:5px;font-size:14px;text-align:right}.name{font-weight:700}.code{color:#98a2b8;font-size:12px}
+#status{padding:11px 13px;border-radius:10px;background:#fff7e6;color:#8a5a00;font-size:14px;line-height:1.6}
+#status.ok{background:#eaf7f0;color:#067647}#status.err{background:#feeceb;color:#b42318}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.note{font-size:12px;color:#98a2b8;line-height:1.7}
+</style></head><body><div class="wrap">
+<h1>📈 A股盯盘</h1><p class="sub">8 只持仓 · 行情源：腾讯财经 qt.gtimg.cn（script 标签跨域，GBK）；备选新浪 hq.sinajs.cn。涨红跌绿。不构成投资建议。</p>
+<div id="status">正在加载行情…</div>
+<div class="card"><div class="grid">
+<div class="stat"><span>总市值（元）</span><b id="tValue">—</b></div>
+<div class="stat"><span>总成本（元）</span><b id="tCost">—</b></div>
+<div class="stat"><span>总盈亏</span><b id="tPnl">—</b></div>
+<div class="stat"><span>今日盈亏（对昨收）</span><b id="tDay">—</b></div>
+</div><p class="sub" id="times">行情时间：— · 本地刷新：—</p>
+<div class="row"><button id="refresh">↻ 手动刷新</button>
+<label><input type="checkbox" id="auto" checked style="width:auto"> 每30秒自动刷新</label>
+<button class="ghost" id="reset">恢复默认持仓</button></div></div>
+
+<div class="card"><div class="tbl"><table><thead><tr>
+<th>股票</th><th>现价</th><th>涨跌幅</th><th>持股</th><th>成本价</th><th>市值</th><th>盈亏</th><th>盈亏率</th><th>手动现价*</th>
+</tr></thead><tbody id="tbody"></tbody></table></div>
+<p class="note">* 接口失败时可在「手动现价」填入你从行情软件看到的价格再点「用手动价计算」，页面不会编造行情。持股/成本可直接改，自动存本机浏览器。盈亏未扣佣金、印花税与股息。</p>
+<div class="row"><button class="ghost" id="manualBtn">用手动价计算</button></div></div>
+<p class="note">接口说明（2026-12-16 实测）：新浪 hq.sinajs.cn 带新浪域名 Referer 时可返回数据，但从其他网站/file 页面以 script 标签加载时 Referer 不是新浪域名，实测返回 Forbidden，故仅作备选尝试；腾讯 qt.gtimg.cn 返回 v_代码="市场~名称~代码~现价~昨收~今开~…~时间~涨跌~涨跌幅~最高~最低…" 的 JS 变量，script 标签跨域不受 CORS 限制（本机出口测试时该域名连接超时，未能在此环境拿到完整返回，页面已做超时与手动兜底）。</p>
+</div><script>
+"use strict";
+const DEFAULT=[
+{name:"海南海药",code:"000566",sym:"sz000566",shares:200,cost:8.000},
+{name:"三花智控",code:"002050",sym:"sz002050",shares:100,cost:55.710},
+{name:"通宇通讯",code:"002792",sym:"sz002792",shares:200,cost:22.695},
+{name:"上海建工",code:"600170",sym:"sh600170",shares:200,cost:3.840},
+{name:"首开股份",code:"600376",sym:"sh600376",shares:100,cost:6.894},
+{name:"山东黄金",code:"600547",sym:"sh600547",shares:100,cost:33.330},
+{name:"东百集团",code:"600693",sym:"sh600693",shares:200,cost:19.955},
+{name:"科森科技",code:"603626",sym:"sh603626",shares:400,cost:17.778}];
+let holdings=load(), quotes={}; // sym -> {price,prev,time,source}
+function load(){try{const s=JSON.parse(localStorage.getItem("stocks-holdings"));if(Array.isArray(s)&&s.length)return s;}catch(e){}return JSON.parse(JSON.stringify(DEFAULT));}
+function save(){localStorage.setItem("stocks-holdings",JSON.stringify(holdings));}
+const $=id=>document.getElementById(id);
+const fmt=(n,d=2)=>n==null||!isFinite(n)?"—":n.toLocaleString("zh-CN",{minimumFractionDigits:d,maximumFractionDigits:d});
+const cls=n=>n>0?"up":n<0?"down":"flat";
+const sign=n=>(n>0?"+":"")+fmt(n);
+function render(){
+ let tV=0,tC=0,tDay=0,hasDay=false,anyPrice=false;
+ $("tbody").innerHTML=holdings.map((h,i)=>{
+  const q=quotes[h.sym],price=q?q.price:null,prev=q?q.prev:null;
+  const cost=h.shares*h.cost; tC+=cost;
+  let pct=null,val=null,pnl=null,rate=null;
+  if(price!=null){anyPrice=true;val=price*h.shares;pnl=val-cost;rate=cost?pnl/cost*100:null;tV+=val;
+    if(prev){pct=(price-prev)/prev*100;tDay+=(price-prev)*h.shares;hasDay=true;}}
+  return `<tr><td><span class="name">${h.name}</span><br><span class="code">${h.code}</span></td>
+  <td class="${cls(pct||0)}"><b>${price==null?"—":fmt(price,3)}</b></td>
+  <td class="${cls(pct||0)}">${pct==null?"—":sign(pct)+"%"}</td>
+  <td><input data-i="${i}" data-k="shares" type="number" min="0" step="100" value="${h.shares}"></td>
+  <td><input data-i="${i}" data-k="cost" type="number" min="0" step="0.001" value="${h.cost}"></td>
+  <td>${fmt(val)}</td><td class="${cls(pnl||0)}">${pnl==null?"—":sign(pnl)}</td>
+  <td class="${cls(rate||0)}">${rate==null?"—":sign(rate)+"%"}</td>
+  <td><input data-manual="${h.sym}" type="number" min="0" step="0.001" placeholder="手动填"></td></tr>`;
+ }).join("");
+ document.querySelectorAll("td input[data-k]").forEach(inp=>inp.onchange=()=>{
+   const h=holdings[+inp.dataset.i];h[inp.dataset.k]=Math.max(0,parseFloat(inp.value)||0);save();render();});
+ $("tCost").textContent=fmt(tC);
+ if(anyPrice){const pnl=tV-tC;
+   $("tValue").textContent=fmt(tV);
+   $("tPnl").innerHTML=`<span class="${cls(pnl)}">${sign(pnl)} (${tC?sign(pnl/tC*100):"—"}%)</span>`;
+   $("tDay").innerHTML=hasDay?`<span class="${cls(tDay)}">${sign(tDay)}</span>`:"—（手动价无昨收）";
+ }else{$("tValue").textContent="—";$("tPnl").textContent="—";$("tDay").textContent="—";}
+}
+function setStatus(msg,kind){const s=$("status");s.textContent=msg;s.className=kind||"";}
+function loadScript(url,charset,timeout=9000){
+ return new Promise((res,rej)=>{
+  const sc=document.createElement("script");sc.src=url;if(charset)sc.charset=charset;
+  const t=setTimeout(()=>{sc.remove();rej(new Error("timeout"));},timeout);
+  sc.onload=()=>{clearTimeout(t);sc.remove();res();};
+  sc.onerror=()=>{clearTimeout(t);sc.remove();rej(new Error("load error"));};
+  document.head.appendChild(sc);});
+}
+async function fetchTencent(){
+ const list=holdings.map(h=>h.sym).join(",");
+ await loadScript("https://qt.gtimg.cn/q="+list+"&_="+Date.now(),"GBK");
+ let n=0,qt="";
+ holdings.forEach(h=>{const raw=window["v_"+h.sym];if(!raw)return;
+  const f=String(raw).split("~");const price=parseFloat(f[3]),prev=parseFloat(f[4]);
+  if(isFinite(price)&&price>0){quotes[h.sym]={price,prev:isFinite(prev)?prev:null,source:"腾讯"};n++;
+   if(f[30]&&f[30].length>=14)qt=f[30].slice(0,4)+"-"+f[30].slice(4,6)+"-"+f[30].slice(6,8)+" "+f[30].slice(8,10)+":"+f[30].slice(10,12)+":"+f[30].slice(12,14);}});
+ if(!n)throw new Error("腾讯返回无有效数据");
+ return qt;
+}
+async function fetchSina(){
+ const list=holdings.map(h=>h.sym).join(",");
+ await loadScript("https://hq.sinajs.cn/list="+list+"&_="+Date.now(),"GBK");
+ let n=0,qt="";
+ holdings.forEach(h=>{const raw=window["hq_str_"+h.sym];if(!raw)return;
+  const f=String(raw).split(",");const price=parseFloat(f[3]),prev=parseFloat(f[2]);
+  if(isFinite(price)&&price>0){quotes[h.sym]={price,prev:isFinite(prev)?prev:null,source:"新浪"};n++;qt=(f[30]||"")+" "+(f[31]||"");}});
+ if(!n)throw new Error("新浪返回无有效数据（多为Referer校验Forbidden）");
+ return qt;
+}
+let busy=false;
+async function refresh(){
+ if(busy)return;busy=true;setStatus("正在加载行情（腾讯优先）…");
+ const local=new Date().toLocaleString("zh-CN",{hour12:false});
+ try{const qt=await fetchTencent();render();
+  setStatus("✅ 行情已更新（腾讯财经）","ok");
+  $("times").textContent=`行情时间：${qt||"接口未提供"} · 本地刷新：${local}`;
+ }catch(e1){
+  try{const qt=await fetchSina();render();
+   setStatus("✅ 行情已更新（新浪财经，腾讯失败："+e1.message+"）","ok");
+   $("times").textContent=`行情时间：${qt||"接口未提供"} · 本地刷新：${local}`;
+  }catch(e2){render();
+   setStatus("⚠️ 行情接口加载失败（腾讯："+e1.message+"；新浪："+e2.message+"）。未编造价格（若此前有行情/手动价，表格保留的是旧数据，请留意时间）——可点「手动刷新」重试，或在表格右侧手动填现价计算。","err");
+   $("times").textContent=`行情时间：—（加载失败） · 本地刷新尝试：${local}`;
+  }
+ }
+ busy=false;
+}
+$("refresh").onclick=refresh;
+$("manualBtn").onclick=()=>{let n=0;
+ document.querySelectorAll("[data-manual]").forEach(inp=>{const p=parseFloat(inp.value);
+  if(isFinite(p)&&p>0){quotes[inp.dataset.manual]={price:p,prev:null,source:"手动"};n++;}});
+ if(n){render();setStatus("✍️ 已用手动填写的 "+n+" 个现价计算（非实时行情，请自行核对来源与时间）","ok");
+  $("times").textContent="行情时间：手动录入 · 本地计算："+new Date().toLocaleString("zh-CN",{hour12:false});}
+ else setStatus("请先在「手动现价」列至少填一个价格。","err");};
+$("reset").onclick=()=>{holdings=JSON.parse(JSON.stringify(DEFAULT));save();render();};
+setInterval(()=>{if($("auto").checked)refresh();},30000);
+render();refresh();
+</script></body></html>

@@ -1,0 +1,96 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>汇率换算</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#f4f6f9;color:#1a2233}
+.wrap{max-width:820px;margin:auto;padding:16px}h1{font-size:22px}.sub{color:#68738a;font-size:13px;line-height:1.6}
+.card{background:#fff;border-radius:14px;padding:16px;margin:14px 0;box-shadow:0 1px 4px #0001}
+.grid{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:end}
+label{font-size:13px;color:#68738a;display:block}input,select{width:100%;font-size:17px;padding:11px;border:1px solid #ccd4e2;border-radius:9px;margin-top:5px}
+button{background:#1769e0;color:#fff;border:0;border-radius:9px;padding:11px 16px;font-size:15px;cursor:pointer}
+button.ghost{background:#e8eef7;color:#1769e0}#swap{border-radius:50%;width:44px;height:44px;padding:0;font-size:19px}
+#result{font-size:26px;font-weight:800;margin:6px 0;word-break:break-all}
+#status{padding:11px 13px;border-radius:10px;background:#fff7e6;color:#8a5a00;font-size:14px;line-height:1.6}
+#status.ok{background:#eaf7f0;color:#067647}#status.err{background:#feeceb;color:#b42318}
+.tbl{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:420px;font-size:14px}
+th,td{padding:8px;border-bottom:1px solid #edf0f5;text-align:right}th{color:#68738a}td:first-child,th:first-child{text-align:left}
+.note{font-size:12px;color:#98a2b8;line-height:1.7}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.grid #swap{justify-self:center;transform:rotate(90deg)}}
+</style></head><body><div class="wrap">
+<h1>💱 汇率换算</h1><p class="sub">数据源：open.er-api.com 免费接口（免 key，每日更新，中间价）；备选 Frankfurter。银行/支付实际汇率含点差，会与此不同。</p>
+<div id="status">正在获取汇率…</div>
+<div class="card">
+<label>金额<input id="amount" type="number" value="1000" min="0" step="any"></label>
+<div class="grid" style="margin-top:12px">
+<label>从<select id="from"></select></label>
+<button id="swap" title="互换">⇄</button>
+<label>到<select id="to"></select></label>
+</div>
+<p id="result">—</p><p class="sub" id="rateLine">汇率：—</p>
+<div class="row"><button id="refresh">↻ 刷新汇率</button></div>
+</div>
+<div class="card"><h3 style="margin-top:0">常用货币对人民币（1 单位外币 = ? 元）</h3>
+<div class="tbl"><table><thead><tr><th>货币</th><th>兑人民币</th><th>100元人民币兑</th></tr></thead><tbody id="tbody"></tbody></table></div></div>
+<div class="card"><h3 style="margin-top:0">手动汇率（接口失败时）</h3>
+<p class="sub">填「1 单位『从』货币 = ? 单位『到』货币」，点应用后按手动汇率计算并明确标注，不冒充实时数据。</p>
+<div class="row"><input id="manualRate" type="number" step="any" min="0" placeholder="例如 0.149" style="flex:1;min-width:160px">
+<button class="ghost" id="applyManual">应用手动汇率</button></div></div>
+<p class="note">接口实测（2026-12-16）：open.er-api.com/v6/latest/CNY 返回 200 且 Access-Control-Allow-Origin: *，浏览器可直接跨域 fetch；Frankfurter api.frankfurter.dev 亦返回 200 作备选。</p>
+</div><script>
+"use strict";const $=id=>document.getElementById(id);
+const CUR=[["CNY","人民币 ¥"],["USD","美元 $"],["JPY","日元 ¥"],["EUR","欧元 €"],["GBP","英镑 £"],
+["HKD","港币"],["KRW","韩元 ₩"],["AUD","澳元"],["CAD","加元"],["CHF","瑞士法郎"],["SGD","新加坡元"],["THB","泰铢"],["TWD","新台币"]];
+let rates=null,manual=null,updated="";
+CUR.forEach(([c,n])=>{["from","to"].forEach(id=>{const o=document.createElement("option");o.value=c;o.textContent=c+" "+n;$(id).appendChild(o);});});
+$("from").value="CNY";$("to").value="JPY";
+const fmt=(n,d=4)=>isFinite(n)?n.toLocaleString("zh-CN",{maximumFractionDigits:d}):"—";
+function setStatus(m,k){const s=$("status");s.textContent=m;s.className=k||"";}
+function convert(){
+ const amt=parseFloat($("amount").value)||0,f=$("from").value,t=$("to").value;
+ let rate=null,src="";
+ if(manual!=null){rate=manual;src="手动汇率（未经联网核实）";}
+ else if(rates&&rates[f]&&rates[t]){rate=rates[t]/rates[f];src="中间价 · 更新于 "+updated;}
+ if(rate==null){$("result").textContent="—";$("rateLine").textContent="汇率：暂无数据";renderTable();return;}
+ $("result").textContent=fmt(amt,2)+" "+f+" = "+fmt(amt*rate,amt*rate>=1000?2:4)+" "+t;
+ $("rateLine").textContent=`1 ${f} = ${fmt(rate,6)} ${t} · 1 ${t} = ${fmt(1/rate,6)} ${f}（${src}）`;
+ renderTable();
+}
+function renderTable(){
+ $("tbody").innerHTML=CUR.filter(([c])=>c!=="CNY").map(([c,n])=>{
+  if(!rates||!rates[c])return `<tr><td>${c} ${n}</td><td>—</td><td>—</td></tr>`;
+  return `<tr><td>${c} ${n}</td><td>${fmt(1/rates[c],4)} 元</td><td>${fmt(100*rates[c],2)} ${c}</td></tr>`;}).join("");
+}
+async function fetchRates(){
+ setStatus("正在获取汇率…");
+ try{
+  const r=await fetch("https://open.er-api.com/v6/latest/CNY");
+  if(!r.ok)throw new Error("HTTP "+r.status);
+  const j=await r.json();if(j.result!=="success"||!j.rates)throw new Error("返回格式异常");
+  rates=j.rates;manual=null;
+  updated=new Date(j.time_last_update_utc).toLocaleString("zh-CN",{hour12:false});
+  localStorage.setItem("fx-cache",JSON.stringify({rates,updated}));
+  setStatus("✅ 汇率已更新（open.er-api.com，更新于 "+updated+"）","ok");
+ }catch(e1){
+  try{
+   const syms=CUR.map(c=>c[0]).filter(c=>c!=="CNY").join(",");
+   const r=await fetch("https://api.frankfurter.dev/v1/latest?base=CNY&symbols="+syms);
+   if(!r.ok)throw new Error("HTTP "+r.status);
+   const j=await r.json();rates=Object.assign({CNY:1},j.rates);manual=null;updated=j.date+"（Frankfurter）";
+   setStatus("✅ 汇率已更新（备选源 Frankfurter，"+j.date+"；主源失败："+e1.message+"）","ok");
+  }catch(e2){
+   try{const c=JSON.parse(localStorage.getItem("fx-cache"));
+     if(c&&c.rates){rates=c.rates;updated=c.updated+"（本机缓存，非最新）";
+       setStatus("⚠️ 联网获取失败（"+e1.message+" / "+e2.message+"），正在用本机缓存汇率，更新于 "+c.updated+"。也可填手动汇率。","err");}
+     else throw 0;
+   }catch(_){rates=null;
+     setStatus("⚠️ 汇率接口获取失败（"+e1.message+" / "+e2.message+"），且无缓存。请检查网络后刷新，或在下方填手动汇率。","err");}
+  }
+ }
+ convert();
+}
+$("refresh").onclick=fetchRates;
+$("swap").onclick=()=>{const a=$("from").value;$("from").value=$("to").value;$("to").value=a;manual=null;convert();};
+["amount","from","to"].forEach(id=>$(id).addEventListener("input",()=>{if(id!=="amount")manual=null;convert();}));
+$("applyManual").onclick=()=>{const v=parseFloat($("manualRate").value);
+ if(isFinite(v)&&v>0){manual=v;setStatus("✍️ 正在使用手动汇率（未经联网核实）：1 "+$("from").value+" = "+v+" "+$("to").value,"ok");convert();}
+ else setStatus("请填入大于 0 的手动汇率。","err");};
+fetchRates();
+</script></body></html>

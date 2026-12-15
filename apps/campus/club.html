@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>社团招新海报生成</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:#f3f6fb;color:#172033}
+header{background:linear-gradient(135deg,#db2777,#7c3aed);color:#fff;padding:22px 16px}
+header h1{margin:0;font-size:24px}header p{margin:6px 0 0;opacity:.92;font-size:14px}
+main{max-width:1050px;margin:auto;padding:14px;display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+.card{background:#fff;border-radius:16px;padding:16px;box-shadow:0 4px 20px rgba(15,23,42,.07)}
+h2{margin:0 0 12px;font-size:18px}
+label{font-size:13px;color:#526078;display:block;margin-bottom:10px}
+input,textarea{width:100%;margin-top:5px;padding:11px;border:1px solid #d7deea;border-radius:10px;font-size:16px;font-family:inherit;background:#fff}
+textarea{min-height:84px;resize:vertical;line-height:1.6}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pos{border:1px solid #e2e8f0;border-radius:12px;padding:11px;margin-bottom:10px}
+.pos .grid{grid-template-columns:1.4fr .7fr}
+button{border:0;border-radius:10px;padding:11px 15px;font-size:15px;cursor:pointer;background:#7c3aed;color:#fff}
+button.secondary{background:#ede9fe;color:#6d28d9}button.danger{background:#fee2e2;color:#b91c1c;padding:8px 11px;font-size:13px}
+.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}
+.swatches{display:flex;gap:8px;margin-top:6px}
+.swatch{width:38px;height:38px;border-radius:50%;cursor:pointer;border:3px solid transparent;padding:0}
+.swatch.active{border-color:#172033}
+/* 海报 */
+.poster{border-radius:20px;overflow:hidden;color:#fff;min-height:560px;display:flex;flex-direction:column;
+  background:linear-gradient(160deg,var(--c1),var(--c2));padding:34px 28px;position:relative}
+.poster::after{content:"";position:absolute;right:-70px;top:-70px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.16)}
+.poster .tag{align-self:flex-start;background:rgba(255,255,255,.24);padding:6px 14px;border-radius:999px;font-size:14px;letter-spacing:2px;position:relative;z-index:1}
+.poster h1{font-size:40px;margin:20px 0 6px;line-height:1.2;position:relative;z-index:1;word-break:break-word}
+.poster .slogan{font-size:18px;opacity:.94;margin:0 0 18px;position:relative;z-index:1}
+.poster .intro{line-height:1.85;font-size:15.5px;white-space:pre-wrap;position:relative;z-index:1}
+.poster h3{margin:24px 0 10px;font-size:19px;position:relative;z-index:1}
+.job{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);border-radius:13px;padding:12px 14px;margin-bottom:9px;position:relative;z-index:1}
+.job b{font-size:16.5px}.job .num{float:right;background:rgba(255,255,255,.28);border-radius:999px;padding:2px 10px;font-size:13px}
+.job p{margin:5px 0 0;font-size:14px;opacity:.94;line-height:1.6;white-space:pre-wrap}
+.poster .foot{margin-top:auto;padding-top:22px;border-top:1px dashed rgba(255,255,255,.45);line-height:1.9;font-size:15px;position:relative;z-index:1;word-break:break-all}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(80px);background:#172033;color:#fff;padding:11px 16px;border-radius:999px;transition:.25s;z-index:9}
+.toast.show{transform:translateX(-50%)}
+@media(max-width:820px){main{grid-template-columns:1fr;padding:10px}.poster{min-height:0;padding:28px 22px}.poster h1{font-size:33px}}
+@media print{
+  body{background:#fff}header,.no-print{display:none!important}
+  main{display:block;max-width:none;padding:0}
+  .card{box-shadow:none;padding:0}
+  .poster{border-radius:0;min-height:96vh;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header class="no-print"><h1>🎉 社团招新海报</h1><p>左侧填写，右侧实时预览，可打印张贴或保存分享。</p></header>
+<main>
+<section class="card no-print">
+<h2>编辑招新信息</h2>
+<label>社团名称 *<input id="clubName" placeholder="如：摄影社" maxlength="30"></label>
+<label>招新口号<input id="slogan" placeholder="如：用镜头记录青春，等你来拍！" maxlength="60"></label>
+<label>社团介绍<textarea id="intro" placeholder="介绍社团的活动、氛围、收获……"></textarea></label>
+<h2 style="margin-top:18px">招新岗位</h2>
+<div id="positions"></div>
+<button class="secondary" id="addPosBtn">＋ 添加岗位</button>
+<div class="grid" style="margin-top:16px">
+<label>联系方式 *<input id="contact" placeholder="微信 / QQ / 电话" maxlength="60"></label>
+<label>报名截止<input id="deadline" type="date"></label>
+<label>招新时间<input id="when" placeholder="如：9月10日 18:30" maxlength="40"></label>
+<label>招新地点<input id="where" placeholder="如：学生活动中心 201" maxlength="40"></label>
+</div>
+<label>海报主题色<div class="swatches" id="swatches"></div></label>
+<div class="actions">
+<button id="printBtn">🖨️ 打印海报</button>
+<button class="secondary" id="sampleBtn">填入示例</button>
+<button class="secondary" id="clearBtn" style="background:#fee2e2;color:#b91c1c">清空</button>
+</div>
+<p style="font-size:13px;color:#64748b;line-height:1.7">打印时只输出海报本身；在打印对话框选「另存为 PDF」即可得到电子版。内容自动保存在本机浏览器。</p>
+</section>
+
+<section class="card">
+<div class="poster" id="poster">
+  <span class="tag">招 新 中 · JOIN US</span>
+  <h1 id="pName">社团名称</h1>
+  <p class="slogan" id="pSlogan"></p>
+  <div class="intro" id="pIntro"></div>
+  <h3 id="pJobsTitle">📌 招新岗位</h3>
+  <div id="pJobs"></div>
+  <div class="foot" id="pFoot"></div>
+</div>
+</section>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+"use strict";
+const KEY="campus_club_v1";
+const THEMES=[
+  ["#db2777","#7c3aed"],["#2563eb","#06b6d4"],["#059669","#84cc16"],
+  ["#ea580c","#f59e0b"],["#0f172a","#475569"],["#be123c","#f97316"]
+];
+let data={clubName:"",slogan:"",intro:"",contact:"",deadline:"",when:"",where:"",theme:0,
+          positions:[{title:"",num:"",req:""}]};
+const $=id=>document.getElementById(id);
+const FIELDS=["clubName","slogan","intro","contact","deadline","when","where"];
+function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2000);}
+function save(){localStorage.setItem(KEY,JSON.stringify(data));}
+function load(){
+  try{const d=JSON.parse(localStorage.getItem(KEY)||"null");
+    if(d&&typeof d==="object")data={...data,...d};
+  }catch(e){}
+  if(!Array.isArray(data.positions)||!data.positions.length)data.positions=[{title:"",num:"",req:""}];
+}
+function renderEditor(){
+  FIELDS.forEach(f=>{$(f).value=data[f]||"";});
+  $("positions").innerHTML=data.positions.map((p,i)=>
+    "<div class='pos'><div class='grid'>"+
+    "<label>岗位名称<input data-i='"+i+"' data-k='title' value='"+esc(p.title)+"' placeholder='如：宣传部干事' maxlength='30'></label>"+
+    "<label>招募人数<input data-i='"+i+"' data-k='num' type='number' min='1' inputmode='numeric' value='"+esc(p.num)+"' placeholder='5'></label></div>"+
+    "<label style='margin:0'>岗位要求（选填）<input data-i='"+i+"' data-k='req' value='"+esc(p.req)+"' placeholder='如：会用 PS / 剪映优先，无经验可培训' maxlength='80'></label>"+
+    (data.positions.length>1?"<div style='text-align:right;margin-top:8px'><button class='danger' data-del='"+i+"'>删除此岗位</button></div>":"")+
+    "</div>").join("");
+  document.querySelectorAll("#positions input").forEach(inp=>{
+    inp.addEventListener("input",()=>{data.positions[+inp.dataset.i][inp.dataset.k]=inp.value;save();renderPoster();});
+  });
+  document.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{
+    data.positions.splice(+b.dataset.del,1);save();renderEditor();renderPoster();
+  });
+  $("swatches").innerHTML=THEMES.map((t,i)=>
+    "<button class='swatch"+(i===data.theme?" active":"")+"' data-theme='"+i+"' title='主题色"+(i+1)+
+    "' style='background:linear-gradient(135deg,"+t[0]+","+t[1]+")'></button>").join("");
+  document.querySelectorAll("[data-theme]").forEach(b=>b.onclick=()=>{
+    data.theme=+b.dataset.theme;save();renderEditor();renderPoster();
+  });
+}
+function renderPoster(){
+  const t=THEMES[data.theme]||THEMES[0];
+  $("poster").style.setProperty("--c1",t[0]);
+  $("poster").style.setProperty("--c2",t[1]);
+  $("pName").textContent=data.clubName||"社团名称";
+  $("pSlogan").textContent=data.slogan||"";
+  $("pSlogan").style.display=data.slogan?"":"none";
+  $("pIntro").textContent=data.intro||"在这里写下社团介绍，让新生一眼心动。";
+  const jobs=data.positions.filter(p=>p.title.trim());
+  $("pJobsTitle").style.display=jobs.length?"":"none";
+  $("pJobs").innerHTML=jobs.map(p=>
+    "<div class='job'><b>"+esc(p.title)+"</b>"+
+    (p.num?"<span class='num'>招 "+esc(p.num)+" 人</span>":"")+
+    (p.req?"<p>"+esc(p.req)+"</p>":"")+"</div>").join("");
+  const lines=[];
+  if(data.when)lines.push("🕐 招新时间："+esc(data.when));
+  if(data.where)lines.push("📍 招新地点："+esc(data.where));
+  if(data.deadline)lines.push("⏰ 报名截止："+esc(data.deadline));
+  if(data.contact)lines.push("📱 联系方式："+esc(data.contact));
+  $("pFoot").innerHTML=lines.length?lines.join("<br>"):"📱 联系方式：待填写";
+}
+FIELDS.forEach(f=>$(f).addEventListener("input",()=>{data[f]=$(f).value;save();renderPoster();}));
+$("addPosBtn").onclick=()=>{data.positions.push({title:"",num:"",req:""});save();renderEditor();renderPoster();
+  const inputs=document.querySelectorAll("#positions input");inputs[inputs.length-3].focus();};
+$("printBtn").onclick=()=>{
+  if(!data.clubName.trim())return toast("请先填写社团名称");
+  if(!data.contact.trim())return toast("请先填写联系方式");
+  window.print();
+};
+$("sampleBtn").onclick=()=>{
+  data={clubName:"光影摄影社",slogan:"用镜头记录青春，等你来拍！",
+    intro:"我们是热爱摄影的一群人：每周外拍采风、每月主题影展、期末作品集出版。\n无论你是手机党还是相机党，零基础也有学长学姐手把手带。",
+    contact:"微信 photo-club-2026（备注：招新）",deadline:"",when:"9月10日–12日 18:30",where:"学生活动中心 201",
+    theme:1,
+    positions:[{title:"摄影部干事",num:8,req:"热爱拍照即可，器材可借用"},
+               {title:"宣传部干事",num:5,req:"会修图 / 剪视频优先，无经验可培训"},
+               {title:"外联部干事",num:4,req:"性格开朗，负责拉赞助与校际交流"}]};
+  save();renderEditor();renderPoster();toast("已填入示例");
+};
+$("clearBtn").onclick=()=>{if(confirm("确定清空全部内容吗？")){
+  data={clubName:"",slogan:"",intro:"",contact:"",deadline:"",when:"",where:"",theme:0,positions:[{title:"",num:"",req:""}]};
+  save();renderEditor();renderPoster();}};
+load();renderEditor();renderPoster();
+</script>
+</body>
+</html>

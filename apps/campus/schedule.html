@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>周课表生成</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:#f3f6fb;color:#172033}
+header{background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;padding:22px 16px}
+header h1{margin:0;font-size:24px}header p{margin:6px 0 0;opacity:.9;font-size:14px}
+main{max-width:1100px;margin:auto;padding:14px}
+.card{background:#fff;border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 4px 20px rgba(15,23,42,.07)}
+h2{margin:0 0 12px;font-size:18px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+label{font-size:13px;color:#526078;display:block}input,select{width:100%;margin-top:5px;padding:11px;border:1px solid #d7deea;border-radius:10px;font-size:16px;background:#fff}
+.full{grid-column:1/-1}
+button{border:0;border-radius:10px;padding:11px 15px;font-size:15px;cursor:pointer;background:#2563eb;color:#fff}
+button.secondary{background:#e8eefb;color:#1d4ed8}button.danger{background:#fee2e2;color:#b91c1c}button.ghost{background:#eef2f7;color:#334155}
+.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}
+.table-wrap{overflow:auto;-webkit-overflow-scrolling:touch;border:1px solid #e2e8f0;border-radius:12px}
+table{border-collapse:collapse;min-width:760px;width:100%;background:#fff}
+th,td{border:1px solid #e5eaf2;padding:6px;vertical-align:top;text-align:center}
+th{background:#eff6ff;font-size:14px}td{height:58px;width:13.2%}
+td.period{width:54px;background:#f8fafc;color:#64748b;font-weight:700;vertical-align:middle}
+.course{border-radius:9px;padding:7px 5px;font-size:13px;line-height:1.35;color:#172033;word-break:break-word}
+.course b{display:block;font-size:14px}.course small{color:#475569}
+.list{display:grid;gap:9px}.item{display:flex;justify-content:space-between;gap:10px;align-items:center;border:1px solid #e2e8f0;border-radius:12px;padding:11px}
+.item small{color:#64748b;display:block;margin-top:3px}.empty{color:#94a3b8;text-align:center;padding:18px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(80px);background:#172033;color:#fff;padding:11px 16px;border-radius:999px;transition:.25s;z-index:9;max-width:90vw;text-align:center}
+.toast.show{transform:translateX(-50%)}
+@media(max-width:560px){.grid{grid-template-columns:1fr 1fr}.full{grid-column:1/-1}main{padding:10px}.card{padding:13px}}
+@media print{body{background:#fff}header,.no-print{display:none!important}main{max-width:none;padding:0}.card{box-shadow:none;padding:0}.table-wrap{overflow:visible}table{min-width:0}td{height:52px}}
+</style>
+</head>
+<body>
+<header><h1>📅 周课表生成</h1><p>添加课程，自动生成周一至周日课表，可打印或导出图片。</p></header>
+<main>
+<section class="card no-print">
+<h2 id="formTitle">添加课程</h2>
+<div class="grid">
+<label class="full">课程名 *<input id="name" placeholder="如：高等数学" maxlength="40"></label>
+<label>星期<select id="weekday"><option value="1">周一</option><option value="2">周二</option><option value="3">周三</option><option value="4">周四</option><option value="5">周五</option><option value="6">周六</option><option value="7">周日</option></select></label>
+<label>地点<input id="place" placeholder="如：教学楼 A301" maxlength="40"></label>
+<label>开始节次<select id="start"></select></label>
+<label>结束节次<select id="end"></select></label>
+<label>教师（选填）<input id="teacher" placeholder="如：王老师" maxlength="30"></label>
+<label>颜色<input id="color" type="color" value="#bfdbfe" style="padding:4px;height:45px"></label>
+</div>
+<div class="actions">
+<button id="saveBtn">＋ 添加到课表</button>
+<button class="secondary" id="sampleBtn">填入示例</button>
+<button class="ghost" id="cancelEditBtn" hidden>取消编辑</button>
+</div>
+</section>
+
+<section class="card" id="printArea">
+<h2 id="tableTitle">我的周课表</h2>
+<div class="table-wrap"><table id="scheduleTable"></table></div>
+<div class="actions no-print">
+<button id="exportBtn">🖼️ 导出图片 PNG</button>
+<button class="secondary" onclick="window.print()">🖨️ 打印课表</button>
+<button class="danger" id="clearBtn">清空全部</button>
+</div>
+</section>
+
+<section class="card no-print">
+<h2>已添加课程（<span id="count">0</span>）</h2>
+<div class="list" id="courseList"></div>
+</section>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+"use strict";
+const KEY="campus_schedule_v1", DAYS=["","周一","周二","周三","周四","周五","周六","周日"], MAX=12;
+let courses=[], editingId=null;
+const $=id=>document.getElementById(id);
+for(let i=1;i<=MAX;i++){ $("start").add(new Option("第 "+i+" 节",i)); $("end").add(new Option("第 "+i+" 节",i)); }
+$("start").value=1; $("end").value=2;
+function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2200);}
+function save(){localStorage.setItem(KEY,JSON.stringify(courses));}
+function load(){try{courses=JSON.parse(localStorage.getItem(KEY)||"[]");if(!Array.isArray(courses))courses=[];}catch(e){courses=[];}}
+function render(){
+  $("count").textContent=courses.length;
+  let html="<thead><tr><th>节次</th>"+DAYS.slice(1).map(d=>"<th>"+d+"</th>").join("")+"</tr></thead><tbody>";
+  const occupied={};
+  courses.forEach(c=>{for(let p=c.start+1;p<=c.end;p++)occupied[p+"-"+c.weekday]=true;});
+  for(let p=1;p<=MAX;p++){
+    html+="<tr><td class='period'>"+p+"</td>";
+    for(let d=1;d<=7;d++){
+      if(occupied[p+"-"+d])continue;
+      const cs=courses.filter(c=>c.weekday===d&&c.start===p);
+      const span=cs.length?Math.max(...cs.map(c=>c.end-c.start+1)):1;
+      html+="<td"+(span>1?" rowspan='"+span+"'":"")+">"+cs.map(c=>
+        "<div class='course' style='background:"+esc(c.color||"#bfdbfe")+"'><b>"+esc(c.name)+"</b>"+
+        (c.place?"<small>📍 "+esc(c.place)+"</small><br>":"")+
+        (c.teacher?"<small>"+esc(c.teacher)+"</small>":"")+"</div>").join("")+"</td>";
+    }
+    html+="</tr>";
+  }
+  $("scheduleTable").innerHTML=html+"</tbody>";
+  const sorted=[...courses].sort((a,b)=>a.weekday-b.weekday||a.start-b.start);
+  $("courseList").innerHTML=sorted.length?sorted.map(c=>
+    "<div class='item'><div><b>"+esc(c.name)+"</b><small>"+DAYS[c.weekday]+" 第"+c.start+"–"+c.end+"节"+
+    (c.place?" · "+esc(c.place):"")+(c.teacher?" · "+esc(c.teacher):"")+"</small></div>"+
+    "<div style='display:flex;gap:6px'><button class='secondary' data-edit='"+c.id+"'>编辑</button>"+
+    "<button class='danger' data-del='"+c.id+"'>删除</button></div></div>").join("")
+    :"<div class='empty'>还没有课程，先在上方添加吧。</div>";
+  document.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{courses=courses.filter(c=>String(c.id)!==b.dataset.del);save();render();toast("已删除");});
+  document.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>startEdit(b.dataset.edit));
+}
+function startEdit(id){
+  const c=courses.find(x=>String(x.id)===String(id)); if(!c)return;
+  editingId=c.id; $("name").value=c.name; $("weekday").value=c.weekday; $("place").value=c.place||"";
+  $("start").value=c.start; $("end").value=c.end; $("teacher").value=c.teacher||""; $("color").value=c.color||"#bfdbfe";
+  $("formTitle").textContent="编辑课程"; $("saveBtn").textContent="保存修改"; $("cancelEditBtn").hidden=false;
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function resetForm(){editingId=null;$("name").value="";$("place").value="";$("teacher").value="";
+  $("formTitle").textContent="添加课程";$("saveBtn").textContent="＋ 添加到课表";$("cancelEditBtn").hidden=true;}
+$("cancelEditBtn").onclick=resetForm;
+$("saveBtn").onclick=()=>{
+  const name=$("name").value.trim(), start=+$("start").value, end=+$("end").value;
+  if(!name)return toast("请填写课程名");
+  if(end<start)return toast("结束节次不能小于开始节次");
+  const data={name,weekday:+$("weekday").value,start,end,place:$("place").value.trim(),teacher:$("teacher").value.trim(),color:$("color").value};
+  const conflict=courses.some(c=>String(c.id)!==String(editingId)&&c.weekday===data.weekday&&start<=c.end&&end>=c.start);
+  if(conflict&&!confirm("该时段已有课程，仍要添加吗？"))return;
+  if(editingId){Object.assign(courses.find(c=>String(c.id)===String(editingId)),data);toast("已保存修改");}
+  else{courses.push({id:Date.now(),...data});toast("已添加："+name);}
+  save();render();resetForm();
+};
+$("sampleBtn").onclick=()=>{
+  courses=[
+    {id:1,name:"高等数学",weekday:1,start:1,end:2,place:"教学楼 A301",teacher:"王老师",color:"#bfdbfe"},
+    {id:2,name:"大学英语",weekday:2,start:3,end:4,place:"外语楼 205",teacher:"李老师",color:"#bbf7d0"},
+    {id:3,name:"程序设计",weekday:3,start:5,end:6,place:"实验楼 402",teacher:"张老师",color:"#fde68a"},
+    {id:4,name:"体育",weekday:5,start:7,end:8,place:"体育馆",teacher:"",color:"#fecdd3"}
+  ];save();render();toast("已填入示例课表");
+};
+$("clearBtn").onclick=()=>{if(courses.length&&confirm("确定清空全部课程吗？")){courses=[];save();render();}};
+$("exportBtn").onclick=()=>{
+  const W=1400,H=120+MAX*72+40,canvas=document.createElement("canvas");
+  canvas.width=W;canvas.height=H;const x=canvas.getContext("2d");
+  x.fillStyle="#ffffff";x.fillRect(0,0,W,H);
+  x.fillStyle="#172033";x.font="bold 38px sans-serif";x.textAlign="center";x.fillText("我的周课表",W/2,55);
+  const left=70,top=90,colW=(W-left-20)/7,rowH=72;
+  x.font="bold 22px sans-serif";
+  DAYS.slice(1).forEach((d,i)=>{x.fillStyle="#eff6ff";x.fillRect(left+i*colW,top,colW,44);
+    x.fillStyle="#172033";x.fillText(d,left+i*colW+colW/2,top+30);});
+  x.strokeStyle="#dbe3ef";
+  for(let p=1;p<=MAX;p++){
+    const y=top+44+(p-1)*rowH;
+    x.fillStyle="#f8fafc";x.fillRect(20,y,left-20,rowH);
+    x.fillStyle="#64748b";x.font="bold 20px sans-serif";x.fillText(String(p),45,y+rowH/2+7);
+    for(let d=0;d<7;d++)x.strokeRect(left+d*colW,y,colW,rowH);
+  }
+  courses.forEach(c=>{
+    const cx=left+(c.weekday-1)*colW+5,cy=top+44+(c.start-1)*rowH+5;
+    const cw=colW-10,ch=(c.end-c.start+1)*rowH-10;
+    x.fillStyle=c.color||"#bfdbfe";x.beginPath();x.roundRect(cx,cy,cw,ch,10);x.fill();
+    x.fillStyle="#172033";x.font="bold 21px sans-serif";
+    wrapText(x,c.name,cx+cw/2,cy+30,cw-12,25,2);
+    x.font="17px sans-serif";x.fillStyle="#475569";
+    if(c.place)wrapText(x,c.place,cx+cw/2,cy+ch-18,cw-12,21,1);
+  });
+  const a=document.createElement("a");a.download="周课表.png";a.href=canvas.toDataURL("image/png");a.click();
+  toast("图片已导出");
+};
+function wrapText(x,text,cx,y,maxW,lineH,maxLines){
+  const chars=[...text];let line="",lines=[];
+  chars.forEach(ch=>{if(x.measureText(line+ch).width>maxW&&line){lines.push(line);line=ch;}else line+=ch;});
+  if(line)lines.push(line);
+  lines.slice(0,maxLines).forEach((l,i)=>x.fillText(l,cx,y+i*lineH));
+}
+load();render();
+</script>
+</body>
+</html>

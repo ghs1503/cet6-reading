@@ -1,0 +1,81 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>基金定投计算器</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#f4f6f9;color:#1a2233}
+.wrap{max-width:920px;margin:auto;padding:16px}h1{font-size:22px}.sub{color:#68738a;font-size:13px;line-height:1.6}
+.card{background:#fff;border-radius:14px;padding:16px;margin:14px 0;box-shadow:0 1px 4px #0001}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+label{font-size:13px;color:#68738a;display:block}input,select{width:100%;font-size:16px;padding:10px;border:1px solid #ccd4e2;border-radius:9px;margin-top:5px}
+.stat{background:#f7f9fc;border-radius:10px;padding:12px}.stat b{display:block;font-size:20px;margin-top:4px}.stat span{font-size:12px;color:#68738a}
+canvas{width:100%;height:280px;display:block}.tbl{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:520px;font-size:14px}
+th,td{padding:8px;border-bottom:1px solid #edf0f5;text-align:right}th{color:#68738a}.note{font-size:12px;color:#98a2b8;line-height:1.7}
+</style></head><body><div class="wrap">
+<h1>🌱 基金定投计算器</h1><p class="sub">按月复利测算：每月投入固定金额，年化收益率折算为月收益率。仅为数学测算，不代表基金实际收益。</p>
+<div class="card"><div class="grid">
+<label>每月定投（元）<input id="monthly" type="number" value="1000" min="0" step="100"></label>
+<label>初始本金（元）<input id="initial" type="number" value="0" min="0" step="1000"></label>
+<label>预期年化收益率（%）<input id="annual" type="number" value="6" step="0.5"></label>
+<label>定投年限（年）<input id="years" type="number" value="10" min="1" max="50" step="1"></label>
+<label>投入时点<select id="when"><option value="begin">每月月初投入</option><option value="end">每月月末投入</option></select></label>
+<label>目标金额（元，可选）<input id="goal" type="number" value="200000" min="0" step="10000"></label>
+</div></div>
+<div class="card"><div class="grid">
+<div class="stat"><span>期末总资产</span><b id="rTotal">—</b></div>
+<div class="stat"><span>累计投入本金</span><b id="rPrincipal">—</b></div>
+<div class="stat"><span>收益（测算）</span><b id="rGain">—</b></div>
+<div class="stat"><span>达到目标所需月投</span><b id="rNeed">—</b></div>
+</div></div>
+<div class="card"><canvas id="chart" width="860" height="280"></canvas>
+<p class="note">蓝线＝总资产，灰线＝累计本金，两线之间即测算收益。月收益率＝(1+年化)<sup>1/12</sup>−1（有效年化折算）。未计申购/赎回费、税费与波动，实际定投收益随市场涨跌，长期也可能亏损。</p></div>
+<div class="card"><div class="tbl"><table><thead><tr><th>年份</th><th>累计本金</th><th>总资产</th><th>累计收益</th></tr></thead><tbody id="tbody"></tbody></table></div></div>
+</div><script>
+"use strict";const $=id=>document.getElementById(id);
+const fmt=n=>isFinite(n)?n.toLocaleString("zh-CN",{maximumFractionDigits:0}):"—";
+function calc(){
+ const m=Math.max(0,+$("monthly").value||0),init=Math.max(0,+$("initial").value||0);
+ const annual=(+$("annual").value||0)/100,years=Math.min(50,Math.max(1,Math.round(+$("years").value||1)));
+ const begin=$("when").value==="begin",goal=Math.max(0,+$("goal").value||0);
+ const r=Math.pow(1+annual,1/12)-1,months=years*12;
+ let bal=init,principal=init;const pts=[{y:0,bal,principal}],rows=[];
+ for(let i=1;i<=months;i++){
+   if(begin){bal=(bal+m)*(1+r);}else{bal=bal*(1+r)+m;}
+   principal+=m;
+   if(i%12===0){pts.push({y:i/12,bal,principal});rows.push({y:i/12,bal,principal});}
+ }
+ $("rTotal").textContent="¥"+fmt(bal);$("rPrincipal").textContent="¥"+fmt(principal);
+ $("rGain").textContent="¥"+fmt(bal-principal);
+ // 反推月投：期末 = init*(1+r)^n + m * 年金系数
+ const fvInit=init*Math.pow(1+r,months);
+ let factor; if(Math.abs(r)<1e-12)factor=months;
+ else factor=(Math.pow(1+r,months)-1)/r*(begin?(1+r):1);
+ $("rNeed").textContent=goal>0?(goal<=fvInit?"¥0（初始本金已够）":"¥"+fmt((goal-fvInit)/factor)+"/月"):"—";
+ $("tbody").innerHTML=rows.map(x=>`<tr><td>第${x.y}年</td><td>¥${fmt(x.principal)}</td><td>¥${fmt(x.bal)}</td><td>¥${fmt(x.bal-x.principal)}</td></tr>`).join("");
+ draw(pts);
+}
+function draw(pts){
+ const c=$("chart"),dpr=window.devicePixelRatio||1;
+ const W=c.clientWidth||860,H=280;c.width=W*dpr;c.height=H*dpr;
+ const x=c.getContext("2d");x.scale(dpr,dpr);x.clearRect(0,0,W,H);
+ const pad={l:64,r:14,t:16,b:30},iw=W-pad.l-pad.r,ih=H-pad.t-pad.b;
+ const maxY=Math.max(...pts.map(p=>p.bal))*1.08||1,maxX=pts[pts.length-1].y||1;
+ x.strokeStyle="#e3e8f2";x.fillStyle="#98a2b8";x.font="11px sans-serif";x.lineWidth=1;
+ for(let i=0;i<=4;i++){const v=maxY*i/4,yy=pad.t+ih-ih*i/4;
+   x.beginPath();x.moveTo(pad.l,yy);x.lineTo(W-pad.r,yy);x.stroke();
+   x.textAlign="right";x.fillText(v>=10000?(v/10000).toFixed(v>=100000?0:1)+"万":fmt(v),pad.l-6,yy+4);}
+ x.textAlign="center";
+ for(let i=0;i<=Math.min(5,maxX);i++){const yr=maxX*i/Math.min(5,maxX);
+   x.fillText(Math.round(yr)+"年",pad.l+iw*yr/maxX,H-8);}
+ const line=(key,color,fill)=>{x.beginPath();
+   pts.forEach((p,i)=>{const px=pad.l+iw*p.y/maxX,py=pad.t+ih-ih*p[key]/maxY;
+     i?x.lineTo(px,py):x.moveTo(px,py);});
+   if(fill){x.save();x.lineTo(pad.l+iw,pad.t+ih);x.lineTo(pad.l,pad.t+ih);x.closePath();
+     x.fillStyle=fill;x.fill();x.restore();x.beginPath();
+     pts.forEach((p,i)=>{const px=pad.l+iw*p.y/maxX,py=pad.t+ih-ih*p[key]/maxY;
+       i?x.lineTo(px,py):x.moveTo(px,py);});}
+   x.strokeStyle=color;x.lineWidth=2.5;x.stroke();};
+ line("principal","#98a2b8");line("bal","#1769e0","rgba(23,105,224,.10)");
+ x.textAlign="left";x.fillStyle="#1769e0";x.fillText("— 总资产",pad.l+8,pad.t+6);
+ x.fillStyle="#68738a";x.fillText("— 累计本金",pad.l+84,pad.t+6);
+}
+["monthly","initial","annual","years","when","goal"].forEach(id=>$(id).addEventListener("input",calc));
+window.addEventListener("resize",calc);calc();
+</script></body></html>

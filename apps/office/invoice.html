@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>发票抬头管理</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#eef2f7;color:#1e293b}
+header{background:linear-gradient(135deg,#b45309,#f59e0b);color:#fff;padding:22px 18px}header h1{margin:0;font-size:24px}header p{margin:6px 0 0;opacity:.94;font-size:14px}
+.wrap{max-width:900px;margin:16px auto;padding:0 14px 40px}
+.card{background:#fff;border-radius:16px;padding:18px;box-shadow:0 4px 20px rgba(15,23,42,.08);margin-bottom:16px}
+label{display:block;font-size:13px;font-weight:700;margin:11px 0 6px;color:#475569}
+input,select{width:100%;padding:11px 12px;border:1px solid #cbd5e1;border-radius:10px;font-size:15px;font-family:inherit;background:#fff}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btns{display:flex;flex-wrap:wrap;gap:9px;margin-top:15px}button{border:0;border-radius:10px;padding:10px 15px;font-weight:700;cursor:pointer;background:#d97706;color:#fff;font-size:14px}
+button.sec{background:#e2e8f0;color:#334155}button.danger{background:#fee2e2;color:#dc2626}button.small{padding:7px 11px;font-size:13px}
+.item{border:1px solid #e2e8f0;border-radius:14px;padding:15px;margin-top:12px;background:#fff}
+.item h3{margin:0 0 4px;font-size:16px;word-break:break-all}.tag{display:inline-block;background:#fef3c7;color:#92400e;font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;margin-left:7px;vertical-align:2px}
+.kv{font-size:14px;color:#475569;line-height:1.9;word-break:break-all}.kv b{color:#1e293b;font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:.4px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+#toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(80px);background:#0f172a;color:#fff;padding:11px 20px;border-radius:999px;font-size:14px;transition:.25s;opacity:0;z-index:9;max-width:92vw;text-align:center}
+#toast.show{transform:translateX(-50%);opacity:1}
+.empty{text-align:center;color:#94a3b8;padding:28px 10px;line-height:1.8}.hint{font-size:12px;color:#94a3b8;line-height:1.6}
+@media(max-width:640px){.row{grid-template-columns:1fr}}
+</style></head><body>
+<header><h1>发票抬头管理</h1><p>常用开票信息存本机 · 一键复制税号 / 全部信息，报销开票不用翻聊天记录</p></header>
+<div class="wrap">
+<section class="card"><h2 style="margin:0" id="formTitle">添加抬头</h2>
+<label>发票抬头（公司全称 / 个人姓名）*</label><input id="name" placeholder="例：某某科技有限公司">
+<div class="row"><div><label>纳税人识别号 / 税号</label><input id="tax" placeholder="18 位统一社会信用代码" autocapitalize="characters"></div>
+<div><label>类型</label><select id="type"><option>企业专票</option><option>企业普票</option><option>个人</option><option>事业单位</option></select></div></div>
+<div class="row"><div><label>地址</label><input id="addr" placeholder="注册地址（专票必填）"></div><div><label>电话</label><input id="phone" type="tel" placeholder="注册电话"></div></div>
+<div class="row"><div><label>开户银行</label><input id="bank" placeholder="例：中国工商银行某某支行"></div><div><label>银行账号</label><input id="account" inputmode="numeric" placeholder="对公账号"></div></div>
+<div class="btns"><button id="saveBtn">保存抬头</button><button class="sec" id="cancelBtn" style="display:none">取消编辑</button></div>
+<p class="hint">数据只保存在本机浏览器 localStorage，不上传服务器。换设备 / 清缓存会丢失，可用下方「导出备份」保存 JSON。</p></section>
+
+<section class="card"><div class="row" style="align-items:end"><div><label style="margin-top:0">搜索抬头 / 税号</label><input id="q" placeholder="输入关键词筛选"></div>
+<div class="btns" style="margin:0"><button class="sec" id="exportBtn">导出备份</button><button class="sec" id="importBtn">导入备份</button><input type="file" id="file" accept=".json,application/json" hidden></div></div>
+<div id="list"></div></section>
+</div><div id="toast"></div>
+<script>
+const $=id=>document.getElementById(id);const KEY='invoice-headers-v1';let editId=null;
+const fields=['name','tax','type','addr','phone','bank','account'];
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return[]}}
+function store(a){try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){toast('保存失败：浏览器存储不可用')}}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+let toastTimer;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2200)}
+async function copyText(text,msg){try{await navigator.clipboard.writeText(text);toast(msg||'已复制')}
+ catch(e){const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();
+  try{document.execCommand('copy');toast(msg||'已复制')}catch(e2){toast('复制失败，请长按手动复制')}ta.remove()}}
+function fullText(x){const L=['发票抬头：'+x.name];if(x.tax)L.push('税号：'+x.tax);if(x.addr)L.push('地址：'+x.addr);
+ if(x.phone)L.push('电话：'+x.phone);if(x.bank)L.push('开户行：'+x.bank);if(x.account)L.push('账号：'+x.account);return L.join('\n')}
+function render(){const q=$('q').value.trim().toLowerCase();const all=load();
+ const list=all.filter(x=>!q||(x.name+' '+x.tax).toLowerCase().includes(q));
+ if(!all.length){$('list').innerHTML='<div class="empty">还没有保存的抬头<br>在上方填写后点「保存抬头」</div>';return}
+ if(!list.length){$('list').innerHTML='<div class="empty">没有匹配的抬头</div>';return}
+ $('list').innerHTML=list.map(x=>'<div class="item"><h3>'+esc(x.name)+'<span class="tag">'+esc(x.type||'企业普票')+'</span></h3><div class="kv">'
+  +(x.tax?'税号：<b>'+esc(x.tax)+'</b><br>':'')+(x.addr?'地址：'+esc(x.addr)+'<br>':'')+(x.phone?'电话：'+esc(x.phone)+'<br>':'')
+  +(x.bank?'开户行：'+esc(x.bank)+'<br>':'')+(x.account?'账号：<b>'+esc(x.account)+'</b>':'')+'</div>'
+  +'<div class="acts">'
+  +(x.tax?'<button class="small" data-act="tax" data-id="'+x.id+'">复制税号</button>':'')
+  +'<button class="small" data-act="name" data-id="'+x.id+'">复制抬头</button>'
+  +'<button class="small" data-act="all" data-id="'+x.id+'">复制全部</button>'
+  +'<button class="small sec" data-act="edit" data-id="'+x.id+'">编辑</button>'
+  +'<button class="small danger" data-act="del" data-id="'+x.id+'">删除</button></div></div>').join('')}
+$('list').addEventListener('click',e=>{const b=e.target.closest('button[data-act]');if(!b)return;
+ const all=load();const x=all.find(i=>String(i.id)===b.dataset.id);if(!x)return;
+ if(b.dataset.act==='tax')copyText(x.tax,'税号已复制');
+ else if(b.dataset.act==='name')copyText(x.name,'抬头已复制');
+ else if(b.dataset.act==='all')copyText(fullText(x),'全部开票信息已复制');
+ else if(b.dataset.act==='edit'){editId=x.id;fields.forEach(f=>$(f).value=x[f]||'');$('formTitle').textContent='编辑抬头';
+  $('saveBtn').textContent='保存修改';$('cancelBtn').style.display='';window.scrollTo({top:0,behavior:'smooth'})}
+ else if(b.dataset.act==='del'){if(confirm('删除「'+x.name+'」？')){store(all.filter(i=>i.id!==x.id));toast('已删除');render()}}});
+function resetForm(){fields.forEach(f=>$(f).value=f==='type'?'企业专票':'');editId=null;
+ $('formTitle').textContent='添加抬头';$('saveBtn').textContent='保存抬头';$('cancelBtn').style.display='none'}
+$('saveBtn').onclick=()=>{const x={};fields.forEach(f=>x[f]=$(f).value.trim());x.tax=x.tax.replace(/\s+/g,'').toUpperCase();x.account=x.account.replace(/\s+/g,'');
+ if(!x.name){toast('请填写发票抬头');$('name').focus();return}
+ if(x.type.indexOf('企业')===0&&x.tax&&x.tax.length!==18&&!confirm('税号不是常见的 18 位（当前 '+x.tax.length+' 位），仍要保存吗？'))return;
+ const all=load();
+ if(all.some(i=>i.id!==editId&&x.tax&&i.tax===x.tax)&&!confirm('已有相同税号的抬头，仍要保存吗？'))return;
+ if(editId){const i=all.findIndex(v=>v.id===editId);if(i>=0)all[i]=Object.assign({},all[i],x)}
+ else all.unshift(Object.assign({id:Date.now()},x));
+ store(all);resetForm();render();toast('已保存')};
+$('cancelBtn').onclick=resetForm;
+$('q').addEventListener('input',render);
+$('exportBtn').onclick=()=>{const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(load(),null,2)],{type:'application/json'}));
+ a.download='发票抬头备份.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast('备份已导出')};
+$('importBtn').onclick=()=>$('file').click();
+$('file').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();
+ r.onload=()=>{try{const data=JSON.parse(r.result);if(!Array.isArray(data))throw new Error('bad');
+   const cur=load();let added=0;
+   data.forEach(x=>{if(x&&x.name&&!cur.some(c=>c.name===x.name&&c.tax===(x.tax||''))){
+     cur.push({id:Date.now()+added,name:String(x.name),tax:String(x.tax||''),type:String(x.type||'企业普票'),
+      addr:String(x.addr||''),phone:String(x.phone||''),bank:String(x.bank||''),account:String(x.account||'')});added++}});
+   store(cur);render();toast('导入完成，新增 '+added+' 条')}catch(err){toast('导入失败：文件格式不正确')}};
+ r.readAsText(f);e.target.value=''});
+render();
+</script></body></html>

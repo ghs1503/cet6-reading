@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>快递查询入口</title>
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:#f4f6f8;color:#1f2a33;min-height:100vh}
+  .wrap{max-width:640px;margin:0 auto;padding:18px 14px 40px}
+  h1{font-size:22px;margin:4px 2px 6px}
+  .hint{color:#71808c;font-size:13px;line-height:1.6;margin:0 2px 14px}
+  .card{background:#fff;border-radius:16px;padding:16px;box-shadow:0 2px 10px rgba(31,42,51,.06);margin-bottom:14px}
+  label{font-size:13px;color:#71808c;display:block;margin-bottom:8px}
+  .row{display:flex;gap:8px}
+  input{flex:1;min-width:0;padding:13px 14px;border:1.5px solid #dbe3ea;border-radius:12px;font-size:16px;outline:none;font-family:ui-monospace,Menlo,Consolas,monospace}
+  input:focus{border-color:#e8590c}
+  .copy{padding:0 18px;border:0;border-radius:12px;background:#e8590c;color:#fff;font-size:15px;font-weight:600;cursor:pointer;white-space:nowrap}
+  #detect{font-size:13px;color:#e8590c;margin-top:10px;min-height:18px}
+  h2{font-size:15px;margin:2px 0 12px}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  .site{display:block;width:100%;text-align:left;border:1.5px solid #e3eaf0;background:#fbfcfd;border-radius:14px;padding:14px;cursor:pointer;color:#1f2a33}
+  .site:active{background:#fff4ec;border-color:#e8590c}
+  .site .n{font-size:16px;font-weight:700}
+  .site .d{font-size:12px;color:#71808c;margin-top:4px;line-height:1.5}
+  .site .u{font-size:11px;color:#9db0bf;margin-top:6px;word-break:break-all}
+  .site.reco{border-color:#e8590c;background:#fff8f2}
+  .site.reco .n::after{content:" · 推荐";color:#e8590c;font-size:12px;font-weight:600}
+  .tel{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #eef2f5;font-size:14px}
+  .tel:last-child{border-bottom:0}
+  .tel a{color:#e8590c;text-decoration:none;font-weight:600}
+  .hist{display:flex;flex-wrap:wrap;gap:8px}
+  .hist button{border:1px solid #dbe3ea;background:#fff;border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer;font-family:ui-monospace,Menlo,monospace;color:#40525f}
+  .clear{background:none;border:0;color:#9db0bf;font-size:12px;cursor:pointer;padding:6px 2px}
+  #toast{position:fixed;left:50%;bottom:34px;transform:translateX(-50%) translateY(20px);background:rgba(31,42,51,.92);color:#fff;padding:11px 18px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;max-width:90vw;text-align:center;z-index:9}
+  #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .foot{color:#9db0bf;font-size:12px;line-height:1.7;text-align:center;margin-top:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>快递查询入口</h1>
+  <p class="hint">输入单号 → 点任意一家，单号会自动复制并跳转到官方查询页，在打开的页面里粘贴即可。本页不爬取、不保存到服务器，单号只存在你自己的浏览器里。</p>
+
+  <div class="card">
+    <label for="no">快递单号</label>
+    <div class="row">
+      <input id="no" type="text" placeholder="如 SF1234567890123" autocomplete="off" autocapitalize="characters" spellcheck="false">
+      <button class="copy" id="copyBtn" type="button">复制单号</button>
+    </div>
+    <div id="detect"></div>
+    <div id="histWrap" style="display:none;margin-top:6px">
+      <label style="margin-bottom:6px">最近查过</label>
+      <div class="hist" id="hist"></div>
+      <button class="clear" id="clearHist" type="button">清空记录</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>选择查询渠道（点击自动复制单号并跳转）</h2>
+    <div class="grid" id="sites"></div>
+  </div>
+
+  <div class="card">
+    <h2>官方客服电话</h2>
+    <div class="tel"><span>顺丰速运</span><a href="tel:95338">95338</a></div>
+    <div class="tel"><span>中通快递</span><a href="tel:95311">95311</a></div>
+    <div class="tel"><span>圆通速递</span><a href="tel:95554">95554</a></div>
+    <div class="tel"><span>韵达快递</span><a href="tel:95546">95546</a></div>
+  </div>
+
+  <p class="foot">各查询页为对应公司官方网站，物流信息以官方页面显示为准。<br>顺丰等部分单号在官网查询时可能需要手机号后四位验证。</p>
+</div>
+<div id="toast"></div>
+<script>
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var SITES=[
+  {id:"kuaidi100",name:"快递100",desc:"聚合查询，自动识别快递公司",url:"https://www.kuaidi100.com/"},
+  {id:"cainiao",name:"菜鸟裹裹",desc:"淘宝/天猫包裹、驿站取件",url:"https://www.cainiao.com/chn-guoguo.html"},
+  {id:"sf",name:"顺丰速运",desc:"顺丰官网运单查询",url:"https://www.sf-express.com/cn/sc/"},
+  {id:"zto",name:"中通快递",desc:"中通官网运单查询",url:"https://www.zto.com/"},
+  {id:"yto",name:"圆通速递",desc:"圆通官网运单查询",url:"https://www.yto.net.cn/"},
+  {id:"yunda",name:"韵达快递",desc:"韵达官网运单查询",url:"https://www.yundaex.com/"}
+];
+/* 单号前缀粗略识别，仅作推荐提示，不保证准确 */
+var RULES=[
+  {re:/^SF/i,id:"sf",label:"顺丰速运"},
+  {re:/^(YT|YT\d)/i,id:"yto",label:"圆通速递"},
+  {re:/^(YD|46\d{11}|31\d{11})/i,id:"yunda",label:"韵达快递"},
+  {re:/^(ZT|7[3-9]\d{10,}|6[3-9]\d{10,})/i,id:"zto",label:"中通快递"},
+  {re:/^(JD|JDX|JDV)/i,id:"kuaidi100",label:"京东快递（建议用快递100查）"},
+  {re:/^(JT|JNT)/i,id:"kuaidi100",label:"极兔速递（建议用快递100查）"},
+  {re:/^(STO|7[7-9]\d{10,})/i,id:"kuaidi100",label:"申通快递（建议用快递100查）"},
+  {re:/^(EMS|E[A-Z]\d{9}CN)/i,id:"kuaidi100",label:"中国邮政/EMS（建议用快递100查）"}
+];
+function cleanNo(){return $("no").value.replace(/[\s-]/g,"").toUpperCase()}
+function detect(no){
+  for(var i=0;i<RULES.length;i++){if(RULES[i].re.test(no))return RULES[i]}
+  return null;
+}
+var toastTimer=null;
+function toast(t){
+  var el=$("toast");el.textContent=t;el.classList.add("show");
+  clearTimeout(toastTimer);toastTimer=setTimeout(function(){el.classList.remove("show")},2600);
+}
+function copyText(text){
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    return navigator.clipboard.writeText(text).then(function(){return true}).catch(function(){return fallbackCopy(text)});
+  }
+  return Promise.resolve(fallbackCopy(text));
+}
+function fallbackCopy(text){
+  try{
+    var ta=document.createElement("textarea");
+    ta.value=text;ta.style.position="fixed";ta.style.opacity="0";
+    document.body.appendChild(ta);ta.select();
+    var ok=document.execCommand("copy");
+    document.body.removeChild(ta);return ok;
+  }catch(e){return false}
+}
+function getHist(){
+  try{return JSON.parse(localStorage.getItem("life_express_hist")||"[]")}catch(e){return[]}
+}
+function saveHist(no){
+  var h=getHist().filter(function(x){return x!==no});
+  h.unshift(no);h=h.slice(0,8);
+  try{localStorage.setItem("life_express_hist",JSON.stringify(h))}catch(e){}
+  renderHist();
+}
+function renderHist(){
+  var h=getHist(),wrap=$("histWrap"),box=$("hist");
+  wrap.style.display=h.length?"block":"none";box.innerHTML="";
+  h.forEach(function(no){
+    var b=document.createElement("button");b.type="button";b.textContent=no;
+    b.onclick=function(){$("no").value=no;refresh()};
+    box.appendChild(b);
+  });
+}
+$("clearHist").onclick=function(){
+  try{localStorage.removeItem("life_express_hist")}catch(e){}
+  renderHist();toast("记录已清空");
+};
+function refresh(){
+  var no=cleanNo(),d=no?detect(no):null;
+  $("detect").textContent=no?(d?("根据单号格式，可能是："+d.label):"未识别出快递公司，可用快递100自动识别。"):"";
+  var btns=$("sites").children;
+  for(var i=0;i<btns.length;i++){
+    btns[i].classList.toggle("reco",!!d&&btns[i].getAttribute("data-id")===d.id);
+  }
+}
+SITES.forEach(function(s){
+  var b=document.createElement("button");b.type="button";b.className="site";b.setAttribute("data-id",s.id);
+  b.innerHTML='<div class="n"></div><div class="d"></div><div class="u"></div>';
+  b.children[0].textContent=s.name;
+  b.children[1].textContent=s.desc;
+  b.children[2].textContent=s.url.replace("https://","");
+  b.onclick=function(){
+    var no=cleanNo();
+    if(no){
+      $("no").value=no;saveHist(no);
+      copyText(no).then(function(ok){
+        toast(ok?("单号 "+no+" 已复制，正在打开"+s.name+"，粘贴即可查询"):("正在打开"+s.name+"，请手动复制单号 "+no));
+      });
+    }else{
+      toast("未输入单号，正在打开"+s.name);
+    }
+    window.open(s.url,"_blank","noopener");
+  };
+  $("sites").appendChild(b);
+});
+$("copyBtn").onclick=function(){
+  var no=cleanNo();
+  if(!no){toast("请先输入单号");$("no").focus();return}
+  $("no").value=no;saveHist(no);
+  copyText(no).then(function(ok){toast(ok?("已复制："+no):"复制失败，请长按单号手动复制")});
+};
+$("no").addEventListener("input",refresh);
+$("no").addEventListener("keydown",function(e){
+  if(e.key==="Enter"){$("copyBtn").click()}
+});
+renderHist();refresh();
+</script>
+</body>
+</html>

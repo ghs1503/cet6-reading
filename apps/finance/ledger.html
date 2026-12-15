@@ -1,0 +1,127 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>记账本</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#f4f6f9;color:#1a2233}
+.wrap{max-width:920px;margin:auto;padding:16px}h1{font-size:22px}.sub{color:#68738a;font-size:13px;line-height:1.6}
+.card{background:#fff;border-radius:14px;padding:16px;margin:14px 0;box-shadow:0 1px 4px #0001}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+label{font-size:13px;color:#68738a;display:block}input,select{width:100%;font-size:16px;padding:10px;border:1px solid #ccd4e2;border-radius:9px;margin-top:5px}
+button{background:#1769e0;color:#fff;border:0;border-radius:9px;padding:10px 16px;font-size:15px;cursor:pointer}
+button.ghost{background:#e8eef7;color:#1769e0}button.danger{background:#feeceb;color:#b42318}
+.seg{display:flex;gap:8px}.seg button{flex:1;background:#e8eef7;color:#445}.seg button.on-exp{background:#d92d20;color:#fff}.seg button.on-inc{background:#079455;color:#fff}
+.stat{background:#f7f9fc;border-radius:10px;padding:12px}.stat b{display:block;font-size:20px;margin-top:4px}.stat span{font-size:12px;color:#68738a}
+.item{display:flex;justify-content:space-between;gap:10px;padding:11px 2px;border-bottom:1px solid #edf0f5;align-items:center}
+.item .meta{color:#98a2b8;font-size:12px}.amt-exp{color:#d92d20;font-weight:700}.amt-inc{color:#079455;font-weight:700}
+.del{background:none;color:#98a2b8;padding:4px 8px;font-size:16px}
+canvas{width:100%;height:240px;display:block}.note{font-size:12px;color:#98a2b8;line-height:1.7}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.empty{color:#98a2b8;text-align:center;padding:24px 0}
+</style></head><body><div class="wrap">
+<h1>🧾 记账本</h1><p class="sub">数据只存在本机浏览器 localStorage，不上传。换浏览器/清缓存会丢失，请定期导出备份。</p>
+<div class="card">
+<div class="seg"><button id="typeExp" class="on-exp">支出</button><button id="typeInc">收入</button></div>
+<div class="grid" style="margin-top:12px">
+<label>金额（元）<input id="amount" type="number" min="0" step="0.01" placeholder="0.00"></label>
+<label>分类<select id="category"></select></label>
+<label>日期<input id="date" type="date"></label>
+<label>备注<input id="note" type="text" placeholder="如：食堂午饭"></label>
+</div>
+<div class="row" style="margin-top:14px"><button id="add">＋ 记一笔</button><span class="sub" id="msg"></span></div>
+</div>
+<div class="card"><div class="row"><label style="flex:1;min-width:160px">查看月份<input id="month" type="month"></label>
+<button class="ghost" id="allMonths">全部月份</button></div>
+<div class="grid" style="margin-top:14px">
+<div class="stat"><span>收入</span><b id="sInc" style="color:#079455">¥0</b></div>
+<div class="stat"><span>支出</span><b id="sExp" style="color:#d92d20">¥0</b></div>
+<div class="stat"><span>结余</span><b id="sBal">¥0</b></div>
+<div class="stat"><span>笔数</span><b id="sCount">0</b></div>
+</div></div>
+<div class="card"><h3 style="margin-top:0">支出分类占比</h3><canvas id="chart" width="860" height="240"></canvas></div>
+<div class="card"><h3 style="margin-top:0">明细</h3><div id="list"></div></div>
+<div class="card"><div class="row">
+<button class="ghost" id="exportBtn">导出 JSON 备份</button>
+<label class="ghost" style="background:#e8eef7;color:#1769e0;border-radius:9px;padding:10px 16px;font-size:15px;cursor:pointer">导入 JSON<input id="importFile" type="file" accept=".json,application/json" hidden></label>
+<button class="ghost" id="demo">载入示例数据</button>
+<button class="danger" id="clear">清空全部</button></div>
+<p class="note">「示例数据」是演示用的假账目，会明确标注（备注带[示例]），可一键清空，不会冒充你的真实账目。</p></div>
+</div><script>
+"use strict";const $=id=>document.getElementById(id);
+const CATS={expense:["餐饮","交通","购物","住宿房租","学习","娱乐","医疗","通讯","其他"],
+            income:["工资","奖学金","兼职","理财","红包转账","其他"]};
+const COLORS=["#1769e0","#d92d20","#f79009","#079455","#7a5af8","#ee46bc","#0e9384","#b54708","#667085"];
+let type="expense";
+let items=[];try{items=JSON.parse(localStorage.getItem("ledger-items"))||[];}catch(e){items=[];}
+const fmt=n=>"¥"+n.toLocaleString("zh-CN",{minimumFractionDigits:2,maximumFractionDigits:2});
+const today=new Date(),iso=d=>d.toISOString().slice(0,10);
+$("date").value=iso(today);$("month").value=iso(today).slice(0,7);
+function save(){localStorage.setItem("ledger-items",JSON.stringify(items));}
+function fillCats(){$("category").innerHTML=CATS[type].map(c=>`<option>${c}</option>`).join("");}
+function setType(t){type=t;$("typeExp").className=t==="expense"?"on-exp":"";$("typeInc").className=t==="income"?"on-inc":"";fillCats();}
+$("typeExp").onclick=()=>setType("expense");$("typeInc").onclick=()=>setType("income");
+$("add").onclick=()=>{
+ const amt=parseFloat($("amount").value);
+ if(!isFinite(amt)||amt<=0){$("msg").textContent="请填大于 0 的金额";return;}
+ items.unshift({id:Date.now()+Math.random(),type,amount:amt,category:$("category").value,
+   date:$("date").value||iso(today),note:$("note").value.trim()});
+ save();$("amount").value="";$("note").value="";$("msg").textContent="已记 ✓";render();
+};
+function filtered(){const m=$("month").value;return items.filter(x=>!m||x.date.slice(0,7)===m)
+ .slice().sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id);}
+function render(){
+ const list=filtered();
+ const inc=list.filter(x=>x.type==="income").reduce((s,x)=>s+x.amount,0);
+ const exp=list.filter(x=>x.type==="expense").reduce((s,x)=>s+x.amount,0);
+ $("sInc").textContent=fmt(inc);$("sExp").textContent=fmt(exp);
+ $("sBal").textContent=fmt(inc-exp);$("sBal").style.color=inc-exp>=0?"#079455":"#d92d20";
+ $("sCount").textContent=list.length;
+ $("list").innerHTML=list.length?list.map(x=>`<div class="item"><div>
+   <b>${x.category}</b> ${x.note?escapeHtml(x.note):""}<div class="meta">${x.date}</div></div>
+   <div class="${x.type==="income"?"amt-inc":"amt-exp"}">${x.type==="income"?"+":"−"}${fmt(x.amount)}</div>
+   <button class="del" data-del="${x.id}" title="删除">✕</button></div>`).join("")
+  :'<div class="empty">这个月还没有账目，记第一笔吧。</div>';
+ document.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{
+   items=items.filter(x=>String(x.id)!==b.dataset.del);save();render();});
+ draw(list);
+}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function draw(list){
+ const c=$("chart"),dpr=window.devicePixelRatio||1,W=c.clientWidth||860,H=240;
+ c.width=W*dpr;c.height=H*dpr;const x=c.getContext("2d");x.scale(dpr,dpr);
+ const byCat={};list.filter(i=>i.type==="expense").forEach(i=>byCat[i.category]=(byCat[i.category]||0)+i.amount);
+ const entries=Object.entries(byCat).sort((a,b)=>b[1]-a[1]);
+ const total=entries.reduce((s,e)=>s+e[1],0);
+ x.font="13px sans-serif";
+ if(!total){x.fillStyle="#98a2b8";x.textAlign="center";x.fillText("暂无支出数据",W/2,H/2);return;}
+ const cx=Math.min(150,W*0.32),cy=H/2,R=Math.min(92,H/2-14);let a=-Math.PI/2;
+ entries.forEach(([name,v],i)=>{const sweep=v/total*Math.PI*2;
+   x.beginPath();x.moveTo(cx,cy);x.arc(cx,cy,R,a,a+sweep);x.closePath();
+   x.fillStyle=COLORS[i%COLORS.length];x.fill();a+=sweep;});
+ x.beginPath();x.arc(cx,cy,R*0.55,0,Math.PI*2);x.fillStyle="#fff";x.fill();
+ x.fillStyle="#1a2233";x.textAlign="center";x.font="bold 14px sans-serif";
+ x.fillText(fmt(total),cx,cy+5);
+ const lx=cx+R+24;let ly=cy-entries.length*13;
+ entries.forEach(([name,v],i)=>{x.fillStyle=COLORS[i%COLORS.length];
+   x.fillRect(lx,ly-10,12,12);x.fillStyle="#1a2233";x.textAlign="left";x.font="13px sans-serif";
+   x.fillText(`${name} ${fmt(v)} (${(v/total*100).toFixed(1)}%)`,lx+18,ly);ly+=26;});
+}
+$("month").addEventListener("input",render);
+$("allMonths").onclick=()=>{$("month").value="";render();};
+$("exportBtn").onclick=()=>{
+ const blob=new Blob([JSON.stringify(items,null,2)],{type:"application/json"});
+ const a=document.createElement("a");a.href=URL.createObjectURL(blob);
+ a.download="ledger-backup-"+iso(today)+".json";a.click();URL.revokeObjectURL(a.href);};
+$("importFile").onchange=e=>{const f=e.target.files[0];if(!f)return;
+ f.text().then(t=>{const arr=JSON.parse(t);
+   if(!Array.isArray(arr))throw new Error("格式不对");
+   items=arr.filter(x=>x&&isFinite(x.amount)&&x.date);save();render();
+   $("msg").textContent="导入成功 "+items.length+" 笔 ✓";
+ }).catch(err=>$("msg").textContent="导入失败："+err.message);};
+$("demo").onclick=()=>{const m=iso(today).slice(0,7);
+ const demo=[["expense",28.5,"餐饮",m+"-02","[示例]食堂午饭"],["expense",12,"交通",m+"-03","[示例]地铁"],
+  ["expense",199,"购物",m+"-05","[示例]耳机"],["income",1850,"奖学金",m+"-01","[示例]奖学金"],
+  ["expense",450,"学习",m+"-08","[示例]教材"]];
+ demo.forEach((d,i)=>items.unshift({id:Date.now()+i,type:d[0],amount:d[1],category:d[2],date:d[3],note:d[4]}));
+ save();render();$("msg").textContent="已载入示例数据（备注带[示例]）";};
+$("clear").onclick=()=>{if(confirm("确定清空全部账目？此操作不可恢复，建议先导出备份。")){
+  items=[];save();render();}};
+window.addEventListener("resize",render);
+setType("expense");render();
+</script></body></html>

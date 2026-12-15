@@ -1,0 +1,93 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>房贷计算器 · 等额本息/本金</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#f4f6f9;color:#1a2233}
+.wrap{max-width:920px;margin:auto;padding:16px}h1{font-size:22px}.sub{color:#68738a;font-size:13px;line-height:1.6}
+.card{background:#fff;border-radius:14px;padding:16px;margin:14px 0;box-shadow:0 1px 4px #0001}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+label{font-size:13px;color:#68738a;display:block}input,select{width:100%;font-size:16px;padding:10px;border:1px solid #ccd4e2;border-radius:9px;margin-top:5px}
+.stat{background:#f7f9fc;border-radius:10px;padding:12px}.stat b{display:block;font-size:19px;margin-top:4px}.stat span{font-size:12px;color:#68738a}
+canvas{width:100%;height:240px;display:block}.tbl{overflow:auto;max-height:460px}table{border-collapse:collapse;width:100%;min-width:620px;font-size:13.5px}
+th,td{padding:7px 8px;border-bottom:1px solid #edf0f5;text-align:right;white-space:nowrap}th{color:#68738a;position:sticky;top:0;background:#fff}
+.note{font-size:12px;color:#98a2b8;line-height:1.7}button{background:#e8eef7;color:#1769e0;border:0;border-radius:9px;padding:9px 14px;font-size:14px;cursor:pointer}
+</style></head><body><div class="wrap">
+<h1>🏠 房贷计算器</h1><p class="sub">等额本息与等额本金对比，含逐月还款明细。利率以银行合同为准，LPR 浮动、提前还款未计入。</p>
+<div class="card"><div class="grid">
+<label>贷款总额（万元）<input id="amount" type="number" value="100" min="0" step="1"></label>
+<label>年利率（%）<input id="rate" type="number" value="3.1" min="0" step="0.05"></label>
+<label>贷款年限（年）<input id="years" type="number" value="30" min="1" max="40" step="1"></label>
+<label>还款方式<select id="method"><option value="annuity">等额本息（月供固定）</option><option value="principal">等额本金（月供递减）</option></select></label>
+</div></div>
+<div class="card"><div class="grid">
+<div class="stat"><span id="payLabel">每月月供</span><b id="rPay">—</b></div>
+<div class="stat"><span>总利息</span><b id="rInterest">—</b></div>
+<div class="stat"><span>还款总额（本金+利息）</span><b id="rTotal">—</b></div>
+<div class="stat"><span>另一方式总利息（对比）</span><b id="rOther">—</b></div>
+</div><p class="sub" id="compare"></p></div>
+<div class="card"><canvas id="chart" width="860" height="240"></canvas>
+<p class="note">曲线＝剩余本金随年份变化。等额本金前期月供高、总利息少；等额本息月供固定、前期利息占比高。</p></div>
+<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+<h3 style="margin:0">逐月还款明细</h3><button id="toggle">只看每年汇总</button></div>
+<div class="tbl" style="margin-top:10px"><table><thead><tr><th>期数</th><th>月供</th><th>其中本金</th><th>其中利息</th><th>剩余本金</th></tr></thead>
+<tbody id="tbody"></tbody></table></div></div>
+</div><script>
+"use strict";const $=id=>document.getElementById(id);
+const fmt=n=>isFinite(n)?n.toLocaleString("zh-CN",{minimumFractionDigits:2,maximumFractionDigits:2}):"—";
+let yearlyOnly=false;
+function schedule(P,annualRate,months,method){
+ const r=annualRate/12;let bal=P,totalInterest=0;const rows=[];
+ const annuityPay=r>0?P*r*Math.pow(1+r,months)/(Math.pow(1+r,months)-1):P/months;
+ const principalEach=P/months;
+ for(let i=1;i<=months;i++){
+  const interest=bal*r;let principal,pay;
+  if(method==="annuity"){pay=annuityPay;principal=pay-interest;}
+  else{principal=principalEach;pay=principal+interest;}
+  if(i===months){principal=bal;pay=principal+interest;}
+  bal=Math.max(0,bal-principal);totalInterest+=interest;
+  rows.push({i,pay,principal,interest,bal});
+ }
+ return{rows,totalInterest,firstPay:rows[0].pay,lastPay:rows[rows.length-1].pay};
+}
+function calc(){
+ const P=Math.max(0,(+$("amount").value||0)*10000);
+ const rate=Math.max(0,(+$("rate").value||0)/100);
+ const years=Math.min(40,Math.max(1,Math.round(+$("years").value||1)));
+ const method=$("method").value,months=years*12;
+ const cur=schedule(P,rate,months,method);
+ const other=schedule(P,rate,months,method==="annuity"?"principal":"annuity");
+ $("payLabel").textContent=method==="annuity"?"每月月供（固定）":"首月月供 → 末月月供";
+ $("rPay").textContent=method==="annuity"?"¥"+fmt(cur.firstPay):"¥"+fmt(cur.firstPay)+" → ¥"+fmt(cur.lastPay);
+ $("rInterest").textContent="¥"+fmt(cur.totalInterest);
+ $("rTotal").textContent="¥"+fmt(P+cur.totalInterest);
+ $("rOther").textContent="¥"+fmt(other.totalInterest);
+ const diff=Math.abs(cur.totalInterest-other.totalInterest);
+ $("compare").textContent=(method==="annuity"?"等额本金":"等额本息")+"总利息"+(other.totalInterest<cur.totalInterest?"少":"多")+" ¥"+fmt(diff)+
+   "；等额本金首月月供 ¥"+fmt(schedule(P,rate,months,"principal").firstPay)+"，等额本息月供 ¥"+fmt(schedule(P,rate,months,"annuity").firstPay)+"。";
+ let rows=cur.rows;
+ if(yearlyOnly){rows=[];for(let y=1;y<=years;y++){const seg=cur.rows.slice((y-1)*12,y*12);
+   rows.push({i:"第"+y+"年",pay:seg.reduce((s,x)=>s+x.pay,0),principal:seg.reduce((s,x)=>s+x.principal,0),
+     interest:seg.reduce((s,x)=>s+x.interest,0),bal:seg[seg.length-1].bal});}}
+ $("tbody").innerHTML=rows.map(x=>`<tr><td>${x.i}</td><td>¥${fmt(x.pay)}</td><td>¥${fmt(x.principal)}</td><td>¥${fmt(x.interest)}</td><td>¥${fmt(x.bal)}</td></tr>`).join("");
+ draw(cur.rows,P,years);
+}
+function draw(rows,P,years){
+ const c=$("chart"),dpr=window.devicePixelRatio||1,W=c.clientWidth||860,H=240;
+ c.width=W*dpr;c.height=H*dpr;const x=c.getContext("2d");x.scale(dpr,dpr);
+ const pad={l:64,r:14,t:14,b:28},iw=W-pad.l-pad.r,ih=H-pad.t-pad.b,maxY=P*1.05||1;
+ x.strokeStyle="#e3e8f2";x.fillStyle="#98a2b8";x.font="11px sans-serif";
+ for(let i=0;i<=4;i++){const v=maxY*i/4,yy=pad.t+ih-ih*i/4;
+  x.beginPath();x.moveTo(pad.l,yy);x.lineTo(W-pad.r,yy);x.stroke();
+  x.textAlign="right";x.fillText((v/10000).toFixed(0)+"万",pad.l-6,yy+4);}
+ x.textAlign="center";
+ for(let i=0;i<=5;i++){const yr=years*i/5;x.fillText(Math.round(yr)+"年",pad.l+iw*i/5,H-8);}
+ x.beginPath();x.moveTo(pad.l,pad.t+ih-ih*P/maxY);
+ rows.forEach((r,i)=>{if(i%3&&i!==rows.length-1)return;
+  x.lineTo(pad.l+iw*(i+1)/rows.length,pad.t+ih-ih*r.bal/maxY);});
+ x.strokeStyle="#1769e0";x.lineWidth=2.5;x.stroke();
+ x.lineTo(pad.l+iw,pad.t+ih);x.lineTo(pad.l,pad.t+ih);x.closePath();
+ x.fillStyle="rgba(23,105,224,.10)";x.fill();
+ x.textAlign="left";x.fillStyle="#1769e0";x.fillText("— 剩余本金",pad.l+8,pad.t+8);
+}
+$("toggle").onclick=()=>{yearlyOnly=!yearlyOnly;$("toggle").textContent=yearlyOnly?"看逐月明细":"只看每年汇总";calc();};
+["amount","rate","years","method"].forEach(id=>$(id).addEventListener("input",calc));
+window.addEventListener("resize",calc);calc();
+</script></body></html>

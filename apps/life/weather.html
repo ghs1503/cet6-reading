@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>天气预报</title>
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:linear-gradient(180deg,#1d4e89,#3a7ca5 45%,#eaf2f8 45.2%);color:#16324a;min-height:100vh}
+  .wrap{max-width:640px;margin:0 auto;padding:16px 14px 40px}
+  h1{color:#fff;font-size:22px;margin:6px 2px 14px}
+  .search{display:flex;gap:8px}
+  .search input{flex:1;min-width:0;padding:13px 14px;border:0;border-radius:12px;font-size:16px;outline:none}
+  .search button{padding:0 16px;border:0;border-radius:12px;background:#ffb703;color:#3a2a00;font-size:15px;font-weight:600;cursor:pointer}
+  .quick{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+  .quick button{border:1px solid rgba(255,255,255,.55);background:rgba(255,255,255,.16);color:#fff;padding:6px 13px;border-radius:999px;font-size:13px;cursor:pointer}
+  #results{margin-top:10px}
+  .result{display:block;width:100%;text-align:left;background:#fff;border:0;border-radius:12px;padding:12px 14px;margin-bottom:8px;font-size:15px;cursor:pointer;color:#16324a;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+  .result small{color:#7a8b99;display:block;margin-top:2px;font-size:12px}
+  .card{background:#fff;border-radius:16px;padding:18px;margin-top:16px;box-shadow:0 4px 16px rgba(22,50,74,.10)}
+  .city{font-size:18px;font-weight:700}
+  .sub{color:#7a8b99;font-size:12px;margin-top:3px}
+  .now{display:flex;align-items:flex-end;gap:14px;margin:10px 0 4px}
+  .temp{font-size:64px;line-height:1;font-weight:200}
+  .cond{font-size:18px;padding-bottom:8px}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}
+  .cell{background:#f2f7fb;border-radius:12px;padding:11px 13px}
+  .cell .k{font-size:12px;color:#7a8b99}
+  .cell .v{font-size:17px;font-weight:600;margin-top:3px}
+  h2{font-size:16px;margin:4px 0 10px}
+  .day{display:grid;grid-template-columns:64px 1fr auto;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #edf2f6;font-size:14px}
+  .day:last-child{border-bottom:0}
+  .day .d{font-weight:600}.day .d small{display:block;color:#7a8b99;font-weight:400;font-size:11px}
+  .barwrap{display:flex;align-items:center;gap:7px;color:#5b7183;font-size:13px}
+  .bar{flex:1;height:5px;background:#e6eef4;border-radius:3px;position:relative;min-width:40px}
+  .bar i{position:absolute;top:0;height:100%;border-radius:3px;background:linear-gradient(90deg,#4dabf7,#ffb703)}
+  .rain{color:#3a7ca5;font-size:12px;min-width:52px;text-align:right}
+  #msg{color:#fff;font-size:14px;margin-top:12px;min-height:20px}
+  .foot{color:#8aa0b2;font-size:12px;text-align:center;margin-top:18px;line-height:1.7}
+  .foot a{color:#3a7ca5}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>天气预报</h1>
+  <form class="search" id="form">
+    <input id="q" type="search" placeholder="搜索城市，如：北京 / 札幌 / Tokyo" autocomplete="off">
+    <button type="submit">搜索</button>
+  </form>
+  <div class="quick" id="quick"></div>
+  <div id="msg"></div>
+  <div id="results"></div>
+  <div id="main"></div>
+  <p class="foot">数据来源：<a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>（免费接口，无需密钥）<br>预报仅供参考，出行请以当地气象部门发布为准。</p>
+</div>
+<script>
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var WMO={0:"晴",1:"大部晴朗",2:"多云",3:"阴",45:"雾",48:"雾凇",51:"毛毛雨（小）",53:"毛毛雨（中）",55:"毛毛雨（大）",56:"冻毛毛雨",57:"冻毛毛雨",61:"小雨",63:"中雨",65:"大雨",66:"冻雨",67:"冻雨",71:"小雪",73:"中雪",75:"大雪",77:"雪粒",80:"阵雨（小）",81:"阵雨（中）",82:"阵雨（大）",85:"阵雪（小）",86:"阵雪（大）",95:"雷阵雨",96:"雷阵雨伴冰雹",99:"雷阵雨伴冰雹"};
+function cond(c){return WMO[c]||("天气代码 "+c)}
+var DIRS=["北","东北","东","东南","南","西南","西","西北"];
+function dirText(d){return DIRS[Math.round(((d%360)+360)%360/45)%8]+"风"}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function msg(t){$("msg").textContent=t||""}
+
+var QUICK=[["北京",39.9075,116.39723,"中国 · 北京市"],["上海",31.2222,121.4581,"中国 · 上海市"],["广州",23.1167,113.25,"中国 · 广东省"],["深圳",22.5455,114.0683,"中国 · 广东省"],["札幌",43.0667,141.35,"日本 · 北海道"],["东京",35.6895,139.6917,"日本 · 東京都"]];
+QUICK.forEach(function(c){
+  var b=document.createElement("button");b.type="button";b.textContent=c[0];
+  b.onclick=function(){$("results").innerHTML="";load(c[0],c[1],c[2],c[3])};
+  $("quick").appendChild(b);
+});
+var locBtn=document.createElement("button");locBtn.type="button";locBtn.textContent="◎ 我的位置";
+locBtn.onclick=function(){
+  if(!navigator.geolocation){msg("此浏览器不支持定位，请手动搜索城市。");return}
+  msg("正在定位…");
+  navigator.geolocation.getCurrentPosition(function(p){
+    load("我的位置",p.coords.latitude,p.coords.longitude,"经纬度 "+p.coords.latitude.toFixed(3)+", "+p.coords.longitude.toFixed(3));
+  },function(){msg("定位失败（可能未授权），请手动搜索城市。")},{timeout:10000});
+};
+$("quick").appendChild(locBtn);
+
+$("form").addEventListener("submit",function(e){
+  e.preventDefault();
+  var q=$("q").value.trim();
+  if(!q){msg("请输入城市名。");return}
+  search(q);
+});
+/* 常见中文名与地理编码库名称不一致时的别名（实测：「札幌」无结果、「札幌市」有；「东京」会先命中江苏小镇、「東京」才是日本东京） */
+var ALIAS={"札幌":"札幌市","东京":"東京","大阪":"大阪市","北海道":"札幌市"};
+function search(q,retried){
+  var term=ALIAS[q]||q;
+  msg("正在搜索「"+q+"」…");$("results").innerHTML="";
+  var url="https://geocoding-api.open-meteo.com/v1/search?name="+encodeURIComponent(term)+"&count=8&language=zh&format=json";
+  fetch(url).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json()})
+  .then(function(d){
+    var list=d.results||[];
+    if(!list.length&&!retried&&!/[市县区]$/.test(term)){search(term+"市",true);return}
+    if(!list.length){msg("没找到「"+q+"」，换个写法试试（如加「市」、拼音或英文名）。");return}
+    msg("请选择城市：");
+    list.forEach(function(c){
+      var sub=[c.country,c.admin1,c.admin2].filter(Boolean).join(" · ");
+      var b=document.createElement("button");b.className="result";b.type="button";
+      b.innerHTML=esc(c.name)+"<small>"+esc(sub)+"（"+c.latitude.toFixed(2)+", "+c.longitude.toFixed(2)+"）</small>";
+      b.onclick=function(){$("results").innerHTML="";load(c.name,c.latitude,c.longitude,sub)};
+      $("results").appendChild(b);
+    });
+  }).catch(function(err){msg("搜索失败："+err.message+"，请检查网络后重试。")});
+}
+
+function load(name,lat,lon,sub){
+  msg("正在加载 "+name+" 天气…");
+  try{localStorage.setItem("life_weather_city",JSON.stringify({name:name,lat:lat,lon:lon,sub:sub}))}catch(e){}
+  var url="https://api.open-meteo.com/v1/forecast?latitude="+lat+"&longitude="+lon
+    +"&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m,wind_direction_10m"
+    +"&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset"
+    +"&timezone=auto&forecast_days=7";
+  fetch(url).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json()})
+  .then(function(d){msg("");render(name,sub,d)})
+  .catch(function(err){msg("天气加载失败："+err.message+"，请检查网络后重试。")});
+}
+function fmtTime(iso){return iso?iso.replace("T"," ").slice(5,16):"—"}
+function render(name,sub,d){
+  var c=d.current||{},dy=d.daily||{};
+  var html='<div class="card"><div class="city">'+esc(name)+'</div>'
+    +'<div class="sub">'+esc(sub||"")+' · 更新时间 '+esc(fmtTime(c.time))+'（当地时间）</div>'
+    +'<div class="now"><div class="temp">'+Math.round(c.temperature_2m)+'°</div><div class="cond">'+esc(cond(c.weather_code))+'</div></div>'
+    +'<div class="grid">'
+    +cell("体感温度",Math.round(c.apparent_temperature)+" °C")
+    +cell("相对湿度",c.relative_humidity_2m+" %")
+    +cell("风",dirText(c.wind_direction_10m)+" "+c.wind_speed_10m+" km/h")
+    +cell("今日最高 / 最低",Math.round(dy.temperature_2m_max[0])+"° / "+Math.round(dy.temperature_2m_min[0])+"°")
+    +cell("日出",fmtTime(dy.sunrise&&dy.sunrise[0]).slice(6))
+    +cell("日落",fmtTime(dy.sunset&&dy.sunset[0]).slice(6))
+    +'</div></div>';
+  var lo=Math.min.apply(null,dy.temperature_2m_min),hi=Math.max.apply(null,dy.temperature_2m_max),span=Math.max(hi-lo,1);
+  var WEEK=["周日","周一","周二","周三","周四","周五","周六"];
+  html+='<div class="card"><h2>未来 7 天</h2>';
+  for(var i=0;i<dy.time.length;i++){
+    var dt=new Date(dy.time[i]+"T00:00:00");
+    var label=i===0?"今天":i===1?"明天":WEEK[dt.getDay()];
+    var mn=dy.temperature_2m_min[i],mx=dy.temperature_2m_max[i];
+    var left=((mn-lo)/span*100).toFixed(1),width=Math.max((mx-mn)/span*100,3).toFixed(1);
+    var rain=dy.precipitation_probability_max?dy.precipitation_probability_max[i]:null;
+    html+='<div class="day"><div class="d">'+label+'<small>'+dy.time[i].slice(5)+'</small></div>'
+      +'<div><div style="margin-bottom:4px">'+esc(cond(dy.weather_code[i]))+'</div>'
+      +'<div class="barwrap"><span>'+Math.round(mn)+'°</span><span class="bar"><i style="left:'+left+'%;width:'+width+'%"></i></span><span>'+Math.round(mx)+'°</span></div></div>'
+      +'<div class="rain">'+(rain==null?"":"降水 "+rain+"%")+'</div></div>';
+  }
+  html+='</div>';
+  $("main").innerHTML=html;
+}
+function cell(k,v){return '<div class="cell"><div class="k">'+esc(k)+'</div><div class="v">'+esc(v)+'</div></div>'}
+
+var saved=null;
+try{saved=JSON.parse(localStorage.getItem("life_weather_city")||"null")}catch(e){}
+if(saved&&typeof saved.lat==="number"){load(saved.name,saved.lat,saved.lon,saved.sub)}
+else{load("北京",39.9075,116.39723,"中国 · 北京市")}
+</script>
+</body>
+</html>

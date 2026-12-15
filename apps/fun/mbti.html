@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MBTI 性格测试 · 60 题</title>
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:linear-gradient(160deg,#eef2ff,#fdf4ff);color:#1f2430;min-height:100vh}
+  .wrap{max-width:640px;margin:0 auto;padding:20px 16px 48px}
+  h1{font-size:26px;margin:12px 0 6px;text-align:center}
+  .sub{text-align:center;color:#6b7280;font-size:14px;margin:0 0 20px;line-height:1.6}
+  .card{background:#fff;border-radius:18px;padding:22px 18px;box-shadow:0 8px 30px rgba(80,70,180,.12)}
+  .dims{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+  .dim{background:#f5f6ff;border-radius:12px;padding:12px;font-size:13px;line-height:1.6}
+  .dim b{color:#4f46e5;font-size:15px}
+  button{font:inherit;cursor:pointer;border:none;border-radius:12px}
+  .primary{width:100%;padding:15px;background:#4f46e5;color:#fff;font-size:17px;font-weight:700}
+  .primary:active{background:#4338ca}
+  .ghost{padding:11px 18px;background:#eef0ff;color:#4f46e5;font-weight:600}
+  .bar{height:10px;background:#e5e7f5;border-radius:99px;overflow:hidden;margin:8px 0 4px}
+  .bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,#6366f1,#c026d3);border-radius:99px;transition:width .3s}
+  .meta{display:flex;justify-content:space-between;font-size:13px;color:#6b7280}
+  .q{font-size:20px;font-weight:700;line-height:1.55;margin:22px 0 18px;min-height:62px}
+  .opts{display:flex;flex-direction:column;gap:10px}
+  .opt{padding:14px;text-align:left;background:#f8f9ff;border:2px solid #e3e6fb;font-size:16px}
+  .opt.sel{border-color:#4f46e5;background:#eef0ff;font-weight:700}
+  .opt:active{border-color:#818cf8}
+  .nav{display:flex;justify-content:space-between;margin-top:18px}
+  .type{font-size:52px;font-weight:900;letter-spacing:4px;text-align:center;color:#4f46e5;margin:6px 0 0}
+  .nick{text-align:center;font-size:20px;font-weight:700;margin:2px 0 14px}
+  .desc{line-height:1.85;font-size:15px}
+  .row{margin:14px 0}
+  .row .lab{display:flex;justify-content:space-between;font-size:13px;color:#4b5563;margin-bottom:5px}
+  .row .lab b{color:#1f2430}
+  .track{height:12px;background:#fde8f5;border-radius:99px;overflow:hidden}
+  .track>i{display:block;height:100%;background:linear-gradient(90deg,#6366f1,#818cf8)}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
+  .tag{background:#eef0ff;color:#4338ca;border-radius:99px;padding:5px 12px;font-size:13px}
+  h3{margin:20px 0 6px;font-size:16px}
+  .note{font-size:12px;color:#9ca3af;text-align:center;margin-top:16px;line-height:1.7}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>🧭 MBTI 性格测试</h1>
+  <p class="sub">60 道题 · 四个维度 · 约 5 分钟<br>凭第一感觉作答，没有对错之分</p>
+
+  <section class="card" id="screen-start">
+    <div class="dims">
+      <div class="dim"><b>E / I</b><br>外向 / 内向<br>精力来源</div>
+      <div class="dim"><b>S / N</b><br>实感 / 直觉<br>获取信息的方式</div>
+      <div class="dim"><b>T / F</b><br>思考 / 情感<br>做决定的依据</div>
+      <div class="dim"><b>J / P</b><br>判断 / 感知<br>面对外部世界的态度</div>
+    </div>
+    <button class="primary" id="btn-start">开始测试</button>
+    <p class="note">结果仅供自我探索参考，不构成心理诊断。</p>
+  </section>
+
+  <section class="card" id="screen-quiz" hidden>
+    <div class="meta"><span id="q-index">第 1 / 60 题</span><span id="q-pct">0%</span></div>
+    <div class="bar"><i id="progress"></i></div>
+    <div class="q" id="q-text"></div>
+    <div class="opts" id="q-opts"></div>
+    <div class="nav">
+      <button class="ghost" id="btn-prev">← 上一题</button>
+      <button class="ghost" id="btn-restart">重新开始</button>
+    </div>
+  </section>
+
+  <section class="card" id="screen-result" hidden>
+    <p class="sub" style="margin:0">你的性格类型是</p>
+    <div class="type" id="r-type">INTJ</div>
+    <div class="nick" id="r-nick"></div>
+    <div id="r-bars"></div>
+    <p class="desc" id="r-desc"></p>
+    <h3>✨ 核心优势</h3>
+    <div class="tags" id="r-strengths"></div>
+    <h3>💼 适合领域</h3>
+    <div class="tags" id="r-fields"></div>
+    <h3>🌱 成长建议</h3>
+    <p class="desc" id="r-growth"></p>
+    <button class="primary" id="btn-retest" style="margin-top:18px">重新测试</button>
+    <p class="note">百分比表示该维度的倾向强度，接近 50% 说明两面都比较均衡。</p>
+  </section>
+</div>
+
+<script>
+'use strict';
+/* ===== 核心逻辑（与 UI 分离，可独立测试） ===== */
+// 每条：[维度, 该陈述倾向的字母, 陈述]；每维度 15 题，共 60 题
+var RAW = [
+  // E / I（15）
+  ['EI','E','在聚会中，我通常会主动认识新朋友'],
+  ['EI','E','和朋友待在一起能让我恢复精力'],
+  ['EI','E','我喜欢把想法说出来，边说边想'],
+  ['EI','E','团队讨论时，我的发言比较积极'],
+  ['EI','E','休息日我更愿意约人出门，而不是一个人待着'],
+  ['EI','E','认识陌生人对我来说不算负担'],
+  ['EI','E','我享受带动活动气氛的感觉'],
+  ['EI','E','有好消息时，我想马上分享给别人'],
+  ['EI','I','独处一段时间能让我真正放松下来'],
+  ['EI','I','我更喜欢一对一深聊，而不是大聚会'],
+  ['EI','I','发言前，我习惯先在心里组织好语言'],
+  ['EI','I','连续社交之后，我需要安静地恢复一下'],
+  ['EI','I','复杂想法我更愿意用文字表达，而不是当面说'],
+  ['EI','I','小圈子比大圈子更让我感到舒服'],
+  ['EI','I','我享受一个人专注做事的时光'],
+  // S / N（15）
+  ['SN','S','我更相信亲眼看到、亲耳听到的具体事实'],
+  ['SN','S','学新技能时，我喜欢先看实例和具体步骤'],
+  ['SN','S','我更关注事情现在是什么样，而不是将来可能怎样'],
+  ['SN','S','细节是否准确对我来说非常重要'],
+  ['SN','S','我偏好实用、能落地的解决方法'],
+  ['SN','S','记事时，我容易记住具体的细节'],
+  ['SN','S','做决定时，我很重视过往的实际经验'],
+  ['SN','S','我喜欢把任务拆成明确的小步骤来做'],
+  ['SN','N','我经常思考事物背后的规律和含义'],
+  ['SN','N','我喜欢想象未来有各种可能性'],
+  ['SN','N','灵感和直觉常常能指引我'],
+  ['SN','N','我对抽象概念和理论很感兴趣'],
+  ['SN','N','看问题时，我先抓整体框架，再看细节'],
+  ['SN','N','我喜欢用比喻来理解新事物'],
+  ['SN','N','新奇的想法比熟悉的方法更吸引我'],
+  // T / F（15）
+  ['TF','T','做决定时，我优先考虑逻辑是否自洽'],
+  ['TF','T','评价方案时，我看重客观标准和数据'],
+  ['TF','T','即使不中听，我也倾向于直接指出问题'],
+  ['TF','T','公平一致比照顾个别感受更重要'],
+  ['TF','T','争论时，我更在意谁的理由更成立'],
+  ['TF','T','我习惯分析完利弊之后再行动'],
+  ['TF','T','批评如果有道理，我能坦然接受'],
+  ['TF','T','规则应该对所有人一视同仁'],
+  ['TF','F','做决定时，我会优先考虑对人的影响'],
+  ['TF','F','别人情绪低落时，我很容易感同身受'],
+  ['TF','F','和谐的氛围对我来说非常重要'],
+  ['TF','F','我倾向于用温和的方式表达不同意见'],
+  ['TF','F','能够帮助到别人让我很有成就感'],
+  ['TF','F','做选择时，我会考虑是否符合自己的价值观'],
+  ['TF','F','被理解、被接纳对我很重要'],
+  // J / P（15）
+  ['JP','J','我喜欢提前做计划，并按计划推进'],
+  ['JP','J','事情有了明确结论，会让我感到安心'],
+  ['JP','J','我习惯列清单，并逐项完成'],
+  ['JP','J','截止日期之前，我通常会提前完成任务'],
+  ['JP','J','我的桌面和文件倾向于井井有条'],
+  ['JP','J','做完决定后，我不喜欢反复更改'],
+  ['JP','J','有日程安排的一天让我更有效率'],
+  ['JP','J','我喜欢把一件事做完，再开始下一件'],
+  ['JP','P','我喜欢保持选择开放，随机应变'],
+  ['JP','P','临近截止日期时，我的效率反而更高'],
+  ['JP','P','我享受探索各种新选项的过程'],
+  ['JP','P','计划太死板会让我感到束缚'],
+  ['JP','P','我经常同时推进好几件事情'],
+  ['JP','P','突发变化对我来说是乐趣，而不是麻烦'],
+  ['JP','P','我更喜欢边做边调整方向']
+];
+// 四个维度交错出题，避免同类题目扎堆
+function interleave(raw){
+  var groups = {EI:[],SN:[],TF:[],JP:[]};
+  raw.forEach(function(q){ groups[q[0]].push(q); });
+  var order = ['EI','SN','TF','JP'], out = [], i;
+  for(i = 0; i < 15; i++) order.forEach(function(d){ out.push(groups[d][i]); });
+  return out;
+}
+var QUESTIONS = interleave(RAW);
+var DIMS = [
+  {key:'EI', pos:'E', neg:'I', posName:'外向', negName:'内向'},
+  {key:'SN', pos:'S', neg:'N', posName:'实感', negName:'直觉'},
+  {key:'TF', pos:'T', neg:'F', posName:'思考', negName:'情感'},
+  {key:'JP', pos:'J', neg:'P', posName:'判断', negName:'感知'}
+];
+// answers: 与 QUESTIONS 等长，取值 1(非常不符合)~5(非常符合)
+function computeResult(answers){
+  if(!answers || answers.length !== QUESTIONS.length) throw new Error('answers length must be ' + QUESTIONS.length);
+  var scores = {EI:0, SN:0, TF:0, JP:0};
+  QUESTIONS.forEach(function(q, i){
+    var v = answers[i];
+    if(!(v >= 1 && v <= 5)) throw new Error('answer out of range: ' + v);
+    var dim = DIMS.filter(function(d){ return d.key === q[0]; })[0];
+    scores[q[0]] += (q[1] === dim.pos ? 1 : -1) * (v - 3);
+  });
+  var type = '', detail = {};
+  DIMS.forEach(function(d){
+    var s = scores[d.key];               // 范围 -30 ~ +30
+    var posPct = Math.round((s + 30) / 60 * 100);
+    var letter = s >= 0 ? d.pos : d.neg;
+    type += letter;
+    detail[d.key] = {score:s, posPct:posPct, negPct:100 - posPct, letter:letter,
+                     pos:d.pos, neg:d.neg, posName:d.posName, negName:d.negName};
+  });
+  return {type:type, scores:scores, detail:detail};
+}
+var TYPES = {
+  INTJ:{nick:'建筑师 · 战略家',desc:'独立、理性、目光长远，喜欢把复杂问题拆解成可执行的系统。内心有一套自己的标准，不太在意别人的眼光，认定目标后会安静而坚定地推进。',strengths:['战略思维','独立自主','逻辑严密','意志坚定'],fields:['科研','软件架构','战略咨询','投资分析'],growth:'多把想法说出来与人核对，适时关注他人的感受，会让你的计划更容易落地。'},
+  INTP:{nick:'逻辑学家 · 思想家',desc:'好奇心旺盛，热爱探索事物的原理。喜欢在脑海里构建模型，对不一致的逻辑异常敏感，享受智力上的挑战胜过世俗的成功。',strengths:['分析能力','好奇心','客观理性','创造力'],fields:['科学研究','编程开发','数学','哲学'],growth:'把想法转化为行动，哪怕先做一个粗糙的版本，也胜过无限推演。'},
+  ENTJ:{nick:'指挥官 · 领导者',desc:'果断、有魄力，天生的组织者。善于制定目标、调动资源、推动团队前进，对低效和拖延零容忍。',strengths:['领导力','决断力','效率至上','自信'],fields:['企业管理','创业','项目管理','法律'],growth:'留一点耐心倾听不同意见，强势之外多一分体谅，团队会走得更远。'},
+  ENTP:{nick:'辩论家 · 发明家',desc:'思维敏捷、点子不断，喜欢挑战常规。享受思想的碰撞，擅长从多角度看问题，是天生的头脑风暴发起者。',strengths:['创新思维','反应敏捷','感染力','适应力'],fields:['创业','产品策划','市场营销','媒体'],growth:'选定一两个方向深耕到底，把开局的热情转化为完成的作品。'},
+  INFJ:{nick:'提倡者 · 理想主义者',desc:'安静而坚定，内心有强烈的价值感和使命感。善于洞察人心，追求有意义的人生，希望世界因自己而变得更好一点。',strengths:['洞察力','同理心','坚定信念','创造力'],fields:['心理咨询','写作','教育','公益'],growth:'学会照顾自己的精力与边界，你的理想需要可持续的体力来支撑。'},
+  INFP:{nick:'调停者 · 梦想家',desc:'温柔、理想主义，内心世界丰富。对美和真诚格外敏感，忠于自己的价值观，希望生活与内心的信念保持一致。',strengths:['同理心','想象力','真诚','包容'],fields:['文学艺术','心理咨询','设计','教育'],growth:'把梦想拆成小步骤付诸行动，现实中的一点进展胜过完美的想象。'},
+  ENFJ:{nick:'主人公 · 教导者',desc:'热情、有感染力，天生的导师型人物。善于发现他人的潜力，并乐于帮助别人成长，在群体中自然成为凝聚人心的核心。',strengths:['感染力','同理心','组织力','利他精神'],fields:['教育培训','人力资源','公共事务','咨询'],growth:'在照顾所有人之前，先确认自己的需求也被满足。'},
+  ENFP:{nick:'竞选者 · 激励者',desc:'热情洋溢、充满活力，对人和新想法都充满好奇。善于发现可能性，并能把周围人的热情点燃，生活在他们眼中处处是机会。',strengths:['热情','创造力','亲和力','洞察人心'],fields:['创意行业','公关传播','创业','教育'],growth:'给热情配上专注和收尾的习惯，你的影响力会成倍放大。'},
+  ISTJ:{nick:'物流师 · 守护者',desc:'踏实、可靠、重承诺。做事有条理、讲规则，是团队里最值得信赖的那个人，答应的事一定会做到。',strengths:['责任心','细致严谨','可靠','条理性'],fields:['财务审计','行政管理','工程','法务'],growth:'偶尔尝试新方法，变化不一定是风险，也可能是机会。'},
+  ISFJ:{nick:'守卫者 · 保护者',desc:'温和、细心、默默付出。善于记住他人的需求并体贴地满足，是朋友和家人最安心的后盾。',strengths:['体贴','记忆力','耐心','忠诚'],fields:['医疗护理','教育','行政支持','社会工作'],growth:'学会表达自己的需求并适当说“不”，你的付出值得被看见。'},
+  ESTJ:{nick:'总经理 · 执行者',desc:'务实、果断、讲秩序。善于组织人和事、制定规则并确保执行，是天生的管理者和秩序维护者。',strengths:['执行力','组织力','果断','责任心'],fields:['运营管理','军警政法','项目管理','金融'],growth:'在效率之外多听听他人的感受，柔软一点反而更有权威。'},
+  ESFJ:{nick:'执政官 · 照顾者',desc:'热心、合群、乐于助人。重视和谐与归属感，善于营造温暖的氛围，是聚会和团队里的黏合剂。',strengths:['亲和力','责任心','合作精神','体贴'],fields:['客户服务','教育','医疗','社区工作'],growth:'不必让所有人都满意，适时把自己的感受放在前面。'},
+  ISTP:{nick:'鉴赏家 · 工匠',desc:'冷静、灵活、动手能力强。喜欢拆解和修理事物，在危机中保持镇定，享受用双手解决实际问题的成就感。',strengths:['动手能力','冷静','灵活应变','观察力'],fields:['工程技术','机械维修','运动','应急救援'],growth:'多与人分享你的想法和计划，合作能放大你的本事。'},
+  ISFP:{nick:'探险家 · 艺术家',desc:'温和、敏感、热爱美。活在当下，享受感官体验，用自己的方式表达内心，不喜欢被规则和标签束缚。',strengths:['审美','同理心','灵活','真诚'],fields:['艺术设计','音乐','摄影','手工艺'],growth:'为热爱的事做一点长期规划，自由与积累可以兼得。'},
+  ESTP:{nick:'企业家 · 行动派',desc:'精力充沛、反应迅速，享受刺激和挑战。善于把握眼前的机会，是天生的谈判者和行动派。',strengths:['行动力','应变能力','说服力','乐观'],fields:['销售','创业','体育','危机公关'],growth:'行动前多想一步后果，长远布局会让你的冲劲更有价值。'},
+  ESFP:{nick:'表演者 · 娱乐家',desc:'开朗、热情、热爱生活。走到哪里都能带来欢笑，善于享受当下，也乐于让身边的人一起开心。',strengths:['感染力','乐观','亲和力','观察力'],fields:['演艺传媒','活动策划','销售','旅游服务'],growth:'为未来留一点规划和储蓄，快乐可以更持久。'}
+};
+globalThis.__MBTI_CORE__ = {QUESTIONS:QUESTIONS, DIMS:DIMS, TYPES:TYPES, computeResult:computeResult};
+
+/* ===== UI ===== */
+if (typeof document !== 'undefined' && document.getElementById('screen-start')) {
+  var OPTIONS = [
+    {v:5,t:'非常符合'}, {v:4,t:'比较符合'}, {v:3,t:'说不好 / 中立'},
+    {v:2,t:'不太符合'}, {v:1,t:'非常不符合'}
+  ];
+  var answers = new Array(QUESTIONS.length).fill(0), idx = 0;
+  var $ = function(id){ return document.getElementById(id); };
+  function show(id){
+    ['screen-start','screen-quiz','screen-result'].forEach(function(s){ $(s).hidden = s !== id; });
+    window.scrollTo(0,0);
+  }
+  function renderQ(){
+    $('q-index').textContent = '第 ' + (idx + 1) + ' / ' + QUESTIONS.length + ' 题';
+    var pct = Math.round(idx / QUESTIONS.length * 100);
+    $('q-pct').textContent = pct + '%';
+    $('progress').style.width = pct + '%';
+    $('q-text').textContent = QUESTIONS[idx][2];
+    var box = $('q-opts'); box.innerHTML = '';
+    OPTIONS.forEach(function(o){
+      var b = document.createElement('button');
+      b.className = 'opt' + (answers[idx] === o.v ? ' sel' : '');
+      b.textContent = o.t;
+      b.onclick = function(){
+        answers[idx] = o.v;
+        if (idx < QUESTIONS.length - 1) { idx++; renderQ(); }
+        else renderResult();
+      };
+      box.appendChild(b);
+    });
+    $('btn-prev').style.visibility = idx === 0 ? 'hidden' : 'visible';
+  }
+  function renderResult(){
+    var r = computeResult(answers), info = TYPES[r.type];
+    $('r-type').textContent = r.type;
+    $('r-nick').textContent = info.nick;
+    $('r-desc').textContent = info.desc;
+    $('r-growth').textContent = info.growth;
+    var bars = $('r-bars'); bars.innerHTML = '';
+    DIMS.forEach(function(d){
+      var det = r.detail[d.key];
+      var row = document.createElement('div'); row.className = 'row';
+      row.innerHTML = '<div class="lab"><span><b>' + d.pos + ' ' + d.posName + '</b> ' + det.posPct + '%</span>' +
+        '<span>' + det.negPct + '% <b>' + d.neg + ' ' + d.negName + '</b></span></div>' +
+        '<div class="track"><i style="width:' + det.posPct + '%"></i></div>';
+      bars.appendChild(row);
+    });
+    function tags(id, arr){
+      var box = $(id); box.innerHTML = '';
+      arr.forEach(function(t){ var s = document.createElement('span'); s.className = 'tag'; s.textContent = t; box.appendChild(s); });
+    }
+    tags('r-strengths', info.strengths);
+    tags('r-fields', info.fields);
+    show('screen-result');
+  }
+  function reset(){ answers = new Array(QUESTIONS.length).fill(0); idx = 0; }
+  $('btn-start').onclick = function(){ reset(); show('screen-quiz'); renderQ(); };
+  $('btn-prev').onclick = function(){ if (idx > 0) { idx--; renderQ(); } };
+  $('btn-restart').onclick = function(){ reset(); show('screen-start'); };
+  $('btn-retest').onclick = function(){ reset(); show('screen-quiz'); renderQ(); };
+}
+</script>
+</body>
+</html>

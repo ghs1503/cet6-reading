@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>数独</title>
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:linear-gradient(160deg,#fff7ed,#eff6ff);color:#1f2430;min-height:100vh}
+  .wrap{max-width:480px;margin:0 auto;padding:16px 14px 40px}
+  h1{font-size:24px;text-align:center;margin:6px 0 12px}
+  .hud{display:flex;gap:10px;margin-bottom:12px}
+  .stat{flex:1;background:#fff;border-radius:12px;padding:9px;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+  .stat .n{font-size:19px;font-weight:800;color:#ea580c}
+  .stat .l{font-size:12px;color:#6b7280}
+  .diffs{display:flex;gap:8px;margin-bottom:12px}
+  button{font:inherit;cursor:pointer;border:none;border-radius:12px}
+  .diff{flex:1;padding:11px;background:#fff;color:#4b5563;font-weight:700;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+  .diff.on{background:#ea580c;color:#fff}
+  .grid{display:grid;grid-template-columns:repeat(9,1fr);background:#1f2430;border:3px solid #1f2430;border-radius:10px;overflow:hidden;gap:1px;aspect-ratio:1}
+  .cell{background:#fff;border:none;border-radius:0;font-size:clamp(17px,5.6vw,26px);font-weight:600;color:#2563eb;padding:0;display:flex;align-items:center;justify-content:center;aspect-ratio:1;position:relative}
+  .cell.given{color:#111827;font-weight:800;background:#f3f4f6}
+  .cell.sel{background:#ffedd5;box-shadow:inset 0 0 0 3px #ea580c}
+  .cell.same{background:#dbeafe}
+  .cell.peer{background:#f8fafc}
+  .cell.wrong{color:#dc2626;background:#fee2e2}
+  .cell.hinted{color:#059669}
+  .cell.br{box-shadow:inset -2px 0 0 #1f2430}
+  .cell.bb{box-shadow:inset 0 -2px 0 #1f2430}
+  .cell.br.bb{box-shadow:inset -2px 0 0 #1f2430,inset 0 -2px 0 #1f2430}
+  .cell.sel.br{box-shadow:inset 0 0 0 3px #ea580c}
+  .msg{text-align:center;min-height:24px;font-size:14px;color:#b91c1c;margin:10px 0 2px;font-weight:600}
+  .msg.ok{color:#059669}
+  .pad{display:grid;grid-template-columns:repeat(9,1fr);gap:6px;margin:8px 0 12px}
+  .pad button{padding:13px 0;background:#fff;font-size:20px;font-weight:800;color:#1d4ed8;box-shadow:0 2px 8px rgba(0,0,0,.07);touch-action:manipulation}
+  .pad button:active{background:#ffedd5}
+  .pad button small{display:block;font-size:10px;color:#9ca3af;font-weight:600}
+  .pad button.done{opacity:.32}
+  .actions{display:flex;gap:8px}
+  .actions button{flex:1;padding:13px;font-weight:700;background:#fff;color:#374151;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+  .actions .primary{background:#ea580c;color:#fff}
+  .hint{text-align:center;color:#6b7280;font-size:13px;line-height:1.8;margin-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>🔢 数独</h1>
+  <div class="hud">
+    <div class="stat"><div class="n" id="timer">00:00</div><div class="l">用时</div></div>
+    <div class="stat"><div class="n" id="mistakes">0</div><div class="l">错误次数</div></div>
+    <div class="stat"><div class="n" id="remain">-</div><div class="l">剩余空格</div></div>
+  </div>
+  <div class="diffs">
+    <button class="diff" data-diff="easy">简单</button>
+    <button class="diff on" data-diff="medium">中等</button>
+    <button class="diff" data-diff="hard">困难</button>
+  </div>
+  <div class="grid" id="grid"></div>
+  <div class="msg" id="msg">点选空格，再点下方数字填入</div>
+  <div class="pad" id="pad"></div>
+  <div class="actions">
+    <button id="btn-erase">⌫ 擦除</button>
+    <button id="btn-hint">💡 提示</button>
+    <button class="primary" id="btn-new">↻ 新题目</button>
+  </div>
+  <p class="hint">每行、每列、每个 3×3 宫格内 1–9 各出现一次<br>题目保证有且仅有一个解；填错会标红并计数<br>电脑可用键盘 1–9 填数、方向键移动、退格擦除</p>
+</div>
+
+<script>
+'use strict';
+/* ===== 核心逻辑（与 UI 分离，可独立测试） =====
+   棋盘用长度 81 的数组表示，0 = 空，行优先。 */
+var REMOVALS = {easy:36, medium:46, hard:54};
+
+function shuffle(arr, rng){
+  rng = rng || Math.random;
+  for (var i = arr.length - 1; i > 0; i--) {
+    var j = Math.floor(rng() * (i + 1)), t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+  }
+  return arr;
+}
+function candidates(grid, idx){
+  var r = Math.floor(idx / 9), c = idx % 9, used = {}, i, j;
+  for (i = 0; i < 9; i++) { used[grid[r * 9 + i]] = 1; used[grid[i * 9 + c]] = 1; }
+  var br = Math.floor(r / 3) * 3, bc = Math.floor(c / 3) * 3;
+  for (i = 0; i < 3; i++) for (j = 0; j < 3; j++) used[grid[(br + i) * 9 + bc + j]] = 1;
+  var out = [];
+  for (i = 1; i <= 9; i++) if (!used[i]) out.push(i);
+  return out;
+}
+// 位掩码求解器：行/列/宫各用 9 位掩码记录已用数字，MRV 选格
+function popcount(x){ var n = 0; while (x) { x &= x - 1; n++; } return n; }
+function boxOf(r, c){ return Math.floor(r / 3) * 3 + Math.floor(c / 3); }
+function buildMasks(grid){
+  var row = new Array(9).fill(0), col = new Array(9).fill(0), box = new Array(9).fill(0);
+  for (var i = 0; i < 81; i++) {
+    var v = grid[i]; if (!v) continue;
+    if (v < 1 || v > 9) return null;
+    var r = Math.floor(i / 9), c = i % 9, b = boxOf(r, c), bit = 1 << v;
+    if ((row[r] & bit) || (col[c] & bit) || (box[b] & bit)) return null;  // 已有冲突
+    row[r] |= bit; col[c] |= bit; box[b] |= bit;
+  }
+  return {row:row, col:col, box:box};
+}
+// 通用回溯：统计解数（到 limit 停）；collect=true 时保存第一个解；rng 非空时随机试数
+function search(gridIn, limit, collect, rng){
+  var grid = gridIn.slice(), masks = buildMasks(grid);
+  if (!masks) return {count:0, solution:null};
+  var count = 0, solution = null;
+  (function dfs(){
+    if (count >= limit) return;
+    var best = -1, bestMask = 0, bestN = 10;
+    for (var i = 0; i < 81; i++) {
+      if (grid[i]) continue;
+      var r = Math.floor(i / 9), c = i % 9;
+      var mask = ~(masks.row[r] | masks.col[c] | masks.box[boxOf(r, c)]) & 0x3FE;
+      var n = popcount(mask);
+      if (n === 0) return;                       // 死路
+      if (n < bestN) { best = i; bestMask = mask; bestN = n; if (n === 1) break; }
+    }
+    if (best === -1) { count++; if (collect && !solution) solution = grid.slice(); return; }
+    var digits = [];
+    for (var d = 1; d <= 9; d++) if (bestMask & (1 << d)) digits.push(d);
+    if (rng) shuffle(digits, rng);
+    var br = Math.floor(best / 9), bc = best % 9, bb = boxOf(br, bc);
+    for (var k = 0; k < digits.length; k++) {
+      var bit = 1 << digits[k];
+      grid[best] = digits[k];
+      masks.row[br] |= bit; masks.col[bc] |= bit; masks.box[bb] |= bit;
+      dfs();
+      grid[best] = 0;
+      masks.row[br] &= ~bit; masks.col[bc] &= ~bit; masks.box[bb] &= ~bit;
+      if (count >= limit) return;
+    }
+  })();
+  return {count:count, solution:solution};
+}
+// 统计解的个数，达到 limit 提前停止（用于唯一解判定）
+function countSolutions(grid, limit){ return search(grid, limit || 2, false, null).count; }
+function solve(grid){ return search(grid, 1, true, null).solution; }
+function isCompleteValid(grid){
+  if (!grid || grid.length !== 81) return false;
+  var i, j, seen;
+  for (i = 0; i < 9; i++) {
+    var row = {}, col = {}, box = {};
+    for (j = 0; j < 9; j++) {
+      var a = grid[i * 9 + j], b = grid[j * 9 + i];
+      var c = grid[(Math.floor(i / 3) * 3 + Math.floor(j / 3)) * 9 + (i % 3) * 3 + (j % 3)];
+      if (a < 1 || a > 9 || row[a] || col[b] || box[c]) return false;
+      row[a] = col[b] = box[c] = 1;
+    }
+  }
+  return true;
+}
+// 随机生成完整解
+function generateFull(rng){
+  return search(new Array(81).fill(0), 1, true, rng || Math.random).solution;
+}
+// 挖空生成题目：逐格尝试挖掉，挖后仍须唯一解，否则还原
+function generatePuzzle(difficulty, rng){
+  rng = rng || Math.random;
+  var target = REMOVALS[difficulty] || REMOVALS.medium;
+  var solution = generateFull(rng);
+  var puzzle = solution.slice(), removed = 0;
+  var order = shuffle(Array.from({length:81}, function(_, i){ return i; }), rng);
+  for (var k = 0; k < order.length && removed < target; k++) {
+    var idx = order[k], backup = puzzle[idx];
+    puzzle[idx] = 0;
+    if (countSolutions(puzzle, 2) !== 1) puzzle[idx] = backup;
+    else removed++;
+  }
+  return {puzzle:puzzle, solution:solution, removed:removed, difficulty:difficulty};
+}
+globalThis.__SUDOKU_CORE__ = {REMOVALS:REMOVALS, candidates:candidates, countSolutions:countSolutions,
+  solve:solve, isCompleteValid:isCompleteValid, generateFull:generateFull, generatePuzzle:generatePuzzle};
+
+/* ===== UI ===== */
+if (typeof document !== 'undefined' && document.getElementById('grid')) {
+  var $ = function(id){ return document.getElementById(id); };
+  var difficulty = 'medium';
+  var puzzle = [], solution = [], board = [], given = [], hinted = [];
+  var selected = -1, mistakes = 0, hints = 0, finished = false;
+  var startAt = 0, timerId = null, elapsedBefore = 0;
+
+  function fmt(sec){
+    var m = Math.floor(sec / 60), s = sec % 60;
+    return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+  }
+  function elapsed(){ return elapsedBefore + (startAt ? Math.floor((Date.now() - startAt) / 1000) : 0); }
+  function startTimer(){
+    stopTimer(); startAt = Date.now();
+    timerId = setInterval(function(){ $('timer').textContent = fmt(elapsed()); }, 500);
+    $('timer').textContent = fmt(elapsed());
+  }
+  function stopTimer(){
+    if (timerId) clearInterval(timerId);
+    timerId = null;
+    if (startAt) { elapsedBefore = elapsed(); startAt = 0; }
+  }
+  function setMsg(text, ok){
+    $('msg').textContent = text;
+    $('msg').className = 'msg' + (ok ? ' ok' : '');
+  }
+  function peers(idx){
+    var r = Math.floor(idx / 9), c = idx % 9, set = {}, i, j;
+    for (i = 0; i < 9; i++) { set[r * 9 + i] = 1; set[i * 9 + c] = 1; }
+    var br = Math.floor(r / 3) * 3, bc = Math.floor(c / 3) * 3;
+    for (i = 0; i < 3; i++) for (j = 0; j < 3; j++) set[(br + i) * 9 + bc + j] = 1;
+    return set;
+  }
+  function render(){
+    var grid = $('grid');
+    if (!grid.children.length) {
+      for (var i = 0; i < 81; i++) {
+        (function(idx){
+          var b = document.createElement('button');
+          b.className = 'cell';
+          b.onclick = function(){ selected = idx; render(); };
+          grid.appendChild(b);
+        })(i);
+      }
+    }
+    var peerSet = selected >= 0 ? peers(selected) : {};
+    var selVal = selected >= 0 ? board[selected] : 0;
+    var remain = 0, counts = {};
+    board.forEach(function(v){ if (v) counts[v] = (counts[v] || 0) + 1; else remain++; });
+    for (var k = 0; k < 81; k++) {
+      var cell = grid.children[k], r = Math.floor(k / 9), c = k % 9;
+      cell.textContent = board[k] ? board[k] : '';
+      var cls = 'cell';
+      if (given[k]) cls += ' given';
+      if (hinted[k]) cls += ' hinted';
+      if (board[k] && board[k] !== solution[k]) cls += ' wrong';
+      if (k === selected) cls += ' sel';
+      else if (selVal && board[k] === selVal) cls += ' same';
+      else if (peerSet[k]) cls += ' peer';
+      if (c === 2 || c === 5) cls += ' br';
+      if (r === 2 || r === 5) cls += ' bb';
+      cell.className = cls;
+    }
+    $('mistakes').textContent = mistakes;
+    $('remain').textContent = remain;
+    var pad = $('pad');
+    for (var n = 1; n <= 9; n++) {
+      var btn = pad.children[n - 1];
+      if (btn) {
+        btn.className = (counts[n] || 0) >= 9 ? 'done' : '';
+        btn.querySelector('small').textContent = '剩 ' + Math.max(0, 9 - (counts[n] || 0));
+      }
+    }
+  }
+  function checkWin(){
+    for (var i = 0; i < 81; i++) if (board[i] !== solution[i]) return false;
+    finished = true;
+    stopTimer();
+    $('timer').textContent = fmt(elapsedBefore);
+    setMsg('🎉 恭喜完成！用时 ' + fmt(elapsedBefore) + '，错误 ' + mistakes + ' 次，提示 ' + hints + ' 次', true);
+    return true;
+  }
+  function fill(n){
+    if (finished) return;
+    if (selected < 0) { setMsg('先点选一个空格'); return; }
+    if (given[selected]) { setMsg('这是题目给定的数字，不能修改'); return; }
+    if (board[selected] === solution[selected] && board[selected] !== 0) { setMsg('这一格已经填对了 ✓', true); return; }
+    board[selected] = n;
+    if (n !== solution[selected]) {
+      mistakes++;
+      setMsg('✗ 这一格不是 ' + n + '，再想想（错误 ' + mistakes + ' 次）');
+    } else {
+      setMsg('✓ 填对了', true);
+    }
+    render();
+    checkWin();
+  }
+  function newGame(){
+    setMsg('正在生成题目（保证唯一解）…', true);
+    stopTimer(); elapsedBefore = 0; $('timer').textContent = '00:00';
+    setTimeout(function(){
+      var g = generatePuzzle(difficulty);
+      puzzle = g.puzzle; solution = g.solution;
+      board = puzzle.slice();
+      given = puzzle.map(function(v){ return v !== 0; });
+      hinted = new Array(81).fill(false);
+      selected = board.indexOf(0);
+      mistakes = 0; hints = 0; finished = false;
+      render();
+      setMsg('新题目已生成，共 ' + g.removed + ' 个空格，加油！', true);
+      startTimer();
+    }, 30);
+  }
+  // 数字键盘
+  (function buildPad(){
+    var pad = $('pad');
+    for (var n = 1; n <= 9; n++) {
+      (function(num){
+        var b = document.createElement('button');
+        b.innerHTML = num + '<small>剩 9</small>';
+        b.onclick = function(){ fill(num); };
+        pad.appendChild(b);
+      })(n);
+    }
+  })();
+  document.querySelectorAll('.diff').forEach(function(b){
+    b.onclick = function(){
+      difficulty = b.dataset.diff;
+      document.querySelectorAll('.diff').forEach(function(x){ x.className = 'diff' + (x === b ? ' on' : ''); });
+      newGame();
+    };
+  });
+  $('btn-new').onclick = newGame;
+  $('btn-erase').onclick = function(){
+    if (finished || selected < 0 || given[selected]) return;
+    if (board[selected] === solution[selected] && board[selected] !== 0) { setMsg('填对的数字不能擦除'); return; }
+    board[selected] = 0;
+    setMsg('已擦除', true);
+    render();
+  };
+  $('btn-hint').onclick = function(){
+    if (finished) return;
+    var target = -1;
+    if (selected >= 0 && board[selected] !== solution[selected]) target = selected;
+    else for (var i = 0; i < 81; i++) if (board[i] !== solution[i]) { target = i; break; }
+    if (target < 0) return;
+    board[target] = solution[target];
+    hinted[target] = true;
+    selected = target;
+    hints++;
+    setMsg('💡 已提示一格：' + solution[target] + '（累计提示 ' + hints + ' 次）', true);
+    render();
+    checkWin();
+  };
+  document.addEventListener('keydown', function(e){
+    if (e.key >= '1' && e.key <= '9') { fill(parseInt(e.key, 10)); return; }
+    if (e.key === 'Backspace' || e.key === 'Delete' || e.key === '0') { e.preventDefault(); $('btn-erase').click(); return; }
+    if (selected < 0) return;
+    var r = Math.floor(selected / 9), c = selected % 9;
+    if (e.key === 'ArrowUp') r = Math.max(0, r - 1);
+    else if (e.key === 'ArrowDown') r = Math.min(8, r + 1);
+    else if (e.key === 'ArrowLeft') c = Math.max(0, c - 1);
+    else if (e.key === 'ArrowRight') c = Math.min(8, c + 1);
+    else return;
+    e.preventDefault();
+    selected = r * 9 + c;
+    render();
+  });
+  newGame();
+}
+</script>
+</body>
+</html>
