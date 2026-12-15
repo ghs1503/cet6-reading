@@ -4,83 +4,155 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <title>扫雷</title>
+<meta name="description" content="扫雷：初级/中级/高级三档，首击安全，双击展开，长按插旗，各档最佳成绩保存在本机。">
 <style>
-  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#0f172a;color:#e2e8f0;min-height:100vh}
-  .wrap{max-width:640px;margin:0 auto;padding:16px 14px 40px}
-  h1{font-size:24px;text-align:center;margin:6px 0 12px}
-  .hud{display:flex;gap:10px;margin-bottom:12px}
-  .stat{flex:1;background:#1e293b;border-radius:12px;padding:10px;text-align:center;min-width:0}
-  .stat .n{font-size:22px;font-weight:800;color:#4ade80;white-space:nowrap}
-  .stat .l{font-size:12px;color:#94a3b8}
-  .board-wrap{position:relative;background:#1e293b;border:2px solid #334155;border-radius:14px;padding:10px}
-  .scroll{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;padding-bottom:2px}
-  .grid{display:grid;gap:3px;width:max-content;margin:0 auto}
-  .cell{width:var(--cell,34px);height:var(--cell,34px);padding:0;border-radius:6px;background:#334155;color:#e2e8f0;
-        font:inherit;font-weight:800;font-size:calc(var(--cell,34px)*.52);line-height:1;cursor:pointer;
-        display:flex;align-items:center;justify-content:center;user-select:none;-webkit-user-select:none;
-        touch-action:manipulation}
-  .cell:active{background:#475569}
-  .cell.open{background:#0f172a;cursor:default}
-  .cell.open:active{background:#0f172a}
-  .cell.boom{background:#dc2626}
-  .cell.wrong{background:#7f1d1d}
-  .cell[data-n="1"]{color:#60a5fa}.cell[data-n="2"]{color:#4ade80}.cell[data-n="3"]{color:#f87171}
-  .cell[data-n="4"]{color:#a78bfa}.cell[data-n="5"]{color:#fb923c}.cell[data-n="6"]{color:#2dd4bf}
-  .cell[data-n="7"]{color:#f472b6}.cell[data-n="8"]{color:#cbd5e1}
-  .overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(2,6,23,.78);text-align:center;padding:20px;border-radius:12px;z-index:2}
-  .overlay .big{font-size:26px;font-weight:800}
-  .overlay .small{color:#94a3b8;font-size:14px;line-height:1.7}
-  [hidden]{display:none!important}
-  .controls{display:flex;gap:10px;margin:14px 0;flex-wrap:wrap}
-  button{font:inherit;cursor:pointer;border:none;border-radius:12px}
-  .primary{flex:1;padding:14px;background:#22c55e;color:#052e16;font-size:17px;font-weight:800;min-width:130px}
-  .primary:active{background:#16a34a}
-  .ghost{padding:14px 16px;background:#1e293b;color:#e2e8f0;font-weight:700}
-  .ghost.on{background:#b45309;color:#fff7ed}
-  select{font:inherit;padding:0 12px;border-radius:12px;border:2px solid #334155;background:#1e293b;color:#e2e8f0;font-weight:700;min-height:52px}
-  .overlay button{padding:12px 22px;background:#22c55e;color:#052e16;font-weight:800;font-size:16px}
-  .status{text-align:center;color:#94a3b8;font-size:14px;min-height:22px}
-  .hint{text-align:center;color:#64748b;font-size:13px;line-height:1.8;margin-top:14px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--bg:#f2f1ec;--panel:#fff;--ink:#2f2e2a;--muted:#7a766b;--faint:#b8b2a4;
+ --line:#ddd8ca;--accent:#8f7a66;--accent-d:#776e65}
+body{margin:0;background:var(--bg);color:var(--ink);
+ font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-size:15px}
+.mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
+.topbar{border-bottom:1px solid var(--line);background:var(--panel)}
+.topbar-in{max-width:720px;margin:auto;padding:0 14px;height:42px;display:flex;align-items:center;gap:8px;font-size:13px}
+.topbar a{color:var(--muted);text-decoration:none}
+.topbar a:hover{color:var(--ink);text-decoration:underline}
+.topbar .sep{color:var(--faint)}
+.topbar .cur{color:var(--ink);font-weight:600}
+.topbar .sp{flex:1}
+.wrap{max-width:720px;margin:0 auto;padding:20px 14px 44px}
+.head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+h1{font-size:24px;margin:0}
+.tabs{display:flex;gap:2px;font-size:13.5px;margin-left:auto}
+.tabs button{font:inherit;background:none;border:0;padding:5px 10px;border-radius:4px;color:var(--muted);cursor:pointer}
+.tabs button:hover{color:var(--ink)}
+.tabs button.on{color:var(--ink);font-weight:700;background:#e9e5d8}
+.sub{color:var(--muted);font-size:13px;margin:6px 0 14px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px}
+.hud{display:flex;align-items:center;gap:14px;padding:2px 2px 12px;border-bottom:1px solid #eee9da;margin-bottom:12px}
+.led{background:#1c1c1c;color:#ff3b30;border-radius:4px;padding:3px 8px;min-width:64px;text-align:center;
+ font-family:ui-monospace,Menlo,Consolas,monospace;font-size:24px;font-weight:700;letter-spacing:2px;line-height:1.25}
+.hud .lab{font-size:11px;color:var(--muted);text-align:center;margin-top:3px}
+.face{margin:0 auto;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);
+ background:#fdf6d8;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.face:hover{border-color:var(--accent)}
+.face:active{background:#f7ecc0}
+.board-wrap{position:relative}
+.scroll{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;padding-bottom:2px}
+.grid{display:grid;gap:2px;width:max-content;margin:0 auto}
+.cell{width:var(--cell,34px);height:var(--cell,34px);padding:0;border-radius:3px;
+ background:#d7dee8;border:1px solid #b9c4d4;color:var(--ink);
+ font:inherit;font-weight:700;font-size:calc(var(--cell,34px)*.55);line-height:1;cursor:pointer;
+ display:flex;align-items:center;justify-content:center;user-select:none;-webkit-user-select:none;
+ touch-action:manipulation;font-family:ui-monospace,Menlo,Consolas,monospace}
+.cell:hover{background:#c9d4e2}
+.cell:active{background:#bcc9da}
+.cell.open{background:#f4f4f2;border-color:#e2e2de;cursor:default}
+.cell.open:hover,.cell.open:active{background:#f4f4f2}
+.cell.boom{background:#e5484d;border-color:#c93a3e}
+.cell.wrong{background:#f6d5d3}
+.cell svg{width:72%;height:72%;display:block;pointer-events:none}
+.cell[data-n="1"]{color:#2456c8}.cell[data-n="2"]{color:#1e7d32}.cell[data-n="3"]{color:#d32f2f}
+.cell[data-n="4"]{color:#283593}.cell[data-n="5"]{color:#8e2727}.cell[data-n="6"]{color:#00838f}
+.cell[data-n="7"]{color:#212121}.cell[data-n="8"]{color:#757575}
+.overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+ gap:12px;background:rgba(250,249,245,.86);text-align:center;padding:20px;border-radius:6px;z-index:2}
+.overlay .big{font-size:24px;font-weight:700}
+.overlay .small{color:var(--muted);font-size:14px;line-height:1.7}
+[hidden]{display:none!important}
+.status{text-align:center;color:var(--muted);font-size:13.5px;min-height:22px;margin:12px 0 0}
+.statline{display:flex;gap:20px;flex-wrap:wrap;justify-content:center;margin-top:8px;font-size:13px;color:var(--muted)}
+.statline b{color:var(--ink);margin-left:5px}
+.controls{display:flex;gap:8px;margin:14px 0 0;flex-wrap:wrap;justify-content:center}
+button.btn{font:inherit;font-size:14px;background:var(--accent);color:#fff;border:1px solid var(--accent);
+ border-radius:5px;padding:9px 18px;cursor:pointer;font-weight:700}
+button.btn:hover{background:var(--accent-d)}
+button.ghostb{font:inherit;font-size:14px;background:var(--panel);color:var(--accent-d);
+ border:1px solid var(--line);border-radius:5px;padding:9px 14px;cursor:pointer;
+ display:inline-flex;align-items:center;gap:7px}
+button.ghostb:hover{border-color:var(--accent);color:var(--ink)}
+button.ghostb.on{background:#efece2;color:var(--ink);font-weight:700;border-color:var(--accent)}
+button.ghostb svg{width:14px;height:14px}
+.bestbox{margin-top:14px}
+.bestbox h2{font-size:14px;margin:0 0 8px}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{padding:6px 8px;border-bottom:1px solid #eee9da;text-align:left}
+th{color:var(--muted);font-weight:600}
+td.num,th.num{text-align:right}
+tr.cur td{font-weight:700}
+.help{color:var(--muted);font-size:13px;line-height:1.9;margin-top:20px}
+.help h2{color:var(--ink);font-size:14px;margin:0 0 6px}
+.help p{margin:0 0 8px}
+kbd{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;background:#efece2;
+ border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:1px 6px;color:var(--ink)}
 </style>
 <link rel="stylesheet" href="/apps/assets/enhance.css?v=20261216"></head>
 <body>
-<div class="wrap">
-  <h1>💣 扫雷</h1>
-  <div class="hud">
-    <div class="stat"><div class="n" id="mines-left">10</div><div class="l">剩余雷数</div></div>
-    <div class="stat"><div class="n" id="time">0</div><div class="l">用时（秒）</div></div>
-    <div class="stat"><div class="n" id="best">-</div><div class="l">本档最佳</div></div>
-  </div>
+<header class="topbar"><nav class="topbar-in" aria-label="面包屑">
+<a href="/apps/">应用中心</a><span class="sep">/</span><a href="/apps/">综合娱乐</a><span class="sep">/</span>
+<span class="cur">扫雷</span><span class="sp"></span>
+<a href="/">阅读站</a><span class="sep">·</span><a href="/chess/">棋类</a>
+</nav></header>
 
-  <div class="board-wrap">
-    <div class="scroll" id="scroll">
-      <div class="grid" id="grid" aria-label="扫雷棋盘"></div>
-    </div>
-    <div class="overlay" id="overlay" hidden>
-      <div class="big" id="ov-title"></div>
-      <div class="small" id="ov-text"></div>
-      <button id="ov-new">↻ 再来一局</button>
-    </div>
-  </div>
-  <p class="status" id="status" aria-live="polite">点任意格开始，第一下保证安全</p>
-
-  <div class="controls">
-    <select id="difficulty" aria-label="难度">
-      <option value="easy" selected>初级 9×9 · 10 雷</option>
-      <option value="medium">中级 16×16 · 40 雷</option>
-      <option value="hard">高级 30×16 · 99 雷</option>
-    </select>
-    <button class="ghost" id="btn-flag" aria-pressed="false">🚩 插旗模式：关</button>
-    <button class="primary" id="btn-new">↻ 新游戏</button>
-  </div>
-
-  <p class="hint">点开格子，数字 = 周围 8 格里的雷数；把所有非雷格翻开即胜<br>
-  插旗：打开「插旗模式」后点格子，或长按格子，或右键点击<br>
-  点已翻开的数字格：周围旗数与数字相等时自动翻开其余格子<br>
-  键盘：方向键移动焦点，Enter/空格翻开，F 插旗；高级棋盘可左右滑动查看<br>
-  各档最佳成绩（最短用时）保存在本机</p>
+<main class="wrap">
+<div class="head">
+ <h1>扫雷</h1>
+ <div class="tabs" role="tablist" aria-label="难度">
+  <button data-level="easy" class="on">初级 9×9</button>
+  <button data-level="medium">中级 16×16</button>
+  <button data-level="hard">高级 30×16</button>
+ </div>
 </div>
+<p class="sub">点开格子，数字是周围 8 格里的雷数；把所有非雷格翻开即胜。第一下保证安全。</p>
+
+<section class="panel" aria-label="扫雷棋盘区">
+ <div class="hud">
+  <div><div class="led" id="mines-left">010</div><div class="lab">剩余雷数</div></div>
+  <button class="face" id="btn-face" title="新游戏" aria-label="新游戏">
+   <svg id="faceSvg" width="30" height="30" viewBox="0 0 30 30" aria-hidden="true">
+    <circle cx="10" cy="11" r="1.8" fill="#2f2e2a"/><circle cx="20" cy="11" r="1.8" fill="#2f2e2a"/>
+    <path id="faceMouth" d="M9 19 Q15 24 21 19" fill="none" stroke="#2f2e2a" stroke-width="1.8" stroke-linecap="round"/>
+   </svg>
+  </button>
+  <div><div class="led" id="time">000</div><div class="lab">用时（秒）</div></div>
+ </div>
+
+ <div class="board-wrap">
+  <div class="scroll" id="scroll">
+   <div class="grid" id="grid" aria-label="扫雷棋盘"></div>
+  </div>
+  <div class="overlay" id="overlay" hidden>
+   <div class="big" id="ov-title"></div>
+   <div class="small" id="ov-text"></div>
+   <button class="btn" id="ov-new">再来一局</button>
+  </div>
+ </div>
+ <p class="status" id="status" aria-live="polite">点任意格开始，第一下保证安全</p>
+ <div class="statline mono">
+  <span>已插旗<b id="flags-used">0 / 10</b></span>
+  <span>已翻开<b id="opened-pct">0%</b></span>
+  <span>本档最佳<b id="best">—</b></span>
+ </div>
+ <div class="controls">
+  <button class="ghostb" id="btn-flag" aria-pressed="false">
+   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4" stroke="#2f2e2a" stroke-width="2" stroke-linecap="round"/><path d="M5 4h12l-3 4 3 4H5z" fill="#d32f2f"/></svg>
+   <span id="flagLab">插旗模式：关</span>
+  </button>
+  <button class="btn" id="btn-new">新游戏</button>
+ </div>
+</section>
+
+<section class="panel bestbox" aria-label="各档最佳成绩">
+<h2>各档最佳成绩（最短用时）</h2>
+<table><thead><tr><th>难度</th><th>棋盘</th><th class="num">雷数</th><th class="num">最佳用时</th></tr></thead>
+<tbody id="bestTbl"></tbody></table>
+</section>
+
+<section class="help" aria-label="玩法说明">
+<h2>玩法与快捷键</h2>
+<p>翻开：左键点击（手机轻点）。插旗：右键点击、长按格子，或打开「插旗模式」后点击；再次操作同一格拔旗。剩余雷数 = 总雷数 − 已插旗数，可以为负。</p>
+<p>双击展开（chord）：点已翻开的数字格，若周围旗数与数字相等，自动翻开其余未插旗的格子——旗插错了会踩雷。键盘：方向键移动焦点，<kbd>Enter</kbd>/<kbd>空格</kbd> 翻开，<kbd>F</kbd> 插旗。高级棋盘较宽，可左右滑动查看。各档最佳成绩保存在本机浏览器。</p>
+</section>
+</main>
 
 <script>
 'use strict';
@@ -202,20 +274,34 @@ globalThis.__MINES_CORE__ = {LEVELS:LEVELS, createGame:createGame, placeMines:pl
 if (typeof document !== 'undefined' && document.getElementById('grid')) {
   var $ = function(id){ return document.getElementById(id); };
   var grid = $('grid');
+  var level = 'easy';
   var game = null, flagMode = false, timer = null, seconds = 0, cellEls = [];
 
-  function bestKey(){ return 'minesweeper_best_' + game.level; }
-  function loadBest(){
-    try { var v = parseInt(localStorage.getItem(bestKey()), 10); return v > 0 ? v : null; }
+  var FLAG_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true">' +
+    '<path d="M6 21V4" stroke="#2f2e2a" stroke-width="2" stroke-linecap="round"/>' +
+    '<path d="M6 4h11l-3 3.5L17 11H6z" fill="#d32f2f"/></svg>';
+  var MINE_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true">' +
+    '<g stroke="#2f2e2a" stroke-width="2" stroke-linecap="round">' +
+    '<path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/></g>' +
+    '<circle cx="12" cy="12" r="5" fill="#2f2e2a"/>' +
+    '<circle cx="10.2" cy="10.2" r="1.4" fill="#fff"/></svg>';
+
+  function bestKey(lv){ return 'minesweeper_best_' + (lv || game.level); }
+  function loadBest(lv){
+    try { var v = parseInt(localStorage.getItem(bestKey(lv)), 10); return v > 0 ? v : null; }
     catch(e) { return null; }
   }
+  function led(n){
+    if (n < 0) return '-' + String(Math.min(99, -n)).padStart(2, '0');
+    return String(Math.min(999, n)).padStart(3, '0');
+  }
   function cellSize(){
-    // 初级尽量一屏放下；中/高级固定格宽，靠横向滚动
-    if (game.level === 'easy') {
-      var avail = Math.min($('scroll').clientWidth || 360, 640) - 4;
-      return Math.max(30, Math.min(44, Math.floor((avail - (game.cols - 1) * 3) / game.cols)));
-    }
-    return game.level === 'medium' ? 32 : 30;
+    // 尽量一屏放下：按容器宽均分，太小则固定格宽靠横向滚动（高级）
+    var avail = ($('scroll').clientWidth || 360) - 4;
+    var fit = Math.floor((avail - (game.cols - 1) * 2) / game.cols);
+    if (game.level === 'easy') return Math.max(30, Math.min(44, fit));
+    if (game.level === 'medium') return Math.max(26, Math.min(34, fit));
+    return Math.max(26, Math.min(30, fit));
   }
   function buildGrid(){
     grid.innerHTML = ''; cellEls = [];
@@ -229,29 +315,46 @@ if (typeof document !== 'undefined' && document.getElementById('grid')) {
       grid.appendChild(b); cellEls.push(b);
     });
   }
+  function renderBestTable(){
+    $('bestTbl').innerHTML = ['easy','medium','hard'].map(function(lv){
+      var cfg = LEVELS[lv], best = loadBest(lv);
+      return '<tr' + (lv === game.level ? ' class="cur"' : '') + '><td>' + cfg.label +
+        '</td><td class="mono">' + cfg.cols + '×' + cfg.rows + '</td><td class="num mono">' +
+        cfg.mines + '</td><td class="num mono">' + (best ? best + ' 秒' : '—') + '</td></tr>';
+    }).join('');
+  }
   function render(){
     game.cells.forEach(function(cell, i){
-      var el = cellEls[i], txt = '', cls = 'cell';
-      if (game.over && !game.won && cell.mine && !cell.flag) txt = '💣';
-      else if (game.over && !game.won && cell.flag && !cell.mine) { txt = '✗'; cls += ' wrong'; }
-      else if (cell.flag) txt = '🚩';
-      else if (cell.open) { cls += ' open'; txt = cell.count ? String(cell.count) : ''; }
-      if (i === game.boom) { cls += ' boom'; txt = '💥'; }
-      el.className = cls; el.textContent = txt;
+      var el = cellEls[i], html = '', cls = 'cell';
+      if (game.over && !game.won && cell.mine && !cell.flag) html = MINE_SVG;
+      else if (game.over && !game.won && cell.flag && !cell.mine) { html = '✗'; cls += ' wrong'; }
+      else if (cell.flag) html = FLAG_SVG;
+      else if (cell.open) { cls += ' open'; html = cell.count ? String(cell.count) : ''; }
+      if (i === game.boom) { cls += ' boom'; html = MINE_SVG; }
+      el.className = cls; el.innerHTML = html;
       if (cell.open && cell.count) el.setAttribute('data-n', cell.count);
       else el.removeAttribute('data-n');
     });
-    $('mines-left').textContent = game.mines - game.flags;
-    $('time').textContent = seconds;
+    $('mines-left').textContent = led(game.mines - game.flags);
+    $('time').textContent = led(seconds);
+    $('flags-used').textContent = game.flags + ' / ' + game.mines;
+    var total = game.cells.length - game.mines;
+    $('opened-pct').textContent = Math.round(game.opened / total * 100) + '%';
     var best = loadBest();
-    $('best').textContent = best ? best + ' 秒' : '-';
+    $('best').textContent = best ? best + ' 秒' : '—';
+    renderBestTable();
+  }
+  function setFace(state){
+    // state: normal | won | lost
+    $('faceMouth').setAttribute('d',
+      state === 'lost' ? 'M9 21 Q15 16 21 21' : 'M9 19 Q15 24 21 19');
   }
   function stopTimer(){ clearInterval(timer); timer = null; }
   function startTimer(){
     if (timer) return;
     timer = setInterval(function(){
       seconds = Math.min(999, seconds + 1);
-      $('time').textContent = seconds;
+      $('time').textContent = led(seconds);
     }, 1000);
   }
   function setStatus(t){ $('status').textContent = t; }
@@ -268,12 +371,13 @@ if (typeof document !== 'undefined' && document.getElementById('grid')) {
       }
       render();
     }
-    $('ov-title').textContent = game.won ? '🎉 全部排清，你赢了！' : '💥 踩到雷了';
+    setFace(game.won ? 'won' : 'lost');
+    $('ov-title').textContent = game.won ? '全部排清，你赢了' : '踩到雷了';
     $('ov-text').textContent = LEVELS[game.level].label + ' · 用时 ' + seconds + ' 秒' +
-      (game.won ? (isRecord ? ' · 🎉 新纪录！' : ' · 最佳 ' + loadBest() + ' 秒')
+      (game.won ? (isRecord ? ' · 新纪录' : ' · 最佳 ' + loadBest() + ' 秒')
                 : ' · 已翻开 ' + game.opened + ' / ' + (game.cells.length - game.mines) + ' 格');
     $('overlay').hidden = false;
-    setStatus(game.won ? '胜利！点「再来一局」继续' : '游戏结束，红格是踩中的雷');
+    setStatus(game.won ? '胜利。点笑脸或「再来一局」继续' : '游戏结束，红格是踩中的雷');
   }
   function afterAction(result){
     render();
@@ -285,16 +389,17 @@ if (typeof document !== 'undefined' && document.getElementById('grid')) {
     var cell = game.cells[i];
     if (asFlag) { toggleFlag(game, x, y); render(); return; }
     if (cell.open) { afterAction(chord(game, x, y)); return; }
-    if (cell.flag) { setStatus('这格插了旗，先拔旗（长按/右键/插旗模式点它）再翻开'); return; }
+    if (cell.flag) { setStatus('这格插了旗，先拔旗（长按 / 右键 / 插旗模式点它）再翻开'); return; }
     var wasStarted = game.started;
     var result = reveal(game, x, y);
-    if (!wasStarted && game.started) { startTimer(); setStatus('计时开始，祝好运！'); }
+    if (!wasStarted && game.started) { startTimer(); setStatus('计时开始'); }
     afterAction(result);
   }
   function newGame(){
     stopTimer(); seconds = 0;
-    game = createGame($('difficulty').value);
+    game = createGame(level);
     $('overlay').hidden = true;
+    setFace('normal');
     buildGrid(); render();
     setStatus('点任意格开始，第一下保证安全');
   }
@@ -351,21 +456,31 @@ if (typeof document !== 'undefined' && document.getElementById('grid')) {
     cellEls[ny * game.cols + nx].focus();
   });
 
+  document.querySelectorAll('[data-level]').forEach(function(b){
+    b.onclick = function(){
+      level = b.dataset.level;
+      document.querySelectorAll('[data-level]').forEach(function(x){
+        x.classList.toggle('on', x === b);
+      });
+      newGame();
+    };
+  });
   $('btn-flag').onclick = function(){
     flagMode = !flagMode;
     this.classList.toggle('on', flagMode);
     this.setAttribute('aria-pressed', String(flagMode));
-    this.textContent = '🚩 插旗模式：' + (flagMode ? '开' : '关');
-    setStatus(flagMode ? '插旗模式：点格子插/拔旗' : '翻开模式：点格子翻开');
+    $('flagLab').textContent = '插旗模式：' + (flagMode ? '开' : '关');
+    setStatus(flagMode ? '插旗模式：点格子插 / 拔旗' : '翻开模式：点格子翻开');
   };
   $('btn-new').onclick = newGame;
+  $('btn-face').onclick = newGame;
   $('ov-new').onclick = newGame;
-  $('difficulty').onchange = newGame;
   window.addEventListener('resize', function(){
-    if (game && game.level === 'easy') grid.style.setProperty('--cell', cellSize() + 'px');
+    if (game) grid.style.setProperty('--cell', cellSize() + 'px');
   });
   newGame();
 }
 </script>
-<script src="/apps/assets/enhance.js?v=20261216" defer></script></body>
+<script src="/apps/assets/enhance.js?v=20261216" defer></script>
+</body>
 </html>

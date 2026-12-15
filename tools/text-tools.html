@@ -10,14 +10,41 @@
 <link rel="stylesheet" href="assets/tools.css">
 <style>
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
-.tab-btn{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:15px;cursor:pointer;min-height:40px;color:var(--ink)}
+.tab-btn{background:#fff;border:1px solid var(--line);border-radius:6px;padding:8px 14px;font-size:14.5px;cursor:pointer;min-height:40px;color:var(--ink)}
+.tab-btn.op-on{background:var(--brand-soft);border-color:var(--brand);color:var(--brand-dark);font-weight:600}
+.count-bar{font-size:13px;color:#7a8794;margin:-6px 0 12px;font-variant-numeric:tabular-nums}
+.count-bar b{color:#1c2733;font-weight:600}
+.btn.copied{background:#e7f5ec!important;border-color:#2e9e4f!important;color:#1e7a3c!important}
+.op-label{font-size:13px;color:#7a8794;align-self:center;margin-right:2px}
+
+/* 本页克制化覆盖（只作用于 body.tool-page，不改 tools.css 旧类语义） */
+.tool-page .topbar-inner{padding:9px 16px}
+.tool-page .wrap{max-width:960px;padding-top:16px}
+.tool-page h1.page-title{font-size:22px;margin:2px 0 4px}
+.tool-page .page-sub{margin-bottom:12px;font-size:14.5px}
+.tool-page .card{border-radius:8px;box-shadow:none;padding:18px}
+.tool-page .btn{border-radius:6px;padding:9px 18px}
+.tool-page .btn.small{border-radius:6px}
+.tool-page .dropzone{border-radius:8px;border-width:1.5px;padding:42px 16px;background:#fbfcfd;font-size:15px}
+.tool-page .dropzone small{color:#98a4b0}
+.tool-page input[type=text],.tool-page input[type=number],.tool-page select,.tool-page textarea{border-radius:6px}
+.tool-page .privacy-note{border-radius:6px;background:#f6f8fa;border-color:var(--line);color:#52616f;padding:9px 14px;font-size:13.5px}
+.tool-page .stat,.tool-page .filelist li,.tool-page .msg{border-radius:6px}
+.tool-page .preview-img{border-radius:6px}
+.steps{display:flex;gap:0;border:1px solid var(--line);border-radius:6px;overflow:hidden;margin:0 0 14px;background:#fbfcfd;flex-wrap:wrap}
+.steps span{flex:1;min-width:140px;padding:8px 12px;font-size:13.5px;color:#52616f;border-right:1px solid #e3e8ef}
+.steps span:last-child{border-right:none}
+.steps b{display:inline-block;width:18px;height:18px;line-height:18px;text-align:center;border-radius:50%;
+  background:#e3edfd;color:var(--brand-dark);font-size:12px;margin-right:7px}
+@media (max-width:640px){.tool-page .card{padding:14px}.tool-page .dropzone{padding:30px 12px}}
+
 .tab-btn:hover{border-color:var(--brand);color:var(--brand)}
 .tab-btn.active{background:var(--brand);border-color:var(--brand);color:#fff}
 .tab-panel{display:none}
 .tab-panel.active{display:block}
 .two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media (max-width:720px){.two-col{grid-template-columns:1fr}}
-.diff-box{border:1px solid var(--line);border-radius:10px;overflow:auto;max-height:520px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13.5px;line-height:1.55;background:#fff}
+.diff-box{border:1px solid var(--line);border-radius:6px;overflow:auto;max-height:520px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13.5px;line-height:1.55;background:#fff}
 .diff-line{display:flex;white-space:pre-wrap;word-break:break-all}
 .diff-line .ln{flex:0 0 84px;text-align:right;padding:1px 8px;color:var(--muted);background:#f8fafc;border-right:1px solid var(--line);user-select:none}
 .diff-line .sign{flex:0 0 22px;text-align:center;user-select:none}
@@ -27,18 +54,19 @@
 .diff-same{color:#3c4c61}
 </style>
 </head>
-<body>
+<body class="tool-page">
 <header class="topbar"><div class="topbar-inner">
 <a class="logo" href="./">实用<span>工具站</span></a>
 <nav><a href="./">全部工具</a><a href="image-compress.html">图片压缩</a><a href="pdf-merge.html">PDF合并</a><a href="qrcode.html">二维码</a></nav>
 </div></header>
 <main class="wrap">
 <div class="crumb"><a href="./">全部工具</a> / 文本工具箱</div>
-<h1 class="page-title">🧰 文本工具箱</h1>
-<p class="page-sub">大小写与命名转换、行去重排序、Base64 / URL 编解码、SHA-256 哈希、UUID 生成、文本对比，一个页面全搞定。</p>
-<div class="privacy-note">🔒 本地处理：所有文本只在你的浏览器里运算，不上传服务器。</div>
+<h1 class="page-title">文本工具箱</h1>
+<p class="page-sub">字数统计、大小写与命名转换、行去重排序、Base64 / URL 编解码、SHA-256 哈希、UUID 生成、文本对比。输入即统计，转换结果一键复制。</p>
+<div class="privacy-note">本地处理：所有文本只在你的浏览器里运算，不上传服务器。</div>
 
 <section class="card">
+<div class="steps" aria-label="操作步骤"><span><b>1</b>粘贴或输入文本</span><span><b>2</b>选择上方功能与转换方式</span><span><b>3</b>复制或下载结果</span></div>
 <div class="tabs" id="tabs">
 <button class="tab-btn active" data-tab="case">大小写 / 命名</button>
 <button class="tab-btn" data-tab="lines">行处理</button>
@@ -53,6 +81,7 @@
 <div class="tab-panel active" id="panel-case">
 <div class="field"><label>输入文本</label>
 <textarea id="caseIn" rows="5" placeholder="例如：hello world_example 或 getUserName"></textarea></div>
+<div class="count-bar" data-count-for="caseIn"></div>
 <div class="row">
 <button class="btn small" data-case="upper">全大写 UPPER</button>
 <button class="btn small" data-case="lower">全小写 lower</button>
@@ -63,12 +92,24 @@
 <button class="btn small ghost" data-case="snake">snake_case 蛇形</button>
 <button class="btn small ghost" data-case="kebab">kebab-case 短横线</button>
 <button class="btn small ghost" data-case="constant">CONSTANT_CASE 常量</button>
+<button class="btn small ghost" data-case="toggle">反转大小写 tOGGLE</button>
+<button class="btn small ghost" data-case="alternating">交替大小写 aLtErNaTiNg</button>
+<button class="btn small ghost" data-case="dot">dot.case 点分隔</button>
+<button class="btn small ghost" data-case="train">Train-Case</button>
+</div>
+<div class="row" style="margin-top:8px">
+<span class="op-label">文本清理：</span>
+<button class="btn small ghost" data-case="squeeze">合并多余空格</button>
+<button class="btn small ghost" data-case="toHalf">全角 → 半角</button>
+<button class="btn small ghost" data-case="toFull">半角 → 全角</button>
 </div>
 <div class="field" style="margin-top:14px"><label>转换结果</label>
 <textarea id="caseOut" rows="5" readonly placeholder="点击上方按钮后结果显示在这里"></textarea></div>
 <div class="row">
 <button class="btn ghost" data-copy="caseOut">复制结果</button>
 <button class="btn ghost" id="caseSwap">结果放回输入框</button>
+<button class="btn ghost" id="caseDownload">下载 .txt</button>
+<button class="btn ghost" data-clear="caseIn,caseOut">清空</button>
 </div>
 </div>
 
@@ -76,6 +117,7 @@
 <div class="tab-panel" id="panel-lines">
 <div class="field"><label>输入文本（每行一条）</label>
 <textarea id="linesIn" rows="9" placeholder="一行一条，粘贴名单、词表、日志等"></textarea></div>
+<div class="count-bar" data-count-for="linesIn"></div>
 <div class="checks" style="margin-bottom:12px">
 <label><input type="checkbox" id="optTrim" checked> 去除每行首尾空格</label>
 <label><input type="checkbox" id="optIgnoreCase"> 去重时忽略大小写</label>
@@ -88,6 +130,10 @@
 <button class="btn small" data-line="noEmpty">去空行</button>
 <button class="btn small ghost" data-line="reverse">行倒序</button>
 <button class="btn small ghost" data-line="all">一键：去空行+去重+排序</button>
+<button class="btn small ghost" data-line="byLength">按长度排序</button>
+<button class="btn small ghost" data-line="shuffle">随机打乱行</button>
+<button class="btn small ghost" data-line="addNumber">加行号</button>
+<button class="btn small ghost" data-line="stripNumber">去行号</button>
 </div>
 <div class="field" style="margin-top:14px"><label>处理结果 <span id="linesStat" style="color:var(--brand-dark)"></span></label>
 <textarea id="linesOut" rows="9" readonly placeholder="点击上方按钮后结果显示在这里"></textarea></div>
@@ -95,6 +141,7 @@
 <button class="btn ghost" data-copy="linesOut">复制结果</button>
 <button class="btn ghost" id="linesSwap">结果放回输入框</button>
 <button class="btn ghost" id="linesDownload">下载 .txt</button>
+<button class="btn ghost" data-clear="linesIn,linesOut">清空</button>
 </div>
 </div>
 
@@ -123,6 +170,8 @@
 <div class="row">
 <button class="btn" id="urlEncode">URL 编码</button>
 <button class="btn ghost" id="urlDecode">URL 解码</button>
+<button class="btn ghost" id="urlParse">解析网址结构与参数</button>
+<label style="display:inline-flex;align-items:center;gap:6px;font-size:14px"><input type="checkbox" id="urlPlus" style="width:17px;height:17px"> 解码时把 + 当作空格（表单编码）</label>
 </div>
 <div class="field" style="margin-top:14px"><label>结果</label>
 <textarea id="urlOut" rows="5" readonly class="mono"></textarea></div>
@@ -187,6 +236,7 @@
 </section>
 
 <section class="card faq"><h2>文本工具箱使用说明与常见问题</h2>
+<h3>字数统计怎么看？</h3><p>「大小写 / 命名」和「行处理」两个页签的输入框下方会实时显示字符数（不含空格）、中文数、英文词数、行数和句数，边输入边更新，不用点按钮。</p>
 <h3>命名转换怎么拆词？</h3><p>camelCase、PascalCase、snake_case、kebab-case、CONSTANT_CASE 之间互转时，会自动按空格、下划线、短横线和大小写驼峰边界拆词，例如 getUserName、get_user_name、get user name 都能互相转换。多行输入时逐行转换。</p>
 <h3>Base64 编码中文会乱码吗？</h3><p>不会。本工具按 UTF-8 编解码，中文、emoji 都能正确处理；解码时若输入不是合法的 Base64 或 UTF-8 内容，会给出错误提示。</p>
 <h3>SHA-256 哈希能反解出原文吗？</h3><p>不能。哈希是单向的，常用于校验文件/文本是否被改动：同一文本算出的哈希永远相同，改一个字结果就完全不同。</p>
@@ -200,7 +250,7 @@
 </main>
 <footer class="site-footer"><div class="footer-inner">
 <span>实用在线工具站 · 免费 · 无需注册</span>
-<span>🔒 所有文件均在浏览器本地处理，不上传服务器</span>
+<span>所有文件均在浏览器本地处理，不上传服务器</span>
 </div></footer>
 <script src="assets/tools.js"></script>
 <script>
@@ -215,12 +265,34 @@ $('tabs').addEventListener('click',function(e){
   });
 });
 document.querySelectorAll('[data-copy]').forEach(function(b){
+  var orig=b.textContent;
   b.onclick=function(){
     var el=$(b.dataset.copy);
-    if(!el.value){Tools.toast('没有可复制的内容');return;}
+    if(!el.value){Tools.toast('没有可复制的内容，先生成结果');return;}
     Tools.copyText(el.value);
+    b.textContent='已复制 ✓';b.classList.add('copied');
+    clearTimeout(b._t);
+    b._t=setTimeout(function(){b.textContent=orig;b.classList.remove('copied');},1500);
   };
 });
+document.querySelectorAll('[data-clear]').forEach(function(b){
+  b.onclick=function(){
+    b.dataset.clear.split(',').forEach(function(id){$(id).value='';});
+    updateCounts();Tools.toast('已清空');
+  };
+});
+/* 字数统计联动：输入框下方实时显示 */
+function updateCounts(){
+  document.querySelectorAll('[data-count-for]').forEach(function(bar){
+    var c=Tools.countText($(bar.dataset.countFor).value);
+    bar.innerHTML='字符 <b>'+c.chars+'</b>（不含空格 <b>'+c.noSpace+'</b>）· 中文 <b>'+c.chinese+
+      '</b> · 英文词 <b>'+c.words+'</b> · 行 <b>'+c.lines+'</b> · 句 <b>'+c.sentences+'</b>';
+  });
+}
+document.querySelectorAll('[data-count-for]').forEach(function(bar){
+  $(bar.dataset.countFor).addEventListener('input',updateCounts);
+});
+updateCounts();
 
 /* ---------- 大小写 / 命名 ---------- */
 function splitWords(s){
@@ -241,16 +313,40 @@ var caseFns={
   pascal:function(s){return splitWords(s).map(cap).join('');},
   snake:function(s){return splitWords(s).join('_');},
   kebab:function(s){return splitWords(s).join('-');},
-  constant:function(s){return splitWords(s).join('_').toUpperCase();}
+  constant:function(s){return splitWords(s).join('_').toUpperCase();},
+  toggle:function(s){return s.replace(/[A-Za-z]/g,function(c){
+    return c===c.toUpperCase()?c.toLowerCase():c.toUpperCase();});},
+  alternating:function(s){var i=0;return s.replace(/[A-Za-z]/g,function(c){
+    return (i++%2===0)?c.toLowerCase():c.toUpperCase();});},
+  dot:function(s){return splitWords(s).join('.');},
+  train:function(s){return splitWords(s).map(cap).join('-');},
+  squeeze:function(s){return s.replace(/[ \t\u3000]+/g,' ').replace(/^ | $/g,'');},
+  toHalf:function(s){return s.replace(/[\uFF01-\uFF5E]/g,function(c){
+    return String.fromCharCode(c.charCodeAt(0)-0xFEE0);}).replace(/\u3000/g,' ');},
+  toFull:function(s){return s.replace(/[!-~]/g,function(c){
+    return String.fromCharCode(c.charCodeAt(0)+0xFEE0);}).replace(/ /g,'\u3000');}
 };
+var lastCase=null;
+function applyCase(kind){
+  var fn=caseFns[kind];if(!fn)return;
+  /* 逐行转换；大小写类逐行与整段结果相同 */
+  $('caseOut').value=$('caseIn').value.split('\n').map(fn).join('\n');
+}
 document.querySelectorAll('[data-case]').forEach(function(b){
   b.onclick=function(){
-    var fn=caseFns[b.dataset.case];
-    /* 命名类逐行转换；大小写类整段转换（逐行结果相同） */
-    $('caseOut').value=$('caseIn').value.split('\n').map(fn).join('\n');
+    lastCase=b.dataset.case;
+    document.querySelectorAll('[data-case]').forEach(function(x){
+      x.classList.toggle('op-on',x===b);});
+    applyCase(lastCase);
   };
 });
-$('caseSwap').onclick=function(){$('caseIn').value=$('caseOut').value;$('caseIn').focus();};
+/* 已选过转换方式后，继续输入自动重新转换 */
+$('caseIn').addEventListener('input',function(){if(lastCase)applyCase(lastCase);});
+$('caseSwap').onclick=function(){$('caseIn').value=$('caseOut').value;updateCounts();$('caseIn').focus();};
+$('caseDownload').onclick=function(){
+  if(!$('caseOut').value){Tools.toast('没有可下载的内容');return;}
+  Tools.downloadText($('caseOut').value,'text.txt');
+};
 
 /* ---------- 行处理 ---------- */
 function processLines(kind){
@@ -280,13 +376,23 @@ function processLines(kind){
   else if(kind==='all'){
     lines=sortLines(dedupe(lines.filter(function(l){return l.trim()!=='';})),1);
   }
+  else if(kind==='byLength')lines=lines.slice().sort(function(a,b){return a.length-b.length;});
+  else if(kind==='shuffle'){
+    lines=lines.slice();
+    for(var i=lines.length-1;i>0;i--){
+      var j=Math.floor(Math.random()*(i+1)),t=lines[i];lines[i]=lines[j];lines[j]=t;
+    }
+  }
+  else if(kind==='addNumber')lines=lines.map(function(l,i){return (i+1)+'. '+l;});
+  else if(kind==='stripNumber')lines=lines.map(function(l){
+    return l.replace(/^\s*\d+\s*[.、)）:：]\s*/,'');});
   $('linesOut').value=lines.join('\n');
   $('linesStat').textContent='（'+before+' 行 → '+lines.length+' 行）';
 }
 document.querySelectorAll('[data-line]').forEach(function(b){
   b.onclick=function(){processLines(b.dataset.line);};
 });
-$('linesSwap').onclick=function(){$('linesIn').value=$('linesOut').value;$('linesIn').focus();};
+$('linesSwap').onclick=function(){$('linesIn').value=$('linesOut').value;updateCounts();$('linesIn').focus();};
 $('linesDownload').onclick=function(){
   if(!$('linesOut').value){Tools.toast('没有可下载的内容');return;}
   Tools.downloadText($('linesOut').value,'lines.txt');
@@ -323,8 +429,24 @@ $('urlDecode').onclick=function(){
   Tools.hideMsg($('urlMsg'));
   try{
     var v=$('urlIn').value;
+    if($('urlPlus').checked)v=v.replace(/\+/g,' ');
     $('urlOut').value=urlMode()==='uri'?decodeURI(v):decodeURIComponent(v);
   }catch(e){Tools.showMsg($('urlMsg'),'解码失败：输入里有不合法的 % 转义序列。','err');}
+};
+$('urlParse').onclick=function(){
+  Tools.hideMsg($('urlMsg'));
+  var v=$('urlIn').value.trim();
+  try{
+    var u=new URL(v);
+    var out=['协议：'+u.protocol.replace(':',''),'主机：'+u.host,'路径：'+decodeURIComponent(u.pathname)];
+    if(u.hash)out.push('锚点：'+decodeURIComponent(u.hash.slice(1)));
+    var params=[];
+    u.searchParams.forEach(function(val,key){params.push('  '+key+' = '+val);});
+    out.push(params.length?'查询参数（'+params.length+' 个）：':'查询参数：无');
+    $('urlOut').value=out.concat(params).join('\n');
+  }catch(e){
+    Tools.showMsg($('urlMsg'),'解析失败：请输入完整的网址（带 https:// 等协议头）。','err');
+  }
 };
 
 /* ---------- SHA-256 等哈希 ---------- */

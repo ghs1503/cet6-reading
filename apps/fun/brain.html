@@ -2,101 +2,181 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
-<title>脑力测试</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>脑力测试 - 反应速度 / 记忆翻牌 / 舒尔特方格 / 数字记忆</title>
+<meta name="description" content="四项脑力小测试：反应速度（5轮平均）、记忆翻牌、舒尔特方格注意力、数字记忆广度。成绩与近5次记录保存在本机浏览器。">
 <style>
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#0f172a;color:#e2e8f0;min-height:100vh}
-  .wrap{max-width:560px;margin:0 auto;padding:16px 14px 40px}
-  h1{font-size:24px;text-align:center;margin:6px 0 12px}
-  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
-  .tab{flex:1;min-width:110px;padding:12px 6px;background:#1e293b;color:#94a3b8;font:inherit;font-weight:800;
-       border:none;border-radius:12px;cursor:pointer;font-size:15px}
-  .tab.active{background:#22c55e;color:#052e16}
-  .hud{display:flex;gap:10px;margin-bottom:12px}
-  .stat{flex:1;background:#1e293b;border-radius:12px;padding:10px;text-align:center;min-width:0}
-  .stat .n{font-size:20px;font-weight:800;color:#4ade80;white-space:nowrap}
-  .stat .l{font-size:12px;color:#94a3b8}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+       background:#f4f6f8;color:#1c2733;line-height:1.55}
+  a{color:#2563eb;text-decoration:none}
+  a:hover{text-decoration:underline}
+  /* 顶部细导航条 */
+  .topbar{background:#fff;border-bottom:1px solid #d9dee6}
+  .topbar-inner{max-width:720px;margin:0 auto;padding:9px 16px;display:flex;align-items:center;gap:18px;font-size:14px}
+  .topbar .brand{font-weight:700;color:#1c2733}
+  .topbar nav{display:flex;gap:16px;margin-left:auto}
+  .topbar nav a{color:#52616f}
+  .wrap{max-width:720px;margin:0 auto;padding:18px 16px 44px}
+  .crumb{font-size:13px;color:#7a8794;margin-bottom:6px}
+  .crumb a{color:#52616f}
+  h1{font-size:22px;margin:0 0 4px;font-weight:700}
+  .sub{margin:0 0 16px;color:#52616f;font-size:14px}
+  /* 页签：分段控件 */
+  .tabs{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid #c9d2dd;border-radius:6px;overflow:hidden;background:#fff;margin-bottom:14px}
+  .tab{padding:10px 4px;background:#fff;color:#52616f;font:inherit;font-size:14px;font-weight:600;
+       border:none;border-right:1px solid #e3e8ef;cursor:pointer;min-height:44px}
+  .tab:last-child{border-right:none}
+  .tab:hover{background:#f0f4f9}
+  .tab.active{background:#2563eb;color:#fff}
+  .panel{background:#fff;border:1px solid #d9dee6;border-radius:8px;padding:16px}
   [hidden]{display:none!important}
-  button{font:inherit;cursor:pointer;border:none;border-radius:12px}
-  .controls{display:flex;gap:10px;margin:14px 0;flex-wrap:wrap}
-  .primary{flex:1;padding:14px;background:#22c55e;color:#052e16;font-size:17px;font-weight:800;min-width:130px}
-  .primary:active{background:#16a34a}
-  .primary:disabled{opacity:.38;cursor:not-allowed}
-  .ghost{padding:14px 16px;background:#1e293b;color:#e2e8f0;font-weight:700}
-  .ghost.on{background:#b45309;color:#fff7ed}
-  select{font:inherit;padding:0 12px;border-radius:12px;border:2px solid #334155;background:#1e293b;color:#e2e8f0;font-weight:700;min-height:52px}
-  .hint{text-align:center;color:#64748b;font-size:13px;line-height:1.8;margin-top:14px}
-  .status{text-align:center;color:#94a3b8;font-size:14px;min-height:22px;line-height:1.6}
+  /* 成绩条 */
+  .hud{display:flex;border:1px solid #e3e8ef;border-radius:6px;overflow:hidden;margin-bottom:14px;background:#fbfcfd}
+  .stat{flex:1;padding:8px 4px;text-align:center;border-right:1px solid #e3e8ef;min-width:0}
+  .stat:last-child{border-right:none}
+  .stat .n{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .stat .l{font-size:12px;color:#7a8794}
+  button{font:inherit;cursor:pointer}
+  .controls{display:flex;gap:10px;margin:14px 0 0;flex-wrap:wrap}
+  .primary{flex:1;padding:11px 16px;background:#2563eb;color:#fff;font-size:15px;font-weight:600;
+           border:1px solid #2563eb;border-radius:6px;min-width:140px;min-height:46px}
+  .primary:hover{background:#1d4ed8}
+  .primary:disabled{background:#a9c2e2;border-color:#a9c2e2;cursor:not-allowed}
+  .ghost{padding:11px 16px;background:#fff;color:#1c2733;font-weight:600;border:1px solid #c9d2dd;border-radius:6px;min-height:46px}
+  .ghost:hover{border-color:#2563eb;color:#2563eb}
+  select{font:inherit;padding:0 10px;border-radius:6px;border:1px solid #c9d2dd;background:#fff;color:#1c2733;min-height:46px}
+  .status{text-align:center;color:#52616f;font-size:14px;min-height:22px;margin:12px 0 0}
+  /* 参考水平 / 对比说明 */
+  .bench{margin-top:14px;border-top:1px solid #e3e8ef;padding-top:12px;font-size:13.5px;color:#52616f;line-height:1.7}
+  .bench b{color:#1c2733}
+  .bench .src{color:#98a4b0;font-size:12.5px}
+  .scale{position:relative;height:8px;background:#e3e8ef;border-radius:4px;margin:22px 2px 4px}
+  .scale .avg-mark{position:absolute;top:-4px;width:2px;height:16px;background:#7a8794}
+  .scale .you-mark{position:absolute;top:-6px;width:3px;height:20px;background:#2563eb;border-radius:2px}
+  .scale-labels{position:relative;height:18px;font-size:11.5px;color:#98a4b0}
+  .scale-labels span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+  /* 历史记录 */
+  .history{margin-top:12px;border-top:1px solid #e3e8ef;padding-top:12px}
+  .history-head{display:flex;align-items:baseline;gap:10px}
+  .history-head h2{font-size:14px;margin:0}
+  .history-head .best{font-size:13px;color:#52616f}
+  .history-head .clear{margin-left:auto;background:none;border:none;color:#98a4b0;font-size:12.5px;padding:4px}
+  .history-head .clear:hover{color:#b91c1c}
+  .history table{width:100%;border-collapse:collapse;margin-top:8px;font-size:13.5px}
+  .history td{padding:6px 4px;border-bottom:1px solid #eef1f5;color:#3c4c61;font-variant-numeric:tabular-nums}
+  .history td.when{color:#98a4b0;width:110px}
+  .history td.val{text-align:right;font-weight:600;color:#1c2733}
+  .history .empty{margin:8px 0 0;font-size:13px;color:#98a4b0}
   /* 反应速度 */
-  .react{height:300px;border-radius:14px;border:2px solid #334155;background:#1e293b;display:flex;flex-direction:column;
+  .react{height:280px;border-radius:8px;border:1px solid #c9d2dd;background:#eaf1fa;display:flex;flex-direction:column;
          align-items:center;justify-content:center;gap:10px;text-align:center;padding:20px;cursor:pointer;
          user-select:none;-webkit-user-select:none;touch-action:manipulation}
-  .react .big{font-size:30px;font-weight:800}
-  .react .small{color:#94a3b8;font-size:15px;line-height:1.7}
-  .react.waiting{background:#991b1b;border-color:#dc2626}
-  .react.waiting .small{color:#fecaca}
-  .react.ready{background:#16a34a;border-color:#4ade80;color:#052e16}
-  .react.ready .small{color:#14532d}
-  .react.foul{background:#7c2d12;border-color:#ea580c}
-  .rounds{display:flex;gap:8px;justify-content:center;margin-top:12px;flex-wrap:wrap}
-  .round{background:#1e293b;border-radius:10px;padding:8px 12px;font-size:14px;color:#94a3b8;font-weight:700}
-  .round.done{color:#4ade80}
+  .react .big{font-size:32px;font-weight:700}
+  .react .small{color:#52616f;font-size:14.5px;line-height:1.7}
+  .react.waiting{background:#c62828;border-color:#c62828;color:#fff}
+  .react.waiting .small{color:#ffd9d9}
+  .react.ready{background:#2e9e4f;border-color:#2e9e4f;color:#fff}
+  .react.ready .small{color:#d8f3e0}
+  .react.foul{background:#fff4e5;border-color:#e0a458;color:#7c4a03}
+  .react.foul .small{color:#9a6a25}
+  .rounds{display:flex;gap:6px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+  .round{border:1px solid #e3e8ef;background:#fbfcfd;border-radius:6px;padding:5px 10px;font-size:13px;color:#98a4b0;font-variant-numeric:tabular-nums}
+  .round.done{color:#1c2733;font-weight:600}
   /* 记忆翻牌 / 舒尔特 */
-  .grid{display:grid;gap:8px;width:100%}
-  .mcard{aspect-ratio:1;background:#334155;color:#94a3b8;font-size:clamp(24px,8vw,40px);border-radius:12px;
-         display:flex;align-items:center;justify-content:center;transition:background .18s,transform .18s;
+  .grid{display:grid;gap:6px;width:100%}
+  .mcard{aspect-ratio:1;background:#eef2f7;color:#98a4b0;font-size:clamp(22px,7vw,36px);border:1px solid #d9dee6;border-radius:6px;
+         display:flex;align-items:center;justify-content:center;transition:background .15s;
          user-select:none;-webkit-user-select:none;touch-action:manipulation;padding:0}
-  .mcard:active{transform:scale(.96)}
-  .mcard.open{background:#f8fafc}
-  .mcard.matched{background:#14532d;cursor:default}
-  .scell{aspect-ratio:1;background:#1e293b;color:#e2e8f0;font-size:clamp(20px,7vw,30px);font-weight:800;
-         border-radius:12px;user-select:none;-webkit-user-select:none;touch-action:manipulation;padding:0}
-  .scell.done{background:#14532d;color:#4ade80;cursor:default}
-  .scell.wrong{background:#991b1b;color:#fecaca}
-  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+  .mcard:hover{background:#e2eaf3}
+  .mcard.open{background:#fff;border-color:#2563eb}
+  .mcard.matched{background:#e7f5ec;border-color:#bfe3cc;cursor:default}
+  .scell{aspect-ratio:1;background:#fff;color:#1c2733;font-size:clamp(19px,6.5vw,28px);font-weight:700;
+         border:1px solid #d9dee6;border-radius:6px;user-select:none;-webkit-user-select:none;touch-action:manipulation;padding:0}
+  .scell:hover:not(:disabled){border-color:#2563eb}
+  .scell:disabled{color:#c3ccd6;background:#f7f9fb;cursor:default}
+  .scell.done{background:#e7f5ec;color:#1e7a3c;border-color:#bfe3cc;cursor:default}
+  .scell.wrong{background:#fdecec;color:#b91c1c;border-color:#f3c2c2}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
   .scell.shake{animation:shake .22s ease}
   /* 数字记忆 */
-  .numshow{min-height:170px;border-radius:14px;border:2px solid #334155;background:#1e293b;display:flex;flex-direction:column;
+  .numshow{min-height:160px;border-radius:8px;border:1px solid #d9dee6;background:#fbfcfd;display:flex;flex-direction:column;
            align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px 16px}
-  .numshow .digits{font-size:clamp(34px,10vw,54px);font-weight:800;letter-spacing:.18em;font-variant-numeric:tabular-nums;word-break:break-all}
-  .numshow .small{color:#94a3b8;font-size:15px;line-height:1.7}
-  .bar{width:100%;height:6px;background:#0f172a;border-radius:99px;overflow:hidden}
-  .bar i{display:block;height:100%;background:#4ade80;width:100%}
+  .numshow .digits{font-size:clamp(32px,9vw,50px);font-weight:700;letter-spacing:.16em;font-variant-numeric:tabular-nums;word-break:break-all}
+  .numshow .small{color:#52616f;font-size:14.5px;line-height:1.7}
+  .bar{width:100%;height:5px;background:#e3e8ef;border-radius:3px;overflow:hidden}
+  .bar i{display:block;height:100%;background:#2563eb;width:100%}
   .numinput{display:flex;gap:10px;margin-top:14px}
-  .numinput input{flex:1;min-width:0;font:inherit;font-size:22px;font-weight:700;letter-spacing:.15em;text-align:center;
-                  padding:13px;border-radius:12px;border:2px solid #334155;background:#1e293b;color:#e2e8f0}
-  .numinput input:focus{outline:none;border-color:#22c55e}
+  .numinput input{flex:1;min-width:0;font:inherit;font-size:21px;font-weight:600;letter-spacing:.14em;text-align:center;
+                  padding:11px;border-radius:6px;border:1px solid #c9d2dd;background:#fff;color:#1c2733}
+  .numinput input:focus{outline:2px solid #2563eb;border-color:transparent}
+  .numinput .primary{flex:0 0 auto}
+  /* 底部说明 */
+  .notes{margin-top:16px;background:#fff;border:1px solid #d9dee6;border-radius:8px;padding:16px 18px}
+  .notes h2{font-size:16px;margin:0 0 8px}
+  .notes h3{font-size:14px;margin:14px 0 3px}
+  .notes p{margin:0;font-size:13.5px;color:#52616f;line-height:1.75}
+  @media (max-width:560px){
+    .tabs{grid-template-columns:repeat(2,1fr)}
+    .tab:nth-child(2){border-right:none}
+    .tab:nth-child(1),.tab:nth-child(2){border-bottom:1px solid #e3e8ef}
+    .panel{padding:12px}
+    .react{height:240px}
+    .stat .n{font-size:16px}
+  }
   @media(prefers-reduced-motion:reduce){.scell.shake{animation:none}.mcard{transition:none}}
 </style>
 <link rel="stylesheet" href="/apps/assets/enhance.css?v=20261216"></head>
 <body>
+<header class="topbar"><div class="topbar-inner">
+  <a class="brand" href="/apps/">应用中心</a>
+  <nav><a href="/apps/">全部应用</a><a href="/chess/">棋类游戏</a><a href="/">首页</a></nav>
+</div></header>
 <div class="wrap">
-  <h1>🧠 脑力测试</h1>
+  <div class="crumb"><a href="/apps/">应用中心</a> / 休闲 / 脑力测试</div>
+  <h1>脑力测试</h1>
+  <p class="sub">四项小测试，每项都记录历史最佳与最近 5 次成绩，保存在本机浏览器，不上传。</p>
   <div class="tabs" role="tablist" aria-label="测试项目">
-    <button class="tab active" data-tab="reaction" role="tab" aria-selected="true">⚡ 反应速度</button>
-    <button class="tab" data-tab="memory" role="tab" aria-selected="false">🃏 记忆翻牌</button>
-    <button class="tab" data-tab="schulte" role="tab" aria-selected="false">🔢 舒尔特方格</button>
-    <button class="tab" data-tab="number" role="tab" aria-selected="false">🧮 数字记忆</button>
+    <button class="tab active" data-tab="reaction" role="tab" aria-selected="true">反应速度</button>
+    <button class="tab" data-tab="memory" role="tab" aria-selected="false">记忆翻牌</button>
+    <button class="tab" data-tab="schulte" role="tab" aria-selected="false">舒尔特方格</button>
+    <button class="tab" data-tab="number" role="tab" aria-selected="false">数字记忆</button>
   </div>
 
   <!-- 反应速度 -->
-  <section id="panel-reaction">
+  <section class="panel" id="panel-reaction">
     <div class="hud">
       <div class="stat"><div class="n" id="r-round">0 / 5</div><div class="l">轮次</div></div>
       <div class="stat"><div class="n" id="r-avg">-</div><div class="l">本组平均</div></div>
-      <div class="stat"><div class="n" id="r-best">-</div><div class="l">最佳平均</div></div>
+      <div class="stat"><div class="n" id="r-best">-</div><div class="l">历史最佳平均</div></div>
     </div>
     <div class="react" id="react" role="button" tabindex="0" aria-label="反应速度测试区，点击开始">
       <div class="big" id="react-big">点击开始</div>
-      <div class="small" id="react-small">等方块变绿的瞬间立刻点它<br>共 5 轮取平均，提前点算抢跑判负、该轮重测</div>
+      <div class="small" id="react-small">等方块变绿的瞬间立刻点它<br>共 5 轮取平均，提前点算抢跑、该轮重测</div>
     </div>
     <div class="rounds" id="r-list"></div>
-    <p class="hint">电脑可用空格键代替点击；一般人约 250ms，电竞选手约 150ms</p>
+    <div class="controls">
+      <button class="ghost" id="r-retest">重新测试一组</button>
+    </div>
+    <div class="bench" id="r-bench">
+      <b>与平均水平对比：</b>普通人反应时间约 <b>250 ms</b>，经常玩竞技游戏的人可到 180 ms 上下。
+      <span id="r-compare">完成一组后，这里会标出你与平均值的位置。</span>
+      <div class="scale" aria-hidden="true">
+        <span class="avg-mark" id="r-scale-avg"></span>
+        <span class="you-mark" id="r-scale-you" hidden></span>
+      </div>
+      <div class="scale-labels" aria-hidden="true">
+        <span style="left:0;transform:none">150 ms</span>
+        <span id="r-scale-avg-label">平均约 250 ms</span>
+        <span style="right:0;left:auto;transform:none">400 ms</span>
+      </div>
+      <span class="src">参考值来源：Human Benchmark（humanbenchmark.com）公开的反应时间统计。屏幕刷新率与输入延迟会影响成绩，同一设备上纵向比较更准。电脑可用空格键代替点击。</span>
+    </div>
+    <div class="history" id="hist-reaction"></div>
   </section>
 
   <!-- 记忆翻牌 -->
-  <section id="panel-memory" hidden>
+  <section class="panel" id="panel-memory" hidden>
     <div class="hud">
       <div class="stat"><div class="n" id="m-steps">0</div><div class="l">步数</div></div>
       <div class="stat"><div class="n" id="m-time">0 秒</div><div class="l">用时</div></div>
@@ -110,47 +190,60 @@
         <option value="4" selected>4×4 · 8 对</option>
         <option value="6">6×6 · 18 对</option>
       </select>
-      <button class="primary" id="m-new">↻ 新游戏</button>
+      <button class="primary" id="m-new">新游戏（重测）</button>
     </div>
-    <p class="hint">步数越少、用时越短越好；最佳成绩按步数优先保存在本机</p>
+    <div class="bench"><b>参考：</b>4×4 共 8 对，凭记忆顺利配对通常在 12–20 步；步数越接近 8 步，说明记住的位置越多。6×6 是 18 对，难度明显上升。最佳成绩按步数优先、其次用时保存。</div>
+    <div class="history" id="hist-memory"></div>
   </section>
 
   <!-- 舒尔特方格 -->
-  <section id="panel-schulte" hidden>
+  <section class="panel" id="panel-schulte" hidden>
     <div class="hud">
       <div class="stat"><div class="n" id="s-next">-</div><div class="l">下一个数字</div></div>
       <div class="stat"><div class="n" id="s-time">0.0 秒</div><div class="l">用时</div></div>
       <div class="stat"><div class="n" id="s-miss">0</div><div class="l">点错次数</div></div>
-      <div class="stat"><div class="n" id="s-best">-</div><div class="l">最佳成绩</div></div>
+      <div class="stat"><div class="n" id="s-best">-</div><div class="l">历史最佳</div></div>
     </div>
     <div class="grid" id="s-grid" style="grid-template-columns:repeat(5,1fr)" aria-label="舒尔特方格"></div>
-    <p class="status" id="s-status" aria-live="polite">点「开始」后，按 1 → 25 的顺序依次点击</p>
+    <p class="status" id="s-status" aria-live="polite">点「开始计时」后，按 1 → 25 的顺序依次点击</p>
     <div class="controls">
-      <button class="primary" id="s-start">▶ 开始计时</button>
+      <button class="primary" id="s-start">开始计时</button>
     </div>
-    <p class="hint">经典注意力训练：尽量用余光扫全盘、少转头；20 秒内算优秀</p>
+    <div class="bench"><b>参考区间（5×5）：</b>20 秒以内注意力很集中，25–35 秒为常见水平，超过 45 秒可以多练几次。尽量用余光扫全盘、少转头；点错不加罚时，但会记入成绩单。</div>
+    <div class="history" id="hist-schulte"></div>
   </section>
 
   <!-- 数字记忆 -->
-  <section id="panel-number" hidden>
+  <section class="panel" id="panel-number" hidden>
     <div class="hud">
       <div class="stat"><div class="n" id="n-level">3 位</div><div class="l">当前位数</div></div>
       <div class="stat"><div class="n" id="n-passed">0 位</div><div class="l">已通过</div></div>
-      <div class="stat"><div class="n" id="n-best">-</div><div class="l">最佳成绩</div></div>
+      <div class="stat"><div class="n" id="n-best">-</div><div class="l">历史最佳</div></div>
     </div>
     <div class="numshow">
       <div class="digits" id="n-digits">？？？</div>
       <div class="bar" id="n-bar-wrap" hidden><i id="n-bar"></i></div>
-      <div class="small" id="n-msg">数字会闪现几秒，记住后凭记忆输入<br>答对一位数加一，答错结束</div>
+      <div class="small" id="n-msg">数字会闪现几秒，记住后凭记忆输入<br>答对位数加一，答错结束</div>
     </div>
     <div class="numinput" id="n-input-wrap" hidden>
       <input id="n-input" type="text" inputmode="numeric" autocomplete="off" aria-label="输入你记住的数字" placeholder="输入数字">
-      <button class="primary" id="n-submit" style="flex:0 0 auto">提交</button>
+      <button class="primary" id="n-submit">提交</button>
     </div>
     <div class="controls">
-      <button class="primary" id="n-start">▶ 开始测试</button>
+      <button class="primary" id="n-start">开始测试</button>
     </div>
-    <p class="hint">小技巧：把数字按 3~4 位一组默念分组记；普通人约能记 7 位</p>
+    <div class="bench"><b>参考：</b>普通人短时记忆广度约为 7 位上下（心理学中常说的「7±2」）。把数字按 3–4 位一组默念分组，能明显多记几位。</div>
+    <div class="history" id="hist-number"></div>
+  </section>
+
+  <section class="notes">
+    <h2>使用说明</h2>
+    <h3>成绩怎么保存？</h3>
+    <p>每项的历史最佳和最近 5 次记录都保存在本机浏览器的 localStorage 里，换浏览器或清除站点数据后会消失。每项记录区右上角可以单独清空。</p>
+    <h3>反应速度为什么每次差很多？</h3>
+    <p>单轮成绩受注意力、屏幕刷新率和触控/鼠标延迟影响，所以这里测 5 轮取平均。抢跑的轮次作废重测，不计入平均。</p>
+    <h3>参考数据从哪来？</h3>
+    <p>反应时间的平均值参考 Human Benchmark 公开统计（普通人约 250 ms）；舒尔特方格与数字记忆给的是常见参考区间，只用于大致定位，不构成医学或认知评估。</p>
   </section>
 </div>
 
@@ -171,11 +264,11 @@ function average(nums){
   return nums.reduce(function(s, n){ return s + n; }, 0) / nums.length;
 }
 function reactionRating(ms){
-  if (ms < 180) return '⚡ 神速！电竞级反应';
-  if (ms < 230) return '🚀 非常快，超过大多数人';
-  if (ms < 280) return '👍 不错，处于平均偏上';
-  if (ms < 350) return '🙂 正常水平，多练几次会更快';
-  return '🐢 有点慢，注意力集中再试一次';
+  if (ms < 180) return '电竞级反应';
+  if (ms < 230) return '非常快，超过大多数人';
+  if (ms < 280) return '不错，处于平均偏上';
+  if (ms < 350) return '正常水平，多练几次会更快';
+  return '有点慢，集中注意力再试一次';
 }
 /* 生成 n 位数字串（首位非 0） */
 function genDigits(n, rng){
@@ -198,7 +291,60 @@ if (typeof document !== 'undefined' && document.getElementById('react')) {
   var $ = function(id){ return document.getElementById(id); };
   function lsGet(key){ try { return localStorage.getItem(key); } catch(e) { return null; } }
   function lsSet(key, v){ try { localStorage.setItem(key, String(v)); } catch(e) {} }
+  function lsDel(key){ try { localStorage.removeItem(key); } catch(e) {} }
   function fmtSec(ms){ return (ms / 1000).toFixed(1) + ' 秒'; }
+  function pad2(n){ return (n < 10 ? '0' : '') + n; }
+  function fmtWhen(t){
+    var d = new Date(t);
+    return pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) + ' ' +
+           pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  }
+
+  /* ---------- 历史记录（近 5 次） ---------- */
+  var HIST_MAX = 5;
+  function histLoad(name){
+    try {
+      var a = JSON.parse(lsGet('brain_hist_' + name) || '[]');
+      return Array.isArray(a) ? a : [];
+    } catch(e) { return []; }
+  }
+  function histPush(name, label){
+    var a = histLoad(name);
+    a.unshift({t: Date.now(), label: label});
+    lsSet('brain_hist_' + name, JSON.stringify(a.slice(0, HIST_MAX)));
+  }
+  /* bestText: 历史最佳的展示文字；onClear: 额外要清掉的最佳成绩键 */
+  var histSig = {};
+  function renderHistory(name, bestText, bestKeys){
+    var box = $('hist-' + name);
+    var a = histLoad(name);
+    var sig = bestText + '|' + JSON.stringify(a);
+    if (histSig[name] === sig) return;   // 计时刷新等高频调用不重建 DOM
+    histSig[name] = sig;
+    var html = '<div class="history-head"><h2>最近记录</h2>' +
+      '<span class="best">历史最佳：' + bestText + '</span>' +
+      (a.length || bestText !== '-' ? '<button class="clear" type="button">清空本项记录</button>' : '') +
+      '</div>';
+    if (!a.length) {
+      html += '<p class="empty">暂无记录，完成一次测试后自动保存最近 5 次。</p>';
+    } else {
+      html += '<table><tbody>' + a.map(function(r){
+        return '<tr><td class="when">' + fmtWhen(r.t) + '</td><td class="val">' + r.label + '</td></tr>';
+      }).join('') + '</tbody></table>';
+    }
+    box.innerHTML = html;
+    var btn = box.querySelector('.clear');
+    if (btn) btn.onclick = function(){
+      if (!confirm('清空这一项的历史最佳和最近记录？')) return;
+      lsDel('brain_hist_' + name);
+      (bestKeys || []).forEach(lsDel);
+      refreshAll();
+    };
+  }
+  function refreshAll(){
+    renderReaction(); renderMemory(); renderSchulte(sPlaying ? performance.now() - sStartAt : lastSchulteMs);
+    renderNumber();
+  }
 
   /* ---------- Tabs ---------- */
   var activeTab = 'reaction';
@@ -220,6 +366,12 @@ if (typeof document !== 'undefined' && document.getElementById('react')) {
   var reactState = 'idle';   // idle | waiting | ready | result | foul | finished
   var reactTimer = null, readyAt = 0, rounds = [], fouls = 0;
   var reactEl = $('react');
+  var REACT_AVG = 250, SCALE_MIN = 150, SCALE_MAX = 400;
+  function scalePct(ms){
+    return Math.max(0, Math.min(100, (ms - SCALE_MIN) / (SCALE_MAX - SCALE_MIN) * 100));
+  }
+  $('r-scale-avg').style.left = scalePct(REACT_AVG) + '%';
+  $('r-scale-avg-label').style.left = scalePct(REACT_AVG) + '%';
   function renderReaction(){
     $('r-round').textContent = rounds.length + ' / 5';
     $('r-avg').textContent = rounds.length ? Math.round(average(rounds)) + ' ms' : '-';
@@ -231,6 +383,7 @@ if (typeof document !== 'undefined' && document.getElementById('react')) {
               (rounds[i] != null ? rounds[i] + ' ms' : '—') + '</span>';
     if (fouls) html += '<span class="round">抢跑 ' + fouls + ' 次</span>';
     $('r-list').innerHTML = html;
+    renderHistory('reaction', best > 0 ? best + ' ms' : '-', ['brain_reaction_best']);
   }
   function setReact(cls, big, small){
     reactEl.className = 'react' + (cls ? ' ' + cls : '');
@@ -239,7 +392,7 @@ if (typeof document !== 'undefined' && document.getElementById('react')) {
   }
   function startRound(){
     reactState = 'waiting';
-    setReact('waiting', '等变绿…', '变绿的瞬间立刻点，别抢跑！');
+    setReact('waiting', '等变绿…', '变绿的瞬间立刻点，别抢跑');
     reactTimer = setTimeout(function(){
       reactState = 'ready';
       readyAt = performance.now();
@@ -257,9 +410,18 @@ if (typeof document !== 'undefined' && document.getElementById('react')) {
     var best = parseInt(lsGet('brain_reaction_best'), 10);
     var isRecord = !(best > 0) || avg < best;
     if (isRecord) lsSet('brain_reaction_best', avg);
+    histPush('reaction', avg + ' ms（5 轮平均）');
     setReact('', '平均 ' + avg + ' ms',
-      reactionRating(avg) + (isRecord ? '<br>🎉 新纪录！' : '<br>最佳平均 ' + best + ' ms') +
+      reactionRating(avg) + (isRecord ? '<br>新纪录' : '<br>历史最佳平均 ' + best + ' ms') +
       '<br>点击再测一组');
+    var diff = REACT_AVG - avg;
+    $('r-compare').textContent = '你这次 ' + avg + ' ms，' +
+      (diff > 0 ? '比平均快 ' + diff + ' ms。' :
+       diff < 0 ? '比平均慢 ' + (-diff) + ' ms。' : '正好在平均水平。');
+    var you = $('r-scale-you');
+    you.hidden = false;
+    you.style.left = 'calc(' + scalePct(avg) + '% - 1px)';
+    you.title = '你：' + avg + ' ms';
     renderReaction();
   }
   function reactTap(){
@@ -269,7 +431,7 @@ if (typeof document !== 'undefined' && document.getElementById('react')) {
     } else if (reactState === 'waiting') {
       clearTimeout(reactTimer);
       fouls++; reactState = 'foul';
-      setReact('foul', '🚫 抢跑判负！', '还没变绿就点了，这一轮作废<br>点击重测第 ' + (rounds.length + 1) + ' 轮');
+      setReact('foul', '抢跑', '还没变绿就点了，这一轮作废<br>点击重测第 ' + (rounds.length + 1) + ' 轮');
       renderReaction();
     } else if (reactState === 'ready') {
       var ms = Math.round(performance.now() - readyAt);
@@ -292,6 +454,12 @@ if (typeof document !== 'undefined' && document.getElementById('react')) {
     if (tag === 'BUTTON' || tag === 'INPUT' || tag === 'SELECT') return;
     e.preventDefault(); reactTap();
   });
+  $('r-retest').onclick = function(){
+    clearTimeout(reactTimer);
+    rounds = []; fouls = 0;
+    renderReaction();
+    startRound();
+  };
   renderReaction();
 
   /* ---------- 2. 记忆翻牌 ---------- */
@@ -307,6 +475,8 @@ if (typeof document !== 'undefined' && document.getElementById('react')) {
     $('m-pairs').textContent = mMatched + ' / ' + (mSize * mSize / 2);
     var best = mLoadBest();
     $('m-best').textContent = best ? best.steps + ' 步·' + best.seconds + '秒' : '-';
+    renderHistory('memory', best ? mSize + '×' + mSize + ' · ' + best.steps + ' 步 · ' + best.seconds + ' 秒' : '-',
+                  ['brain_memory_best_4', 'brain_memory_best_6']);
   }
   function newMemory(){
     mGen++;
@@ -351,11 +521,13 @@ if (typeof document !== 'undefined' && document.getElementById('react')) {
         var isRecord = !best || mSteps < best.steps ||
                        (mSteps === best.steps && mSeconds < best.seconds);
         if (isRecord) lsSet(mBestKey(), JSON.stringify({steps:mSteps, seconds:mSeconds}));
-        $('m-status').textContent = '🎉 全部配对成功！' + mSteps + ' 步 · ' + mSeconds + ' 秒' +
-          (isRecord ? ' · 新纪录！' : ' · 最佳 ' + best.steps + ' 步·' + best.seconds + '秒');
+        histPush('memory', mSize + '×' + mSize + ' · ' + mSteps + ' 步 · ' + mSeconds + ' 秒');
+        $('m-status').textContent = '全部配对成功：' + mSteps + ' 步 · ' + mSeconds + ' 秒' +
+          (isRecord ? ' · 新纪录' : ' · 本档最佳 ' + best.steps + ' 步·' + best.seconds + '秒') +
+          '。点「新游戏」再来一局';
         renderMemory();
       } else {
-        $('m-status').textContent = '配对成功！还剩 ' + (mSize * mSize / 2 - mMatched) + ' 对';
+        $('m-status').textContent = '配对成功，还剩 ' + (mSize * mSize / 2 - mMatched) + ' 对';
       }
     } else {
       mLock = true;
@@ -373,13 +545,14 @@ if (typeof document !== 'undefined' && document.getElementById('react')) {
   newMemory();
 
   /* ---------- 3. 舒尔特方格 ---------- */
-  var sNext = 1, sMiss = 0, sPlaying = false, sStartAt = 0, sTimer = null;
+  var sNext = 1, sMiss = 0, sPlaying = false, sStartAt = 0, sTimer = null, lastSchulteMs = 0;
   function renderSchulte(ms){
     $('s-next').textContent = sPlaying ? sNext : '-';
     $('s-time').textContent = fmtSec(ms || 0);
     $('s-miss').textContent = sMiss;
     var best = parseInt(lsGet('brain_schulte_best'), 10);
     $('s-best').textContent = best > 0 ? fmtSec(best) : '-';
+    renderHistory('schulte', best > 0 ? fmtSec(best) : '-', ['brain_schulte_best']);
   }
   function buildSchulte(playing){
     var grid = $('s-grid');
@@ -396,13 +569,13 @@ if (typeof document !== 'undefined' && document.getElementById('react')) {
     });
   }
   function startSchulte(){
-    sNext = 1; sMiss = 0; sPlaying = true;
+    sNext = 1; sMiss = 0; sPlaying = true; lastSchulteMs = 0;
     buildSchulte(true);
     sStartAt = performance.now();
     clearInterval(sTimer);
     sTimer = setInterval(function(){ renderSchulte(performance.now() - sStartAt); }, 100);
-    $('s-start').textContent = '↻ 重新开始';
-    $('s-status').textContent = '开始！依次点 1 → 25';
+    $('s-start').textContent = '重新开始（重测）';
+    $('s-status').textContent = '开始，依次点 1 → 25';
     renderSchulte(0);
   }
   function schulteTap(n, el){
@@ -420,12 +593,14 @@ if (typeof document !== 'undefined' && document.getElementById('react')) {
       sPlaying = false;
       clearInterval(sTimer);
       var ms = Math.round(performance.now() - sStartAt);
+      lastSchulteMs = ms;
       var best = parseInt(lsGet('brain_schulte_best'), 10);
       var isRecord = !(best > 0) || ms < best;
       if (isRecord) lsSet('brain_schulte_best', ms);
-      $('s-status').textContent = '🎉 完成！用时 ' + fmtSec(ms) + '，点错 ' + sMiss + ' 次' +
-        (isRecord ? ' · 新纪录！' : ' · 最佳 ' + fmtSec(best));
-      $('s-start').textContent = '▶ 再来一次';
+      histPush('schulte', fmtSec(ms) + ' · 点错 ' + sMiss + ' 次');
+      $('s-status').textContent = '完成：用时 ' + fmtSec(ms) + '，点错 ' + sMiss + ' 次' +
+        (isRecord ? ' · 新纪录' : ' · 历史最佳 ' + fmtSec(best));
+      $('s-start').textContent = '再来一次（重测）';
       renderSchulte(ms);
     } else {
       renderSchulte(performance.now() - sStartAt);
@@ -442,6 +617,7 @@ if (typeof document !== 'undefined' && document.getElementById('react')) {
     $('n-passed').textContent = nPassed + ' 位';
     var best = parseInt(lsGet('brain_number_best'), 10);
     $('n-best').textContent = best > 0 ? best + ' 位' : '-';
+    renderHistory('number', best > 0 ? best + ' 位' : '-', ['brain_number_best']);
   }
   function showNumber(){
     nPhase = 'show';
@@ -478,8 +654,8 @@ if (typeof document !== 'undefined' && document.getElementById('react')) {
     if (guess === nAnswer) {
       nPassed = nDigits; nDigits++;
       nPhase = 'between';
-      $('n-digits').textContent = '✅';
-      $('n-msg').textContent = '答对了！下一关 ' + nDigits + ' 位，准备…';
+      $('n-digits').textContent = '答对';
+      $('n-msg').textContent = '下一关 ' + nDigits + ' 位，准备…';
       renderNumber();
       clearTimeout(nTimer);
       nTimer = setTimeout(showNumber, 1000);
@@ -488,11 +664,12 @@ if (typeof document !== 'undefined' && document.getElementById('react')) {
       var best = parseInt(lsGet('brain_number_best'), 10);
       var isRecord = nPassed > 0 && (!(best > 0) || nPassed > best);
       if (isRecord) lsSet('brain_number_best', nPassed);
+      histPush('number', nPassed > 0 ? '通过 ' + nPassed + ' 位' : '未通过 3 位');
       $('n-digits').textContent = nAnswer;
-      $('n-msg').innerHTML = '❌ 记错了：你输入的是 ' + guess + '<br>本局通过 ' + nPassed + ' 位' +
-        (isRecord ? ' · 🎉 新纪录！' : (best > 0 ? ' · 最佳 ' + Math.max(best, nPassed) + ' 位' : ''));
+      $('n-msg').innerHTML = '记错了：你输入的是 ' + guess + '<br>本局通过 ' + nPassed + ' 位' +
+        (isRecord ? ' · 新纪录' : (best > 0 ? ' · 历史最佳 ' + Math.max(best, nPassed) + ' 位' : ''));
       $('n-start').hidden = false;
-      $('n-start').textContent = '↻ 再来一局';
+      $('n-start').textContent = '再来一局（重测）';
       renderNumber();
     }
   }

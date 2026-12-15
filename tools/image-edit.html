@@ -9,10 +9,34 @@
 <link rel="canonical" href="https://guohs0824.cc.cd/tools/image-edit.html">
 <link rel="stylesheet" href="assets/tools.css">
 <style>
-.editor-wrap{background:repeating-conic-gradient(#e8eef6 0 25%,#f7fafd 0 50%) 0 0/20px 20px;border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center}
+.editor-wrap{background:repeating-conic-gradient(#e8eef6 0 25%,#f7fafd 0 50%) 0 0/20px 20px;border:1px solid var(--line);border-radius:8px;padding:10px;text-align:center}
+.editor-wrap.actual{overflow:auto;text-align:left}
+.editor-wrap.actual #stage{max-width:none}
+
+/* 本页克制化覆盖（只作用于 body.tool-page，不改 tools.css 旧类语义） */
+.tool-page .topbar-inner{padding:9px 16px}
+.tool-page .wrap{max-width:960px;padding-top:16px}
+.tool-page h1.page-title{font-size:22px;margin:2px 0 4px}
+.tool-page .page-sub{margin-bottom:12px;font-size:14.5px}
+.tool-page .card{border-radius:8px;box-shadow:none;padding:18px}
+.tool-page .btn{border-radius:6px;padding:9px 18px}
+.tool-page .btn.small{border-radius:6px}
+.tool-page .dropzone{border-radius:8px;border-width:1.5px;padding:42px 16px;background:#fbfcfd;font-size:15px}
+.tool-page .dropzone small{color:#98a4b0}
+.tool-page input[type=text],.tool-page input[type=number],.tool-page select,.tool-page textarea{border-radius:6px}
+.tool-page .privacy-note{border-radius:6px;background:#f6f8fa;border-color:var(--line);color:#52616f;padding:9px 14px;font-size:13.5px}
+.tool-page .stat,.tool-page .filelist li,.tool-page .msg{border-radius:6px}
+.tool-page .preview-img{border-radius:6px}
+.steps{display:flex;gap:0;border:1px solid var(--line);border-radius:6px;overflow:hidden;margin:0 0 14px;background:#fbfcfd;flex-wrap:wrap}
+.steps span{flex:1;min-width:140px;padding:8px 12px;font-size:13.5px;color:#52616f;border-right:1px solid #e3e8ef}
+.steps span:last-child{border-right:none}
+.steps b{display:inline-block;width:18px;height:18px;line-height:18px;text-align:center;border-radius:50%;
+  background:#e3edfd;color:var(--brand-dark);font-size:12px;margin-right:7px}
+@media (max-width:640px){.tool-page .card{padding:14px}.tool-page .dropzone{padding:30px 12px}}
+
 #stage{max-width:100%;height:auto;display:block;margin:0 auto;touch-action:none;cursor:crosshair}
 .mode-btn.active{background:var(--brand);color:#fff;border-color:var(--brand)}
-.tool-group{border:1px solid var(--line);border-radius:10px;padding:14px;margin-top:14px}
+.tool-group{border:1px solid var(--line);border-radius:8px;padding:14px;margin-top:12px}
 .tool-group h3{margin:0 0 10px;font-size:15px}
 .inline-field{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .inline-field label{font-size:14px;color:var(--muted)}
@@ -22,19 +46,20 @@
 .inline-field input[type=range]{width:140px}
 </style>
 </head>
-<body>
+<body class="tool-page">
 <header class="topbar"><div class="topbar-inner">
 <a class="logo" href="./">实用<span>工具站</span></a>
 <nav><a href="./">全部工具</a><a href="image-compress.html">图片压缩</a><a href="pdf-merge.html">PDF合并</a><a href="qrcode.html">二维码</a></nav>
 </div></header>
 <main class="wrap">
 <div class="crumb"><a href="./">全部工具</a> / 图片编辑</div>
-<h1 class="page-title">🖼️ 图片编辑</h1>
-<p class="page-sub">裁剪、旋转翻转、改尺寸、加文字水印、马赛克打码，编辑完下载 PNG / JPG。</p>
-<div class="privacy-note">🔒 本地处理：图片只在你的浏览器里运算，不上传服务器，打码截图放心用。</div>
+<h1 class="page-title">图片编辑</h1>
+<p class="page-sub">裁剪、旋转翻转、改尺寸、加文字水印、马赛克打码，编辑完导出 PNG / JPG / WebP。可拖放、点击选择，或直接粘贴剪贴板图片（Ctrl+V）。</p>
+<div class="privacy-note">本地处理：图片只在你的浏览器里运算，不上传服务器，打码截图放心用。</div>
 
 <section class="card">
-<div class="dropzone" id="zone">拖拽图片到这里，或<strong>点击选择图片</strong><br><small>支持 JPG / PNG / WebP 等常见格式，换图会清空当前编辑</small></div>
+<div class="steps" aria-label="操作步骤"><span><b>1</b>选择或拖放图片</span><span><b>2</b>裁剪 / 打码 / 水印等编辑</span><span><b>3</b>选格式并下载</span></div>
+<div class="dropzone" id="zone">拖拽图片到这里，或<strong>点击选择图片</strong><br><small>支持 JPG / PNG / WebP 等常见格式，也可直接粘贴（Ctrl+V）；换图会清空当前编辑</small></div>
 <input type="file" id="file" accept="image/*" class="hidden">
 <div class="msg" id="msg"></div>
 
@@ -42,19 +67,30 @@
 <div class="row" style="margin:16px 0 10px">
 <span id="imgInfo" style="color:var(--muted);font-size:14px"></span>
 <span style="flex:1"></span>
-<button class="btn ghost small" id="undoBtn" disabled>↩ 撤销</button>
+<button class="btn ghost small" id="undoBtn" disabled>撤销</button>
+<button class="btn ghost small" id="redoBtn" disabled>重做</button>
+<button class="btn ghost small" id="zoomBtn">原始大小预览</button>
 <button class="btn ghost small" id="resetBtn">恢复原图</button>
 </div>
 <div class="editor-wrap"><canvas id="stage"></canvas></div>
 <p style="color:var(--muted);font-size:13px;margin:8px 0 0" id="modeHint">当前模式：裁剪 —— 在图片上拖拽框选要保留的区域，然后点「应用裁剪」。</p>
 
 <div class="tool-group">
-<h3>✂️ 裁剪 / 🎨 马赛克（在图片上拖拽操作）</h3>
+<h3>裁剪 / 马赛克（在图片上拖拽操作）</h3>
 <div class="row">
 <button class="btn ghost small mode-btn active" data-mode="crop">裁剪模式</button>
 <button class="btn ghost small mode-btn" data-mode="mosaic">马赛克模式</button>
 <button class="btn small" id="cropApply" disabled>应用裁剪</button>
 <button class="btn ghost small" id="cropClear" disabled>取消选框</button>
+<span class="inline-field" style="margin-left:6px"><label>裁剪比例</label>
+<select id="cropRatio">
+<option value="0" selected>自由</option>
+<option value="1">1:1 头像</option>
+<option value="1.3333">4:3</option>
+<option value="1.5">3:2</option>
+<option value="1.7778">16:9</option>
+<option value="0.7778">证件照 35:45</option>
+</select></span>
 </div>
 <div class="inline-field" style="margin-top:12px">
 <label>马赛克画笔大小 <span id="brushVal">60</span>px</label>
@@ -65,17 +101,17 @@
 </div>
 
 <div class="tool-group">
-<h3>🔄 旋转与翻转</h3>
+<h3>旋转与翻转</h3>
 <div class="row">
-<button class="btn ghost small" id="rotL">↺ 左转 90°</button>
-<button class="btn ghost small" id="rotR">↻ 右转 90°</button>
-<button class="btn ghost small" id="flipH">⇋ 水平翻转</button>
-<button class="btn ghost small" id="flipV">⇵ 垂直翻转</button>
+<button class="btn ghost small" id="rotL">左转 90°</button>
+<button class="btn ghost small" id="rotR">右转 90°</button>
+<button class="btn ghost small" id="flipH">水平翻转</button>
+<button class="btn ghost small" id="flipV">垂直翻转</button>
 </div>
 </div>
 
 <div class="tool-group">
-<h3>📐 修改尺寸</h3>
+<h3>修改尺寸</h3>
 <div class="inline-field">
 <label>宽</label><input type="number" id="resizeW" min="1">
 <label>高</label><input type="number" id="resizeH" min="1">
@@ -90,7 +126,7 @@
 </div>
 
 <div class="tool-group">
-<h3>💧 文字水印</h3>
+<h3>文字水印</h3>
 <div class="inline-field">
 <input type="text" id="wmText" placeholder="水印文字，例如：仅供内部使用" value="仅供内部使用">
 <input type="color" id="wmColor" value="#ffffff" title="水印颜色">
@@ -116,13 +152,19 @@
 </div>
 
 <div class="tool-group">
-<h3>⬇️ 下载</h3>
+<h3>下载</h3>
 <div class="inline-field">
 <label>格式</label>
-<select id="dlFormat"><option value="image/png">PNG</option><option value="image/jpeg">JPG</option></select>
-<label id="qualityWrap" class="hidden">JPG 质量 <span id="qualityVal">92</span>%</label>
+<select id="dlFormat">
+<option value="image/png">PNG（无损，支持透明）</option>
+<option value="image/jpeg">JPG（体积小）</option>
+<option value="image/webp">WebP（体积更小）</option>
+</select>
+<label id="qualityWrap" class="hidden">质量 <span id="qualityVal">92</span>%</label>
 <input type="range" id="dlQuality" class="hidden" min="40" max="100" value="92">
+<button class="btn ghost" id="estimateBtn">预估文件大小</button>
 <button class="btn" id="downloadBtn">下载图片</button>
+<span id="estimateOut" style="color:var(--muted);font-size:14px"></span>
 </div>
 </div>
 </div>
@@ -132,7 +174,9 @@
 <h3>怎么裁剪？</h3><p>上传图片后默认是裁剪模式，在图片上按住拖拽框选要保留的区域（手机上用手指拖），松手后点「应用裁剪」。选框不满意可以重新拖或点「取消选框」。</p>
 <h3>马赛克打码怎么用？</h3><p>切到「马赛克模式」，在要遮挡的区域（姓名、号码、头像等）上涂抹即可像素化；画笔越大涂得越快，像素块越大遮得越严。涂错了点「撤销」。</p>
 <h3>水印平铺是什么意思？</h3><p>把水印文字斜向重复铺满整张图，适合证件照、截图防盗用；也可以选固定位置只加一处。透明度越低越不遮挡原图。</p>
-<h3>编辑会降低画质吗？</h3><p>裁剪、旋转、翻转、水印、马赛克都不改变其余像素；下载选 PNG 无损，选 JPG 会有轻微压缩（质量可调）。改尺寸缩小会丢弃像素，建议先裁剪打码、最后再改尺寸。</p>
+<h3>编辑会降低画质吗？</h3><p>裁剪、旋转、翻转、水印、马赛克都不改变其余像素；下载选 PNG 无损，选 JPG / WebP 会有压缩（质量可调，下载前可先「预估文件大小」）。改尺寸缩小会丢弃像素，建议先裁剪打码、最后再改尺寸。</p>
+<h3>撤销和重做怎么用？</h3><p>每步编辑都会保存一步历史（最多 20 步），点「撤销 / 重做」或按 Ctrl+Z / Ctrl+Shift+Z。恢复原图也可以撤销。</p>
+<h3>图片很大，预览看不清怎么办？</h3><p>默认预览按页面宽度缩放，点「原始大小预览」可按 1:1 显示并滚动查看，再点一次切回适应宽度。</p>
 <h3>我的文件会被上传到服务器吗？</h3>
 <p>不会。本站所有工具都在你的浏览器本地运行，文件和输入内容不会发送到任何服务器，关掉页面即清除，隐私安全。</p>
 <h3>收费吗？需要注册吗？</h3>
@@ -141,7 +185,7 @@
 </main>
 <footer class="site-footer"><div class="footer-inner">
 <span>实用在线工具站 · 免费 · 无需注册</span>
-<span>🔒 所有文件均在浏览器本地处理，不上传服务器</span>
+<span>所有文件均在浏览器本地处理，不上传服务器</span>
 </div></footer>
 <script src="assets/tools.js"></script>
 <script>
@@ -149,21 +193,21 @@ function $(id){return document.getElementById(id);}
 var zone=$('zone'),input=$('file'),msg=$('msg'),stage=$('stage'),sctx=stage.getContext('2d');
 var work=document.createElement('canvas'),wctx=work.getContext('2d');
 var original=document.createElement('canvas');
-var fileName='image',mode='crop',cropRect=null,undoStack=[];
+var fileName='image',mode='crop',cropRect=null,undoStack=[],redoStack=[],origInfo='';
 var MAX_UNDO=20;
 
-Tools.bindDropzone(zone,input,function(fs){
-  var f=fs[0];
+function loadFile(f){
   if(!f||!/^image\//.test(f.type)){Tools.showMsg(msg,'请选择图片文件','err');return;}
   var url=URL.createObjectURL(f),img=new Image();
   img.onload=function(){
     URL.revokeObjectURL(url);
-    fileName=f.name.replace(/\.[^.]+$/,'')||'image';
+    fileName=(f.name||'粘贴的图片').replace(/\.[^.]+$/,'')||'image';
+    origInfo=fileName+' · '+(f.size?Tools.formatBytes(f.size):'')+' · '+img.naturalWidth+'×'+img.naturalHeight;
     original.width=work.width=img.naturalWidth;
     original.height=work.height=img.naturalHeight;
     original.getContext('2d').drawImage(img,0,0);
     wctx.drawImage(img,0,0);
-    undoStack=[];cropRect=null;
+    undoStack=[];redoStack=[];cropRect=null;
     $('editor').classList.remove('hidden');
     Tools.hideMsg(msg);
     syncUI();render();
@@ -171,12 +215,21 @@ Tools.bindDropzone(zone,input,function(fs){
   };
   img.onerror=function(){URL.revokeObjectURL(url);Tools.showMsg(msg,'图片读取失败，换一张试试','err');};
   img.src=url;
+}
+Tools.bindDropzone(zone,input,function(fs){loadFile(fs[0]);});
+/* 直接粘贴剪贴板图片 */
+document.addEventListener('paste',function(e){
+  var items=(e.clipboardData||{}).items||[];
+  for(var i=0;i<items.length;i++){
+    if(/^image\//.test(items[i].type)){loadFile(items[i].getAsFile());e.preventDefault();return;}
+  }
 });
 
 function syncUI(){
-  $('imgInfo').textContent='当前尺寸：'+work.width+' × '+work.height+' px';
+  $('imgInfo').textContent=(origInfo?origInfo+'　|　':'')+'当前尺寸：'+work.width+' × '+work.height+' px';
   $('resizeW').value=work.width;$('resizeH').value=work.height;
   $('undoBtn').disabled=!undoStack.length;
+  $('redoBtn').disabled=!redoStack.length;
   $('cropApply').disabled=!cropRect;
   $('cropClear').disabled=!cropRect;
 }
@@ -201,12 +254,16 @@ function render(){
     sctx.restore();
   }
 }
-function pushUndo(){
+function snapshot(){
   var c=document.createElement('canvas');
   c.width=work.width;c.height=work.height;
   c.getContext('2d').drawImage(work,0,0);
-  undoStack.push(c);
+  return c;
+}
+function pushUndo(){
+  undoStack.push(snapshot());
   if(undoStack.length>MAX_UNDO)undoStack.shift();
+  redoStack=[];
 }
 function replaceWork(srcCanvas){
   work.width=srcCanvas.width;work.height=srcCanvas.height;
@@ -215,7 +272,29 @@ function replaceWork(srcCanvas){
 }
 $('undoBtn').onclick=function(){
   var prev=undoStack.pop();if(!prev)return;
+  redoStack.push(snapshot());
   replaceWork(prev);syncUI();
+};
+$('redoBtn').onclick=function(){
+  var next=redoStack.pop();if(!next)return;
+  undoStack.push(snapshot());
+  replaceWork(next);syncUI();
+};
+document.addEventListener('keydown',function(e){
+  if($('editor').classList.contains('hidden'))return;
+  var tag=(document.activeElement||{}).tagName;
+  if(tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT')return;
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){
+    e.preventDefault();
+    if(e.shiftKey)$('redoBtn').click();else $('undoBtn').click();
+  }else if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='y'){
+    e.preventDefault();$('redoBtn').click();
+  }
+});
+$('zoomBtn').onclick=function(){
+  var wrap=document.querySelector('.editor-wrap');
+  var on=wrap.classList.toggle('actual');
+  this.textContent=on?'适应宽度预览':'原始大小预览';
 };
 $('resetBtn').onclick=function(){
   pushUndo();replaceWork(original);syncUI();Tools.toast('已恢复原图（可撤销）');
@@ -256,10 +335,19 @@ stage.addEventListener('pointermove',function(e){
   if(!dragging)return;
   var p=toImageCoords(e);
   if(mode==='crop'&&dragStart){
-    cropRect={
-      x:Math.min(dragStart.x,p.x),y:Math.min(dragStart.y,p.y),
-      w:Math.abs(p.x-dragStart.x),h:Math.abs(p.y-dragStart.y)
-    };
+    var w=Math.abs(p.x-dragStart.x),h=Math.abs(p.y-dragStart.y);
+    var ratio=parseFloat($('cropRatio').value)||0;
+    if(ratio>0){ /* 按所选比例修正选框，并夹回图片范围 */
+      if(w/h>ratio)w=h*ratio;else h=w/ratio;
+      var maxW=p.x>=dragStart.x?work.width-dragStart.x:dragStart.x;
+      var maxH=p.y>=dragStart.y?work.height-dragStart.y:dragStart.y;
+      var k=Math.min(1,maxW/Math.max(w,1),maxH/Math.max(h,1));
+      w*=k;h*=k;
+      cropRect={x:p.x>=dragStart.x?dragStart.x:dragStart.x-w,
+                y:p.y>=dragStart.y?dragStart.y:dragStart.y-h,w:w,h:h};
+    }else{
+      cropRect={x:Math.min(dragStart.x,p.x),y:Math.min(dragStart.y,p.y),w:w,h:h};
+    }
     render();
   }else if(mode==='mosaic'){
     stampMosaic(p);render();
@@ -389,13 +477,14 @@ $('wmApply').onclick=function(){
 
 /* ---------- 下载 ---------- */
 $('dlFormat').onchange=function(){
-  var jpg=this.value==='image/jpeg';
-  $('qualityWrap').classList.toggle('hidden',!jpg);
-  $('dlQuality').classList.toggle('hidden',!jpg);
+  var lossy=this.value!=='image/png';
+  $('qualityWrap').classList.toggle('hidden',!lossy);
+  $('dlQuality').classList.toggle('hidden',!lossy);
+  $('estimateOut').textContent='';
 };
-$('dlQuality').oninput=function(){$('qualityVal').textContent=this.value;};
-$('downloadBtn').onclick=function(){
-  var fmt=$('dlFormat').value,ext=fmt==='image/jpeg'?'jpg':'png';
+$('dlQuality').oninput=function(){$('qualityVal').textContent=this.value;$('estimateOut').textContent='';};
+function exportBlob(cb){
+  var fmt=$('dlFormat').value;
   var out=work;
   if(fmt==='image/jpeg'){ /* JPG 无透明通道，先垫白底 */
     out=document.createElement('canvas');out.width=work.width;out.height=work.height;
@@ -403,11 +492,23 @@ $('downloadBtn').onclick=function(){
     ctx.fillStyle='#fff';ctx.fillRect(0,0,out.width,out.height);
     ctx.drawImage(work,0,0);
   }
-  out.toBlob(function(blob){
+  out.toBlob(function(blob){cb(blob,fmt);},fmt,+$('dlQuality').value/100);
+}
+function extOf(fmt){return fmt==='image/jpeg'?'jpg':fmt==='image/webp'?'webp':'png';}
+$('estimateBtn').onclick=function(){
+  exportBlob(function(blob,fmt){
     if(!blob){Tools.showMsg(msg,'导出失败，请重试','err');return;}
-    Tools.downloadBlob(blob,fileName+'-edited.'+ext);
-    Tools.toast('已下载 '+Tools.formatBytes(blob.size));
-  },fmt,+$('dlQuality').value/100);
+    var note=blob.type!==fmt?'（浏览器不支持该格式，实际将导出 PNG）':'';
+    $('estimateOut').textContent='约 '+Tools.formatBytes(blob.size)+note;
+  });
+};
+$('downloadBtn').onclick=function(){
+  exportBlob(function(blob,fmt){
+    if(!blob){Tools.showMsg(msg,'导出失败，请重试','err');return;}
+    var actual=blob.type||fmt;
+    Tools.downloadBlob(blob,fileName+'-edited.'+extOf(actual));
+    Tools.toast(actual!==fmt?'浏览器不支持所选格式，已导出 PNG':'已下载 '+Tools.formatBytes(blob.size));
+  });
 };
 </script>
 </body>
