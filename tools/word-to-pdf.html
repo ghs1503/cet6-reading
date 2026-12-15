@@ -39,7 +39,7 @@
 <span>实用在线工具站 · 免费 · 无需注册</span>
 <span>🔒 所有文件均在浏览器本地处理，不上传服务器</span>
 </div></footer>
-<script src="assets/tools.js"></script>
+<script src="assets/tools.js?v=20261215b"></script>
 <script>
 var zone=document.getElementById('zone'),input=document.getElementById('file'),
     msg=document.getElementById('msg'),preview=document.getElementById('preview');
@@ -56,6 +56,7 @@ Tools.bindDropzone(zone,input,async function(fs){
   try{
     Tools.showMsg(msg,'正在读取文档…','info');
     var result=await mammoth.convertToHtml({arrayBuffer:await f.arrayBuffer()});
+    var fx=Tools.fixSymbolText(result.value);result.value=fx.text;
     var holder=document.createElement('div');
     holder.style.cssText='width:794px;padding:56px;background:#fff;color:#111;'+
       'font-family:"Noto Sans SC","Microsoft YaHei",sans-serif;font-size:15px;line-height:1.7;';
@@ -72,7 +73,10 @@ Tools.bindDropzone(zone,input,async function(fs){
       jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},
       pagebreak:{mode:['css','legacy']}
     }).from(holder).save();
-    Tools.showMsg(msg,'转换完成，PDF 已开始下载。下面是内容预览，排版细节请以 PDF 为准检查。','ok');
+    Tools.showMsg(msg,'转换完成，PDF 已开始下载。'+
+      (fx.mapped?'已还原希腊字母/符号 '+fx.mapped+' 处。':'')+
+      (fx.unknown?'另有 '+fx.unknown+' 个无法识别的字符已用 □ 代替。':'')+
+      '下面是内容预览，排版细节请以 PDF 为准检查。','ok');
   }catch(e){
     Tools.showMsg(msg,'转换失败，文档可能已损坏或加密：'+e.message,'err');
   }

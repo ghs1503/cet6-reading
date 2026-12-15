@@ -38,7 +38,7 @@
 <span>实用在线工具站 · 免费 · 无需注册</span>
 <span>🔒 所有文件均在浏览器本地处理，不上传服务器</span>
 </div></footer>
-<script src="assets/tools.js"></script>
+<script src="assets/tools.js?v=20261215b"></script>
 <script>
 var zone=document.getElementById('zone'),input=document.getElementById('file'),
     msg=document.getElementById('msg');
@@ -248,7 +248,7 @@ function tableXml(rows,bodySize){
 
 async function convertPdf(arrayBuffer,onProgress){
   var pdf=await pdfjsLib.getDocument({data:arrayBuffer}).promise;
-  var pageData=[],totalChars=0,totalImages=0,landscape=false,twoColPages=0;
+  var pageData=[],totalChars=0,totalImages=0,landscape=false,twoColPages=0,mappedChars=0,unknownChars=0;
   var media=[]; /* {blob} 下标+1 = rId 偏移 */
   var mediaByKey={};
   for(var i=1;i<=pdf.numPages;i++){
@@ -257,6 +257,11 @@ async function convertPdf(arrayBuffer,onProgress){
     var vp=page.getViewport({scale:1}),pageW=vp.width,pageH=vp.height;
     if(pageW>pageH)landscape=true;
     var tc=await page.getTextContent();
+    tc.items.forEach(function(it){ /* Symbol 私有区乱码还原 */
+      if(!it.str)return;
+      var fx=Tools.fixSymbolText(it.str);
+      it.str=fx.text;mappedChars+=fx.mapped;unknownChars+=fx.unknown;
+    });
     var fontInfo={};
     tc.items.forEach(function(it){
       if(fontInfo[it.fontName])return;
@@ -385,7 +390,7 @@ async function convertPdf(arrayBuffer,onProgress){
   var blob=await zip.generateAsync({type:'blob',
     mimeType:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});
   return {blob:blob,pages:pdf.numPages,chars:totalChars,images:totalImages,
-    mediaFiles:media.length,twoCol:twoCol,scanned:scanned};
+    mediaFiles:media.length,twoCol:twoCol,scanned:scanned,mappedChars:mappedChars,unknownChars:unknownChars};
 }
 
 Tools.bindDropzone(zone,input,async function(fs){
@@ -405,7 +410,10 @@ Tools.bindDropzone(zone,input,async function(fs){
       Tools.showMsg(msg,'这是扫描图片型 PDF（无文字层），已把 '+res.pages+' 页整页图片嵌入 Word，版面完整但文字不可编辑；需要可编辑文本请先 OCR。','ok');
     }else{
       Tools.showMsg(msg,'转换完成：共 '+res.pages+' 页、约 '+res.chars+' 字、嵌入图片 '+res.images+' 张'+
-        (res.twoCol?'，已按双栏排版':'')+'，已开始下载 .docx。建议对照原稿检查公式与图形。','ok');
+        (res.twoCol?'，已按双栏排版':'')+
+        (res.mappedChars?'，已还原希腊字母/符号 '+res.mappedChars+' 处':'')+
+        (res.unknownChars?'，另有 '+res.unknownChars+' 个无法识别的字符已用 □ 代替，请对照原稿补上':'')+
+        '，已开始下载 .docx。建议对照原稿检查公式与图形。','ok');
     }
   }catch(e){
     Tools.showMsg(msg,'转换失败，PDF 可能已加密或损坏：'+e.message,'err');
