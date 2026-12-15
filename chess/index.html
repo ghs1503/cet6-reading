@@ -903,7 +903,7 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
 
   /* ---------------- 棋盘缩放 / 平移 ---------------- */
 
-  var MIN_SCALE = 1;
+  var MIN_SCALE = 0.6; // 允许缩小，− 按钮在基准尺寸也有反应
   var MAX_SCALE = 3;
   var DRAG_THRESHOLD = 8; // px，超过即视为拖动并抑制随后 click
 
@@ -944,11 +944,12 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
       transform: content.style ? content.style.transform : '',
       transformOrigin: content.style ? content.style.transformOrigin : '',
       transition: content.style ? content.style.transition : '',
-      willChange: content.style ? content.style.willChange : ''
+      willChange: content.style ? content.style.willChange : '',
+      contentMaxWidth: content.style ? content.style.maxWidth : ''
     };
     if (viewport.style) {
       viewport.style.overflow = 'visible'; // 整体放大，不裁切棋盘
-      viewport.style.transition = 'width .18s ease';
+      viewport.style.transition = ''; // 无过渡：clientWidth 立即准确，按钮点击立刻见效
       viewport.style.touchAction = 'pan-x pan-y'; // 放大后滑动页面看全盘
       viewport.style.userSelect = 'none';
       viewport.style.webkitUserSelect = 'none';
@@ -982,28 +983,33 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     function apply() {
       tx = 0; ty = 0;
       if (!viewport.style) return;
-      if (scale <= MIN_SCALE) {
+      if (Math.abs(scale - 1) < 0.001) {
+        scale = 1;
         viewport.style.width = orig.width || '';
         viewport.style.height = orig.height || '';
         viewport.style.maxWidth = orig.maxWidth || '';
         viewport.style.marginLeft = orig.marginLeft || '';
         viewport.style.marginRight = orig.marginRight || '';
-        if (viewport.clientWidth > 0) baseW = viewport.clientWidth;
-      } else {
-        if (!baseW && viewport.clientWidth > 0) {
-          baseW = viewport.clientWidth / scale;
-        }
-        if (baseW > 0) {
-          viewport.style.maxWidth = 'none';
-          viewport.style.width = Math.round(baseW * scale) + 'px';
-          viewport.style.marginLeft = '0'; // 左缘可达，向右滚动看全盘
-          viewport.style.marginRight = '0';
-        }
+        if (content.style) content.style.maxWidth = orig.contentMaxWidth || '';
+      } else if (baseW > 0) {
+        viewport.style.maxWidth = 'none';
+        viewport.style.width = Math.round(baseW * scale) + 'px';
+        // 放大左缘可达向右滚动；缩小居中
+        viewport.style.marginLeft = scale > 1 ? '0' : 'auto';
+        viewport.style.marginRight = scale > 1 ? '0' : 'auto';
+        // 内容本身的 max-width（如五子棋 canvas 560px）会封顶棋盘，必须解除
+        if (content.style) content.style.maxWidth = 'none';
       }
       if (content.style) content.style.transform = '';
     }
 
     function zoomAt(fx, fy, nextScale) {
+      // 基准宽必须在改 scale 前按当前倍率反推；旧版在 apply 里用新倍率
+      // 反推，首次点 + 时 width 不变（baseW=当前宽/1.25，再×1.25=当前宽），
+      // 表现为按钮没反应。
+      if (viewport.clientWidth > 0 && (scale === 1 || !baseW)) {
+        baseW = viewport.clientWidth / scale;
+      }
       scale = clamp(nextScale, MIN_SCALE, MAX_SCALE);
       apply();
       return scale;
@@ -1047,7 +1053,7 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     makeButton('+', '放大棋盘', '', function () { zoomCenter(scale * 1.25); });
     makeButton('−', '缩小棋盘', '', function () { zoomCenter(scale / 1.25); });
     makeButton('重置', '重置缩放', 'chessfx-zoom-reset', function () {
-      scale = MIN_SCALE; tx = 0; ty = 0; apply();
+      scale = 1; tx = 0; ty = 0; apply();
     });
     // 放在棋盘 viewport 之前（棋盘外上方），避免盖住右上角棋子；
     // 无父节点时退回 viewport 内（极少数动态挂载场景）。
@@ -1134,6 +1140,7 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
         var dx = pts[1].x - pts[0].x;
         var dy = pts[1].y - pts[0].y;
         var dist = Math.max(1, Math.sqrt(dx * dx + dy * dy));
+        if (viewport.clientWidth > 0 && (gesture.pinchScale === 1 || !baseW)) baseW = viewport.clientWidth / Math.max(scale, 0.001);
         scale = clamp(gesture.pinchScale * dist / gesture.pinchDist,
           MIN_SCALE, MAX_SCALE);
         apply(); // 容器整体变大/变小，不裁切
@@ -1160,7 +1167,7 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
       if (pointerCount === 1 && gesture.mode === 'pinch') {
         // 捏合中抬起一指：剩余手指转为拖动锚点，避免棋盘跳动
         var pts = twoPointers();
-        gesture.mode = scale > MIN_SCALE ? 'pan' : 'maybe';
+        gesture.mode = scale !== 1 ? 'pan' : 'maybe';
         gesture.startX = pts[0].x;
         gesture.startY = pts[0].y;
         gesture.startTx = tx;
@@ -1204,7 +1211,7 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
 
     var controller = {
       reset: function () {
-        scale = MIN_SCALE; tx = 0; ty = 0; apply();
+        scale = 1; tx = 0; ty = 0; apply();
         return scale;
       },
       setScale: function (s) {
@@ -1238,6 +1245,7 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
           content.style.transformOrigin = orig.transformOrigin || '';
           content.style.transition = orig.transition || '';
           content.style.willChange = orig.willChange || '';
+          content.style.maxWidth = orig.contentMaxWidth || '';
         }
         if (viewport.__chessfxZoom === controller) {
           try { delete viewport.__chessfxZoom; } catch (e) { viewport.__chessfxZoom = null; }
