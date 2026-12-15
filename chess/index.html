@@ -2443,13 +2443,15 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
 <script>
 'use strict';
 /*
- * 五子棋 (Gomoku) — 15×15，双人 / 人机五档难度（AI 执白）/ 双人联机
+ * 五子棋 (Gomoku) — 15×15（标准）/19×19/25×25 三种棋盘（默认 19，
+ * localStorage 键 'gomoku-size' 持久化），双人 / 人机五档难度（AI 执白）/ 双人联机
  * 联机（games/online.js 的 ChessOnline，缺席时静默禁用）：房主执黑、客人执白；
  * 本地落子 send move，收到 move 校验后落子；悔棋 undo-request/undo-accept
  * （双方各悔一手），认输 resign，重开 restart，房主 onPeerJoin 发
  * state-sync（history）供客人重演；邀请链接 hash 匹配 gomoku 时自动加入。
- * 棋盘表示：15×15 二维数组 board[y][x]，0=空，1=黑，2=白。
- * x 为列（0-14，自左向右），y 为行（0-14，自上而下）。
+ * 棋盘表示：N×N 二维数组 board[y][x]（N=15/19/25），0=空，1=黑，2=白。
+ * x 为列（自左向右），y 为行（自上而下）；核心函数按 board.length 推导 N，
+ * 不同尺寸棋盘可并存。联机尺寸由房主决定，经 state-sync/restart 的 size 同步。
  * 难度（aiMove 第三参 level，可选，默认 2 中级；也接受英文 key / 中文名）：
  *   1 初级     随机落子为主，只堵活四/成五威胁（带失误率），会自己成五
  *   2 中级     攻防 pattern 评分（原有 AI）
@@ -2461,40 +2463,51 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
  *   tech 科技风 / space 航天风 / food 美食风
  */
 (function () {
-  var SIZE = 15;
+  var SIZES = [15, 19, 25];
+  var SIZE_KEY = 'gomoku-size';
   var EMPTY = 0;
   var BLACK = 1;
   var WHITE = 2;
   var DIRS = [[1, 0], [0, 1], [1, 1], [1, -1]];
 
-  function createBoard() {
+  function normalizeSize(size) {
+    var n = Math.round(Number(size));
+    return SIZES.indexOf(n) >= 0 ? n : 19;
+  }
+  function boardSize(board) {
+    return board && board.length ? board.length : 19;
+  }
+  function createBoard(size) {
+    var n = normalizeSize(size === undefined ? 15 : size);
     var board = [];
-    for (var y = 0; y < SIZE; y++) {
+    for (var y = 0; y < n; y++) {
       var row = [];
-      for (var x = 0; x < SIZE; x++) row.push(EMPTY);
+      for (var x = 0; x < n; x++) row.push(EMPTY);
       board.push(row);
     }
     return board;
   }
 
-  function inBoard(x, y) {
-    return x >= 0 && x < SIZE && y >= 0 && y < SIZE;
+  function inBoard(x, y, size) {
+    var n = size || 15;
+    return x >= 0 && x < n && y >= 0 && y < n;
   }
 
   // 在 (x,y) 落 player 后是否形成五连（横/竖/两斜）。长连（>5）同样判胜。
   function checkWin(board, x, y, player) {
+    var n = boardSize(board);
     for (var d = 0; d < DIRS.length; d++) {
       var dx = DIRS[d][0], dy = DIRS[d][1];
       var count = 1;
       var i, nx, ny;
-      for (i = 1; i < SIZE; i++) {
+      for (i = 1; i < n; i++) {
         nx = x + dx * i; ny = y + dy * i;
-        if (!inBoard(nx, ny) || board[ny][nx] !== player) break;
+        if (!inBoard(nx, ny, n) || board[ny][nx] !== player) break;
         count++;
       }
-      for (i = 1; i < SIZE; i++) {
+      for (i = 1; i < n; i++) {
         nx = x - dx * i; ny = y - dy * i;
-        if (!inBoard(nx, ny) || board[ny][nx] !== player) break;
+        if (!inBoard(nx, ny, n) || board[ny][nx] !== player) break;
         count++;
       }
       if (count >= 5) return true;
@@ -2503,8 +2516,9 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
   }
 
   function isFull(board) {
-    for (var y = 0; y < SIZE; y++)
-      for (var x = 0; x < SIZE; x++)
+    var n = boardSize(board);
+    for (var y = 0; y < n; y++)
+      for (var x = 0; x < n; x++)
         if (board[y][x] === EMPTY) return false;
     return true;
   }
@@ -2651,6 +2665,7 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
 
   // 假设 player 落在 (x,y)，4 个方向各自的棋形分
   function directionScores(board, x, y, player) {
+    var n = boardSize(board);
     var opponent = player === BLACK ? WHITE : BLACK;
     var scores = [];
     for (var d = 0; d < DIRS.length; d++) {
@@ -2659,7 +2674,7 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
       for (var i = -4; i <= 4; i++) {
         if (i === 0) { line += '1'; continue; }
         var nx = x + dx * i, ny = y + dy * i;
-        if (!inBoard(nx, ny)) line += '2';
+        if (!inBoard(nx, ny, n)) line += '2';
         else if (board[ny][nx] === player) line += '1';
         else if (board[ny][nx] === opponent) line += '2';
         else line += '0';
@@ -2703,6 +2718,7 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
    * score 为综合分：advanced=true 用高级权重（攻 1.0 + 防 0.95 + 复合加分），
    * 否则为中级原公式（攻 + 0.9×防），保证中级行为与旧版一致。 */
   function pointInfo(board, x, y, player, advanced) {
+    var n = boardSize(board);
     var opponent = player === BLACK ? WHITE : BLACK;
     var attDirs = [0, 0, 0, 0], defDirs = [0, 0, 0, 0];
     for (var d = 0; d < DIRS.length; d++) {
@@ -2711,7 +2727,7 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
       for (var i = -4; i <= 4; i++) {
         if (i === 0) { attLine += '1'; defLine += '1'; continue; }
         var nx = x + dx * i, ny = y + dy * i;
-        if (!inBoard(nx, ny)) { attLine += '2'; defLine += '2'; }
+        if (!inBoard(nx, ny, n)) { attLine += '2'; defLine += '2'; }
         else if (board[ny][nx] === player) { attLine += '1'; defLine += '2'; }
         else if (board[ny][nx] === opponent) { attLine += '2'; defLine += '1'; }
         else { attLine += '0'; defLine += '0'; }
@@ -2724,7 +2740,8 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     var attackBonus = advanced ? compositeBonus(attDirs) : 0;
     var defenseBonus = advanced ? compositeBonus(defDirs) : 0;
     // 轻微中心偏好，仅作同分时的 tie-break
-    var centerBias = 14 - (Math.abs(x - 7) + Math.abs(y - 7));
+    var ctr = (n - 1) / 2;
+    var centerBias = (n - 1) - (Math.abs(x - ctr) + Math.abs(y - ctr));
     var score = advanced
       ? attack + attackBonus + (defense + defenseBonus) * 0.95 + centerBias
       : attack + defense * 0.9 + centerBias;
@@ -2735,11 +2752,12 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
   }
 
   function hasNeighbor(board, x, y, dist) {
+    var n = boardSize(board);
     for (var dy = -dist; dy <= dist; dy++) {
       for (var dx = -dist; dx <= dist; dx++) {
         if (dx === 0 && dy === 0) continue;
         var nx = x + dx, ny = y + dy;
-        if (inBoard(nx, ny) && board[ny][nx] !== EMPTY) return true;
+        if (inBoard(nx, ny, n) && board[ny][nx] !== EMPTY) return true;
       }
     }
     return false;
@@ -2747,25 +2765,26 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
 
   // 候选点：已有棋子切比雪夫距离 ≤2 的空点（远处无棋形价值），按行列序返回。
   function candidatePoints(board) {
-    var marked = new Array(SIZE * SIZE);
+    var n = boardSize(board);
+    var marked = new Array(n * n);
     var any = false;
-    for (var y = 0; y < SIZE; y++) {
-      for (var x = 0; x < SIZE; x++) {
+    for (var y = 0; y < n; y++) {
+      for (var x = 0; x < n; x++) {
         if (board[y][x] === EMPTY) continue;
         any = true;
         for (var dy = -2; dy <= 2; dy++) {
           for (var dx = -2; dx <= 2; dx++) {
             var nx = x + dx, ny = y + dy;
-            if (inBoard(nx, ny)) marked[ny * SIZE + nx] = true;
+            if (inBoard(nx, ny, n)) marked[ny * n + nx] = true;
           }
         }
       }
     }
     if (!any) return [];
     var pts = [];
-    for (var c = 0; c < SIZE * SIZE; c++) {
+    for (var c = 0; c < n * n; c++) {
       if (!marked[c]) continue;
-      var px = c % SIZE, py = (c - px) / SIZE;
+      var px = c % n, py = (c - px) / n;
       if (board[py][px] === EMPTY) pts.push({ x: px, y: py });
     }
     return pts;
@@ -2857,7 +2876,7 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
   }
 
   function negamax(board, player, depth, alpha, beta, ply, ctx) {
-    if ((++ctx.nodes & 255) === 0 && Date.now() > ctx.deadline) {
+    if ((++ctx.nodes & 63) === 0 && Date.now() > ctx.deadline) {
       var err = new Error('search timeout');
       err.isSearchTimeout = true;
       throw err;
@@ -2937,7 +2956,7 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
    * （直指 13 + 斜指 13，黑1 天元、白2 贴身、黑3 在中央 5×5 内，
    * 名称与黑3 位置为公开定式常识）；第 4-7 手为本实现按攻防要点
    * 整理的常见应法（非棋谱原文），由搜索校验过不漏成五/活四威胁。
-   * 坐标为相对天元 (7,7) 的 [dx, dy]（dy 向下为正），着法顺序
+   * 坐标为相对天元（棋盘中心）的 [dx, dy]（dy 向下为正），着法顺序
    * 黑、白交替。匹配时考虑全部 8 种旋转/镜像；局面与某条定式
    * 前缀完全一致（棋子数相等且位置颜色全对）才按定式走下一手，
    * 对方偏离定式则转入搜索。条目按强度排序：执白先选斜指
@@ -2988,6 +3007,8 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
 
   // 局面命中定式前缀时返回下一手 {x, y}，否则 null。stones 为盘上子数。
   function bookMove(board, player, stones) {
+    var n = boardSize(board);
+    var ctr = (n - 1) / 2;
     var nextColor = stones % 2 === 0 ? BLACK : WHITE;
     if (player !== nextColor) return null;
     for (var b = 0; b < OPENING_BOOK.length; b++) {
@@ -2999,12 +3020,12 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
         for (var i = 0; i < stones; i++) {
           var p = tr(entry.moves[i][0], entry.moves[i][1]);
           var color = i % 2 === 0 ? BLACK : WHITE;
-          if (board[7 + p[1]][7 + p[0]] !== color) { match = false; break; }
+          if (board[ctr + p[1]][ctr + p[0]] !== color) { match = false; break; }
         }
         if (!match) continue;
         var np = tr(entry.moves[stones][0], entry.moves[stones][1]);
-        var nx = 7 + np[0], ny = 7 + np[1];
-        if (inBoard(nx, ny) && board[ny][nx] === EMPTY) return { x: nx, y: ny };
+        var nx = ctr + np[0], ny = ctr + np[1];
+        if (inBoard(nx, ny, n) && board[ny][nx] === EMPTY) return { x: nx, y: ny };
       }
     }
     return null;
@@ -3016,12 +3037,16 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
   function aiMove(board, player, level, options) {
     player = player || WHITE;
     options = options || {};
+    var n = boardSize(board);
     var stones = 0;
-    for (var y = 0; y < SIZE; y++)
-      for (var x = 0; x < SIZE; x++)
+    for (var y = 0; y < n; y++)
+      for (var x = 0; x < n; x++)
         if (board[y][x] !== EMPTY) stones++;
-    if (stones === SIZE * SIZE) return null;
-    if (stones === 0) return { x: 7, y: 7 };
+    if (stones === n * n) return null;
+    if (stones === 0) return { x: (n - 1) / 2, y: (n - 1) / 2 };
+    // 大棋盘候选点更多，搜索分支收窄保性能（候选已限邻近已有棋子点）
+    var rootTop = n >= 25 ? 10 : (n >= 19 ? 11 : 12);
+    var innerTop = n >= 25 ? 6 : (n >= 19 ? 7 : 8);
 
     switch (normalizeLevel(level)) {
       case 1:
@@ -3030,7 +3055,7 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
         return greedyMove(board, player, true);
       case 4: // 大师：3 层，时限 2.5s（单步 <3s）
         return searchMove(board, player,
-          { maxDepth: 3, timeLimitMs: 2500, rootTop: 12, innerTop: 9 }, options);
+          { maxDepth: 3, timeLimitMs: 2500, rootTop: rootTop, innerTop: innerTop + 1 }, options);
       case 5: { // 特级大师：定式优先（战术必应点除外），否则 4 层搜索
         var cands = analyzeCandidates(board, player, true);
         if (!cands.length) return null;
@@ -3039,7 +3064,7 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
         var book = bookMove(board, player, stones);
         if (book) return book;
         return searchMove(board, player,
-          { maxDepth: 4, timeLimitMs: 2500, rootTop: 12, innerTop: 8 }, options); // 时限 2.5s，单步 <3s
+          { maxDepth: 4, timeLimitMs: 2500, rootTop: rootTop, innerTop: innerTop }, options); // 时限 2.5s，单步 <3s
       }
       default: // 2 中级
         return greedyMove(board, player, false);
@@ -3048,7 +3073,12 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
 
   /* ---------------- 浏览器 UI ---------------- */
   function mount(container) {
-    var board = createBoard();
+    var size = 19; // 默认 19 路（长局够下）；可选 15 标准 / 25 大棋盘
+    try {
+      var store0 = themeStorage();
+      if (store0) size = normalizeSize(store0.getItem(SIZE_KEY));
+    } catch (e) { size = 19; }
+    var board = createBoard(size);
     var current = BLACK;       // 黑先
     var history = [];          // [{x,y,player}]
     var gameOver = false;
@@ -3223,6 +3253,24 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     levelSelect.value = String(aiLevel);
     levelLabel.appendChild(levelSelect);
 
+    // 棋盘尺寸选择：切换即按新尺寸重开（联机客人由房主决定，见 change 处理）
+    var sizeLabel = document.createElement('label');
+    sizeLabel.textContent = '棋盘';
+    sizeLabel.style.cssText = 'font-size:14px;color:#333;display:flex;' +
+      'align-items:center;gap:4px;';
+    var sizeSelect = document.createElement('select');
+    sizeSelect.className = 'game-select';
+    sizeSelect.style.cssText = 'padding:4px;font-size:14px;border:1px solid #b08968;' +
+      'border-radius:8px;background:#fff8ec;color:#333;cursor:pointer;min-height:34px;';
+    [[15, '15×15 标准'], [19, '19×19'], [25, '25×25 大']].forEach(function (pair) {
+      var opt = document.createElement('option');
+      opt.value = String(pair[0]);
+      opt.textContent = pair[1];
+      sizeSelect.appendChild(opt);
+    });
+    sizeSelect.value = String(size);
+    sizeLabel.appendChild(sizeSelect);
+
     // 落子确认开关（默认开）：关掉后点击立即落子（旧行为）
     var confirmLabel = document.createElement('label');
     confirmLabel.style.cssText = 'font-size:14px;color:#333;display:flex;' +
@@ -3238,6 +3286,7 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     controls.appendChild(aiBtn);
     controls.appendChild(onlineBtn);
     controls.appendChild(levelLabel);
+    controls.appendChild(sizeLabel);
     controls.appendChild(confirmLabel);
     controls.appendChild(undoBtn);
     controls.appendChild(resignBtn);
@@ -3420,7 +3469,7 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
         steps.appendChild(d);
       });
       card.appendChild(steps);
-      [["🎯 怎么赢", "15×15 棋盘，棋子落在交叉点上。谁先在横、竖、斜任一方向连成五子谁赢；连成六子以上的长连在本版也算赢。棋盘下满还没人连五，就是和棋。"], ["⚫ 黑先白后", "永远黑棋先下，双方轮流每人一子。落下的棋子不能移动，也不能吃掉对方的棋子，只能靠抢先连成五子、或堵住对方的连线取胜。"], ["👆 预览确认落子", "默认开着「落子确认」防手机误触：点空点会出现半透明预览子和坐标，点棋盘下方「确认落子」或再点一下同一位置才真正落子；点别的位置可改预览，点「取消预览」可撤销。关掉「落子确认」开关后，点一下立即落子。"], ["🚫 禁手说明", "正式连珠比赛对黑棋有三三、四四、长连等禁手限制。本版没有禁手：黑白双方双三、双四、长连都可以下，新手放心下，不会因为下出某种棋形被判负。"], ["💡 看懂威胁", "四子连线两头都空叫「活四」，下一步必成五，基本赢定；一头被堵叫「冲四」，对方必须堵另一头。三子两头空叫「活三」，不堵就会变活四。记住口诀：先堵对方的四，再堵活三，有空再自己连。"], ["🎮 模式", "双人对弈同屏轮流下；人机对弈 AI 执白，有初级到特级大师五档；联机对战房主执黑、客人执白。悔棋、重开、换主题都在上方按钮里。"]].forEach(function (pair) {
+      [["🎯 怎么赢", "棋盘可选 15×15（标准）/19×19/25×25（上方「棋盘」下拉，长局选大棋盘），棋子落在交叉点上。谁先在横、竖、斜任一方向连成五子谁赢；连成六子以上的长连在本版也算赢。棋盘下满还没人连五，就是和棋。"], ["⚫ 黑先白后", "永远黑棋先下，双方轮流每人一子。落下的棋子不能移动，也不能吃掉对方的棋子，只能靠抢先连成五子、或堵住对方的连线取胜。"], ["👆 预览确认落子", "默认开着「落子确认」防手机误触：点空点会出现半透明预览子和坐标，点棋盘下方「确认落子」或再点一下同一位置才真正落子；点别的位置可改预览，点「取消预览」可撤销。关掉「落子确认」开关后，点一下立即落子。"], ["🚫 禁手说明", "正式连珠比赛对黑棋有三三、四四、长连等禁手限制。本版没有禁手：黑白双方双三、双四、长连都可以下，新手放心下，不会因为下出某种棋形被判负。"], ["💡 看懂威胁", "四子连线两头都空叫「活四」，下一步必成五，基本赢定；一头被堵叫「冲四」，对方必须堵另一头。三子两头空叫「活三」，不堵就会变活四。记住口诀：先堵对方的四，再堵活三，有空再自己连。"], ["🎮 模式", "双人对弈同屏轮流下；人机对弈 AI 执白，有初级到特级大师五档；联机对战房主执黑、客人执白。悔棋、重开、换主题都在上方按钮里。"]].forEach(function (pair) {
         var d = document.createElement('div');
         d.style.cssText = 'margin:8px 0;font-size:15px;';
         var head = document.createElement('span');
@@ -3461,7 +3510,7 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
 
     var ctx = canvas.getContext('2d');
     var PAD = 20;                                  // 棋盘边距（逻辑像素，尽量让格距最大）
-    var CELL = (LOGICAL - PAD * 2) / (SIZE - 1);   // 格距 ≈37.1 逻辑像素
+    function cell() { return (LOGICAL - PAD * 2) / (size - 1); } // 格距随尺寸变（25 路约 21.7）
 
     // 高清屏适配：后备像素 = CSS 显示宽 × devicePixelRatio（上限 3），
     // 再把绘图变换缩放到逻辑坐标系，draw() 全部用逻辑坐标不变。
@@ -3481,7 +3530,7 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     }
 
     function coordText(x, y) {
-      return String.fromCharCode(65 + x) + (y + 1); // 列 A-O，行 1-15（自上而下）
+      return String.fromCharCode(65 + x) + (y + 1); // 列 A 起（25 路到 Y），行自上而下
     }
 
     function refreshConfirmUI() {
@@ -3821,6 +3870,7 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
 
     function draw() {
       resizeCanvas(); // 每次绘制前同步后备像素（旋转/缩放后自动适配）
+      var CELL = cell();
       var T = theme();
       drawBackground(T);
       // 网格
@@ -3829,7 +3879,7 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
       ctx.strokeStyle = T.grid;
       ctx.lineWidth = T.gridWidth;
       ctx.beginPath();
-      for (var i = 0; i < SIZE; i++) {
+      for (var i = 0; i < size; i++) {
         var p = PAD + i * CELL;
         ctx.moveTo(PAD, p); ctx.lineTo(LOGICAL - PAD, p);
         ctx.moveTo(p, PAD); ctx.lineTo(p, LOGICAL - PAD);
@@ -3837,8 +3887,8 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
       ctx.stroke();
       ctx.restore();
       // 星位（科技/航天为发光星点，其余为圆点）
-      [3, 7, 11].forEach(function (sx) {
-        [3, 7, 11].forEach(function (sy) {
+      [3, (size - 1) / 2, size - 4].forEach(function (sx) {
+        [3, (size - 1) / 2, size - 4].forEach(function (sy) {
           var cx0 = PAD + sx * CELL, cy0 = PAD + sy * CELL;
           ctx.save();
           if (T.glow) { ctx.shadowColor = T.star; ctx.shadowBlur = 10; }
@@ -3859,8 +3909,8 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
       });
       // 棋子
       var r = CELL * 0.46;
-      for (var y = 0; y < SIZE; y++) {
-        for (var x = 0; x < SIZE; x++) {
+      for (var y = 0; y < size; y++) {
+        for (var x = 0; x < size; x++) {
           var v = board[y][x];
           if (v === EMPTY) continue;
           drawStone(PAD + x * CELL, PAD + y * CELL, r, v, T, x * 31 + y * 7 + 1);
@@ -3958,6 +4008,10 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
       resignBtn.style.display = mode === 'online' ? '' : 'none';
       levelSelect.disabled = mode !== 'ai';
       levelLabel.style.opacity = mode === 'ai' ? '1' : '0.45';
+      var guestLocked = mode === 'online' && onlineRole === 'guest';
+      sizeSelect.disabled = guestLocked;
+      sizeLabel.style.opacity = guestLocked ? '0.45' : '1';
+      sizeLabel.title = guestLocked ? '联机棋盘尺寸由房主决定' : '';
     }
 
     function turnText() {
@@ -3992,7 +4046,7 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
 
     function restart() {
       if (aiTimer) { clearTimeout(aiTimer); aiTimer = null; }
-      board = createBoard();
+      board = createBoard(size);
       current = BLACK;
       history = [];
       gameOver = false;
@@ -4011,14 +4065,14 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     function findWinLine(x, y, player) {
       for (var d = 0; d < DIRS.length; d++) {
         var dx = DIRS[d][0], dy = DIRS[d][1], pts = [{ x: x, y: y }], i, nx, ny;
-        for (i = 1; i < SIZE; i++) {
+        for (i = 1; i < size; i++) {
           nx = x + dx * i; ny = y + dy * i;
-          if (!inBoard(nx, ny) || board[ny][nx] !== player) break;
+          if (!inBoard(nx, ny, size) || board[ny][nx] !== player) break;
           pts.push({ x: nx, y: ny });
         }
-        for (i = 1; i < SIZE; i++) {
+        for (i = 1; i < size; i++) {
           nx = x - dx * i; ny = y - dy * i;
-          if (!inBoard(nx, ny) || board[ny][nx] !== player) break;
+          if (!inBoard(nx, ny, size) || board[ny][nx] !== player) break;
           pts.unshift({ x: nx, y: ny });
         }
         if (pts.length >= 5) return pts;
@@ -4090,9 +4144,10 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
       // CSS transform（缩放+平移），按比例换算在任意缩放下都正确。
       var lx = (clientX - rect.left) / rect.width * LOGICAL;
       var ly = (clientY - rect.top) / rect.height * LOGICAL;
+      var CELL = cell();
       var x = Math.round((lx - PAD) / CELL);
       var y = Math.round((ly - PAD) / CELL);
-      if (!inBoard(x, y)) return;
+      if (!inBoard(x, y, size)) return;
       // 容错吸附最近交叉点；离交叉点太远（>0.65 格，多为棋盘边缘外）忽略防误触
       if (Math.abs(lx - (PAD + x * CELL)) > CELL * 0.65) return;
       if (Math.abs(ly - (PAD + y * CELL)) > CELL * 0.65) return;
@@ -4235,7 +4290,11 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     function applyStateSync(msg) {
       if (onlineRole !== 'guest') return; // 房主为权威方，不接受客人同步
       onlineSynced = true;
-      if (!Array.isArray(msg.history) || msg.history.length > SIZE * SIZE) {
+      if (msg.size !== undefined) {
+        size = normalizeSize(msg.size); // 房主尺寸为准
+        sizeSelect.value = String(size);
+      }
+      if (!Array.isArray(msg.history) || msg.history.length > size * size) {
         setStatus('⚠ 收到异常的对局同步数据，已忽略。' + turnText());
         return;
       }
@@ -4246,7 +4305,7 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
         var h = msg.history[i];
         var expected = i % 2 === 0 ? BLACK : WHITE;
         if (gameOver || !h || !isInt(h.x) || !isInt(h.y) ||
-            !inBoard(h.x, h.y) || board[h.y][h.x] !== EMPTY ||
+            !inBoard(h.x, h.y, size) || board[h.y][h.x] !== EMPTY ||
             (h.player != null && h.player !== expected)) {
           badAt = i;
           break;
@@ -4270,7 +4329,7 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
           if (!isOnlineConnected() || gameOver) return;
           // 校验轮次（须为对方回合）/坐标合法/空位，任一不符忽略
           if (current === myColor || !isInt(msg.x) || !isInt(msg.y) ||
-              !inBoard(msg.x, msg.y) || board[msg.y][msg.x] !== EMPTY) {
+              !inBoard(msg.x, msg.y, size) || board[msg.y][msg.x] !== EMPTY) {
             setStatus('⚠ 收到不合法的对方落子，已忽略。' + turnText());
             return;
           }
@@ -4306,8 +4365,12 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
           break;
         case 'restart':
           if (isOnlineConnected()) {
+            if (msg.size !== undefined) {
+              size = normalizeSize(msg.size);
+              sizeSelect.value = String(size);
+            }
             restart();
-            setStatus('对方已重开对局。' + turnText());
+            setStatus('对方已重开对局（' + size + '×' + size + '）。' + turnText());
           }
           break;
         case 'state-sync':
@@ -4353,6 +4416,7 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
       if (onlineRole === 'host') {
         onlineSend({
           type: 'state-sync',
+          size: size,
           history: history.map(function (h) {
             return { x: h.x, y: h.y, player: h.player };
           })
@@ -4420,9 +4484,31 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
         setStatus(turnText() + '（AI 难度：' + LEVELS[aiLevel - 1].name + '）');
       }
     });
+    sizeSelect.addEventListener('change', function () {
+      var next = normalizeSize(parseInt(sizeSelect.value, 10));
+      if (next === size) return;
+      if (mode === 'online' && onlineRole === 'guest') {
+        sizeSelect.value = String(size); // 客人不能改，尺寸由房主同步
+        setStatus('联机棋盘尺寸由房主决定。' + turnText());
+        return;
+      }
+      size = next;
+      try {
+        var store = themeStorage();
+        if (store) store.setItem(SIZE_KEY, String(size));
+      } catch (e) { /* 存储不可用时静默，本次切换仍生效 */ }
+      if (mode === 'online' && isOnlineConnected()) {
+        onlineSend({ type: 'restart', size: size });
+        restart();
+        setStatus('已切换为 ' + size + '×' + size + ' 并重开，已同步对方。' + turnText());
+        return;
+      }
+      restart();
+      setStatus('棋盘 ' + size + '×' + size + '。' + turnText());
+    });
     restartBtn.addEventListener('click', function () {
       if (mode === 'online' && isOnlineConnected()) {
-        if (onlineSend({ type: 'restart' })) {
+        if (onlineSend({ type: 'restart', size: size })) {
           restart();
           setStatus('已重开对局。' + turnText());
         } else {
@@ -4530,7 +4616,7 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     window.Games.gomoku = {
       id: 'gomoku',
       title: '五子棋',
-      desc: '15×15 · 双人/人机五档难度/联机对战',
+      desc: '15/19/25路 · 双人/人机五档难度/联机对战',
       mount: mount
     };
   }
@@ -4540,6 +4626,8 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
       checkWin: checkWin, aiMove: aiMove, createBoard: createBoard,
       LEVELS: LEVELS, OPENING_BOOK: OPENING_BOOK,
       normalizeLevel: normalizeLevel, evaluatePoint: evaluatePoint,
+      SIZES: SIZES, SIZE_KEY: SIZE_KEY, normalizeSize: normalizeSize,
+      boardSize: boardSize,
       THEMES: THEMES, THEME_KEY: THEME_KEY, normalizeTheme: normalizeTheme,
       loadThemeId: loadThemeId, saveThemeId: saveThemeId
     };
