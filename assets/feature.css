@@ -1,0 +1,6 @@
+/* 每页特色图标 + 淡背景纹理（克制真实站风格） */
+body.feat{position:relative}
+body.feat::before{content:var(--feat-glyph,"✦");position:fixed;right:-30px;top:56px;font-size:210px;line-height:1;color:hsl(var(--feat-hue,262) 70% 55% / .055);pointer-events:none;z-index:0;font-weight:700}
+.feat-badge{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;margin-right:10px;border-radius:10px;vertical-align:-9px;font-size:23px;color:#fff;background:linear-gradient(135deg,hsl(var(--feat-hue,262) 72% 58%),hsl(calc(var(--feat-hue,262) + 42) 72% 48%));box-shadow:0 3px 10px hsl(var(--feat-hue,262) 70% 45% / .28),inset 0 1px 0 rgba(255,255,255,.45)}
+@media(max-width:640px){body.feat::before{font-size:130px;right:-18px}.feat-badge{width:36px;height:36px;font-size:20px;border-radius:9px}}
+@media(prefers-reduced-motion:reduce){.feat-badge{transition:none}}

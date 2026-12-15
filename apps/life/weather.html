@@ -55,7 +55,8 @@
   .advice{line-height:1.75;font-size:14.5px}
   .advice b{color:#1d4e89}
 </style>
-<link rel="preconnect" href="https://api.open-meteo.com"><link rel="preconnect" href="https://geocoding-api.open-meteo.com"><link rel="stylesheet" href="/apps/assets/enhance.css?v=20261216"></head>
+<link rel="preconnect" href="https://api.open-meteo.com"><link rel="preconnect" href="https://geocoding-api.open-meteo.com"><link rel="stylesheet" href="/apps/assets/enhance.css?v=20261216"><link rel="stylesheet" href="../../assets/feature.css?v=20261216a">
+</head>
 <body>
 <div class="wrap">
   <h1>天气预报</h1>
@@ -341,5 +342,6 @@ try{saved=JSON.parse(localStorage.getItem("life_weather_city")||"null")}catch(e)
 if(saved&&typeof saved.lat==="number"){load(saved.name,saved.lat,saved.lon,saved.sub)}
 else{load("北京",39.9075,116.39723,"中国 · 北京市")}
 </script>
-<script src="/apps/assets/enhance.js?v=20261216" defer></script></body>
+<script src="/apps/assets/enhance.js?v=20261216" defer></script><script src="../../assets/feature.js?v=20261216a" defer></script>
+</body>
 </html>

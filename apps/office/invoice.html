@@ -21,7 +21,8 @@ button.sec{background:#e2e8f0;color:#334155}button.danger{background:#fee2e2;col
 #toast.show{transform:translateX(-50%);opacity:1}
 .empty{text-align:center;color:#94a3b8;padding:28px 10px;line-height:1.8}.hint{font-size:12px;color:#94a3b8;line-height:1.6}
 @media(max-width:640px){.row{grid-template-columns:1fr}}
-</style><link rel="stylesheet" href="/apps/assets/enhance.css?v=20261216"></head><body>
+</style><link rel="stylesheet" href="/apps/assets/enhance.css?v=20261216"><link rel="stylesheet" href="../../assets/feature.css?v=20261216a">
+</head><body>
 <header><h1>发票抬头管理</h1><p>常用开票信息存本机 · 一键复制税号 / 全部信息，报销开票不用翻聊天记录</p></header>
 <div class="wrap">
 <section class="card"><h2 style="margin:0" id="formTitle">添加抬头</h2>
@@ -116,4 +117,5 @@ $('file').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;c
    store(cur);render();toast('导入完成，新增 '+added+' 条')}catch(err){toast('导入失败：文件格式不正确')}};
  r.readAsText(f);e.target.value=''});
 render();
-</script><script src="/apps/assets/enhance.js?v=20261216" defer></script></body></html>
+</script><script src="/apps/assets/enhance.js?v=20261216" defer></script><script src="../../assets/feature.js?v=20261216a" defer></script>
+</body></html>

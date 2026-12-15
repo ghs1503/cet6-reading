@@ -16,7 +16,8 @@ button.ghost{background:#e8eef7;color:#1769e0}#swap{border-radius:50%;width:44px
 th,td{padding:8px;border-bottom:1px solid #edf0f5;text-align:right}th{color:#68738a}td:first-child,th:first-child{text-align:left}
 .note{font-size:12px;color:#98a2b8;line-height:1.7}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 @media(max-width:560px){.grid{grid-template-columns:1fr}.grid #swap{justify-self:center;transform:rotate(90deg)}}
-</style><link rel="preconnect" href="https://open.er-api.com"><link rel="preconnect" href="https://api.frankfurter.dev"><link rel="stylesheet" href="/apps/assets/enhance.css?v=20261216"></head><body><div class="wrap">
+</style><link rel="preconnect" href="https://open.er-api.com"><link rel="preconnect" href="https://api.frankfurter.dev"><link rel="stylesheet" href="/apps/assets/enhance.css?v=20261216"><link rel="stylesheet" href="../../assets/feature.css?v=20261216a">
+</head><body><div class="wrap">
 <h1>💱 汇率换算</h1><p class="sub">数据源：open.er-api.com 免费接口（免 key，每日更新，中间价）；备选 Frankfurter。银行/支付实际汇率含点差，会与此不同。</p>
 <div id="status">正在获取汇率…</div>
 <div class="card">
@@ -167,4 +168,5 @@ document.querySelectorAll("[data-days]").forEach(b=>b.onclick=()=>{trendDays=+b.
 $("swap").addEventListener("click",()=>setTimeout(drawTrend,0));
 drawTrend();
 fetchRates();
-</script><script src="/apps/assets/enhance.js?v=20261216" defer></script></body></html>
+</script><script src="/apps/assets/enhance.js?v=20261216" defer></script><script src="../../assets/feature.js?v=20261216a" defer></script>
+</body></html>
