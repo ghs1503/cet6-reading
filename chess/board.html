@@ -1,22 +1,23 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>桌游小游戏</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#f6f1e7;color:#33261a}
-header{text-align:center;padding:28px 16px 8px}h1{margin:0;font-size:30px}.sub{color:#8a7358;margin-top:6px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;max-width:760px;margin:24px auto;padding:0 16px}
-.card{background:#fff;border:2px solid #e5d5b8;border-radius:18px;padding:28px 20px;text-align:center;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.06)}
-.card:active{transform:scale(.98)}.icon{font-size:52px}.card h2{margin:10px 0 6px;font-size:24px}.card p{margin:0;color:#8a7358;line-height:1.6}
-#game{max-width:860px;margin:0 auto;padding:8px 12px 40px}
-.bar{display:flex;justify-content:space-between;align-items:center;max-width:860px;margin:0 auto;padding:12px}
-.bar button{font-size:16px;padding:10px 18px;border-radius:12px;border:2px solid #d8c49c;background:#fff;cursor:pointer}
+header{text-align:center;padding:28px 16px 8px}h1{margin:0;font-size:34px}.sub{color:#8a7358;margin-top:6px;font-size:17px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px;max-width:1200px;margin:24px auto;padding:0 16px}
+.card{background:#fff;border:2px solid #e5d5b8;border-radius:18px;padding:34px 22px;text-align:center;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.06)}
+.card:active{transform:scale(.98)}.icon{font-size:60px}.card h2{margin:10px 0 6px;font-size:27px}.card p{margin:0;color:#8a7358;line-height:1.7;font-size:16px}
+#game{width:100%;max-width:1680px;margin:0 auto;padding:8px 14px 40px}
+.bar{display:flex;justify-content:space-between;align-items:center;max-width:1680px;margin:0 auto;padding:12px 16px;font-size:19px}
+.bar button{font-size:17px;padding:11px 20px;border-radius:12px;border:2px solid #d8c49c;background:#fff;cursor:pointer;min-height:48px}
 footer{text-align:center;color:#a08b6d;padding:20px;font-size:13px}
+@media(max-width:640px){.cards{grid-template-columns:1fr}}
 </style></head><body>
 <div id="home"><header><h1>🎲 桌游小游戏</h1><div class="sub">单人 vs AI · 点击进入游玩</div></header>
 <div class="cards">
 <div class="card" onclick="openGame('werewolf')"><div class="icon">🐺</div><h2>狼人杀</h2><p>9人局 · 3狼3民+预言家女巫猎人<br>夜晚行动 · 白天发言投票 · 屠边胜负</p></div>
-<div class="card" onclick="openGame('sanguosha')"><div class="icon">⚔️</div><h2>三国杀</h2><p>3/5人身份局 · 25名武将<br>108张牌 · 锦囊装备 · 武将图鉴</p></div>
+<div class="card" onclick="openGame('sanguosha')"><div class="icon">⚔️</div><h2>三国杀</h2><p>1v1 / 3 / 5 / 8人身份局 · 40名武将<br>125张牌 · 属性杀连环 · 战绩图鉴</p></div>
 </div><footer>本地运行 · 无需联网 · AI 为陪练难度</footer></div>
 <div id="play" style="display:none"><div class="bar"><button onclick="backHome()">← 返回</button><strong id="gtitle"></strong><span></span></div><div id="game"></div></div>
 <script>window.BoardGames={};</script>
@@ -500,15 +501,17 @@ footer{text-align:center;color:#a08b6d;padding:20px;font-size:13px}
   /* ================= UI 层 ================= */
 
   var CSS = [
-    '.ww-wrap{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:#222;max-width:640px;margin:0 auto;padding:12px;box-sizing:border-box}',
+    '.ww-wrap{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:#222;width:100%;max-width:1500px;margin:0 auto;padding:16px;box-sizing:border-box}',
     '.ww-wrap *{box-sizing:border-box}',
     '.ww-title{font-size:22px;font-weight:700;text-align:center;margin:6px 0}',
     '.ww-phase{background:#2b2d42;color:#fff;border-radius:10px;padding:10px 14px;text-align:center;font-size:16px;margin:10px 0}',
-    '.ww-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}',
-    '.ww-card{border:2px solid #ddd;border-radius:12px;padding:10px 6px;text-align:center;background:#fff;min-height:76px}',
+    '.ww-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:14px 0}'
+    ,'.ww-avatar{width:64px;height:64px;border-radius:50%;background:linear-gradient(145deg,#2b2d42,#457b9d);color:#fff;font-size:28px;display:flex;align-items:center;justify-content:center;margin:0 auto 8px}'
+    ,'@media(max-width:640px){.ww-grid{grid-template-columns:repeat(2,1fr)}}',
+    '.ww-card{border:2px solid #ddd;border-radius:12px;padding:10px 6px;text-align:center;background:#fff;min-height:170px;padding:18px 10px;font-size:16px}',
     '.ww-card .ww-seat{font-size:12px;color:#888}',
-    '.ww-card .ww-name{font-size:17px;font-weight:600;margin:2px 0}',
-    '.ww-card .ww-tag{font-size:12px;color:#666}',
+    '.ww-card .ww-name{font-size:21px;font-weight:600;margin:2px 0}',
+    '.ww-card .ww-tag{font-size:14px;color:#666}',
     '.ww-card.ww-dead{opacity:.45;background:#f3f3f3}',
     '.ww-card.ww-dead .ww-name{text-decoration:line-through}',
     '.ww-card.ww-me{border-color:#e63946;background:#fff5f5}',
@@ -516,11 +519,11 @@ footer{text-align:center;color:#a08b6d;padding:20px;font-size:13px}
     '.ww-card.ww-pick:active{border-color:#457b9d;background:#eaf4fb}',
     '.ww-card.ww-selected{border-color:#457b9d;background:#dbeffd}',
     '.ww-msg{background:#f8f9fa;border:1px solid #e5e5e5;border-radius:10px;padding:12px;font-size:15px;line-height:1.7;margin:10px 0;white-space:pre-wrap}',
-    '.ww-btn{display:block;width:100%;padding:14px;margin:8px 0;border:0;border-radius:10px;background:#457b9d;color:#fff;font-size:16px;cursor:pointer}',
+    '.ww-btn{display:block;width:100%;padding:16px;font-size:18px;min-height:54px;margin:8px 0;border:0;border-radius:10px;background:#457b9d;color:#fff;font-size:16px;cursor:pointer}',
     '.ww-btn:active{opacity:.85}',
     '.ww-btn.ww-secondary{background:#e9ecef;color:#333}',
     '.ww-btn.ww-danger{background:#e63946}',
-    '.ww-log{font-size:13px;color:#555;background:#fbfbfb;border:1px dashed #ccc;border-radius:10px;padding:10px;line-height:1.8;max-height:180px;overflow:auto;margin:10px 0}',
+    '.ww-log{font-size:13px;color:#555;background:#fbfbfb;border:1px dashed #ccc;border-radius:10px;padding:10px;line-height:1.8;max-height:360px;overflow:auto;margin:10px 0}',
     '.ww-rules{margin:10px 0;font-size:14px;line-height:1.8;background:#fffbe6;border:1px solid #f0e0a0;border-radius:10px;padding:8px 12px}',
     '.ww-rules summary{cursor:pointer;font-weight:600}',
     '.ww-select{width:100%;padding:12px;font-size:16px;border-radius:10px;border:1px solid #ccc;margin:6px 0}',
@@ -582,7 +585,7 @@ footer{text-align:center;color:#a08b6d;padding:20px;font-size:13px}
         html += '<div class="ww-card' + (p.alive ? '' : ' ww-dead') + (p.isPlayer ? ' ww-me' : '') +
           (pickable ? ' ww-pick' : '') + (selectedId === p.id ? ' ww-selected' : '') +
           '" data-id="' + p.id + '">' +
-          '<div class="ww-seat">' + p.seat + '号</div>' +
+           '<div class="ww-avatar">' + (p.alive ? '🙂' : '💀') + '</div><div class="ww-seat">' + p.seat + '号 · ' + (p.alive ? '存活' : '出局') + '</div>' +
           '<div class="ww-name">' + esc(p.name) + '</div>' +
           '<div class="ww-tag">' + esc(tags.join(' · ') || (p.alive ? '存活' : '')) + '</div></div>';
       });
@@ -972,7 +975,14 @@ qilin:{name:'麒麟弓',kind:'equip',slot:'weapon',range:5,desc:'武器·范围5
 bagua:{name:'八卦阵',kind:'equip',slot:'armor',desc:'防具：需出闪时判定，红色视为出闪'},
 renwang:{name:'仁王盾',kind:'equip',slot:'armor',desc:'防具：黑色杀对你无效'},
 horsePlus:{name:'+1马',kind:'equip',slot:'horsePlus',desc:'防御马：别人到你的距离+1'},
-horseMinus:{name:'-1马',kind:'equip',slot:'horseMinus',desc:'进攻马：你到别人的距离-1'}
+horseMinus:{name:'-1马',kind:'equip',slot:'horseMinus',desc:'进攻马：你到别人的距离-1'},
+huosha:{name:'火杀',kind:'basic',element:'fire',desc:'火属性杀，命中造成火焰伤害，可触发连环传导'},
+leisha:{name:'雷杀',kind:'basic',element:'thunder',desc:'雷属性杀，命中造成雷电伤害，可触发连环传导'},
+tiesuo:{name:'铁索连环',kind:'trick',desc:'横置你与一名角色（连环状态），属性伤害会在连环角色间传导'},
+huogong:{name:'火攻',kind:'trick',desc:'目标展示手牌，你弃同花色牌则对其造成1点火焰伤害（简化自动）'},
+bingliang:{name:'兵粮寸断',kind:'delay',desc:'判定非梅花则跳过摸牌阶段（距离1内）'},
+tengjia:{name:'藤甲',kind:'equip',slot:'armor',desc:'防具：普通杀/南蛮/万箭对你无效，火焰伤害+1'},
+baiyin:{name:'白银狮子',kind:'equip',slot:'armor',desc:'防具：每次伤害至多1点；失去时回复1点体力'}
 };
 
 /* 25 名武将：魏7 蜀7 吴7 群4。desc 为自撰简述，标注「简化」者为可结算简化版。 */
@@ -1001,16 +1011,36 @@ var GENERALS = [
 {id:'huatuo',name:'华佗',faction:'群',hp:3,skills:[{name:'急救',desc:'你的回合外红色牌可当桃救濒死'},{name:'青囊',desc:'出牌阶段限一次，弃一张手牌令一名角色回复1点体力'}]},
 {id:'lvbu',name:'吕布',faction:'群',hp:4,skills:[{name:'无双',desc:'你的杀需两张闪抵消；与你决斗者每次需出两张杀'}]},
 {id:'diaochan',name:'貂蝉',faction:'群',hp:3,skills:[{name:'离间',desc:'出牌阶段限一次，弃一张牌令两名其他角色决斗（简化）'},{name:'闭月',desc:'结束阶段摸一张牌'}]},
-{id:'yuanshao',name:'袁绍',faction:'群',hp:4,skills:[{name:'乱击',desc:'两张相同花色手牌可当万箭齐发使用'}]}
+{id:'yuanshao',name:'袁绍',faction:'群',hp:4,skills:[{name:'乱击',desc:'两张相同花色手牌可当万箭齐发使用'}]},
+{id:'zhanghe',name:'张郃',faction:'魏',hp:4,skills:[{name:'巧变',desc:'摸牌阶段多摸一张（简化）'}]},
+{id:'xuhuang',name:'徐晃',faction:'魏',hp:4,skills:[{name:'断粮',desc:'黑色基本牌或锦囊可当兵粮寸断使用'}]},
+{id:'caoren',name:'曹仁',faction:'魏',hp:4,skills:[{name:'据守',desc:'结束阶段摸一张牌（简化）'}]},
+{id:'xiahouyuan',name:'夏侯渊',faction:'魏',hp:4,skills:[{name:'神速',desc:'每回合可多出一张杀（简化）'}]},
+{id:'weiyan',name:'魏延',faction:'蜀',hp:4,skills:[{name:'狂骨',desc:'对攻击范围内角色造成伤害后回复1点体力'}]},
+{id:'pangtong',name:'庞统',faction:'蜀',hp:3,skills:[{name:'连环',desc:'梅花手牌可当铁索连环使用'},{name:'涅槃',desc:'濒死时可弃置所有牌，回复至3点体力并摸三张（限一次，简化）'}]},
+{id:'fazheng',name:'法正',faction:'蜀',hp:3,skills:[{name:'恩怨',desc:'受到伤害后，伤害来源交给你一张手牌或失去1点体力（简化）'}]},
+{id:'jiangwei',name:'姜维',faction:'蜀',hp:4,skills:[{name:'挑衅',desc:'出牌阶段限一次，令攻击范围内含你的角色对你出杀，否则弃其一张牌（简化）'}]},
+{id:'taishici',name:'太史慈',faction:'吴',hp:4,skills:[{name:'天义',desc:'每回合可多出一张杀（简化）'}]},
+{id:'sunshangxiang',name:'孙尚香',faction:'吴',hp:3,skills:[{name:'结姻',desc:'出牌阶段限一次，弃两张手牌令你与一名受伤角色各回复1点（简化）'},{name:'枭姬',desc:'失去装备时摸两张牌（简化：换装时）'}]},
+{id:'xiaoqiao',name:'小乔',faction:'吴',hp:3,skills:[{name:'天香',desc:'受到伤害时可弃一张红桃手牌转移给其他角色（简化自动）'}]},
+{id:'zhoutai',name:'周泰',faction:'吴',hp:4,skills:[{name:'不屈',desc:'濒死时判定，点数不同则以1点体力存活（限一次，简化）'}]},
+{id:'yanliangwenchou',name:'颜良文丑',faction:'群',hp:4,skills:[{name:'双雄',desc:'摸牌阶段判定，获得判定牌并多摸一张（简化）'}]},
+{id:'dongzhuo',name:'董卓',faction:'群',hp:8,skills:[{name:'酒池',desc:'黑桃手牌可当酒使用'},{name:'崩坏',desc:'结束阶段若体力为全场最高，失去1点体力'}]},
+{id:'jiaxu',name:'贾诩',faction:'群',hp:3,skills:[{name:'完杀',desc:'你的回合内只有你能救濒死角色（简化）'},{name:'帷幕',desc:'不能成为黑色锦囊的目标'}]}
 ];
 
 var IDENTITIES = [
 {id:'lord',name:'主公',goal:'消灭所有反贼与内奸（与忠臣同胜）'},
 {id:'loyal',name:'忠臣',goal:'保护主公，消灭反贼与内奸'},
 {id:'rebel',name:'反贼',goal:'击杀主公'},
-{id:'spy',name:'内奸',goal:'先除反贼忠臣，最后与主公单挑并成为唯一幸存者'}
+{id:'spy',name:'内奸',goal:'先除反贼忠臣，最后与主公单挑并成为唯一幸存者'},
+{id:'duel',name:'决斗者',goal:'1v1：击杀对手获胜'}
 ];
-function identitySet(n){ return n===5? ['lord','loyal','rebel','rebel','spy']: ['lord','rebel','spy'];}
+function identitySet(n){
+if(n===2) return ['duel','duel'];
+if(n===8) return ['lord','loyal','loyal','rebel','rebel','rebel','rebel','spy'];
+return n===5? ['lord','loyal','rebel','rebel','spy']: ['lord','rebel','spy'];
+}
 
 function mulberry32(seed){
 var a=(seed>>>0)||1;
@@ -1025,19 +1055,21 @@ var cardSeq=0;
 function makeCard(type,suitIdx,rank){
 var suit=SUITS[((suitIdx%4)+4)%4], def=CARD_DEFS[type];
 return { id:'c'+(++cardSeq), type:type, name:def.name, kind:def.kind,
-slot:def.slot||null, range:def.range||null, suit:suit.key, suitSymbol:suit.symbol,
+slot:def.slot||null, range:def.range||null, element:def.element||null, suit:suit.key, suitSymbol:suit.symbol,
 suitName:suit.name, red:suit.red, rank:rank,
 rankLabel: rank===1?'A':rank===11?'J':rank===12?'Q':rank===13?'K':String(rank)};
 }
-/* 108 张牌堆。花色按牌种轮转，保证红黑与判定花色分布合理。 */
+/* 128 张牌堆。花色按牌种轮转，保证红黑与判定花色分布合理。 */
 function buildDeck(){
 var comp=[
-['sha',31,[0,1,2,3]],['shan',15,[1,3,1,3,0]],['tao',8,[1,3]],['jiu',5,[0,2,1,3]],
+['sha',24,[0,1,2,3]],['shan',15,[1,3,1,3,0]],['tao',8,[1,3]],['jiu',5,[0,2,1,3]],
 ['guohe',6,[0,2,1,3]],['shunshou',5,[0,3,2,1]],['wuzhong',4,[1,3]],['juedou',3,[0,2,3]],
 ['jiedao',2,[2,3]],['wuxie',4,[0,2,1,3]],['nanman',3,[0,2,2]],['wanjian',1,[1]],
 ['taoyuan',1,[1]],['wugu',2,[1,3]],['lebu',3,[1,3,1]],['shandian',2,[0,1]],
 ['zhuge',1,[3]],['qinggang',1,[0]],['hanbing',1,[0]],['qilin',1,[1]],
-['bagua',2,[0,2]],['renwang',1,[2]],['horsePlus',3,[1,3,0]],['horseMinus',3,[0,2,3]]
+['bagua',2,[0,2]],['renwang',1,[2]],['horsePlus',3,[1,3,0]],['horseMinus',3,[0,2,3]],
+['huosha',5,[1,3]],['leisha',5,[0,2]],['tiesuo',6,[0,2,1,3]],['huogong',3,[1,3,0]],
+['bingliang',2,[2,0]],['tengjia',2,[2,0]],['baiyin',1,[2]]
 ];
 var deck=[],n=0;
 comp.forEach(function(row){
@@ -1064,7 +1096,7 @@ return { idx:idx, name:isHuman?'你':'AI·'+g.name, generalId:g.id, generalName:
 faction:g.faction, skills:g.skills, identity:identity, isHuman:!!isHuman,
 hp:maxHp, maxHp:maxHp, alive:true, hand:[], judge:[],
 equip:{weapon:null,armor:null,horsePlus:null,horseMinus:null},
-shaUsed:0, wine:false, luoyi:false, skipPlay:false,
+shaUsed:0, wine:false, luoyi:false, skipPlay:false, skipDraw:false, chained:false, buquUsed:false, niepanUsed:false,
 used:{}, rendeGiven:0, rendeHealed:false};
 }
 
@@ -1072,7 +1104,7 @@ used:{}, rendeGiven:0, rendeHealed:false};
 function createGame(options){
 options=options||{};
 var rng=options.rng||mulberry32(options.seed!=null?options.seed:(Date.now()%2147483647));
-var count=options.playerCount===5?5:3;
+var count=[2,3,5,8].indexOf(options.playerCount)>=0?options.playerCount:3;
 var pool=GENERALS.map(function(g){return g.id;});
 var generals=options.generals?options.generals.slice():null;
 if(!generals){
@@ -1086,17 +1118,17 @@ var identities=options.identities?options.identities.slice():shuffle(identitySet
 var deck=buildDeck();
 if(options.shuffleDeck!==false) shuffle(deck,rng);
 var state={ players:generals.map(function(gid,i){return createPlayer(i,gid,identities[i],i===0);}),
-deck:deck, discardPile:[], turn:identities.indexOf('lord'), phase:'play',
-winner:null, log:[], rng:rng, turnCount:0, playerCount:count};
+deck:deck, discardPile:[], turn:count===2?0:identities.indexOf('lord'), phase:'play',
+winner:null, log:[], rng:rng, turnCount:0, playerCount:count, mode:count===2?'duel':'identity'};
 var init=options.initialHand!=null?options.initialHand:4;
 state.players.forEach(function(p){ drawCards(state,p,init,true);});
-log(state,'对局开始（'+count+'人身份局）：你的身份是，武将。主公是 '+state.players[state.turn].name+
-'（'+state.players[state.turn].generalName+'），主公先行。');
+log(state,'对局开始（'+(count===2?'双人1v1':count+'人身份局')+'）：你的身份是'+identityName(state.players[0].identity)+'，武将'+state.players[0].generalName+'。'+
+(count===2?'你先行。':'主公是 '+state.players[state.turn].name+'（'+state.players[state.turn].generalName+'），主公先行。'));
 return state;
 }
 function log(state,msg){
 state.log.push(msg);
-if(state.log.length>400) state.log.splice(0,state.log.length-400);
+if(state.log.length>2000) state.log.splice(0,state.log.length-2000);
 }
 function drawCards(state,player,n,silent){
 var drawn=[];
@@ -1172,6 +1204,10 @@ if(asType==='shan'&&g==='zhenji'&&!card.red) return true;
 if(asType==='guohe'&&g==='ganning'&&!card.red) return true;
 if(asType==='lebu'&&g==='daqiao'&&card.suit==='diamond') return true;
 if(asType==='tao'&&g==='huatuo'&&card.red) return true;
+if(asType==='sha'&&(card.type==='huosha'||card.type==='leisha')) return true;
+if(asType==='bingliang'&&g==='xuhuang'&&!card.red&&(card.kind==='basic'||card.kind==='trick')) return true;
+if(asType==='tiesuo'&&g==='pangtong'&&card.suit==='club') return true;
+if(asType==='jiu'&&g==='dongzhuo'&&card.suit==='spade') return true;
 return false;
 }
 function findResponseCard(player,asType){
@@ -1183,11 +1219,21 @@ return null;
 function hasUnlimitedSha(player){
 return player.generalId==='zhangfei'||(player.equip.weapon&&player.equip.weapon.type==='zhuge');
 }
-function canPlaySha(player){ return hasUnlimitedSha(player)||player.shaUsed===0;}
+function canPlaySha(player){
+if(hasUnlimitedSha(player)) return true;
+var limit=(player.generalId==='taishici'||player.generalId==='xiahouyuan')?2:1;
+return player.shaUsed<limit;
+}
 
 /* ---------- 胜负 ---------- */
 function checkWin(state){
 if(state.winner) return state.winner;
+if(state.mode==='duel'){
+var aliveD=alivePlayers(state);
+if(aliveD.length===1){ state.winner=aliveD[0].idx===0?'duel-win':'duel-lose'; state.phase='over';
+log(state,'🏆 1v1结束，'+aliveD[0].name+'获胜！'); return state.winner; }
+return null;
+}
 var lord=state.players.filter(function(p){return p.identity==='lord';})[0];
 var rebelsAlive=state.players.some(function(p){return p.identity==='rebel'&&p.alive;});
 var spyAlive=state.players.some(function(p){return p.identity==='spy'&&p.alive;});
@@ -1201,7 +1247,7 @@ else w='rebel';
 if(w){
 state.winner=w; state.phase='over';
 var me=state.players[0];
-var iWin=(me.identity===w)||(w==='lord'&&me.identity==='loyal');
+var iWin=w==='duel-win'||(me.identity===w)||(w==='lord'&&me.identity==='loyal');
 log(state,'🏆 一方获胜！身份揭示：'+
 state.players.map(function(p){return p.name+'（'+p.generalName+'）是';}).join('；')+
 '。'+(iWin?'你赢了！':'你输了，再来一局吧。'));
@@ -1209,6 +1255,7 @@ state.players.map(function(p){return p.name+'（'+p.generalName+'）是';}).join
 return w;
 }
 function sameFaction(a,b){
+if(a==='duel'||b==='duel') return false;
 if(a===b) return true;
 var lordSide={lord:1,loyal:1};
 return!!(lordSide[a]&&lordSide[b]);
@@ -1230,6 +1277,8 @@ return c;
 
 /* ---------- 伤害 / 濒死 / 死亡 ---------- */
 function willSave(state,saver,dying){
+var cur=state.players[state.turn];
+if(cur&&cur.generalId==='jiaxu'&&saver.idx!==cur.idx) return false;
 if(saver.idx===dying.idx) return true;
 if(saver.isHuman) return false; /* 不强制扣玩家桃救 AI */
 if(sameFaction(saver.identity,dying.identity)) return true;
@@ -1252,6 +1301,23 @@ return null;
 }
 function resolveDying(state,target,killerIdx){
 while(target.hp<=0&&target.alive){
+if(target.generalId==='pangtong'&&!target.niepanUsed){
+target.niepanUsed=true;
+target.hand.splice(0).forEach(function(c){state.discardPile.push(c);});
+['weapon','armor','horsePlus','horseMinus'].forEach(function(sl){
+if(target.equip[sl]){state.discardPile.push(target.equip[sl]);target.equip[sl]=null;}});
+target.judge.splice(0).forEach(function(c){state.discardPile.push(c);});
+target.hp=3; target.chained=false;
+log(state,'🦅 庞统发动涅槃，回复至3点体力并摸三张牌。');
+drawCards(state,target,3); break;
+}
+if(target.generalId==='zhoutai'&&!target.buquUsed){
+target.buquUsed=true;
+var bj=flipJudge(state,target,'周泰不屈判定');
+target.hp=1;
+log(state,'🛡 周泰发动不屈，以1点体力存活（判定'+(bj?bj.rankLabel:'')+'）。');
+break;
+}
 var saved=false;
 var order=[target].concat(state.players.filter(function(p){return p.alive&&p.idx!==target.idx;}));
 for(var i=0;i<order.length&&!saved;i++){
@@ -1300,6 +1366,19 @@ return true;
 function dealDamage(state,target,amount,opts){
 opts=opts||{};
 if(!target.alive||amount<=0) return {cardTakenByJianxiong:false};
+/* 小乔天香转移 */
+if(target.generalId==='xiaoqiao'&&!opts.noTianxiang&&opts.sourceIdx!=null&&opts.sourceIdx!==target.idx){
+var heart=target.hand.filter(function(c){return c.suit==='heart';})[0];
+var altT=state.players.filter(function(x){return x.alive&&x.idx!==target.idx&&x.idx!==opts.sourceIdx&&!sameFaction(x.identity,target.identity);})[0];
+if(heart&&altT){
+takeFromHand(state,target,heart.id); state.discardPile.push(heart);
+log(state,'🌸 小乔发动天香，弃红桃将伤害转移给'+altT.name+'。');
+return dealDamage(state,altT,amount,Object.assign({},opts,{noTianxiang:true}));
+}
+}
+/* 藤甲火焰+1 / 白银狮子至多1 */
+if(opts.element==='fire'&&target.equip.armor&&target.equip.armor.type==='tengjia'){ amount+=1; log(state,'🔥 藤甲使火焰伤害+1。'); }
+if(amount>1&&target.equip.armor&&target.equip.armor.type==='baiyin'){ amount=1; log(state,'🦁 白银狮子使伤害至多1点。'); }
 target.hp-=amount;
 log(state,'💥 '+target.name+'（'+target.generalName+'）受到 '+amount+' 点伤害，体力 '+
 Math.max(target.hp,0)+'/'+target.maxHp+(target.hp<=0?'，进入濒死！':'。'));
@@ -1332,7 +1411,24 @@ dealDamage(state,source,1,{sourceIdx:target.idx});
 log(state,'郭嘉发动，摸两张牌。');
 drawCards(state,target,2);
 }
+if(source&&source.alive&&source.generalId==='weiyan'&&source.hp<source.maxHp&&distance(state,source.idx,target.idx)<=attackRange(source)){
+log(state,'魏延发动狂骨，回复1点体力。'); heal(state,source,1);
+}
+if(target.generalId==='fazheng'&&source&&source.alive&&source.idx!==target.idx&&target.alive){
+if(source.hand.length){ var giveC=source.hand[0]; takeFromHand(state,source,giveC.id); target.hand.push(giveC);
+log(state,'法正恩怨：'+source.name+'交出一张手牌。'); }
+else { log(state,'法正恩怨：'+source.name+'失去1点体力。'); loseHp(state,source,1,target.idx); }
+}
 if(target.hp<=0&&target.alive) resolveDying(state,target,opts.sourceIdx);
+/* 连环传导 */
+if(opts.element&&target.chained&&!opts.chainSpread){
+target.chained=false;
+state.players.filter(function(x){return x.alive&&x.chained;}).forEach(function(x){
+x.chained=false;
+log(state,'⛓ 连环传导：'+x.name+'受到'+amount+'点'+(opts.element==='fire'?'火焰':'雷电')+'伤害。');
+dealDamage(state,x,amount,{sourceIdx:opts.sourceIdx,element:opts.element,chainSpread:true});
+});
+}
 return {cardTakenByJianxiong:taken};
 }
 function heal(state,player,amount){
@@ -1415,6 +1511,11 @@ target=alt;
 }
 /* 仁王盾：黑色杀无效（青釭剑无视防具） */
 var ignoreArmor=attacker.equip.weapon&&attacker.equip.weapon.type==='qinggang';
+if(target.equip.armor&&target.equip.armor.type==='tengjia'&&!card.element&&!ignoreArmor){
+log(state,'🛡 '+target.name+'的藤甲使普通杀无效。');
+state.discardPile.push(card);
+return {ok:true,dodged:true,byTengjia:true,target:target};
+}
 if(target.equip.armor&&target.equip.armor.type==='renwang'&&!card.red&&!ignoreArmor){
 log(state,'🛡 '+target.name+' 的使黑色无效。');
 state.discardPile.push(card);
@@ -1467,7 +1568,7 @@ var dropped=discardRandomCards(state,target,2);
 log(state,'❄ 寒冰剑发动，弃置 '+target.name+' 的 '+dropped.map(function(c){return '';}).join('')+'，不造成伤害。');
 return {ok:true,dodged:false,hanbing:true,target:target};
 }
-var res=dealDamage(state,target,damage,{sourceIdx:attacker.idx,damageCard:card});
+var res=dealDamage(state,target,damage,{sourceIdx:attacker.idx,damageCard:card,element:card.element||opts.element||null});
 /* 麒麟弓弃马 */
 if(attacker.equip.weapon&&attacker.equip.weapon.type==='qilin'&&target.alive){
 var slot=target.equip.horsePlus?'horsePlus':(target.equip.horseMinus?'horseMinus':null);
@@ -1522,13 +1623,15 @@ var p=state.players[action.player];
 if(!p||!p.alive) return err('角色已阵亡');
 var card=findInHand(p,action.cardId);
 if(!card) return err('手牌中没有这张牌');
-var asType=action.asType||card.type;
+var asType=action.asType||((card.type==='huosha'||card.type==='leisha')?'sha':card.type);
 var target=action.target!=null?state.players[action.target]:null;
 if(asType==='shan') return err('只能在被杀时打出');
 if(asType==='wuxie') return err('只能响应锦囊时打出');
 if(asType!==card.type&&!canUseAs(p,card,asType)) return err('这张牌不能当使用');
 
 function take(){ takeFromHand(state,p,card.id);}
+if(target&&target.generalId==='jiaxu'&&!card.red&&(card.kind==='trick'||card.kind==='delay')&&target.idx!==p.idx)
+return err('贾诩帷幕：不能成为黑色锦囊的目标');
 function needTarget(){
 return (!target||!target.alive||target.idx===p.idx)?err('请选择一名其他角色为目标'):null;
 }
@@ -1616,7 +1719,9 @@ if(tryWuxie(state,p,x,card.name,x.isHuman?action:{})) return;
 var resp=findResponseCard(x,needType);
 var will=action.responses&&action.responses[x.idx]!=null?action.responses[x.idx]
 :(resp&&(x.hp<=2||state.rng()<0.8));
-if(resp&&will){
+if(x.equip.armor&&x.equip.armor.type==='tengjia'){
+log(state,'🛡 '+x.name+'的藤甲免疫。');
+}else if(resp&&will){
 takeFromHand(state,x,resp.id); state.discardPile.push(resp);
 log(state,x.name+' 打出抵消。');
 }else{
@@ -1665,7 +1770,7 @@ if(asType==='lebu'){
 var e4=needTarget(); if(e4)return e4;
 if(target.generalId==='luxun') return err('陆逊不能成为目标');
 if(target.judge.some(function(c){return c.type==='lebu';})) return err('目标判定区已有');
-take(); target.judge.push(card);
+take(); card.asType='lebu'; target.judge.push(card);
 log(state,'🎵 '+p.name+' 将置于 '+target.name+' 判定区。');
 return {ok:true};
 }
@@ -1710,11 +1815,51 @@ log(state,'🧲 '+p.name+' 获得了 '+target.name+' 的'+from+'牌。');
 }
 return {ok:true,picked:picked};
 }
+/* --- 铁索连环 --- */
+if(asType==='tiesuo'){
+var e6=needTarget(); if(e6)return e6;
+take();
+log(state,'⛓ '+p.name+' 使用铁索连环，横置自己与'+target.name+'。');
+if(tryWuxie(state,p,target,'铁索连环',action)){ state.discardPile.push(card); return {ok:true,cancelled:true};}
+state.discardPile.push(card);
+p.chained=!p.chained; target.chained=!target.chained;
+log(state,(p.chained?p.name+' 进入连环状态。':p.name+' 解除连环。')+(target.chained?target.name+' 进入连环状态。':target.name+' 解除连环。'));
+return {ok:true};
+}
+/* --- 火攻 --- */
+if(asType==='huogong'){
+var e7=needTarget(); if(e7)return e7;
+if(!target.hand.length) return err('目标没有手牌，不能火攻');
+take();
+log(state,'🔥 '+p.name+' 对'+target.name+'使用火攻。');
+if(tryWuxie(state,p,target,'火攻',action)){ state.discardPile.push(card); return {ok:true,cancelled:true};}
+state.discardPile.push(card);
+var shown=target.hand[Math.floor(state.rng()*target.hand.length)];
+log(state,target.name+' 展示手牌：'+shown.suitSymbol+shown.rankLabel+shown.name+'。');
+var costC=p.hand.filter(function(c){return c.suit===shown.suit;})[0];
+if(costC){
+takeFromHand(state,p,costC.id); state.discardPile.push(costC);
+log(state,p.name+' 弃置同花色牌，火攻成功。');
+dealDamage(state,target,1,{sourceIdx:p.idx,element:'fire'});
+}else log(state,p.name+' 无同花色牌，火攻失败。');
+return {ok:true};
+}
+/* --- 兵粮寸断 --- */
+if(asType==='bingliang'){
+var e8=needTarget(); if(e8)return e8;
+if(distance(state,p.idx,target.idx)>1) return err('兵粮寸断只能对距离1内角色使用');
+if(target.judge.some(function(c){return c.type==='bingliang';})) return err('目标判定区已有兵粮寸断');
+take(); card.asType='bingliang'; target.judge.push(card);
+log(state,'🌾 '+p.name+' 将兵粮寸断置于'+target.name+'判定区。');
+return {ok:true};
+}
 /* --- 装备 --- */
 if(card.kind==='equip'){
 take();
 var old=p.equip[card.slot];
-if(old){ state.discardPile.push(old); log(state,p.name+' 换下。');}
+if(old){ state.discardPile.push(old); log(state,p.name+' 换下'+old.name+'。');
+if(old.type==='baiyin') heal(state,p,1);
+if(p.generalId==='sunshangxiang'){ log(state,'孙尚香枭姬，摸两张牌。'); drawCards(state,p,2); } }
 p.equip[card.slot]=card;
 log(state,'🎒 '+p.name+' 装备。');
 return {ok:true};
@@ -1813,6 +1958,38 @@ log(state,x.name+' 打出抵消。');
 });
 return {ok:true};
 }
+function skillJieyin(state,playerIdx,targetIdx,cardIds){
+var p=state.players[playerIdx],t=state.players[targetIdx];
+if(p.generalId!=='sunshangxiang') return err('只有孙尚香有结姻');
+if(p.used.jieyin) return err('本回合已发动结姻');
+if(!t||!t.alive||t.idx===p.idx) return err('请选择一名其他角色');
+if(!cardIds||cardIds.length!==2) return err('结姻需弃两张手牌');
+var cards=cardIds.map(function(id){return findInHand(p,id);});
+if(cards.some(function(c){return !c;})) return err('所选牌不在手牌中');
+cards.forEach(function(c){takeFromHand(state,p,c.id);state.discardPile.push(c);});
+p.used.jieyin=true;
+log(state,'💍 孙尚香结姻，与'+t.name+'各回复1点体力。');
+heal(state,p,1); heal(state,t,1);
+return {ok:true};
+}
+function skillTiaoxin(state,playerIdx,targetIdx,responses){
+var p=state.players[playerIdx],t=state.players[targetIdx];
+if(p.generalId!=='jiangwei') return err('只有姜维有挑衅');
+if(p.used.tiaoxin) return err('本回合已发动挑衅');
+if(!t||!t.alive||t.idx===p.idx) return err('请选择一名其他角色');
+if(distance(state,t.idx,p.idx)>attackRange(t)) return err('目标攻击范围内没有你，不能挑衅');
+p.used.tiaoxin=true;
+log(state,'🗣 姜维挑衅'+t.name+'：对姜维出杀，否则弃一张牌。');
+var shaC=findResponseCard(t,'sha');
+var will=responses&&responses[t.idx]!=null?responses[t.idx]:(shaC&&aiEnemy(state,t,p));
+if(shaC&&will){
+takeFromHand(state,t,shaC.id);
+return resolveSha(state,t,p,shaC,{});
+}
+var dropped=discardRandomCards(state,t,1);
+log(state,t.name+'未出杀，被弃置'+(dropped.length?dropped[0].name:'无牌')+'。');
+return {ok:true};
+}
 function guanxingPeek(state,playerIdx){
 var p=state.players[playerIdx];
 if(p.generalId!=='zhugeliang') return [];
@@ -1844,7 +2021,7 @@ if(!p.alive||state.winner) return;
 var idx=p.judge.indexOf(card);
 if(idx<0) return;
 p.judge.splice(idx,1);
-if(card.type==='lebu'){
+if((card.asType||card.type)==='lebu'){
 if(tryWuxie(state,p,p,'乐不思蜀',p.isHuman?state._humanWuxie:{})){
 state.discardPile.push(card); return;
 }
@@ -1852,6 +2029,14 @@ var j=flipJudge(state,p,p.name+'判定');
 state.discardPile.push(card);
 if(j&&j.suit!=='heart'){ p.skipPlay=true; log(state,'🎵 判定非红桃，'+p.name+' 跳过出牌阶段。');}
 else log(state,'🎵 判定红桃，'+p.name+' 正常出牌。');
+}else if((card.asType||card.type)==='bingliang'){
+if(tryWuxie(state,p,p,'兵粮寸断',p.isHuman?state._humanWuxie:{})){
+state.discardPile.push(card); return;
+}
+var jb=flipJudge(state,p,p.name+'兵粮判定');
+state.discardPile.push(card);
+if(jb&&jb.suit!=='club'){ p.skipDraw=true; log(state,'🌾 判定非梅花，'+p.name+'跳过摸牌阶段。');}
+else log(state,'🌾 判定梅花，'+p.name+'正常摸牌。');
 }else if(card.type==='shandian'){
 if(tryWuxie(state,p,p,'闪电',p.isHuman?state._humanWuxie:{})){
 state.discardPile.push(card); return;
@@ -1875,7 +2060,11 @@ log(state,'⚡ 闪电未命中，传给 '+next.name+'。');
 });
 }
 function drawPhase(state,p){
+if(p.skipDraw){ p.skipDraw=false; log(state,p.name+'跳过摸牌阶段。'); return; }
 var n=2;
+if(p.generalId==='zhanghe'){ n+=1; log(state,'张郃巧变，多摸一张。');}
+if(p.generalId==='yanliangwenchou'){ var yj=flipJudge(state,p,'颜良文丑双雄判定');
+if(yj){ var di2=state.discardPile.lastIndexOf(yj); if(di2>=0){state.discardPile.splice(di2,1);p.hand.push(yj);} } n+=1; }
 if(p.generalId==='zhouyu'){ n=3; log(state,'周瑜，摸牌阶段多摸一张。');}
 if(p.generalId==='zhangliao'){
 var targets=state.players.filter(function(x){return x.alive&&x.idx!==p.idx&&x.hand.length;});
@@ -1898,7 +2087,7 @@ function beginTurn(state,playerIdx,opts){
 opts=opts||{};
 var p=state.players[playerIdx];
 state.turn=playerIdx; state.turnCount+=1;
-p.shaUsed=0; p.wine=false; p.luoyi=false; p.skipPlay=false;
+p.shaUsed=0; p.wine=false; p.luoyi=false; p.skipPlay=false; p.skipDraw=false;
 p.used={}; p.rendeGiven=0; p.rendeHealed=false;
 state.phase='prepare';
 log(state,'—— '+p.name+'（'+p.generalName+'）的回合 ——');
@@ -1939,7 +2128,7 @@ state.phase='play';
 }
 function cardKeepValue(player,card){
 var v={tao:100,shan:80,sha:70,wuxie:60,jiu:50,wuzhong:65,juedou:55,nanman:55,wanjian:55,
-guohe:40,shunshou:40,jiedao:35,taoyuan:45,wugu:45,lebu:45,shandian:20}[card.type];
+guohe:40,shunshou:40,jiedao:35,taoyuan:45,wugu:45,lebu:45,shandian:20,huosha:72,leisha:72,tiesuo:38,huogong:48,bingliang:45}[card.type];
 if(v!=null){
 if(player.generalId==='zhaoyun'&&(card.type==='sha'||card.type==='shan')) v=85;
 if(player.generalId==='guanyu'&&card.red&&card.type!=='sha') v=Math.max(v,65);
@@ -1975,6 +2164,11 @@ return {ok:true,discarded:cards.length};
 function endPhase(state,playerIdx){
 var p=state.players[playerIdx];
 state.phase='end';
+if(p.alive&&p.generalId==='caoren'&&!state.winner){ log(state,'曹仁据守，摸一张牌。'); drawCards(state,p,1); }
+if(p.alive&&p.generalId==='dongzhuo'&&!state.winner){
+var maxHpAlive=Math.max.apply(null,alivePlayers(state).map(function(x){return x.hp;}));
+if(p.hp>=maxHpAlive){ log(state,'董卓崩坏，失去1点体力。'); loseHp(state,p,1,playerIdx); }
+}
 if(p.alive&&p.generalId==='diaochan'&&!state.winner){
 log(state,'貂蝉，结束阶段摸一张牌。');
 drawCards(state,p,1);
@@ -2096,7 +2290,31 @@ function aiChooseAction(state,playerIdx){
         return {kind:'luanji',cardIds:pair.map(function(c){return c.id;})};
     }
   }
-  /* 群体锦囊：敌人多于友军受影响时用 */
+  /* 铁索连环：连敌人（自己也横置，谨慎使用）/ 火攻 / 兵粮 */
+var ts=firstOf('tiesuo')||hand.filter(function(c){return canUseAs(me,c,'tiesuo')&&c.type!=='tiesuo';})[0];
+if(ts&&!me.chained&&state.rng()<0.4){
+var tt=aiPickTarget(state,me,function(t){return aiEnemy(state,me,t)&&!t.chained;});
+if(tt) return play(ts,tt.idx,ts.type==='tiesuo'?null:{asType:'tiesuo'});
+}
+var hg=firstOf('huogong');
+if(hg){
+var ht=aiPickTarget(state,me,function(t){return aiEnemy(state,me,t)&&t.hand.length>0;});
+if(ht&&hand.length>=3) return play(hg,ht.idx);
+}
+var bl=firstOf('bingliang')||hand.filter(function(c){return canUseAs(me,c,'bingliang')&&c.type!=='bingliang'&&cardKeepValue(me,c)<=50;})[0];
+if(bl){
+var bt=aiPickTarget(state,me,function(t){return aiEnemy(state,me,t)&&distance(state,me.idx,t.idx)<=1&&!t.judge.some(function(c){return c.type==='bingliang';});});
+if(bt) return play(bl,bt.idx,bl.type==='bingliang'?null:{asType:'bingliang'});
+}
+if(me.generalId==='jiangwei'&&!me.used.tiaoxin&&state.rng()<0.5){
+var jt=aiPickTarget(state,me,function(t){return aiEnemy(state,me,t)&&distance(state,t.idx,me.idx)<=attackRange(t);});
+if(jt) return {kind:'tiaoxin',target:jt.idx};
+}
+if(me.generalId==='sunshangxiang'&&!me.used.jieyin&&me.hp<me.maxHp&&hand.length>=4){
+var st2=state.players.filter(function(x){return x.alive&&x.idx!==me.idx&&x.hp<x.maxHp&&sameFaction(x.identity,me.identity);})[0];
+if(st2) return {kind:'jieyin',target:st2.idx,cardIds:chooseDiscards(me,2).map(function(c){return c.id;})};
+}
+/* 群体锦囊：敌人多于友军受影响时用 */
   var nan=firstOf('nanman'), wan=firstOf('wanjian');
   var groupCard=nan||wan;
   if(groupCard){
@@ -2182,6 +2400,8 @@ function aiExecute(state,playerIdx,chosen){
   if(chosen.kind==='qingnang') return skillQingnang(state,playerIdx,chosen.target,chosen.cardId);
   if(chosen.kind==='lijian') return skillLijian(state,playerIdx,chosen.cardId,chosen.targetA,chosen.targetB,chosen.responses);
   if(chosen.kind==='luanji') return skillLuanji(state,playerIdx,chosen.cardIds,chosen);
+if(chosen.kind==='jieyin') return skillJieyin(state,playerIdx,chosen.target,chosen.cardIds);
+if(chosen.kind==='tiaoxin') return skillTiaoxin(state,playerIdx,chosen.target,chosen.responses);
   return err('未知 AI 动作');
 }
 function aiTakeTurn(state,playerIdx){
@@ -2209,7 +2429,7 @@ var logic={
   checkWin:checkWin,dealDamage:dealDamage,resolveDying:resolveDying,heal:heal,loseHp:loseHp,
   flipJudge:flipJudge,tryWuxie:tryWuxie,playCard:playCard,resolveSha:resolveSha,resolveDuel:resolveDuel,
   skillZhiheng:skillZhiheng,skillRende:skillRende,skillKurou:skillKurou,
-  skillQingnang:skillQingnang,skillLijian:skillLijian,skillLuanji:skillLuanji,
+  skillQingnang:skillQingnang,skillLijian:skillLijian,skillLuanji:skillLuanji,skillJieyin:skillJieyin,skillTiaoxin:skillTiaoxin,
   guanxingPeek:guanxingPeek,skillGuanxing:skillGuanxing,
   beginTurn:beginTurn,finishDraw:finishDraw,discardExcess:discardExcess,endPhase:endPhase,
   chooseDiscards:chooseDiscards,nextAliveIdx:nextAliveIdx,cardKeepValue:cardKeepValue,
@@ -2220,11 +2440,11 @@ var logic={
 
 /* ================= UI ================= */
 var CSS=[
-'.sgs{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:#2b2118;max-width:900px;margin:0 auto;padding:10px;box-sizing:border-box}',
+'.sgs{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:#2b2118;width:100%;max-width:1680px;margin:0 auto;padding:14px;box-sizing:border-box}',
 '.sgs *{box-sizing:border-box}',
 '.sgs h2{margin:6px 0;font-size:22px}',
 '.sgs.sgs-top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}',
-'.sgs button{font:inherit;cursor:pointer;border:1px solid #a98a5b;background:#fff8ec;border-radius:8px;padding:8px 12px;min-height:40px}',
+'.sgs button{font:inherit;font-size:16px;cursor:pointer;border:1px solid #a98a5b;background:#fff8ec;border-radius:10px;padding:10px 16px;min-height:46px}',
 '.sgs button:active{transform:scale(.98)}',
 '.sgs button:disabled{opacity:.45;cursor:not-allowed}',
 '.sgs.sgs-primary{background:#8c2f1b;color:#fff;border-color:#8c2f1b;font-weight:700}',
@@ -2235,17 +2455,22 @@ var CSS=[
 '.sgs.sgs-faction{display:inline-block;background:#8c2f1b;color:#fff;border-radius:6px;padding:0 7px;font-size:13px;margin-left:6px}',
 '.sgs.sgs-skill{color:#8c2f1b;font-weight:700}',
 '.sgs details{background:#fff8ec;border:1px solid #d9c49a;border-radius:8px;padding:8px 12px;margin:10px 0;line-height:1.7;font-size:14px}',
-'.sgs.sgs-opps{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:10px 0}',
-'.sgs.sgs-seat{border:2px solid #c9ab72;border-radius:12px;padding:10px;background:#fffdf6;line-height:1.55;font-size:14px}',
+'.sgs-table{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:14px;align-items:start}',
+'.sgs-center{background:radial-gradient(ellipse at center,#3d5a3a,#27402a);border:6px solid #6b4a26;border-radius:24px;padding:14px;color:#f5e9d3;text-align:center;font-size:16px}',
+'.sgs.sgs-opps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:10px 0}',
+'.sgs-avatar{width:54px;height:54px;border-radius:50%;background:linear-gradient(145deg,#8c2f1b,#d9a441);color:#fff;font-size:24px;font-weight:800;display:flex;align-items:center;justify-content:center;float:left;margin-right:10px}',
+'@media(max-width:900px){.sgs-table{grid-template-columns:1fr}.sgs.sgs-opps{grid-template-columns:1fr 1fr}}',
+'@media(max-width:560px){.sgs.sgs-opps{grid-template-columns:1fr}.sgs.sgs-card{width:calc(33% - 6px)}}',
+'.sgs.sgs-seat{border:2px solid #c9ab72;border-radius:14px;padding:12px;background:#fffdf6;line-height:1.6;font-size:15px;min-height:150px}',
 '.sgs.sgs-seat.sgs-targetable{border-color:#8c2f1b;box-shadow:0 0 0 3px rgba(140,47,27,.25);cursor:pointer}',
 '.sgs.sgs-seat.sgs-dead{opacity:.5;filter:grayscale(.7)}',
 '.sgs.sgs-seat.sgs-turn{outline:3px solid #d9a441}',
 '.sgs.sgs-hp{color:#b02a1e;letter-spacing:1px}',
 '.sgs.sgs-equip{font-size:12.5px;color:#5b4a2f}',
 '.sgs.sgs-judge{font-size:12.5px;color:#6a3d9a;font-weight:700}',
-'.sgs.sgs-log{height:160px;overflow-y:auto;background:#2b2118;color:#f5e9d3;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.65;margin:10px 0}',
+'.sgs.sgs-log{height:420px;max-height:60vh;overflow-y:auto;background:#2b2118;color:#f5e9d3;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.65;margin:10px 0}',
 '.sgs.sgs-hand{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}',
-'.sgs.sgs-card{width:94px;min-height:118px;text-align:left;vertical-align:top;background:#fffdf6;border:2px solid #a98a5b;border-radius:10px;padding:8px;line-height:1.35}',
+'.sgs.sgs-card{width:122px;min-height:152px;font-size:15px;text-align:left;vertical-align:top;background:#fffdf6;border:2px solid #a98a5b;border-radius:10px;padding:8px;line-height:1.35}',
 '.sgs.sgs-card.sgs-cname{font-size:16.5px;font-weight:800;display:block}',
 '.sgs.sgs-card.sgs-cdesc{font-size:11px;color:#6b5a40;display:block;margin-top:4px}',
 '.sgs.sgs-card.sgs-red{color:#b02a1e}',
@@ -2277,7 +2502,7 @@ if(p.equip.horseMinus) parts.push(p.equip.horseMinus.name);
 return parts.length?parts.join(' · '):'无装备';
 }
 function generalCardHTML(g,clickable){
-return '<'+(clickable?'button':'div')+' class="sgs-general"'+(clickable?' data-general="'+g.id+'"':'')+'>'+
+return '<'+(clickable?'button':'div')+' class="sgs-general" data-faction="'+g.faction+'" data-search="'+esc(g.name+g.faction+skillText(g))+'"'+(clickable?' data-general="'+g.id+'"':'')+'>'+
 '<b>'+esc(g.name)+'</b><span class="sgs-faction">'+esc(g.faction)+'</span> 体力 '+g.hp+'（主公+1）<br>'+
 g.skills.map(function(s){
 return '<span class="sgs-skill"></span>'+esc(s.desc);
@@ -2285,17 +2510,19 @@ return '<span class="sgs-skill"></span>'+esc(s.desc);
 }
 var RULES_HTML=
 '<details><summary><b>📖 小白规则说明（点开看）</b></summary>'+
-'<p><b>身份：</b>3人局=主公/反贼/内奸；5人局=主公/忠臣/反贼×2/内奸。主公身份公开、体力上限+1、先行，其余隐藏。'+
+'<p><b>身份：</b>双人1v1击杀对手获胜；3人局=主公/反贼/内奸；5人局=主公/忠臣/反贼×2/内奸；8人局=主公/忠臣×2/反贼×4/内奸。主公身份公开、体力上限+1、先行，其余隐藏。'+
 '主公+忠臣消灭反贼与内奸获胜；反贼击杀主公获胜（内奸未成唯一幸存者时）；内奸须成为唯一幸存者。杀反贼摸3张，主公误杀忠臣弃所有牌。</p>'+
 '<p><b>回合：</b>准备（洛神/观星）→判定（乐不思蜀/闪电）→摸牌（默认2张）→出牌（点手牌，再点目标）→弃牌至手牌数=体力→结束（闭月）。</p>'+
 '<p><b>基本牌：</b>打攻击范围内角色，抵消，每回合默认1杀；回血/救濒死；下一杀+1或濒死自救。</p>'+
 '<p><b>锦囊：</b>过河拆桥、顺手牵羊、无中生有、决斗、借刀杀人、南蛮入侵、万箭齐发、桃园结义、五谷丰登，均可被抵消；'+
-'延时锦囊乐不思蜀（判定非红桃跳过出牌）、闪电（黑桃2~9受3伤，否则传下家）放判定区。</p>'+
+'延时锦囊乐不思蜀、兵粮寸断（判定非梅花跳过摸牌）、闪电放判定区；铁索连环横置后属性伤害（火杀/雷杀/火攻）传导；藤甲免疫普通杀但火焰+1，白银狮子伤害至多1。</p>'+
 '<p><b>装备距离：</b>相邻距离1，+1马防御、-1马进攻；连弩无限杀、青釭剑无视防具、寒冰剑弃牌代伤、麒麟弓弃马、八卦阵判定出闪、仁王盾挡黑杀。</p>'+
 '<p><b>简化说明：</b>部分技能为可结算简化版（图鉴标注）；拆/顺随机取牌；五谷自动选牌；不强制扣你的桃救AI；AI按身份立场行动，陪练难度。</p></details>';
 function atlasHTML(){
 var factions=['魏','蜀','吴','群'];
 return '<details><summary><b>🗂 武将图鉴（共 '+GENERALS.length+' 名）</b></summary>'+
+'<div class="sgs-actions"><input data-atlas-q placeholder="搜索武将/技能" style="font:inherit;padding:10px;border:1px solid #a98a5b;border-radius:8px;min-width:200px">'+
+['全部','魏','蜀','吴','群'].map(function(f){return '<button data-atlas-f="'+f+'">'+f+'</button>';}).join('')+'</div>'+
 factions.map(function(f){
 return '<p><b>'+f+'势力</b></p><div class="sgs-grid">'+
 GENERALS.filter(function(g){return g.faction===f;})
@@ -2326,11 +2553,49 @@ o.connect(g); g.connect(audioCtx.destination);
 o.start(); o.stop(audioCtx.currentTime+0.2);
 }catch(e){}
 }
+function loadStats(){ try{return JSON.parse(localStorage.getItem('sgs-stats')||'{}');}catch(e){return {};} }
+function statsHTML(){
+var st=loadStats(); if(!st.games) return '<p>📊 战绩：暂无记录，打完一局后统计。</p>';
+var rows=Object.keys(st.byIdentity||{}).map(function(k){var v=st.byIdentity[k];
+return identityName(k)+' '+v.w+'/'+v.g+'（'+Math.round(v.w/Math.max(v.g,1)*100)+'%）';}).join(' · ');
+return '<p>📊 战绩：共 '+st.games+' 局，胜 '+st.wins+'（'+Math.round(st.wins/st.games*100)+'%）'+(rows?'<br>身份胜率：'+rows:'')+'</p>';
+}
+var statsRecorded=false,lastLogLen=0;
+function recordStats(){
+if(statsRecorded||!state||!state.winner) return; statsRecorded=true;
+var me=state.players[0];
+var iWin=state.winner==='duel-win'||me.identity===state.winner||(state.winner==='lord'&&me.identity==='loyal');
+var st=loadStats(); st.games=(st.games||0)+1; st.wins=(st.wins||0)+(iWin?1:0);
+st.byIdentity=st.byIdentity||{}; var k=state.mode==='duel'?'duel':me.identity;
+st.byIdentity[k]=st.byIdentity[k]||{g:0,w:0}; st.byIdentity[k].g++; if(iWin)st.byIdentity[k].w++;
+try{localStorage.setItem('sgs-stats',JSON.stringify(st));}catch(e){}
+}
+function sfxForLog(){
+if(!state) return;
+var fresh=state.log.slice(lastLogLen); lastLogLen=state.log.length;
+if(!fresh.length||!soundOn) return;
+var txt=fresh.join('');
+if(txt.indexOf('濒死')>=0){ beep(196); setTimeout(function(){beep(147);},180); }
+else if(txt.indexOf('受到')>=0&&txt.indexOf('伤害')>=0) beep(220);
+else if(txt.indexOf('使用')>=0||txt.indexOf('打出')>=0) beep(740);
+}
 function headerHTML(){
 return '<div class="sgs-top"><h2>⚔ 三国杀 · 身份局单机版</h2>'+
 '<label><input type="checkbox" data-act="sound"'+(soundOn?' checked':'')+'> 音效</label></div>';
 }
 function bindCommon(){
+var q=root.querySelector('[data-atlas-q]'),curF='全部';
+function atlasFilter(){
+var kw=q?q.value.trim():'';
+root.querySelectorAll('.sgs-general[data-search]').forEach(function(el){
+var ok=(curF==='全部'||el.getAttribute('data-faction')===curF)&&(!kw||el.getAttribute('data-search').indexOf(kw)>=0);
+el.style.display=ok?'':'none';
+});
+}
+if(q) q.addEventListener('input',atlasFilter);
+root.querySelectorAll('[data-atlas-f]').forEach(function(b){
+b.addEventListener('click',function(){curF=b.getAttribute('data-atlas-f');atlasFilter();});
+});
 var snd=root.querySelector('[data-act="sound"]');
 if(snd) snd.addEventListener('change',function(){ soundOn=snd.checked; if(soundOn)beep(660);});
 }
@@ -2344,8 +2609,10 @@ runToken++; aiBusy=false; state=null; prompt=null;
 if(!offerGenerals.length) rollOffer();
 root.innerHTML=headerHTML()+
 '<div class="sgs-actions"><b>人数：</b>'+
+'<button data-mode="2" class="'+(playerCount===2?'sgs-on':'')+'">双人1v1</button>'+
 '<button data-mode="3" class="'+(playerCount===3?'sgs-on':'')+'">3人局 主/反/内</button>'+
-'<button data-mode="5" class="'+(playerCount===5?'sgs-on':'')+'">5人局 主/忠/反×2/内</button></div>'+
+'<button data-mode="5" class="'+(playerCount===5?'sgs-on':'')+'">5人局 主/忠/反×2/内</button>'+
+'<button data-mode="8" class="'+(playerCount===8?'sgs-on':'')+'">8人局 主/忠×2/反×4/内</button></div>'+statsHTML()+
 '<p>身份开局随机分配（主公公开）。从随机 3 名武将中选 1 名：</p>'+
 '<div class="sgs-grid">'+offerGenerals.map(function(g){return generalCardHTML(g,true);}).join('')+'</div>'+
 '<div class="sgs-actions"><button data-act="reroll">🎲 换一批武将</button>'+
@@ -2366,7 +2633,7 @@ startGame(GENERALS[Math.floor(Math.random()*GENERALS.length)].id);
 
 function startGame(generalId){
 runToken++; aiBusy=false;
-state=createGame({playerGeneral:generalId,playerCount:playerCount});
+state=createGame({playerGeneral:generalId,playerCount:playerCount}); statsRecorded=false; lastLogLen=0;
 selected=[]; skillMode=null; convertAs=null; prompt=null;
 guanxingPending=false; message=''; jiedaoHolder=null; lijianTargets=[];
 beep(660);
@@ -2503,7 +2770,7 @@ return state.players[0].hand.filter(function(c){return c.id===selected[0];})[0]|
 }
 function conversions(card){
 var me=state.players[0],out=[];
-['sha','guohe','lebu'].forEach(function(t){
+['sha','guohe','lebu','bingliang','tiesuo','jiu'].forEach(function(t){
 if(card.type!==t&&canUseAs(me,card,t)) out.push(t);
 });
 return out;
@@ -2511,11 +2778,12 @@ return out;
 function effectiveAs(card){
 if(!card) return null;
 if(convertAs&&canUseAs(state.players[0],card,convertAs)) return convertAs;
+if(card.type==='huosha'||card.type==='leisha') return 'sha';
 if((card.type==='shan'||card.type==='wuxie')&&canUseAs(state.players[0],card,'sha')) return 'sha';
 return card.type;
 }
 function needsTarget(asType){
-return ['sha','guohe','shunshou','juedou','lebu','jiedao'].indexOf(asType)>=0;
+return ['sha','guohe','shunshou','juedou','lebu','jiedao','tiesuo','huogong','bingliang'].indexOf(asType)>=0;
 }
 function tryPlay(targetIdx,target2){
 var card=selectedCard();
@@ -2555,14 +2823,14 @@ var reveal=!p.alive||state.winner||p.identity==='lord';
 var dist=p.alive&&me.alive?distance(state,0,p.idx):'—';
 var card=selectedCard();
 var targetable=myTurn()&&p.alive&&!state.players[0].skipPlay&&
-(skillMode==='rende'||skillMode==='qingnang'||skillMode==='lijian'||
+(skillMode==='rende'||skillMode==='qingnang'||skillMode==='lijian'||skillMode==='jieyin'||skillMode==='tiaoxin'||
 (card&&needsTarget(effectiveAs(card))));
 return '<div class="sgs-seat'+(p.alive?'':' sgs-dead')+
 (state.turn===p.idx&&!state.winner?' sgs-turn':'')+
 (targetable?' sgs-targetable':'')+'" data-seat="'+p.idx+'">'+
-'<b>'+esc(p.name)+'</b> · '+esc(p.generalName)+
+'<div class="sgs-avatar">'+esc(p.generalName.charAt(0))+'</div><b>'+esc(p.name)+'</b> · '+esc(p.generalName)+
 '<span class="sgs-faction">'+esc(p.faction)+'</span>'+
-' · 身份：'+(reveal?'':'？？？')+'<br>'+
+' · 身份：'+(reveal?identityName(p.identity):'？？？')+(p.chained?' · ⛓连环中':'')+'<br>'+
 '<span class="sgs-hp">'+hpText(p)+'</span> · 手牌 '+p.hand.length+' 张'+
 (p.alive?' · 与你距离 '+dist+(inShaRange(state,0,p.idx)?'（杀程内）':'（杀程外）'):' · 已阵亡')+
 '<br><span class="sgs-equip">'+esc(equipText(p))+'</span>'+
@@ -2583,15 +2851,20 @@ function render(){
 if(!state){ renderSelect(); return;}
 var me=state.players[0];
 var html=headerHTML();
-html+='<div class="sgs-opps">'+
-state.players.slice(1).map(seatHTML).join('')+'</div>';
-html+='<div class="sgs-log">'+state.log.map(esc).join('<br>')+'</div>';
+recordStats();
+html+='<div class="sgs-table"><div><div class="sgs-opps">'+
+state.players.slice(1).map(seatHTML).join('')+'</div>'+
+'<div class="sgs-center">🂠 牌堆 '+state.deck.length+' 张 · 弃牌堆 '+state.discardPile.length+' 张<br>'+
+(state.winner?'对局结束':'当前回合：'+esc(state.players[state.turn].name)+'（'+esc(state.players[state.turn].generalName)+'）')+
+'</div></div>'+
+'<div><div class="sgs-actions"><button data-act="replay">📋 复制对局日志回放</button></div>'+
+'<div class="sgs-log">'+state.log.map(esc).join('<br>')+'</div></div></div>';
 if(state.winner){
-var iWin=me.identity===state.winner||(state.winner==='lord'&&me.identity==='loyal');
+var iWin=state.winner==='duel-win'||me.identity===state.winner||(state.winner==='lord'&&me.identity==='loyal');
 html+='<div class="sgs-win">🏆 一方获胜，'+
 (iWin?'你赢了！🎉':'你输了。')+'<br>身份揭示：'+
 state.players.map(function(p){
-return esc(p.name)+'（'+esc(p.generalName)+'）';
+return esc(p.name)+'（'+esc(p.generalName)+'）'+identityName(p.identity);
 }).join('；')+'</div>';
 }
 if(prompt){
@@ -2621,7 +2894,7 @@ peeked.map(function(c){return c.suitSymbol+c.rankLabel+'';}).join(' ')+
 var goal=IDENTITIES.filter(function(x){return x.id===me.identity;})[0];
 html+='<div class="sgs-me"><b>你</b> · '+esc(me.generalName)+
 '<span class="sgs-faction">'+esc(me.faction)+'</span>'+
-' · 身份（'+esc(goal.goal)+'）<br>'+
+' · 身份'+identityName(me.identity)+'（'+esc(goal.goal)+'）'+(me.chained?' · ⛓连环中':'')+'<br>'+
 '<span class="sgs-hp">'+hpText(me)+'</span> · 攻击范围 '+attackRange(me)+
 (me.wine?' · 🍶酒劲中':'')+(me.luoyi?' · 裸衣中':'')+
 (state.turn===0&&!state.winner?' · 本回合已出杀 '+me.shaUsed+(hasUnlimitedSha(me)?'（无限）':'/1'):'')+
@@ -2675,6 +2948,8 @@ html+='<button data-act="qingnang"'+(me.used.qingnang?' disabled':'')+'>💊 青
 if(me.generalId==='diaochan')
 html+='<button data-act="lijian"'+(me.used.lijian?' disabled':'')+'>💃 离间</button>';
 if(me.generalId==='yuanshao') html+='<button data-act="luanji">🏹 乱击</button>';
+if(me.generalId==='sunshangxiang') html+='<button data-act="jieyin"'+(me.used.jieyin?' disabled':'')+'>💍 结姻（选2牌点目标）</button>';
+if(me.generalId==='jiangwei') html+='<button data-act="tiaoxin"'+(me.used.tiaoxin?' disabled':'')+'>🗣 挑衅（点目标）</button>';
 html+='<button data-act="end">结束出牌 ▶</button>';
 }
 html+='<button data-act="restart">🔄 重新选将</button></div>';
@@ -2682,14 +2957,14 @@ html+=RULES_HTML+atlasHTML();
 root.innerHTML=html;
 var logEl=root.querySelector('.sgs-log');
 if(logEl) logEl.scrollTop=logEl.scrollHeight;
-bindCommon(); bindGame();
+bindCommon(); bindGame(); sfxForLog();
 }
 function bindGame(){
 root.querySelectorAll('[data-card]').forEach(function(btn){
 btn.addEventListener('click',function(){
 if(!myTurn()) return;
 var id=btn.getAttribute('data-card');
-if(skillMode==='zhiheng'||skillMode==='rende'||skillMode==='discard'||skillMode==='luanji'){
+if(skillMode==='zhiheng'||skillMode==='rende'||skillMode==='discard'||skillMode==='luanji'||skillMode==='jieyin'){
 var i=selected.indexOf(id);
 if(i>=0) selected.splice(i,1); else selected.push(id);
 }else{
@@ -2703,6 +2978,16 @@ root.querySelectorAll('[data-seat]').forEach(function(seat){
 seat.addEventListener('click',function(){
 if(!myTurn()||state.players[0].skipPlay) return;
 var idx=parseInt(seat.getAttribute('data-seat'),10);
+if(skillMode==='jieyin'){
+var rj=skillJieyin(state,0,idx,selected.slice());
+if(!rj.ok) message='⚠ '+rj.error; else {message='';selected=[];skillMode=null;beep(600);}
+render(); return;
+}
+if(skillMode==='tiaoxin'){
+var rt=skillTiaoxin(state,0,idx);
+if(!rt.ok) message='⚠ '+rt.error; else {message='';skillMode=null;beep(600);}
+render(); return;
+}
 if(skillMode==='rende'){
 var r=skillRende(state,0,idx,selected.slice());
 if(!r.ok) message='⚠ '+r.error;
@@ -2776,6 +3061,8 @@ render();
 });
 on('lijian',function(){ skillMode='lijian'; selected=[]; lijianTargets=[]; render();});
 on('luanji',function(){ skillMode='luanji'; selected=[]; render();});
+on('jieyin',function(){ skillMode='jieyin'; selected=[]; message='结姻：点选两张手牌，再点一名角色。'; render();});
+on('tiaoxin',function(){ skillMode='tiaoxin'; selected=[]; message='挑衅：点一名攻击范围内含你的角色。'; render();});
 on('kurou',function(){
 var r=skillKurou(state,0);
 if(!r.ok) message='⚠ '+r.error; else beep(500);
@@ -2791,6 +3078,11 @@ render();
 });
 on('confirm-discard',endPlayerTurn);
 on('end',endPlayerTurn);
+on('replay',function(){
+var txt=state.log.join('\n');
+if(navigator.clipboard) navigator.clipboard.writeText(txt);
+message='对局日志已复制，可粘贴保存回放。'; render();
+});
 on('restart',function(){ runToken++; offerGenerals=[]; renderSelect();});
 }
 renderSelect();
