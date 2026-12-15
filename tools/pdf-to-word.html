@@ -189,7 +189,7 @@ function buildLines(items,fontInfo){
 
 /* ---------- docx 生成 ---------- */
 function runXml(part,bodySize){
-  var sz=Math.round(21*Math.min(2.2,Math.max(0.65,part.size/bodySize))); /* 半磅，正文10.5pt */
+  var sz=Math.round(19*Math.min(2.2,Math.max(0.65,part.size/bodySize))); /* 半磅，正文9.5pt */
   var rPr='<w:rPr><w:sz w:val="'+sz+'"/><w:szCs w:val="'+sz+'"/>'+
     (part.bold?'<w:b/>':'')+(part.italic?'<w:i/>':'')+
     '<w:rFonts w:ascii="Times New Roman" w:eastAsia="SimSun" w:hAnsi="Times New Roman"/></w:rPr>';
@@ -200,26 +200,46 @@ function lineRunsXml(line,bodySize){
   line.parts.forEach(function(p){
     if(prev){
       var gap=p.x-(prev.x+prev.w);
-      if(gap>24)out+='<w:r><w:tab/></w:r>';
-      else if(gap>p.size*0.35&&/[A-Za-z0-9]$/.test(prev.s)&&/^[A-Za-z0-9]/.test(p.s))
+      /* 大间隙只补空格，不用制表符，避免对齐跳动 */
+      if(gap>p.size*0.35&&/[A-Za-z0-9)\]]$/.test(prev.s)&&/^[A-Za-z0-9(\[]/.test(p.s))
         out+=runXml({s:' ',size:p.size},bodySize);
     }
     out+=runXml(p,bodySize);prev=p;
   });
   return out;
 }
-function paraXml(line,opts){
+/* 多行合并为一段：行间按中西文边界决定是否补空格 */
+function paraLinesXml(lines,bodySize){
+  var out='',prevText='';
+  lines.forEach(function(line){
+    if(prevText&&/[A-Za-z0-9]$/.test(prevText)&&/^[A-Za-z0-9]/.test(line.text))
+      out+=runXml({s:' ',size:line.size},bodySize);
+    out+=lineRunsXml(line,bodySize);
+    prevText=line.text;
+  });
+  return out;
+}
+function paraXml(lines,opts){
+  if(!Array.isArray(lines))lines=[lines];
   var pPr='<w:pPr>';
-  if(opts.center)pPr+='<w:jc w:val="center"/>';
-  pPr+='<w:spacing w:before="'+(opts.spaceBefore||0)+'" w:after="40" w:line="300" w:lineRule="auto"/>';
-  if(opts.heading)pPr+='<w:keepNext/>';
+  var jc=opts.center?'center':(opts.justify?'both':'left');
+  pPr+='<w:jc w:val="'+jc+'"/>';
+  pPr+='<w:spacing w:before="'+(opts.spaceBefore||0)+'" w:after="'+
+    (opts.spaceAfter==null?60:opts.spaceAfter)+'" w:line="276" w:lineRule="auto"/>';
+  if(opts.firstLineIndent)pPr+='<w:ind w:firstLine="380"/>';
+  if(opts.heading||opts.keepNext)pPr+='<w:keepNext/>';
+  if(opts.keepLines)pPr+='<w:keepLines/>';
   pPr+='</w:pPr>';
-  return '<w:p>'+pPr+lineRunsXml(line,opts.bodySize)+'</w:p>';
+  return '<w:p>'+pPr+paraLinesXml(lines,opts.bodySize)+'</w:p>';
 }
 function imageParaXml(img,rId,maxWpt,align){
-  var wpt=Math.min(img.w,maxWpt),hpt=img.h*wpt/img.w;
+  /* 按原比例缩放：小图适度放大看清，但不超栏宽；宽扁公式条不放大过头 */
+  var scale=img.w>0&&img.h>0&&img.w/img.h>4?1.3:1.45;
+  var wpt=Math.min(maxWpt,Math.max(img.w,Math.min(img.w*scale,maxWpt*0.85)));
+  if(img.w>=maxWpt)wpt=maxWpt;
+  var hpt=img.h*wpt/img.w;
   var cx=Math.round(wpt*12700),cy=Math.round(hpt*12700);
-  return '<w:p><w:pPr><w:jc w:val="'+align+'"/><w:spacing w:before="60" w:after="60"/></w:pPr><w:r><w:drawing>'+
+  return '<w:p><w:pPr><w:jc w:val="'+align+'"/><w:spacing w:before="90" w:after="30" w:line="240" w:lineRule="auto"/><w:keepNext/></w:pPr><w:r><w:drawing>'+
     '<wp:inline xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" distT="0" distB="0" distL="0" distR="0">'+
     '<wp:extent cx="'+cx+'" cy="'+cy+'"/><wp:docPr id="'+rId+'" name="image'+rId+'"/>'+
     '<a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">'+
@@ -315,8 +335,8 @@ async function convertPdf(arrayBuffer,onProgress){
     if(!totalImages)throw new Error('没有提取到文字或图片，PDF 可能已加密或损坏。');
   }
   /* 组装 document.xml */
-  var usableW=landscape?742:451;
-  var colW=twoCol?(usableW-36)/2:usableW;
+  var usableW=landscape?770:523;
+  var colW=twoCol?(usableW-18)/2:usableW;
   var body='';
   pageData.forEach(function(pd,pi){
     if(pi>0)body+='<w:p><w:r><w:br w:type="page"/></w:r></w:p>';
@@ -326,35 +346,149 @@ async function convertPdf(arrayBuffer,onProgress){
     }
     pd.colBlocks.forEach(function(cb,ci){
       if(twoCol&&ci>0)body+='<w:p><w:r><w:br w:type="column"/></w:r></w:p>';
-      var prevTop=null,pendingTable=[];
-      function flushTable(){
-        if(pendingTable.length>=2)body+=tableXml(pendingTable,pd.bodySize);
-        else pendingTable.forEach(function(l){body+=paraXml(l,{bodySize:pd.bodySize});});
-        pendingTable=[];
-      }
-      cb.blocks.forEach(function(b){
-        if(b.kind==='line'){
-          var l=b.line;
-          if(l.cells.length>=3){pendingTable.push(l);prevTop=b.top;return;}
-          flushTable();
-          var colCenter=(cb.col.x0+cb.col.x1)/2,colWidth=cb.col.x1-cb.col.x0;
-          var lineCenter=(l.x+l.xEnd)/2;
-          var center=Math.abs(lineCenter-colCenter)<colWidth*0.08&&(l.xEnd-l.x)<colWidth*0.75;
-          var heading=l.size>=pd.bodySize*1.18||/^[一二三四五六七八九十]+[、．.]/.test(l.text);
-          var gap=prevTop===null?0:prevTop-b.top;
-          var spaceBefore=gap>pd.bodySize*2.2?160:(heading?120:0);
-          if(heading)l.parts.forEach(function(part){part.bold=true;});
-          body+=paraXml(l,{bodySize:pd.bodySize,center:center,heading:heading,spaceBefore:spaceBefore});
-        }else{
-          flushTable();
-          var im=b.img,colCenter2=(cb.col.x0+cb.col.x1)/2;
-          var align=Math.abs(im.x+im.w/2-colCenter2)<(cb.col.x1-cb.col.x0)*0.12?'center':
-            (im.x+im.w>cb.col.x1-30?'right':'left');
-          body+=imageParaXml(im,im.rId,Math.min(colW,im.w*1.6),align);
-        }
-        prevTop=b.top;
+      var allLines=cb.blocks.filter(function(b){return b.kind==='line';})
+        .map(function(b){return b.line;});
+      if(!allLines.length&&!cb.blocks.length)return;
+      /* 本栏正文左右边界：取宽行（接近满行）的最小左/最大右，避免标题居中行干扰 */
+      var maxLineW=Math.max.apply(null,allLines.map(function(l){return l.xEnd-l.x;}).concat([1]));
+      var wide=allLines.filter(function(l){return l.xEnd-l.x>maxLineW*0.7;});
+      /* 正文左边界取行首 x 的众数：题号悬挂行更靠左，不能算作正文缩进基准 */
+      var xCount={},textLeft=wide.length?wide[0].x:0,bestX=0;
+      allLines.forEach(function(l){
+        if(l.xEnd-l.x<maxLineW*0.35)return;
+        var k=Math.round(l.x/2)*2;xCount[k]=(xCount[k]||0)+1;
+        if(xCount[k]>bestX){bestX=xCount[k];textLeft=k;}
       });
-      flushTable();
+      var textRight=Math.max.apply(null,wide.map(function(l){return l.xEnd;}));
+      var textW=Math.max(1,textRight-textLeft);
+      var bs=pd.bodySize;
+      function isNumbered(t){
+        return /^\d{1,2}[.、．]\s*\D/.test(t)||/^[一二三四五六七八九十]+[、．.]/.test(t)||
+          /^[（(]\d+[）)]/.test(t);
+      }
+      function isSection(t){return /^[一二三四五六七八九十]+[、．.]/.test(t);}
+      function isHeading(l){
+        return isSection(l.text)||(l.size>=bs*1.22&&l.text.length<60);
+      }
+      function isCentered(l){
+        var w=l.xEnd-l.x,lm=l.x-textLeft,rm=textRight-l.xEnd;
+        return w<textW*0.92&&lm>bs*0.5&&rm>bs*0.5&&
+          Math.abs(lm-rm)<textW*0.12&&l.text.length<60&&!isNumbered(l.text)&&
+          !/[。！？；]$/.test(l.text);
+      }
+      function captionOf(l){
+        /* 整行图题，或行尾独立的「图 N」单元格 */
+        if(/^图\s*\d+\s*$/.test(l.text)||/^图\s*\d+[\s:：]\S{0,28}$/.test(l.text))return l;
+        if(l.cells.length>1){
+          var last=l.cells[l.cells.length-1];
+          var lt=last.map(function(p){return p.s;}).join('').trim();
+          if(/^图\s*\d+$/.test(lt)){
+            var keep=l.parts.slice(0,l.parts.length-last.length);
+            var cap={y:l.y,parts:last,size:l.size,x:last[0].x,
+              xEnd:Math.max.apply(null,last.map(function(p){return p.x+p.w;})),
+              text:lt,cells:[last]};
+            l.parts=keep;
+            l.xEnd=Math.max.apply(null,keep.map(function(p){return p.x+p.w;}));
+            l.text=keep.map(function(p){return p.s;}).join('').trim();
+            l.cells=l.cells.slice(0,-1);
+            return cap;
+          }
+        }
+        return null;
+      }
+      var cur=[],curKind=null,curCenter=false,figures=[];
+      function emitFigures(force,fromBody){
+        var ready=force?figures.slice():figures.filter(function(f){return !f.defer;});
+        if(fromBody)figures.filter(function(f){return f.defer;})
+          .forEach(function(f){f.defer=false;});
+        figures=figures.filter(function(f){return ready.indexOf(f)<0;});
+        /* 同组多张图先全部放完，图题统一跟在最后 */
+        ready.forEach(function(f){
+          if(f.img)body+=imageParaXml(f.img,f.img.rId,colW,'center');
+        });
+        ready.forEach(function(f){
+          f.captions.forEach(function(cap){
+            body+=paraXml(cap,{bodySize:bs,center:true,spaceBefore:0,spaceAfter:120,keepLines:true});
+          });
+        });
+      }
+      function deferUncaptioned(){
+        /* 同组已有图题说明图已齐，不再延后；全无图题才等下一段 */
+        if(figures.some(function(f){return f.captions.length;}))return;
+        figures.forEach(function(f){if(f.img)f.defer=true;});
+      }
+      function flushPara(force){
+        var wasBody=curKind==='body';
+        if(cur.length){
+          var first=cur[0],chars=cur.reduce(function(s,l){return s+l.text.length;},0);
+          var numbered=isNumbered(first.text);
+          body+=paraXml(cur,{bodySize:bs,
+            center:curKind==='center'||curCenter,
+            justify:curKind==='body'&&(cur.length>1||chars>40),
+            heading:curKind==='heading',
+            firstLineIndent:curKind==='body'&&!numbered&&/^[\u4e00-\u9fff]/.test(first.text),
+            spaceBefore:curKind==='heading'?180:0,
+            spaceAfter:curKind==='heading'?90:60,
+            keepLines:cur.length<=3});
+          cur=[];curKind=null;curCenter=false;
+        }
+        emitFigures(force,wasBody);
+      }
+      function startsNewPara(l){
+        if(!cur.length)return false;
+        if(curKind!=='body')return true;
+        if(isHeading(l)||isNumbered(l.text)||isCentered(l))return true;
+        var prev=cur[cur.length-1];
+        var gap=prev.y-l.y;
+        if(gap>bs*2.4)return true;
+        if(Math.abs(l.size-prev.size)>bs*0.22)return true;
+        var indent=l.x-textLeft;
+        var prevEnds=/[。！？；：.!?;:]$/.test(prev.text);
+        var prevShort=(prev.xEnd-prev.x)<textW*0.62;
+        if(indent>bs*1.6)return true;
+        if(indent>bs*1.1&&(prevEnds||prevShort))return true;
+        if(prevShort&&prevEnds&&indent>-bs*0.3)return true;
+        return false;
+      }
+      for(var bi=0;bi<cb.blocks.length;bi++){
+        var b=cb.blocks[bi];
+        if(b.kind==='image'){
+          /* 图先排队：段落中间的图等本段结束再放，不打断句子 */
+          figures.push({img:b.img,captions:[]});
+          continue;
+        }
+        var l=b.line;
+        var cap=captionOf(l);
+        if(cap&&cap===l){
+          if(figures.length)figures[figures.length-1].captions.push(cap);
+          else figures.push({img:null,captions:[cap],captionOnly:true});
+          continue;
+        }
+        if(cap&&figures.length)figures[figures.length-1].captions.push(cap);
+        else if(cap)figures.push({img:null,captions:[cap],captionOnly:true});
+        if(!l.text)continue;
+        /* 表格：连续两行以上多列才认定，单行多列按正文处理 */
+        var next=cb.blocks[bi+1];
+        if(l.cells.length>=3&&next&&next.kind==='line'&&next.line.cells.length>=3){
+          flushPara();
+          var rows=[l];
+          while(bi+1<cb.blocks.length&&cb.blocks[bi+1].kind==='line'&&
+                cb.blocks[bi+1].line.cells.length>=3){bi++;rows.push(cb.blocks[bi].line);}
+          body+=tableXml(rows,bs);
+          continue;
+        }
+        var kind=isHeading(l)?'heading':(isCentered(l)?'center':'body');
+        if(kind!=='body'){
+          deferUncaptioned();flushPara();
+          l.parts.forEach(function(part){part.bold=true;});
+          cur=[l];curKind=kind;curCenter=isCentered(l);
+          flushPara();
+          continue;
+        }
+        if(startsNewPara(l)){deferUncaptioned();flushPara();}
+        cur.push(l);curKind='body';
+      }
+      flushPara(true);
     });
   });
   var sectPr='<w:sectPr><w:pgSz w:w="'+(landscape?16838:11906)+'" w:h="'+(landscape?11906:16838)+'"'+
