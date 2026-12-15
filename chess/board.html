@@ -2482,6 +2482,68 @@ var CSS=[
 '.sgs.sgs-win{border:2px solid #d9a441;background:#fff3d6;border-radius:12px;padding:14px;margin:10px 0;font-size:16.5px;line-height:1.7}',
 '.sgs.sgs-me{border:2px solid #8c2f1b;border-radius:12px;padding:10px;background:#fff8ec;line-height:1.6}',
 '.sgs label{font-size:14px}'
+,'.sgs{position:relative;background:radial-gradient(1200px 600px at 50% -10%,#fdf6e3,#f3e6c8 60%,#ecd9ae);border-radius:18px}'
+,'.sgs-f-wei{--fc:#2b4c7e;--fc2:#7fb0e0;--fbg:#e8eff7}.sgs-f-shu{--fc:#8c2f1b;--fc2:#e08a5a;--fbg:#f9ece4}.sgs-f-wu{--fc:#1e6b4f;--fc2:#6fc7a5;--fbg:#e6f3ec}.sgs-f-qun{--fc:#5b3a8c;--fc2:#b79ae0;--fbg:#f0eaf9}'
+,'.sgs-general{position:relative;overflow:hidden;border:3px solid var(--fc,#a98a5b)!important;border-radius:14px!important;background:linear-gradient(165deg,var(--fbg,#fff8ec),#fffdf6 55%,var(--fbg,#fff8ec))!important;padding:0!important;transition:transform .18s,box-shadow .18s}'
+,'button.sgs-general:hover{transform:translateY(-4px) scale(1.02);box-shadow:0 12px 24px rgba(60,40,10,.28)}'
+,'.sgs-portrait{position:relative;height:132px;overflow:hidden;background:linear-gradient(160deg,var(--fc),var(--fc2))}'
+,'.sgs-portrait svg{position:absolute;inset:0;width:100%;height:100%}'
+,'.sgs-portrait .sgs-pname{position:absolute;left:10px;bottom:6px;color:#fff;font-size:30px;font-weight:900;letter-spacing:3px;text-shadow:0 2px 6px rgba(0,0,0,.55);font-family:"STKaiti","KaiTi","PingFang SC",serif}'
+,'.sgs-seal{position:absolute;right:8px;top:8px;background:#b02a1e;color:#fff;font-weight:900;border-radius:6px;padding:2px 7px;font-size:15px;box-shadow:0 2px 5px rgba(0,0,0,.35);transform:rotate(3deg)}'
+,'.sgs-gbody{padding:9px 12px 12px;line-height:1.55}'
+,'.sgs-jades{letter-spacing:2px;font-size:16px}.sgs-jade-on{color:#1e9e6a;text-shadow:0 0 5px rgba(30,158,106,.65)}.sgs-jade-off{color:#c9b896}'
+,'.sgs-skillchip{display:inline-block;background:var(--fc,#8c2f1b);color:#fff;border-radius:999px;padding:0 9px;font-size:13px;font-weight:700;margin-right:5px}'
+,'.sgs-seat{position:relative;display:grid;grid-template-columns:104px 1fr;gap:10px;border:3px solid var(--fc,#c9ab72)!important;background:linear-gradient(160deg,var(--fbg,#fffdf6),#fffdf6 60%)!important;overflow:hidden;padding:0!important}'
+,'.sgs-seat .sgs-portrait{height:100%;min-height:150px}.sgs-seat .sgs-pname{font-size:21px;letter-spacing:1px}'
+,'.sgs-seat-info{padding:10px 10px 10px 0;line-height:1.6}'
+,'.sgs-me{display:grid;grid-template-columns:118px 1fr;gap:12px;border:3px solid var(--fc,#8c2f1b)!important;background:linear-gradient(160deg,var(--fbg,#fff8ec),#fffdf6 60%)!important;padding:0!important;overflow:hidden}'
+,'.sgs-me .sgs-portrait{min-height:158px}.sgs-me-info{padding:10px 10px 10px 0;line-height:1.65}'
+,'.sgs-center{background:radial-gradient(ellipse at center,#4a7a45 0%,#33582f 55%,#22401f 100%)!important;border:8px solid #5d3d1e!important;box-shadow:inset 0 0 60px rgba(0,0,0,.5),0 6px 18px rgba(0,0,0,.25);position:relative;overflow:hidden}'
+,'.sgs-center:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(45deg,rgba(255,255,255,.025) 0 6px,transparent 6px 12px),repeating-linear-gradient(-45deg,rgba(0,0,0,.05) 0 6px,transparent 6px 12px);pointer-events:none}'
+,'.sgs-deckstack{display:inline-block;position:relative;width:54px;height:76px;vertical-align:middle;margin:4px 10px}'
+,'.sgs-deckstack i{position:absolute;inset:0;border-radius:7px;background:repeating-linear-gradient(45deg,#8c2f1b 0 7px,#a83a20 7px 14px);border:2px solid #f3e2c2;box-shadow:0 3px 8px rgba(0,0,0,.45)}'
+,'.sgs-deckstack i:nth-child(2){transform:translate(4px,-4px)}.sgs-deckstack i:nth-child(3){transform:translate(8px,-8px)}'
+,'.sgs-deckstack b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#ffe9b8;font-size:19px;z-index:2;text-shadow:0 1px 3px #000}'
+,'.sgs-card{position:relative;overflow:hidden;background:linear-gradient(170deg,#fffef9,#fdf3da)!important;transition:transform .15s,box-shadow .15s}'
+,'.sgs-card:hover{transform:translateY(-7px) rotate(-1deg);box-shadow:0 12px 20px rgba(60,40,10,.3)}'
+,'.sgs-card .sgs-cicon{display:flex;align-items:center;justify-content:center;width:56px;height:56px;margin:5px auto;border-radius:50%;font-size:32px;background:radial-gradient(circle at 35% 30%,#fff,#f0dcb2);border:2px solid #c9ab72;box-shadow:inset 0 -4px 8px rgba(140,100,40,.35)}'
+,'.sgs-card .sgs-cname{text-align:center;font-size:18px!important;letter-spacing:1px}'
+,'.sgs-card .sgs-ckind{display:block;text-align:center;font-size:11px;color:#fff;border-radius:999px;margin:3px 8px;padding:1px 0;font-weight:700}'
+,'.sgs-k-basic .sgs-ckind{background:#b02a1e}.sgs-k-trick .sgs-ckind{background:#2b4c7e}.sgs-k-delay .sgs-ckind{background:#6a3d9a}.sgs-k-equip .sgs-ckind{background:#8a6d1f}'
+,'.sgs-k-trick{border-color:#2b4c7e!important}.sgs-k-equip{border-color:#c9971c!important;box-shadow:0 0 10px rgba(217,164,65,.55)}'
+,'.sgs-rare{box-shadow:0 0 14px rgba(217,164,65,.85),inset 0 0 12px rgba(217,164,65,.35)!important}'
+,'.sgs-rare:after{content:"✦";position:absolute;right:5px;top:3px;color:#d9a441;font-size:16px;animation:sgsTwinkle 1.2s ease-in-out infinite alternate}'
+,'@keyframes sgsTwinkle{from{opacity:.35;transform:scale(.8)}to{opacity:1;transform:scale(1.25) rotate(20deg)}}'
+,'.sgs-turn{animation:sgsHalo 1.4s ease-in-out infinite}'
+,'@keyframes sgsHalo{0%,100%{box-shadow:0 0 0 3px rgba(217,164,65,.9),0 0 16px rgba(217,164,65,.5)}50%{box-shadow:0 0 0 5px rgba(255,205,80,1),0 0 30px rgba(255,190,50,.85)}}'
+,'.sgs-fx-hurt{animation:sgsHurt .65s ease}'
+,'@keyframes sgsHurt{0%{transform:translateX(0)}15%{transform:translateX(-9px);filter:brightness(1.5) sepia(1) hue-rotate(-45deg)}35%{transform:translateX(8px)}55%{transform:translateX(-6px);filter:brightness(1.3) sepia(1) hue-rotate(-45deg)}75%{transform:translateX(4px)}100%{transform:none;filter:none}}'
+,'.sgs-fx-heal{animation:sgsHeal .9s ease}'
+,'@keyframes sgsHeal{0%{box-shadow:0 0 0 0 rgba(60,220,130,.9)}60%{box-shadow:0 0 34px 12px rgba(60,220,130,.55);filter:brightness(1.18)}100%{box-shadow:0 0 0 0 rgba(60,220,130,0)}}'
+,'.sgs-fx-death{animation:sgsDeath 1.1s ease forwards}'
+,'@keyframes sgsDeath{0%{transform:scale(1.03);filter:none}40%{transform:rotate(-1.6deg) scale(.98)}100%{transform:none;filter:grayscale(1);opacity:.55}}'
+,'.sgs-dying{animation:sgsDying 1s ease-in-out infinite}'
+,'@keyframes sgsDying{0%,100%{box-shadow:0 0 0 3px rgba(200,30,20,.55)}50%{box-shadow:0 0 26px 7px rgba(220,30,20,.85)}}'
+,'.sgs-dyingbadge{display:inline-block;background:#c81e14;color:#fff;font-weight:900;border-radius:6px;padding:0 7px;animation:sgsBlink .8s steps(2) infinite}'
+,'@keyframes sgsBlink{50%{opacity:.35}}'
+,'.sgs-fx-draw{animation:sgsDraw .55s cubic-bezier(.2,.9,.3,1.2) both}'
+,'@keyframes sgsDraw{from{transform:translateY(-46px) rotate(7deg);opacity:0}to{transform:none;opacity:1}}'
+,'.sgs-fly{position:absolute;left:50%;top:34%;z-index:60;width:104px;min-height:142px;margin-left:-52px;border-radius:11px;border:3px solid #c9971c;background:linear-gradient(170deg,#fffef9,#fdf3da);box-shadow:0 18px 36px rgba(0,0,0,.45);text-align:center;padding:10px 6px;pointer-events:none;animation:sgsFly 1.15s cubic-bezier(.25,.8,.35,1) forwards}'
+,'.sgs-fly .sgs-cicon{display:flex;align-items:center;justify-content:center;width:52px;height:52px;margin:4px auto;border-radius:50%;font-size:30px;background:radial-gradient(circle at 35% 30%,#fff,#f0dcb2);border:2px solid #c9ab72}'
+,'@keyframes sgsFly{0%{transform:translateY(190px) scale(.7) rotate(-9deg);opacity:0}22%{opacity:1}45%{transform:translateY(0) scale(1.12) rotate(2deg)}72%{transform:translateY(-14px) scale(1.05)}100%{transform:translateY(-64px) scale(.92);opacity:0}}'
+,'.sgs-banner{position:absolute;left:0;right:0;top:22%;z-index:61;text-align:center;pointer-events:none;animation:sgsBanner 1.5s ease forwards}'
+,'.sgs-banner span{display:inline-block;background:linear-gradient(90deg,transparent,#8c2f1b 18%,#b03a1e 50%,#8c2f1b 82%,transparent);color:#ffe9b8;font-size:clamp(19px,4vw,30px);font-weight:900;letter-spacing:2px;padding:10px 54px;text-shadow:0 2px 5px rgba(0,0,0,.6)}'
+,'@keyframes sgsBanner{0%{transform:translateX(-46%) scale(.9);opacity:0}18%{transform:none;opacity:1}78%{opacity:1}100%{transform:translateX(30%);opacity:0}}'
+,'.sgs-judgeflip{position:absolute;left:50%;top:30%;z-index:62;width:112px;height:154px;margin-left:-56px;pointer-events:none;perspective:700px;animation:sgsJudgeOut 1.6s ease forwards}'
+,'.sgs-judgeflip .sgs-jinner{position:relative;width:100%;height:100%;transform-style:preserve-3d;animation:sgsFlip .85s cubic-bezier(.3,.7,.4,1) both}'
+,'.sgs-judgeflip .sgs-jface{position:absolute;inset:0;backface-visibility:hidden;border-radius:11px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;box-shadow:0 16px 32px rgba(0,0,0,.45);padding:8px;text-align:center}'
+,'.sgs-judgeflip .sgs-jback{background:repeating-linear-gradient(45deg,#2b4c7e 0 8px,#3a639e 8px 16px);border:3px solid #f3e2c2;color:#ffe9b8;font-size:34px}'
+,'.sgs-judgeflip .sgs-jfront{background:linear-gradient(170deg,#fffef9,#fdf3da);border:3px solid #c9971c;transform:rotateY(180deg);font-weight:800}'
+,'@keyframes sgsFlip{from{transform:rotateY(0) translateY(30px)}to{transform:rotateY(180deg) translateY(0)}}'
+,'@keyframes sgsJudgeOut{0%,78%{opacity:1}100%{opacity:0;transform:translateY(-34px)}}'
+,'.sgs-noanim *,.sgs-noanim *:before,.sgs-noanim *:after{animation:none!important;transition:none!important}'
+,'@media(max-width:560px){.sgs-seat{grid-template-columns:78px 1fr}.sgs-me{grid-template-columns:86px 1fr}.sgs-portrait{height:104px}.sgs-portrait .sgs-pname{font-size:22px}}'
+
 ].join('\n');
 
 function esc(s){
@@ -2493,6 +2555,39 @@ function hpText(p){
 var s=''; for(var i=0;i<p.maxHp;i++) s+=i<p.hp?'♥':'♡';
 return s+' '+Math.max(p.hp,0)+'/'+p.maxHp;
 }
+
+var FACTION_CLASS={'魏':'sgs-f-wei','蜀':'sgs-f-shu','吴':'sgs-f-wu','群':'sgs-f-qun'};
+var FACTION_MOTIF={'魏':'🌊','蜀':'🐉','吴':'⛵','群':'⭐'};
+function hashStr(str){var h=0;for(var i=0;i<str.length;i++)h=(h*31+str.charCodeAt(i))>>>0;return h;}
+function portraitHTML(g){
+var h=hashStr(g.id),sunX=18+h%58,sunY=16+h%26,m1=38+h%22,m2=30+(h>>3)%26;
+var gid='sg'+g.id;
+return '<div class="sgs-portrait"><svg viewBox="0 0 100 120" preserveAspectRatio="none" aria-hidden="true">'+
+'<defs><linearGradient id="'+gid+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="rgba(255,255,255,.34)"/><stop offset=".55" stop-color="rgba(255,255,255,0)"/><stop offset="1" stop-color="rgba(0,0,0,.34)"/></linearGradient></defs>'+
+'<rect width="100" height="120" fill="url(#'+gid+')"/>'+
+'<circle cx="'+sunX+'" cy="'+sunY+'" r="11" fill="rgba(255,233,184,.85)"/>'+
+'<path d="M0 120 L'+m1+' '+(66+h%18)+' L'+(m1+24)+' 120 Z" fill="rgba(0,0,0,.28)"/>'+
+'<path d="M34 120 L'+(58+m2%20)+' '+(54+(h>>5)%20)+' L100 120 Z" fill="rgba(0,0,0,.4)"/>'+
+'<path d="M0 '+(88+h%12)+' Q 25 '+(76+h%10)+' 50 '+(88+h%8)+' T 100 '+(84+h%12)+' V120 H0 Z" fill="rgba(255,255,255,.16)"/>'+
+'<text x="86" y="104" font-size="17" text-anchor="middle" opacity=".9">'+(FACTION_MOTIF[g.faction]||'⚔')+'</text></svg>'+
+'<span class="sgs-seal">'+esc(g.faction)+'</span>'+
+'<span class="sgs-pname">'+esc(g.name)+'</span></div>';
+}
+function hpJades(p){
+var s='<span class="sgs-jades" title="体力">';
+for(var i=0;i<p.maxHp;i++)s+='<span class="'+(i<p.hp?'sgs-jade-on':'sgs-jade-off')+'">◆</span>';
+return s+'</span> '+Math.max(p.hp,0)+'/'+p.maxHp;
+}
+var SKILL_ICONS={'奸雄':'👑','反馈':'↩️','刚烈':'💢','突袭':'🐎','裸衣':'💪','遗计':'🧠','天妒':'☁️','倾国':'🌸','洛神':'🌙','仁德':'🤲','武圣':'🗡️','咆哮':'🦁','龙胆':'🐉','观星':'🔭','马术':'🐴','铁骑':'⚔️','烈弓':'🏹','制衡':'⚖️','英姿':'✨','克己':'🧘','谦逊':'🍃','连营':'🔥','奇袭':'🗡️','苦肉':'🔥','国色':'🎵','流离':'🦋','急救':'💊','青囊':'🌿','无双':'👹','离间':'💃','闭月':'🌙','乱击':'🏹','巧变':'🎭','断粮':'🌾','据守':'🛡️','神速':'💨','狂骨':'🦴','连环':'⛓️','涅槃':'🦅','恩怨':'⚖️','挑衅':'🗣️','天义':'⚔️','结姻':'💍','枭姬':'🦚','天香':'🌸','不屈':'🛡️','双雄':'👥','酒池':'🍶','崩坏':'💥','完杀':'☠️','帷幕':'🌫️'};
+function skillChipsHTML(g){
+return g.skills.map(function(sk){
+return '<span class="sgs-skillchip">'+(SKILL_ICONS[sk.name]||'✦')+' '+esc(sk.name)+'</span>'+esc(sk.desc);
+}).join('<br>');
+}
+var CARD_ICONS={sha:'⚔️',huosha:'🔥',leisha:'⚡',shan:'💨',tao:'🍑',jiu:'🍶',guohe:'🌊',shunshou:'🧲',wuzhong:'✨',juedou:'🤺',jiedao:'🔪',wuxie:'🚫',nanman:'🐘',wanjian:'🏹',taoyuan:'🌸',wugu:'🌾',lebu:'🎵',shandian:'⚡',tiesuo:'⛓️',huogong:'🔥',bingliang:'🌾',zhuge:'🏹',qinggang:'🗡️',hanbing:'❄️',qilin:'🦄',bagua:'☯️',renwang:'🛡️',tengjia:'🌿',baiyin:'🦁',horsePlus:'🐴',horseMinus:'🐎'};
+function cardIcon(c){return CARD_ICONS[c.type]||'🂠';}
+function cardKindName(c){return c.kind==='basic'?'基本牌':c.kind==='trick'?'锦囊牌':c.kind==='delay'?'延时锦囊':'装备牌';}
+function isRareCard(c){return c.kind==='equip'||c.kind==='delay'||c.type==='wuxie'||c.element;}
 function equipText(p){
 var parts=[];
 if(p.equip.weapon) parts.push('武器:'+p.equip.weapon.name+'(范围'+attackRange(p)+')');
@@ -2502,11 +2597,10 @@ if(p.equip.horseMinus) parts.push(p.equip.horseMinus.name);
 return parts.length?parts.join(' · '):'无装备';
 }
 function generalCardHTML(g,clickable){
-return '<'+(clickable?'button':'div')+' class="sgs-general" data-faction="'+g.faction+'" data-search="'+esc(g.name+g.faction+skillText(g))+'"'+(clickable?' data-general="'+g.id+'"':'')+'>'+
-'<b>'+esc(g.name)+'</b><span class="sgs-faction">'+esc(g.faction)+'</span> 体力 '+g.hp+'（主公+1）<br>'+
-g.skills.map(function(s){
-return '<span class="sgs-skill"></span>'+esc(s.desc);
-}).join('<br>')+(clickable?'<br><b>👉 选他开局</b>':'')+'</'+(clickable?'button':'div')+'>';
+return '<'+(clickable?'button':'div')+' class="sgs-general '+(FACTION_CLASS[g.faction]||'')+'" data-faction="'+g.faction+'" data-search="'+esc(g.name+g.faction+skillText(g))+'"'+(clickable?' data-general="'+g.id+'"':'')+'>'+
+portraitHTML(g)+'<div class="sgs-gbody">'+
+hpJades({hp:g.hp,maxHp:g.hp})+' <span style="color:#8a7358">（主公+1）</span><br>'+
+skillChipsHTML(g)+(clickable?'<br><b>👉 选他开局</b>':'')+'</div></'+(clickable?'button':'div')+'>';
 }
 var RULES_HTML=
 '<details><summary><b>📖 小白规则说明（点开看）</b></summary>'+
@@ -2538,6 +2632,8 @@ var root=document.createElement('div'); root.className='sgs'; el.appendChild(roo
 
 var state=null, selected=[], skillMode=null, convertAs=null;
 var prompt=null, guanxingPending=false, message='', soundOn=true, audioCtx=null;
+var animOn=true; try{animOn=localStorage.getItem('sgs-anim')!=='0';}catch(e){}
+var prevSnap=null, prevHandIds={}, prevFxLogLen=0, pendingFly=null;
 var runToken=0, aiBusy=false, playerCount=5, offerGenerals=[], jiedaoHolder=null, lijianTargets=[];
 
 function beep(freq){
@@ -2580,8 +2676,9 @@ else if(txt.indexOf('受到')>=0&&txt.indexOf('伤害')>=0) beep(220);
 else if(txt.indexOf('使用')>=0||txt.indexOf('打出')>=0) beep(740);
 }
 function headerHTML(){
-return '<div class="sgs-top"><h2>⚔ 三国杀 · 身份局单机版</h2>'+
-'<label><input type="checkbox" data-act="sound"'+(soundOn?' checked':'')+'> 音效</label></div>';
+return '<div class="sgs-top"><h2>⚔ 三国杀 · 身份局单机版</h2><span>'+
+'<label><input type="checkbox" data-act="anim"'+(animOn?' checked':'')+'> ✨ 动画</label> '+
+'<label><input type="checkbox" data-act="sound"'+(soundOn?' checked':'')+'> 音效</label></span></div>';
 }
 function bindCommon(){
 var q=root.querySelector('[data-atlas-q]'),curF='全部';
@@ -2598,6 +2695,10 @@ b.addEventListener('click',function(){curF=b.getAttribute('data-atlas-f');atlasF
 });
 var snd=root.querySelector('[data-act="sound"]');
 if(snd) snd.addEventListener('change',function(){ soundOn=snd.checked; if(soundOn)beep(660);});
+var anm=root.querySelector('[data-act="anim"]');
+if(anm) anm.addEventListener('change',function(){ animOn=anm.checked;
+try{localStorage.setItem('sgs-anim',animOn?'1':'0');}catch(e){}
+root.classList.toggle('sgs-noanim',!animOn);});
 }
 function rollOffer(){
 var pool=GENERALS.slice();
@@ -2605,6 +2706,7 @@ offerGenerals=[];
 for(var i=0;i<3;i++) offerGenerals.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0]);
 }
 function renderSelect(){
+root.classList.toggle('sgs-noanim',!animOn);
 runToken++; aiBusy=false; state=null; prompt=null;
 if(!offerGenerals.length) rollOffer();
 root.innerHTML=headerHTML()+
@@ -2634,6 +2736,7 @@ startGame(GENERALS[Math.floor(Math.random()*GENERALS.length)].id);
 function startGame(generalId){
 runToken++; aiBusy=false;
 state=createGame({playerGeneral:generalId,playerCount:playerCount}); statsRecorded=false; lastLogLen=0;
+prevSnap=null; prevHandIds={}; prevFxLogLen=0; pendingFly=null;
 selected=[]; skillMode=null; convertAs=null; prompt=null;
 guanxingPending=false; message=''; jiedaoHolder=null; lijianTargets=[];
 beep(660);
@@ -2712,7 +2815,11 @@ if(hp){
 prompt={kind:hp.kind,need:hp.need,text:hp.text,chosen:chosen,playerIdx:idx,token:token,resume:step};
 render(); beep(880); return;
 }
+if(chosen.kind==='play'&&chosen.action){
+var fc=state.players[idx].hand.filter(function(c){return c.id===chosen.action.cardId;})[0];
+if(fc)pendingFly={icon:cardIcon(fc),name:fc.name};}
 var r=aiExecute(state,idx,chosen);
+if(!r||!r.ok)pendingFly=null;
 beep(r&&r.ok?440:220);
 render();
 setTimeout(step,800);
@@ -2792,8 +2899,10 @@ var asType=effectiveAs(card);
 if(needsTarget(asType)&&targetIdx==null){
 message='已选中，再点上方一名角色作为目标。'; render(); return;
 }
+pendingFly={icon:cardIcon(card),name:card.name};
 var r=playCard(state,{player:0,cardId:card.id,target:targetIdx,target2:target2,
 asType:asType!==card.type?asType:undefined});
+if(!r.ok)pendingFly=null;
 if(!r.ok){ message='⚠ '+r.error; beep(220);}
 else{ message=''; selected=[]; convertAs=null; jiedaoHolder=null; beep(560);}
 render();
@@ -2817,46 +2926,107 @@ log(state,'你结束了回合。');
 render();
 setTimeout(function(){ afterTurn(0);},500);
 }
-function seatHTML(p){
+
+function snapshotPlayers(){
+var m={}; state.players.forEach(function(p){m[p.idx]={hp:p.hp,alive:p.alive,hand:p.hand.length};});
+return m;
+}
+function computeFx(){
+var fx={byIdx:{},fresh:state.log.slice(prevFxLogLen),drawnIds:{}};
+prevFxLogLen=state.log.length;
+if(prevSnap){
+state.players.forEach(function(p){
+var o=prevSnap[p.idx]; if(!o)return;
+var cls=[];
+if(o.alive&&!p.alive)cls.push('sgs-fx-death');
+else if(p.hp<o.hp)cls.push('sgs-fx-hurt');
+else if(p.hp>o.hp)cls.push('sgs-fx-heal');
+if(cls.length)fx.byIdx[p.idx]=cls.join(' ');
+});
+state.players[0].hand.forEach(function(c){if(!prevHandIds[c.id])fx.drawnIds[c.id]=1;});
+}
+prevSnap=snapshotPlayers();
+prevHandIds={}; state.players[0].hand.forEach(function(c){prevHandIds[c.id]=1;});
+return fx;
+}
+function applyFx(fx){
+if(!animOn)return;
+Object.keys(fx.byIdx).forEach(function(idx){
+var el=idx==='0'?root.querySelector('.sgs-me'):root.querySelector('[data-seat="'+idx+'"]');
+if(el)el.classList.add.apply(el.classList,fx.byIdx[idx].split(' '));
+});
+var fly=pendingFly; pendingFly=null;
+var fresh=fx.fresh||[];
+if(!fly&&fresh.some(function(t){return /使用|打出|装备/.test(t);}))
+fly={icon:'⚔️',name:'出牌'};
+if(fly){
+var d=document.createElement('div'); d.className='sgs-fly';
+d.innerHTML='<div class="sgs-cicon">'+fly.icon+'</div><b>'+esc(fly.name)+'</b>';
+root.appendChild(d); setTimeout(function(){d.remove();},1200);
+}
+var skillLine=fresh.filter(function(t){return t.indexOf('发动')>=0;})[0];
+if(skillLine){
+var b=document.createElement('div'); b.className='sgs-banner';
+b.innerHTML='<span>✦ '+esc(skillLine.replace(/。.*$/,''))+' ✦</span>';
+root.appendChild(b); setTimeout(function(){b.remove();},1550);
+}
+var judgeLine=fresh.filter(function(t){return t.indexOf('判定')>=0&&t.indexOf('🎲')>=0;})[0];
+if(judgeLine){
+var j=document.createElement('div'); j.className='sgs-judgeflip';
+j.innerHTML='<div class="sgs-jinner"><div class="sgs-jface sgs-jback">🎲</div>'+
+'<div class="sgs-jface sgs-jfront"><div style="font-size:30px">🎲</div>'+esc(judgeLine)+'</div></div>';
+root.appendChild(j); setTimeout(function(){j.remove();},1650);
+}
+}
+function seatHTML(p,fxCls){
 var me=state.players[0];
+var g=generalById(p.generalId);
 var reveal=!p.alive||state.winner||p.identity==='lord';
 var dist=p.alive&&me.alive?distance(state,0,p.idx):'—';
 var card=selectedCard();
 var targetable=myTurn()&&p.alive&&!state.players[0].skipPlay&&
 (skillMode==='rende'||skillMode==='qingnang'||skillMode==='lijian'||skillMode==='jieyin'||skillMode==='tiaoxin'||
 (card&&needsTarget(effectiveAs(card))));
-return '<div class="sgs-seat'+(p.alive?'':' sgs-dead')+
+return '<div class="sgs-seat '+(FACTION_CLASS[p.faction]||'')+(p.alive?'':' sgs-dead')+
 (state.turn===p.idx&&!state.winner?' sgs-turn':'')+
+(p.alive&&p.hp<=1?' sgs-dying':'')+
 (targetable?' sgs-targetable':'')+'" data-seat="'+p.idx+'">'+
-'<div class="sgs-avatar">'+esc(p.generalName.charAt(0))+'</div><b>'+esc(p.name)+'</b> · '+esc(p.generalName)+
-'<span class="sgs-faction">'+esc(p.faction)+'</span>'+
-' · 身份：'+(reveal?identityName(p.identity):'？？？')+(p.chained?' · ⛓连环中':'')+'<br>'+
-'<span class="sgs-hp">'+hpText(p)+'</span> · 手牌 '+p.hand.length+' 张'+
-(p.alive?' · 与你距离 '+dist+(inShaRange(state,0,p.idx)?'（杀程内）':'（杀程外）'):' · 已阵亡')+
+portraitHTML(g)+'<div class="sgs-seat-info"><b>'+esc(p.name)+'</b>'+
+' · 身份：'+(reveal?identityName(p.identity):'？？？')+(p.chained?' · ⛓连环中':'')+
+(p.alive&&p.hp<=1?' <span class="sgs-dyingbadge">濒死!</span>':'')+'<br>'+
+hpJades(p)+' · 🂠手牌 '+p.hand.length+' 张'+
+(p.alive?' · 距离 '+dist+(inShaRange(state,0,p.idx)?'（杀程内）':'（杀程外）'):' · 💀已阵亡')+
 '<br><span class="sgs-equip">'+esc(equipText(p))+'</span>'+
 (p.judge.length?'<br><span class="sgs-judge">判定区：'+
-p.judge.map(function(c){return '';}).join('')+'</span>':'')+
-'<br><span class="sgs-equip">'+esc(skillText(generalById(p.generalId)))+'</span>'+
-(targetable?'<br><b>👉 点这里选为目标</b>':'')+'</div>';
+p.judge.map(function(c){return cardIcon(c)+esc(c.name);}).join(' ')+'</span>':'')+
+'<br>'+skillChipsHTML(g)+
+(targetable?'<br><b>👉 点这里选为目标</b>':'')+'</div></div>';
 }
-function cardHTML(c){
+function cardHTML(c,drawn){
 var sel=selected.indexOf(c.id)>=0;
-return '<button class="sgs-card'+(c.red?' sgs-red':'')+(c.kind==='delay'?' sgs-delay':'')+
-(sel?' sgs-sel':'')+'" data-card="'+c.id+'">'+
+return '<button class="sgs-card sgs-k-'+c.kind+(c.red?' sgs-red':'')+(c.kind==='delay'?' sgs-delay':'')+
+(isRareCard(c)?' sgs-rare':'')+(drawn?' sgs-fx-draw':'')+
+(sel?' sgs-sel':'')+'" data-card="'+c.id+'" title="'+esc(CARD_DEFS[c.type].desc)+'">'+
 '<span>'+c.suitSymbol+c.rankLabel+'</span>'+
+'<span class="sgs-cicon">'+cardIcon(c)+'</span>'+
 '<span class="sgs-cname">'+esc(c.name)+'</span>'+
+'<span class="sgs-ckind">'+cardKindName(c)+(c.element?(c.element==='fire'?' · 火':' · 雷'):'')+'</span>'+
 '<span class="sgs-cdesc">'+esc(CARD_DEFS[c.type].desc)+'</span></button>';
 }
 function render(){
+root.classList.toggle('sgs-noanim',!animOn);
 if(!state){ renderSelect(); return;}
 var me=state.players[0];
+var fx=computeFx();
 var html=headerHTML();
 recordStats();
 html+='<div class="sgs-table"><div><div class="sgs-opps">'+
-state.players.slice(1).map(seatHTML).join('')+'</div>'+
-'<div class="sgs-center">🂠 牌堆 '+state.deck.length+' 张 · 弃牌堆 '+state.discardPile.length+' 张<br>'+
-(state.winner?'对局结束':'当前回合：'+esc(state.players[state.turn].name)+'（'+esc(state.players[state.turn].generalName)+'）')+
-'</div></div>'+
+state.players.slice(1).map(function(p){return seatHTML(p);}).join('')+'</div>'+
+'<div class="sgs-center"><span class="sgs-deckstack"><i></i><i></i><i></i><b>'+state.deck.length+'</b></span>'+
+'<span>牌堆 '+state.deck.length+' 张 · 弃牌堆 '+state.discardPile.length+' 张'+
+(state.discardPile.length?' · 弃牌顶 '+cardIcon(state.discardPile[state.discardPile.length-1])+esc(state.discardPile[state.discardPile.length-1].name):'')+
+'<br>'+(state.winner?'🏆 对局结束':'当前回合：<b>'+esc(state.players[state.turn].name)+'（'+esc(state.players[state.turn].generalName)+'）</b>')+
+'</span></div></div>'+
 '<div><div class="sgs-actions"><button data-act="replay">📋 复制对局日志回放</button></div>'+
 '<div class="sgs-log">'+state.log.map(esc).join('<br>')+'</div></div></div>';
 if(state.winner){
@@ -2892,20 +3062,22 @@ peeked.map(function(c){return c.suitSymbol+c.rankLabel+'';}).join(' ')+
 '<button data-gx="bottom">全部沉底</button></div></div>';
 }
 var goal=IDENTITIES.filter(function(x){return x.id===me.identity;})[0];
-html+='<div class="sgs-me"><b>你</b> · '+esc(me.generalName)+
-'<span class="sgs-faction">'+esc(me.faction)+'</span>'+
-' · 身份'+identityName(me.identity)+'（'+esc(goal.goal)+'）'+(me.chained?' · ⛓连环中':'')+'<br>'+
-'<span class="sgs-hp">'+hpText(me)+'</span> · 攻击范围 '+attackRange(me)+
+html+='<div class="sgs-me '+(FACTION_CLASS[me.faction]||'')+
+(state.turn===0&&!state.winner?' sgs-turn':'')+(me.alive&&me.hp<=1?' sgs-dying':'')+'">'+
+portraitHTML(generalById(me.generalId))+'<div class="sgs-me-info"><b>你</b>'+
+' · 身份'+identityName(me.identity)+'（'+esc(goal.goal)+'）'+(me.chained?' · ⛓连环中':'')+
+(me.alive&&me.hp<=1?' <span class="sgs-dyingbadge">濒死!</span>':'')+'<br>'+
+hpJades(me)+' · 攻击范围 '+attackRange(me)+
 (me.wine?' · 🍶酒劲中':'')+(me.luoyi?' · 裸衣中':'')+
 (state.turn===0&&!state.winner?' · 本回合已出杀 '+me.shaUsed+(hasUnlimitedSha(me)?'（无限）':'/1'):'')+
 '<br><span class="sgs-equip">'+esc(equipText(me))+'</span>'+
 (me.judge.length?'<br><span class="sgs-judge">判定区：'+
-me.judge.map(function(c){return '';}).join('')+'</span>':'')+
-'<br><span class="sgs-equip">'+esc(skillText(generalById(me.generalId)))+'</span>'+
+me.judge.map(function(c){return cardIcon(c)+esc(c.name);}).join(' ')+'</span>':'')+
+'<br>'+skillChipsHTML(generalById(me.generalId))+
 (aiBusy?'<br>⏳ AI 行动中…':'')+
-(!me.alive&&!state.winner?'<br>💀 你已阵亡，观战至终局…':'')+'</div>';
+(!me.alive&&!state.winner?'<br>💀 你已阵亡，观战至终局…':'')+'</div></div>';
 html+='<div class="sgs-hand">'+
-(me.hand.length?me.hand.map(cardHTML).join(''):'<span>（无手牌）</span>')+'</div>';
+(me.hand.length?me.hand.map(function(c){return cardHTML(c,fx.drawnIds[c.id]);}).join(''):'<span>（无手牌）</span>')+'</div>';
 if(message) html+='<div class="sgs-msg">'+esc(message)+'</div>';
 
 var card=selectedCard();
@@ -2957,7 +3129,7 @@ html+=RULES_HTML+atlasHTML();
 root.innerHTML=html;
 var logEl=root.querySelector('.sgs-log');
 if(logEl) logEl.scrollTop=logEl.scrollHeight;
-bindCommon(); bindGame(); sfxForLog();
+bindCommon(); bindGame(); sfxForLog(); applyFx(fx);
 }
 function bindGame(){
 root.querySelectorAll('[data-card]').forEach(function(btn){
@@ -3092,7 +3264,6 @@ global.BoardGames=global.BoardGames||{};
 global.BoardGames.sanguosha={ id:'sanguosha', title:'三国杀', mount:mount, _logic:logic};
 if(typeof module!=='undefined'&&module.exports) module.exports=global.BoardGames.sanguosha;
 })(typeof window!=='undefined'?window:globalThis);
-
 </script>
 <script>
 function openGame(id){document.getElementById('home').style.display='none';document.getElementById('play').style.display='block';document.getElementById('gtitle').textContent=BoardGames[id].title;var el=document.getElementById('game');el.innerHTML='';BoardGames[id].mount(el);window.scrollTo(0,0);}
