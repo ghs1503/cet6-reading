@@ -43,11 +43,17 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
  * API：
  *   ChessFX.soundEnabled            布尔，默认 true；赋值即持久化到
  *                                   localStorage 键 'chess-sound'（'1'/'0'）
- *   ChessFX.play(name)              WebAudio 合成音效，name 取值：
+ *   ChessFX.play(name, opts?)       WebAudio 合成音效，name 取值：
  *                                   'move' 落子木声 / 'capture' 吃子重击 /
  *                                   'check' 将军警示双音 / 'win' 胜利琶音 /
  *                                   'lose' 失败下行 / 'select' 轻点 /
- *                                   'illegal' 低沉 buzz。未知名称静默；
+ *                                   'illegal' 低沉 buzz /
+ *                                   'roar' 斗兽棋吃子吼声（低频锯齿滑音
+ *                                   + 带通噪声，opts.rank 1–8 为被吃兽
+ *                                   等级，越大越低沉；或 opts.pitch
+ *                                   音高倍率 / opts.big 大子低吼）/
+ *                                   'den' 入穴胜利号角（上行号角音）。
+ *                                   未知名称静默；
  *                                   开关关闭时静默；任何异常都不抛出。
  *                                   AudioContext 只在首次用户手势后创建，
  *                                   手势前调用 play() 不创建、不报错。
@@ -409,10 +415,74 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
         gain: 0.22, attack: 0.01, filterFreq: 520
       });
       tone({ type: 'square', freq: 55, dur: 0.24, gain: 0.1, filterFreq: 300 });
+    },
+    // 斗兽棋吃子吼声：低频锯齿滑音（双锯齿微失谐 + 次低音）+ 带通噪声
+    // 气声 + 咬合重击。opts.rank（被吃兽等级 1–8）越大吼声越低沉；
+    // 也可传 opts.pitch（音高倍率）或 opts.big（大子被吃）。
+    roar: function (opts) {
+      opts = opts || {};
+      var rank = (typeof opts.rank === 'number' && isFinite(opts.rank))
+        ? clamp(opts.rank, 1, 8) : (opts.big ? 7 : 4);
+      var pitch = (typeof opts.pitch === 'number' && opts.pitch > 0)
+        ? opts.pitch : 1;
+      // rank 1（鼠）≈190Hz 起吼，rank 8（象）≈85Hz，指数式变低
+      var base = 190 * Math.pow(85 / 190, (rank - 1) / 7) * pitch;
+      var dur = 0.34 + rank * 0.022; // 大子吼得更久（约 0.36–0.52 秒）
+      // 主吼：锯齿先扬后沉（两段滑音模拟吼叫起伏），低通压住毛刺
+      tone({
+        type: 'sawtooth', freq: base * 0.82, freqEnd: base * 1.18,
+        dur: dur * 0.38, gain: 0.5, attack: 0.03, filterFreq: 900
+      });
+      tone({
+        at: dur * 0.34, type: 'sawtooth', freq: base * 1.18,
+        freqEnd: base * 0.55, dur: dur * 0.66, gain: 0.46,
+        attack: 0.015, filterFreq: 750
+      });
+      // 微失谐副锯齿：粗糙感
+      tone({
+        type: 'sawtooth', freq: base * 0.86, freqEnd: base * 0.58,
+        dur: dur, gain: 0.26, attack: 0.04, filterFreq: 640
+      });
+      // 次低音正弦：胸腔共鸣
+      tone({
+        type: 'sine', freq: base * 0.5, freqEnd: base * 0.34,
+        dur: dur, gain: 0.55, attack: 0.025
+      });
+      // 气声：带通噪声随吼声扫过
+      noise({
+        dur: dur * 0.9, filterType: 'bandpass',
+        filterFreq: base * 5, q: 1.1, gain: 0.34
+      });
+      // 咬合重击（吃子落点）
+      noise({ dur: 0.12, filterFreq: 560, gain: 0.5 });
+      tone({ type: 'sine', freq: 140, freqEnd: 52, dur: 0.2, gain: 0.6 });
+    },
+    // 入穴胜利号角：锯齿+三角叠音上行号角（G4-C5-E5-G5），末音延长
+    den: function () {
+      var notes = [392, 523.25, 659.25, 783.99];
+      for (var i = 0; i < notes.length; i++) {
+        var last = i === notes.length - 1;
+        var at = i * 0.13;
+        var dur = last ? 0.65 : 0.3;
+        tone({
+          at: at, type: 'sawtooth', freq: notes[i], dur: dur,
+          gain: 0.2, attack: 0.025, filterFreq: 1600
+        });
+        tone({
+          at: at, type: 'triangle', freq: notes[i], dur: dur,
+          gain: 0.3, attack: 0.02
+        });
+        tone({
+          at: at, type: 'sine', freq: notes[i] * 2, dur: dur * 0.8,
+          gain: 0.07, attack: 0.02
+        });
+      }
+      // 号角底音铺垫
+      tone({ type: 'triangle', freq: 196, dur: 0.9, gain: 0.16, attack: 0.04 });
     }
   };
 
-  function play(name) {
+  function play(name, opts) {
     try {
       if (!soundOn) return;
       var fn = SOUNDS[name];
@@ -425,7 +495,7 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
         if (!ensureCtx()) return;
       }
       resumeCtx();
-      fn();
+      fn(opts);
     } catch (e) { /* 音效异常绝不影响对局 */ }
   }
 
@@ -1610,7 +1680,15 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
       'border-radius:6px;';
     boardViewport.appendChild(canvas);
 
+    // 玩法提示（常显小字，控制栏下方、状态栏上方）
+    var playHint = document.createElement('div');
+    playHint.className = 'game-play-hint';
+    playHint.textContent = '玩法：黑白轮流落子，先连成五子者胜；点选预览、确认落子。';
+    playHint.style.cssText = 'text-align:center;font-size:13px;line-height:1.5;' +
+      'color:#6b6257;margin:0 0 6px;padding:0 4px;';
+
     root.appendChild(controls);
+    root.appendChild(playHint);
     root.appendChild(status);
     root.appendChild(boardViewport);
     root.appendChild(actionBar);
@@ -3197,7 +3275,14 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     status.style.cssText =
       'text-align:center;font-size:18px;font-weight:600;min-height:28px;' +
       'margin-bottom:8px;color:#5b3a1e;';
+    // 玩法提示（常显小字，状态栏下方、棋盘上方）
+    var playHint = document.createElement('div');
+    playHint.className = 'game-play-hint';
+    playHint.textContent = '玩法：红先黑后，吃掉对方将/帅获胜；马走日、象走田、炮隔子打。';
+    playHint.style.cssText = 'text-align:center;font-size:13px;line-height:1.5;' +
+      'color:#6b6257;margin:-2px 0 8px;padding:0 4px;';
     root.appendChild(status);
+    root.appendChild(playHint);
 
     // 棋盘（手机全宽优先 96vw、封顶 600px；viewport 供 ChessFX 缩放/拖动）
     var boardViewport = document.createElement('div');
@@ -3769,15 +3854,17 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
   }
 
   // ================= AI：五档难度 =================
-  // 初级随机为主（只主动吃大子）；中级 1 层贪心；高级 2 层、大师 3 层、
-  // 特级大师 4 层 alpha-beta（迭代加深 + 时限截断，单步 < 3 秒）。
-  // 随机失误率随档位递减，特级大师为 0。默认中级。
+  // 初级随机为主（只主动吃大子）；中级 1 层；高级 3 层、大师 4 层、
+  // 特级大师 5 层 alpha-beta（迭代加深 + 时限截断，单步 < 3 秒，
+  // 超时保留上一层完整结果）。叶子节点带吃子/入穴静默搜索（quiescence，
+  // 最多再延 2 层）防水平线效应。随机失误率随档位递减，特级大师为 0。
+  // 默认中级。
   var AI_DIFFICULTIES = [
     { id: 'beginner',    name: '初级',     depth: 0, mistakeRate: 0.80,  noise: 0 },
     { id: 'intermediate', name: '中级',     depth: 1, mistakeRate: 0.12,  noise: 6 },
-    { id: 'advanced',    name: '高级',     depth: 2, mistakeRate: 0.06,  noise: 3 },
-    { id: 'master',      name: '大师',     depth: 3, mistakeRate: 0.025, noise: 1 },
-    { id: 'grandmaster', name: '特级大师', depth: 4, mistakeRate: 0,     noise: 0, timeLimitMs: 2500 }
+    { id: 'advanced',    name: '高级',     depth: 3, mistakeRate: 0.06,  noise: 3 },
+    { id: 'master',      name: '大师',     depth: 4, mistakeRate: 0.025, noise: 1 },
+    { id: 'grandmaster', name: '特级大师', depth: 5, mistakeRate: 0,     noise: 0, timeLimitMs: 2500 }
   ];
   var DIFFICULTY_ALIASES = {
     1: 'beginner', 2: 'intermediate', 3: 'advanced', 4: 'master', 5: 'grandmaster',
@@ -3820,33 +3907,73 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     return false;
   }
 
-  // (r,c) 上的兽是否被己方保护（保护者能吃掉最便宜的来犯者）
+  // (r,c) 上的兽是否被己方保护（保护者能吃掉最便宜的来犯者）。
+  // 保护者只可能在相邻格，或隔河跳过来的狮/虎落点反推位置，只查这些候选格。
   function isDefended(board, r, c, cheapestAttackerRank) {
     var piece = board[r][c];
     var attacker = { side: opponent(piece.side), rank: cheapestAttackerRank };
-    for (var i = 0; i < ROWS; i++) {
-      for (var j = 0; j < COLS; j++) {
-        if (i === r && j === c) continue;
-        var p = board[i][j];
-        if (!p || p.side !== piece.side) continue;
-        if (canReachSquare(board, i, j, r, c) && canCapture(p, i, j, attacker, r, c)) return true;
+    var dirs = [[-1, 0], [1, 0], [0, -1], [0, 1]];
+    for (var i = 0; i < dirs.length; i++) {
+      var dr = dirs[i][0], dc = dirs[i][1];
+      var nr = r + dr, nc = c + dc;
+      if (!inBounds(nr, nc)) continue;
+      if (isRiver(nr, nc)) {
+        // 隔河候选：对岸第一格上的狮/虎能跳过来保护（河中无鼠才行）
+        var jr = nr, jc = nc, blocked = false;
+        while (inBounds(jr, jc) && isRiver(jr, jc)) {
+          if (board[jr][jc]) { blocked = true; break; }
+          jr += dr; jc += dc;
+        }
+        if (blocked || !inBounds(jr, jc)) continue;
+        nr = jr; nc = jc;
       }
+      var p = board[nr][nc];
+      if (!p || p.side !== piece.side) continue;
+      if (canReachSquare(board, nr, nc, r, c) && canCapture(p, nr, nc, attacker, r, c)) return true;
+    }
+    return false;
+  }
+
+  // 狮/虎是否站在河岸跳跃位（相邻格是河，且跳跃通道无鼠阻挡）
+  function onJumpBank(board, r, c) {
+    var dirs = [[-1, 0], [1, 0], [0, -1], [0, 1]];
+    for (var i = 0; i < dirs.length; i++) {
+      var nr = r + dirs[i][0], nc = c + dirs[i][1];
+      if (!inBounds(nr, nc) || !isRiver(nr, nc)) continue;
+      var jr = nr, jc = nc, blocked = false;
+      while (inBounds(jr, jc) && isRiver(jr, jc)) {
+        if (board[jr][jc]) { blocked = true; break; }
+        jr += dirs[i][0]; jc += dirs[i][1];
+      }
+      if (!blocked && inBounds(jr, jc)) return true;
     }
     return false;
   }
 
   /*
    * 评估函数（side 视角，正分对 side 有利）：
-   * 子力差 + 距对方兽穴距离/临穴威胁 + 陷阱/河流位置 + 被吃风险（有无保护）
-   * + 机动性差。
+   * 子力（含鼠/象动态价值）+ 位置（推进/中路/河岸跳跃位）+ 威胁
+   * （被吃风险与保护、主动攻击）+ 冲穴进度（距离非线性、双子临穴、
+   * 残局加速）+ 陷阱/河流控制（守穴、河中鼠封跳）+ 机动性差。
    */
   function evaluateBoard(board, side) {
     var winner = getWinner(board);
     if (winner) return winner === side ? WIN_SCORE : -WIN_SCORE;
     var opp = opponent(side);
-    // 双方合法步：机动性 + 每只兽被谁威胁（记录最便宜的来犯者）
+    // 双方合法步：机动性 + 每只兽被谁威胁（最便宜来犯者 + 来犯者数量）
+    // + 每方能吃到的最大子（主动攻击机会）
     var mobility = { red: 0, blue: 0 };
-    var attackedBy = { red: {}, blue: {} }; // attackedBy[s][key] = s 方来犯者信息
+    var attackedBy = { red: {}, blue: {} };
+    var bestCapture = { red: 0, blue: 0 };
+    var rankAlive = { red: {}, blue: {} };
+    var pieceCount = { red: 0, blue: 0 };
+    var r, c, p;
+    for (r = 0; r < ROWS; r++) {
+      for (c = 0; c < COLS; c++) {
+        p = board[r][c];
+        if (p) { rankAlive[p.side][p.rank] = true; pieceCount[p.side]++; }
+      }
+    }
     ['red', 'blue'].forEach(function (s) {
       var ms = legalMoves(board, s);
       mobility[s] = ms.length;
@@ -3854,50 +3981,85 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
         if (!m.captured) return;
         var key = m.to[0] + ',' + m.to[1];
         var prev = attackedBy[s][key];
-        if (!prev || PIECE_VALUES[m.piece.rank] < prev.value) {
-          attackedBy[s][key] = { rank: m.piece.rank, value: PIECE_VALUES[m.piece.rank] };
+        if (!prev) {
+          attackedBy[s][key] = { rank: m.piece.rank, value: PIECE_VALUES[m.piece.rank], count: 1 };
+        } else {
+          prev.count++;
+          if (PIECE_VALUES[m.piece.rank] < prev.value) {
+            prev.rank = m.piece.rank; prev.value = PIECE_VALUES[m.piece.rank];
+          }
         }
+        // 主动攻击：能吃且不亏（被吃子不比自己便宜太多）才计机会分
+        var gain = PIECE_VALUES[m.captured.rank] - PIECE_VALUES[m.piece.rank] * 0.55;
+        if (gain > bestCapture[s]) bestCapture[s] = gain;
       });
     });
+    // 残局（双方子少）冲穴权重放大
+    var endgame = (pieceCount.red + pieceCount.blue) <= 8 ? 1.6 : 1;
 
     function scoreSide(s) {
       var den = DENS[opponent(s)]; // 要进攻的兽穴
+      var ownDen = DENS[s];
       var total = 0;
-      for (var r = 0; r < ROWS; r++) {
-        for (var c = 0; c < COLS; c++) {
-          var p = board[r][c];
-          if (!p || p.side !== s) continue;
-          var value = PIECE_VALUES[p.rank];
+      var nearDen = 0; // 距对方兽穴 <=3 的子数（双子临穴加成）
+      var closest = 99; // 离对方兽穴最近的子
+      for (var rr = 0; rr < ROWS; rr++) {
+        for (var cc = 0; cc < COLS; cc++) {
+          var pc = board[rr][cc];
+          if (!pc || pc.side !== s) continue;
+          var value = PIECE_VALUES[pc.rank];
+          // 鼠/象动态价值：对方象活着时鼠更值钱；对方鼠活着时象略贬值
+          if (pc.rank === 1 && rankAlive[opponent(s)][8]) value += 90;
+          if (pc.rank === 8 && rankAlive[opponent(s)][1]) value -= 60;
           total += value;
-          // 距兽穴：越近越好，小兽渗透更值钱；临穴（1~3 步）是直接威胁
-          var dist = Math.abs(r - den[0]) + Math.abs(c - den[1]);
+          // 冲穴进度：越近越好（非线性），小兽渗透更值钱
+          var dist = Math.abs(rr - den[0]) + Math.abs(cc - den[1]);
+          if (dist < closest) closest = dist;
+          if (dist <= 3) nearDen++;
           var closeness = 11 - dist;
-          total += closeness * 5 + closeness * (9 - p.rank) * 0.8;
-          var denThreat = dist === 1 ? 550 : dist === 2 ? 150 : dist === 3 ? 45 : 0;
-          // 陷阱/河流位置
-          var owner = trapOwner(r, c);
+          total += (closeness * 5 + closeness * (9 - pc.rank) * 0.8) * endgame;
+          if (dist <= 5) total += (6 - dist) * (6 - dist) * 4 * endgame;
+          var denThreat = dist === 1 ? 620 : dist === 2 ? 190 : dist === 3 ? 60 : 0;
+          denThreat *= endgame;
+          // 位置：向对方半场推进（红向上、蓝向下）、中路略优
+          var advance = s === 'red' ? (8 - rr) : rr;
+          total += advance * 2.2 + (3 - Math.abs(cc - 3)) * 2;
+          // 陷阱/河流控制
+          var owner = trapOwner(rr, cc);
           if (owner === opponent(s)) total -= 50 + value * 0.18; // 对方陷阱：等级视为 0
-          else if (owner === s) total += 20; // 自己陷阱：守穴位置
-          if (p.rank === 1 && isRiver(r, c)) total += 40; // 河中鼠：安全且挡狮虎跳河
-          total += (3 - Math.abs(c - 3)) * 2; // 中路略优
-          // 被吃风险：被威胁且无保护时按子力比例扣分
-          var attacker = attackedBy[opponent(s)][r + ',' + c];
+          else if (owner === s) total += 26; // 自己陷阱：守穴位
+          // 守穴：站在自己兽穴附近（距穴<=2）额外加分，防对方偷穴
+          var ownDist = Math.abs(rr - ownDen[0]) + Math.abs(cc - ownDen[1]);
+          if (ownDist <= 2 && pc.rank >= 4) total += (3 - ownDist) * 14;
+          if (pc.rank === 1 && isRiver(rr, cc)) {
+            // 河中鼠：安全 + 封狮虎跳河通道；对方狮虎活着时封锁更值钱
+            total += 46 + ((rankAlive[opponent(s)][7] || rankAlive[opponent(s)][6]) ? 34 : 0);
+          }
+          if ((pc.rank === 7 || pc.rank === 6) && onJumpBank(board, rr, cc)) {
+            total += 30; // 狮虎占河岸跳跃位：威胁对岸整条线
+          }
+          // 威胁：被吃风险（有无保护、来犯者数量）
+          var attacker = attackedBy[opponent(s)][rr + ',' + cc];
           if (attacker) {
-            var defended = isDefended(board, r, c, attacker.rank);
+            var defended = isDefended(board, rr, cc, attacker.rank);
             var factor;
             if (owner === opponent(s)) factor = defended ? 0.4 : 0.75;
             else if (attacker.value < value) factor = defended ? 0.28 : 0.62;
             else factor = defended ? 0.15 : 0.35;
-            total -= value * factor;
+            if (attacker.count >= 2 && !defended) factor += 0.12; // 双重攻击更危险
+            total -= value * Math.min(factor, 0.85);
             // 临穴威胁若会被吃掉则大打折扣（来不及入穴）
             denThreat *= defended ? 0.6 : 0.15;
           }
           total += denThreat;
         }
       }
+      if (nearDen >= 2) total += 90 * endgame; // 双子临穴：对方防不住两路
+      if (closest <= 2) total += 40 * endgame; // 冲穴先锋已逼近
+      total += bestCapture[s] * 0.22; // 主动攻击机会
       return total;
     }
-    return scoreSide(side) - scoreSide(opp) + (mobility[side] - mobility[opp]) * 2.5;
+    return scoreSide(side) - scoreSide(opp) + (mobility[side] - mobility[opp]) * 3;
   }
 
   // 搜索内快速落子（棋子对象不可变，只复制行数组；合法性由 legalMoves 保证）
@@ -3924,6 +4086,45 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
   }
 
   var SEARCH_TIMEOUT = { timeout: true };
+
+  // 静默搜索：叶子节点只继续看吃子/入穴步（最多延 2 层），防水平线效应
+  // （如刚好在搜索深度外被吃大子却误以为占便宜）。
+  function qsearch(board, turn, alpha, beta, rootSide, deadline, state, qLeft) {
+    if ((++state.nodes & 1023) === 0 && deadline && Date.now() > deadline) throw SEARCH_TIMEOUT;
+    var winner = getWinner(board);
+    if (winner) return winner === rootSide ? WIN_SCORE : -WIN_SCORE;
+    var standPat = evaluateBoard(board, rootSide);
+    if (qLeft <= 0) return standPat;
+    var den = DENS[opponent(turn)];
+    var moves = orderMoves(legalMoves(board, turn).filter(function (m) {
+      return m.captured || (m.to[0] === den[0] && m.to[1] === den[1]);
+    }), turn);
+    if (!moves.length) return standPat;
+    var i, score;
+    if (turn === rootSide) {
+      var best = standPat;
+      if (best > alpha) alpha = best;
+      for (i = 0; i < moves.length; i++) {
+        if (alpha >= beta) break;
+        score = qsearch(applyMoveFast(board, moves[i]), opponent(turn),
+          alpha, beta, rootSide, deadline, state, qLeft - 1);
+        if (score > best) best = score;
+        if (best > alpha) alpha = best;
+      }
+      return best;
+    }
+    var worst = standPat;
+    if (worst < beta) beta = worst;
+    for (i = 0; i < moves.length; i++) {
+      if (alpha >= beta) break;
+      score = qsearch(applyMoveFast(board, moves[i]), opponent(turn),
+        alpha, beta, rootSide, deadline, state, qLeft - 1);
+      if (score < worst) worst = score;
+      if (worst < beta) beta = worst;
+    }
+    return worst;
+  }
+
   function search(board, turn, depth, alpha, beta, rootSide, deadline, state) {
     if ((++state.nodes & 1023) === 0 && deadline && Date.now() > deadline) throw SEARCH_TIMEOUT;
     var winner = getWinner(board);
@@ -3931,7 +4132,7 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
       // 剩余深度越大说明赢得越早，优先速胜、拖延败局
       return winner === rootSide ? WIN_SCORE + depth * 1000 : -WIN_SCORE - depth * 1000;
     }
-    if (depth === 0) return evaluateBoard(board, rootSide);
+    if (depth === 0) return qsearch(board, turn, alpha, beta, rootSide, deadline, state, 2);
     var moves = orderMoves(legalMoves(board, turn), turn);
     if (!moves.length) return turn === rootSide ? -WIN_SCORE - depth * 1000 : WIN_SCORE + depth * 1000;
     var i, score;
@@ -3967,6 +4168,18 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
       if (score > alpha) alpha = score;
     }
     return scored;
+  }
+
+  // 局面键（防重复走棋：UI 传入近期局面，回到旧局面扣分）
+  function boardKey(board) {
+    var key = '';
+    for (var r = 0; r < ROWS; r++) {
+      for (var c = 0; c < COLS; c++) {
+        var p = board[r][c];
+        key += p ? (p.side === 'red' ? p.rank : String.fromCharCode(96 + p.rank)) : '.';
+      }
+    }
+    return key;
   }
 
   function pickRandom(list, rng) {
@@ -4015,7 +4228,7 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     var ordered = orderMoves(moves, side);
     var scored = null;
     if (cfg.id === 'grandmaster') {
-      // 迭代加深 1→4 层，超时保留上一层完整结果，保证单步 < 3 秒
+      // 迭代加深 1→5 层，超时保留上一层完整结果，保证单步 < 3 秒
       var limit = Math.min(opts.timeLimitMs || cfg.timeLimitMs, 2800);
       var deadline = Date.now() + limit;
       var state = { nodes: 0 };
@@ -4034,6 +4247,18 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
       if (!scored) return ordered[0]; // 极端情况兜底：排序第一步（入穴/吃大子优先）
     } else {
       scored = scoreRootMoves(board, side, ordered, cfg.depth, null, { nodes: 0 });
+    }
+
+    // 重复局面惩罚：走回近期出现过的局面（来回踱步）扣分，
+    // 吃子/入穴步不罚（局面必然已变，本就不会命中）。
+    if (Array.isArray(opts.avoidBoards) && opts.avoidBoards.length) {
+      var avoidKeys = {};
+      opts.avoidBoards.forEach(function (b) { if (b) avoidKeys[boardKey(b)] = true; });
+      scored.forEach(function (x) {
+        if (!x.move.captured && avoidKeys[boardKey(applyMoveFast(board, x.move))]) {
+          x.score -= 90;
+        }
+      });
     }
 
     // 噪声扰动（档位越高越小）后排序；失误时从次优步中随机挑一步
@@ -4071,9 +4296,9 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
       try { return (typeof window !== 'undefined' && window.ChessFX) || null; }
       catch (e) { return null; }
     }
-    function fxPlay(name) {
+    function fxPlay(name, opts) {
       var f = fxApi();
-      if (f && typeof f.play === 'function') { try { f.play(name); } catch (e) {} }
+      if (f && typeof f.play === 'function') { try { f.play(name, opts); } catch (e) {} }
     }
     function fxBanner(el, text) {
       var f = fxApi();
@@ -4143,6 +4368,8 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     var btnAi = makeBtn('人机对战');
     var btnUndo = makeBtn('悔棋');
     var btnRestart = makeBtn('重开');
+    var btnRules = makeBtn('📖 规则');
+    btnRules.setAttribute('aria-label', '查看斗兽棋规则');
     var diffLabel = document.createElement('label');
     diffLabel.textContent = '难度 ';
     diffLabel.style.cssText = 'font-size:16px;display:inline-flex;align-items:center;gap:4px;';
@@ -4163,12 +4390,19 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     bar.appendChild(diffLabel);
     bar.appendChild(btnUndo);
     bar.appendChild(btnRestart);
+    bar.appendChild(btnRules);
     fxSoundToggle(bar); // 音效开关放控制栏（ChessFX 缺席时无操作）
     root.appendChild(bar);
 
     var status = document.createElement('div');
-    status.style.cssText = 'text-align:center;font-size:16px;font-weight:600;min-height:24px;margin-bottom:8px;';
+    status.style.cssText = 'text-align:center;font-size:16px;font-weight:600;min-height:24px;margin-bottom:2px;';
     root.appendChild(status);
+
+    // 选中棋子提示行：可走几格、能吃谁、危险警告
+    var selHint = document.createElement('div');
+    selHint.style.cssText = 'text-align:center;font-size:14px;color:#555;min-height:20px;margin-bottom:6px;line-height:1.4;';
+    selHint.textContent = '👆 点一只自己的兽，就能看到它能走哪、能吃谁';
+    root.appendChild(selHint);
 
     // 棋盘 viewport：makeZoomable 在此容器内对棋盘网格做缩放/拖动变换
     var boardViewport = document.createElement('div');
@@ -4180,15 +4414,116 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     root.appendChild(boardViewport);
 
     var hint = document.createElement('div');
-    hint.textContent = '象8 狮7 虎6 豹5 狼4 狗3 猫2 鼠1 · 鼠吃象 · 狮虎跳河 · 进对方兽穴或吃光对方获胜';
-    hint.style.cssText = 'text-align:center;font-size:12px;color:#666;margin-top:8px;line-height:1.5;';
+    hint.textContent = '🟦 河：只有鼠能下水，狮虎可跳过　🟧 陷阱：踩进对方陷阱等级变0　🟥 兽穴：冲进对方兽穴获胜';
+    hint.style.cssText = 'text-align:center;font-size:12px;color:#666;margin-top:8px;line-height:1.6;';
     root.appendChild(hint);
+    var hint2 = document.createElement('div');
+    hint2.textContent = '大小：象8 > 狮7 > 虎6 > 豹5 > 狼4 > 狗3 > 猫2 > 鼠1（但鼠能吃象！）· 点「📖 规则」看详细玩法';
+    hint2.style.cssText = 'text-align:center;font-size:12px;color:#666;margin-top:2px;line-height:1.6;';
+    root.appendChild(hint2);
 
     container.appendChild(root);
     fxZoom(boardViewport, boardEl);
     installDragGuard(boardViewport);
 
     function sideName(s) { return s === 'red' ? '红方' : '蓝方'; }
+
+    /* ---- 规则弹窗：首次进入三步上手，之后点「📖 规则」重看 ---- */
+    var RULES_SEEN_KEY = 'jungle-rules-seen-v1';
+    var rulesOverlay = null;
+    function rulesSeen() {
+      try {
+        var store = (typeof window !== 'undefined' && window.localStorage) ||
+          (typeof localStorage !== 'undefined' ? localStorage : null);
+        return !!(store && store.getItem(RULES_SEEN_KEY));
+      } catch (e) { return false; }
+    }
+    function markRulesSeen() {
+      try {
+        var store = (typeof window !== 'undefined' && window.localStorage) ||
+          (typeof localStorage !== 'undefined' ? localStorage : null);
+        if (store) store.setItem(RULES_SEEN_KEY, '1');
+      } catch (e) { /* 存储不可用时静默，下次还会弹 */ }
+    }
+    function closeRules() {
+      if (rulesOverlay) {
+        if (rulesOverlay.remove) rulesOverlay.remove();
+        else if (rulesOverlay.parentNode) rulesOverlay.parentNode.removeChild(rulesOverlay);
+        rulesOverlay = null;
+      }
+      markRulesSeen();
+    }
+    function showRules(firstTime) {
+      if (rulesOverlay) return;
+      var overlay = document.createElement('div');
+      overlay.setAttribute('role', 'dialog');
+      overlay.setAttribute('aria-label', '斗兽棋规则');
+      overlay.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.55);' +
+        'display:flex;align-items:center;justify-content:center;padding:14px;box-sizing:border-box;' +
+        'font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;';
+      var card = document.createElement('div');
+      card.style.cssText = 'background:#fffdf5;color:#222;border-radius:16px;max-width:480px;width:100%;' +
+        'max-height:88vh;overflow-y:auto;padding:18px 20px;box-sizing:border-box;' +
+        'box-shadow:0 12px 40px rgba(0,0,0,.35);line-height:1.55;';
+      var title = document.createElement('div');
+      title.textContent = firstTime ? '🐾 斗兽棋 · 三步上手' : '📖 斗兽棋规则';
+      title.style.cssText = 'font-size:21px;font-weight:800;text-align:center;margin-bottom:10px;';
+      card.appendChild(title);
+
+      // 三步上手（首次突出显示，重看时也在最上面）
+      var steps = document.createElement('div');
+      steps.style.cssText = 'background:#fff3d6;border:2px solid #f0c75e;border-radius:12px;' +
+        'padding:10px 14px;margin-bottom:12px;font-size:15px;';
+      [
+        '1️⃣ 点一只自己的兽（你是红方，在棋盘下方，先走）',
+        '2️⃣ 点 🟢 绿点走过去，点 🔴 红圈吃掉对方的兽',
+        '3️⃣ 冲进对方的兽穴 🏠，或吃光对方，就赢了！'
+      ].forEach(function (line) {
+        var d = document.createElement('div');
+        d.textContent = line;
+        d.style.cssText = 'margin:4px 0;';
+        steps.appendChild(d);
+      });
+      card.appendChild(steps);
+
+      [
+        ['👑 谁大谁小', '象8 > 狮7 > 虎6 > 豹5 > 狼4 > 狗3 > 猫2 > 鼠1。大吃小，同级也能吃；每只兽每次上下左右走一格。'],
+        ['🐭 鼠吃象', '最小的鼠偏偏能吃最大的象！反过来，象吃不了鼠。'],
+        ['🌊 河流', '只有鼠能下水游泳，其他兽不能进河。岸上的兽也吃不到河里的鼠。'],
+        ['🦁 狮虎跳河', '狮和虎能一口气跳过河、落到对岸，还能吃对岸的兽。但河里有鼠挡路时就跳不过去，也吃不到那只挡路的鼠。'],
+        ['🐭➡️🐘 河鼠吃象要上岸', '河里的鼠不能直接吃岸上的象，必须先上岸，下一步才能吃。'],
+        ['🪤 陷阱', '兽穴周围的格子是陷阱。踩进对方陷阱的兽等级降为 0，对方任何一只兽都能吃掉它！（站在自己陷阱里没事。）'],
+        ['🏠 兽穴', '冲进对方兽穴立刻获胜；吃光对方所有兽也获胜。自己的兽穴不能进，记得守好它！'],
+        ['💡 小提示', '选中一只兽时：🟢 绿点 = 能走，🔴 红圈 = 能吃，⭐ = 能冲进兽穴获胜。棋盘格子角上标了「河 / 陷阱 / 兽穴」。']
+      ].forEach(function (pair) {
+        var d = document.createElement('div');
+        d.style.cssText = 'margin:8px 0;font-size:14.5px;';
+        var head = document.createElement('span');
+        head.textContent = pair[0] + '：';
+        head.style.cssText = 'font-weight:700;';
+        var body = document.createElement('span');
+        body.textContent = pair[1];
+        d.appendChild(head);
+        d.appendChild(body);
+        card.appendChild(d);
+      });
+
+      var btnClose = makeBtn(firstTime ? '知道了，开始玩！🎉' : '关闭');
+      btnClose.style.cssText += 'display:block;width:100%;margin-top:14px;background:#f39c12;' +
+        'border-color:#d68910;color:#fff;font-weight:700;font-size:17px;';
+      btnClose.addEventListener('click', closeRules);
+      card.appendChild(btnClose);
+
+      overlay.appendChild(card);
+      overlay.addEventListener('click', function (e) {
+        if (e.target === overlay) closeRules(); // 点弹窗外关闭
+      });
+      rulesOverlay = overlay;
+      // root 带 transform，fixed 弹窗须挂到 body 才不会被带偏
+      var host = (document.body && document.body.appendChild) ? document.body : root;
+      host.appendChild(overlay);
+    }
+    btnRules.addEventListener('click', function () { showRules(false); });
 
     function render() {
       btnPvp.style.background = mode === 'pvp' ? '#ffe1a8' : '#fff';
@@ -4206,10 +4541,56 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
       status.style.color = winner ? '#b8860b' : (turn === 'red' ? '#c0392b' : '#2471a3');
 
       var targets = {};
+      var selMoves = [];
       if (selected) {
-        legalMoves(board, selected[0], selected[1]).forEach(function (m) {
+        selMoves = legalMoves(board, selected[0], selected[1]);
+        selMoves.forEach(function (m) {
           targets[m.to[0] + ',' + m.to[1]] = m;
         });
+      }
+
+      // 选中提示：可走几格 / 能吃谁 / 能否入穴 / 自身危险
+      if (winner) {
+        selHint.textContent = '点「重开」再来一局，或点「📖 规则」复习玩法';
+      } else if (selected && board[selected[0]][selected[1]]) {
+        var sp = board[selected[0]][selected[1]];
+        var sName = (sp.name || NAMES[sp.rank]) + sp.rank;
+        var captures = selMoves.filter(function (m) { return m.captured; });
+        var canDen = selMoves.some(function (m) {
+          return isDen(m.to[0], m.to[1], opponent(sp.side));
+        });
+        var parts = [];
+        if (!selMoves.length) {
+          parts.push(sName + '：无处可走，换一只兽试试');
+        } else {
+          parts.push(sName + '：可走 ' + selMoves.length + ' 格');
+          if (captures.length) {
+            parts.push('🔴 能吃掉对方的' + captures.map(function (m) {
+              return (m.captured.name || NAMES[m.captured.rank]) + m.captured.rank;
+            }).join('、'));
+          }
+          if (canDen) parts.push('⭐ 能冲进对方兽穴获胜！');
+        }
+        var trapO = trapOwner(selected[0], selected[1]);
+        if (trapO && trapO !== sp.side) {
+          parts.push('⚠️ 它在对方陷阱里，等级变 0，谁都能吃它，快走！');
+        } else if (sp.rank === 1 && isRiver(selected[0], selected[1])) {
+          parts.push('🌊 河里的鼠不能直接吃岸上的象，要先上岸');
+        } else {
+          // 对方下一步能吃掉它吗？
+          var threats = legalMoves(board, opponent(sp.side)).filter(function (m) {
+            return m.to[0] === selected[0] && m.to[1] === selected[1] && m.captured;
+          });
+          if (threats.length) {
+            var t0 = threats[0].piece;
+            parts.push('⚠️ 对方的' + (t0.name || NAMES[t0.rank]) + t0.rank + '能吃掉它');
+          }
+        }
+        selHint.textContent = parts.join(' · ');
+      } else if (mode === 'ai' && turn === 'blue') {
+        selHint.textContent = 'AI 正在想怎么走…';
+      } else {
+        selHint.textContent = '👆 点一只' + sideName(turn) + '的兽，就能看到它能走哪、能吃谁';
       }
 
       boardEl.innerHTML = '';
@@ -4229,18 +4610,29 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
               'display:flex;align-items:center;justify-content:center;touch-action:manipulation;' +
               (isSel ? 'outline:3px solid #f39c12;outline-offset:-3px;' : '');
 
-            // 格子标记（陷阱 / 兽穴 / 河）
-            var mark = '';
-            if (isDen(r, c, 'blue')) mark = '蓝穴';
-            else if (isDen(r, c, 'red')) mark = '红穴';
-            else if (trapOwner(r, c)) mark = '陷阱';
-            else if (isRiver(r, c)) mark = '河';
+            // 格子图例标记：中央淡字（空格时醒目）+ 左上角小角标
+            // （有棋子时角标仍可见，不挡棋子）
+            var mark = '', badge = '';
+            if (isDen(r, c, 'blue')) { mark = '蓝兽穴'; badge = '兽穴'; }
+            else if (isDen(r, c, 'red')) { mark = '红兽穴'; badge = '兽穴'; }
+            else if (trapOwner(r, c)) { mark = '陷阱'; badge = '陷阱'; }
+            else if (isRiver(r, c)) { mark = '河'; badge = '河'; }
             if (mark) {
+              var markColor = isRiver(r, c) ? '#1a5276'
+                : isDen(r, c, 'blue') ? '#2471a3'
+                : isDen(r, c, 'red') ? '#c0392b' : '#935116';
               var mk = document.createElement('span');
               mk.textContent = mark;
               mk.style.cssText = 'position:absolute;inset:0;display:flex;align-items:center;justify-content:center;' +
-                'font-size:11px;color:' + (isRiver(r, c) ? '#1a5276' : '#935116') + ';opacity:.75;pointer-events:none;';
+                'font-size:' + (isRiver(r, c) ? '17px' : '13px') + ';font-weight:700;color:' + markColor +
+                ';opacity:.55;pointer-events:none;';
               cell.appendChild(mk);
+              var bd = document.createElement('span');
+              bd.textContent = badge;
+              bd.style.cssText = 'position:absolute;top:1px;left:2px;z-index:3;font-size:9px;line-height:1.2;' +
+                'padding:0 2px;border-radius:3px;background:rgba(255,255,255,.72);color:' + markColor +
+                ';font-weight:700;pointer-events:none;';
+              cell.appendChild(bd);
             }
 
             var p = board[r][c];
@@ -4256,10 +4648,28 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
               cell.appendChild(disc);
             }
             if (isTarget) {
+              var tm = targets[r + ',' + c];
+              var isDenTarget = selected && board[selected[0]][selected[1]] &&
+                isDen(r, c, opponent(board[selected[0]][selected[1]].side));
               var dot = document.createElement('span');
-              dot.style.cssText = 'position:absolute;z-index:2;width:30%;height:30%;border-radius:50%;' +
-                'background:rgba(39,174,96,.75);pointer-events:none;' +
-                (p ? 'width:92%;height:92%;background:transparent;border:3px solid rgba(39,174,96,.9);box-sizing:border-box;' : '');
+              if (tm.captured) {
+                // 能吃：红色高亮圈 + 淡红底
+                dot.style.cssText = 'position:absolute;z-index:2;width:94%;height:94%;border-radius:50%;' +
+                  'background:rgba(231,76,60,.22);border:3px solid rgba(231,76,60,.95);' +
+                  'box-sizing:border-box;pointer-events:none;';
+              } else if (isDenTarget) {
+                // 能入穴获胜：金色圈 + ⭐
+                dot.style.cssText = 'position:absolute;z-index:2;width:94%;height:94%;border-radius:50%;' +
+                  'background:rgba(241,196,15,.3);border:3px solid rgba(212,160,23,.95);' +
+                  'box-sizing:border-box;pointer-events:none;display:flex;align-items:center;' +
+                  'justify-content:center;font-size:20px;';
+                dot.textContent = '⭐';
+              } else {
+                // 普通可走：绿点
+                dot.style.cssText = 'position:absolute;z-index:2;width:30%;height:30%;border-radius:50%;' +
+                  'background:rgba(39,174,96,.8);border:2px solid rgba(255,255,255,.85);' +
+                  'box-sizing:border-box;pointer-events:none;';
+              }
               cell.appendChild(dot);
             }
             cell.setAttribute('aria-label', r + ',' + c + (p ? ' ' + sideName(p.side) + (p.name || NAMES[p.rank]) + p.rank : ''));
@@ -4270,16 +4680,18 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
       }
     }
 
-    function announceWinner(text) {
+    function announceWinner(text, enteredDen) {
       if (!winner || endAnnounced) return;
       endAnnounced = true;
       fxBanner(boardViewport, text || ('🏆 ' + sideName(winner) + '获胜！'));
-      fxPlay(mode === 'ai' && winner === 'blue' ? 'lose' : 'win');
+      if (mode === 'ai' && winner === 'blue') fxPlay('lose');
+      else if (enteredDen) fxPlay('den'); // 入穴胜利号角
+      else fxPlay('win');
     }
 
     function doMove(move) {
       var mover = turn;
-      var captured = !!(move.captured || board[move.to[0]][move.to[1]]);
+      var capturedPiece = move.captured || board[move.to[0]][move.to[1]];
       var enteredDen = isDen(move.to[0], move.to[1], opponent(mover)); // 攻入对方兽穴
       history.push({ board: cloneBoard(board), turn: turn });
       board = applyMove(board, move);
@@ -4291,9 +4703,12 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
       if (winner) {
         announceWinner(enteredDen
           ? '🏆 ' + sideName(winner) + '攻入兽穴获胜！'
-          : '🏆 ' + sideName(winner) + '获胜！');
+          : '🏆 ' + sideName(winner) + '获胜！', enteredDen);
+      } else if (capturedPiece) {
+        // 吃子吼声：被吃的兽越大，吼声越低沉
+        fxPlay('roar', { rank: capturedPiece.rank });
       } else {
-        fxPlay(captured ? 'capture' : 'move');
+        fxPlay('move');
       }
       maybeAi();
     }
@@ -4303,7 +4718,11 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
       aiTimer = setTimeout(function () {
         aiTimer = null;
         if (mode !== 'ai' || winner || turn !== 'blue') return;
-        var m = aiChooseMove(board, 'blue', difficulty);
+        // 传入近期「轮到红方」的局面，AI 避免走回旧局面来回踱步
+        var avoidBoards = history.filter(function (h) { return h.turn === 'red'; })
+          .slice(-4).map(function (h) { return h.board; });
+        var m = aiChooseMove(board, 'blue',
+          { difficulty: difficulty, avoidBoards: avoidBoards });
         if (m) doMove(m);
         else { winner = 'red'; render(); announceWinner(); } // AI 无棋可走判负（极少见）
       }, 380);
@@ -4365,6 +4784,7 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     });
 
     render();
+    if (!rulesSeen()) showRules(true); // 首次进入：三步上手弹窗
   }
 
   var api = {
@@ -5124,7 +5544,14 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     var boardViewport = document.createElement('div');
     boardViewport.style.cssText = 'position:relative;width:100%;overflow:hidden;border-radius:6px;';
     boardViewport.appendChild(canvas);
-    root.appendChild(bar); root.appendChild(status); root.appendChild(boardViewport);
+    // 玩法提示（常显小字，控制栏下方、状态栏上方）
+    var playHint = document.createElement('div');
+    playHint.className = 'game-play-hint';
+    playHint.textContent = '玩法：黑先，围空多者胜；气尽提子，双停数子。';
+    playHint.style.cssText = 'text-align:center;font-size:13px;line-height:1.5;' +
+      'color:#6b6257;margin:0 0 6px;padding:0 4px;';
+    root.appendChild(bar); root.appendChild(playHint); root.appendChild(status);
+    root.appendChild(boardViewport);
     root.appendChild(btnRow); root.appendChild(note);
     container.appendChild(root);
     fxZoom(boardViewport, canvas);
@@ -6418,6 +6845,13 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     var statusBar = document.createElement('div');
     statusBar.style.cssText = 'text-align:center;font-size:18px;font-weight:600;' +
       'margin:6px 0 10px;min-height:28px;color:#2b2118;';
+    // 玩法提示（常显小字，控制栏下方、状态栏上方）
+    var playHint = document.createElement('div');
+    playHint.className = 'game-play-hint';
+    playHint.textContent = '玩法：白先，将死对方王获胜；王车易位、吃过路兵、兵升变。';
+    playHint.style.cssText = 'text-align:center;font-size:13px;line-height:1.5;' +
+      'color:#6b6257;margin:0 0 2px;padding:0 4px;';
+    wrap.appendChild(playHint);
     wrap.appendChild(statusBar);
 
     // 棋盘（手机全宽优先 96vw、封顶 600px；viewport 供 ChessFX 缩放/拖动）
@@ -7689,6 +8123,13 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
 
     var status = document.createElement('div');
     status.style.cssText = 'text-align:center;font-size:16px;font-weight:600;min-height:24px;margin-bottom:2px;';
+    // 玩法提示（常显小字，控制栏下方、状态栏上方）
+    var playHint = document.createElement('div');
+    playHint.className = 'game-play-hint';
+    playHint.textContent = '玩法：夺下对方军旗获胜；大吃小、工兵挖雷、炸弹同归，铁路快行、行营保命。';
+    playHint.style.cssText = 'text-align:center;font-size:13px;line-height:1.5;' +
+      'color:#6b6257;margin:0 0 6px;padding:0 4px;';
+    root.appendChild(playHint);
     root.appendChild(status);
     var msgEl = document.createElement('div');
     msgEl.style.cssText = 'text-align:center;font-size:15px;color:#555;min-height:20px;margin-bottom:8px;';
