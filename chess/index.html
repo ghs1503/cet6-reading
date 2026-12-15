@@ -12137,15 +12137,18 @@ function fxAnim(el, mode) {
 
   // ================= UI =================
   // 棋子字体（系统字体栈，无需联网加载；无对应字体时逐级回退）
-  // stroke: 细笔画字体（行楷/仿宋/宋体）靠描边补足笔画粗细，
-  // 否则小字号下蓝字在浅黄底上发虚；黑体本身粗，只需轻描边。
+  // stroke: 只作极轻补边。棋子字号约 21px 时，描边 >=0.5px 会让
+  // 笔画间隙被填满、字糊成团（行楷 0.8px 已实测粘连），故全部
+  // 压到 0.4px 以内，清晰度改靠放大字号（size）+ 适中字重。
+  // size: 相对字号倍率（行楷字面偏小、笔画连带，放大最多）；
+  // spacing: 字距 px（行楷两字易粘连，拉开一点）。
   var PIECE_FONTS = [
-    { id: 'kaiti', name: '楷体', family: '"KaiTi","STKaiti","Kaiti SC","楷体",serif', weight: 800, stroke: 0.45 },
-    { id: 'lishu', name: '隶书', family: '"LiSu","STLiti","隶书","KaiTi",serif', weight: 800, stroke: 0.4 },
-    { id: 'heiti', name: '黑体粗', family: '"SimHei","STHeiti","PingFang SC","Microsoft YaHei","黑体",sans-serif', weight: 900, stroke: 0.25 },
-    { id: 'songti', name: '宋体', family: '"SimSun","STSong","Songti SC","宋体",serif', weight: 800, stroke: 0.55 },
-    { id: 'xingkai', name: '行楷', family: '"STXingkai","华文行楷","Xingkai SC","KaiTi","STKaiti",cursive', weight: 900, stroke: 0.8 },
-    { id: 'fangsong', name: '仿宋', family: '"FangSong","STFangsong","Fangsong SC","仿宋",serif', weight: 800, stroke: 0.65 }
+    { id: 'kaiti', name: '楷体', family: '"KaiTi","STKaiti","Kaiti SC","楷体",serif', weight: 700, stroke: 0.3, size: 1.08, spacing: 1 },
+    { id: 'lishu', name: '隶书', family: '"LiSu","STLiti","隶书","KaiTi",serif', weight: 700, stroke: 0.25, size: 1.05, spacing: 1 },
+    { id: 'heiti', name: '黑体粗', family: '"SimHei","STHeiti","PingFang SC","Microsoft YaHei","黑体",sans-serif', weight: 800, stroke: 0.15, size: 1, spacing: 1 },
+    { id: 'songti', name: '宋体', family: '"SimSun","STSong","Songti SC","宋体",serif', weight: 700, stroke: 0.35, size: 1.08, spacing: 1 },
+    { id: 'xingkai', name: '行楷', family: '"STXingkai","华文行楷","Xingkai SC","KaiTi","STKaiti",cursive', weight: 700, stroke: 0.3, size: 1.22, spacing: 2 },
+    { id: 'fangsong', name: '仿宋', family: '"FangSong","STFangsong","Fangsong SC","仿宋",serif', weight: 700, stroke: 0.4, size: 1.1, spacing: 1 }
   ];
   function pieceFont(id) {
     for (var i = 0; i < PIECE_FONTS.length; i++) if (PIECE_FONTS[i].id === id) return PIECE_FONTS[i];
@@ -12199,10 +12202,11 @@ function fxAnim(el, mode) {
       disc: 'background:linear-gradient(160deg,' + side.bg[0] + ',' + side.bg[1] + ');' +
         'border:2.5px solid ' + side.border + ';color:' + side.ink + ';' +
         'box-shadow:0 2px 5px rgba(0,0,0,.4), inset 0 0 0 2px rgba(255,255,255,.85);',
+      // 阴影只留 1px 硬偏移托底，不用大半径模糊——模糊晕开同样糊字。
       text: '-webkit-text-stroke:' + f.stroke + 'px ' + side.ink + ';' +
         (darkInk
-          ? 'text-shadow:0 0 3px rgba(255,255,255,.9),0 1px 0 rgba(255,255,255,.9);'
-          : 'text-shadow:0 1px 2px rgba(0,0,0,.75),0 0 4px rgba(0,0,0,.45);')
+          ? 'text-shadow:0 1px 0 rgba(255,255,255,.85);'
+          : 'text-shadow:0 1px 1px rgba(0,0,0,.8);')
     };
   }
   // 棋盘底图 SVG：格点坐标 X(c)=50+100c、Y(r)=50+100r，与棋子网格
@@ -12709,14 +12713,16 @@ function fxAnim(el, mode) {
                 : faceVisible(p)) && !passOverlay;
               var icon = { flag: '🚩', bomb: '💣', mine: '✸', engineer: '⛏', commander: '★' }[p.type] || '';
               var face = pieceFaceStyle(pieceFontId, isRed, colorSchemeId);
+              // 星级/图标缩到 .45em 并与名字拉开 2px，不挤占字面、不重叠；
+              // 名字不换行，字号按字体 size 倍率放大（行楷 1.22 倍）。
               disc.innerHTML = visible
-                ? '<span style="font-size:.62em;line-height:1">' + (icon || '◆'.repeat(Math.max(1, Math.ceil(p.rank/3)))) + '</span>' +
-                  '<span style="line-height:1.15;' + face.text + '">' + p.name + '</span>'
-                : '<span style="font-size:1.15em;line-height:1">🎖</span>' +
-                  '<span style="line-height:1.1;' + face.text + '">军棋</span>';
-              disc.style.cssText = 'position:relative;z-index:1;width:94%;height:88%;border-radius:7px;' +
+                ? '<span style="font-size:.45em;line-height:1;margin-bottom:2px;opacity:.92">' + (icon || '◆'.repeat(Math.max(1, Math.ceil(p.rank/3)))) + '</span>' +
+                  '<span style="line-height:1.05;white-space:nowrap;' + face.text + '">' + p.name + '</span>'
+                : '<span style="font-size:.9em;line-height:1;margin-bottom:2px">🎖</span>' +
+                  '<span style="line-height:1.05;white-space:nowrap;' + face.text + '">军棋</span>';
+              disc.style.cssText = 'position:relative;z-index:1;width:96%;height:90%;border-radius:7px;' +
                 'display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:' + pieceFont(pieceFontId).weight + ';font-family:' + pieceFont(pieceFontId).family + ';' +
-                'font-size:clamp(14px,4vw,21px);box-sizing:border-box;letter-spacing:1px;' +
+                'font-size:calc(clamp(15px,4.4vw,23px) * ' + pieceFont(pieceFontId).size + ');box-sizing:border-box;letter-spacing:' + pieceFont(pieceFontId).spacing + 'px;' +
                 (visible
                   ? face.disc
                   : 'background:repeating-linear-gradient(45deg,' + face.bg[0] + ',' + face.bg[0] + ' 6px,' + face.bg[1] + ' 6px,' + face.bg[1] + ' 12px' +
@@ -12789,7 +12795,7 @@ function fxAnim(el, mode) {
         var face = pieceFaceStyle(pieceFontId, isRed, colorSchemeId);
         return '<div style="' + face.disc + 'border-width:3px;' +
           ';border-radius:10px;padding:10px 14px;font-weight:' + pieceFont(pieceFontId).weight +
-          ';font-family:' + pieceFont(pieceFontId).family + ';font-size:20px;text-align:center;' + face.text +
+          ';font-family:' + pieceFont(pieceFontId).family + ';font-size:' + Math.round(24 * pieceFont(pieceFontId).size) + 'px;letter-spacing:' + pieceFont(pieceFontId).spacing + 'px;text-align:center;' + face.text +
           'box-shadow:0 8px 24px rgba(0,0,0,.4)"><div style="font-size:12px">' + label + '</div>' +
           sideName(piece.side) + '·' + piece.name + '</div>';
       }
