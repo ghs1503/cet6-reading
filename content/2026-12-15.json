@@ -1,0 +1,1080 @@
+{
+ "date": "2026-12-15",
+ "n": 6,
+ "total_vocab": 132,
+ "pages": 12,
+ "pdf": "2026-12-15.pdf",
+ "trial": false,
+ "articles": [
+  {
+   "topic": "科技",
+   "title": "Eight Years to Stop at Mercury",
+   "source": "Nature",
+   "sdate": "2026-11-21",
+   "wc": 438,
+   "en": [
+    "After eight years in space, the European and Japanese BepiColombo mission has finally reached Mercury, the innermost planet. On 21 November 2026, the European Space Agency announced that the spacecraft had entered orbit around Mercury, making it only the second mission to do so after NASA's MESSENGER in 2011. The arrival was not a single moment of triumph, however. It was the start of a careful six-month manoeuvre in which two scientific probes, still joined together, must be guided into separate paths at different altitudes.",
+    "Getting to Mercury is harder than it sounds. A spacecraft leaving Earth falls towards the Sun and gains speed, so it arrives near Mercury travelling far too fast for the planet's weak gravity to capture it. BepiColombo, launched in October 2018, therefore took a long, winding route. It made nine flybys, passing Earth once, Venus twice and Mercury itself six times. Each close pass stole a little momentum, gradually slowing the craft without wasting much fuel. A power problem in 2024 weakened its thrusters and forced engineers to redesign the route, delaying arrival by almost a year.",
+    "In September 2026, the transfer module that had carried the two probes across the inner solar system separated from them. Then, on 21 November, four thrusters fired for about thirty-seven minutes to brake the joined probes into Mercury's orbit. The burn ended early because of a software problem, yet the spacecraft remained safe in a stable, if longer, orbit than planned. Ground teams confirmed the capture after radio contact returned, and adapted the remaining sequence of burns without needing extra manoeuvres.",
+    "The two probes will now part company. Japan's Mio probe, designed to study Mercury's magnetosphere, the region shaped by its magnetic field, was due to separate on 9 December and follow an elliptical polar route. Europe's Mercury Planetary Orbiter will descend more slowly, reaching its final altitude of between 400 and 1,500 kilometres in March 2027. From there, its instruments will examine the planet's crust, surface composition, volcanic plains and craters, and the water ice believed to hide in permanently shadowed polar craters.",
+    "Mercury remains a puzzle. It is small, dense and rich in metal, with a huge core and a thin crust, yet parts of its surface look surprisingly young. Scientists hope BepiColombo will explain how such a planet formed so close to the Sun, why its magnetic field is offset from its axis, and how ice can survive in shadow while nearby ground is heated by intense solar radiation. Its antenna must send those answers across a vast distance, but after eight years, the hardest part, simply stopping at Mercury, is finally done."
+   ],
+   "trans": [
+    "在太空飞行八年后，欧洲和日本联合研制的“贝皮科伦博”号任务终于抵达了最内侧的行星——水星。2026年11月21日，欧洲航天局宣布，该航天器已进入环绕水星的轨道，成为继2011年美国国家航空航天局的“信使”号之后第二个做到这一点的任务。然而，抵达并不是一个单一的胜利时刻。它是一次为期六个月的谨慎机动的开始，在此期间，仍连接在一起的两个科学探测器必须被引导进入不同高度的独立轨道。",
+    "到达水星比听起来要难。离开地球的航天器会向太阳坠落并不断加速，因此它到达水星附近时速度太快，水星微弱的引力无法捕获它。因此，2018年10月发射的“贝皮科伦博”号走了一条漫长而曲折的路线。它总共进行了九次飞掠，经过地球一次、金星两次、水星本身六次。每一次近距离飞掠都会带走一点动量，在不浪费太多燃料的情况下逐渐使航天器减速。2024年的一次电力问题削弱了它的推进器，迫使工程师重新设计路线，使抵达时间推迟了近一年。",
+    "2026年9月，将两个探测器送过内太阳系的转移舱段与它们分离。然后在11月21日，四个推进器点火约三十七分钟，使连接在一起的探测器减速进入水星轨道。由于软件问题，点火提前结束，但航天器仍安全地处于一条稳定、只是比计划更长的轨道上。地面团队在无线电联系恢复后确认了捕获，并调整了剩余的点火序列，无需额外的机动。",
+    "两个探测器现在将分道扬镳。日本的“澪”号探测器旨在研究水星的磁层，即由其磁场塑造的区域，计划于12月9日分离，并沿一条椭圆形的极地路线运行。欧洲的水星行星轨道器将下降得更慢，于2027年3月到达400至1500公里之间的最终高度。在那里，它的仪器将检查该行星的地壳、表面成分、火山平原和陨石坑，以及据信隐藏在永久阴影的极地陨石坑中的水冰。",
+    "水星仍然是一个谜。它体积小、密度大、富含金属，有一个巨大的核心和一层薄薄的地壳，但其表面的一些部分看起来却出奇地年轻。科学家希望“贝皮科伦博”号能解释这样一颗行星是如何在离太阳如此近的地方形成的，为什么它的磁场偏离其轴线，以及冰如何在阴影中存活，而附近的地面却被强烈的太阳辐射加热。它的天线必须把这些答案发送到遥远的距离之外，但八年之后，最难的部分——仅仅在水星停下来——终于完成了。"
+   ],
+   "vocab": [
+    {
+     "word": "probe",
+     "ipa": "prəʊb",
+     "tag": "六级高频",
+     "main": "探测器；v. 探查，探究",
+     "syn": "explorer"
+    },
+    {
+     "word": "gravity",
+     "ipa": "ˈɡrævəti",
+     "tag": "六级高频",
+     "main": "重力，引力；n. 严肃性",
+     "syn": "pull"
+    },
+    {
+     "word": "manoeuvre",
+     "ipa": "məˈnuːvə",
+     "tag": "六级高频",
+     "main": "机动操作；v. 操纵；设法",
+     "syn": "move"
+    },
+    {
+     "word": "altitude",
+     "ipa": "ˈæltɪtjuːd",
+     "tag": "六级高频",
+     "main": "高度，海拔",
+     "syn": "height"
+    },
+    {
+     "word": "module",
+     "ipa": "ˈmɒdjuːl",
+     "tag": "",
+     "main": "舱段，模块；n. 单元",
+     "syn": "unit"
+    },
+    {
+     "word": "descend",
+     "ipa": "dɪˈsend",
+     "tag": "六级高频",
+     "main": "下降；v. 沦落；起源",
+     "syn": "go down"
+    },
+    {
+     "word": "solar",
+     "ipa": "ˈsəʊlə",
+     "tag": "六级高频",
+     "main": "太阳的",
+     "syn": "of the sun"
+    },
+    {
+     "word": "instrument",
+     "ipa": "ˈɪnstrəmənt",
+     "tag": "六级高频",
+     "main": "仪器；n. 乐器；手段",
+     "syn": "device"
+    },
+    {
+     "word": "arrival",
+     "ipa": "əˈraɪvl",
+     "tag": "",
+     "main": "到达；n. 到达者",
+     "syn": "reaching"
+    },
+    {
+     "word": "polar",
+     "ipa": "ˈpəʊlə",
+     "tag": "",
+     "main": "极地的；adj. 截然对立的",
+     "syn": "of the poles"
+    },
+    {
+     "word": "magnetic",
+     "ipa": "mæɡˈnetɪk",
+     "tag": "六级高频",
+     "main": "磁的；adj. 有吸引力的",
+     "syn": "magnetised"
+    },
+    {
+     "word": "crust",
+     "ipa": "krʌst",
+     "tag": "",
+     "main": "地壳；n. 硬皮；面包皮",
+     "syn": "outer layer"
+    },
+    {
+     "word": "composition",
+     "ipa": "ˌkɒmpəˈzɪʃn",
+     "tag": "六级高频",
+     "main": "成分，构成；n. 作文；作曲",
+     "syn": "make-up"
+    },
+    {
+     "word": "crater",
+     "ipa": "ˈkreɪtə",
+     "tag": "",
+     "main": "陨石坑；n. 火山口",
+     "syn": "pit"
+    },
+    {
+     "word": "volcanic",
+     "ipa": "vɒlˈkænɪk",
+     "tag": "",
+     "main": "火山的",
+     "syn": "of volcanoes"
+    },
+    {
+     "word": "shadow",
+     "ipa": "ˈʃædəʊ",
+     "tag": "六级高频",
+     "main": "阴影；v. 跟随监视",
+     "syn": "shade"
+    },
+    {
+     "word": "axis",
+     "ipa": "ˈæksɪs",
+     "tag": "",
+     "main": "轴，轴线",
+     "syn": "centre line"
+    },
+    {
+     "word": "antenna",
+     "ipa": "ænˈtenə",
+     "tag": "",
+     "main": "天线；n. 触角",
+     "syn": "aerial"
+    },
+    {
+     "word": "radiation",
+     "ipa": "ˌreɪdiˈeɪʃn",
+     "tag": "六级高频",
+     "main": "辐射；n. 放射",
+     "syn": "rays"
+    },
+    {
+     "word": "elliptical",
+     "ipa": "ɪˈlɪptɪkl",
+     "tag": "超纲词",
+     "main": "椭圆的",
+     "syn": "oval"
+    },
+    {
+     "word": "thruster",
+     "ipa": "ˈθrʌstə",
+     "tag": "超纲词",
+     "main": "推进器",
+     "syn": "small engine"
+    },
+    {
+     "word": "magnetosphere",
+     "ipa": "mæɡˈniːtəsfɪə",
+     "tag": "超纲词",
+     "main": "磁层",
+     "syn": "magnetic region"
+    }
+   ]
+  },
+  {
+   "topic": "环境",
+   "title": "When One Home in Four Faces the Water",
+   "source": "The Guardian",
+   "sdate": "2026-12-08",
+   "wc": 437,
+   "en": [
+    "More than six million properties in England are already at risk from flooding and coastal erosion, and the figure could reach eight million by 2050. That would mean roughly one property in four is vulnerable as extreme weather becomes more frequent. In December 2026, the government published an eighty-page plan to make England more resilient to a changing climate. Its central idea is a place-based strategy, in which local leaders and communities help decide where protection is most needed and how money should be spent.",
+    "Officials say this local approach will give communities greater flexibility to act on their own priorities. A coastal town threatened by high tides and storm waves may need stronger sea walls and better drainage, while an inland settlement may care more about reservoirs, sewers and housing built on low ground. The Environment Agency, whose director of flood risk praised the plan, argues that no single national design can suit every shore, river valley and city basement. Local knowledge, in this view, is an asset rather than an obstacle.",
+    "Environmental groups, however, say the plan does too little for people who are flooding now. Flooded People, a non-profit group, criticised it for failing households that face chronic flooding today, not only in some distant future. Campaigners also asked who will pay for repair work, whether funding is secure, and what will happen to insurance and mortgages if homes become harder to protect. The future insurability of hundreds of thousands of properties, they warned, cannot be left as an unanswered question in a long-term strategy.",
+    "The timing adds urgency. Britain was heading into a historic El Nino winter, expected to bring a higher likelihood of wetter and stormier conditions. Fire chiefs had separately warned that crews are attending far more flooding incidents than a decade ago, with water rescues more than doubling. For residents who have watched a deluge fill a street or pour through a front door, resilience is not an abstract word. It means a dry home, a working gauge on the nearest river, and an embankment that holds when the tide is high.",
+    "A consultation on the strategy was due to close in January 2027, with the refreshed approach guiding decisions from that year. The test will be whether local flexibility brings real investment or simply passes hard choices to places with the least money. England cannot move six million properties away from the coast and floodplains, but it can choose where to defend, where to adapt and where retreat is wiser. The plan will be judged not by its pages, but by whether fewer families face the next flood alone."
+   ],
+   "trans": [
+    "英格兰已有超过六百万处房产面临洪水和海岸侵蚀的风险，到2050年这一数字可能达到八百万。这意味着，随着极端天气变得更加频繁，大约每四处房产中就有一处是脆弱的。2026年12月，政府公布了一份八十页的计划，旨在使英格兰对不断变化的气候更具韧性。其核心思想是一项基于地方的战略，由当地领导人和社区帮助决定哪里最需要保护以及资金应如何使用。",
+    "官员们表示，这种地方方法将使社区有更大的灵活性来根据自己的优先事项采取行动。一个受到高潮汐和风暴浪威胁的沿海城镇可能需要更坚固的海堤和更好的排水系统，而一个内陆定居点可能更关心水库、下水道和建在低洼地上的住房。环境署的洪水风险主任称赞了该计划，该署认为，没有任何单一的全国设计能适合每一个海岸、河谷和城市地下室。从这个角度看，地方知识是一种资产，而不是障碍。",
+    "然而，环保团体表示，该计划对现在正遭受洪水的人做得太少。非营利组织“受洪水影响的人”批评它辜负了今天面临长期洪水的家庭，而不仅仅是在遥远的未来。活动人士还询问谁将为修复工作付费、资金是否有保障，以及如果房屋变得更难保护，保险和抵押贷款会发生什么。他们警告说，数十万处房产未来的可投保性不能在长期战略中留作一个未解的问题。",
+    "时机增加了紧迫性。英国正迎来一个历史性的厄尔尼诺冬天，预计将带来更高可能性的潮湿和暴风雨天气。消防局长此前曾警告说，消防员处理的洪水事件比十年前多得多，水上救援增加了一倍多。对于那些目睹暴雨淹没街道或涌入前门的居民来说，韧性不是一个抽象的词。它意味着一个干燥的家、最近河流上一个正常工作的测量仪表，以及在潮汐高涨时能坚持住的堤坝。",
+    "关于该战略的咨询计划于2027年1月结束，更新后的方法将从那一年起指导决策。考验将是地方灵活性是带来真正的投资，还是仅仅把艰难的选择推给资金最少的地方。英格兰不能把六百万处房产从海岸和洪泛区移走，但它可以选择在哪里防御、在哪里适应、在哪里撤退更明智。该计划将不以其页数来评判，而是以是否更少的家庭独自面对下一场洪水来评判。"
+   ],
+   "vocab": [
+    {
+     "word": "property",
+     "ipa": "ˈprɒpəti",
+     "tag": "六级高频",
+     "main": "房产；n. 财产；性质",
+     "syn": "building"
+    },
+    {
+     "word": "flooding",
+     "ipa": "ˈflʌdɪŋ",
+     "tag": "",
+     "main": "洪水泛滥",
+     "syn": "inundation"
+    },
+    {
+     "word": "funding",
+     "ipa": "ˈfʌndɪŋ",
+     "tag": "六级高频",
+     "main": "资金，拨款",
+     "syn": "finance"
+    },
+    {
+     "word": "strategy",
+     "ipa": "ˈstrætədʒi",
+     "tag": "六级高频",
+     "main": "战略，策略",
+     "syn": "plan"
+    },
+    {
+     "word": "local",
+     "ipa": "ˈləʊkl",
+     "tag": "六级高频",
+     "main": "当地的；n. 当地人",
+     "syn": "regional"
+    },
+    {
+     "word": "historic",
+     "ipa": "hɪˈstɒrɪk",
+     "tag": "六级高频",
+     "main": "历史上重要的",
+     "syn": "momentous"
+    },
+    {
+     "word": "environment",
+     "ipa": "ɪnˈvaɪrənmənt",
+     "tag": "六级高频",
+     "main": "环境",
+     "syn": "surroundings"
+    },
+    {
+     "word": "drainage",
+     "ipa": "ˈdreɪnɪdʒ",
+     "tag": "",
+     "main": "排水（系统）",
+     "syn": "draining"
+    },
+    {
+     "word": "repair",
+     "ipa": "rɪˈpeə",
+     "tag": "六级高频",
+     "main": "修理，修复；n. 修理",
+     "syn": "fix"
+    },
+    {
+     "word": "coast",
+     "ipa": "kəʊst",
+     "tag": "六级高频",
+     "main": "海岸；v. 滑行",
+     "syn": "shoreline"
+    },
+    {
+     "word": "tide",
+     "ipa": "taɪd",
+     "tag": "六级高频",
+     "main": "潮汐；n. 趋势，潮流",
+     "syn": "tidal flow"
+    },
+    {
+     "word": "settlement",
+     "ipa": "ˈsetlmənt",
+     "tag": "六级高频",
+     "main": "定居点；n. 解决；协议",
+     "syn": "community"
+    },
+    {
+     "word": "housing",
+     "ipa": "ˈhaʊzɪŋ",
+     "tag": "",
+     "main": "住房；n. 外壳",
+     "syn": "homes"
+    },
+    {
+     "word": "basement",
+     "ipa": "ˈbeɪsmənt",
+     "tag": "",
+     "main": "地下室",
+     "syn": "cellar"
+    },
+    {
+     "word": "reservoir",
+     "ipa": "ˈrezəvwɑː",
+     "tag": "",
+     "main": "水库；n. 蓄积",
+     "syn": "storage lake"
+    },
+    {
+     "word": "sewer",
+     "ipa": "ˈsuːə",
+     "tag": "",
+     "main": "下水道",
+     "syn": "drain"
+    },
+    {
+     "word": "gauge",
+     "ipa": "ɡeɪdʒ",
+     "tag": "",
+     "main": "测量仪表；v. 估计，判断",
+     "syn": "meter"
+    },
+    {
+     "word": "likelihood",
+     "ipa": "ˈlaɪklihʊd",
+     "tag": "六级高频",
+     "main": "可能性",
+     "syn": "probability"
+    },
+    {
+     "word": "asset",
+     "ipa": "ˈæset",
+     "tag": "六级高频",
+     "main": "资产，优势；n. 有价值的人或物",
+     "syn": "advantage"
+    },
+    {
+     "word": "insurability",
+     "ipa": "ɪnˌʃʊərəˈbɪləti",
+     "tag": "超纲词",
+     "main": "可投保性",
+     "syn": "insurable status"
+    },
+    {
+     "word": "deluge",
+     "ipa": "ˈdeljuːdʒ",
+     "tag": "超纲词",
+     "main": "暴雨，洪水；v. 使涌来",
+     "syn": "flood"
+    },
+    {
+     "word": "embankment",
+     "ipa": "ɪmˈbæŋkmənt",
+     "tag": "超纲词",
+     "main": "堤坝，路堤",
+     "syn": "levee"
+    }
+   ]
+  },
+  {
+   "topic": "教育",
+   "title": "England Widens the Road Through School",
+   "source": "BBC News",
+   "sdate": "2026-11-29",
+   "wc": 431,
+   "en": [
+    "England is preparing to broaden what success at school can look like. In late November, Education Secretary Lucy Powell told Parliament that the national curriculum would be revamped, with schools teaching the new programme from September 2028. Because education is devolved within the United Kingdom, the change would apply only in England. The minister presented the plan as a way to open more than one pathway for teenagers, rather than forcing every pupil along the same narrow academic road.",
+    "English, mathematics and science would remain at the centre, but pupils would gain wider choice at GCSE level. A teenager could drop some humanities subjects, provided that he or she still studied at least two areas from four groups: humanities and social sciences, creative subjects, technical and vocational learning, and languages. Supporters say this scope for variety recognises that talent may appear in a workshop or studio as clearly as in a written examination. Critics ask whether schools have enough funding and specialist teachers to make every option real.",
+    "The plan also changes what younger children learn. Citizenship lessons, or civics, would become compulsory in primary schools, while pupils would be taught to spot misinformation, question biased material and verify a claim before sharing it. Financial understanding would sit alongside reading, writing and numeracy, so children learn how money and risk work in daily life. Ministers also want stronger spoken communication, the ability to speak clearly, listen carefully and disagree without a quarrel. Reasoning would thus be treated as a public habit, not only a private mental skill.",
+    "Assessment is part of the same argument. The government plans to cut total GCSE examination time by about ten per cent, roughly three hours, hoping to ease pressure without lowering standards. It also intends to end compulsory spelling and grammar tests in primary schools, arguing that teachers can judge progress through classwork. Some parents welcome the move, saying theory about childhood should not crowd out curiosity. Others fear spelling, grammar and basic knowledge may receive less attention, especially for children who get little help at home.",
+    "Much will depend on pedagogy, the practical art of teaching. A broader subject menu will not help if a school cannot fill a vacancy in design, music or a language, or if pupils are guided towards courses that are easiest to staff. Nor will lessons about false information succeed if they become warnings instead of practice in checking sources. The reform therefore tests the system as much as students: can England keep high standards while giving different kinds of ability a fair chance to be seen and rewarded?"
+   ],
+   "trans": [
+    "英格兰正准备拓宽“在学校取得成功”所能呈现的样子。11月下旬，教育大臣露西·鲍威尔在议会表示，全国课程将进行改革，学校自2028年9月起教授新课程。由于教育事务在英国属于下放权力，这一变化只适用于英格兰。这位大臣把该计划描述为为青少年打开不止一条道路的方式，而不是迫使每个学生都走同一条狭窄的学术道路。",
+    "英语、数学和科学仍将处于中心位置，但学生在GCSE阶段将获得更广泛的选择。青少年可以放弃某些人文学科，前提是仍从四个领域中至少学习两个：人文与社会科学、创意学科、技术与职业学习以及语言。支持者说，这种多样化的空间承认，天赋出现在车间或工作室中，可以像出现在笔试中一样清晰。批评者问道，学校是否有足够的资金和专业教师，使每个选项都真实存在。",
+    "该计划也改变了年幼儿童的学习内容。公民教育课（即公民学）将成为小学必修课，学生将被教导识别错误信息、质疑有偏见的材料，并在分享前核实说法。金融理解将与阅读、写作和计算能力并列，使儿童了解金钱和风险在日常生活中如何运作。大臣们还希望加强口语表达能力，即清楚表达、认真倾听、并在不争吵的情况下表达不同意见。这样，推理将被视为一种公共习惯，而不仅是私人的思维技能。",
+    "评估也是同一论证的一部分。政府计划将GCSE考试总时长减少约百分之十，即大约三小时，希望在不降低标准的情况下缓解压力。政府还打算取消小学强制性的拼写和语法测试，认为教师可以通过课堂作业判断进步。一些家长欢迎这一举措，认为关于童年的理论不应挤走好奇心。另一些人担心拼写、语法和基础知识可能受到较少关注，尤其是对在家中很少得到帮助的儿童而言。",
+    "很多事情将取决于教学法，即教学的实践艺术。如果学校无法填补设计、音乐或语言教师的空缺，或者学生被引导去选最容易配备教师的课程，那么更广泛的科目菜单也无济于事。如果关于虚假信息的课程变成警告，而不是核查来源的练习，也不会成功。因此，这项改革对教育体系的考验不亚于对学生：英格兰能否在保持高标准的同时，让不同类型的能力都有公平机会被看见并得到回报？"
+   ],
+   "vocab": [
+    {
+     "word": "broaden",
+     "ipa": "ˈbrɔːdn",
+     "tag": "六级高频",
+     "main": "拓宽；扩大；v. 变宽",
+     "syn": "widen"
+    },
+    {
+     "word": "pathway",
+     "ipa": "ˈpɑːθweɪ",
+     "tag": "六级高频",
+     "main": "途径；道路；小路",
+     "syn": "route"
+    },
+    {
+     "word": "teenager",
+     "ipa": "ˈtiːneɪdʒə(r)",
+     "tag": "",
+     "main": "青少年",
+     "syn": "adolescent"
+    },
+    {
+     "word": "minister",
+     "ipa": "ˈmɪnɪstə(r)",
+     "tag": "六级高频",
+     "main": "大臣；部长；n. 牧师；v. 侍奉",
+     "syn": "secretary"
+    },
+    {
+     "word": "parliament",
+     "ipa": "ˈpɑːləmənt",
+     "tag": "六级高频",
+     "main": "议会；国会",
+     "syn": "legislature"
+    },
+    {
+     "word": "drop",
+     "ipa": "drɒp",
+     "tag": "熟词僻义",
+     "main": "放弃选修；v. 掉落；下降；n. 一滴",
+     "syn": "give up"
+    },
+    {
+     "word": "creative",
+     "ipa": "kriˈeɪtɪv",
+     "tag": "六级高频",
+     "main": "创造性的；有创意的",
+     "syn": "inventive"
+    },
+    {
+     "word": "scope",
+     "ipa": "skəʊp",
+     "tag": "六级高频",
+     "main": "范围；机会；n. 余地",
+     "syn": "range"
+    },
+    {
+     "word": "variety",
+     "ipa": "vəˈraɪəti",
+     "tag": "六级高频",
+     "main": "多样化；种类；n. 品种",
+     "syn": "diversity"
+    },
+    {
+     "word": "specialist",
+     "ipa": "ˈspeʃəlɪst",
+     "tag": "六级高频",
+     "main": "专业教师；n. 专家",
+     "syn": "expert"
+    },
+    {
+     "word": "citizenship",
+     "ipa": "ˈsɪtɪzənʃɪp",
+     "tag": "六级高频",
+     "main": "公民身份；公民教育",
+     "syn": "civic status"
+    },
+    {
+     "word": "biased",
+     "ipa": "ˈbaɪəst",
+     "tag": "六级高频",
+     "main": "有偏见的；偏向一方的",
+     "syn": "prejudiced"
+    },
+    {
+     "word": "verify",
+     "ipa": "ˈverɪfaɪ",
+     "tag": "六级高频",
+     "main": "核实；证实",
+     "syn": "confirm"
+    },
+    {
+     "word": "reasoning",
+     "ipa": "ˈriːzənɪŋ",
+     "tag": "六级高频",
+     "main": "推理；论证",
+     "syn": "logic"
+    },
+    {
+     "word": "written",
+     "ipa": "ˈrɪtn",
+     "tag": "",
+     "main": "书面的；笔试的",
+     "syn": "in writing"
+    },
+    {
+     "word": "spelling",
+     "ipa": "ˈspelɪŋ",
+     "tag": "",
+     "main": "拼写",
+     "syn": "orthography"
+    },
+    {
+     "word": "grammar",
+     "ipa": "ˈɡræmə(r)",
+     "tag": "",
+     "main": "语法",
+     "syn": "syntax"
+    },
+    {
+     "word": "theory",
+     "ipa": "ˈθɪəri",
+     "tag": "六级高频",
+     "main": "理论；学说",
+     "syn": "principle"
+    },
+    {
+     "word": "subject",
+     "ipa": "ˈsʌbdʒɪkt",
+     "tag": "熟词僻义",
+     "main": "科目；学科；n. 主题；adj. 受……支配的",
+     "syn": "discipline"
+    },
+    {
+     "word": "numeracy",
+     "ipa": "ˈnjuːmərəsi",
+     "tag": "超纲词",
+     "main": "计算能力；数学素养",
+     "syn": "mathematical literacy"
+    },
+    {
+     "word": "civics",
+     "ipa": "ˈsɪvɪks",
+     "tag": "超纲词",
+     "main": "公民学；公民教育",
+     "syn": "citizenship education"
+    },
+    {
+     "word": "pedagogy",
+     "ipa": "ˈpedəɡɒdʒi",
+     "tag": "超纲词",
+     "main": "教学法；教育学",
+     "syn": "teaching method"
+    }
+   ]
+  },
+  {
+   "topic": "职场",
+   "title": "Balance Now Outranks Pay at Work",
+   "source": "The Guardian",
+   "sdate": "2026-11-19",
+   "wc": 453,
+   "en": [
+    "For many workers, the best job is no longer simply the one with the largest salary. A global survey reported in November found that work-life balance, flexible schedules and working away from the office had become the leading reasons people look for a new post. The recruitment firm Adecco questioned more than 40,000 employees and said it was the first time in seven years that pay had slipped from the top place. Money still matters, but workers increasingly judge an offer by how a job fits into the rest of life.",
+    "That preference troubles companies trying to pull staff back to their desks. Adecco's chief executive argued that orders to attend five days a week often fail, because employees resist rules that feel designed for control rather than useful work. In Britain, NatWest scrapped a remote-first policy in October and told about 13,000 staff to come in two days a week, after previously expecting roughly two days a month. Such a decision may help teams build a shared culture, but it can also push talented people towards a competitor offering a calmer alternative.",
+    "Younger employees appear especially ready to move. Managers complain that some recruits mention their next role after six months, yet impatience may reflect poor prospects rather than disloyalty. If promotion is slow, training is thin and every appraisal repeats vague advice, leaving can look rational. Employers who want to keep talent need more than a cheerful advertisement and a vacancy notice; they need a believable path from the first interview to greater responsibility, fair pay and work that develops real skill.",
+    "Technology is changing the bargain too. Globally, 74 per cent of workers said they used artificial intelligence agents, up from 64 per cent in 2025; the United Kingdom figure was 72 per cent. Where tools were properly integrated into the workflow, employees reported saving about 20 per cent more time each day than those in less connected workplaces. Used well, software can automate routine marketing reports and search documents. Used badly, it adds checking, blurs responsibility for errors and makes people feel monitored rather than trusted.",
+    "The lesson is not that every office should close. Some work needs physical presence or a team in one room, and freelance arrangements will not suit every industry. Nor should a company relocate its whole strategy around the loudest complaint. But behaviour has changed: balance is now part of the wage bargain, even when it is absent from a contract. A manager who treats time, trust and development as serious benefits may keep staff longer than one who offers a small rise while making daily life harder. For unions and families alike, respect for life outside work has become a form of competitiveness."
+   ],
+   "trans": [
+    "对许多劳动者来说，最好的工作不再仅仅是薪水最高的那份。11月报道的一项全球调查发现，工作与生活平衡、灵活的时间安排以及不在办公室工作，已成为人们寻找新职位的主要原因。招聘公司艺珂询问了四万多名员工，并表示这是七年来薪酬首次从首位滑落。金钱仍然重要，但劳动者越来越根据一份工作如何融入生活的其他部分来判断一份录用机会。",
+    "这种偏好让试图把员工拉回办公桌的公司感到棘手。艺珂的首席执行官认为，要求每周到岗五天的命令往往失败，因为员工抵制那些感觉是为控制而设计、而非为有用工作而设计的规则。在英国，国民西敏寺集团于10月取消了远程优先政策，告诉约一万三千名员工每周到岗两天，而此前预期约为每月两天。这样的决定可能有助于团队建立共同文化，但也可能把有才华的人推向提供更平静替代选择的竞争对手。",
+    "年轻员工似乎尤其准备好跳槽。管理者抱怨一些新员工入职六个月就提起下一个职位，但这种急切可能反映前景不佳，而不是不忠诚。如果晋升缓慢、培训薄弱、每次绩效评估都重复含糊的建议，离开可能显得理性。希望留住人才的雇主需要的不仅仅是一则乐观的广告和一个空缺通知；他们需要一条可信的路径，从第一次面试通向更大的责任、公平的薪酬和能培养真实技能的工作。",
+    "技术也在改变这场交易。全球范围内，74%的劳动者表示他们使用人工智能代理，高于2025年的64%；英国的数字为72%。在工具被恰当整合进工作流程的地方，员工报告每天节省的时间比联系较少的工作场所的劳动者多约20%。用得好，软件可以自动化常规营销报告并搜索文件。用得不好，它会增加检查、模糊对错误的责任，并让人们感到被监控而不是被信任。",
+    "这一教训并不是每个办公室都应关闭。有些工作需要亲身在场或团队同处一室，自由职业安排也不会适合每个行业。公司也不应围绕最响亮的抱怨重新定位其整个战略。但行为已经改变：平衡现在是工资交易的一部分，即使它不在合同中。把时间、信任和发展视为严肃福利的管理者，可能比提供小幅加薪却让日常生活更难的人更久地留住员工。对工会和家庭而言，尊重工作之外的生活已成为一种竞争力。"
+   ],
+   "vocab": [
+    {
+     "word": "preference",
+     "ipa": "ˈprefrəns",
+     "tag": "六级高频",
+     "main": "偏好；优先选择",
+     "syn": "liking"
+    },
+    {
+     "word": "culture",
+     "ipa": "ˈkʌltʃə(r)",
+     "tag": "六级高频",
+     "main": "文化；氛围；n. 栽培",
+     "syn": "atmosphere"
+    },
+    {
+     "word": "talent",
+     "ipa": "ˈtælənt",
+     "tag": "六级高频",
+     "main": "人才；天赋",
+     "syn": "ability"
+    },
+    {
+     "word": "competitor",
+     "ipa": "kəmˈpetɪtə(r)",
+     "tag": "六级高频",
+     "main": "竞争对手；竞争者",
+     "syn": "rival"
+    },
+    {
+     "word": "alternative",
+     "ipa": "ɔːlˈtɜːnətɪv",
+     "tag": "六级高频",
+     "main": "替代选择；adj. 可替代的",
+     "syn": "option"
+    },
+    {
+     "word": "manager",
+     "ipa": "ˈmænɪdʒə(r)",
+     "tag": "",
+     "main": "管理者；经理",
+     "syn": "supervisor"
+    },
+    {
+     "word": "promotion",
+     "ipa": "prəˈməʊʃn",
+     "tag": "六级高频",
+     "main": "晋升；n. 推广；促销",
+     "syn": "advancement"
+    },
+    {
+     "word": "advertisement",
+     "ipa": "ədˈvɜːtɪsmənt",
+     "tag": "",
+     "main": "广告；招聘启事",
+     "syn": "announcement"
+    },
+    {
+     "word": "vacancy",
+     "ipa": "ˈveɪkənsi",
+     "tag": "六级高频",
+     "main": "空缺；空职",
+     "syn": "opening"
+    },
+    {
+     "word": "interview",
+     "ipa": "ˈɪntəvjuː",
+     "tag": "",
+     "main": "面试；n. 采访",
+     "syn": "meeting"
+    },
+    {
+     "word": "responsibility",
+     "ipa": "rɪˌspɒnsəˈbɪləti",
+     "tag": "六级高频",
+     "main": "责任；职责",
+     "syn": "duty"
+    },
+    {
+     "word": "integrated",
+     "ipa": "ˈɪntɪɡreɪtɪd",
+     "tag": "六级高频",
+     "main": "整合的；一体化的",
+     "syn": "combined"
+    },
+    {
+     "word": "automate",
+     "ipa": "ˈɔːtəmeɪt",
+     "tag": "六级高频",
+     "main": "使自动化",
+     "syn": "mechanise"
+    },
+    {
+     "word": "marketing",
+     "ipa": "ˈmɑːkɪtɪŋ",
+     "tag": "六级高频",
+     "main": "营销；市场推广",
+     "syn": "promotion"
+    },
+    {
+     "word": "relocate",
+     "ipa": "ˌriːləʊˈkeɪt",
+     "tag": "六级高频",
+     "main": "重新定位；搬迁",
+     "syn": "move"
+    },
+    {
+     "word": "prospect",
+     "ipa": "ˈprɒspekt",
+     "tag": "六级高频",
+     "main": "前景；n. 可能性；希望",
+     "syn": "outlook"
+    },
+    {
+     "word": "behaviour",
+     "ipa": "bɪˈheɪvjə(r)",
+     "tag": "六级高频",
+     "main": "行为；举止",
+     "syn": "conduct"
+    },
+    {
+     "word": "decision",
+     "ipa": "dɪˈsɪʒn",
+     "tag": "",
+     "main": "决定；决策",
+     "syn": "choice"
+    },
+    {
+     "word": "union",
+     "ipa": "ˈjuːniən",
+     "tag": "六级高频",
+     "main": "工会；n. 联合；联盟",
+     "syn": "association"
+    },
+    {
+     "word": "freelance",
+     "ipa": "ˈfriːlɑːns",
+     "tag": "超纲词",
+     "main": "自由职业的；adj. 自由职业的",
+     "syn": "self-employed"
+    },
+    {
+     "word": "appraisal",
+     "ipa": "əˈpreɪzl",
+     "tag": "超纲词",
+     "main": "绩效评估；评价",
+     "syn": "assessment"
+    },
+    {
+     "word": "workflow",
+     "ipa": "ˈwɜːkfləʊ",
+     "tag": "超纲词",
+     "main": "工作流程",
+     "syn": "work process"
+    }
+   ]
+  },
+  {
+   "topic": "传统文化",
+   "title": "Old Crafts Find a New Crowd in Chongqing",
+   "source": "China Daily",
+   "sdate": "2026-11-07",
+   "wc": 445,
+   "en": [
+    "Drums sounded, performers moved in step, and visitors tried old crafts with their own hands as the ninth China Intangible Cultural Heritage Expo opened in Chongqing, in southwestern China. For five days, the event placed traditional culture not behind glass, but in busy halls where people could watch, taste, ask questions and take part. A puppet shown by an artist on the opening day captured the mood: folk art was being presented as something living, social and open to newcomers, rather than as a quiet record of the past.",
+    "The scale was considerable. Organised by the Ministry of Culture and Tourism, the expo brought together more than 890 heritage projects and over 930 inheritors from across the country. It was the first time this biennial gathering had been held in southwestern China. Exhibitions ranged from medical techniques and regional food to fashion shaped by heritage and craftsmanship assisted by new technology. Together, they suggested that preservation need not mean freezing a practice in one approved form; it can also mean helping it find a fresh expression in modern life.",
+    "Traditional Chinese medicine offered one clear example. Cao Hongxin, a representative inheritor of its approaches to wellness and disease, argued that the public must first understand such medicine before it can benefit fully from its services. A demonstration, in his view, does more than display skill. When visitors see diagnostic and therapeutic methods explained at close range, they can judge their characteristics for themselves and ask what place they might have in an everyday lifestyle. Understanding, rather than slogans, becomes the basis of belief and trust.",
+    "Organisers also tried to lower the distance between heritage and daily life. Gao Lin, a Chongqing culture and tourism official, said a major aim was to make heritage more accessible and engaging, with presentation that felt everyday, immersive and directed towards young people. More than 30 related activities were arranged around the city, including drone shows, a heritage-themed cruise and a promotional caravan parade. Experiences were linked with scenic areas, hot springs and theatre venues, while livestreamed sales and consumer promotions gave heritage-inspired products a route to buyers.",
+    "Beyond the crowds, the expo hosted matchmaking sessions and themed dialogues for inheritors, each enterprise and industry associations. Such cooperation matters because skill alone does not guarantee survival: a craft also needs students, materials, fair prices and audiences who return after the festival ends. Chongqing's experiment therefore posed a wider question for traditional culture everywhere. Can old practices change their setting, language and business model without losing the knowledge that makes them worth keeping? The crowds suggested that the answer may be yes, provided change serves the practice rather than replacing it."
+   ],
+   "trans": [
+    "鼓声响起，表演者步调一致，参观者亲手尝试古老技艺，第九届中国非物质文化遗产博览会在中国西南部的重庆开幕。为期五天的活动没有把传统文化放在玻璃后面，而是置于热闹的展厅中，让人们可以观看、品尝、提问和参与。开幕当天一位艺人展示的木偶恰好体现了这种氛围：民间艺术被呈现为一种鲜活、社会化且向新来者开放的事物，而不是过去的静默记录。",
+    "此次博览会规模可观。活动由文化和旅游部主办，汇集了全国890多个非遗项目和930多位传承人。这是这一每两年举办一次的盛会首次在西南地区举行。展览涵盖医疗技艺、地方美食、受非遗启发的时尚，以及新技术辅助的工艺。它们共同表明，保护并不意味着把一种实践冻结在某个获认可的形式中；它也可以意味着帮助它在现代生活中找到新的表达。",
+    "中医提供了一个清晰的例子。中医养生与疾病认知方法的代表性传承人曹洪新认为，公众必须先理解中医，才能充分受益于其服务。在他看来，演示不仅仅是展示技艺。当参观者近距离看到诊断和治疗方法得到解释时，他们可以亲自判断其特点，并思考这些方法在日常生活中可能占据什么位置。理解而非口号，成为信念与信任的基础。",
+    "主办方还试图拉近非遗与日常生活之间的距离。重庆市文化和旅游部门官员高林表示，一大目标是让非遗更易亲近、更具吸引力，呈现方式要贴近日常、具有沉浸感并面向年轻人。全市还安排了30多项相关活动，包括无人机表演、非遗主题游船和宣传车队巡游。相关体验与景区、温泉和剧场相连接，直播销售和消费推广则为非遗灵感产品提供了通往买家的渠道。",
+    "除了人群之外，博览会还为传承人、企业和行业协会举办了对接会和主题对话。这种合作十分重要，因为仅有技艺并不能保证生存：一门手艺还需要学生、材料、公平的价格，以及节日结束后仍会回来的观众。因此，重庆的尝试为各地传统文化提出了一个更广泛的问题。古老实践能否改变其场景、语言和商业模式，同时不失去使它值得保留的知识？人群表明，答案可能是肯定的，前提是改变服务于实践本身，而不是取代它。"
+   ],
+   "vocab": [
+    {
+     "word": "traditional",
+     "ipa": "trəˈdɪʃənl",
+     "tag": "六级高频",
+     "main": "传统的；n. 传统主义者",
+     "syn": "conventional"
+    },
+    {
+     "word": "modern",
+     "ipa": "ˈmɒdn",
+     "tag": "六级高频",
+     "main": "现代的；adj. 现代化的；时髦的",
+     "syn": "contemporary"
+    },
+    {
+     "word": "everyday",
+     "ipa": "ˈevrideɪ",
+     "tag": "",
+     "main": "日常的；adj. 平常的；普通的",
+     "syn": "daily"
+    },
+    {
+     "word": "folk",
+     "ipa": "fəʊk",
+     "tag": "熟词僻义",
+     "main": "民间的；n. 人们；亲属",
+     "syn": "popular"
+    },
+    {
+     "word": "belief",
+     "ipa": "bɪˈliːf",
+     "tag": "六级高频",
+     "main": "信念；n. 相信；信仰",
+     "syn": "conviction"
+    },
+    {
+     "word": "puppet",
+     "ipa": "ˈpʌpɪt",
+     "tag": "",
+     "main": "木偶；n. 傀儡",
+     "syn": "marionette"
+    },
+    {
+     "word": "drum",
+     "ipa": "drʌm",
+     "tag": "",
+     "main": "鼓；v. 击鼓；连续敲击",
+     "syn": "percussion instrument"
+    },
+    {
+     "word": "fashion",
+     "ipa": "ˈfæʃn",
+     "tag": "六级高频",
+     "main": "时尚；n. 方式；风尚",
+     "syn": "style"
+    },
+    {
+     "word": "medical",
+     "ipa": "ˈmedɪkl",
+     "tag": "六级高频",
+     "main": "医疗的；adj. 医学的；内科的",
+     "syn": "clinical"
+    },
+    {
+     "word": "expression",
+     "ipa": "ɪkˈspreʃn",
+     "tag": "六级高频",
+     "main": "表达（方式）；n. 表情；词语",
+     "syn": "manifestation"
+    },
+    {
+     "word": "lifestyle",
+     "ipa": "ˈlaɪfstaɪl",
+     "tag": "六级高频",
+     "main": "生活方式",
+     "syn": "way of life"
+    },
+    {
+     "word": "demonstration",
+     "ipa": "ˌdemənˈstreɪʃn",
+     "tag": "六级高频",
+     "main": "演示；n. 示威游行；证明",
+     "syn": "display"
+    },
+    {
+     "word": "presentation",
+     "ipa": "ˌpreznˈteɪʃn",
+     "tag": "熟词僻义",
+     "main": "呈现方式；n. 演讲；介绍",
+     "syn": "display"
+    },
+    {
+     "word": "newcomer",
+     "ipa": "ˈnjuːkʌmə(r)",
+     "tag": "",
+     "main": "新来者；新手",
+     "syn": "beginner"
+    },
+    {
+     "word": "scenic",
+     "ipa": "ˈsiːnɪk",
+     "tag": "",
+     "main": "风景优美的；adj. 舞台布景的",
+     "syn": "picturesque"
+    },
+    {
+     "word": "theatre",
+     "ipa": "ˈθɪətə",
+     "tag": "",
+     "main": "剧场；n. 戏剧；手术室",
+     "syn": "playhouse"
+    },
+    {
+     "word": "parade",
+     "ipa": "pəˈreɪd",
+     "tag": "",
+     "main": "巡游；n. 游行；阅兵；v. 游行",
+     "syn": "procession"
+    },
+    {
+     "word": "cooperation",
+     "ipa": "kəʊˌɒpəˈreɪʃn",
+     "tag": "六级高频",
+     "main": "合作；n. 协作",
+     "syn": "collaboration"
+    },
+    {
+     "word": "enterprise",
+     "ipa": "ˈentəpraɪz",
+     "tag": "六级高频",
+     "main": "企业；n. 事业；进取心",
+     "syn": "business"
+    },
+    {
+     "word": "biennial",
+     "ipa": "baɪˈeniəl",
+     "tag": "超纲词",
+     "main": "每两年一次的",
+     "syn": "every two years"
+    },
+    {
+     "word": "diagnostic",
+     "ipa": "ˌdaɪəɡˈnɒstɪk",
+     "tag": "超纲词",
+     "main": "诊断的",
+     "syn": "identifying disease"
+    },
+    {
+     "word": "therapeutic",
+     "ipa": "ˌθerəˈpjuːtɪk",
+     "tag": "超纲词",
+     "main": "治疗的；adj. 有疗效的",
+     "syn": "healing"
+    }
+   ]
+  },
+  {
+   "topic": "经济",
+   "title": "When the Energy Bill Becomes the Inflation Story",
+   "source": "BBC News",
+   "sdate": "2026-11-18",
+   "wc": 1084,
+   "en": [
+    "For a typical British household, the new year may begin with a much larger energy bill. Gas and electricity charges are forecast to rise by £443 over a year from January, an increase of about 26 per cent, taking a typical annual bill to £2,166. The prediction, made by the consultancy Cornwall Insight before the official announcement, arrived just as official figures showed inflation reaching its highest level in a year. Together, the two pieces of news explain why affordability has returned to the centre of economic debate: even before households have paid the higher bills, they must plan for them.",
+    "Consumer prices rose by 3.6 per cent in the year to October, up from 3.5 per cent in September. The main reason was not a sudden jump in every shop price, but more expensive petrol and diesel. Petrol rose by 5.2p a litre between September and October, to an average of 174.7p, its highest price since August 2022. Diesel averaged 199.5p a litre, the highest level since records began thirty years ago. Fuel therefore did much of the work in pushing the headline rate further above the Bank of England's 2 per cent target. For drivers, hauliers and anyone who heats a home with oil, that is not an abstract statistic but a weekly calculation at the pump and in monthly bills.",
+    "The background is an energy shock linked to war in the Middle East, which has raised the cost of oil, gas and transport. Yet the October figures were not uniformly bleak. Price rises in restaurants and cafes slowed, hotel prices fell on average, and food price inflation rose by only 0.9 per cent, its slowest pace in five years. Core inflation, which removes energy and food to reveal underlying pressure, and services inflation were little changed. The picture was thus one of an imported shock sitting on top of an economy where some domestic pressures had stopped getting worse. That distinction matters because a central bank can influence domestic demand far more easily than it can change the world price of oil, yet households feel both kinds in the same way at the till.",
+    "The Bank of England had already responded earlier in November by raising interest rates from 3.75 per cent to 4 per cent, its first increase in three years. Monetary policy works indirectly: dearer borrowing discourages some spending, while better returns may encourage savings. Policymakers hoped a modest rise would limit how far higher energy costs spread into other prices and pay demands. They nevertheless expected inflation to peak at about 4.9 per cent in the middle of next year and not return to 2 per cent until 2028. In an adverse scenario, if the conflict were to escalate and oil became still dearer, inflation could reach 6.2 per cent in 2027.",
+    "Behind those percentages are small decisions repeated in millions of homes. Sophie, who manages a cafe in Brighton, told the BBC that she watches her smart meter closely, uses the oven less, had not yet turned on the heating and relied on extra layers and electric blankets on the sofa. Such choices reduce expenditure, but they are not costless. A colder home, fewer cooked meals and constant attention to a meter are a real loss of comfort, especially for families with children, older people or anyone whose health depends on warmth. When economists say households are adjusting, they may also mean that households are going without.",
+    "The government has offered some help. Value added tax on electricity bills has been cut to zero until next July, and £100 is to be given to 20 million homes in January. Ministers present this fiscal support as evidence that they understand the pressure, and the energy secretary has called affordability her first priority. Critics reply that £100 covers less than a quarter of the forecast £443 increase. Cornwall Insight's Craig Lowrey warned that such support can only chip away at the edges of a bill still being pushed up by events abroad. The argument is therefore not only about how much help is given, but also about how long taxpayers should share a cost created outside Britain. Support that is too small leaves the poorest exposed, while support that is too broad can be expensive and may even delay the search for cheaper, cleaner domestic energy that ministers say they want in the longer term.",
+    "Businesses face a parallel calculation. The Office for National Statistics noted that annual costs for raw material supplies and for goods leaving the factory gate continued to climb, driven by crude oil and petrol. A firm can pass an extra expense to customers, but higher prices may reduce sales; alternatively, it can protect trade by accepting a smaller profit margin. Earlier, the Bank found limited evidence that energy costs were spreading widely, partly because some companies were absorbing them. That restraint cannot last forever. If firms eventually rebuild margins, today's fuel shock could become tomorrow's broader inflation; if they cannot, investment and jobs may suffer instead.",
+    "This is the dilemma that makes the next interest decision so difficult. Raising rates again could show determination and stop expectations from drifting upward, but it would also raise the cost of some mortgages, loans and credit cards, while doing nothing directly to produce cheaper gas. Holding rates steady would spare borrowers and recognise that core inflation is stable, yet it might look complacent if energy bills jump in January. Fiscal policy faces the same tension in another form: generous subsidies protect living standards, but they require public borrowing or taxes, and they can keep demand higher than the Bank would like. Capital, labour and public money all ultimately have to be allocated under uncertainty. Every choice therefore protects one group by asking another, whether borrowers, savers, taxpayers or customers, to carry more of the burden, making inflation politics as heated as its economics.",
+    "For now, the most honest conclusion is that Britain is neither facing a general price spiral nor enjoying a return to normal. Inflation is being driven mainly by energy and fuel, some everyday prices are calming, and households are already cutting spending to cope. Much depends on whether the Middle East conflict eases, whether firms pass on their costs, and whether the January bill rise proves as large as forecast. Until those questions are answered, families will keep watching the meter, businesses will watch their margins, and the Bank will watch for the moment when a temporary shock threatens to become a lasting habit."
+   ],
+   "trans": [
+    "对于一个典型的英国家庭来说，新年可能以大幅上涨的能源账单开始。预计从1月起，天然气和电费一年将上涨443英镑，增幅约26%，使典型家庭的年账单达到2166英镑。这一预测由咨询公司Cornwall Insight在官方公告前作出，而当时官方数据刚显示通胀率达到一年来的最高水平。这两条消息共同解释了为何可负担性重新成为经济辩论的中心：甚至在家庭支付更高账单之前，他们就必须为此做计划。",
+    "截至10月的一年里，消费价格上涨了3.6%，高于9月的3.5%。主要原因不是每家商店的价格突然跳升，而是汽油和柴油变得更贵。汽油价格在9月至10月间每升上涨5.2便士，平均达到174.7便士，为2022年8月以来最高。柴油平均每升199.5便士，是三十年前有记录以来的最高水平。因此，燃料在很大程度上推动总体通胀率进一步高于英格兰银行2%的目标。对于司机、货运业者和任何用油取暖的人来说，这不是抽象统计，而是加油时和每月账单中都要面对的每周计算。",
+    "背景是与中东战争相关的能源冲击，它推高了石油、天然气和运输成本。然而，10月的数据并非一概黯淡。餐馆和咖啡馆的价格涨幅放缓，酒店价格平均下降，食品价格通胀仅上涨0.9%，为五年来最慢增速。剔除能源和食品以揭示潜在压力的核心通胀，以及服务业通胀，变化不大。因此，图景是输入性冲击叠加在一个某些国内压力已停止恶化的经济体之上。这一区别很重要，因为中央银行影响国内需求远比改变世界油价容易，然而家庭在收银台感受到两种通胀的方式相同。",
+    "英格兰银行已在11月早些时候作出回应，将利率从3.75%上调至4%，这是三年来的首次加息。货币政策间接发挥作用：更昂贵的借贷抑制部分支出，而更好的回报可能鼓励储蓄。政策制定者希望适度加息能限制更高能源成本向其他价格和工资要求扩散的程度。尽管如此，他们预计通胀将在明年年中达到约4.9%的峰值，直到2028年才回到2%。在不利情景下，如果冲突升级、石油变得更贵，2027年通胀可能达到6.2%。",
+    "这些百分比背后，是数百万家庭中重复作出的小决定。在布莱顿经营一家咖啡馆的索菲告诉BBC，她密切关注智能电表，少用烤箱，尚未打开暖气，靠多穿衣服和沙发上的电热毯取暖。这样的选择减少了支出，但并非没有代价。更冷的家、更少的熟食，以及对电表的持续关注，都是舒适度的真实损失，尤其是对有孩子的家庭、老年人或健康依赖温暖的人而言。当经济学家说家庭正在调整时，他们也可能意味着家庭正在忍受匮乏。",
+    "政府已提供一些帮助。电费的增值税已降至零，持续到明年7月，1月还将向2000万户家庭发放100英镑。部长们将这种财政支持呈现为他们理解压力的证据，能源大臣也称可负担性是她的首要任务。批评者则回应说，100英镑还不到预计443英镑涨幅的四分之一。Cornwall Insight的克雷格·洛里警告说，这种支持只能削减一张仍被海外事件推高的账单的边缘。因此，争论不仅在于给予多少帮助，也在于纳税人应分担一项在英国境外产生的成本多久。支持太少会让最贫困者暴露于风险，支持太宽泛则可能代价高昂，甚至延缓寻找部长们所说的长期更便宜、更清洁的国内能源。",
+    "企业面临类似的计算。国家统计局指出，原材料供应和出厂商品的年度成本继续攀升，受原油和汽油推动。企业可以将额外开支转嫁给客户，但更高价格可能减少销售；或者，它可以通过接受更小的利润率来保护贸易。此前，英格兰银行发现能源成本广泛扩散的证据有限，部分原因是一些公司正在吸收这些成本。这种克制不可能永远持续。如果企业最终重建利润率，今天的燃料冲击可能成为明天的更广泛通胀；如果不能，投资和就业则可能受损。",
+    "这正是使下一次利率决定如此困难的困境。再次加息可以显示决心，阻止预期上漂，但也会提高部分抵押贷款、贷款和信用卡的成本，同时并不能直接生产更便宜的天然气。保持利率稳定可以减轻借款人负担，并承认核心通胀稳定，但如果1月能源账单跳升，这可能显得自满。财政政策以另一种形式面临同样的紧张：慷慨的补贴保护生活水平，但需要公共借贷或税收，并可能使需求保持在高于银行希望的水平。资本、劳动力和公共资金最终都必须在不确定性下分配。因此，每一种选择都是通过要求另一群体——无论是借款人、储蓄者、纳税人还是顾客——承担更多负担来保护一个群体，使通胀政治与经济学本身一样激烈。",
+    "目前，最诚实的结论是，英国既没有面临普遍的价格螺旋，也没有享受恢复正常。通胀主要由能源和燃料驱动，一些日常价格正在趋稳，家庭已经在削减支出以应对。很大程度上取决于中东冲突是否缓和、企业是否转嫁成本，以及1月账单涨幅是否如预测般大。在这些问题得到解答之前，家庭将继续关注电表，企业将关注利润率，银行将关注暂时冲击何时可能变成持久习惯。"
+   ],
+   "vocab": [
+    {
+     "word": "electricity",
+     "ipa": "ɪˌlekˈtrɪsəti",
+     "tag": "六级高频",
+     "main": "电；n. 电力",
+     "syn": "power"
+    },
+    {
+     "word": "diesel",
+     "ipa": "ˈdiːzl",
+     "tag": "",
+     "main": "柴油；n. 柴油机",
+     "syn": "fuel oil"
+    },
+    {
+     "word": "savings",
+     "ipa": "ˈseɪvɪŋz",
+     "tag": "",
+     "main": "储蓄；n. 节省；存款",
+     "syn": "reserves"
+    },
+    {
+     "word": "material",
+     "ipa": "məˈtɪəriəl",
+     "tag": "六级高频",
+     "main": "材料；adj. 物质的；重要的",
+     "syn": "substance"
+    },
+    {
+     "word": "factory",
+     "ipa": "ˈfæktri",
+     "tag": "",
+     "main": "工厂；n. 制造厂",
+     "syn": "plant"
+    },
+    {
+     "word": "restaurant",
+     "ipa": "ˈrestrɒnt",
+     "tag": "",
+     "main": "餐馆；n. 饭店",
+     "syn": "eatery"
+    },
+    {
+     "word": "hotel",
+     "ipa": "həʊˈtel",
+     "tag": "",
+     "main": "酒店；n. 旅馆",
+     "syn": "inn"
+    },
+    {
+     "word": "ultimately",
+     "ipa": "ˈʌltɪmətli",
+     "tag": "六级高频",
+     "main": "最终；adv. 根本上",
+     "syn": "finally"
+    },
+    {
+     "word": "pay",
+     "ipa": "peɪ",
+     "tag": "熟词僻义",
+     "main": "工资；v. 支付；n. 薪水",
+     "syn": "wages"
+    },
+    {
+     "word": "expenditure",
+     "ipa": "ɪkˈspendɪtʃə",
+     "tag": "六级高频",
+     "main": "支出；n. 耗费",
+     "syn": "spending"
+    },
+    {
+     "word": "spending",
+     "ipa": "ˈspendɪŋ",
+     "tag": "六级高频",
+     "main": "支出；n. 消费",
+     "syn": "expenditure"
+    },
+    {
+     "word": "trade",
+     "ipa": "treɪd",
+     "tag": "六级高频",
+     "main": "贸易；n. 行业；v. 交易",
+     "syn": "commerce"
+    },
+    {
+     "word": "share",
+     "ipa": "ʃeə",
+     "tag": "熟词僻义",
+     "main": "分担；v. 分享；n. 份额；股份",
+     "syn": "bear part of"
+    },
+    {
+     "word": "profit",
+     "ipa": "ˈprɒfɪt",
+     "tag": "六级高频",
+     "main": "利润；n. 收益；v. 获利",
+     "syn": "gain"
+    },
+    {
+     "word": "expense",
+     "ipa": "ɪkˈspens",
+     "tag": "六级高频",
+     "main": "开支；n. 费用；代价",
+     "syn": "cost"
+    },
+    {
+     "word": "interest",
+     "ipa": "ˈɪntrəst",
+     "tag": "熟词僻义",
+     "main": "利率；n. 兴趣；利益",
+     "syn": "rate charged"
+    },
+    {
+     "word": "capital",
+     "ipa": "ˈkæpɪtl",
+     "tag": "熟词僻义",
+     "main": "资本；n. 首都；大写字母；adj. 资本的",
+     "syn": "funds"
+    },
+    {
+     "word": "fiscal",
+     "ipa": "ˈfɪskl",
+     "tag": "",
+     "main": "财政的；adj. 国库的",
+     "syn": "budgetary"
+    },
+    {
+     "word": "monetary",
+     "ipa": "ˈmʌnɪtri",
+     "tag": "",
+     "main": "货币的；adj. 金融的",
+     "syn": "financial"
+    },
+    {
+     "word": "adverse",
+     "ipa": "ˈædvɜːs",
+     "tag": "超纲词",
+     "main": "不利的；adj. 相反的；敌对的",
+     "syn": "unfavourable"
+    },
+    {
+     "word": "escalate",
+     "ipa": "ˈeskəleɪt",
+     "tag": "超纲词",
+     "main": "升级；v. 逐步扩大",
+     "syn": "intensify"
+    },
+    {
+     "word": "affordability",
+     "ipa": "əˌfɔːdəˈbɪləti",
+     "tag": "超纲词",
+     "main": "可负担性",
+     "syn": "ability to pay"
+    }
+   ]
+  }
+ ]
+}

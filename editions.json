@@ -1,5 +1,64 @@
 [
  {
+  "date": "2026-12-15",
+  "n": 6,
+  "total_vocab": 132,
+  "pages": 12,
+  "pdf": "2026-12-15.pdf",
+  "trial": false,
+  "articles": [
+   {
+    "topic": "科技",
+    "title": "Eight Years to Stop at Mercury",
+    "wc": 438,
+    "source": "Nature",
+    "sdate": "2026-11-21",
+    "vocab": 22
+   },
+   {
+    "topic": "环境",
+    "title": "When One Home in Four Faces the Water",
+    "wc": 437,
+    "source": "The Guardian",
+    "sdate": "2026-12-08",
+    "vocab": 22
+   },
+   {
+    "topic": "教育",
+    "title": "England Widens the Road Through School",
+    "wc": 431,
+    "source": "BBC News",
+    "sdate": "2026-11-29",
+    "vocab": 22
+   },
+   {
+    "topic": "职场",
+    "title": "Balance Now Outranks Pay at Work",
+    "wc": 453,
+    "source": "The Guardian",
+    "sdate": "2026-11-19",
+    "vocab": 22
+   },
+   {
+    "topic": "传统文化",
+    "title": "Old Crafts Find a New Crowd in Chongqing",
+    "wc": 445,
+    "source": "China Daily",
+    "sdate": "2026-11-07",
+    "vocab": 22
+   },
+   {
+    "topic": "经济",
+    "title": "When the Energy Bill Becomes the Inflation Story",
+    "wc": 1084,
+    "source": "BBC News",
+    "sdate": "2026-11-18",
+    "vocab": 22
+   }
+  ],
+  "series": "A"
+ },
+ {
   "date": "2026-12-14",
   "n": 6,
   "total_vocab": 132,
