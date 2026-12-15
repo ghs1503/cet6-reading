@@ -12138,15 +12138,14 @@ function fxAnim(el, mode) {
   // ================= UI =================
   // 棋子字体（系统字体栈，无需联网加载；无对应字体时逐级回退）
   // stroke: 只作极轻补边。棋子字号约 21px 时，描边 >=0.5px 会让
-  // 笔画间隙被填满、字糊成团（行楷 0.8px 已实测粘连），故全部
-  // 压到 0.4px 以内，清晰度改靠放大字号（size）+ 适中字重。
-  // size: 相对字号倍率（行楷字面偏小、笔画连带，放大最多）；
-  // spacing: 字距 px（行楷两字易粘连，拉开一点）。
+  // 笔画间隙被填满、字糊成团，故全部压到 0.4px 以内，清晰度改
+  // 靠放大字号（size）+ 适中字重。
+  // size: 相对字号倍率；spacing: 字距 px。
+  // 已删隶书/行楷：存档里旧 id 经 pieceFont 回退楷体并写回。
   var PIECE_FONTS = [
     { id: 'kaiti', name: '楷体', family: '"KaiTi","STKaiti","Kaiti SC","楷体",serif', weight: 700, stroke: 0.3, size: 1.08, spacing: 1 },
     { id: 'heiti', name: '黑体粗', family: '"SimHei","STHeiti","PingFang SC","Microsoft YaHei","黑体",sans-serif', weight: 800, stroke: 0.15, size: 1, spacing: 1 },
     { id: 'songti', name: '宋体', family: '"SimSun","STSong","Songti SC","宋体",serif', weight: 700, stroke: 0.35, size: 1.08, spacing: 1 },
-    { id: 'xingkai', name: '行楷', family: '"STXingkai","华文行楷","Xingkai SC","KaiTi","STKaiti",cursive', weight: 700, stroke: 0.3, size: 1.22, spacing: 2 },
     { id: 'fangsong', name: '仿宋', family: '"FangSong","STFangsong","Fangsong SC","仿宋",serif', weight: 700, stroke: 0.4, size: 1.1, spacing: 1 }
   ];
   function pieceFont(id) {
@@ -12154,7 +12153,7 @@ function fxAnim(el, mode) {
     return PIECE_FONTS[0];
   }
   // 六版配色（设置里「配色」切换、持久化）：每版红蓝棋子底/字
-  // 对比度均 >5.8:1，棋盘底色与棋子拉开，五种字体下都清晰。
+  // 对比度均 >5.8:1，棋盘底色与棋子拉开，四种字体下都清晰。
   var COLOR_SCHEMES = [
     { id: 'classic', name: '经典红蓝', desc: '红底白字/深蓝底白字，浅色棋盘',
       red: { bg: ['#a93226', '#7b241c'], border: '#641e16', ink: '#ffffff' },
@@ -12717,7 +12716,7 @@ function fxAnim(el, mode) {
               var icon = { flag: '🚩', bomb: '💣', mine: '✸', engineer: '⛏', commander: '★' }[p.type] || '';
               var face = pieceFaceStyle(pieceFontId, isRed, colorSchemeId);
               // 星级/图标缩到 .45em 并与名字拉开 2px，不挤占字面、不重叠；
-              // 名字不换行，字号按字体 size 倍率放大（行楷 1.22 倍）。
+              // 名字不换行，字号按字体 size 倍率放大。
               disc.innerHTML = visible
                 ? '<span style="font-size:.45em;line-height:1;margin-bottom:2px;opacity:.92">' + (icon || '◆'.repeat(Math.max(1, Math.ceil(p.rank/3)))) + '</span>' +
                   '<span style="line-height:1.05;white-space:nowrap;' + face.text + '">' + p.name + '</span>'
