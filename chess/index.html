@@ -1123,7 +1123,1017 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
 <script>
 'use strict';
 /*
- * 五子棋 (Gomoku) — 15×15，双人 / 人机五档难度（AI 执白）
+ * 双人联机共享模块 (ChessOnline) — WebRTC P2P，PeerJS 免费信令 + 手动连接码兜底
+ *
+ * 用法（浏览器）：
+ *   引入 games/online.js
+ *   var session = ChessOnline.createRoom({
+ *     game: 'gomoku',                       // gomoku / xiangqi / go / chess / jungle / junqi
+ *     onReady:    function (info) {},       // {code, link} 房间已注册到信令，可分享
+ *     onPeerJoin: function (info) {},       // 对方已连上，此时可 session.send({type:'state-sync', ...})
+ *     onMessage:  function (msg) {},        // 收到对方消息（已校验类型白名单与大小）
+ *     onDisconnect: function (info) {},     // {reason} 对方断线/关闭
+ *     onError:    function (err) {}         // {code, message}
+ *   });
+ *   session.code / session.link / session.send({type:'move', x:7, y:7}) / session.close()
+ *
+ *   var session2 = ChessOnline.joinRoom(codeOrLink, { game:'gomoku', onMessage:..., ... });
+ *
+ *   ChessOnline.mountPanel(containerEl, { game:'gomoku', onMessage:..., onSession:function(s,role){} });
+ *
+ * 消息类型白名单：move / undo-request / undo-accept / resign / restart / chat / ready / state-sync
+ * 安全：房间码 crypto 随机 10 位（约 50 bit 熵，不可猜）；消息 JSON 上限 16KB、聊天 500 字；
+ *       不收集、不传输任何敏感信息；对局数据走 WebRTC DTLS 加密的 P2P 通道，
+ *       PeerJS 云信令只转发建连信令（能看到 peer id 与连接元数据，看不到对局内容）。
+ * 手动连接码兜底：PeerJS CDN/信令不可用时，用原生 RTCPeerConnection 交换邀请码/应答码
+ *       （内含 SDP 与 ICE 候选，即双方 IP 候选，只发给对局对方，不要公开贴出）。
+ */
+(function () {
+  var PEERJS_CDN = 'https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js';
+  var PEER_NS = 'guohschess-';            // PeerJS 云上全局命名空间，避免与他人 id 撞名
+  var CODE_LEN = 10;                      // 房间码随机部分长度
+  // 去掉易混淆字符（0/O、1/I/L）的 31 字符表，31^10 ≈ 2^49.5
+  var CODE_ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+  var MAX_MSG_BYTES = 16384;              // 单条消息 JSON 上限
+  var MAX_CHAT_CHARS = 500;
+  var MAX_QUEUE = 50;                     // 未连通时暂存的待发消息上限
+  var MESSAGE_TYPES = ['move', 'undo-request', 'undo-accept', 'resign',
+    'restart', 'chat', 'ready', 'state-sync'];
+  var GAME_PREFIX = {
+    gomoku: 'gmk', xiangqi: 'xq', go: 'go',
+    chess: 'chs', jungle: 'jgl', junqi: 'jq'
+  };
+  var PREFIX_GAME = {};
+  Object.keys(GAME_PREFIX).forEach(function (g) { PREFIX_GAME[GAME_PREFIX[g]] = g; });
+
+  // 可注入依赖（测试用假 Peer / 假 RTCPeerConnection；正常浏览器留空）
+  var injected = { Peer: null, RTCPeerConnection: null };
+  function _configure(opts) {
+    if (!opts) return;
+    if ('Peer' in opts) injected.Peer = opts.Peer;
+    if ('RTCPeerConnection' in opts) injected.RTCPeerConnection = opts.RTCPeerConnection;
+  }
+
+  /* ---------------- 房间码 ---------------- */
+
+  function prefixForGame(game) {
+    if (game && GAME_PREFIX[game]) return GAME_PREFIX[game];
+    var s = String(game || 'game').toLowerCase().replace(/[^a-z]/g, '');
+    return (s.slice(0, 3) || 'gm');
+  }
+
+  function randomCodePart(len) {
+    var out = '';
+    var cryptoObj = (typeof globalThis !== 'undefined' && globalThis.crypto) || null;
+    if (cryptoObj && cryptoObj.getRandomValues) {
+      // 拒绝采样避免取模偏差：31*8=248，只接受 <248 的字节
+      while (out.length < len) {
+        var buf = new Uint8Array(len * 2);
+        cryptoObj.getRandomValues(buf);
+        for (var i = 0; i < buf.length && out.length < len; i++) {
+          if (buf[i] < 248) out += CODE_ALPHABET[buf[i] % CODE_ALPHABET.length];
+        }
+      }
+      return out;
+    }
+    // 无 crypto 的老环境兜底（熵较弱，仅保证能用）
+    for (var j = 0; j < len; j++) {
+      out += CODE_ALPHABET[Math.floor(Math.random() * CODE_ALPHABET.length)];
+    }
+    return out;
+  }
+
+  function generateRoomCode(game) {
+    return prefixForGame(game) + '-' + randomCodePart(CODE_LEN);
+  }
+
+  // 解析房间码或完整链接；成功返回 {code, prefix, game, random}，失败返回 null
+  function parseRoomCode(input) {
+    if (typeof input !== 'string') return null;
+    var s = input.trim();
+    var m = s.match(/[?&#]room=([^&#\s]+)/i);       // 完整链接里抽 room 参数
+    if (m) { try { s = decodeURIComponent(m[1]); } catch (e) { s = m[1]; } }
+    s = s.trim().toUpperCase();
+    var mm = s.match(/^([A-Z]{2,4})-([A-Z0-9]{8,10})$/);
+    if (!mm) return null;
+    var prefix = mm[1].toLowerCase();
+    return {
+      code: prefix + '-' + mm[2],
+      prefix: prefix,
+      game: PREFIX_GAME[prefix] || null,
+      random: mm[2]
+    };
+  }
+
+  function peerIdForCode(code) {
+    var p = parseRoomCode(code);
+    return p ? PEER_NS + p.code : null;
+  }
+
+  function linkForCode(code, game, baseUrl) {
+    var base = baseUrl;
+    if (!base && typeof location !== 'undefined' && location.href) {
+      base = location.href.split('#')[0];
+    }
+    var hash = '#room=' + encodeURIComponent(code) +
+      (game ? '&game=' + encodeURIComponent(game) : '');
+    return base ? base + hash : hash;
+  }
+
+  // 从当前页面 URL hash 读邀请（集成方在游戏页加载时调用，决定是否自动加入）
+  function roomFromHash(hash) {
+    var h = hash;
+    if (h == null && typeof location !== 'undefined') h = location.hash;
+    if (!h) return null;
+    var room = /[#&]room=([^&]+)/.exec(h);
+    if (!room) return null;
+    var parsed = parseRoomCode(decodeURIComponent(room[1]));
+    if (!parsed) return null;
+    var g = /[#&]game=([^&]+)/.exec(h);
+    if (g) parsed.game = decodeURIComponent(g[1]);
+    return parsed;
+  }
+
+  /* ---------------- 消息校验 ---------------- */
+
+  function byteLen(str) {
+    if (typeof TextEncoder !== 'undefined') return new TextEncoder().encode(str).length;
+    return unescape(encodeURIComponent(str)).length;
+  }
+
+  // 校验一条待发/已收消息。返回 {ok:true, msg} 或 {ok:false, code, message}
+  function validateMessage(obj) {
+    if (!obj || typeof obj !== 'object' || Array.isArray(obj)) {
+      return { ok: false, code: 'bad-message', message: '消息必须是对象' };
+    }
+    if (MESSAGE_TYPES.indexOf(obj.type) === -1) {
+      return { ok: false, code: 'bad-message', message: '不支持的消息类型: ' + String(obj.type) };
+    }
+    if (obj.type === 'chat') {
+      if (typeof obj.text !== 'string' || obj.text.length === 0) {
+        return { ok: false, code: 'bad-message', message: '聊天消息缺少文本' };
+      }
+      if (obj.text.length > MAX_CHAT_CHARS) {
+        return { ok: false, code: 'too-large', message: '聊天消息超过 ' + MAX_CHAT_CHARS + ' 字' };
+      }
+    }
+    var json;
+    try { json = JSON.stringify(obj); } catch (e) {
+      return { ok: false, code: 'bad-message', message: '消息无法序列化' };
+    }
+    if (byteLen(json) > MAX_MSG_BYTES) {
+      return { ok: false, code: 'too-large', message: '消息超过 ' + MAX_MSG_BYTES + ' 字节上限' };
+    }
+    return { ok: true, msg: obj, json: json };
+  }
+
+  /* ---------------- PeerJS 动态加载 ---------------- */
+
+  var peerJsPromise = null;
+  function loadPeerJS() {
+    if (injected.Peer) return Promise.resolve(injected.Peer);
+    if (typeof window !== 'undefined' && window.Peer) return Promise.resolve(window.Peer);
+    if (peerJsPromise) return peerJsPromise;
+    peerJsPromise = new Promise(function (resolve, reject) {
+      if (typeof document === 'undefined') {
+        reject(makeError('peerjs-unavailable', '当前环境无法加载 PeerJS，请改用手动连接码'));
+        return;
+      }
+      var script = document.createElement('script');
+      var timer = setTimeout(function () {
+        peerJsPromise = null;
+        reject(makeError('peerjs-load-failed', 'PeerJS 加载超时，请检查网络或改用手动连接码'));
+      }, 12000);
+      script.src = PEERJS_CDN;
+      script.async = true;
+      script.onload = function () {
+        clearTimeout(timer);
+        if (window.Peer) resolve(window.Peer);
+        else {
+          peerJsPromise = null;
+          reject(makeError('peerjs-load-failed', 'PeerJS 加载异常，请改用手动连接码'));
+        }
+      };
+      script.onerror = function () {
+        clearTimeout(timer);
+        peerJsPromise = null;
+        reject(makeError('peerjs-load-failed', 'PeerJS 加载失败（CDN 不可达），请改用手动连接码'));
+      };
+      document.head.appendChild(script);
+    });
+    return peerJsPromise;
+  }
+
+  function makeError(code, message) {
+    var e = new Error(message);
+    e.code = code;
+    return e;
+  }
+  function errInfo(err) {
+    return { code: (err && err.code) || 'error', message: (err && err.message) || String(err) };
+  }
+
+  /* ---------------- 会话核心（PeerJS 与手动模式共用） ----------------
+   * transport 抽象：{ sendRaw(obj), close() }，由两种建连方式在通道就绪后注入。
+   */
+  function createSession(opts) {
+    var callbacks = opts.callbacks || {};
+    var session = {
+      game: opts.game || null,
+      role: opts.role,                    // 'host' | 'guest'
+      manual: !!opts.manual,
+      code: opts.code || null,
+      state: 'connecting',                // connecting|waiting|connected|closed|error
+      peerId: null,
+      _transport: null,
+      _queue: [],
+      _closed: false,
+      _disconnectFired: false,
+      _lastSeen: Date.now(),
+      _heartbeatTimer: null
+    };
+    Object.defineProperty(session, 'link', {
+      enumerable: true,
+      get: function () {
+        return session.code ? linkForCode(session.code, session.game, opts.baseUrl) : null;
+      }
+    });
+
+    function setState(state) {
+      if (session.state === state) return;
+      session.state = state;
+      if (callbacks.onStateChange) safeCall(callbacks.onStateChange, state, session);
+    }
+    session._setState = setState;
+
+    function safeCall(fn, a, b) {
+      try { fn(a, b); } catch (e) { /* 回调异常不拖垮连接 */ }
+    }
+    session._safeCall = safeCall;
+
+    session._emitError = function (err) {
+      if (callbacks.onError) safeCall(callbacks.onError, errInfo(err), session);
+    };
+
+    session.isConnected = function () { return session.state === 'connected'; };
+
+    // 发送一条游戏消息。连通前暂存（上限 50 条），连通后自动补发。
+    // 返回 true=已发送或已暂存；false=已关闭/校验不过/队列满。
+    session.send = function (obj) {
+      if (session._closed) return false;
+      var v = validateMessage(obj);
+      if (!v.ok) { session._emitError(makeError(v.code, v.message)); return false; }
+      var envelope = Object.assign({}, obj, { v: 1, game: session.game, ts: Date.now() });
+      if (session._transport && session.state === 'connected') {
+        try { session._transport.sendRaw(envelope); return true; }
+        catch (e) { session._emitError(makeError('send-failed', '发送失败，连接可能已断开')); return false; }
+      }
+      if (session._queue.length >= MAX_QUEUE) {
+        session._emitError(makeError('queue-full', '待发消息过多，对方尚未连上'));
+        return false;
+      }
+      session._queue.push(envelope);
+      return true;
+    };
+
+    // 通道就绪：注入 transport、补发队列、发 ready 握手、通知 onPeerJoin
+    session._attachTransport = function (transport, remotePeerId) {
+      if (session._closed) { try { transport.close(); } catch (e) {} return false; }
+      if (session._transport) return false;      // 只接受一个对手
+      session._transport = transport;
+      session.peerId = remotePeerId || null;
+      session._lastSeen = Date.now();
+      setState('connected');
+      try {
+        transport.sendRaw({ v: 1, type: 'ready', game: session.game, role: session.role, ts: Date.now() });
+      } catch (e) { /* 忽略，队列补发时会再暴露 */ }
+      var queued = session._queue.splice(0);
+      queued.forEach(function (m) { try { transport.sendRaw(m); } catch (e) {} });
+      startHeartbeat();
+      if (callbacks.onPeerJoin) {
+        safeCall(callbacks.onPeerJoin, { role: session.role, peerId: session.peerId }, session);
+      }
+      return true;
+    };
+
+    // 收到原始数据（对象或 JSON 字符串）：校验后转发 onMessage
+    session._receiveRaw = function (data) {
+      session._lastSeen = Date.now();
+      var obj = data;
+      if (typeof data === 'string') {
+        if (byteLen(data) > MAX_MSG_BYTES) return;   // 超大直接丢弃
+        try { obj = JSON.parse(data); } catch (e) { return; }
+      }
+      if (obj && (obj.type === '__ping' || obj.type === '__pong')) {
+        if (obj.type === '__ping' && session._transport) {
+          try { session._transport.sendRaw({ type: '__pong', ts: Date.now() }); } catch (e) {}
+        }
+        return;
+      }
+      var v = validateMessage(obj);
+      if (!v.ok) return;                              // 非白名单/超大：静默丢弃
+      if (obj.game && session.game && obj.game !== session.game) {
+        session._emitError(makeError('game-mismatch',
+          '对方游戏不匹配（对方: ' + obj.game + '，本方: ' + session.game + '），已忽略该消息'));
+        return;
+      }
+      if (callbacks.onMessage) safeCall(callbacks.onMessage, obj, session);
+    };
+
+    session._handleDisconnect = function (reason) {
+      if (session._closed || session._disconnectFired) return;
+      session._disconnectFired = true;
+      stopHeartbeat();
+      setState('closed');
+      if (callbacks.onDisconnect) {
+        safeCall(callbacks.onDisconnect, { reason: reason || 'peer-closed' }, session);
+      }
+    };
+
+    function startHeartbeat() {
+      var interval = opts.heartbeatMs == null ? 15000 : opts.heartbeatMs;
+      if (!interval || interval <= 0) return;
+      stopHeartbeat();
+      session._heartbeatTimer = setInterval(function () {
+        if (session._closed || !session._transport) return;
+        if (Date.now() - session._lastSeen > interval * 3) {
+          session._handleDisconnect('timeout');
+          return;
+        }
+        try { session._transport.sendRaw({ type: '__ping', ts: Date.now() }); } catch (e) {}
+      }, interval);
+      if (session._heartbeatTimer.unref) session._heartbeatTimer.unref();
+    }
+    function stopHeartbeat() {
+      if (session._heartbeatTimer) { clearInterval(session._heartbeatTimer); session._heartbeatTimer = null; }
+    }
+
+    session.close = function () {
+      if (session._closed) return;
+      session._closed = true;
+      stopHeartbeat();
+      setState('closed');
+      if (session._transport) { try { session._transport.close(); } catch (e) {} session._transport = null; }
+      if (session._onClose) { try { session._onClose(); } catch (e) {} }
+    };
+
+    return session;
+  }
+
+  /* ---------------- PeerJS 建连 ---------------- */
+
+  function wireConnection(session, conn) {
+    conn.on('data', function (data) { session._receiveRaw(data); });
+    conn.on('close', function () { session._handleDisconnect('peer-closed'); });
+    conn.on('error', function (err) {
+      session._emitError(makeError('connection-error', '连接出错: ' + ((err && err.message) || err)));
+    });
+  }
+
+  function attachPeerConnection(session, conn) {
+    var transport = {
+      sendRaw: function (obj) { conn.send(obj); },
+      close: function () { try { conn.close(); } catch (e) {} }
+    };
+    wireConnection(session, conn);
+    if (conn.open) {
+      session._attachTransport(transport, conn.peer);
+    } else {
+      conn.on('open', function () { session._attachTransport(transport, conn.peer); });
+    }
+  }
+
+  function peerErrorToInfo(err) {
+    var type = err && err.type;
+    var map = {
+      'peer-unavailable': ['room-not-found', '房间不存在或房主已离线，请核对房间码'],
+      'unavailable-id': ['id-taken', '房间码已被占用，正在换一个'],
+      'network': ['signaling-unavailable', '信令服务器连不上，请检查网络或改用手动连接码'],
+      'server-error': ['signaling-unavailable', '信令服务器异常，请稍后重试或改用手动连接码'],
+      'socket-error': ['signaling-unavailable', '信令连接中断，请检查网络'],
+      'browser-incompatible': ['incompatible', '当前浏览器不支持 WebRTC']
+    };
+    var hit = map[type];
+    return hit ? makeError(hit[0], hit[1])
+      : makeError(type || 'peer-error', (err && err.message) || '联机出错');
+  }
+
+  // 创建房间（房主）。立即返回 session，信令注册完成后回调 onReady({code, link})。
+  function createRoom(opts) {
+    opts = opts || {};
+    var game = opts.game || null;
+    var session = createSession({
+      game: game, role: 'host', code: generateRoomCode(game),
+      callbacks: opts, baseUrl: opts.baseUrl, heartbeatMs: opts.heartbeatMs
+    });
+    var retries = 0;
+    var peer = null;
+
+    function start(Peer) {
+      if (session._closed) return;
+      peer = new Peer(peerIdForCode(session.code), { debug: 0 });
+      session._onClose = function () { try { peer.destroy(); } catch (e) {} };
+
+      peer.on('open', function () {
+        if (session._closed) return;
+        if (session.state !== 'connected') session._setState('waiting');
+        if (opts.onReady) {
+          session._safeCall(opts.onReady, { code: session.code, link: session.link }, session);
+        }
+      });
+      peer.on('connection', function (conn) {
+        if (session._transport) {           // 已有对手，拒绝第二人
+          try { conn.close(); } catch (e) {}
+          return;
+        }
+        attachPeerConnection(session, conn);
+      });
+      peer.on('disconnected', function () {
+        // 与信令服务器断开（不影响已建立的 P2P 通道）：尝试重连信令
+        if (!session._closed && peer && !peer.destroyed) {
+          try { peer.reconnect(); } catch (e) {}
+        }
+      });
+      peer.on('error', function (err) {
+        if (session._closed) return;
+        if (err && err.type === 'unavailable-id' && retries < 3 && !session._transport) {
+          retries++;
+          session.code = generateRoomCode(game);   // 极小概率撞码：换码重试
+          try { peer.destroy(); } catch (e) {}
+          start(Peer);
+          return;
+        }
+        session._emitError(peerErrorToInfo(err));
+        if (!session._transport) session._setState('error');
+      });
+    }
+
+    var PeerCtor = opts.Peer || null;
+    if (PeerCtor) start(PeerCtor);
+    else {
+      loadPeerJS().then(start).catch(function (err) {
+        if (session._closed) return;
+        session._setState('error');
+        session._emitError(err);
+      });
+    }
+    return session;
+  }
+
+  // 加入房间。code 可为房间码或完整邀请链接。
+  function joinRoom(codeOrLink, opts) {
+    opts = opts || {};
+    var parsed = parseRoomCode(codeOrLink);
+    var game = opts.game || (parsed && parsed.game) || null;
+    var session = createSession({
+      game: game, role: 'guest', code: parsed ? parsed.code : null,
+      callbacks: opts, baseUrl: opts.baseUrl, heartbeatMs: opts.heartbeatMs
+    });
+
+    if (!parsed) {
+      session._setState('error');
+      setTimeout(function () {
+        session._emitError(makeError('bad-code', '房间码格式不正确（应如 gmk-XXXXXXXXXX）'));
+      }, 0);
+      return session;
+    }
+    if (opts.game && parsed.game && opts.game !== parsed.game) {
+      session._setState('error');
+      setTimeout(function () {
+        session._emitError(makeError('game-mismatch',
+          '这是' + parsed.game + '的房间码，不能加入' + opts.game + '对局'));
+      }, 0);
+      return session;
+    }
+
+    function start(Peer) {
+      if (session._closed) return;
+      var peer = new Peer({ debug: 0 });     // 客人 id 由信令随机分配
+      session._onClose = function () { try { peer.destroy(); } catch (e) {} };
+      var connected = false;
+
+      peer.on('open', function () {
+        if (session._closed) return;
+        if (opts.onReady) {
+          session._safeCall(opts.onReady, { code: session.code, link: session.link }, session);
+        }
+        var conn = peer.connect(peerIdForCode(session.code), { reliable: true });
+        attachPeerConnection(session, conn);
+        var origJoin = session._attachTransport;
+        session._attachTransport = function (t, id) {
+          var ok = origJoin(t, id);
+          if (ok) connected = true;
+          return ok;
+        };
+      });
+      peer.on('disconnected', function () {
+        if (!session._closed && peer && !peer.destroyed) {
+          try { peer.reconnect(); } catch (e) {}
+        }
+      });
+      peer.on('error', function (err) {
+        if (session._closed) return;
+        session._emitError(peerErrorToInfo(err));
+        if (!connected) session._setState('error');
+      });
+    }
+
+    var PeerCtor = opts.Peer || null;
+    if (PeerCtor) start(PeerCtor);
+    else {
+      loadPeerJS().then(start).catch(function (err) {
+        if (session._closed) return;
+        session._setState('error');
+        session._emitError(err);
+      });
+    }
+    return session;
+  }
+
+  /* ---------------- 手动连接码兜底（原生 RTCPeerConnection） ---------------- */
+
+  function encodeManualCode(obj) {
+    var json = JSON.stringify(obj);
+    var b64;
+    if (typeof Buffer !== 'undefined') {
+      b64 = Buffer.from(json, 'utf8').toString('base64');
+    } else {
+      b64 = btoa(unescape(encodeURIComponent(json)));
+    }
+    return b64.replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+
+  function decodeManualCode(str) {
+    if (typeof str !== 'string') return null;
+    var s = str.trim().replace(/\s+/g, '');
+    if (!s || s.length > 65536) return null;
+    s = s.replace(/-/g, '+').replace(/_/g, '/');
+    while (s.length % 4) s += '=';
+    try {
+      var json = (typeof Buffer !== 'undefined')
+        ? Buffer.from(s, 'base64').toString('utf8')
+        : decodeURIComponent(escape(atob(s)));
+      var obj = JSON.parse(json);
+      if (!obj || obj.v !== 1 || (obj.kind !== 'offer' && obj.kind !== 'answer') ||
+          !obj.sdp || typeof obj.sdp.sdp !== 'string') return null;
+      return obj;
+    } catch (e) { return null; }
+  }
+
+  function rtcCtor(opts) {
+    return (opts && opts.RTCPeerConnection) || injected.RTCPeerConnection ||
+      (typeof RTCPeerConnection !== 'undefined' ? RTCPeerConnection : null);
+  }
+
+  // 等 ICE 候选收集完（或超时），使单个连接码自带候选，无需 trickle 交换
+  function waitIceGathering(pc, timeoutMs) {
+    return new Promise(function (resolve) {
+      if (pc.iceGatheringState === 'complete') { resolve(); return; }
+      var done = false;
+      var timer = setTimeout(finish, timeoutMs || 3000);
+      function finish() {
+        if (done) return;
+        done = true;
+        clearTimeout(timer);
+        resolve();
+      }
+      pc.addEventListener
+        ? pc.addEventListener('icecandidate', function (e) { if (!e.candidate) finish(); })
+        : (pc.onicecandidate = function (e) { if (!e.candidate) finish(); });
+    });
+  }
+
+  function wireManualChannel(session, channel) {
+    var transport = {
+      sendRaw: function (obj) { channel.send(JSON.stringify(obj)); },
+      close: function () { try { channel.close(); } catch (e) {} }
+    };
+    channel.onmessage = function (e) { session._receiveRaw(e.data); };
+    channel.onclose = function () { session._handleDisconnect('peer-closed'); };
+    channel.onerror = function () {
+      session._emitError(makeError('connection-error', '手动连接通道出错'));
+    };
+    if (channel.readyState === 'open') session._attachTransport(transport, 'manual');
+    else channel.onopen = function () { session._attachTransport(transport, 'manual'); };
+  }
+
+  function manualUnavailable(session) {
+    session._setState('error');
+    setTimeout(function () {
+      session._emitError(makeError('incompatible', '当前浏览器不支持 WebRTC，无法手动连接'));
+    }, 0);
+    return session;
+  }
+
+  // 手动模式-房主：session.getOfferCode() -> Promise<string> 邀请码；
+  // 对方回传应答码后 session.acceptAnswerCode(code) -> Promise<boolean>
+  function createManualOffer(opts) {
+    opts = opts || {};
+    var session = createSession({
+      game: opts.game || null, role: 'host', manual: true,
+      callbacks: opts, heartbeatMs: opts.heartbeatMs
+    });
+    var RTC = rtcCtor(opts);
+    if (!RTC) { session.getOfferCode = function () { return Promise.reject(makeError('incompatible', '不支持 WebRTC')); }; return manualUnavailable(session); }
+
+    var pc = new RTC({ iceServers: [{ urls: 'stun:stun.l.google.com:19302' }] });
+    var channel = pc.createDataChannel('chess', { ordered: true });
+    wireManualChannel(session, channel);
+    session._onClose = function () { try { pc.close(); } catch (e) {} };
+    pc.onconnectionstatechange = function () {
+      if (pc.connectionState === 'failed' || pc.connectionState === 'disconnected') {
+        if (session.state === 'connected') session._handleDisconnect('connection-' + pc.connectionState);
+        else session._emitError(makeError('connect-failed', '手动连接失败（NAT/防火墙限制），可换网络重试'));
+      }
+    };
+
+    session.getOfferCode = function () {
+      return pc.createOffer()
+        .then(function (offer) { return pc.setLocalDescription(offer); })
+        .then(function () { return waitIceGathering(pc); })
+        .then(function () {
+          session._setState('waiting');
+          return encodeManualCode({
+            v: 1, kind: 'offer', game: session.game,
+            sdp: { type: pc.localDescription.type, sdp: pc.localDescription.sdp }
+          });
+        });
+    };
+    session.acceptAnswerCode = function (code) {
+      var obj = decodeManualCode(code);
+      if (!obj || obj.kind !== 'answer') {
+        session._emitError(makeError('bad-code', '应答码无效，请确认粘贴完整'));
+        return Promise.resolve(false);
+      }
+      if (obj.game && session.game && obj.game !== session.game) {
+        session._emitError(makeError('game-mismatch', '应答码的游戏不匹配'));
+        return Promise.resolve(false);
+      }
+      return pc.setRemoteDescription(obj.sdp).then(function () { return true; })
+        .catch(function (e) {
+          session._emitError(makeError('connect-failed', '应答码处理失败: ' + e.message));
+          return false;
+        });
+    };
+    return session;
+  }
+
+  // 手动模式-客人：传入房主邀请码，session.getAnswerCode() -> Promise<string> 应答码
+  function joinManualOffer(offerCode, opts) {
+    opts = opts || {};
+    var session = createSession({
+      game: opts.game || null, role: 'guest', manual: true,
+      callbacks: opts, heartbeatMs: opts.heartbeatMs
+    });
+    var RTC = rtcCtor(opts);
+    var obj = decodeManualCode(offerCode);
+    if (!obj || obj.kind !== 'offer') {
+      session._setState('error');
+      setTimeout(function () {
+        session._emitError(makeError('bad-code', '邀请码无效，请确认粘贴完整'));
+      }, 0);
+      session.getAnswerCode = function () { return Promise.reject(makeError('bad-code', '邀请码无效')); };
+      return session;
+    }
+    if (!session.game && obj.game) session.game = obj.game;
+    if (!RTC) { session.getAnswerCode = function () { return Promise.reject(makeError('incompatible', '不支持 WebRTC')); }; return manualUnavailable(session); }
+
+    var pc = new RTC({ iceServers: [{ urls: 'stun:stun.l.google.com:19302' }] });
+    session._onClose = function () { try { pc.close(); } catch (e) {} };
+    pc.ondatachannel = function (e) { wireManualChannel(session, e.channel); };
+    pc.onconnectionstatechange = function () {
+      if (pc.connectionState === 'failed' || pc.connectionState === 'disconnected') {
+        if (session.state === 'connected') session._handleDisconnect('connection-' + pc.connectionState);
+        else session._emitError(makeError('connect-failed', '手动连接失败（NAT/防火墙限制），可换网络重试'));
+      }
+    };
+
+    session.getAnswerCode = function () {
+      return pc.setRemoteDescription(obj.sdp)
+        .then(function () { return pc.createAnswer(); })
+        .then(function (answer) { return pc.setLocalDescription(answer); })
+        .then(function () { return waitIceGathering(pc); })
+        .then(function () {
+          return encodeManualCode({
+            v: 1, kind: 'answer', game: session.game,
+            sdp: { type: pc.localDescription.type, sdp: pc.localDescription.sdp }
+          });
+        });
+    };
+    return session;
+  }
+
+  /* ---------------- UI 面板 ---------------- */
+
+  function el(tag, style, text) {
+    var node = document.createElement(tag);
+    if (style) node.style.cssText = style;
+    if (text != null) node.textContent = text;
+    return node;
+  }
+  var BTN = 'padding:6px 14px;border:1px solid rgba(128,128,128,.55);border-radius:8px;' +
+    'background:transparent;color:inherit;cursor:pointer;font-size:14px';
+  var INPUT = 'padding:6px 10px;border:1px solid rgba(128,128,128,.55);border-radius:8px;' +
+    'background:transparent;color:inherit;font-size:14px;box-sizing:border-box';
+  var AREA = INPUT + ';width:100%;font-family:monospace;font-size:12px;word-break:break-all';
+
+  function copyText(text, inputEl) {
+    if (typeof navigator !== 'undefined' && navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function (resolve, reject) {
+      try {
+        if (inputEl) { inputEl.select(); }
+        if (document.execCommand && document.execCommand('copy')) resolve();
+        else reject(new Error('copy unsupported'));
+      } catch (e) { reject(e); }
+    });
+  }
+
+  /*
+   * mountPanel(container, {game, onMessage, onPeerJoin, onDisconnect, onError,
+   *                        onSession(session, role), autoJoinCode})
+   * 返回 {destroy(), getSession(), setStatus(text)}
+   * 聊天消息在面板内显示，同时仍转发给 onMessage（游戏侧可忽略 type==='chat'）。
+   */
+  function mountPanel(container, opts) {
+    opts = opts || {};
+    var game = opts.game || null;
+    var session = null;
+    var destroyed = false;
+
+    var root = el('div', 'border:1px solid rgba(128,128,128,.45);border-radius:12px;' +
+      'padding:14px 16px;max-width:520px;font-size:14px;line-height:1.6');
+    root.appendChild(el('div', 'font-weight:700;font-size:16px;margin-bottom:4px', '双人联机'));
+    var statusEl = el('div', 'opacity:.85;margin-bottom:10px', '未连接：创建房间发给朋友，或输入房间码加入。');
+    root.appendChild(statusEl);
+
+    // 创建 / 加入行
+    var row = el('div', 'display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px');
+    var createBtn = el('button', BTN, '创建房间');
+    var codeInput = el('input', INPUT + ';width:170px;text-transform:uppercase');
+    codeInput.placeholder = '房间码，如 gmk-…';
+    codeInput.setAttribute('maxlength', '64');
+    var joinBtn = el('button', BTN, '加入');
+    row.appendChild(createBtn);
+    row.appendChild(codeInput);
+    row.appendChild(joinBtn);
+    root.appendChild(row);
+
+    // 房间码 / 链接行（创建或加入后显示）
+    var shareRow = el('div', 'display:none;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px');
+    var shareInput = el('input', INPUT + ';flex:1;min-width:200px');
+    shareInput.readOnly = true;
+    var copyBtn = el('button', BTN, '复制链接');
+    var leaveBtn = el('button', BTN, '断开');
+    shareRow.appendChild(shareInput);
+    shareRow.appendChild(copyBtn);
+    shareRow.appendChild(leaveBtn);
+    root.appendChild(shareRow);
+
+    // 聊天
+    var chatLog = el('div', 'display:none;max-height:140px;overflow-y:auto;' +
+      'border:1px solid rgba(128,128,128,.35);border-radius:8px;padding:8px 10px;margin-bottom:8px');
+    root.appendChild(chatLog);
+    var chatRow = el('div', 'display:none;gap:8px;margin-bottom:10px');
+    var chatInput = el('input', INPUT + ';flex:1');
+    chatInput.placeholder = '给对方发句话…';
+    chatInput.setAttribute('maxlength', String(MAX_CHAT_CHARS));
+    var chatBtn = el('button', BTN, '发送');
+    chatRow.appendChild(chatInput);
+    chatRow.appendChild(chatBtn);
+    root.appendChild(chatRow);
+
+    // 手动连接码兜底
+    var manualBox = el('details', 'margin-bottom:10px');
+    var summary = el('summary', 'cursor:pointer;opacity:.85', '连不上？用手动连接码');
+    manualBox.appendChild(summary);
+    manualBox.appendChild(el('div', 'opacity:.8;margin:6px 0',
+      '房主点「生成邀请码」发给对方；对方粘贴邀请码生成应答码发回；房主粘贴应答码确认。' +
+      '连接码含网络地址信息，只发给对局对方。'));
+    var offerBtn = el('button', BTN, '我是房主：生成邀请码');
+    var manualArea = el('textarea', AREA + ';margin:8px 0');
+    manualArea.rows = 3;
+    manualArea.placeholder = '邀请码 / 应答码粘贴到这里';
+    var manualRow = el('div', 'display:flex;gap:8px;flex-wrap:wrap');
+    var answerBtn = el('button', BTN, '我是客人：生成应答码');
+    var confirmBtn = el('button', BTN, '房主：确认应答码');
+    var copyManualBtn = el('button', BTN, '复制连接码');
+    manualRow.appendChild(answerBtn);
+    manualRow.appendChild(confirmBtn);
+    manualRow.appendChild(copyManualBtn);
+    manualBox.appendChild(offerBtn);
+    manualBox.appendChild(manualArea);
+    manualBox.appendChild(manualRow);
+    root.appendChild(manualBox);
+
+    root.appendChild(el('div', 'opacity:.7;font-size:13px',
+      '需双方同时在线，NAT/防火墙可能连接失败，可换网络或用手动连接码。' +
+      '对局数据点对点直连，不经过服务器。'));
+
+    container.appendChild(root);
+
+    function setStatus(text) { if (!destroyed) statusEl.textContent = text; }
+    function setBusy(busy) {
+      createBtn.disabled = busy;
+      joinBtn.disabled = busy;
+      codeInput.disabled = busy;
+    }
+    function appendChat(who, text) {
+      chatLog.style.display = 'block';
+      var line = el('div', 'word-break:break-word');
+      var name = el('span', 'font-weight:700', who + '：');
+      line.appendChild(name);
+      line.appendChild(document.createTextNode(text));
+      chatLog.appendChild(line);
+      chatLog.scrollTop = chatLog.scrollHeight;
+    }
+    function showConnected() {
+      setStatus('已连接，对方已加入，可以开始对局。');
+      chatRow.style.display = 'flex';
+      chatLog.style.display = 'block';
+      setBusy(true);
+    }
+    function resetUI(statusText) {
+      session = null;
+      shareRow.style.display = 'none';
+      chatRow.style.display = 'none';
+      setBusy(false);
+      if (statusText) setStatus(statusText);
+    }
+
+    function callbacks(role) {
+      return {
+        game: game,
+        onReady: function (info) {
+          if (destroyed) return;
+          shareInput.value = info.link || info.code;
+          shareRow.style.display = 'flex';
+          setStatus(role === 'host'
+            ? '房间已创建：' + info.code + '，把链接或房间码发给朋友，等待对方加入…'
+            : '正在连接房间 ' + info.code + ' …');
+        },
+        onPeerJoin: function (info, s) {
+          if (destroyed) return;
+          showConnected();
+          if (opts.onPeerJoin) opts.onPeerJoin(info, s);
+        },
+        onMessage: function (msg, s) {
+          if (destroyed) return;
+          if (msg.type === 'chat') appendChat('对方', msg.text);
+          if (opts.onMessage) opts.onMessage(msg, s);
+        },
+        onDisconnect: function (info, s) {
+          if (destroyed) return;
+          appendChat('系统', '对方已断开连接');
+          resetUI('对方已断开连接，可重新创建或加入房间。');
+          if (opts.onDisconnect) opts.onDisconnect(info, s);
+        },
+        onError: function (err, s) {
+          if (destroyed) return;
+          setStatus('⚠ ' + err.message);
+          if (s && s.state === 'error') resetUI('⚠ ' + err.message);
+          if (opts.onError) opts.onError(err, s);
+        }
+      };
+    }
+
+    function adoptSession(s, role) {
+      session = s;
+      setBusy(true);
+      shareRow.style.display = 'flex';
+      if (s.code) shareInput.value = s.link || s.code;
+      if (opts.onSession) opts.onSession(s, role);
+    }
+
+    createBtn.addEventListener('click', function () {
+      if (session) return;
+      setStatus('正在创建房间（加载联机组件）…');
+      adoptSession(createRoom(callbacks('host')), 'host');
+    });
+    joinBtn.addEventListener('click', function () {
+      if (session) return;
+      var code = codeInput.value.trim();
+      if (!code) { setStatus('请先输入房间码'); return; }
+      setStatus('正在加入房间…');
+      adoptSession(joinRoom(code, callbacks('guest')), 'guest');
+    });
+    copyBtn.addEventListener('click', function () {
+      copyText(shareInput.value, shareInput).then(function () {
+        setStatus('链接已复制，发给朋友打开即可加入。');
+      }).catch(function () {
+        shareInput.select();
+        setStatus('自动复制失败，请长按/右键手动复制链接。');
+      });
+    });
+    leaveBtn.addEventListener('click', function () {
+      if (session) session.close();
+      resetUI('已断开，可重新创建或加入房间。');
+    });
+
+    function sendChat() {
+      var text = chatInput.value.trim();
+      if (!text || !session) return;
+      if (session.send({ type: 'chat', text: text })) {
+        appendChat('我', text);
+        chatInput.value = '';
+      }
+    }
+    chatBtn.addEventListener('click', sendChat);
+    chatInput.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') sendChat();
+    });
+
+    // 手动模式
+    offerBtn.addEventListener('click', function () {
+      if (session) { setStatus('已有连接/房间，请先断开再用手动连接码'); return; }
+      var s = createManualOffer(callbacks('host'));
+      adoptSession(s, 'host');
+      setStatus('正在生成邀请码…');
+      s.getOfferCode().then(function (code) {
+        manualArea.value = code;
+        setStatus('邀请码已生成，复制发给对方，等对方回传应答码后粘贴确认。');
+      }).catch(function (err) { setStatus('⚠ 生成邀请码失败: ' + err.message); });
+    });
+    answerBtn.addEventListener('click', function () {
+      if (session) { setStatus('已有连接/房间，请先断开再用手动连接码'); return; }
+      var s = joinManualOffer(manualArea.value, callbacks('guest'));
+      adoptSession(s, 'guest');
+      setStatus('正在生成应答码…');
+      s.getAnswerCode().then(function (code) {
+        manualArea.value = code;
+        setStatus('应答码已生成，复制发回房主，等房主确认后自动连通。');
+      }).catch(function (err) { setStatus('⚠ 生成应答码失败: ' + err.message); });
+    });
+    confirmBtn.addEventListener('click', function () {
+      if (!session || !session.acceptAnswerCode) {
+        setStatus('请先以房主身份生成邀请码，再粘贴对方的应答码确认');
+        return;
+      }
+      session.acceptAnswerCode(manualArea.value).then(function (ok) {
+        if (ok) setStatus('应答码已确认，正在建立连接…');
+      });
+    });
+    copyManualBtn.addEventListener('click', function () {
+      copyText(manualArea.value, manualArea).then(function () {
+        setStatus('连接码已复制。');
+      }).catch(function () {
+        manualArea.select();
+        setStatus('自动复制失败，请手动复制连接码。');
+      });
+    });
+
+    if (opts.autoJoinCode) {
+      codeInput.value = opts.autoJoinCode;
+      setStatus('检测到邀请房间 ' + opts.autoJoinCode + '，正在加入…');
+      adoptSession(joinRoom(opts.autoJoinCode, callbacks('guest')), 'guest');
+    }
+
+    return {
+      destroy: function () {
+        destroyed = true;
+        if (session) session.close();
+        container.innerHTML = '';
+      },
+      getSession: function () { return session; },
+      setStatus: setStatus
+    };
+  }
+
+  var ChessOnline = {
+    createRoom: createRoom,
+    joinRoom: joinRoom,
+    createManualOffer: createManualOffer,
+    joinManualOffer: joinManualOffer,
+    mountPanel: mountPanel,
+    generateRoomCode: generateRoomCode,
+    parseRoomCode: parseRoomCode,
+    peerIdForCode: peerIdForCode,
+    linkForCode: linkForCode,
+    roomFromHash: roomFromHash,
+    validateMessage: validateMessage,
+    encodeManualCode: encodeManualCode,
+    decodeManualCode: decodeManualCode,
+    loadPeerJS: loadPeerJS,
+    MESSAGE_TYPES: MESSAGE_TYPES.slice(),
+    MAX_MSG_BYTES: MAX_MSG_BYTES,
+    MAX_CHAT_CHARS: MAX_CHAT_CHARS,
+    _configure: _configure
+  };
+
+  if (typeof window !== 'undefined') window.ChessOnline = ChessOnline;
+  if (typeof module !== 'undefined') module.exports = ChessOnline;
+})();
+
+</script>
+<script>
+'use strict';
+/*
+ * 五子棋 (Gomoku) — 15×15，双人 / 人机五档难度（AI 执白）/ 双人联机
+ * 联机（games/online.js 的 ChessOnline，缺席时静默禁用）：房主执黑、客人执白；
+ * 本地落子 send move，收到 move 校验后落子；悔棋 undo-request/undo-accept
+ * （双方各悔一手），认输 resign，重开 restart，房主 onPeerJoin 发
+ * state-sync（history）供客人重演；邀请链接 hash 匹配 gomoku 时自动加入。
  * 棋盘表示：15×15 二维数组 board[y][x]，0=空，1=黑，2=白。
  * x 为列（0-14，自左向右），y 为行（0-14，自上而下）。
  * 难度（aiMove 第三参 level，可选，默认 2 中级；也接受英文 key / 中文名）：
@@ -1728,7 +2738,16 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     var current = BLACK;       // 黑先
     var history = [];          // [{x,y,player}]
     var gameOver = false;
-    var mode = 'ai';           // 'ai' = AI 执白，'pvp' = 双人
+    var mode = 'ai';           // 'ai' = AI 执白，'pvp' = 双人，'online' = 联机
+    /* ---- 联机状态（ChessOnline 面板/会话；模块缺席时全部保持空）---- */
+    var onlinePanel = null;    // mountPanel 返回的 {destroy,getSession,setStatus}
+    var onlineSession = null;  // 当前会话（创建/加入后由 onSession 注入）
+    var onlineRole = null;     // 'host' 执黑 / 'guest' 执白
+    var myColor = null;        // 本方颜色 BLACK/WHITE，未定角色时 null
+    var onlineConnected = false;
+    var undoPending = false;   // 已发 undo-request，等待对方 undo-accept
+    var syncing = false;       // 重演 state-sync 中：抑制回发 move 与音效/横幅
+    var onlineSynced = false;  // 客人已收到 state-sync（防 onPeerJoin 覆盖同步状态）
     var aiLevel = 2;           // AI 难度 1-5，默认中级；切换不重开、即时生效
     var aiThinking = false;
     var aiTimer = null;
@@ -1787,6 +2806,15 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
       } catch (e) { return null; }
     }
     function timerSide(player) { return player === BLACK ? 'black' : 'white'; }
+    function colorLabel(player) { return player === BLACK ? '黑方' : '白方'; }
+    // 按模式给一方命名：人机 你/AI，联机 你/对方，双人 黑方/白方
+    function sideLabel(player) {
+      if (mode === 'ai') return player === BLACK ? '你（黑方）' : 'AI（白方）';
+      if (mode === 'online' && myColor) {
+        return (player === myColor ? '你（' : '对方（') + colorLabel(player) + '）';
+      }
+      return colorLabel(player);
+    }
     function timerTurn(player) {
       if (moveTimerCtl) { try { moveTimerCtl.turn(timerSide(player)); } catch (e) {} }
     }
@@ -1805,17 +2833,15 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
       aiThinking = false;
       timerStop();
       var loserBlack = sideId === 'black';
-      var loser = loserBlack ? '黑方' : '白方';
-      var winner = loserBlack ? '白方' : '黑方';
-      if (mode === 'ai') {
-        loser = loserBlack ? '你（黑方）' : 'AI（白方）';
-        winner = loserBlack ? 'AI（白方）' : '你（黑方）';
-      }
+      var loserColor = loserBlack ? BLACK : WHITE;
+      var loser = sideLabel(loserColor);
+      var winner = sideLabel(loserBlack ? WHITE : BLACK);
       setStatus('⏰ ' + loser + '超时，' + winner + '获胜！');
       if (!endAnnounced) {
         endAnnounced = true;
         fxBanner(boardViewport, '⏰ ' + loser + '超时，🏆 ' + winner + '获胜！');
-        fxPlay(mode === 'ai' && loserBlack ? 'lose' : 'win');
+        fxPlay((mode === 'ai' && loserBlack) ||
+          (mode === 'online' && loserColor === myColor) ? 'lose' : 'win');
       }
       draw();
     }
@@ -1858,7 +2884,10 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
 
     var pvpBtn = makeBtn('双人对弈');
     var aiBtn = makeBtn('人机对弈（AI 执白）');
+    var onlineBtn = makeBtn('联机对战');
     var undoBtn = makeBtn('悔棋');
+    var resignBtn = makeBtn('认输');
+    resignBtn.style.display = 'none'; // 仅联机模式显示（refreshModeButtons 切换）
     var restartBtn = makeBtn('重开');
 
     // AI 难度选择：切换只改 aiLevel，不清盘、不重开；AI 定时器触发时
@@ -1893,9 +2922,11 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
 
     controls.appendChild(pvpBtn);
     controls.appendChild(aiBtn);
+    controls.appendChild(onlineBtn);
     controls.appendChild(levelLabel);
     controls.appendChild(confirmLabel);
     controls.appendChild(undoBtn);
+    controls.appendChild(resignBtn);
     controls.appendChild(restartBtn);
     fxSoundToggle(controls); // 音效开关（ChessFX 缺席时无操作）
 
@@ -1968,7 +2999,7 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     // 玩法提示（常显小字，控制栏下方、状态栏上方）
     var playHint = document.createElement('div');
     playHint.className = 'game-play-hint';
-    playHint.textContent = '玩法：黑白轮流落子，先连成五子者胜；点选预览、确认落子。';
+    playHint.textContent = '玩法：黑白轮流落子，先连成五子者胜；点选预览、确认落子。点「📖 规则」看详细玩法';
     playHint.style.cssText = 'text-align:center;font-size:13px;line-height:1.5;' +
       'color:#6b6257;margin:0 0 6px;padding:0 4px;';
 
@@ -1976,7 +3007,13 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     var timerBar = document.createElement('div');
     timerBar.className = 'game-move-timer';
 
+    // 联机面板挂载点（控制区下方；ChessOnline 缺席时保持空、不占位）
+    var onlineBar = document.createElement('div');
+    onlineBar.className = 'game-online-panel';
+    onlineBar.style.cssText = 'margin:0 auto 8px;width:100%;box-sizing:border-box;';
+
     root.appendChild(controls);
+    root.appendChild(onlineBar);
     root.appendChild(themeBar);
     root.appendChild(playHint);
     root.appendChild(status);
@@ -1984,6 +3021,120 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     root.appendChild(boardViewport);
     root.appendChild(actionBar);
     container.appendChild(root);
+
+    /* ---- 规则弹窗：首次进入三步上手，之后点「📖 规则」重看 ---- */
+    var btnRules = document.createElement('button');
+    btnRules.type = 'button';
+    btnRules.textContent = '📖 规则';
+    btnRules.setAttribute('aria-label', "查看五子棋规则");
+    btnRules.style.cssText = 'padding:8px 14px;font-size:16px;border:1px solid #b08968;' +
+      'border-radius:8px;background:#fff8ec;color:#333;cursor:pointer;min-height:44px;' +
+      'touch-action:manipulation;';
+    controls.appendChild(btnRules);
+    var RULES_SEEN_KEY = "gomoku-rules-seen-v1";
+    var rulesOverlay = null;
+    function rulesStore() {
+      try {
+        return (typeof window !== 'undefined' && window.localStorage) ||
+          (typeof localStorage !== 'undefined' ? localStorage : null);
+      } catch (e) { return null; }
+    }
+    function rulesSeen() {
+      try {
+        var store = rulesStore();
+        return !!(store && store.getItem(RULES_SEEN_KEY));
+      } catch (e) { return false; }
+    }
+    function markRulesSeen() {
+      try {
+        var store = rulesStore();
+        if (store) store.setItem(RULES_SEEN_KEY, '1');
+      } catch (e) { /* 存储不可用时静默，下次还会弹 */ }
+    }
+    function onRulesKey(e) {
+      if (e && (e.key === 'Escape' || e.keyCode === 27)) closeRules();
+    }
+    function closeRules() {
+      if (rulesOverlay) {
+        if (rulesOverlay.remove) rulesOverlay.remove();
+        else if (rulesOverlay.parentNode) rulesOverlay.parentNode.removeChild(rulesOverlay);
+        rulesOverlay = null;
+      }
+      if (typeof document !== 'undefined' && document.removeEventListener) {
+        document.removeEventListener('keydown', onRulesKey);
+      }
+      markRulesSeen();
+    }
+    function showRules(firstTime) {
+      if (rulesOverlay) return;
+      var overlay = document.createElement('div');
+      overlay.setAttribute('role', 'dialog');
+      overlay.setAttribute('aria-modal', 'true');
+      overlay.setAttribute('aria-label', "查看五子棋规则");
+      overlay.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.55);' +
+        'display:flex;align-items:center;justify-content:center;padding:14px;box-sizing:border-box;' +
+        'font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;';
+      var card = document.createElement('div');
+      card.style.cssText = 'position:relative;background:#fffdf5;color:#222;border-radius:16px;' +
+        'max-width:480px;width:100%;max-height:88vh;overflow-y:auto;padding:18px 20px;' +
+        'box-sizing:border-box;box-shadow:0 12px 40px rgba(0,0,0,.35);line-height:1.55;';
+      var btnX = document.createElement('button');
+      btnX.type = 'button';
+      btnX.textContent = '✕';
+      btnX.setAttribute('aria-label', '关闭规则');
+      btnX.style.cssText = 'position:absolute;top:6px;right:6px;width:44px;height:44px;' +
+        'border:none;background:transparent;font-size:20px;color:#666;cursor:pointer;';
+      btnX.addEventListener('click', closeRules);
+      card.appendChild(btnX);
+      var title = document.createElement('div');
+      title.textContent = firstTime ? "⚫ 五子棋 · 三步上手" : "📖 五子棋规则";
+      title.style.cssText = 'font-size:21px;font-weight:800;text-align:center;margin-bottom:10px;';
+      card.appendChild(title);
+      var steps = document.createElement('div');
+      steps.style.cssText = 'background:#fff3d6;border:2px solid #f0c75e;border-radius:12px;' +
+        'padding:10px 14px;margin-bottom:12px;font-size:15px;';
+      ["1️⃣ 黑棋先下（人机时你执黑、AI 执白），轮流在交叉点上落一子", "2️⃣ 点一个空点先预览，再点「确认落子」（或再点一下同一位置）才算落下", "3️⃣ 横、竖、斜任意方向先连成五子的一方获胜！"].forEach(function (line) {
+        var d = document.createElement('div');
+        d.textContent = line;
+        d.style.cssText = 'margin:4px 0;';
+        steps.appendChild(d);
+      });
+      card.appendChild(steps);
+      [["🎯 怎么赢", "15×15 棋盘，棋子落在交叉点上。谁先在横、竖、斜任一方向连成五子谁赢；连成六子以上的长连在本版也算赢。棋盘下满还没人连五，就是和棋。"], ["⚫ 黑先白后", "永远黑棋先下，双方轮流每人一子。落下的棋子不能移动，也不能吃掉对方的棋子，只能靠抢先连成五子、或堵住对方的连线取胜。"], ["👆 预览确认落子", "默认开着「落子确认」防手机误触：点空点会出现半透明预览子和坐标，点棋盘下方「确认落子」或再点一下同一位置才真正落子；点别的位置可改预览，点「取消预览」可撤销。关掉「落子确认」开关后，点一下立即落子。"], ["🚫 禁手说明", "正式连珠比赛对黑棋有三三、四四、长连等禁手限制。本版没有禁手：黑白双方双三、双四、长连都可以下，新手放心下，不会因为下出某种棋形被判负。"], ["💡 看懂威胁", "四子连线两头都空叫「活四」，下一步必成五，基本赢定；一头被堵叫「冲四」，对方必须堵另一头。三子两头空叫「活三」，不堵就会变活四。记住口诀：先堵对方的四，再堵活三，有空再自己连。"], ["🎮 模式", "双人对弈同屏轮流下；人机对弈 AI 执白，有初级到特级大师五档；联机对战房主执黑、客人执白。悔棋、重开、换主题都在上方按钮里。"]].forEach(function (pair) {
+        var d = document.createElement('div');
+        d.style.cssText = 'margin:8px 0;font-size:15px;';
+        var head = document.createElement('span');
+        head.textContent = pair[0] + '：';
+        head.style.cssText = 'font-weight:700;';
+        var body = document.createElement('span');
+        body.textContent = pair[1];
+        d.appendChild(head);
+        d.appendChild(body);
+        card.appendChild(d);
+      });
+      var btnClose = document.createElement('button');
+      btnClose.type = 'button';
+      btnClose.textContent = firstTime ? '知道了，开始玩！🎉' : '关闭';
+      btnClose.style.cssText = 'display:block;width:100%;margin-top:14px;padding:12px 16px;' +
+        'background:#f39c12;border:1px solid #d68910;border-radius:8px;color:#fff;' +
+        'font-weight:700;font-size:17px;min-height:48px;cursor:pointer;' +
+        'touch-action:manipulation;';
+      btnClose.addEventListener('click', closeRules);
+      card.appendChild(btnClose);
+      overlay.appendChild(card);
+      overlay.addEventListener('click', function (e) {
+        if (e.target === overlay) closeRules(); // 点弹窗外关闭
+      });
+      rulesOverlay = overlay;
+      // root 可能带 transform，fixed 弹窗须挂到 body 才不会被带偏
+      var host = (document.body && document.body.appendChild) ? document.body : root;
+      host.appendChild(overlay);
+      if (typeof document !== 'undefined' && document.addEventListener) {
+        document.addEventListener('keydown', onRulesKey); // Esc 关闭
+      }
+    }
+    btnRules.addEventListener('click', function () { showRules(false); });
+    if (!rulesSeen()) showRules(true); // 首次进入：三步上手弹窗
     fxZoom(boardViewport, canvas);
     refreshThemeButtons(); // 按持久化主题高亮按钮 + 棋盘阴影（canvas 已创建）
     moveTimerCtl = fxMoveTimer(timerBar); // ChessFX 缺席时为 null，后续调用判空
@@ -2482,6 +3633,9 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
       pvpBtn.style.color = mode === 'pvp' ? '#fff' : '#333';
       aiBtn.style.background = mode === 'ai' ? '#b08968' : '#fff8ec';
       aiBtn.style.color = mode === 'ai' ? '#fff' : '#333';
+      onlineBtn.style.background = mode === 'online' ? '#b08968' : '#fff8ec';
+      onlineBtn.style.color = mode === 'online' ? '#fff' : '#333';
+      resignBtn.style.display = mode === 'online' ? '' : 'none';
       levelSelect.disabled = mode !== 'ai';
       levelLabel.style.opacity = mode === 'ai' ? '1' : '0.45';
     }
@@ -2491,12 +3645,28 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
       if (mode === 'ai') {
         return current === BLACK ? '轮到你（黑方）落子' + hint : 'AI（白方）思考中…';
       }
+      if (mode === 'online') {
+        if (!onlineRole || !onlineSession) {
+          return '联机对战：在下方创建房间（执黑）或输入房间码加入（执白）';
+        }
+        if (!onlineSessionActive()) {
+          return '联机已断开：可在下方重新创建/加入房间，或切换其他模式';
+        }
+        if (!isOnlineConnected()) {
+          return onlineRole === 'host'
+            ? '你执黑，等待对方加入…' +
+              (current === BLACK ? '（可先落第一手）' : '')
+            : '你执白，正在连接，等待房主同步对局…';
+        }
+        return current === myColor
+          ? '轮到你（' + colorLabel(myColor) + '）落子' + hint
+          : '等待对方（' + colorLabel(current) + '）落子…';
+      }
       return (current === BLACK ? '黑方回合' : '白方回合') + hint;
     }
 
     function previewText() {
-      var who = mode === 'ai' ? '你（黑方）' : (current === BLACK ? '黑方' : '白方');
-      return '预览：' + who + ' ' + coordText(preview.x, preview.y) +
+      return '预览：' + sideLabel(current) + ' ' + coordText(preview.x, preview.y) +
         ' — 点「确认落子」或再点同一位置';
     }
 
@@ -2510,6 +3680,7 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
       preview = null;
       winLine = null;
       endAnnounced = false;
+      undoPending = false;
       refreshModeButtons();
       setStatus(turnText());
       timerReset(current); // 重开（含模式切换/首次 mount）：黑方重新计时
@@ -2536,7 +3707,8 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     }
 
     function place(x, y) {
-      preview = null; // 真正落子（玩家确认或 AI）后清除预览
+      preview = null; // 真正落子（玩家确认、AI 或对方联机落子）后清除预览
+      var mover = current;
       board[y][x] = current;
       history.push({ x: x, y: y, player: current });
       winLine = checkWin(board, x, y, current) ? findWinLine(x, y, current) : null;
@@ -2544,30 +3716,38 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
       if (winLine) {
         gameOver = true;
         timerStop(); // 终局停表
-        var name = current === BLACK ? '黑方' : '白方';
-        if (mode === 'ai') name = current === BLACK ? '你（黑方）' : 'AI（白方）';
+        var name = sideLabel(current);
         setStatus('🎉 ' + name + '获胜！');
-        if (!endAnnounced) {
+        if (!endAnnounced && !syncing) {
           endAnnounced = true;
           fxBanner(boardViewport, '🏆 ' + name + '获胜！');
-          fxPlay(mode === 'ai' && current === WHITE ? 'lose' : 'win');
+          fxPlay((mode === 'ai' && current === WHITE) ||
+            (mode === 'online' && current !== myColor) ? 'lose' : 'win');
         }
-        return;
-      }
-      if (isFull(board)) {
+      } else if (isFull(board)) {
         gameOver = true;
         timerStop(); // 终局停表
         setStatus('棋盘已满，和棋。');
-        if (!endAnnounced) {
+        if (!endAnnounced && !syncing) {
           endAnnounced = true;
           fxBanner(boardViewport, '🤝 和棋');
         }
-        return;
+      } else {
+        if (!syncing) fxPlay('move');
+        current = current === BLACK ? WHITE : BLACK;
+        timerTurn(current); // 回合变化：对方开始计时（AI 思考计入白方）
+        setStatus(turnText());
       }
-      fxPlay('move');
-      current = current === BLACK ? WHITE : BLACK;
-      timerTurn(current); // 回合变化：对方开始计时（AI 思考计入白方）
-      setStatus(turnText());
+      /* 联机：本地落子成功后发 move。对方落子时 mover !== myColor 天然
+       * 不回发；state-sync 重演时 syncing 抑制回发。房主等待加入时先落的
+       * 一手也会 send（会话未连通时由 online.js 暂存，连通后补发，
+       * 客人再收到 state-sync 重演覆盖，结果一致）。 */
+      if (mode === 'online' && !syncing && mover === myColor &&
+          onlineSessionActive()) {
+        if (!onlineSend({ type: 'move', x: x, y: y }) && isOnlineConnected()) {
+          setStatus(status.textContent + '（⚠ 落子发送失败，连接可能已断开）');
+        }
+      }
       if (mode === 'ai' && current === WHITE && !gameOver) {
         aiThinking = true;
         aiTimer = setTimeout(function () {
@@ -2583,6 +3763,7 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     function onTap(clientX, clientY) {
       if (gameOver || aiThinking) return;
       if (mode === 'ai' && current !== BLACK) return;
+      if (onlineInputLocked()) { setStatus(turnText()); return; }
       var rect = canvas.getBoundingClientRect();
       if (!rect.width || !rect.height) return;
       // 屏幕坐标 → 逻辑坐标 → 最近交叉点。rect 已包含 makeZoomable 的
@@ -2610,6 +3791,7 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     function commitPreview() {
       if (!preview || gameOver || aiThinking) return;
       if (mode === 'ai' && current !== BLACK) return;
+      if (onlineInputLocked()) { setStatus(turnText()); return; }
       var p = preview;
       if (board[p.y][p.x] !== EMPTY) { preview = null; draw(); return; }
       place(p.x, p.y);
@@ -2651,23 +3833,49 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
       window.addEventListener('resize', onResize);
     }
 
-    pvpBtn.addEventListener('click', function () { mode = 'pvp'; restart(); });
-    aiBtn.addEventListener('click', function () { mode = 'ai'; restart(); });
-    levelSelect.addEventListener('change', function () {
-      aiLevel = normalizeLevel(parseInt(levelSelect.value, 10));
-      // 不重开、不动棋盘，只提示当前难度（对局结束/预览中保留原提示）
-      if (!gameOver && !preview) {
-        setStatus(turnText() + '（AI 难度：' + LEVELS[aiLevel - 1].name + '）');
-      }
-    });
-    restartBtn.addEventListener('click', restart);
-    undoBtn.addEventListener('click', function () {
-      if (preview) { cancelPreview(); return; } // 有预览时先取消预览，不悔已落子
-      if (aiThinking || !history.length) return;
-      // 人机模式一次悔一轮（AI 白 + 玩家黑），双人模式悔一手
-      var steps = mode === 'ai' ? Math.min(2, history.length) : 1;
-      // 人机模式若刚下完黑子就获胜（历史为奇数），只悔最后一手即可回到玩家回合
-      if (mode === 'ai' && history.length % 2 === 1) steps = 1;
+    /* ---------------- 双人联机（ChessOnline） ----------------
+     * 房主执黑、客人执白。连通后只允许本方回合输入，AI 不参与；
+     * 消息类型 move/undo-request/undo-accept/resign/restart/state-sync
+     * （chat 由面板显示，本游戏仅识别拒绝悔棋的约定文本）。全部判空：模块缺席时
+     * onlineBtn 只提示未加载，其余模式不受影响。 */
+    function onlineApi() {
+      try {
+        return (typeof window !== 'undefined' && window.ChessOnline) || null;
+      } catch (e) { return null; }
+    }
+    function onlineSessionActive() {
+      return !!onlineSession && onlineSession.state !== 'closed' &&
+        onlineSession.state !== 'error';
+    }
+    function isOnlineConnected() {
+      // onlineConnected 由 onPeerJoin/onDisconnect 维护；再查 session.state，
+      // 覆盖用户在面板点「断开」（只 close 会话、不回调 onDisconnect）的情况
+      return mode === 'online' && onlineConnected && onlineSessionActive();
+    }
+    function onlineSend(msg) {
+      if (!onlineSession) return false;
+      try { return !!onlineSession.send(msg); } catch (e) { return false; }
+    }
+    // 联机输入锁定：未定角色/未连通（房主等待时可先落黑子）/非本方回合一律锁
+    function onlineInputLocked() {
+      if (mode !== 'online') return false;
+      if (!onlineRole || !onlineSessionActive()) return true;
+      if (isOnlineConnected()) return current !== myColor;
+      return !(onlineRole === 'host' && current === BLACK);
+    }
+    function isInt(v) {
+      return typeof v === 'number' && isFinite(v) && Math.floor(v) === v;
+    }
+    function askConfirm(text) {
+      try {
+        return typeof confirm === 'function' ? !!confirm(text) : true;
+      } catch (e) { return false; }
+    }
+
+    // 悔 steps 手并回到对应回合（本地悔棋与联机双方同步悔棋共用）
+    function applyUndo(steps, prefix) {
+      steps = Math.min(steps, history.length);
+      if (steps <= 0) return false;
       for (var i = 0; i < steps; i++) {
         var h = history.pop();
         board[h.y][h.x] = EMPTY;
@@ -2675,17 +3883,319 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
       gameOver = false;
       winLine = null;
       endAnnounced = false;
+      preview = null;
+      undoPending = false;
       current = history.length % 2 === 0 ? BLACK : WHITE;
-      setStatus(turnText());
+      setStatus((prefix || '') + turnText());
       timerReset(current); // 悔棋（含超时/获胜后悔棋复活）：当前方重新计时
       draw();
+      return true;
+    }
+
+    function endByResign(loserColor) {
+      if (gameOver) return;
+      gameOver = true;
+      preview = null;
+      undoPending = false;
+      timerStop();
+      var winnerColor = loserColor === BLACK ? WHITE : BLACK;
+      setStatus('🏳 ' + sideLabel(loserColor) + '认输，' +
+        sideLabel(winnerColor) + '获胜！');
+      if (!endAnnounced) {
+        endAnnounced = true;
+        fxBanner(boardViewport, '🏳 ' + sideLabel(loserColor) + '认输，🏆 ' +
+          sideLabel(winnerColor) + '获胜！');
+        fxPlay(mode === 'online' && winnerColor !== myColor ? 'lose' : 'win');
+      }
+      draw();
+    }
+
+    // 客人重演房主的 state-sync：逐手校验（坐标/空位/黑白次序），
+    // 异常或已分胜负即停在异常前，不让坏数据污染棋盘
+    function applyStateSync(msg) {
+      if (onlineRole !== 'guest') return; // 房主为权威方，不接受客人同步
+      onlineSynced = true;
+      if (!Array.isArray(msg.history) || msg.history.length > SIZE * SIZE) {
+        setStatus('⚠ 收到异常的对局同步数据，已忽略。' + turnText());
+        return;
+      }
+      restart();
+      syncing = true;
+      var badAt = -1;
+      for (var i = 0; i < msg.history.length; i++) {
+        var h = msg.history[i];
+        var expected = i % 2 === 0 ? BLACK : WHITE;
+        if (gameOver || !h || !isInt(h.x) || !isInt(h.y) ||
+            !inBoard(h.x, h.y) || board[h.y][h.x] !== EMPTY ||
+            (h.player != null && h.player !== expected)) {
+          badAt = i;
+          break;
+        }
+        place(h.x, h.y);
+      }
+      syncing = false;
+      if (badAt >= 0) {
+        setStatus('⚠ 同步数据在第 ' + (badAt + 1) + ' 手异常，已重演到异常前。' +
+          (gameOver ? '' : turnText()));
+      } else if (!gameOver) {
+        setStatus('已同步对局（' + history.length + ' 手）。' + turnText());
+      }
+      draw();
+    }
+
+    function onOnlineMessage(msg) {
+      if (!msg || mode !== 'online') return;
+      switch (msg.type) {
+        case 'move': {
+          if (!isOnlineConnected() || gameOver) return;
+          // 校验轮次（须为对方回合）/坐标合法/空位，任一不符忽略
+          if (current === myColor || !isInt(msg.x) || !isInt(msg.y) ||
+              !inBoard(msg.x, msg.y) || board[msg.y][msg.x] !== EMPTY) {
+            setStatus('⚠ 收到不合法的对方落子，已忽略。' + turnText());
+            return;
+          }
+          undoPending = false; // 对方已落子，先前的悔棋请求作废
+          place(msg.x, msg.y);
+          break;
+        }
+        case 'undo-request': {
+          if (!isOnlineConnected() || !history.length) return;
+          if (askConfirm('对方请求悔棋（双方各悔一手），是否同意？')) {
+            var steps = Math.min(2, history.length);
+            onlineSend({ type: 'undo-accept', steps: steps });
+            applyUndo(steps, '已同意悔棋，双方各悔一手。');
+          } else {
+            // 白名单无 undo-reject，用 chat 通知对方（面板聊天区可见）
+            onlineSend({ type: 'chat', text: '我拒绝了悔棋请求' });
+            setStatus('已拒绝对方悔棋请求。' + turnText());
+          }
+          break;
+        }
+        case 'undo-accept': {
+          if (!isOnlineConnected()) return;
+          // 即使本方已取消等待也要执行：对方同意时已在本地悔过，不执行会分叉
+          var n = isInt(msg.steps) ? msg.steps : 2;
+          applyUndo(Math.max(1, Math.min(2, n)),
+            '对方同意悔棋，双方各悔一手。');
+          break;
+        }
+        case 'resign':
+          if (isOnlineConnected() && myColor) {
+            endByResign(myColor === BLACK ? WHITE : BLACK);
+          }
+          break;
+        case 'restart':
+          if (isOnlineConnected()) {
+            restart();
+            setStatus('对方已重开对局。' + turnText());
+          }
+          break;
+        case 'state-sync':
+          applyStateSync(msg);
+          break;
+        case 'chat':
+          // 识别对方拒绝悔棋的约定文本，解除本方等待（面板仍显示该聊天）
+          if (undoPending && msg.text === '我拒绝了悔棋请求') {
+            undoPending = false;
+            setStatus('对方拒绝了悔棋请求。' + turnText());
+          }
+          break;
+        default:
+          break; // ready 等由面板处理，忽略
+      }
+    }
+
+    function onOnlineSession(session, role) {
+      onlineSession = session;
+      onlineRole = role;
+      myColor = role === 'host' ? BLACK : WHITE;
+      onlineConnected = false;
+      undoPending = false;
+      onlineSynced = false;
+      mode = 'online';
+      if (aiTimer) { clearTimeout(aiTimer); aiTimer = null; }
+      aiThinking = false; // 联机禁用 AI：取消待触发的 AI 落子
+      refreshModeButtons();
+      if (role === 'guest') {
+        restart(); // 客人清盘，等房主 state-sync 重演
+      } else {
+        preview = null; // 房主保留现有棋盘，连通后以 state-sync 发给客人
+        setStatus(turnText());
+        draw();
+      }
+    }
+
+    function onOnlinePeerJoin(info, session) {
+      if (session) onlineSession = session;
+      onlineConnected = true;
+      mode = 'online';
+      refreshModeButtons();
+      if (onlineRole === 'host') {
+        onlineSend({
+          type: 'state-sync',
+          history: history.map(function (h) {
+            return { x: h.x, y: h.y, player: h.player };
+          })
+        });
+        setStatus('对方已加入，你执黑。' + turnText());
+      } else if (!onlineSynced) {
+        setStatus('已连接，你执白，等待房主同步对局…');
+      } else if (!gameOver) {
+        setStatus(turnText());
+      }
+    }
+
+    function onOnlineDisconnect() {
+      onlineConnected = false;
+      undoPending = false;
+      preview = null;
+      refreshModeButtons();
+      setStatus('⚠ 对方已断开连接，对局暂停；' +
+        '可在下方重新创建/加入房间，或切换其他模式。');
+      draw();
+    }
+
+    function onOnlineError(err) {
+      if (onlineSession && onlineSession.state === 'error') {
+        onlineConnected = false;
+      }
+      setStatus('⚠ 联机：' + ((err && err.message) || '出错'));
+    }
+
+    function switchMode(next) {
+      if (next === mode) {
+        // 人机/双人同模式再点 = 重开（旧行为）；联机再点不重开，防与对方分叉
+        if (next === 'online') setStatus(turnText());
+        else restart();
+        return;
+      }
+      if (next !== 'online' && onlineSessionActive()) {
+        setStatus('联机进行中，请先在下方联机面板点「断开」，再切换模式。');
+        return;
+      }
+      if (next === 'online') {
+        if (!onlineApi()) {
+          setStatus('联机模块未加载，无法联机对战。');
+          return;
+        }
+        if (!onlineSessionActive()) {
+          // 无有效会话：清掉旧角色，等用户在面板创建（执黑）/加入（执白）
+          onlineSession = null;
+          onlineRole = null;
+          myColor = null;
+          onlineConnected = false;
+        }
+      }
+      mode = next;
+      restart();
+    }
+
+    pvpBtn.addEventListener('click', function () { switchMode('pvp'); });
+    aiBtn.addEventListener('click', function () { switchMode('ai'); });
+    onlineBtn.addEventListener('click', function () { switchMode('online'); });
+    levelSelect.addEventListener('change', function () {
+      aiLevel = normalizeLevel(parseInt(levelSelect.value, 10));
+      // 不重开、不动棋盘，只提示当前难度（对局结束/预览中保留原提示）
+      if (!gameOver && !preview) {
+        setStatus(turnText() + '（AI 难度：' + LEVELS[aiLevel - 1].name + '）');
+      }
     });
+    restartBtn.addEventListener('click', function () {
+      if (mode === 'online' && isOnlineConnected()) {
+        if (onlineSend({ type: 'restart' })) {
+          restart();
+          setStatus('已重开对局。' + turnText());
+        } else {
+          setStatus('⚠ 重开消息发送失败，连接可能已断开');
+        }
+        return;
+      }
+      restart();
+    });
+    resignBtn.addEventListener('click', function () {
+      if (mode !== 'online' || gameOver) return;
+      if (!isOnlineConnected()) {
+        setStatus('尚未与对方连通，无法认输。' + turnText());
+        return;
+      }
+      if (!askConfirm('确定认输吗？')) return;
+      onlineSend({ type: 'resign' });
+      endByResign(myColor);
+    });
+    undoBtn.addEventListener('click', function () {
+      if (preview) { cancelPreview(); return; } // 有预览时先取消预览，不悔已落子
+      if (aiThinking || !history.length) return;
+      if (mode === 'online') {
+        if (!isOnlineConnected()) {
+          // 房主等待加入时先落的一手可本地悔；其余未连通状态不悔，防分叉
+          if (onlineRole === 'host' && onlineSessionActive()) applyUndo(1);
+          else setStatus('尚未与对方连通，无法悔棋。' + turnText());
+          return;
+        }
+        if (undoPending) {
+          undoPending = false;
+          setStatus('已取消悔棋请求等待。' + turnText());
+          return;
+        }
+        // 先置等待状态再 send：对方极快回 undo-accept 时不被本处状态覆盖
+        undoPending = true;
+        setStatus('已发送悔棋请求，等待对方确认…（再点「悔棋」取消等待）');
+        if (!onlineSend({ type: 'undo-request' })) {
+          undoPending = false;
+          setStatus('⚠ 悔棋请求发送失败，连接可能已断开');
+        }
+        return;
+      }
+      // 人机模式一次悔一轮（AI 白 + 玩家黑），双人模式悔一手
+      var steps = mode === 'ai' ? Math.min(2, history.length) : 1;
+      // 人机模式若刚下完黑子就获胜（历史为奇数），只悔最后一手即可回到玩家回合
+      if (mode === 'ai' && history.length % 2 === 1) steps = 1;
+      applyUndo(steps);
+    });
+
+    /* 挂联机面板（控制区下方 onlineBar）。放在所有函数/监听就绪之后：
+     * autoJoinCode 会在 mountPanel 内同步触发 onSession -> restart/draw。
+     * 邀请链接 hash 指向 gomoku 时自动加入（客人执白）。 */
+    (function mountOnlinePanel() {
+      var api = onlineApi();
+      if (!api || typeof api.mountPanel !== 'function') return;
+      var autoJoinCode = null;
+      try {
+        var parsed = typeof api.roomFromHash === 'function'
+          ? api.roomFromHash() : null;
+        if (parsed && parsed.game === 'gomoku' && parsed.code) {
+          autoJoinCode = parsed.code;
+        }
+      } catch (e) { autoJoinCode = null; }
+      try {
+        onlinePanel = api.mountPanel(onlineBar, {
+          game: 'gomoku',
+          autoJoinCode: autoJoinCode,
+          onMessage: onOnlineMessage,
+          onPeerJoin: onOnlinePeerJoin,
+          onDisconnect: onOnlineDisconnect,
+          onError: onOnlineError,
+          onSession: onOnlineSession
+        });
+        if (onlineBar.firstChild && onlineBar.firstChild.style) {
+          onlineBar.firstChild.style.margin = '0 auto';
+          onlineBar.firstChild.style.width = '100%';
+          onlineBar.firstChild.style.boxSizing = 'border-box';
+        }
+      } catch (e) { onlinePanel = null; }
+    })();
 
     restart();
 
     return {
       destroy: function () {
         if (aiTimer) clearTimeout(aiTimer);
+        if (onlinePanel) {
+          try { onlinePanel.destroy(); } catch (e) {}
+          onlinePanel = null;
+          onlineSession = null;
+          onlineConnected = false;
+        }
         if (moveTimerCtl) { try { moveTimerCtl.destroy(); } catch (e) {} moveTimerCtl = null; }
         if (typeof window !== 'undefined' && window.removeEventListener) {
           window.removeEventListener('resize', onResize);
@@ -2700,7 +4210,7 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     window.Games.gomoku = {
       id: 'gomoku',
       title: '五子棋',
-      desc: '15×15 · 双人/人机五档难度',
+      desc: '15×15 · 双人/人机五档难度/联机对战',
       mount: mount
     };
   }
@@ -3935,7 +5445,7 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
   function mount(container) {
     var board = initialBoard();
     var turn = RED;
-    var mode = 'ai'; // 'ai' = AI 执黑（玩家执红），'2p' = 双人
+    var mode = 'ai'; // 'ai' = AI 执黑（玩家执红），'2p' = 双人，'online' = 双人联机
     var difficulty = 'intermediate'; // AI 难度，默认中级
     var theme = loadTheme(); // 主题（localStorage 持久化，默认经典木纹）
     var selected = null;      // {r,c}
@@ -3946,6 +5456,16 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     var aiTimer = null;
     var timer = null; // 每步倒计时（ChessFX.moveTimer，缺失时为 null）
     var moveCount = 0;
+    var winner = null;      // 终局胜方（将死/困毙/超时/认输），未终局为 null
+    var moveHistory = [];   // 着法历史 [{from:{r,c},to:{r,c}}]，联机 state-sync 用
+    // 联机状态（games/online.js 的 ChessOnline，缺失时面板不挂、纯本地对局）
+    var onlinePanel = null;
+    var onlineSession = null;
+    var onlineRole = null;  // 'host' 执红 / 'guest' 执黑
+    var myColor = null;
+    var onlineConnected = false;
+    var undoPending = false; // 已发出悔棋请求、等对方确认
+    var destroyed = false;
 
     container.innerHTML = '';
 
@@ -3977,10 +5497,13 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     var btn2p = makeButton('双人对弈');
     var btnUndo = makeButton('悔棋');
     var btnRestart = makeButton('重开');
+    var btnResign = makeButton('认输');
+    btnResign.style.display = 'none'; // 仅联机模式显示（render 中切换）
     bar.appendChild(btnAi);
     bar.appendChild(btn2p);
     bar.appendChild(btnUndo);
     bar.appendChild(btnRestart);
+    bar.appendChild(btnResign);
     var fxForToggle = chessFX();
     if (fxForToggle && typeof fxForToggle.soundToggle === 'function') {
       fxForToggle.soundToggle(bar);
@@ -4002,6 +5525,7 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
       b.style.fontSize = '15px';
       b.style.minHeight = '40px';
       b.addEventListener('click', function () {
+        if (mode === 'online') return; // 联机禁用 AI，难度选择无效
         difficulty = level.id;
         render();
       });
@@ -4052,7 +5576,7 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     // 玩法提示（常显小字，状态栏下方、棋盘上方）
     var playHint = document.createElement('div');
     playHint.className = 'game-play-hint';
-    playHint.textContent = '玩法：红先黑后，吃掉对方将/帅获胜；马走日、象走田、炮隔子打。';
+    playHint.textContent = '玩法：红先黑后，将死或困毙对方获胜；马走日、象走田、炮隔子打。点「📖 规则」看详细玩法';
     playHint.style.cssText = 'text-align:center;font-size:13px;line-height:1.5;' +
       'color:#6b6257;margin:-2px 0 8px;padding:0 4px;';
     root.appendChild(status);
@@ -4138,7 +5662,127 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     boardWrap.appendChild(grid);
     boardViewport.appendChild(boardWrap);
     root.appendChild(boardViewport);
+    // 双人联机面板挂载点（棋盘下方，mount 末尾判空后挂 ChessOnline 面板）
+    var onlineWrap = document.createElement('div');
+    onlineWrap.className = 'xq-online';
+    onlineWrap.style.cssText =
+      'display:flex;justify-content:center;margin:12px auto 4px;width:100%;';
+    root.appendChild(onlineWrap);
     container.appendChild(root);
+
+    /* ---- 规则弹窗：首次进入三步上手，之后点「📖 规则」重看 ---- */
+    var btnRules = document.createElement('button');
+    btnRules.type = 'button';
+    btnRules.textContent = '📖 规则';
+    btnRules.setAttribute('aria-label', "查看中国象棋规则");
+    btnRules.style.cssText = 'padding:8px 14px;font-size:16px;border:1px solid #b08968;' +
+      'border-radius:8px;background:#fff8ec;color:#333;cursor:pointer;min-height:44px;' +
+      'touch-action:manipulation;';
+    bar.appendChild(btnRules);
+    var RULES_SEEN_KEY = "xiangqi-rules-seen-v1";
+    var rulesOverlay = null;
+    function rulesStore() {
+      try {
+        return (typeof window !== 'undefined' && window.localStorage) ||
+          (typeof localStorage !== 'undefined' ? localStorage : null);
+      } catch (e) { return null; }
+    }
+    function rulesSeen() {
+      try {
+        var store = rulesStore();
+        return !!(store && store.getItem(RULES_SEEN_KEY));
+      } catch (e) { return false; }
+    }
+    function markRulesSeen() {
+      try {
+        var store = rulesStore();
+        if (store) store.setItem(RULES_SEEN_KEY, '1');
+      } catch (e) { /* 存储不可用时静默，下次还会弹 */ }
+    }
+    function onRulesKey(e) {
+      if (e && (e.key === 'Escape' || e.keyCode === 27)) closeRules();
+    }
+    function closeRules() {
+      if (rulesOverlay) {
+        if (rulesOverlay.remove) rulesOverlay.remove();
+        else if (rulesOverlay.parentNode) rulesOverlay.parentNode.removeChild(rulesOverlay);
+        rulesOverlay = null;
+      }
+      if (typeof document !== 'undefined' && document.removeEventListener) {
+        document.removeEventListener('keydown', onRulesKey);
+      }
+      markRulesSeen();
+    }
+    function showRules(firstTime) {
+      if (rulesOverlay) return;
+      var overlay = document.createElement('div');
+      overlay.setAttribute('role', 'dialog');
+      overlay.setAttribute('aria-modal', 'true');
+      overlay.setAttribute('aria-label', "查看中国象棋规则");
+      overlay.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.55);' +
+        'display:flex;align-items:center;justify-content:center;padding:14px;box-sizing:border-box;' +
+        'font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;';
+      var card = document.createElement('div');
+      card.style.cssText = 'position:relative;background:#fffdf5;color:#222;border-radius:16px;' +
+        'max-width:480px;width:100%;max-height:88vh;overflow-y:auto;padding:18px 20px;' +
+        'box-sizing:border-box;box-shadow:0 12px 40px rgba(0,0,0,.35);line-height:1.55;';
+      var btnX = document.createElement('button');
+      btnX.type = 'button';
+      btnX.textContent = '✕';
+      btnX.setAttribute('aria-label', '关闭规则');
+      btnX.style.cssText = 'position:absolute;top:6px;right:6px;width:44px;height:44px;' +
+        'border:none;background:transparent;font-size:20px;color:#666;cursor:pointer;';
+      btnX.addEventListener('click', closeRules);
+      card.appendChild(btnX);
+      var title = document.createElement('div');
+      title.textContent = firstTime ? "🐴 中国象棋 · 三步上手" : "📖 中国象棋规则";
+      title.style.cssText = 'font-size:21px;font-weight:800;text-align:center;margin-bottom:10px;';
+      card.appendChild(title);
+      var steps = document.createElement('div');
+      steps.style.cssText = 'background:#fff3d6;border:2px solid #f0c75e;border-radius:12px;' +
+        'padding:10px 14px;margin-bottom:12px;font-size:15px;';
+      ["1️⃣ 红方先走（人机时你执红、AI 执黑），点一颗自己的棋子，圆点是能走的位置、红圈是能吃的子", "2️⃣ 每种棋子走法不同：车直来直去、马走日字、炮隔一子打（详见下面）", "3️⃣ 把对方的将/帅逼到无路可逃（将死或困毙），你就赢了"].forEach(function (line) {
+        var d = document.createElement('div');
+        d.textContent = line;
+        d.style.cssText = 'margin:4px 0;';
+        steps.appendChild(d);
+      });
+      card.appendChild(steps);
+      [["🎯 目标", "棋子走在交叉点上，红先黑后轮流走一着。吃子是走到对方棋子的位置把它顶掉。胜负不靠吃光，而是将死/困毙对方的将帅（见最后一条），将帅本身不会真的被吃掉。"], ["🚗 车", "横竖直行任意格，中间不能有子挡路。是最强的子，相当于国际象棋的后（但只能直走）。"], ["🐴 马与蹩马腿", "马走「日」字：先横或竖走一格，再斜走一格。但如果紧挨着马的那一格（马腿）有子挡住，这个方向就走不了，叫蹩马腿。"], ["💥 炮与炮架", "炮不吃子时和车一样直行任意格；吃子时必须隔着恰好一个棋子（炮架，敌我都行）跳过去打。没炮架打不了，隔两个子也打不了。"], ["🐘 象/相与塞象眼", "象（黑）/相（红）走「田」字对角两格，不能过河，只能守自己半场。如果田字中心（象眼）有子挡住，就走不了，叫塞象眼。"], ["🛡️ 士/仕", "士（黑）/仕（红）只能在九宫（底线米字格）内斜走一格，贴身保护将帅，不能出九宫。"], ["👑 将/帅", "将（黑）/帅（红）只能在九宫内横竖走一格。它被将军时必须应将（躲开、挡住或吃掉攻击子），不能送它去被吃的位置。"], ["🚶 兵/卒", "兵（红）/卒（黑）未过河时只能向前走一格；过了河（楚河汉界）还能左右横走一格；永远不能后退。过河的兵很厉害，别小看它。"], ["👀 将帅照面", "两个将帅不能在同一竖线上中间无子地面对面（照面），那相当于将军。所以走子前看看：这一步会不会让自己的帅和对方的将照面，系统会拦住这种走法。"], ["🏁 将军、将死与困毙", "攻击到对方将帅叫「将军」，对方必须马上解围。被将军且无任何合法着法能解围，叫将死，判负；没被将军但轮到走时无任何合法着法可走，叫困毙，同样判负（和国际象棋逼和不同，象棋困毙是输）。"]].forEach(function (pair) {
+        var d = document.createElement('div');
+        d.style.cssText = 'margin:8px 0;font-size:15px;';
+        var head = document.createElement('span');
+        head.textContent = pair[0] + '：';
+        head.style.cssText = 'font-weight:700;';
+        var body = document.createElement('span');
+        body.textContent = pair[1];
+        d.appendChild(head);
+        d.appendChild(body);
+        card.appendChild(d);
+      });
+      var btnClose = document.createElement('button');
+      btnClose.type = 'button';
+      btnClose.textContent = firstTime ? '知道了，开始玩！🎉' : '关闭';
+      btnClose.style.cssText = 'display:block;width:100%;margin-top:14px;padding:12px 16px;' +
+        'background:#f39c12;border:1px solid #d68910;border-radius:8px;color:#fff;' +
+        'font-weight:700;font-size:17px;min-height:48px;cursor:pointer;' +
+        'touch-action:manipulation;';
+      btnClose.addEventListener('click', closeRules);
+      card.appendChild(btnClose);
+      overlay.appendChild(card);
+      overlay.addEventListener('click', function (e) {
+        if (e.target === overlay) closeRules(); // 点弹窗外关闭
+      });
+      rulesOverlay = overlay;
+      // root 可能带 transform，fixed 弹窗须挂到 body 才不会被带偏
+      var host = (document.body && document.body.appendChild) ? document.body : root;
+      host.appendChild(overlay);
+      if (typeof document !== 'undefined' && document.addEventListener) {
+        document.addEventListener('keydown', onRulesKey); // Esc 关闭
+      }
+    }
+    btnRules.addEventListener('click', function () { showRules(false); });
+    if (!rulesSeen()) showRules(true); // 首次进入：三步上手弹窗
     suppressDragClick(boardViewport);
     var fxForZoom = chessFX();
     if (fxForZoom && typeof fxForZoom.makeZoomable === 'function') {
@@ -4238,7 +5882,7 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
       diffLabel.style.color = t.ui.label;
       themeLabel.style.color = t.ui.label;
       playHint.style.color = t.ui.hint;
-      [btnAi, btn2p, btnUndo, btnRestart]
+      [btnAi, btn2p, btnUndo, btnRestart, btnResign, btnRules]
         .concat(diffButtons.map(function (d) { return d.btn; }))
         .concat(themeButtons.map(function (d) { return d.btn; }))
         .forEach(function (b) { b.style.borderColor = t.ui.btnBorder; });
@@ -4254,6 +5898,11 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
       }
       paintButton(btnAi, mode === 'ai');
       paintButton(btn2p, mode === '2p');
+      paintButton(btnResign, false);
+      btnResign.style.display = mode === 'online' ? '' : 'none';
+      btnResign.disabled = !onlineConnected || gameOver;
+      btnResign.style.opacity = btnResign.disabled ? '0.55' : '';
+      diffBar.style.display = mode === 'online' ? 'none' : 'flex';
       diffButtons.forEach(function (pair) { paintButton(pair.btn, pair.id === difficulty); });
       themeButtons.forEach(function (pair) { paintButton(pair.btn, pair.id === theme); });
 
@@ -4330,6 +5979,10 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
 
     function turnText() {
       if (mode === 'ai') return turn === RED ? '红方走（你）' : '黑方走（AI）';
+      if (mode === 'online') {
+        var who = turn === myColor ? '你' : '对方';
+        return (turn === RED ? '红方走（' : '黑方走（') + who + '）';
+      }
       return turn === RED ? '红方走' : '黑方走';
     }
 
@@ -4343,14 +5996,22 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     function onTimeout(sideId) {
       if (gameOver) return;
       gameOver = true;
+      winner = opponent(sideId);
       if (aiTimer) { clearTimeout(aiTimer); aiTimer = null; }
-      var winner = opponent(sideId);
+      // 联机时我方超时：以认输消息通知对方同步判负（无超时消息类型）
+      if (mode === 'online' && onlineConnected && onlineSession &&
+          sideId === myColor) {
+        onlineSession.send({ type: 'resign' });
+      }
       var loserName = sideId === RED ? '红方' : '黑方';
       var winnerName = winner === RED ? '红方' : '黑方';
       render(loserName + '超时，' + winnerName + '胜');
-      var playerWon = mode === '2p' || winner === RED;
+      var playerWon = mode === '2p' ||
+        (mode === 'online' ? winner === myColor : winner === RED);
       fxBanner(boardViewport,
-        mode === 'ai' ? (winner === RED ? '你赢了！' : 'AI 获胜') : winnerName + '胜！',
+        mode === 'ai' ? (winner === RED ? '你赢了！' : 'AI 获胜')
+          : mode === 'online' ? (winner === myColor ? '你赢了！' : '对方获胜')
+          : winnerName + '胜！',
         playerWon ? 'win' : 'lose');
       fxPlay(playerWon ? 'win' : 'lose');
     }
@@ -4359,14 +6020,18 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
       var st = gameStatus(board, turn);
       if (st.over) {
         gameOver = true;
+        winner = st.winner;
         var winnerName = st.winner === RED ? '红方' : '黑方';
         var how = st.reason === 'checkmate' ? '将死' : '困毙';
         render(winnerName + '胜！（' + (mover === RED ? '黑方' : '红方') +
           '被' + how + '）共 ' + moveCount + ' 步');
         if (moveInfo && moveInfo.captured) popAt(moveInfo.to);
-        var playerWon = mode === '2p' || st.winner === RED;
+        var playerWon = mode === '2p' ||
+          (mode === 'online' ? st.winner === myColor : st.winner === RED);
         fxBanner(boardViewport,
-          mode === 'ai' ? (st.winner === RED ? '你赢了！' : 'AI 获胜') : winnerName + '胜！',
+          mode === 'ai' ? (st.winner === RED ? '你赢了！' : 'AI 获胜')
+            : mode === 'online' ? (st.winner === myColor ? '你赢了！' : '对方获胜')
+            : winnerName + '胜！',
           playerWon ? 'win' : 'lose');
         fxPlay(playerWon ? 'win' : 'lose');
         return;
@@ -4394,6 +6059,10 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
 
     function doMove(move) {
       history.push({ board: board, turn: turn, lastMove: lastMove });
+      moveHistory.push({
+        from: { r: move.from.r, c: move.from.c },
+        to: { r: move.to.r, c: move.to.c }
+      });
       var capturedPiece = board[move.to.r][move.to.c];
       board = applyMove(board, move);
       lastMove = move;
@@ -4406,14 +6075,32 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     }
 
     function onCellClick(r, c) {
+      if (checkOnlineStale()) {
+        render('联机已断开，可继续双人对弈或切换模式');
+        return;
+      }
       if (gameOver || isAiTurn()) return;
+      // 联机：非自己回合锁定选子（客人未连通时红方先行同样锁定；
+      // 房主等待加入时可先行，着法经 state-sync 同步给客人）
+      if (mode === 'online' && turn !== myColor) return;
       var p = board[r][c];
 
       // 点中可走点 -> 落子
       if (selected) {
         for (var i = 0; i < selectedMoves.length; i++) {
           var m = selectedMoves[i];
-          if (m.to.r === r && m.to.c === c) { doMove(m); return; }
+          if (m.to.r === r && m.to.c === c) {
+            doMove(m);
+            // 联机本地走子成功后同步给对方（未连通时不发，靠 state-sync）
+            if (mode === 'online' && onlineConnected && onlineSession) {
+              onlineSession.send({
+                type: 'move', color: myColor,
+                from: { r: m.from.r, c: m.from.c },
+                to: { r: m.to.r, c: m.to.c }
+              });
+            }
+            return;
+          }
         }
       }
       // 点中己方棋子 -> 选中/切换
@@ -4445,20 +6132,26 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
       selectedMoves = [];
       lastMove = null;
       history = [];
+      moveHistory = [];
       gameOver = false;
+      winner = null;
+      undoPending = false;
       moveCount = 0;
       if (timer) timer.reset(turn); // 重开/换模式：当前方重新计时
-      render(turnText() + (mode === 'ai' ? ' · 你执红先行' : ' · 双人对弈'));
+      if (mode === 'online') {
+        render('联机对局 · ' + (myColor === RED ? '你执红先行' : '你执黑，等待红方先行') +
+          (onlineConnected ? '' : '（等待对方加入）'));
+      } else {
+        render(turnText() + (mode === 'ai' ? ' · 你执红先行' : ' · 双人对弈'));
+      }
     }
 
-    btnAi.addEventListener('click', function () { reset('ai'); });
-    btn2p.addEventListener('click', function () { reset('2p'); });
-    btnRestart.addEventListener('click', function () { reset(); });
-    btnUndo.addEventListener('click', function () {
+    // 悔棋执行（本地/AI/联机共用）：AI 模式退到玩家上一步落子之前
+    // （通常退 AI+玩家两步；若 AI 尚未落子或玩家刚将死 AI，只退玩家一步），
+    // 双人/联机退一步。调用方负责联机时的请求/确认流程。
+    function performUndo() {
       if (aiTimer) { clearTimeout(aiTimer); aiTimer = null; }
-      if (history.length === 0) return;
-      // AI 模式退到玩家上一步落子之前（通常退 AI+玩家两步；
-      // 若 AI 尚未落子或玩家刚将死 AI，则只退玩家一步）；双人退一步
+      if (history.length === 0) return false;
       var steps = 0;
       var snap = null;
       if (mode === 'ai') {
@@ -4474,10 +6167,12 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
       turn = snap.turn;
       lastMove = snap.lastMove;
       moveCount = Math.max(0, moveCount - steps);
+      moveHistory.length = Math.max(0, moveHistory.length - steps);
       selected = null;
       selectedMoves = [];
       gameOver = false;
-      if (timer) timer.reset(turn); // 悔棋（含超时后悔棋）：当前方重新计时
+      winner = null;
+      if (timer) timer.reset(turn); // 悔棋（含超时/认输后悔棋）：当前方重新计时
       // 若退完仍是 AI 回合（例如只走了 AI 一步的异常情况），让 AI 重新走
       if (isAiTurn()) {
         render('AI（' + difficultyName() + '）思考中…');
@@ -4491,15 +6186,317 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
       } else {
         render(turnText() + ' · 已悔棋');
       }
+      return true;
+    }
+
+    function guardModeSwitch() {
+      checkOnlineStale();
+      if (mode === 'online') {
+        render('联机中，请先在下方联机面板断开，再切换模式');
+        return true;
+      }
+      return false;
+    }
+    btnAi.addEventListener('click', function () {
+      if (!guardModeSwitch()) reset('ai');
     });
+    btn2p.addEventListener('click', function () {
+      if (!guardModeSwitch()) reset('2p');
+    });
+    btnRestart.addEventListener('click', function () {
+      checkOnlineStale();
+      // 联机重开先通知对方同步重开（未连通时只本地重开，靠 state-sync）
+      if (mode === 'online' && onlineConnected && onlineSession) {
+        onlineSession.send({ type: 'restart' });
+      }
+      reset();
+    });
+    btnUndo.addEventListener('click', function () {
+      checkOnlineStale();
+      if (history.length === 0) return;
+      if (mode === 'online') {
+        if (!onlineConnected || !onlineSession) {
+          render('尚未连通，对方加入后才能悔棋');
+          return;
+        }
+        if (undoPending) {
+          render('悔棋请求已发送，等待对方确认…');
+          return;
+        }
+        undoPending = true;
+        onlineSession.send({ type: 'undo-request', steps: 1 });
+        render('已发送悔棋请求，等待对方确认…');
+        return;
+      }
+      performUndo();
+    });
+    btnResign.addEventListener('click', function () {
+      checkOnlineStale();
+      if (mode !== 'online' || !onlineConnected || !onlineSession || gameOver) return;
+      onlineSession.send({ type: 'resign' });
+      applyResign(myColor, '你已认输，' + (myColor === RED ? '黑方' : '红方') + '胜');
+    });
+
+    // ---------------------------------------------------------- 双人联机
+    /*
+     * 房主执红、客人执黑；连通后锁定非自己回合选子且禁用 AI（mode='online'
+     * 时 isAiTurn 恒假、难度栏隐藏）。本地走子成功后 send move；收到 move
+     * 校验轮次与合法着法后执行。悔棋走 undo-request/undo-accept 确认流程，
+     * 认输发 resign 判负，重开同步 restart；房主在对方加入时发 state-sync
+     * （着法历史）供客人重演。断线后保留局面切回双人对弈并提示。
+     */
+    function cloneMove(m) {
+      return { from: { r: m.from.r, c: m.from.c }, to: { r: m.to.r, c: m.to.c } };
+    }
+    function validSquare(sq) {
+      return !!sq && Number.isInteger(sq.r) && Number.isInteger(sq.c) &&
+        inBoard(sq.r, sq.c);
+    }
+    // 面板内点「断开」等本地结束会话时游戏侧没有回调，靠与面板对账发现：
+    // 会话已不在面板上则视为已断开，保留局面切回双人对弈。
+    function checkOnlineStale() {
+      if (mode !== 'online' || !onlineSession || !onlinePanel) return false;
+      if (typeof onlinePanel.getSession === 'function' &&
+          onlinePanel.getSession() === onlineSession) return false;
+      onlineSession = null;
+      onlineRole = null;
+      myColor = null;
+      onlineConnected = false;
+      undoPending = false;
+      mode = '2p';
+      selected = null;
+      selectedMoves = [];
+      return true;
+    }
+    function clearOnline() {
+      onlineSession = null;
+      onlineRole = null;
+      myColor = null;
+      onlineConnected = false;
+      undoPending = false;
+    }
+    function applyResign(loserColor, text) {
+      if (gameOver) return;
+      gameOver = true;
+      winner = opponent(loserColor);
+      selected = null;
+      selectedMoves = [];
+      if (aiTimer) { clearTimeout(aiTimer); aiTimer = null; }
+      render(text);
+      var won = winner === myColor;
+      fxBanner(boardViewport, won ? '你赢了！' : '对方获胜', won ? 'win' : 'lose');
+      fxPlay(won ? 'win' : 'lose');
+    }
+    function applyStateSync(msg) {
+      if (onlineRole !== 'guest' || !Array.isArray(msg.moves) ||
+          msg.moves.length > 1000) return;
+      // 先在临时棋盘上逐着校验重演，全部合法才提交，避免半同步局面
+      var b = initialBoard();
+      var t = RED;
+      var hist = [];
+      var mvHist = [];
+      var last = null;
+      for (var i = 0; i < msg.moves.length; i++) {
+        var mv = msg.moves[i];
+        if (!mv || !validSquare(mv.from) || !validSquare(mv.to)) {
+          render('同步失败：对方着法不合法，已忽略');
+          return;
+        }
+        var legal = legalMoves(b, t);
+        var match = null;
+        for (var j = 0; j < legal.length; j++) {
+          if (legal[j].from.r === mv.from.r && legal[j].from.c === mv.from.c &&
+              legal[j].to.r === mv.to.r && legal[j].to.c === mv.to.c) {
+            match = legal[j];
+            break;
+          }
+        }
+        if (!match) {
+          render('同步失败：对方着法不合法，已忽略');
+          return;
+        }
+        hist.push({ board: b, turn: t, lastMove: last });
+        b = applyMove(b, match);
+        mvHist.push(cloneMove(match));
+        last = match;
+        t = opponent(t);
+      }
+      board = b;
+      turn = t;
+      history = hist;
+      moveHistory = mvHist;
+      lastMove = last;
+      moveCount = mvHist.length;
+      selected = null;
+      selectedMoves = [];
+      undoPending = false;
+      var st = gameStatus(board, turn);
+      gameOver = st.over;
+      winner = st.over ? st.winner : null;
+      // 房主在客人加入前已超时/认输等终局：着法重演看不出来，按同步字段判
+      if (!gameOver && msg.gameOver &&
+          (msg.winner === RED || msg.winner === BLACK)) {
+        gameOver = true;
+        winner = msg.winner;
+      }
+      if (timer) timer.reset(turn);
+      render(gameOver
+        ? '已同步对局 · ' + (winner === RED ? '红方' : '黑方') + '胜'
+        : '已同步对局 · ' + turnText());
+    }
+    function onOnlineSession(session, role) {
+      if (destroyed) return;
+      onlineSession = session;
+      onlineRole = role;
+      myColor = role === 'host' ? RED : BLACK;
+      onlineConnected = false;
+      reset('online'); // 新联机对局从初始局面开始（同时停掉 AI）
+    }
+    function onOnlinePeerJoin() {
+      if (destroyed || mode !== 'online') return;
+      onlineConnected = true;
+      undoPending = false;
+      selected = null;
+      selectedMoves = [];
+      if (onlineRole === 'host' && onlineSession) {
+        onlineSession.send({
+          type: 'state-sync',
+          moves: moveHistory.map(cloneMove),
+          gameOver: gameOver,
+          winner: winner
+        });
+      }
+      render(gameOver
+        ? '对方已加入 · 对局已结束'
+        : '对方已加入 · ' + turnText());
+    }
+    function onOnlineMessage(msg) {
+      if (destroyed || mode !== 'online' || !msg) return;
+      switch (msg.type) {
+        case 'move': {
+          if (!onlineConnected || gameOver) return;
+          if (turn === myColor) return; // 不是对方回合（重复/乱序消息）
+          if (msg.color && msg.color !== turn) return;
+          if (!validSquare(msg.from) || !validSquare(msg.to)) return;
+          var legal = legalMoves(board, turn);
+          var match = null;
+          for (var i = 0; i < legal.length; i++) {
+            if (legal[i].from.r === msg.from.r && legal[i].from.c === msg.from.c &&
+                legal[i].to.r === msg.to.r && legal[i].to.c === msg.to.c) {
+              match = legal[i];
+              break;
+            }
+          }
+          if (!match) {
+            render('收到不合法着法，已忽略 · ' + turnText());
+            return;
+          }
+          doMove(match);
+          break;
+        }
+        case 'undo-request': {
+          if (!onlineConnected || history.length === 0) return;
+          var agreed = false;
+          try {
+            agreed = typeof window !== 'undefined' &&
+              typeof window.confirm === 'function'
+              ? window.confirm('对方请求悔棋，是否同意？')
+              : true;
+          } catch (e) { agreed = false; }
+          if (agreed) {
+            // 双方同时请求时，本次悔棋同时满足自己未决的请求，
+            // 清掉 pending 避免对方的 undo-accept 再退一步
+            undoPending = false;
+            if (onlineSession) onlineSession.send({ type: 'undo-accept', steps: 1 });
+            performUndo();
+          } else if (onlineSession) {
+            onlineSession.send({ type: 'chat', text: '我拒绝了悔棋请求' });
+            render('已拒绝对方的悔棋请求 · ' + turnText());
+          }
+          break;
+        }
+        case 'undo-accept': {
+          if (!onlineConnected || !undoPending) return;
+          undoPending = false;
+          performUndo();
+          break;
+        }
+        case 'resign': {
+          if (!onlineConnected) return;
+          applyResign(opponent(myColor), '对方认输，你胜！');
+          break;
+        }
+        case 'restart': {
+          if (!onlineConnected) return;
+          reset();
+          render('对方已重开 · ' +
+            (myColor === RED ? '你执红先行' : '你执黑，等待红方先行'));
+          break;
+        }
+        case 'state-sync': {
+          if (!onlineConnected) return;
+          applyStateSync(msg);
+          break;
+        }
+        default:
+          break; // chat 由面板显示，ready 为握手消息，均无需处理
+      }
+    }
+    function onOnlineDisconnect() {
+      if (destroyed) return;
+      var wasOnline = mode === 'online';
+      clearOnline();
+      if (wasOnline) {
+        mode = '2p';
+        selected = null;
+        selectedMoves = [];
+        render('对方已断开连接，可继续双人对弈或切换模式');
+      }
+    }
+    function onOnlineError(err, session) {
+      if (destroyed || mode !== 'online') return;
+      var message = (err && err.message) || '联机出错';
+      if (!onlineConnected && session && session.state === 'error') {
+        clearOnline();
+        reset('ai');
+        render('联机失败：' + message + '，已切回 AI 模式');
+        return;
+      }
+      status.textContent = '⚠ ' + message;
+    }
+    function mountOnlinePanel() {
+      var online = (typeof window !== 'undefined' && window.ChessOnline)
+        ? window.ChessOnline : null;
+      if (!online || typeof online.mountPanel !== 'function') return;
+      var autoJoinCode = null;
+      try {
+        var invite = typeof online.roomFromHash === 'function'
+          ? online.roomFromHash() : null;
+        if (invite && invite.game === 'xiangqi' && invite.code) {
+          autoJoinCode = invite.code;
+        }
+      } catch (e) { /* hash 解析异常时不自动加入 */ }
+      onlinePanel = online.mountPanel(onlineWrap, {
+        game: 'xiangqi',
+        autoJoinCode: autoJoinCode,
+        onMessage: onOnlineMessage,
+        onPeerJoin: onOnlinePeerJoin,
+        onDisconnect: onOnlineDisconnect,
+        onError: onOnlineError,
+        onSession: onOnlineSession
+      });
+    }
 
     applyTheme();
     reset('ai');
+    mountOnlinePanel();
 
     return {
       destroy: function () {
+        destroyed = true;
         if (aiTimer) clearTimeout(aiTimer);
         if (timer) timer.destroy();
+        if (onlinePanel) onlinePanel.destroy();
         container.innerHTML = '';
       }
     };
@@ -4533,7 +6530,7 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     global.Games.xiangqi = {
       id: 'xiangqi',
       title: '中国象棋',
-      desc: '完整规则 · 双人/五档AI',
+      desc: '完整规则 · 双人/五档AI/联机',
       mount: mount
     };
   }
@@ -5735,6 +7732,10 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     render();
     timerCall('turn', turn); // 开局轮到红方（时限默认关，选时限后从红方计）
     if (!rulesSeen()) showRules(true); // 首次进入：三步上手弹窗
+    return { destroy: function () {
+      if (aiTimer) { clearTimeout(aiTimer); aiTimer = null; }
+      timerCall('destroy');
+    } };
   }
 
   var api = {
@@ -6497,7 +8498,7 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     // 玩法提示（常显小字，控制栏下方、状态栏上方）
     var playHint = document.createElement('div');
     playHint.className = 'game-play-hint';
-    playHint.textContent = '玩法：黑先，围空多者胜；气尽提子，双停数子。';
+    playHint.textContent = '玩法：黑先，围空多者胜；气尽提子，双停数子。点「📖 规则」看详细玩法';
     playHint.style.cssText = 'text-align:center;font-size:13px;line-height:1.5;' +
       'color:#6b6257;margin:0 0 6px;padding:0 4px;';
     // 每步倒计时条（状态栏下方、棋盘上方；moveTimer 在此渲染时限选择与双方剩余）
@@ -6508,6 +8509,120 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     root.appendChild(boardViewport);
     root.appendChild(btnRow); root.appendChild(note);
     container.appendChild(root);
+
+    /* ---- 规则弹窗：首次进入三步上手，之后点「📖 规则」重看 ---- */
+    var btnRules = document.createElement('button');
+    btnRules.type = 'button';
+    btnRules.textContent = '📖 规则';
+    btnRules.setAttribute('aria-label', "查看围棋规则");
+    btnRules.style.cssText = 'padding:8px 14px;font-size:16px;border:1px solid #b08968;' +
+      'border-radius:8px;background:#fff8ec;color:#333;cursor:pointer;min-height:44px;' +
+      'touch-action:manipulation;';
+    bar.appendChild(btnRules);
+    var RULES_SEEN_KEY = "go-rules-seen-v1";
+    var rulesOverlay = null;
+    function rulesStore() {
+      try {
+        return (typeof window !== 'undefined' && window.localStorage) ||
+          (typeof localStorage !== 'undefined' ? localStorage : null);
+      } catch (e) { return null; }
+    }
+    function rulesSeen() {
+      try {
+        var store = rulesStore();
+        return !!(store && store.getItem(RULES_SEEN_KEY));
+      } catch (e) { return false; }
+    }
+    function markRulesSeen() {
+      try {
+        var store = rulesStore();
+        if (store) store.setItem(RULES_SEEN_KEY, '1');
+      } catch (e) { /* 存储不可用时静默，下次还会弹 */ }
+    }
+    function onRulesKey(e) {
+      if (e && (e.key === 'Escape' || e.keyCode === 27)) closeRules();
+    }
+    function closeRules() {
+      if (rulesOverlay) {
+        if (rulesOverlay.remove) rulesOverlay.remove();
+        else if (rulesOverlay.parentNode) rulesOverlay.parentNode.removeChild(rulesOverlay);
+        rulesOverlay = null;
+      }
+      if (typeof document !== 'undefined' && document.removeEventListener) {
+        document.removeEventListener('keydown', onRulesKey);
+      }
+      markRulesSeen();
+    }
+    function showRules(firstTime) {
+      if (rulesOverlay) return;
+      var overlay = document.createElement('div');
+      overlay.setAttribute('role', 'dialog');
+      overlay.setAttribute('aria-modal', 'true');
+      overlay.setAttribute('aria-label', "查看围棋规则");
+      overlay.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.55);' +
+        'display:flex;align-items:center;justify-content:center;padding:14px;box-sizing:border-box;' +
+        'font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;';
+      var card = document.createElement('div');
+      card.style.cssText = 'position:relative;background:#fffdf5;color:#222;border-radius:16px;' +
+        'max-width:480px;width:100%;max-height:88vh;overflow-y:auto;padding:18px 20px;' +
+        'box-sizing:border-box;box-shadow:0 12px 40px rgba(0,0,0,.35);line-height:1.55;';
+      var btnX = document.createElement('button');
+      btnX.type = 'button';
+      btnX.textContent = '✕';
+      btnX.setAttribute('aria-label', '关闭规则');
+      btnX.style.cssText = 'position:absolute;top:6px;right:6px;width:44px;height:44px;' +
+        'border:none;background:transparent;font-size:20px;color:#666;cursor:pointer;';
+      btnX.addEventListener('click', closeRules);
+      card.appendChild(btnX);
+      var title = document.createElement('div');
+      title.textContent = firstTime ? "⚫ 围棋 · 三步上手" : "📖 围棋规则";
+      title.style.cssText = 'font-size:21px;font-weight:800;text-align:center;margin-bottom:10px;';
+      card.appendChild(title);
+      var steps = document.createElement('div');
+      steps.style.cssText = 'background:#fff3d6;border:2px solid #f0c75e;border-radius:12px;' +
+        'padding:10px 14px;margin-bottom:12px;font-size:15px;';
+      ["1️⃣ 黑棋先下（人机时你执黑、AI 执白），点交叉点落子，新手建议先玩 9 路小棋盘", "2️⃣ 把对方棋子周围的「气」堵光，就能把它们提掉（吃掉）", "3️⃣ 双方都觉得没地方可下了就各「停一手」，自动数子，围得多的赢"].forEach(function (line) {
+        var d = document.createElement('div');
+        d.textContent = line;
+        d.style.cssText = 'margin:4px 0;';
+        steps.appendChild(d);
+      });
+      card.appendChild(steps);
+      [["🎯 目标", "围棋不是吃光对方，而是围地盘：终局时数「活子 + 自己围住的空」，谁多谁赢。棋子落在交叉点上，落下后不能移动。"], ["💨 什么是气", "一颗棋子上下左右相邻的空点就是它的「气」（斜角不算）。连在一起的同色棋子是一串，共享所有的气。边上的子气少、角上的子气更少，所以常说金角银边。"], ["✂️ 提子与打吃", "当一串棋子的气被对方全部堵光（只剩 0 气），这串子立刻被提掉、从棋盘上拿走，空出来的位置归对方。只剩最后一口气叫「打吃」，再不跑或不救，下一步就会被提。"], ["🚫 自杀禁着", "不能下在让自己一落子就没气的位置（等于自杀），系统会拦住。但如果这一手同时能提掉对方的棋子、提完自己就有气了，就是合法的好棋。"], ["🔁 劫争", "有时双方可以轮流提掉对方一子、局面来回重复，这叫「劫」。规则不许立刻回提造成重复局面（本版用全局同形禁着）：先去别处下一手（找劫材），等对方应了，再回来提。"], ["⏸️ 停一手与终局", "觉得棋盘上已经没有值得下的地方，点「停一手」。双方连续各停一手，对局结束并自动数子。也可以点「终局数子」随时预览当前比分（不结束对局）。"], ["🧮 数子与贴目", "按中国规则简化数子：黑方 = 黑子数 + 黑围住的空；白方 = 白子数 + 白围住的空 + 贴目 7.5。因为黑棋先下占便宜，要贴给白棋 3 又 3/4 子（折算成白加 7.5 目），所以比分带 .5、不会打平。注意：本版不自动判死子，终局前请先把对方的死子提净再双停，否则死子会被当活子计数。"], ["👁️ 活棋小提示", "一串棋如果围出两个互不相连的真眼（眼位），对方永远提不掉它，就是活棋；只有一个眼的棋最终会被提掉。下棋时先保证自己的大龙有两只眼，再去围空。"]].forEach(function (pair) {
+        var d = document.createElement('div');
+        d.style.cssText = 'margin:8px 0;font-size:15px;';
+        var head = document.createElement('span');
+        head.textContent = pair[0] + '：';
+        head.style.cssText = 'font-weight:700;';
+        var body = document.createElement('span');
+        body.textContent = pair[1];
+        d.appendChild(head);
+        d.appendChild(body);
+        card.appendChild(d);
+      });
+      var btnClose = document.createElement('button');
+      btnClose.type = 'button';
+      btnClose.textContent = firstTime ? '知道了，开始玩！🎉' : '关闭';
+      btnClose.style.cssText = 'display:block;width:100%;margin-top:14px;padding:12px 16px;' +
+        'background:#f39c12;border:1px solid #d68910;border-radius:8px;color:#fff;' +
+        'font-weight:700;font-size:17px;min-height:48px;cursor:pointer;' +
+        'touch-action:manipulation;';
+      btnClose.addEventListener('click', closeRules);
+      card.appendChild(btnClose);
+      overlay.appendChild(card);
+      overlay.addEventListener('click', function (e) {
+        if (e.target === overlay) closeRules(); // 点弹窗外关闭
+      });
+      rulesOverlay = overlay;
+      // root 可能带 transform，fixed 弹窗须挂到 body 才不会被带偏
+      var host = (document.body && document.body.appendChild) ? document.body : root;
+      host.appendChild(overlay);
+      if (typeof document !== 'undefined' && document.addEventListener) {
+        document.addEventListener('keydown', onRulesKey); // Esc 关闭
+      }
+    }
+    btnRules.addEventListener('click', function () { showRules(false); });
+    if (!rulesSeen()) showRules(true); // 首次进入：三步上手弹窗
     fxZoom(boardViewport, canvas);
 
     var game = createGame(13);
@@ -7858,7 +9973,7 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     // 玩法提示（常显小字，控制栏下方、状态栏上方）
     var playHint = document.createElement('div');
     playHint.className = 'game-play-hint';
-    playHint.textContent = '玩法：白先，将死对方王获胜；王车易位、吃过路兵、兵升变。';
+    playHint.textContent = '玩法：白先，将死对方王获胜；点「📖 规则」看各棋子走法与特殊规则。';
     playHint.style.cssText = 'text-align:center;font-size:13px;line-height:1.5;' +
       'color:#6b6257;margin:0 0 2px;padding:0 4px;';
     wrap.appendChild(playHint);
@@ -7904,6 +10019,8 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     }
     var undoBtn = controlButton('↩ 悔棋', undo);
     controlButton('🔄 重开', restart);
+    var rulesBtn = controlButton('📖 规则', function () { showRules(false); });
+    rulesBtn.setAttribute('aria-label', '查看国际象棋规则');
     var fxForToggle = chessFX();
     if (fxForToggle && typeof fxForToggle.soundToggle === 'function') {
       fxForToggle.soundToggle(controls);
@@ -8243,10 +10360,201 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
       render();
     }
 
+    /* ---- 规则弹窗：首次进入三步上手（localStorage 记已读），之后点「📖 规则」重看 ---- */
+    var RULES_SEEN_KEY = 'chess-rules-seen-v1';
+    var rulesOverlay = null;
+    function rulesStore() {
+      try {
+        return (typeof window !== 'undefined' && window.localStorage) ||
+          (typeof localStorage !== 'undefined' ? localStorage : null);
+      } catch (e) { return null; }
+    }
+    function rulesSeen() {
+      try {
+        var store = rulesStore();
+        return !!(store && store.getItem(RULES_SEEN_KEY));
+      } catch (e) { return false; }
+    }
+    function markRulesSeen() {
+      try {
+        var store = rulesStore();
+        if (store) store.setItem(RULES_SEEN_KEY, '1');
+      } catch (e) { /* 存储不可用时静默，下次还会弹 */ }
+    }
+    function closeRules() {
+      if (rulesOverlay) {
+        if (rulesOverlay.remove) rulesOverlay.remove();
+        else if (rulesOverlay.parentNode) rulesOverlay.parentNode.removeChild(rulesOverlay);
+        rulesOverlay = null;
+      }
+      markRulesSeen();
+    }
+    function showRules(firstTime) {
+      if (rulesOverlay) return;
+      var overlay = document.createElement('div');
+      overlay.setAttribute('role', 'dialog');
+      overlay.setAttribute('aria-label', '国际象棋规则');
+      overlay.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(43,33,24,.55);' +
+        'display:flex;align-items:center;justify-content:center;padding:14px;box-sizing:border-box;' +
+        'font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;';
+      var card = document.createElement('div');
+      card.style.cssText = 'background:#fffdf5;color:#2b2118;border-radius:16px;max-width:520px;width:100%;' +
+        'max-height:88vh;overflow-y:auto;padding:18px 20px;box-sizing:border-box;' +
+        'box-shadow:0 12px 40px rgba(0,0,0,.35);line-height:1.55;text-align:left;';
+      var title = document.createElement('div');
+      title.textContent = firstTime ? '♞ 国际象棋 · 三步上手' : '📖 国际象棋规则';
+      title.style.cssText = 'font-size:21px;font-weight:800;text-align:center;margin-bottom:10px;';
+      card.appendChild(title);
+
+      // 三步上手（首次突出显示，重看时也在最上面）
+      var steps = document.createElement('div');
+      steps.style.cssText = 'background:#fff3d6;border:2px solid #f0c75e;border-radius:12px;' +
+        'padding:10px 14px;margin-bottom:12px;font-size:15px;';
+      [
+        '1️⃣ 白方先走（人机模式你执白，AI 执黑）。点一枚自己的棋子选中它。',
+        '2️⃣ 绿色圆点 = 能走到的空格，绿色圆圈 = 能吃掉的对方棋子，再点一下就落子；点另一枚自己的子可改选。',
+        '3️⃣ 目标不是吃光对方，而是「将死」对方的王：让它被将军、又无处可逃、也挡不住/吃不掉进攻子。'
+      ].forEach(function (line) {
+        var d = document.createElement('div');
+        d.textContent = line;
+        d.style.cssText = 'margin:4px 0;';
+        steps.appendChild(d);
+      });
+      card.appendChild(steps);
+
+      // 细则：首次进入先折叠（点入口展开），点「📖 规则」进来直接展开
+      var details = document.createElement('div');
+      details.style.display = firstTime ? 'none' : 'block';
+
+      function sectionHead(text) {
+        var h = document.createElement('div');
+        h.textContent = text;
+        h.style.cssText = 'font-size:16px;font-weight:800;margin:14px 0 6px;color:#8a6d3b;';
+        details.appendChild(h);
+      }
+      function para(head, body) {
+        var d = document.createElement('div');
+        d.style.cssText = 'margin:7px 0;font-size:14.5px;';
+        if (head) {
+          var hs = document.createElement('span');
+          hs.textContent = head + '：';
+          hs.style.cssText = 'font-weight:700;';
+          d.appendChild(hs);
+        }
+        var bs = document.createElement('span');
+        bs.textContent = body;
+        d.appendChild(bs);
+        details.appendChild(d);
+      }
+      function pieceRow(glyph, name, diagram, body) {
+        var d = document.createElement('div');
+        d.style.cssText = 'display:flex;gap:10px;align-items:flex-start;margin:7px 0;font-size:14.5px;';
+        var g = document.createElement('span');
+        g.textContent = glyph;
+        g.style.cssText = 'font-size:28px;line-height:1.15;min-width:34px;text-align:center;color:#161616;';
+        var txt = document.createElement('span');
+        var head = document.createElement('b');
+        head.textContent = name + ' ';
+        var dia = document.createElement('span');
+        dia.textContent = diagram + ' ';
+        dia.style.cssText = 'color:#2e7d32;font-weight:700;letter-spacing:1px;';
+        txt.appendChild(head);
+        txt.appendChild(dia);
+        txt.appendChild(document.createTextNode(body));
+        d.appendChild(g);
+        d.appendChild(txt);
+        details.appendChild(d);
+      }
+
+      sectionHead('♟ 各棋子怎么走');
+      pieceRow('♚', '王', '↖↑↗ ←♚→ ↙↓↘',
+        '横、竖、斜任意方向走 1 格。不能走到被对方攻击的格子，也不能和对方王贴在一起；王永远不能被真正吃掉。');
+      pieceRow('♛', '后', '←→ ↑↓ ↖↗↙↘',
+        '横、竖、斜任意方向走任意格，是最强的子（相当于车＋象）。不能跳过棋子，路上被挡就停在挡子前。');
+      pieceRow('♜', '车', '←→ ↑↓',
+        '横或竖走任意格。不能斜走、不能跳子。');
+      pieceRow('♝', '象', '↖↗↙↘',
+        '斜线走任意格。不能跳子；因为只走斜线，一辈子只待在同一种颜色的格子上。');
+      pieceRow('♞', '马', '日字：直走 2 格再拐 1 格',
+        '走「日」字（横/竖 2 格＋垂直 1 格，落点共 8 个）。马是唯一能跳过棋子的子，中间有没有子都不影响。');
+      pieceRow('♟', '兵', '↑ 直进 · ↖↗ 斜吃',
+        '只能向前走（白兵向上、黑兵向下），不能后退。平时前进 1 格；在起始位置第一次可前进 2 格（中间和落点都须是空格）。正前方有子就被堵住、不能吃它；吃子时才斜前方走 1 格。');
+
+      sectionHead('⚔️ 吃子');
+      para('', '走到对方棋子所在的格子，就把那枚子吃掉移出棋盘（王除外，不能被吃）。不能吃自己的子。后、车、象不能越过棋子去吃后面的子；马可以跳过去吃。兵比较特殊：直进不吃子，斜走才吃子。');
+
+      sectionHead('👑 兵升变');
+      para('', '兵走到对方底线（白兵到第 8 横线、黑兵到第 1 横线）时立刻升变，可选升为后 ♛、车 ♜、象 ♝、马 ♞ 任意一种（不受原有数量限制，可以有第二个后）。一般升后最强，偶尔升马能一步将军。落子后会弹窗让你选。');
+
+      sectionHead('🏰 王车易位（特殊走法：一局最多一次）');
+      para('怎么走', '王向车的方向横移 2 格，车自动跳到王的另一侧贴着王。点王、再点横移 2 格的高亮格即可。向右（王翼）叫短易位，向左（后翼）叫长易位。作用是把王藏到角落、顺便把车调到中间。');
+      para('条件（须同时满足）', '① 王和那侧的车从开局起都没动过；② 王和车之间没有其他棋子；③ 王当前没被将军，王经过的格子和落点都不被对方攻击（后翼易位时车经过的最边上那格被攻击没关系）。任一条件不满足就不能易位，动过王或车后永久失去该侧易位权。');
+
+      sectionHead('👻 吃过路兵（特殊吃法）');
+      para('', '对方兵在起始位置一次前进 2 格，正好越过你兵的斜吃格、停在你兵旁边时，你可以在紧接着的这一回合，像它只走了 1 格那样斜进它身后的空格，把它吃掉。例：白兵在 e5，黑兵从 d7 直冲 d5，白可走 e5→d6 并吃掉 d5 的黑兵。只能立刻吃，拖过这一回合就失效。');
+
+      sectionHead('♚ 将军、将死与逼和');
+      para('将军', '你的子攻击到对方王，就是「将军」。被将军一方必须马上应将：移开王、用子挡住攻击线、或吃掉进攻子（马的将军挡不了，只能移王或吃马）。任何让自己王仍被攻击的走法都不合法（比如把挡在王前面的子挪开），游戏不会让你走。');
+      para('将死', '被将军且没有任何合法走法能解围，就是将死，进攻方获胜，棋局结束。');
+      para('逼和', '轮到你走、你没被将军，却一枚子都走不了（全被堵死或一动就送王），叫逼和，判和棋——优势方最容易翻车的陷阱，残局领先时别把对方堵死。');
+
+      sectionHead('🤝 和棋情形');
+      para('逼和', '见上：未被将军但无子可走。');
+      para('50 步规则', '连续 50 回合（双方各走 50 步）既没吃子、也没推进过兵，判和棋。');
+      para('子力不足', '剩下的子无论如何都不可能将死对方时判和，如王对王、王＋单象对王、王＋单马对王。');
+      para('', '以上和棋本游戏都会自动判定。若开启了每步倒计时，超时一方判负。');
+
+      sectionHead('💡 小白提示');
+      para('', '开局先出马、象抢占中心，尽早王车易位藏好王；别一上来就把后冲出去。走之前先看一眼：这步会不会把子白送给对方吃、自己的王有没有被偷袭。选中棋子后绿点/绿圈就是全部合法落点，放心点。');
+
+      card.appendChild(details);
+
+      if (firstTime) {
+        var btnDetails = document.createElement('button');
+        btnDetails.type = 'button';
+        btnDetails.textContent = '📖 查看详细规则（各子走法 / 易位 / 吃过路兵…）';
+        btnDetails.style.cssText = 'display:block;width:100%;margin-top:4px;padding:11px 14px;' +
+          'font-size:15px;font-weight:700;min-height:44px;box-sizing:border-box;border-radius:10px;' +
+          'cursor:pointer;border:2px solid #c89b5a;background:#fff;color:#8a6d3b;';
+        btnDetails.addEventListener('click', function () {
+          var open = details.style.display !== 'none';
+          details.style.display = open ? 'none' : 'block';
+          btnDetails.textContent = open
+            ? '📖 查看详细规则（各子走法 / 易位 / 吃过路兵…）' : '收起详细规则 ▲';
+        });
+        card.appendChild(btnDetails);
+      }
+
+      var btnClose = document.createElement('button');
+      btnClose.type = 'button';
+      btnClose.textContent = firstTime ? '知道了，开始玩！🎉' : '关闭';
+      btnClose.style.cssText = 'display:block;width:100%;margin-top:14px;padding:12px 14px;' +
+        'background:#c89b5a;border:2px solid #b58863;color:#fff;font-weight:700;font-size:17px;' +
+        'min-height:48px;box-sizing:border-box;border-radius:10px;cursor:pointer;';
+      btnClose.addEventListener('click', closeRules);
+      card.appendChild(btnClose);
+
+      overlay.appendChild(card);
+      overlay.addEventListener('click', function (e) {
+        if (e.target === overlay) closeRules(); // 点弹窗外关闭
+      });
+      rulesOverlay = overlay;
+      // wrap 可能带缩放变换，fixed 弹窗挂到 body 才不会被带偏
+      var host = (document.body && document.body.appendChild) ? document.body : wrap;
+      host.appendChild(overlay);
+    }
+
     render();
+    if (!rulesSeen()) showRules(true); // 首次进入弹三步上手，关闭后记已读不再弹
 
     return {
       destroy: function () {
+        // 卸载时只移除弹窗、不记已读（没真正关掉弹窗下次还应弹）
+        if (rulesOverlay) {
+          if (rulesOverlay.remove) rulesOverlay.remove();
+          else if (rulesOverlay.parentNode) rulesOverlay.parentNode.removeChild(rulesOverlay);
+          rulesOverlay = null;
+        }
         cancelAi();
         if (timer) timer.destroy();
         container.innerHTML = '';
@@ -9219,7 +11527,7 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     // 玩法提示（常显小字，控制栏下方、状态栏上方）
     var playHint = document.createElement('div');
     playHint.className = 'game-play-hint';
-    playHint.textContent = '玩法：夺下对方军旗获胜；大吃小、工兵挖雷、炸弹同归，铁路快行、行营保命。';
+    playHint.textContent = '玩法：夺下对方军旗获胜；大吃小、工兵挖雷、炸弹同归，铁路快行、行营保命。点「📖 规则」看详细玩法';
     playHint.style.cssText = 'text-align:center;font-size:13px;line-height:1.5;' +
       'color:#6b6257;margin:0 0 6px;padding:0 4px;';
     root.appendChild(playHint);
@@ -9257,6 +11565,120 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     hint.style.cssText = 'text-align:center;font-size:12px;color:#666;margin-top:8px;line-height:1.5;';
     root.appendChild(hint);
     container.appendChild(root);
+
+    /* ---- 规则弹窗：首次进入三步上手，之后点「📖 规则」重看 ---- */
+    var btnRules = document.createElement('button');
+    btnRules.type = 'button';
+    btnRules.textContent = '📖 规则';
+    btnRules.setAttribute('aria-label', "查看军棋规则");
+    btnRules.style.cssText = 'padding:8px 14px;font-size:16px;border:1px solid #b08968;' +
+      'border-radius:8px;background:#fff8ec;color:#333;cursor:pointer;min-height:44px;' +
+      'touch-action:manipulation;';
+    bar.appendChild(btnRules);
+    var RULES_SEEN_KEY = "junqi-rules-seen-v1";
+    var rulesOverlay = null;
+    function rulesStore() {
+      try {
+        return (typeof window !== 'undefined' && window.localStorage) ||
+          (typeof localStorage !== 'undefined' ? localStorage : null);
+      } catch (e) { return null; }
+    }
+    function rulesSeen() {
+      try {
+        var store = rulesStore();
+        return !!(store && store.getItem(RULES_SEEN_KEY));
+      } catch (e) { return false; }
+    }
+    function markRulesSeen() {
+      try {
+        var store = rulesStore();
+        if (store) store.setItem(RULES_SEEN_KEY, '1');
+      } catch (e) { /* 存储不可用时静默，下次还会弹 */ }
+    }
+    function onRulesKey(e) {
+      if (e && (e.key === 'Escape' || e.keyCode === 27)) closeRules();
+    }
+    function closeRules() {
+      if (rulesOverlay) {
+        if (rulesOverlay.remove) rulesOverlay.remove();
+        else if (rulesOverlay.parentNode) rulesOverlay.parentNode.removeChild(rulesOverlay);
+        rulesOverlay = null;
+      }
+      if (typeof document !== 'undefined' && document.removeEventListener) {
+        document.removeEventListener('keydown', onRulesKey);
+      }
+      markRulesSeen();
+    }
+    function showRules(firstTime) {
+      if (rulesOverlay) return;
+      var overlay = document.createElement('div');
+      overlay.setAttribute('role', 'dialog');
+      overlay.setAttribute('aria-modal', 'true');
+      overlay.setAttribute('aria-label', "查看军棋规则");
+      overlay.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.55);' +
+        'display:flex;align-items:center;justify-content:center;padding:14px;box-sizing:border-box;' +
+        'font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;';
+      var card = document.createElement('div');
+      card.style.cssText = 'position:relative;background:#fffdf5;color:#222;border-radius:16px;' +
+        'max-width:480px;width:100%;max-height:88vh;overflow-y:auto;padding:18px 20px;' +
+        'box-sizing:border-box;box-shadow:0 12px 40px rgba(0,0,0,.35);line-height:1.55;';
+      var btnX = document.createElement('button');
+      btnX.type = 'button';
+      btnX.textContent = '✕';
+      btnX.setAttribute('aria-label', '关闭规则');
+      btnX.style.cssText = 'position:absolute;top:6px;right:6px;width:44px;height:44px;' +
+        'border:none;background:transparent;font-size:20px;color:#666;cursor:pointer;';
+      btnX.addEventListener('click', closeRules);
+      card.appendChild(btnX);
+      var title = document.createElement('div');
+      title.textContent = firstTime ? "🎖️ 军棋 · 三步上手" : "📖 军棋规则";
+      title.style.cssText = 'font-size:21px;font-weight:800;text-align:center;margin-bottom:10px;';
+      card.appendChild(title);
+      var steps = document.createElement('div');
+      steps.style.cssText = 'background:#fff3d6;border:2px solid #f0c75e;border-radius:12px;' +
+        'padding:10px 14px;margin-bottom:12px;font-size:15px;';
+      ["1️⃣ 红方先走（人机时你执红、AI 执蓝），点自己的一颗棋子，绿点是能走的位置、绿框是能攻击的敌子", "2️⃣ 大吃小：用大官吃小官，工兵挖地雷，炸弹和谁碰都同归于尽", "3️⃣ 冲进对方大本营夺下军旗就赢！"].forEach(function (line) {
+        var d = document.createElement('div');
+        d.textContent = line;
+        d.style.cssText = 'margin:4px 0;';
+        steps.appendChild(d);
+      });
+      card.appendChild(steps);
+      [["👑 大小顺序", "司令 > 军长 > 师长 > 旅长 > 团长 > 营长 > 连长 > 排长 > 工兵。大吃小：攻击方大则吃掉对方并占位；小碰大则自己被吃、对方不动；同级相碰同归于尽。每方 25 子：司令、军长各 1，师长、旅长、团长、营长各 2，连长、排长、工兵各 3，炸弹 2、地雷 3、军旗 1。"], ["⛏️ 工兵挖雷", "工兵是最小的官，但只有工兵能挖地雷：工兵碰地雷，地雷被挖掉、工兵活着占位。其他任何棋子（包括司令和炸弹）碰地雷都同归于尽。工兵在铁路上还能任意转弯（见下）。"], ["💣 炸弹同归", "炸弹碰任何棋子都同归于尽，不管对方是司令还是工兵，也不管是炸弹主动撞上去还是被撞。唯一例外：炸弹夺军旗直接获胜。留着炸弹对付对方的大官最划算。"], ["💥 地雷", "地雷不能移动，只能埋在最后两行守家。除了工兵，谁碰谁和它一起没。所以冲进对方后排前，先想想那颗不动的棋子是不是雷。"], ["🚂 铁路与公路", "普通格子（公路）每次走一格、上下左右；只有挨着行营时才能斜走。带条纹的铁路格可以沿直线一口气走任意格，但不能转弯、不能越过棋子；工兵在铁路上可以任意转弯绕行，是全场跑得最快的。中间的山界只有左、中、右三条路能过。"], ["⛺ 行营", "每方 5 个圆形行营是安全区：站在行营里的棋子不能被攻击，但可以正常走出、也能从行营里吃出去。开局行营是空的，把大官或工兵藏进行营歇脚很安全。"], ["🏠 大本营与夺旗", "每方底线有两个大本营，军旗藏在其中一个里面（另一个常埋地雷，小心！）。任何棋子夺下军旗立刻获胜；对方无棋可动也判负。注意：棋子一旦走进大本营就不能再移动，别把大官困死在里面。司令阵亡时，该方军旗会亮出来示众。"], ["🙈 明棋与暗棋", "明棋双方棋子都看得见，适合新手学规则。暗棋只能看自己的子，对方棋子背朝上，交战时才翻开判定大小——要靠记忆和试探猜对方是什么。双人暗棋换人时有遮挡交接，别偷看；人机暗棋时 AI 也看不到你的子面，只靠推断。"], ["🧩 布阵", "点「预设布阵」用现成阵型，「随机布阵」换一副新阵。布阵规矩：军旗必须在大本营、地雷只在最后两行、炸弹不能在第一行、行营开局留空。"]].forEach(function (pair) {
+        var d = document.createElement('div');
+        d.style.cssText = 'margin:8px 0;font-size:15px;';
+        var head = document.createElement('span');
+        head.textContent = pair[0] + '：';
+        head.style.cssText = 'font-weight:700;';
+        var body = document.createElement('span');
+        body.textContent = pair[1];
+        d.appendChild(head);
+        d.appendChild(body);
+        card.appendChild(d);
+      });
+      var btnClose = document.createElement('button');
+      btnClose.type = 'button';
+      btnClose.textContent = firstTime ? '知道了，开始玩！🎉' : '关闭';
+      btnClose.style.cssText = 'display:block;width:100%;margin-top:14px;padding:12px 16px;' +
+        'background:#f39c12;border:1px solid #d68910;border-radius:8px;color:#fff;' +
+        'font-weight:700;font-size:17px;min-height:48px;cursor:pointer;' +
+        'touch-action:manipulation;';
+      btnClose.addEventListener('click', closeRules);
+      card.appendChild(btnClose);
+      overlay.appendChild(card);
+      overlay.addEventListener('click', function (e) {
+        if (e.target === overlay) closeRules(); // 点弹窗外关闭
+      });
+      rulesOverlay = overlay;
+      // root 可能带 transform，fixed 弹窗须挂到 body 才不会被带偏
+      var host = (document.body && document.body.appendChild) ? document.body : root;
+      host.appendChild(overlay);
+      if (typeof document !== 'undefined' && document.addEventListener) {
+        document.addEventListener('keydown', onRulesKey); // Esc 关闭
+      }
+    }
+    btnRules.addEventListener('click', function () { showRules(false); });
+    if (!rulesSeen()) showRules(true); // 首次进入：三步上手弹窗
     fxZoom(boardWrap, boardEl);
     installDragGuard(boardWrap);
 
@@ -9533,6 +11955,10 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     });
 
     render(); // mount 时为布阵阶段，不启动倒计时，首次选子才 turn
+    return { destroy: function () {
+      if (aiTimer) { clearTimeout(aiTimer); aiTimer = null; }
+      timerCall('destroy');
+    } };
   }
 
   var api = {
@@ -9587,19 +12013,23 @@ ORDER.forEach(function(o){
   d.onclick=function(){location.href='board.html'};
   home.appendChild(d);
 });
+var currentGame=null;
 function openGame(id){
+  if(currentGame&&currentGame.destroy){try{currentGame.destroy()}catch(e){}}
   home.style.display='none';
   var v=document.getElementById('gameView'); v.style.display='block';
   document.getElementById('gameTitle').textContent=window.Games[id].title;
   var m=document.getElementById('gameMount'); m.innerHTML='';
-  window.Games[id].mount(m);
+  currentGame=window.Games[id].mount(m)||null;
   window.scrollTo(0,0);
 }
 function goHome(){
+  if(currentGame&&currentGame.destroy){try{currentGame.destroy()}catch(e){} currentGame=null;}
   document.getElementById('gameView').style.display='none';
   document.getElementById('gameMount').innerHTML='';
   home.style.display='grid';
 }
+try{var inv=window.ChessOnline&&ChessOnline.roomFromHash&&ChessOnline.roomFromHash();if(inv&&(inv.game==='gomoku'||inv.game==='xiangqi'))openGame(inv.game);}catch(e){}
 </script>
 </body>
 </html>
