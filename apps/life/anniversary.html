@@ -38,6 +38,20 @@
   h2{font-size:15px;margin:2px 0 6px}
   #toast{position:fixed;left:50%;bottom:34px;transform:translateX(-50%) translateY(20px);background:rgba(51,38,30,.92);color:#fff;padding:11px 18px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;max-width:90vw;text-align:center;z-index:9}
   #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .bgpick{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .swatch{width:44px;height:44px;border-radius:12px;border:2px solid transparent;cursor:pointer;padding:0;background-size:cover;background-position:center}
+  .swatch[aria-pressed="true"]{border-color:#c75146;box-shadow:0 0 0 2px #fff,0 0 0 4px #c75146}
+  .swatch.none{background:#f1ede9;color:#96887d;font-size:12px}
+  .bgops{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .bgops button{border:1px solid #eadfd5;background:#fff;border-radius:10px;padding:9px 14px;cursor:pointer;font-size:14px}
+  #bgPreview{width:72px;height:44px;border-radius:10px;object-fit:cover;display:none}
+  .item.hasbg{border-radius:14px;padding:14px;margin:8px 0;border-bottom:0;background-size:cover;background-position:center;color:#fff;position:relative;overflow:hidden}
+  .item.hasbg::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(20,12,8,.62),rgba(20,12,8,.34) 65%,rgba(20,12,8,.18))}
+  .item.hasbg>*{position:relative;z-index:1}
+  .item.hasbg .meta{color:rgba(255,255,255,.88)}
+  .item.hasbg .badge{background:rgba(255,255,255,.9)}
+  .item.hasbg .ops button{background:rgba(255,255,255,.88)}
+  .hero.hasbg{background-size:cover;background-position:center;text-shadow:0 1px 8px rgba(0,0,0,.45)}
   .foot{color:#c0b2a6;font-size:12px;line-height:1.7;text-align:center}
 </style>
 <link rel="stylesheet" href="/apps/assets/enhance.css?v=20261216"></head>
@@ -70,6 +84,15 @@
     </select>
     <label for="note">备注（可选）</label>
     <input id="note" type="text" placeholder="如：提前准备礼物" maxlength="60">
+    <label>卡片背景（可选）</label>
+    <div class="bgpick" id="bgPick" role="group" aria-label="预设背景"></div>
+    <div class="bgops" style="margin-top:10px">
+      <button type="button" id="bgUploadBtn">上传本地图片</button>
+      <img id="bgPreview" alt="背景预览">
+      <button type="button" id="bgClearBtn" style="display:none">移除背景</button>
+      <input type="file" id="bgFile" accept="image/*" hidden>
+    </div>
+    <p class="hint" style="margin:8px 2px 0">图片会压缩后只存本机浏览器，不上传。创建后点「编辑」可随时更换。</p>
     <button class="add" id="addBtn" type="button">添加</button>
     <button class="add" id="cancelBtn" type="button" style="display:none;background:#f1ede9;color:#7a6a5e;margin-top:8px">取消编辑</button>
   </div>
@@ -101,6 +124,75 @@ var $=function(id){return document.getElementById(id)};
 var KEY="life_anniversary_v1";
 var TYPE_LABEL={yearly:"每年重复",countdown:"倒计时",since:"累计天数"};
 var editingId=null;
+var PRESETS={rose:"linear-gradient(135deg,#c75146,#e08a5a)",ocean:"linear-gradient(135deg,#1d5c7a,#3fa7c4)",
+  forest:"linear-gradient(135deg,#2e5c3e,#7fb069)",violet:"linear-gradient(135deg,#5b3a8e,#b565a7)",
+  sunset:"linear-gradient(135deg,#8e2f56,#f2a65a)",night:"linear-gradient(135deg,#141c33,#3a4a7a)"};
+var PRESET_LABEL={rose:"玫瑰",ocean:"海洋",forest:"森林",violet:"紫罗兰",sunset:"晚霞",night:"夜空"};
+var currentBg="";
+function bgCss(bg){
+  if(!bg)return"";
+  if(bg.indexOf("preset:")===0)return PRESETS[bg.slice(7)]||"";
+  if(bg.indexOf("data:image/")===0)return 'url("'+bg+'")';
+  return"";
+}
+function applyBg(el,bg){
+  var css=bgCss(bg);
+  if(css){el.classList.add("hasbg");el.style.backgroundImage=css}
+  else{el.classList.remove("hasbg");el.style.backgroundImage=""}
+}
+function syncBgPicker(){
+  document.querySelectorAll("#bgPick .swatch").forEach(function(b){
+    b.setAttribute("aria-pressed",b.dataset.bg===currentBg?"true":"false")});
+  var img=$("bgPreview"),clear=$("bgClearBtn");
+  if(currentBg.indexOf("data:image/")===0){img.src=currentBg;img.style.display="block"}
+  else{img.removeAttribute("src");img.style.display="none"}
+  clear.style.display=currentBg?"":"none";
+}
+function buildBgPicker(){
+  var box=$("bgPick");
+  var none=document.createElement("button");
+  none.type="button";none.className="swatch none";none.dataset.bg="";none.textContent="无";
+  none.setAttribute("aria-label","无背景");box.appendChild(none);
+  Object.keys(PRESETS).forEach(function(k){
+    var b=document.createElement("button");
+    b.type="button";b.className="swatch";b.dataset.bg="preset:"+k;
+    b.style.backgroundImage=PRESETS[k];b.title=PRESET_LABEL[k];
+    b.setAttribute("aria-label","预设背景："+PRESET_LABEL[k]);box.appendChild(b);
+  });
+  box.addEventListener("click",function(e){
+    var b=e.target.closest(".swatch");if(!b)return;
+    currentBg=b.dataset.bg;syncBgPicker();
+  });
+  $("bgUploadBtn").onclick=function(){$("bgFile").click()};
+  $("bgClearBtn").onclick=function(){currentBg="";syncBgPicker()};
+  $("bgFile").addEventListener("change",function(e){
+    var f=e.target.files[0];e.target.value="";if(!f)return;
+    if(f.type.indexOf("image/")!==0){toast("请选择图片文件");return}
+    compressImage(f).then(function(data){
+      currentBg=data;syncBgPicker();toast("背景图片已压缩（约 "+Math.round(data.length*3/4/1024)+"KB），保存后生效");
+    }).catch(function(){toast("图片读取失败，换一张试试")});
+  });
+  syncBgPicker();
+}
+/* 压缩：最长边 900px，JPEG 质量递减到约 180KB 内，适配 localStorage 配额 */
+function compressImage(file){
+  return new Promise(function(resolve,reject){
+    var url=URL.createObjectURL(file),img=new Image();
+    img.onload=function(){
+      URL.revokeObjectURL(url);
+      var scale=Math.min(1,900/Math.max(img.width,img.height));
+      var c=document.createElement("canvas");
+      c.width=Math.max(1,Math.round(img.width*scale));
+      c.height=Math.max(1,Math.round(img.height*scale));
+      c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+      var q=0.78,data=c.toDataURL("image/jpeg",q);
+      while(data.length>245000&&q>0.4){q-=0.1;data=c.toDataURL("image/jpeg",q)}
+      resolve(data);
+    };
+    img.onerror=function(){URL.revokeObjectURL(url);reject(new Error("bad image"))};
+    img.src=url;
+  });
+}
 
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 var toastTimer=null;
@@ -111,7 +203,7 @@ function toast(t){
 function load(){
   try{var a=JSON.parse(localStorage.getItem(KEY)||"[]");return Array.isArray(a)?a:[]}catch(e){return[]}
 }
-function save(a){try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){toast("保存失败：浏览器存储不可用")}}
+function save(a){try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){toast("保存失败：浏览器存储已满，可删减带背景图片的日子")}}
 function parseDate(s){
   var p=String(s).split("-");
   return new Date(+p[0],+p[1]-1,+p[2]);
@@ -170,7 +262,7 @@ function render(){
   list.innerHTML="";
   items.forEach(function(x){
     var it=x.item,c=x.c;
-    var div=document.createElement("div");div.className="item";
+    var div=document.createElement("div");div.className="item";applyBg(div,it.bg||"");
     var badgeCls=c.unit==="就是今天"?"badge today":(c.unit.indexOf("已过")>=0?"badge past":"badge");
     div.innerHTML='<div class="info"><div class="name"></div><div class="meta"></div></div>'
       +'<div class="'+badgeCls+'"><div class="n">'+c.badge+'</div><div class="u">'+esc(c.unit)+'</div></div>'
@@ -194,12 +286,12 @@ function render(){
   var hero=$("hero");
   if(heroes.length){
     var h=heroes[0].c.hero;
-    hero.style.display="block";
+    hero.style.display="block";applyBg(hero,heroes[0].item.bg||"");
     hero.innerHTML='<div class="t">最近的日子</div><div class="big">'
       +(h.days===0?"就是今天":h.days+" <small>天后</small>")
       +'</div><div class="s"></div>';
     hero.querySelector(".s").textContent=h.name+" · "+fmt(h.date);
-  }else{hero.style.display="none"}
+  }else{hero.style.display="none";applyBg(hero,"")}
   var due=items.filter(function(x){
     return x.c.hero&&x.c.hero.days<=(typeof x.item.remind==="number"?x.item.remind:3);
   });
@@ -213,12 +305,12 @@ function startEdit(it){
   editingId=it.id;
   $("name").value=it.name;$("date").value=it.date;$("type").value=it.type;$("note").value=it.note||"";
   $("remind").value=String(typeof it.remind==="number"?it.remind:3);
-  $("formTitle").textContent="编辑日子";$("addBtn").textContent="保存修改";
+  currentBg=it.bg||"";syncBgPicker();$("formTitle").textContent="编辑日子";$("addBtn").textContent="保存修改";
   $("cancelBtn").style.display="block";
   window.scrollTo({top:0,behavior:"smooth"});
 }
 function cancelEdit(){
-  editingId=null;
+  editingId=null;currentBg="";syncBgPicker();
   $("name").value="";$("note").value="";
   $("formTitle").textContent="添加一个日子";$("addBtn").textContent="添加";
   $("cancelBtn").style.display="none";
@@ -231,12 +323,12 @@ $("addBtn").onclick=function(){
   var items=load();
   if(editingId){
     items=items.map(function(it){
-      return it.id===editingId?{id:it.id,name:name,date:date,type:type,note:note,remind:remind,pinned:it.pinned}:it;
+      return it.id===editingId?{id:it.id,name:name,date:date,type:type,note:note,remind:remind,pinned:it.pinned,bg:currentBg}:it;
     });
     save(items);cancelEdit();render();toast("已保存修改");
   }else{
-    items.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),name:name,date:date,type:type,note:note,remind:remind});
-    save(items);$("name").value="";$("note").value="";render();toast("已添加「"+name+"」");
+    items.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),name:name,date:date,type:type,note:note,remind:remind,bg:currentBg});
+    save(items);$("name").value="";$("note").value="";currentBg="";syncBgPicker();render();toast("已添加「"+name+"」");
   }
 };
 $("exportBtn").onclick=function(){
@@ -255,7 +347,7 @@ $("importFile").addEventListener("change",function(e){
       if(x&&x.name&&x.date&&!cur.some(function(c){return c.name===x.name&&c.date===x.date})){
         cur.push({id:Date.now().toString(36)+added,name:String(x.name),date:String(x.date),
           type:["yearly","countdown","since"].indexOf(x.type)>=0?x.type:"yearly",
-          note:String(x.note||""),remind:typeof x.remind==="number"?x.remind:3,pinned:!!x.pinned});
+          note:String(x.note||""),remind:typeof x.remind==="number"?x.remind:3,pinned:!!x.pinned,bg:(typeof x.bg==="string"&&(x.bg.indexOf("preset:")===0||x.bg.indexOf("data:image/")===0)&&x.bg.length<400000)?x.bg:""});
         added++;
       }
     });
@@ -277,7 +369,7 @@ $("calcB").addEventListener("input",calcDates);
   var t=today0();
   var pad=function(n){return(n<10?"0":"")+n};
   $("date").value=t.getFullYear()+"-"+pad(t.getMonth()+1)+"-"+pad(t.getDate());
-  $("calcA").value=$("date").value;calcDates();
+  $("calcA").value=$("date").value;calcDates();buildBgPicker();
   render();
 })();
 </script>
