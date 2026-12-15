@@ -12144,7 +12144,6 @@ function fxAnim(el, mode) {
   // spacing: 字距 px（行楷两字易粘连，拉开一点）。
   var PIECE_FONTS = [
     { id: 'kaiti', name: '楷体', family: '"KaiTi","STKaiti","Kaiti SC","楷体",serif', weight: 700, stroke: 0.3, size: 1.08, spacing: 1 },
-    { id: 'lishu', name: '隶书', family: '"LiSu","STLiti","隶书","KaiTi",serif', weight: 700, stroke: 0.25, size: 1.05, spacing: 1 },
     { id: 'heiti', name: '黑体粗', family: '"SimHei","STHeiti","PingFang SC","Microsoft YaHei","黑体",sans-serif', weight: 800, stroke: 0.15, size: 1, spacing: 1 },
     { id: 'songti', name: '宋体', family: '"SimSun","STSong","Songti SC","宋体",serif', weight: 700, stroke: 0.35, size: 1.08, spacing: 1 },
     { id: 'xingkai', name: '行楷', family: '"STXingkai","华文行楷","Xingkai SC","KaiTi","STKaiti",cursive', weight: 700, stroke: 0.3, size: 1.22, spacing: 2 },
@@ -12155,7 +12154,7 @@ function fxAnim(el, mode) {
     return PIECE_FONTS[0];
   }
   // 六版配色（设置里「配色」切换、持久化）：每版红蓝棋子底/字
-  // 对比度均 >5.8:1，棋盘底色与棋子拉开，六种字体下都清晰。
+  // 对比度均 >5.8:1，棋盘底色与棋子拉开，五种字体下都清晰。
   var COLOR_SCHEMES = [
     { id: 'classic', name: '经典红蓝', desc: '红底白字/深蓝底白字，浅色棋盘',
       red: { bg: ['#a93226', '#7b241c'], border: '#641e16', ink: '#ffffff' },
@@ -12267,7 +12266,11 @@ function fxAnim(el, mode) {
     var colorSchemeId = 'classic';
     try {
       var savedFont = window.localStorage && window.localStorage.getItem('junqi-piece-font');
-      if (savedFont) pieceFontId = pieceFont(savedFont).id;
+      if (savedFont) {
+        // 已下线的字体（如隶书 lishu）自动切回楷体并写回存档
+        pieceFontId = pieceFont(savedFont).id;
+        if (savedFont !== pieceFontId) window.localStorage.setItem('junqi-piece-font', pieceFontId);
+      }
       var savedScheme = window.localStorage && window.localStorage.getItem('junqi-color-scheme');
       if (savedScheme) colorSchemeId = colorScheme(savedScheme).id;
     } catch (e) {}
@@ -13004,6 +13007,7 @@ function fxAnim(el, mode) {
       pieceFontId = pieceFont(fontSelect.value).id;
       fontSelect.style.fontFamily = pieceFont(pieceFontId).family;
       try { window.localStorage.setItem('junqi-piece-font', pieceFontId); } catch (e) {}
+      render(); // 立即重渲染棋盘，切换字体马上显现（不用点棋盘）
     });
     schemeSelect.addEventListener('change', function () {
       colorSchemeId = colorScheme(schemeSelect.value).id;
