@@ -55,6 +55,8 @@
       <div class="dim"><b>J / P</b><br>判断 / 感知<br>面对外部世界的态度</div>
     </div>
     <button class="primary" id="btn-start">开始测试</button>
+    <button class="ghost" id="btn-continue" style="width:100%;margin-top:10px" hidden>继续上次测试</button>
+    <div id="history"></div>
     <p class="note">结果仅供自我探索参考，不构成心理诊断。</p>
   </section>
 
@@ -81,7 +83,12 @@
     <div class="tags" id="r-fields"></div>
     <h3>🌱 成长建议</h3>
     <p class="desc" id="r-growth"></p>
-    <button class="primary" id="btn-retest" style="margin-top:18px">重新测试</button>
+    <div style="display:flex;gap:10px;margin-top:18px">
+      <button class="ghost" id="btn-copy" style="flex:1">📋 复制结果</button>
+      <button class="ghost" id="btn-share" style="flex:1">🔗 复制分享链接</button>
+    </div>
+    <p class="note" id="share-msg"></p>
+    <button class="primary" id="btn-retest" style="margin-top:8px">重新测试</button>
     <p class="note">百分比表示该维度的倾向强度，接近 50% 说明两面都比较均衡。</p>
   </section>
 </div>
@@ -219,6 +226,40 @@ if (typeof document !== 'undefined' && document.getElementById('screen-start')) 
     {v:2,t:'不太符合'}, {v:1,t:'非常不符合'}
   ];
   var answers = new Array(QUESTIONS.length).fill(0), idx = 0;
+  var PROG_KEY = 'mbti_progress_v1', HIST_KEY = 'mbti_history_v1', lastResult = null;
+  function saveProgress(){
+    try { localStorage.setItem(PROG_KEY, JSON.stringify({answers:answers, idx:idx})); } catch(e){}
+  }
+  function clearProgress(){ try { localStorage.removeItem(PROG_KEY); } catch(e){} }
+  function loadHistory(){ try { return JSON.parse(localStorage.getItem(HIST_KEY) || '[]'); } catch(e){ return []; } }
+  function showHistory(){
+    var h = loadHistory(), box = $('history');
+    if (!h.length) { box.innerHTML = ''; return; }
+    box.innerHTML = '<h3>🕘 历史记录</h3>' + h.slice(0, 5).map(function(x){
+      return '<div class="row"><div class="lab"><span><b>' + x.type + '</b> ' + (TYPES[x.type] ? TYPES[x.type].nick : '') +
+        '</span><span>' + x.date + '</span></div></div>';
+    }).join('');
+  }
+  function resultText(){
+    if (!lastResult) return '';
+    var info = TYPES[lastResult.type], lines = ['我的 MBTI 类型：' + lastResult.type + '（' + info.nick + '）'];
+    DIMS.forEach(function(d){
+      var det = lastResult.detail[d.key];
+      lines.push(d.pos + ' ' + d.posName + ' ' + det.posPct + '% / ' + d.neg + ' ' + d.negName + ' ' + det.negPct + '%');
+    });
+    lines.push(info.desc);
+    return lines.join('\n');
+  }
+  function copyText(t, okMsg){
+    function done(ok){ $('share-msg').textContent = ok ? okMsg : '复制失败，请长按手动复制'; }
+    if (navigator.clipboard && navigator.clipboard.writeText)
+      navigator.clipboard.writeText(t).then(function(){ done(true); }).catch(function(){ done(false); });
+    else {
+      var ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select();
+      try { done(document.execCommand('copy')); } catch(e){ done(false); }
+      ta.remove();
+    }
+  }
   var $ = function(id){ return document.getElementById(id); };
   function show(id){
     ['screen-start','screen-quiz','screen-result'].forEach(function(s){ $(s).hidden = s !== id; });
@@ -236,7 +277,7 @@ if (typeof document !== 'undefined' && document.getElementById('screen-start')) 
       b.className = 'opt' + (answers[idx] === o.v ? ' sel' : '');
       b.textContent = o.t;
       b.onclick = function(){
-        answers[idx] = o.v;
+        answers[idx] = o.v; saveProgress();
         if (idx < QUESTIONS.length - 1) { idx++; renderQ(); }
         else renderResult();
       };
@@ -244,8 +285,15 @@ if (typeof document !== 'undefined' && document.getElementById('screen-start')) 
     });
     $('btn-prev').style.visibility = idx === 0 ? 'hidden' : 'visible';
   }
-  function renderResult(){
+  function renderResult(fromShare){
     var r = computeResult(answers), info = TYPES[r.type];
+    lastResult = r;
+    if (!fromShare) {
+      clearProgress();
+      var h = loadHistory();
+      h.unshift({type:r.type, date:new Date().toLocaleDateString('zh-CN')});
+      try { localStorage.setItem(HIST_KEY, JSON.stringify(h.slice(0, 20))); } catch(e){}
+    }
     $('r-type').textContent = r.type;
     $('r-nick').textContent = info.nick;
     $('r-desc').textContent = info.desc;
@@ -267,9 +315,44 @@ if (typeof document !== 'undefined' && document.getElementById('screen-start')) 
     tags('r-fields', info.fields);
     show('screen-result');
   }
-  function reset(){ answers = new Array(QUESTIONS.length).fill(0); idx = 0; }
+  function reset(){ answers = new Array(QUESTIONS.length).fill(0); idx = 0; clearProgress(); }
   $('btn-start').onclick = function(){ reset(); show('screen-quiz'); renderQ(); };
-  $('btn-prev').onclick = function(){ if (idx > 0) { idx--; renderQ(); } };
+  $('btn-prev').onclick = function(){ if (idx > 0) { idx--; saveProgress(); renderQ(); } };
+  $('btn-copy').onclick = function(){ copyText(resultText(), '结果已复制，可粘贴分享'); };
+  $('btn-share').onclick = function(){
+    var code = answers.join('');
+    var url = location.href.split('#')[0] + '#r=' + code;
+    copyText(url, '分享链接已复制，对方打开即可看到同一结果');
+  };
+  $('btn-continue').onclick = function(){
+    try {
+      var sv = JSON.parse(localStorage.getItem(PROG_KEY) || 'null');
+      if (sv && sv.answers && sv.answers.length === QUESTIONS.length) {
+        answers = sv.answers; idx = Math.min(sv.idx || 0, QUESTIONS.length - 1);
+        show('screen-quiz'); renderQ(); return;
+      }
+    } catch(e){}
+    $('btn-continue').hidden = true;
+  };
+  /* 初始化：分享链接还原 / 断点续测提示 / 历史 */
+  (function init(){
+    showHistory();
+    var m = /#r=([1-5]{60})/.exec(location.hash || '');
+    if (m) {
+      answers = m[1].split('').map(function(c){ return +c; });
+      renderResult(true);
+      $('share-msg').textContent = '这是分享链接还原的结果，点「重新测试」可测自己的。';
+      return;
+    }
+    try {
+      var sv = JSON.parse(localStorage.getItem(PROG_KEY) || 'null');
+      if (sv && sv.answers && sv.answers.some(function(v){ return v > 0; })) {
+        var done = sv.answers.filter(function(v){ return v > 0; }).length;
+        $('btn-continue').textContent = '继续上次测试（已答 ' + done + ' / ' + QUESTIONS.length + ' 题）';
+        $('btn-continue').hidden = false;
+      }
+    } catch(e){}
+  })();
   $('btn-restart').onclick = function(){ reset(); show('screen-start'); };
   $('btn-retest').onclick = function(){ reset(); show('screen-quiz'); renderQ(); };
 }

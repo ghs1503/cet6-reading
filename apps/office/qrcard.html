@@ -30,9 +30,18 @@ button.sec{background:#e2e8f0;color:#334155}.hint{font-size:12px;color:#94a3b8;l
 <div class="row"><div><label>网站</label><input id="site" placeholder="https://example.com"></div><div><label>微信（写入备注）</label><input id="wechat" placeholder="微信号"></div></div>
 <label>地址</label><input id="address" placeholder="省 市 区 街道门牌">
 <label>备注</label><textarea id="note" placeholder="一句话介绍自己"></textarea>
+<label>二维码尺寸（下载 PNG）</label>
+<select id="qrSize" style="width:100%;padding:11px 12px;border:1px solid #cbd5e1;border-radius:10px;font-size:15px;background:#fff">
+<option value="220">标准 220px（屏幕分享）</option>
+<option value="440">高清 440px</option>
+<option value="660">印刷 660px</option></select>
+<p class="hint" id="byteHint"></p>
 <div class="btns"><button id="pngBtn">下载二维码 PNG</button><button class="sec" id="vcfBtn">下载 .vcf 名片</button><button class="sec" id="copyBtn">复制 vCard 文本</button><button class="sec" onclick="window.print()">打印名片</button></div>
 <p class="hint" id="msg"></p>
 <p class="hint">技术说明：二维码由 CDN 库 qrcodejs 1.0.0（cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js）在浏览器本地绘制，首次打开需联网加载该库；若加载失败，仍可下载 .vcf 文件或复制 vCard 文本分享。中文姓名用 UTF-8 编码，绝大多数手机扫码可正确识别。</p>
+<label>从 vCard 文本导入（粘贴 BEGIN:VCARD… 整段）</label>
+<textarea id="importText" placeholder="BEGIN:VCARD&#10;VERSION:3.0&#10;FN:张三&#10;…&#10;END:VCARD"></textarea>
+<div class="btns"><button class="sec" id="importBtn">填入表单</button><button class="sec" id="clearBtn">清空名片</button></div>
 <div id="vcardText"></div></section>
 <section class="card" style="padding:0;background:transparent;box-shadow:none"><div class="biz">
 <h2 id="cardName">你的姓名</h2><div class="role" id="cardRole"></div><div class="co" id="cardCo"></div>
@@ -61,10 +70,13 @@ function render(){const name=$('name').value.trim();
  $('cardRole').textContent=$('title').value.trim();
  $('cardCo').textContent=$('company').value.trim();
  const text=buildVCard();$('vcardText').textContent=text;
+ const bytes=new TextEncoder().encode(text).length;
+ $('byteHint').textContent='vCard 约 '+bytes+' 字节'+(bytes>600?'，内容偏多二维码会很密，印刷建议边长 4cm 以上或删减备注':
+   bytes>350?'，印刷建议边长 3cm 以上':'，疏密适中，印刷边长 2.5cm 以上即可')+'。生成后请用手机相机扫一次自测。';
  const box=$('qr');box.innerHTML='';
  if(!name){box.innerHTML='填写姓名后<br>二维码显示在这里'}
  else if(typeof QRCode==='undefined'){box.innerHTML='二维码库未加载<br>请联网后刷新页面<br>或下载 .vcf 分享';$('msg').textContent='CDN 二维码库加载失败（可能离线），.vcf 下载与复制功能仍可用。'}
- else{try{new QRCode(box,{text:text,width:220,height:220,correctLevel:QRCode.CorrectLevel.M});$('msg').textContent=''}
+ else{try{const sz=+$('qrSize').value||220;new QRCode(box,{text:text,width:sz,height:sz,correctLevel:QRCode.CorrectLevel.M});$('msg').textContent=''}
   catch(e){box.innerHTML='内容过长，二维码生成失败<br>请删减备注后重试'}}
  const data={};fields.forEach(f=>data[f]=$(f).value);
  try{localStorage.setItem('qrcard-draft',JSON.stringify(data))}catch(e){}}
@@ -77,6 +89,23 @@ $('pngBtn').onclick=()=>{const canvas=$('qr').querySelector('canvas');const img=
  if(canvas){canvas.toBlob(b=>download(b,name),'image/png')}
  else if(img&&img.src){const a=document.createElement('a');a.href=img.src;a.download=name;a.click()}
  else $('msg').textContent='二维码尚未生成，请先填写姓名并确保已联网加载二维码库。'};
+$('qrSize').addEventListener('change',render);
+$('clearBtn').onclick=()=>{if(!confirm('清空名片内容？'))return;
+ fields.forEach(f=>$(f).value='');try{localStorage.removeItem('qrcard-draft')}catch(e){}render();};
+$('importBtn').onclick=()=>{
+ const raw=$('importText').value;
+ if(!/BEGIN:VCARD/i.test(raw)){$('msg').textContent='没找到 BEGIN:VCARD，请粘贴完整的 vCard 文本。';return;}
+ const get=re=>{const m=re.exec(raw);return m?m[1].trim().replace(/\\;/g,';').replace(/\\,/g,','):'';};
+ const note=get(/^NOTE[^:]*:(.*)$/im);
+ const wechat=/微信[:：]\s*([^；;]+)/.exec(note);
+ const vals={name:get(/^FN[^:]*:(.*)$/im),title:get(/^TITLE[^:]*:(.*)$/im),
+  company:get(/^ORG[^:]*:(.*)$/im),phone:get(/^TEL[^:]*:(.*)$/im),
+  email:get(/^EMAIL[^:]*:(.*)$/im),site:get(/^URL[^:]*:(.*)$/im),
+  address:(get(/^ADR[^:]*:(.*)$/im).split(';').filter(Boolean).join(' ')),
+  wechat:wechat?wechat[1].trim():'',
+  note:note.replace(/微信[:：][^；;]*/,'').replace(/^[；;]\s*/,'').trim()};
+ fields.forEach(f=>{if(vals[f])$(f).value=vals[f];});
+ render();$('msg').textContent='已从 vCard 填入表单，请核对后下载。';};
 (function init(){try{const d=JSON.parse(localStorage.getItem('qrcard-draft')||'null');
  if(d)fields.forEach(f=>$(f).value=d[f]||'')}catch(e){}
  render()})();

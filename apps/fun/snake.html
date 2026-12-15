@@ -57,6 +57,10 @@
       <option value="normal" selected>普通 · 中速</option>
       <option value="hard">困难 · 快速</option>
     </select>
+    <select id="wallmode" aria-label="边界模式">
+      <option value="wall" selected>撞墙结束</option>
+      <option value="wrap">穿墙模式</option>
+    </select>
     <button class="primary" id="btn-main">▶ 开始游戏</button>
     <button class="ghost" id="btn-pause" hidden>⏸ 暂停</button>
   </div>
@@ -69,7 +73,8 @@
     <button class="down" data-dir="down" aria-label="下">▼</button>
   </div>
 
-  <p class="hint">电脑：方向键 / WASD 移动，空格暂停<br>手机：在棋盘上滑动，或点下方方向按钮<br>每吃 5 个果子速度提升一档；最高分保存在本机</p>
+  <div id="board-scores" style="background:#1e293b;border-radius:12px;padding:12px 16px;margin-top:14px"></div>
+  <p class="hint">电脑：方向键 / WASD 移动，空格暂停<br>手机：在棋盘上滑动，或点下方方向按钮<br>每吃 5 个果子速度提升一档；最高分与前 10 名成绩保存在本机<br>穿墙模式下蛇从对面出来，只怕咬到自己</p>
 </div>
 
 <script>
@@ -98,7 +103,7 @@ function createGame(opts){
     cols:cols, rows:rows,
     snake:[{x:cx,y:cy},{x:cx-1,y:cy},{x:cx-2,y:cy}],
     dir:{x:1,y:0}, pendingDir:{x:1,y:0},
-    food:null, score:0, eaten:0, alive:true, won:false
+    food:null, score:0, eaten:0, alive:true, won:false, wrap:!!opts.wrap
   };
   return placeFood(state, opts.rng);
 }
@@ -114,7 +119,10 @@ function step(state, rng){
   if (!state.alive || state.won) return state;
   state.dir = state.pendingDir;
   var head = {x:state.snake[0].x + state.dir.x, y:state.snake[0].y + state.dir.y};
-  if (head.x < 0 || head.y < 0 || head.x >= state.cols || head.y >= state.rows) {
+  if (state.wrap) {
+    head.x = (head.x + state.cols) % state.cols;
+    head.y = (head.y + state.rows) % state.rows;
+  } else if (head.x < 0 || head.y < 0 || head.x >= state.cols || head.y >= state.rows) {
     state.alive = false; state.deadReason = 'wall'; return state;
   }
   var eating = state.food && head.x === state.food.x && head.y === state.food.y;
@@ -150,6 +158,18 @@ if (typeof document !== 'undefined' && document.getElementById('cv')) {
   var high = 0;
   try { high = parseInt(localStorage.getItem(HIGH_KEY), 10) || 0; } catch(e) {}
   var game = createGame(), timer = null, running = false, paused = false;
+  var BOARD_KEY = 'snake_leaderboard_v1';
+  function loadBoard(){ try { return JSON.parse(localStorage.getItem(BOARD_KEY) || '[]'); } catch(e){ return []; } }
+  function showBoard(){
+    var list = loadBoard(), box = $('board-scores');
+    var names = {easy:'简单', normal:'普通', hard:'困难'};
+    if (!list.length) { box.innerHTML = '<b>🏆 本机排行榜</b><div style="color:#94a3b8;font-size:13px;margin-top:6px">还没有成绩，打完一局自动上榜（前 10 名）</div>'; return; }
+    box.innerHTML = '<b>🏆 本机排行榜</b>' + list.map(function(x, i){
+      return '<div style="display:flex;justify-content:space-between;font-size:14px;padding:5px 0;border-bottom:1px solid #334155">' +
+        '<span>' + (i + 1) + '. ' + x.score + ' 分</span><span style="color:#94a3b8">' +
+        (names[x.diff] || x.diff) + (x.wrap ? ' · 穿墙' : '') + ' · ' + x.date + '</span></div>';
+    }).join('');
+  }
 
   function difficulty(){ return $('difficulty').value; }
   function draw(){
@@ -215,6 +235,14 @@ if (typeof document !== 'undefined' && document.getElementById('cv')) {
     running = false; paused = false;
     clearTimeout(timer);
     var isRecord = game.score > high;
+    if (game.score > 0) {
+      var list = loadBoard();
+      list.push({score:game.score, diff:difficulty(), wrap:!!game.wrap,
+        date:new Date().toLocaleDateString('zh-CN')});
+      list.sort(function(a, b){ return b.score - a.score; });
+      try { localStorage.setItem(BOARD_KEY, JSON.stringify(list.slice(0, 10))); } catch(e){}
+      showBoard();
+    }
     if (isRecord) {
       high = game.score;
       try { localStorage.setItem(HIGH_KEY, String(high)); } catch(e) {}
@@ -227,7 +255,7 @@ if (typeof document !== 'undefined' && document.getElementById('cv')) {
       ' · 得分 ' + game.score + (isRecord ? ' · 🎉 新纪录！' : ' · 最高分 ' + high));
   }
   function start(){
-    game = createGame();
+    game = createGame({wrap: $('wallmode').value === 'wrap'});
     running = true; paused = false;
     $('overlay').hidden = true;
     $('btn-main').textContent = '↻ 重新开始';
@@ -282,7 +310,7 @@ if (typeof document !== 'undefined' && document.getElementById('cv')) {
     if (Math.max(Math.abs(dx), Math.abs(dy)) < 24) return;   // 太短视为点击
     turn(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up'));
   });
-  draw(); syncHud();
+  draw(); syncHud(); showBoard();
 }
 </script>
 </body>

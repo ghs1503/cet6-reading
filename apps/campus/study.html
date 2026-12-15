@@ -16,6 +16,13 @@ button.ghost{background:#eef1ff;border:0;padding:9px 14px;border-radius:10px;cur
 .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:560px){.row{grid-template-columns:1fr}}
 table{width:100%;border-collapse:collapse;font-size:13px}th,td{border:1px solid #e3e7f2;padding:6px;text-align:center;vertical-align:top}th{background:#eef1ff}
 .course{background:#e8edff;border-radius:8px;padding:5px;margin:2px 0;text-align:left}
+.course .time{display:block;font-size:12px;font-weight:600;color:#334155}
+td.period{background:#f8fafc;color:#64748b;font-weight:700;vertical-align:middle}
+td.period small{display:block;font-size:10px;font-weight:400;color:#94a3b8;line-height:1.25}
+details{margin-top:14px;border-top:1px solid #e8edf5;padding-top:10px}summary{cursor:pointer;font-weight:600}
+.period-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:8px;margin-top:10px}
+.period-row{display:flex;align-items:center;gap:6px;font-size:13px;color:#556}
+.period-row input{margin:0;padding:7px;font-size:14px}.period-row span{white-space:nowrap}
 .item{border:1px solid #e3e7f2;border-radius:10px;padding:10px;margin:8px 0;display:flex;justify-content:space-between;gap:8px;align-items:center}
 .big{font-size:30px;font-weight:700;color:#5b7cfa}.muted{color:#778;font-size:13px;line-height:1.6}
 .res{background:#f6f8ff;border-radius:10px;padding:12px;white-space:pre-wrap;line-height:1.75;margin-top:10px}
@@ -49,9 +56,28 @@ canvas{max-width:100%;background:#fff;border:1px solid #e3e7f2;border-radius:10p
 <input type="file" id="courseImg" accept="image/*">
 <button class="ghost" onclick="ocrCourse()">识别图片文字</button> <span id="ocrState" class="muted"></span>
 <label>方式二：复制文本粘贴（每行一门课，格式容错）</label>
-<textarea id="courseText" placeholder="示例：&#10;高等数学 周一 1-2节 教3-201&#10;大学物理 星期三 第3-4节 实验楼105&#10;英语听说 周五 5-6节 外语楼302"></textarea>
+<textarea id="courseText" placeholder="示例：&#10;高等数学 周一 1-2节 08:00-09:40 教3-201&#10;大学物理 星期三 第3-4节 实验楼105&#10;英语听说 周五 14:00-15:40 外语楼302"></textarea>
 <button class="act" onclick="importCourses()">解析并导入</button><button class="ghost" onclick="clearData('courses')">清空课表</button>
-<h3>周课表</h3><div style="overflow-x:auto"><table id="courseTable"></table></div></div></section>
+<p class="muted">每行可写节次、写具体时间（08:00-08:45），或两者都写；只写时间自动推断节次，只写节次按下方节次预设显示时间。</p>
+<h3>手动添加课程</h3>
+<div class="row"><div><label>课程名 *</label><input id="mcName" placeholder="高等数学"></div>
+<div><label>星期</label><select id="mcDay"><option value="0">周一</option><option value="1">周二</option><option value="2">周三</option><option value="3">周四</option><option value="4">周五</option><option value="5">周六</option><option value="6">周日</option></select></div>
+<div><label>开始节次</label><select id="mcStart" onchange="updateMcHint()"></select></div>
+<div><label>结束节次</label><select id="mcEnd" onchange="updateMcHint()"></select></div>
+<div><label>开始时间（选填）</label><input id="mcStartTime" type="time"></div>
+<div><label>结束时间（选填）</label><input id="mcEndTime" type="time"></div>
+<div><label>地点</label><input id="mcPlace" placeholder="教3-201"></div></div>
+<p class="muted" id="mcTimeHint"></p>
+<button class="act" onclick="addCourseManual()">添加到课表</button>
+<details>
+<summary>⏰ 节次时间设置（第 1–12 节预设，可按本校作息修改）</summary>
+<div class="period-grid" id="periodEditor"></div>
+<button class="ghost" onclick="savePeriodTimes()">保存节次时间</button>
+<button class="ghost" onclick="resetPeriodTimes()">恢复默认作息</button>
+<p class="muted">没填自定义时间的课程会跟随这里的时间；已填自定义时间的课程不受影响。设置保存在本机浏览器。</p>
+</details>
+<h3>周课表</h3><div style="overflow-x:auto"><table id="courseTable"></table></div>
+<div id="courseList"></div></div></section>
 
 <section id="exams"><div class="card"><h2>考试日程</h2>
 <div id="examList"></div>
@@ -121,20 +147,107 @@ showTab('home');
 function clearData(k){if(confirm('确定清空？')){store.set(k,[]);renderAll()}}
 // 课程表
 const WEEK=['周一','周二','周三','周四','周五','周六','周日'];
+
+// ---- 节次时间预设（1-12 节默认大学作息，可编辑，存本地；两处页面共用同一 key）----
+const PERIOD_KEY="campus_period_times_v1";
+const DEFAULT_PERIOD_TIMES=[null,
+ {start:"08:00",end:"08:45"},{start:"08:55",end:"09:40"},{start:"10:00",end:"10:45"},{start:"10:55",end:"11:40"},
+ {start:"14:00",end:"14:45"},{start:"14:55",end:"15:40"},{start:"16:00",end:"16:45"},{start:"16:55",end:"17:40"},
+ {start:"19:00",end:"19:45"},{start:"19:55",end:"20:40"},{start:"20:50",end:"21:35"},{start:"21:45",end:"22:30"}];
+function isValidTime(s){const m=/^(\d{1,2}):([0-5]\d)$/.exec(String(s||"").trim());return !!m&&+m[1]<=23;}
+function normTime(s){const m=/^(\d{1,2}):([0-5]\d)$/.exec(String(s||"").trim());return m?String(+m[1]).padStart(2,"0")+":"+m[2]:"";}
+function loadPeriodTimes(){
+  try{const raw=JSON.parse(localStorage.getItem(PERIOD_KEY)||"null");
+    if(Array.isArray(raw)&&raw.length===13&&raw.slice(1).every(p=>p&&isValidTime(p.start)&&isValidTime(p.end)&&normTime(p.start)<normTime(p.end)))
+      return raw.map((p,i)=>i===0?null:{start:normTime(p.start),end:normTime(p.end)});
+  }catch(e){}
+  return DEFAULT_PERIOD_TIMES.map(p=>p?{...p}:null);
+}
+let periodTimes=loadPeriodTimes();
+// 课程实际起止时间：填了自定义时间用自定义；没填（含旧数据无此字段）按节次预设
+function effectiveTime(c){
+  if(isValidTime(c.startTime)&&isValidTime(c.endTime))return{start:normTime(c.startTime),end:normTime(c.endTime),custom:true};
+  const s=periodTimes[Math.min(12,Math.max(1,c.start||1))],e=periodTimes[Math.min(12,Math.max(1,c.end||c.start||1))];
+  return{start:s.start,end:e.end,custom:false};
+}
+function timeLabel(c){const t=effectiveTime(c);return t.start+"-"+t.end;}
+// 只有具体时间、没写节次时，按预设推断落在第几节（用于课表格子定位）
+function inferPeriods(startTime,endTime){
+  let start=1,end=1,best=1e9;
+  for(let p=1;p<=12;p++){const d=Math.abs(toMin(periodTimes[p].start)-toMin(startTime));if(d<best){best=d;start=p;}}
+  best=1e9;
+  for(let p=start;p<=12;p++){const d=Math.abs(toMin(periodTimes[p].end)-toMin(endTime));if(d<best){best=d;end=p;}}
+  return{start,end:Math.max(start,end)};
+}
+function toMin(s){const[a,b]=normTime(s).split(":");return +a*60+ +b;}
+// 解析一行里的具体时间，如 08:00-08:45 / 8:00~8:45 / 08：00－08：45；无效或结束<=开始则忽略
+function parseTimeRange(line){
+  const m=line.match(/(\d{1,2})[:：]([0-5]\d)\s*[-~～—–至]\s*(\d{1,2})[:：]([0-5]\d)/);
+  if(!m)return null;
+  const start=normTime(m[1]+":"+m[2]),end=normTime(m[3]+":"+m[4]);
+  if(!isValidTime(start)||!isValidTime(end)||end<=start)return{startTime:"",endTime:"",raw:m[0]};
+  return{startTime:start,endTime:end,raw:m[0]};
+}
+
+function renderPeriodEditor(){
+  $('periodEditor').innerHTML=periodTimes.slice(1).map((p,i)=>
+    `<div class="period-row"><span>第${i+1}节</span><input type="time" class="pt-start" data-p="${i+1}" value="${p.start}"><span>–</span><input type="time" class="pt-end" data-p="${i+1}" value="${p.end}"></div>`).join('');
+}
+function savePeriodTimes(){
+  const next=[null];
+  for(let p=1;p<=12;p++){
+    const s=document.querySelector(`.pt-start[data-p="${p}"]`).value;
+    const e=document.querySelector(`.pt-end[data-p="${p}"]`).value;
+    if(!isValidTime(s)||!isValidTime(e)||e<=s){alert('第'+p+'节时间不对：结束须晚于开始');return}
+    next.push({start:s,end:e});
+  }
+  periodTimes=next;localStorage.setItem(PERIOD_KEY,JSON.stringify(periodTimes));
+  renderCourses();updateMcHint();alert('节次时间已保存');
+}
+function resetPeriodTimes(){
+  periodTimes=DEFAULT_PERIOD_TIMES.map(p=>p?{...p}:null);
+  localStorage.setItem(PERIOD_KEY,JSON.stringify(periodTimes));
+  renderPeriodEditor();renderCourses();updateMcHint();
+}
+function updateMcHint(){
+  const s=+$('mcStart').value||1,e=+$('mcEnd').value||s;
+  $('mcTimeHint').textContent='具体时间留空时按节次预设：第'+s+'–'+e+'节为 '+periodTimes[s].start+'-'+periodTimes[e].end+'；填了则以你填的为准。';
+}
+function addCourseManual(){
+  const name=$('mcName').value.trim();
+  if(!name){alert('请填写课程名');return}
+  const start=+$('mcStart').value,end=+$('mcEnd').value;
+  if(end<start){alert('结束节次不能小于开始节次');return}
+  const startTime=$('mcStartTime').value,endTime=$('mcEndTime').value;
+  if(!!startTime!==!!endTime){alert('开始/结束时间要么都填，要么都留空（留空按节次预设）');return}
+  if(startTime&&endTime<=startTime){alert('结束时间必须晚于开始时间');return}
+  const list=store.get('courses',[]);
+  list.push({name,day:+$('mcDay').value,start,end,startTime,endTime,place:$('mcPlace').value.trim()});
+  store.set('courses',list);$('mcName').value='';$('mcPlace').value='';
+  $('mcStartTime').value='';$('mcEndTime').value='';renderAll();
+}
+function delCourse(i){const list=store.get('courses',[]);list.splice(i,1);store.set('courses',list);renderAll()}
+
 function parseCourses(text){
   const out=[];
-  text.split(/\n+/).map(s=>s.trim()).filter(Boolean).forEach(line=>{
+  String(text||'').split(/\n+/).map(s=>s.trim()).filter(Boolean).forEach(line=>{
     const wm=line.match(/(?:周|星期)([一二三四五六日天])/); if(!wm)return;
     const day='一二三四五六日'.indexOf(wm[1]==='天'?'日':wm[1]);
+    const tr=parseTimeRange(line);
     const sm=line.match(/第?\s*(\d{1,2})\s*[-~至]\s*(\d{1,2})\s*节/)||line.match(/第\s*(\d{1,2})\s*节/);
-    const start=sm?+sm[1]:1, end=sm&&sm[2]?+sm[2]:start;
-    let rest=line.replace(wm[0],'').replace(sm?sm[0]:'','').trim();
+    let start,end;
+    if(sm){start=+sm[1];end=sm[2]?+sm[2]:start;}
+    else if(tr&&tr.startTime){({start,end}=inferPeriods(tr.startTime,tr.endTime));}
+    else{start=1;end=1;}
+    start=Math.min(12,Math.max(1,start));end=Math.min(12,Math.max(start,end));
+    let rest=line.replace(wm[0],'').replace(sm?sm[0]:'','').replace(tr?tr.raw:'','').trim();
     const parts=rest.split(/\s+/).filter(Boolean);
     let place=''; if(parts.length>1 && /楼|教|室|馆|场|[A-Za-z]?\d{3,}/.test(parts[parts.length-1])) place=parts.pop();
-    out.push({name:parts.join(' ')||'未命名课程',day,start,end,place});
+    out.push({name:parts.join(' ')||'未命名课程',day,start,end,
+      startTime:tr?tr.startTime:'',endTime:tr?tr.endTime:'',place});
   }); return out;
 }
-function importCourses(){const list=parseCourses($('courseText').value);if(!list.length){alert('没解析到课程，请按示例格式：课程名 周一 1-2节 地点');return}
+function importCourses(){const list=parseCourses($('courseText').value);if(!list.length){alert('没解析到课程，请按示例格式：课程名 周一 1-2节 08:00-09:40 地点');return}
   store.set('courses',store.get('courses',[]).concat(list));renderAll();alert('导入 '+list.length+' 门课')}
 async function ocrCourse(){const f=$('courseImg').files[0];if(!f){alert('先选图片');return}
   if(typeof Tesseract==='undefined'){$('ocrState').textContent='OCR 库加载失败（需联网），可改用文本粘贴';return}
@@ -142,11 +255,21 @@ async function ocrCourse(){const f=$('courseImg').files[0];if(!f){alert('先选�
   try{const r=await Tesseract.recognize(f,'chi_sim+eng');$('courseText').value=r.data.text;$('ocrState').textContent='识别完成，请检查修正后点「解析并导入」'}
   catch(e){$('ocrState').textContent='识别失败：'+e.message}}
 function renderCourses(){const cs=store.get('courses',[]);let h='<tr><th>节次</th>'+WEEK.map(w=>'<th>'+w+'</th>').join('')+'</tr>';
-  for(let s=1;s<=12;s++){h+='<tr><td>'+s+'</td>';for(let d=0;d<7;d++){const c=cs.filter(x=>x.day===d&&x.start<=s&&x.end>=s);
-    h+='<td>'+c.map(x=>`<div class="course"><b>${x.name}</b><br>${x.start}-${x.end}节 ${x.place||''}</div>`).join('')+'</td>'}h+='</tr>'}
+  const occupied={};
+  cs.forEach(x=>{for(let p=(x.start||1)+1;p<=(x.end||x.start||1);p++)occupied[p+'-'+x.day]=true;});
+  for(let s=1;s<=12;s++){h+='<tr><td class="period">'+s+'<small>'+periodTimes[s].start+'<br>'+periodTimes[s].end+'</small></td>';
+    for(let d=0;d<7;d++){if(occupied[s+'-'+d])continue;
+      const c=cs.filter(x=>x.day===d&&(x.start||1)===s);
+      const span=c.length?Math.max(...c.map(x=>(x.end||x.start||1)-(x.start||1)+1)):1;
+      h+='<td'+(span>1?' rowspan="'+span+'"':'')+'>'+c.map(x=>
+        `<div class="course"><b>${esc(x.name)}</b><span class="time">🕐 ${timeLabel(x)}</span>${x.place?'📍 '+esc(x.place):''}</div>`).join('')+'</td>'}
+    h+='</tr>'}
   $('courseTable').innerHTML=h;
-  const today=(new Date().getDay()+6)%7;const tc=cs.filter(x=>x.day===today).sort((a,b)=>a.start-b.start);
-  $('today').innerHTML='今天'+WEEK[today]+'：'+(tc.length?tc.map(x=>`${x.start}-${x.end}节 ${x.name} ${x.place||''}`).join('；'):'暂无课程（或未导入课表）');
+  $('courseList').innerHTML=cs.length?cs.map((x,i)=>
+    `<div class="item"><span><b>${esc(x.name)}</b> <span class="muted">${WEEK[x.day]||''} 第${x.start}-${x.end}节 · ${timeLabel(x)}${x.place?' · '+esc(x.place):''}</span></span><button class="ghost" onclick="delCourse(${i})">删除</button></div>`).join(''):'';
+  const today=(new Date().getDay()+6)%7;
+  const tc=cs.filter(x=>x.day===today).sort((a,b)=>effectiveTime(a).start.localeCompare(effectiveTime(b).start));
+  $('today').innerHTML='今天'+WEEK[today]+'：'+(tc.length?tc.map(x=>`${timeLabel(x)} ${esc(x.name)}${x.place?' '+esc(x.place):''}`).join('；'):'暂无课程（或未导入课表）');
 }
 // 考试
 function addExam(){if(!$('exName').value||!$('exTime').value){alert('填科目和时间');return}
@@ -317,5 +440,8 @@ function renderTodos(){const list=store.get('todos',[]);
 function toggleTodo(i){const list=store.get('todos',[]);list[i].done=!list[i].done;store.set('todos',list);renderTodos()}
 function delTodo(i){const list=store.get('todos',[]);list.splice(i,1);store.set('todos',list);renderTodos()}
 function renderAll(){renderCourses();renderExams();renderCheck();renderTodos()}
+for(let i=1;i<=12;i++){$('mcStart').innerHTML+='<option value="'+i+'">第 '+i+' 节</option>';$('mcEnd').innerHTML+='<option value="'+i+'">第 '+i+' 节</option>';}
+$('mcStart').value='1';$('mcEnd').value='2';
+renderPeriodEditor();updateMcHint();
 renderAll();fitLabels();remind();
 </script><p style="text-align:center;padding:16px"><a href="../">← 返回应用中心</a> · <a href="schedule.html">课表生成</a> · <a href="gpa.html">绩点计算</a> · <a href="club.html">社团招新</a></p></body></html>

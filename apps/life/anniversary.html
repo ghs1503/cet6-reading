@@ -60,17 +60,39 @@
       <option value="countdown">一次性倒计时（考试 / 出发日）</option>
       <option value="since">累计天数（在一起 / 坚持打卡）</option>
     </select>
+    <label for="remind">提前提醒（打开本页时在顶部提示）</label>
+    <select id="remind">
+      <option value="0">当天提醒</option>
+      <option value="1">提前 1 天</option>
+      <option value="3" selected>提前 3 天</option>
+      <option value="7">提前 7 天</option>
+      <option value="30">提前 30 天</option>
+    </select>
     <label for="note">备注（可选）</label>
     <input id="note" type="text" placeholder="如：提前准备礼物" maxlength="60">
     <button class="add" id="addBtn" type="button">添加</button>
     <button class="add" id="cancelBtn" type="button" style="display:none;background:#f1ede9;color:#7a6a5e;margin-top:8px">取消编辑</button>
   </div>
 
+  <div class="card" id="remindBox" style="display:none;border:1.5px solid #e8b4a6">
+    <h2>🔔 近期提醒</h2><div id="remindList" style="font-size:14px;line-height:1.9"></div>
+  </div>
   <div class="card">
     <h2>我的日子</h2>
     <div id="list"></div>
+    <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+      <button type="button" id="exportBtn" style="border:1px solid #eadfd5;background:#fff;border-radius:10px;padding:9px 14px;cursor:pointer">导出 JSON 备份</button>
+      <button type="button" id="importBtn" style="border:1px solid #eadfd5;background:#fff;border-radius:10px;padding:9px 14px;cursor:pointer">导入 JSON</button>
+      <input type="file" id="importFile" accept=".json,application/json" hidden>
+    </div>
   </div>
-  <p class="foot">2 月 29 日的生日/纪念日，在非闰年按 2 月 28 日计算。<br>换浏览器或清缓存会丢失记录，重要日子请另行备份。</p>
+  <div class="card">
+    <h2>日期计算器</h2>
+    <label for="calcA">起始日期</label><input id="calcA" type="date">
+    <label for="calcB">结束日期</label><input id="calcB" type="date">
+    <p id="calcOut" style="font-size:14px;line-height:1.8;margin:12px 0 0"></p>
+  </div>
+  <p class="foot">2 月 29 日的生日/纪念日，在非闰年按 2 月 28 日计算。<br>换浏览器或清缓存会丢失记录，可用上方「导出 JSON 备份」。农历显示由浏览器 Intl 历法换算（不支持的浏览器自动隐藏）。</p>
 </div>
 <div id="toast"></div>
 <script>
@@ -103,6 +125,11 @@ function sameDayInYear(orig,year){
   if(dt.getMonth()!==m){dt=new Date(year,m+1,0)} /* 2/29 -> 2/28 */
   return dt;
 }
+function fmtLunar(d){
+  try{
+    return new Intl.DateTimeFormat("zh-CN-u-ca-chinese",{month:"long",day:"numeric"}).format(d);
+  }catch(e){return ""}
+}
 function fmt(d){return d.getFullYear()+"年"+(d.getMonth()+1)+"月"+d.getDate()+"日"}
 function compute(item){
   var orig=parseDate(item.date),today=today0();
@@ -134,11 +161,11 @@ function compute(item){
 }
 function render(){
   var items=load().map(function(it){return{item:it,c:compute(it)}})
-    .sort(function(a,b){return a.c.sort-b.c.sort});
+    .sort(function(a,b){return ((b.item.pinned?1:0)-(a.item.pinned?1:0))||a.c.sort-b.c.sort});
   var list=$("list");
   if(!items.length){
     list.innerHTML='<div class="empty">还没有记录。<br>在上方添加第一个日子吧。</div>';
-    $("hero").style.display="none";return;
+    $("hero").style.display="none";$("remindBox").style.display="none";return;
   }
   list.innerHTML="";
   items.forEach(function(x){
@@ -147,9 +174,13 @@ function render(){
     var badgeCls=c.unit==="就是今天"?"badge today":(c.unit.indexOf("已过")>=0?"badge past":"badge");
     div.innerHTML='<div class="info"><div class="name"></div><div class="meta"></div></div>'
       +'<div class="'+badgeCls+'"><div class="n">'+c.badge+'</div><div class="u">'+esc(c.unit)+'</div></div>'
-      +'<div class="ops"><button type="button" class="edit">编辑</button><button type="button" class="del">删除</button></div>';
+      +'<div class="ops"><button type="button" class="pin">'+(it.pinned?"取消置顶":"置顶")+'</button><button type="button" class="edit">编辑</button><button type="button" class="del">删除</button></div>';
     div.querySelector(".name").textContent=it.name;
-    div.querySelector(".meta").textContent=TYPE_LABEL[it.type]+" · "+it.date+" · "+c.main+(it.note?(" · "+it.note):"");
+    var lunar=fmtLunar(parseDate(it.date));
+    div.querySelector(".meta").textContent=(it.pinned?"📌 ":"")+TYPE_LABEL[it.type]+" · "+it.date+
+      (lunar?("（农历"+lunar+"）"):"")+" · "+c.main+(it.note?(" · "+it.note):"");
+    div.querySelector(".pin").onclick=function(){
+      save(load().map(function(y){if(y.id===it.id)y.pinned=!y.pinned;return y}));render();};
     div.querySelector(".edit").onclick=function(){startEdit(it)};
     div.querySelector(".del").onclick=function(){
       if(!confirm("删除「"+it.name+"」？"))return;
@@ -169,10 +200,19 @@ function render(){
       +'</div><div class="s"></div>';
     hero.querySelector(".s").textContent=h.name+" · "+fmt(h.date);
   }else{hero.style.display="none"}
+  var due=items.filter(function(x){
+    return x.c.hero&&x.c.hero.days<=(typeof x.item.remind==="number"?x.item.remind:3);
+  });
+  $("remindBox").style.display=due.length?"block":"none";
+  $("remindList").innerHTML=due.map(function(x){
+    return "• "+esc(x.item.name)+"："+(x.c.hero.days===0?"就是今天！":"还有 "+x.c.hero.days+" 天")+
+      "（"+fmt(x.c.hero.date)+(x.item.note?"，"+esc(x.item.note):"")+"）";
+  }).join("<br>");
 }
 function startEdit(it){
   editingId=it.id;
   $("name").value=it.name;$("date").value=it.date;$("type").value=it.type;$("note").value=it.note||"";
+  $("remind").value=String(typeof it.remind==="number"?it.remind:3);
   $("formTitle").textContent="编辑日子";$("addBtn").textContent="保存修改";
   $("cancelBtn").style.display="block";
   window.scrollTo({top:0,behavior:"smooth"});
@@ -185,24 +225,59 @@ function cancelEdit(){
 }
 $("cancelBtn").onclick=cancelEdit;
 $("addBtn").onclick=function(){
-  var name=$("name").value.trim(),date=$("date").value,type=$("type").value,note=$("note").value.trim();
+  var name=$("name").value.trim(),date=$("date").value,type=$("type").value,note=$("note").value.trim(),remind=+$("remind").value;
   if(!name){toast("请填写名称");$("name").focus();return}
   if(!date||isNaN(parseDate(date).getTime())){toast("请选择日期");$("date").focus();return}
   var items=load();
   if(editingId){
     items=items.map(function(it){
-      return it.id===editingId?{id:it.id,name:name,date:date,type:type,note:note}:it;
+      return it.id===editingId?{id:it.id,name:name,date:date,type:type,note:note,remind:remind,pinned:it.pinned}:it;
     });
     save(items);cancelEdit();render();toast("已保存修改");
   }else{
-    items.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),name:name,date:date,type:type,note:note});
+    items.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),name:name,date:date,type:type,note:note,remind:remind});
     save(items);$("name").value="";$("note").value="";render();toast("已添加「"+name+"」");
   }
 };
+$("exportBtn").onclick=function(){
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(load(),null,2)],{type:"application/json"}));
+  a.download="纪念日备份.json";a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},1000);
+  toast("备份已导出");
+};
+$("importBtn").onclick=function(){$("importFile").click()};
+$("importFile").addEventListener("change",function(e){
+  var f=e.target.files[0];if(!f)return;
+  f.text().then(function(t){
+    var data=JSON.parse(t);if(!Array.isArray(data))throw new Error("bad");
+    var cur=load(),added=0;
+    data.forEach(function(x){
+      if(x&&x.name&&x.date&&!cur.some(function(c){return c.name===x.name&&c.date===x.date})){
+        cur.push({id:Date.now().toString(36)+added,name:String(x.name),date:String(x.date),
+          type:["yearly","countdown","since"].indexOf(x.type)>=0?x.type:"yearly",
+          note:String(x.note||""),remind:typeof x.remind==="number"?x.remind:3,pinned:!!x.pinned});
+        added++;
+      }
+    });
+    save(cur);render();toast("导入完成，新增 "+added+" 条");
+  }).catch(function(){toast("导入失败：文件格式不正确")});
+  e.target.value="";
+});
+function calcDates(){
+  var a=$("calcA").value,b=$("calcB").value;
+  if(!a||!b){$("calcOut").textContent="选两个日期，算相差多少天。";return}
+  var d=diffDays(parseDate(b),parseDate(a));
+  $("calcOut").textContent=fmt(parseDate(a))+" 到 "+fmt(parseDate(b))+"：相差 "+Math.abs(d)+" 天"+
+    "（约 "+(Math.abs(d)/7).toFixed(1)+" 周 / "+(Math.abs(d)/30.44).toFixed(1)+" 个月）"+
+    (d>0?"，结束日在后":d<0?"，结束日在前":"，同一天")+"；含起始日共 "+(Math.abs(d)+1)+" 天。";
+}
+$("calcA").addEventListener("input",calcDates);
+$("calcB").addEventListener("input",calcDates);
 (function init(){
   var t=today0();
   var pad=function(n){return(n<10?"0":"")+n};
   $("date").value=t.getFullYear()+"-"+pad(t.getMonth()+1)+"-"+pad(t.getDate());
+  $("calcA").value=$("date").value;calcDates();
   render();
 })();
 </script>

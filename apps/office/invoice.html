@@ -28,6 +28,7 @@ button.sec{background:#e2e8f0;color:#334155}button.danger{background:#fee2e2;col
 <div><label>类型</label><select id="type"><option>企业专票</option><option>企业普票</option><option>个人</option><option>事业单位</option></select></div></div>
 <div class="row"><div><label>地址</label><input id="addr" placeholder="注册地址（专票必填）"></div><div><label>电话</label><input id="phone" type="tel" placeholder="注册电话"></div></div>
 <div class="row"><div><label>开户银行</label><input id="bank" placeholder="例：中国工商银行某某支行"></div><div><label>银行账号</label><input id="account" inputmode="numeric" placeholder="对公账号"></div></div>
+<p class="hint" id="taxHint"></p>
 <div class="btns"><button id="saveBtn">保存抬头</button><button class="sec" id="cancelBtn" style="display:none">取消编辑</button></div>
 <p class="hint">数据只保存在本机浏览器 localStorage，不上传服务器。换设备 / 清缓存会丢失，可用下方「导出备份」保存 JSON。</p></section>
 
@@ -45,19 +46,36 @@ let toastTimer;function toast(m){const t=$('toast');t.textContent=m;t.classList.
 async function copyText(text,msg){try{await navigator.clipboard.writeText(text);toast(msg||'已复制')}
  catch(e){const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();
   try{document.execCommand('copy');toast(msg||'已复制')}catch(e2){toast('复制失败，请长按手动复制')}ta.remove()}}
+/* 统一社会信用代码校验位（GB 32100-2015）：字符集与加权因子 */
+function validUSCC(code){
+  const charset='0123456789ABCDEFGHJKLMNPQRTUWXY';
+  const weights=[1,3,9,27,19,26,16,17,20,29,25,13,8,24,10,30,28];
+  if(!/^[0-9A-HJ-NPQRTUWXY]{18}$/.test(code))return false;
+  let sum=0;for(let i=0;i<17;i++)sum+=charset.indexOf(code[i])*weights[i];
+  return charset[(31-sum%31)%31]===code[17];
+}
+function taxCheckText(){
+  const t=$('tax').value.replace(/\s+/g,'').toUpperCase();
+  if(!t)return '';
+  if(t.length!==18)return '税号当前 '+t.length+' 位（统一社会信用代码为 18 位）';
+  return validUSCC(t)?'✅ 18 位统一社会信用代码校验位正确':'⚠️ 校验位不对，可能抄错一位，请与营业执照核对';
+}
 function fullText(x){const L=['发票抬头：'+x.name];if(x.tax)L.push('税号：'+x.tax);if(x.addr)L.push('地址：'+x.addr);
  if(x.phone)L.push('电话：'+x.phone);if(x.bank)L.push('开户行：'+x.bank);if(x.account)L.push('账号：'+x.account);return L.join('\n')}
 function render(){const q=$('q').value.trim().toLowerCase();const all=load();
- const list=all.filter(x=>!q||(x.name+' '+x.tax).toLowerCase().includes(q));
+ const list=all.filter(x=>!q||(x.name+' '+x.tax).toLowerCase().includes(q))
+  .slice().sort((a,b)=>(b.pinned?1:0)-(a.pinned?1:0));
  if(!all.length){$('list').innerHTML='<div class="empty">还没有保存的抬头<br>在上方填写后点「保存抬头」</div>';return}
  if(!list.length){$('list').innerHTML='<div class="empty">没有匹配的抬头</div>';return}
  $('list').innerHTML=list.map(x=>'<div class="item"><h3>'+esc(x.name)+'<span class="tag">'+esc(x.type||'企业普票')+'</span></h3><div class="kv">'
   +(x.tax?'税号：<b>'+esc(x.tax)+'</b><br>':'')+(x.addr?'地址：'+esc(x.addr)+'<br>':'')+(x.phone?'电话：'+esc(x.phone)+'<br>':'')
   +(x.bank?'开户行：'+esc(x.bank)+'<br>':'')+(x.account?'账号：<b>'+esc(x.account)+'</b>':'')+'</div>'
   +'<div class="acts">'
+  +(x.pinned?'<span class="tag">★ 常用</span>':'')
   +(x.tax?'<button class="small" data-act="tax" data-id="'+x.id+'">复制税号</button>':'')
   +'<button class="small" data-act="name" data-id="'+x.id+'">复制抬头</button>'
   +'<button class="small" data-act="all" data-id="'+x.id+'">复制全部</button>'
+  +'<button class="small sec" data-act="pin" data-id="'+x.id+'">'+(x.pinned?'取消置顶':'★ 设为常用')+'</button>'
   +'<button class="small sec" data-act="edit" data-id="'+x.id+'">编辑</button>'
   +'<button class="small danger" data-act="del" data-id="'+x.id+'">删除</button></div></div>').join('')}
 $('list').addEventListener('click',e=>{const b=e.target.closest('button[data-act]');if(!b)return;
@@ -65,6 +83,7 @@ $('list').addEventListener('click',e=>{const b=e.target.closest('button[data-act
  if(b.dataset.act==='tax')copyText(x.tax,'税号已复制');
  else if(b.dataset.act==='name')copyText(x.name,'抬头已复制');
  else if(b.dataset.act==='all')copyText(fullText(x),'全部开票信息已复制');
+ else if(b.dataset.act==='pin'){x.pinned=!x.pinned;store(all);render();toast(x.pinned?'已置顶为常用抬头':'已取消置顶')}
  else if(b.dataset.act==='edit'){editId=x.id;fields.forEach(f=>$(f).value=x[f]||'');$('formTitle').textContent='编辑抬头';
   $('saveBtn').textContent='保存修改';$('cancelBtn').style.display='';window.scrollTo({top:0,behavior:'smooth'})}
  else if(b.dataset.act==='del'){if(confirm('删除「'+x.name+'」？')){store(all.filter(i=>i.id!==x.id));toast('已删除');render()}}});
@@ -73,6 +92,7 @@ function resetForm(){fields.forEach(f=>$(f).value=f==='type'?'企业专票':'');
 $('saveBtn').onclick=()=>{const x={};fields.forEach(f=>x[f]=$(f).value.trim());x.tax=x.tax.replace(/\s+/g,'').toUpperCase();x.account=x.account.replace(/\s+/g,'');
  if(!x.name){toast('请填写发票抬头');$('name').focus();return}
  if(x.type.indexOf('企业')===0&&x.tax&&x.tax.length!==18&&!confirm('税号不是常见的 18 位（当前 '+x.tax.length+' 位），仍要保存吗？'))return;
+ if(x.tax&&x.tax.length===18&&!validUSCC(x.tax)&&!confirm('税号校验位不对，可能抄错一位。仍要保存吗？'))return;
  const all=load();
  if(all.some(i=>i.id!==editId&&x.tax&&i.tax===x.tax)&&!confirm('已有相同税号的抬头，仍要保存吗？'))return;
  if(editId){const i=all.findIndex(v=>v.id===editId);if(i>=0)all[i]=Object.assign({},all[i],x)}
@@ -80,6 +100,7 @@ $('saveBtn').onclick=()=>{const x={};fields.forEach(f=>x[f]=$(f).value.trim());x
  store(all);resetForm();render();toast('已保存')};
 $('cancelBtn').onclick=resetForm;
 $('q').addEventListener('input',render);
+$('tax').addEventListener('input',()=>{$('taxHint').textContent=taxCheckText()});
 $('exportBtn').onclick=()=>{const a=document.createElement('a');
  a.href=URL.createObjectURL(new Blob([JSON.stringify(load(),null,2)],{type:'application/json'}));
  a.download='发票抬头备份.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast('备份已导出')};

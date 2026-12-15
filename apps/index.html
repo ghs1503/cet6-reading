@@ -1,1 +1,181 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>小柒应用中心</title><style>body{font-family:system-ui,sans-serif;background:#faf6ef;margin:0;padding:20px;color:#333}h1{text-align:center}h2{max-width:900px;margin:24px auto 10px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;max-width:900px;margin:auto}.card{background:#fff;border-radius:14px;padding:18px;text-decoration:none;color:#333;box-shadow:0 2px 8px #0001;display:flex;flex-direction:column;gap:6px}.card b{font-size:18px}.card span{color:#888;font-size:13px}.back{display:block;text-align:center;margin:20px}</style></head><body><h1>🧰 小柒应用中心</h1><p style="text-align:center;color:#888">综合 · 校园 · 办公 · 金融 · 生活</p><h2>🎉 综合娱乐</h2><div class="grid"><a class="card" href="fun/mbti.html"><b>MBTI 性格测试</b><span>60题测出你的16型人格</span></a><a class="card" href="fun/snake.html"><b>贪吃蛇</b><span>键盘触屏都能玩</span></a><a class="card" href="fun/sudoku.html"><b>数独</b><span>三档难度唯一解</span></a></div><h2>🎓 校园</h2><div class="grid"><a class="card" href="campus/study.html"><b>📚 学习小助手</b><span>课表OCR/考试倒计时/实验体测计算/GPA番茄待办</span></a><a class="card" href="campus/schedule.html"><b>课表生成</b><span>填课程生成周课表导出图片</span></a><a class="card" href="campus/gpa.html"><b>绩点计算</b><span>学分加权GPA</span></a><a class="card" href="campus/club.html"><b>社团招新</b><span>编辑生成招新海报</span></a></div><h2>💼 办公</h2><div class="grid"><a class="card" href="office/meeting.html"><b>会议纪要</b><span>模板填空生成导出</span></a><a class="card" href="office/resume.html"><b>简历生成</b><span>表单预览打印PDF</span></a><a class="card" href="office/invoice.html"><b>发票抬头</b><span>本地管理一键复制</span></a><a class="card" href="office/qrcard.html"><b>二维码名片</b><span>扫码存通讯录</span></a></div><h2>💰 金融</h2><div class="grid"><a class="card" href="finance/stocks.html"><b>A股盯盘</b><span>8只持仓实时行情盈亏</span></a><a class="card" href="finance/fund.html"><b>基金定投</b><span>复利计算与曲线</span></a><a class="card" href="finance/fx.html"><b>汇率换算</b><span>13种货币实时汇率</span></a><a class="card" href="finance/mortgage.html"><b>房贷计算</b><span>等额本息/本金明细</span></a><a class="card" href="finance/ledger.html"><b>记账本</b><span>收支统计图表</span></a></div><h2>🌤️ 生活</h2><div class="grid"><a class="card" href="life/weather.html"><b>天气预报</b><span>城市搜索7天预报</span></a><a class="card" href="life/express.html"><b>快递查询</b><span>官方查询入口</span></a><a class="card" href="life/anniversary.html"><b>纪念日</b><span>倒计时与累计天数</span></a></div><a class="back" href="../chess/">← 棋类小游戏</a></body></html>
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>小柒应用中心</title>
+<meta name="description" content="综合 · 校园 · 办公 · 金融 · 生活，小柒的本地小应用集合">
+<style>
+/* 设计系统（2026-12-16）
+   模板1 谷歌官方：Atmospheric Glass 玻璃质感（浅色适配）+ 8pt 间距 + clamp 流体字号 + a11y 清单
+   模板2 开源工具：Open Props 式变量命名 / Lucide 描边图标 / Magic UI 的 Bento 网格与边框流光（原生 CSS 复刻）
+   配色按 chroma/Leonardo 方法验对比度：正文 #2b2118/#faf6ef=14.6:1，次要 #6b5d4f=5.9:1，均 ≥4.5:1 */
+:root{
+  --bg:#faf6ef; --ink:#2b2118; --muted:#6b5d4f; --accent:#8a5a1d;
+  --glass:rgba(255,255,255,.62); --glass-strong:rgba(255,255,255,.82);
+  --line:rgba(139,105,62,.22); --line-soft:rgba(139,105,62,.14);
+  --orb1:rgba(232,180,90,.38); --orb2:rgba(190,120,70,.26); --orb3:rgba(120,150,110,.22);
+  --size-1:.25rem; --size-2:.5rem; --size-3:.75rem; --size-4:1rem; --size-5:1.5rem; --size-6:2rem; --size-8:3rem;
+  --radius-3:.75rem; --radius-4:1.125rem; --radius-5:1.5rem; --radius-round:999px;
+  --shadow-2:0 2px 8px rgba(90,64,32,.08),0 1px 2px rgba(90,64,32,.06);
+  --shadow-4:0 16px 36px rgba(90,64,32,.16),0 3px 8px rgba(90,64,32,.08);
+  --ease-3:cubic-bezier(.25,0,.3,1); --ease-spring:cubic-bezier(.34,1.4,.4,1);
+  --font:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+}
+@media(prefers-color-scheme:dark){
+  :root{--bg:#171310;--ink:#f3ead9;--muted:#c9b99b;--accent:#e8b45a;
+    --glass:rgba(255,244,224,.07);--glass-strong:rgba(255,244,224,.12);
+    --line:rgba(232,180,90,.28);--line-soft:rgba(232,180,90,.16);
+    --orb1:rgba(232,180,90,.20);--orb2:rgba(190,100,60,.16);--orb3:rgba(90,130,100,.14);
+    --shadow-2:0 2px 8px rgba(0,0,0,.35);--shadow-4:0 16px 36px rgba(0,0,0,.5)}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--font);background:var(--bg);color:var(--ink);
+  padding:var(--size-6) var(--size-4) var(--size-8);position:relative;overflow-x:hidden;
+  -webkit-font-smoothing:antialiased}
+/* Atmospheric Glass：氛围光晕层，玻璃卡在其上透出层次 */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(560px 380px at 12% -6%,var(--orb1),transparent 65%),
+    radial-gradient(640px 420px at 96% 8%,var(--orb2),transparent 65%),
+    radial-gradient(720px 520px at 50% 108%,var(--orb3),transparent 65%)}
+.wrap{max-width:960px;margin:0 auto}
+header{text-align:center;padding:var(--size-5) 0 var(--size-2)}
+header .badge{display:inline-flex;align-items:center;gap:var(--size-2);padding:6px 14px;
+  border:1px solid var(--line);border-radius:var(--radius-round);background:var(--glass);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  font-size:12.5px;letter-spacing:.14em;color:var(--accent);font-weight:600}
+h1{margin:var(--size-4) 0 var(--size-2);font-size:clamp(30px,6vw,44px);font-weight:750;letter-spacing:-.02em;line-height:1.15}
+h1 .grad{background:linear-gradient(100deg,#b07d3c,#d98e4a 45%,#8a5a1d);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{margin:0;color:var(--muted);font-size:clamp(13.5px,2.6vw,15.5px)}
+section{margin-top:var(--size-6)}
+h2{display:flex;align-items:center;gap:var(--size-3);margin:0 0 var(--size-4);
+  font-size:19px;font-weight:700;letter-spacing:.01em}
+h2 .dot{width:10px;height:10px;border-radius:50%;background:var(--acc,var(--accent));
+  box-shadow:0 0 0 5px color-mix(in srgb,var(--acc,var(--accent)) 18%,transparent)}
+h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+h2 .count{font-size:12px;font-weight:600;color:var(--muted);border:1px solid var(--line-soft);
+  padding:2px 9px;border-radius:var(--radius-round);background:var(--glass)}
+/* Bento 网格：特色卡跨列，其余等宽 */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:var(--size-4)}
+.card{position:relative;display:flex;flex-direction:column;gap:var(--size-2);
+  min-height:118px;padding:var(--size-5) var(--size-4) var(--size-4);
+  background:var(--glass);border:1px solid var(--line-soft);border-radius:var(--radius-4);
+  backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);
+  box-shadow:var(--shadow-2);text-decoration:none;color:var(--ink);
+  transition:transform .28s var(--ease-spring),box-shadow .28s var(--ease-3),background .28s var(--ease-3)}
+/* Magic UI 边框流光：hover 时一束分类色沿边框流动 */
+.card::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;pointer-events:none;
+  background:conic-gradient(from var(--beam,0deg),transparent 0 68%,var(--acc,var(--accent)) 82%,transparent 96%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;
+  opacity:0;transition:opacity .3s var(--ease-3)}
+@property --beam{syntax:"<angle>";initial-value:0deg;inherits:false}
+.card:hover,.card:focus-visible{transform:translateY(-4px);box-shadow:var(--shadow-4);background:var(--glass-strong)}
+.card:hover::before,.card:focus-visible::before{opacity:1;animation:beam 1.6s linear infinite}
+@keyframes beam{to{--beam:360deg}}
+.card:focus-visible{outline:2.5px solid var(--acc,var(--accent));outline-offset:3px}
+.card:active{transform:translateY(-1px) scale(.995)}
+.card .ic{width:44px;height:44px;border-radius:var(--radius-3);display:grid;place-items:center;
+  color:var(--acc,var(--accent));
+  background:color-mix(in srgb,var(--acc,var(--accent)) 13%,transparent);
+  border:1px solid color-mix(in srgb,var(--acc,var(--accent)) 24%,transparent)}
+.card .ic svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.9;
+  stroke-linecap:round;stroke-linejoin:round}
+.card b{font-size:17px;font-weight:700;line-height:1.3}
+.card span{color:var(--muted);font-size:13px;line-height:1.55}
+.card .go{position:absolute;top:var(--size-4);right:var(--size-4);color:var(--muted);
+  opacity:0;transform:translate(-3px,3px);transition:.25s var(--ease-3)}
+.card:hover .go,.card:focus-visible .go{opacity:1;transform:none;color:var(--acc,var(--accent))}
+.card .go svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.card.featured{grid-column:span 2;background:linear-gradient(125deg,
+  color-mix(in srgb,var(--acc) 16%,var(--glass-strong)),var(--glass))}
+.card.featured b{font-size:20px}
+@media(max-width:560px){
+  body{padding:var(--size-5) var(--size-3) var(--size-6)}
+  .grid{grid-template-columns:repeat(2,1fr);gap:var(--size-3)}
+  .card{min-height:132px;padding:var(--size-4) var(--size-3)}
+  .card.featured{grid-column:span 2}
+  .card b{font-size:15.5px}.card.featured b{font-size:18px}
+  .card span{font-size:12px}
+}
+.back{display:flex;align-items:center;justify-content:center;gap:var(--size-2);
+  max-width:420px;min-height:48px;margin:var(--size-8) auto 0;padding:12px 20px;
+  border:1px solid var(--line);border-radius:var(--radius-round);background:var(--glass);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;box-shadow:var(--shadow-2);
+  transition:transform .25s var(--ease-spring),box-shadow .25s var(--ease-3)}
+.back:hover{transform:translateY(-2px);box-shadow:var(--shadow-4)}
+.back:focus-visible{outline:2.5px solid var(--accent);outline-offset:3px}
+footer{text-align:center;color:var(--muted);font-size:12.5px;margin-top:var(--size-5)}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+  .card:hover,.back:hover{transform:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <span class="badge">XIAOQI APPS</span>
+  <h1>小柒<span class="grad">应用中心</span></h1>
+  <p class="sub">综合 · 校园 · 办公 · 金融 · 生活 —— 点开即用，数据只存本机</p>
+</header>
+
+<section style="--acc:#c2543a">
+  <h2><i class="dot"></i>综合娱乐<span class="count">3</span></h2>
+  <div class="grid">
+    <a class="card" href="fun/mbti.html"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3a5 5 0 0 1 5 5c1.7.6 3 2.2 3 4.2 0 1.5-.8 2.8-2 3.6V19a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2v-3.2c-1.2-.8-2-2.1-2-3.6C8 10.2 9.3 8.6 11 8a5 5 0 0 1 1-5Z" transform="translate(-1.5 0)"/><path d="M12 3v18"/></svg></span><b>MBTI 性格测试</b><span>60 题测出你的 16 型人格</span><span class="go"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+    <a class="card" href="fun/snake.html"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 17c3 0 3-4 6-4s3 4 6 4 4-3 4-6"/><circle cx="20" cy="8" r="2.2"/><path d="M4 21h16"/></svg></span><b>贪吃蛇</b><span>键盘触屏都能玩</span><span class="go"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+    <a class="card" href="fun/sudoku.html"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="M9.2 3.5v17M14.8 3.5v17M3.5 9.2h17M3.5 14.8h17"/></svg></span><b>数独</b><span>三档难度唯一解</span><span class="go"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+  </div>
+</section>
+
+<section style="--acc:#3d7a52">
+  <h2><i class="dot"></i>校园<span class="count">4</span></h2>
+  <div class="grid">
+    <a class="card featured" href="campus/study.html"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4a1 1 0 0 0-1-1H6.5A2.5 2.5 0 0 0 4 5.5v14Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span><b>学习小助手</b><span>课表 OCR / 考试倒计时 / 实验体测计算 / GPA · 番茄 · 待办</span><span class="go"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+    <a class="card" href="campus/schedule.html"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M7.5 14h3M7.5 17.5h6"/></svg></span><b>课表生成</b><span>填课程生成周课表导出图片</span><span class="go"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+    <a class="card" href="campus/gpa.html"><span class="ic"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 7.5h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 15.5h.01M12 15.5h.01M15.5 15.5h.01"/></svg></span><b>绩点计算</b><span>学分加权 GPA</span><span class="go"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+    <a class="card" href="campus/club.html"><span class="ic"><svg viewBox="0 0 24 24"><path d="m3 11 14-5v12L3 13v-2Z"/><path d="M11.5 16.5a2.5 2.5 0 1 1-5 0M17 8.5a4 4 0 0 1 0 7"/></svg></span><b>社团招新</b><span>编辑生成招新海报</span><span class="go"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+  </div>
+</section>
+
+<section style="--acc:#3a639e">
+  <h2><i class="dot"></i>办公<span class="count">4</span></h2>
+  <div class="grid">
+    <a class="card" href="office/meeting.html"><span class="ic"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4a3 3 0 0 1 6 0M9 11h6M9 15h4"/></svg></span><b>会议纪要</b><span>模板填空生成导出</span><span class="go"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+    <a class="card" href="office/resume.html"><span class="ic"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span><b>简历生成</b><span>表单预览打印 PDF</span><span class="go"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+    <a class="card" href="office/invoice.html"><span class="ic"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-2-1.5L14 21l-2-1.5L10 21l-2-1.5L6 21Z"/><path d="M9 8h6M9 12h6"/></svg></span><b>发票抬头</b><span>本地管理一键复制</span><span class="go"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+    <a class="card" href="office/qrcard.html"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><path d="M13.5 13.5h3v3h-3zM20.5 13.5v.01M13.5 20.5v.01M17.5 17.5h3v3h-3z"/></svg></span><b>二维码名片</b><span>扫码存通讯录</span><span class="go"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+  </div>
+</section>
+
+<section style="--acc:#9a6a14">
+  <h2><i class="dot"></i>金融<span class="count">5</span></h2>
+  <div class="grid">
+    <a class="card featured" href="finance/stocks.html"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3.5 20.5h17"/><path d="m4 15 5-5 4 3 6.5-7"/><path d="M15 6h4.5v4.5"/></svg></span><b>A 股盯盘</b><span>8 只持仓实时行情盈亏</span><span class="go"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+    <a class="card" href="finance/fund.html"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 21v-8"/><path d="M12 13c0-3.5-2.8-6-7-6 0 4.2 2.5 7 7 6Z"/><path d="M12 10c0-3.2 2.4-5.5 6.5-5.5 0 3.9-2.3 6.5-6.5 5.5Z"/></svg></span><b>基金定投</b><span>复利计算与曲线</span><span class="go"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+    <a class="card" href="finance/fx.html"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 7h13M13.5 3.5 17 7l-3.5 3.5"/><path d="M20 17H7M10.5 13.5 7 17l3.5 3.5"/></svg></span><b>汇率换算</b><span>13 种货币实时汇率</span><span class="go"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+    <a class="card" href="finance/mortgage.html"><span class="ic"><svg viewBox="0 0 24 24"><path d="m3.5 11 8.5-7.5L20.5 11"/><path d="M5.5 9.5V20a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V9.5"/><path d="M9.5 21v-6h5v6"/></svg></span><b>房贷计算</b><span>等额本息 / 本金明细</span><span class="go"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+    <a class="card" href="finance/ledger.html"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 6a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2Z"/><path d="M4 18a2 2 0 0 1 2-2h13"/><path d="M9 8.5h6"/></svg></span><b>记账本</b><span>收支统计图表</span><span class="go"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+  </div>
+</section>
+
+<section style="--acc:#7a4f9e">
+  <h2><i class="dot"></i>生活<span class="count">3</span></h2>
+  <div class="grid">
+    <a class="card" href="life/weather.html"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3.2"/><path d="M8 1.8v1.6M1.8 8h1.6M3.6 3.6l1.1 1.1M12.4 3.6l-1.1 1.1"/><path d="M10 21h8.5a3.8 3.8 0 0 0 .6-7.5A5.5 5.5 0 0 0 8.6 15 3.4 3.4 0 0 0 10 21Z"/></svg></span><b>天气预报</b><span>城市搜索 7 天预报</span><span class="go"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+    <a class="card" href="life/express.html"><span class="ic"><svg viewBox="0 0 24 24"><path d="m12 3 8.5 4.5v9L12 21l-8.5-4.5v-9Z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/></svg></span><b>快递查询</b><span>官方查询入口</span><span class="go"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+    <a class="card" href="life/anniversary.html"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 20.5C7 16.5 3.5 13.3 3.5 9.6A4.6 4.6 0 0 1 12 6.7a4.6 4.6 0 0 1 8.5 2.9c0 3.7-3.5 6.9-8.5 10.9Z"/></svg></span><b>纪念日</b><span>倒计时与累计天数</span><span class="go"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+  </div>
+</section>
+
+<a class="back" href="../chess/">← 棋类小游戏</a>
+<footer>小柒应用中心 · 本地运行 · 无需联网</footer>
+</div>
+</body>
+</html>

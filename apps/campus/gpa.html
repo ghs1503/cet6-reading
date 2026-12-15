@@ -65,6 +65,27 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{border:1px solid 
 </section>
 
 <section class="card">
+<h2>目标 GPA 反推</h2>
+<div class="row" style="grid-template-columns:repeat(auto-fit,minmax(130px,1fr))">
+<label>当前累计 GPA<input id="curGpa" type="number" step="0.01" min="0" placeholder="如 3.22"></label>
+<label>已修学分<input id="doneCredits" type="number" step="0.5" min="0" placeholder="如 49"></label>
+<label>剩余可修学分<input id="leftCredits" type="number" step="0.5" min="0" placeholder="如 30"></label>
+<label>目标总 GPA<input id="targetGpa" type="number" step="0.01" min="0" placeholder="如 3.50"></label>
+</div>
+<p class="note" id="targetOut">填四项后自动反推：剩余课程平均每学分至少要拿到多少绩点，以及全满绩时最高能到多少。</p>
+</section>
+
+<section class="card">
+<h2>批量粘贴导入 / 导出</h2>
+<p class="note">每行一门课：课程名 学分 成绩（空格、制表符或逗号分隔），如「高等数学 5 88」。粘贴后点导入，会替换当前课程列表。</p>
+<textarea id="pasteBox" rows="4" placeholder="高等数学 5 88&#10;大学英语 3 92" style="width:100%;padding:11px;border:1px solid #d7deea;border-radius:10px;font-size:15px;font-family:inherit"></textarea>
+<div class="actions">
+<button class="secondary" id="pasteBtn">导入粘贴内容</button>
+<button class="secondary" id="csvBtn">导出 CSV</button>
+</div>
+</section>
+
+<section class="card">
 <h2>换算表（本页采用）</h2>
 <div style="overflow:auto"><table id="scaleTable"></table></div>
 <p class="note">各校换算规则不完全一致，本表为常见分段制，仅供估算。</p>
@@ -150,7 +171,52 @@ $("sampleBtn").onclick=()=>{
 };
 $("clearBtn").onclick=()=>{if(confirm("确定清空全部课程吗？")){
   rows=[{name:"",credit:"",score:""},{name:"",credit:"",score:""}];save();render();}};
-load();render();
+function calcTarget(){
+  const cur=parseFloat($("curGpa").value),done=parseFloat($("doneCredits").value),
+        left=parseFloat($("leftCredits").value),target=parseFloat($("targetGpa").value);
+  const maxPoint=system==="5.0"?5:4;
+  if(![cur,done,left,target].every(isFinite)||done<0||left<=0){
+    $("targetOut").textContent="填四项后自动反推：剩余课程平均每学分至少要拿到多少绩点，以及全满绩时最高能到多少。";
+    return;
+  }
+  const need=(target*(done+left)-cur*done)/left;
+  const maxTotal=(cur*done+maxPoint*left)/(done+left);
+  let msg="剩余 "+left+" 学分平均需绩点 "+need.toFixed(3)+"（"+system+" 制，满绩 "+maxPoint+"）；"+
+    "全满绩时总 GPA 最高 "+maxTotal.toFixed(3)+"。";
+  if(need<=0)msg+="目标已达成，剩余课程只要通过即可。";
+  else if(need>maxPoint)msg+="⚠️ 超过满绩，单靠剩余学分达不到目标，需放宽目标或增加可修学分。";
+  else{
+    const sc=SCALES[system].slice().reverse().find(x=>x[1]>=need);
+    if(sc)msg+="约相当于每门课至少考到 "+(sc[0]===0?"60":sc[0])+" 分档（绩点 "+sc[1].toFixed(1)+"）。";
+  }
+  $("targetOut").textContent=msg;
+}
+["curGpa","doneCredits","leftCredits","targetGpa"].forEach(id=>$(id).addEventListener("input",calcTarget));
+const _setSystem=setSystem;
+setSystem=function(s){_setSystem(s);calcTarget();};
+$("pasteBtn").onclick=()=>{
+  const lines=$("pasteBox").value.split(/\n/).map(x=>x.trim()).filter(Boolean);
+  const parsed=[];
+  lines.forEach(line=>{
+    const parts=line.split(/[\t,，\s]+/).filter(Boolean);
+    if(parts.length<3)return;
+    const score=parseFloat(parts[parts.length-1]),credit=parseFloat(parts[parts.length-2]);
+    const name=parts.slice(0,-2).join(" ");
+    if(isFinite(credit)&&isFinite(score))parsed.push({name,credit,score});
+  });
+  if(!parsed.length){toast("没解析出课程，检查格式：课程名 学分 成绩");return;}
+  if(!confirm("导入 "+parsed.length+" 门课并替换当前列表？"))return;
+  rows=parsed;save();render();toast("已导入 "+parsed.length+" 门课");
+};
+$("csvBtn").onclick=()=>{
+  const esc=v=>'"'+String(v==null?"":v).replace(/"/g,'""')+'"';
+  const csv="课程名,学分,成绩,单科绩点\n"+rows.filter(r=>r.credit!==""||r.score!=="")
+    .map(r=>[esc(r.name),r.credit,r.score,pointOf(r.score===""?"":+r.score)??""].join(",")).join("\n");
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"}));
+  a.download="GPA课程.csv";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+load();render();calcTarget();
 </script>
 </body>
 </html>

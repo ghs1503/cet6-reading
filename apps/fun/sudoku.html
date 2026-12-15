@@ -39,6 +39,10 @@
   .actions{display:flex;gap:8px}
   .actions button{flex:1;padding:13px;font-weight:700;background:#fff;color:#374151;box-shadow:0 2px 10px rgba(0,0,0,.06)}
   .actions .primary{background:#ea580c;color:#fff}
+  .cell .notes{display:grid;grid-template-columns:repeat(3,1fr);width:92%;height:92%;font-size:clamp(9px,2.6vw,12px);color:#6b7280;font-weight:600;line-height:1}
+  .cell .notes span{display:flex;align-items:center;justify-content:center}
+  .actions button.on{background:#2563eb;color:#fff}
+  .grid.paused{filter:blur(7px);pointer-events:none}
   .hint{text-align:center;color:#6b7280;font-size:13px;line-height:1.8;margin-top:14px}
 </style>
 </head>
@@ -59,11 +63,17 @@
   <div class="msg" id="msg">点选空格，再点下方数字填入</div>
   <div class="pad" id="pad"></div>
   <div class="actions">
+    <button id="btn-note">✏️ 笔记</button>
+    <button id="btn-undo">↩ 撤销</button>
     <button id="btn-erase">⌫ 擦除</button>
+  </div>
+  <div class="actions" style="margin-top:8px">
+    <button id="btn-pause">⏸ 暂停</button>
     <button id="btn-hint">💡 提示</button>
     <button class="primary" id="btn-new">↻ 新题目</button>
   </div>
-  <p class="hint">每行、每列、每个 3×3 宫格内 1–9 各出现一次<br>题目保证有且仅有一个解；填错会标红并计数<br>电脑可用键盘 1–9 填数、方向键移动、退格擦除</p>
+  <p class="hint" id="stats"></p>
+  <p class="hint">每行、每列、每个 3×3 宫格内 1–9 各出现一次<br>题目保证有且仅有一个解；填错会标红并计数<br>电脑可用键盘 1–9 填数、方向键移动、退格擦除、N 笔记模式、Ctrl+Z 撤销、P 暂停<br>进度自动保存，关掉页面下次打开可继续</p>
 </div>
 
 <script>
@@ -180,6 +190,30 @@ if (typeof document !== 'undefined' && document.getElementById('grid')) {
   var difficulty = 'medium';
   var puzzle = [], solution = [], board = [], given = [], hinted = [];
   var selected = -1, mistakes = 0, hints = 0, finished = false;
+  var notes = [], noteMode = false, paused = false, history = [], winRecorded = false;
+  var SAVE_KEY = 'sudoku_save_v1', STATS_KEY = 'sudoku_stats_v1';
+  function loadStats(){ try { return JSON.parse(localStorage.getItem(STATS_KEY) || '{}'); } catch(e){ return {}; } }
+  function showStats(){
+    var st = loadStats(), names = {easy:'简单', medium:'中等', hard:'困难'}, parts = [];
+    ['easy','medium','hard'].forEach(function(d){
+      var x = st[d]; parts.push(names[d] + ' 完成 ' + (x ? x.done : 0) + ' 局' + (x && x.best ? ' · 最佳 ' + fmt(x.best) : ''));
+    });
+    $('stats').textContent = '🏆 ' + parts.join('　|　');
+  }
+  function saveGame(){
+    if (!board.length) return;
+    try { localStorage.setItem(SAVE_KEY, JSON.stringify({difficulty:difficulty,puzzle:puzzle,solution:solution,
+      board:board,given:given,hinted:hinted,notes:notes,mistakes:mistakes,hints:hints,
+      elapsed:elapsed(),finished:finished,selected:selected})); } catch(e){}
+  }
+  function pushHistory(){
+    history.push(JSON.stringify({board:board,notes:notes,mistakes:mistakes,hints:hints,hinted:hinted}));
+    if (history.length > 120) history.shift();
+  }
+  function clearPeerNotes(idx, n){
+    var ps = peers(idx);
+    Object.keys(ps).forEach(function(k){ var a = notes[k]; if (a) { var i = a.indexOf(n); if (i >= 0) a.splice(i,1); } });
+  }
   var startAt = 0, timerId = null, elapsedBefore = 0;
 
   function fmt(sec){
@@ -226,7 +260,11 @@ if (typeof document !== 'undefined' && document.getElementById('grid')) {
     board.forEach(function(v){ if (v) counts[v] = (counts[v] || 0) + 1; else remain++; });
     for (var k = 0; k < 81; k++) {
       var cell = grid.children[k], r = Math.floor(k / 9), c = k % 9;
-      cell.textContent = board[k] ? board[k] : '';
+      if (board[k]) cell.textContent = board[k];
+      else if (notes[k] && notes[k].length) {
+        cell.innerHTML = '<span class="notes">' + [1,2,3,4,5,6,7,8,9].map(function(n){
+          return '<span>' + (notes[k].indexOf(n) >= 0 ? n : '') + '</span>'; }).join('') + '</span>';
+      } else cell.textContent = '';
       var cls = 'cell';
       if (given[k]) cls += ' given';
       if (hinted[k]) cls += ' hinted';
@@ -253,23 +291,43 @@ if (typeof document !== 'undefined' && document.getElementById('grid')) {
     for (var i = 0; i < 81; i++) if (board[i] !== solution[i]) return false;
     finished = true;
     stopTimer();
+    if (!winRecorded) {
+      winRecorded = true;
+      var st = loadStats(); st[difficulty] = st[difficulty] || {done:0, best:0};
+      st[difficulty].done++;
+      if (!st[difficulty].best || elapsedBefore < st[difficulty].best) st[difficulty].best = elapsedBefore;
+      try { localStorage.setItem(STATS_KEY, JSON.stringify(st)); } catch(e){}
+      showStats();
+    }
+    saveGame();
     $('timer').textContent = fmt(elapsedBefore);
     setMsg('🎉 恭喜完成！用时 ' + fmt(elapsedBefore) + '，错误 ' + mistakes + ' 次，提示 ' + hints + ' 次', true);
     return true;
   }
   function fill(n){
-    if (finished) return;
+    if (finished || paused) return;
     if (selected < 0) { setMsg('先点选一个空格'); return; }
     if (given[selected]) { setMsg('这是题目给定的数字，不能修改'); return; }
     if (board[selected] === solution[selected] && board[selected] !== 0) { setMsg('这一格已经填对了 ✓', true); return; }
+    if (noteMode) {
+      if (board[selected]) { setMsg('已填数字的格子不能记笔记，先擦除'); return; }
+      pushHistory();
+      var a = notes[selected] || (notes[selected] = []);
+      var ix = a.indexOf(n); if (ix >= 0) a.splice(ix,1); else { a.push(n); a.sort(); }
+      setMsg('✏️ 笔记 ' + (ix >= 0 ? '已去掉 ' : '已记下 ') + n, true);
+      render(); saveGame(); return;
+    }
+    pushHistory();
     board[selected] = n;
+    notes[selected] = [];
+    if (n === solution[selected]) clearPeerNotes(selected, n);
     if (n !== solution[selected]) {
       mistakes++;
       setMsg('✗ 这一格不是 ' + n + '，再想想（错误 ' + mistakes + ' 次）');
     } else {
       setMsg('✓ 填对了', true);
     }
-    render();
+    render(); saveGame();
     checkWin();
   }
   function newGame(){
@@ -283,7 +341,10 @@ if (typeof document !== 'undefined' && document.getElementById('grid')) {
       hinted = new Array(81).fill(false);
       selected = board.indexOf(0);
       mistakes = 0; hints = 0; finished = false;
-      render();
+      notes = Array.from({length:81}, function(){ return []; });
+      history = []; paused = false; winRecorded = false;
+      $('grid').className = 'grid'; $('btn-pause').textContent = '⏸ 暂停';
+      render(); saveGame();
       setMsg('新题目已生成，共 ' + g.removed + ' 个空格，加油！', true);
       startTimer();
     }, 30);
@@ -309,27 +370,55 @@ if (typeof document !== 'undefined' && document.getElementById('grid')) {
   });
   $('btn-new').onclick = newGame;
   $('btn-erase').onclick = function(){
-    if (finished || selected < 0 || given[selected]) return;
+    if (finished || paused || selected < 0 || given[selected]) return;
     if (board[selected] === solution[selected] && board[selected] !== 0) { setMsg('填对的数字不能擦除'); return; }
-    board[selected] = 0;
+    pushHistory();
+    board[selected] = 0; notes[selected] = [];
     setMsg('已擦除', true);
-    render();
+    render(); saveGame();
+  };
+  $('btn-note').onclick = function(){
+    noteMode = !noteMode;
+    $('btn-note').className = noteMode ? 'on' : '';
+    $('btn-note').textContent = noteMode ? '✏️ 笔记中' : '✏️ 笔记';
+    setMsg(noteMode ? '笔记模式：点数字记候选数，不计错误' : '已退出笔记模式', true);
+  };
+  $('btn-undo').onclick = function(){
+    if (paused || !history.length) { setMsg('没有可撤销的操作'); return; }
+    var st = JSON.parse(history.pop());
+    board = st.board; notes = st.notes; mistakes = st.mistakes; hints = st.hints; hinted = st.hinted;
+    if (finished) { finished = false; winRecorded = true; startTimer(); }
+    setMsg('已撤销一步', true); render(); saveGame();
+  };
+  $('btn-pause').onclick = function(){
+    if (finished) return;
+    paused = !paused;
+    $('grid').className = 'grid' + (paused ? ' paused' : '');
+    $('btn-pause').textContent = paused ? '▶ 继续' : '⏸ 暂停';
+    if (paused) { stopTimer(); setMsg('⏸ 已暂停，棋盘已遮住，计时停止', true); }
+    else { setMsg('继续加油！', true); startTimer(); }
+    saveGame();
   };
   $('btn-hint').onclick = function(){
-    if (finished) return;
+    if (finished || paused) return;
     var target = -1;
     if (selected >= 0 && board[selected] !== solution[selected]) target = selected;
     else for (var i = 0; i < 81; i++) if (board[i] !== solution[i]) { target = i; break; }
     if (target < 0) return;
+    pushHistory();
     board[target] = solution[target];
+    notes[target] = []; clearPeerNotes(target, solution[target]);
     hinted[target] = true;
     selected = target;
     hints++;
     setMsg('💡 已提示一格：' + solution[target] + '（累计提示 ' + hints + ' 次）', true);
-    render();
+    render(); saveGame();
     checkWin();
   };
   document.addEventListener('keydown', function(e){
+    if ((e.ctrlKey || e.metaKey) && (e.key === 'z' || e.key === 'Z')) { e.preventDefault(); $('btn-undo').click(); return; }
+    if (e.key === 'n' || e.key === 'N') { $('btn-note').click(); return; }
+    if (e.key === 'p' || e.key === 'P') { $('btn-pause').click(); return; }
     if (e.key >= '1' && e.key <= '9') { fill(parseInt(e.key, 10)); return; }
     if (e.key === 'Backspace' || e.key === 'Delete' || e.key === '0') { e.preventDefault(); $('btn-erase').click(); return; }
     if (selected < 0) return;
@@ -343,7 +432,25 @@ if (typeof document !== 'undefined' && document.getElementById('grid')) {
     selected = r * 9 + c;
     render();
   });
-  newGame();
+  showStats();
+  (function restore(){
+    var sv = null;
+    try { sv = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null'); } catch(e){}
+    if (sv && sv.board && sv.board.length === 81 && sv.solution && !sv.finished) {
+      difficulty = sv.difficulty || 'medium';
+      document.querySelectorAll('.diff').forEach(function(x){
+        x.className = 'diff' + (x.dataset.diff === difficulty ? ' on' : ''); });
+      puzzle = sv.puzzle; solution = sv.solution; board = sv.board;
+      given = sv.given; hinted = sv.hinted || new Array(81).fill(false);
+      notes = sv.notes || Array.from({length:81}, function(){ return []; });
+      mistakes = sv.mistakes || 0; hints = sv.hints || 0;
+      selected = (typeof sv.selected === 'number' && sv.selected >= 0) ? sv.selected : board.indexOf(0);
+      elapsedBefore = sv.elapsed || 0; finished = false;
+      render();
+      setMsg('已恢复上次未完成的棋局，点「新题目」可重新开局', true);
+      startTimer();
+    } else newGame();
+  })();
 }
 </script>
 </body>

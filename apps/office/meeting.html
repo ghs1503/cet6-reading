@@ -20,6 +20,12 @@ h2{margin:0 0 4px;font-size:18px}.hint{font-size:12px;color:#94a3b8;line-height:
 <header><h1>会议纪要生成器</h1><p>填空即生成规范纪要 · 可复制、导出 TXT、打印 / 存 PDF</p></header>
 <div class="wrap">
 <section class="card formcard"><h2>填写内容</h2><div class="hint">讨论要点、决议每行一条，预览会自动编号。内容自动保存在本机浏览器。</div>
+<label>会议类型模板（只填议题骨架，不覆盖已写内容）</label>
+<div class="btns" style="margin-top:0">
+<button class="sec" data-tpl="weekly" type="button">部门周例会</button>
+<button class="sec" data-tpl="kickoff" type="button">项目启动会</button>
+<button class="sec" data-tpl="review" type="button">需求/方案评审</button>
+<button class="sec" data-tpl="class" type="button">班会</button></div>
 <label>会议主题 *</label><input id="title" placeholder="例：产品迭代周会">
 <div class="row"><div><label>日期时间</label><input id="time" type="datetime-local"></div><div><label>地点 / 线上链接</label><input id="place" placeholder="例：3楼会议室 / 腾讯会议"></div></div>
 <div class="row"><div><label>主持人</label><input id="host" placeholder="姓名"></div><div><label>记录人</label><input id="recorder" placeholder="姓名"></div></div>
@@ -31,7 +37,7 @@ h2{margin:0 0 4px;font-size:18px}.hint{font-size:12px;color:#94a3b8;line-height:
 <label>待办事项</label><div id="todos"></div>
 <div class="btns"><button class="sec" id="addTodo" type="button">+ 添加待办</button></div>
 <label>下次会议 / 备注</label><textarea id="note" style="min-height:56px" placeholder="例：下周一 10:00 复盘"></textarea>
-<div class="btns"><button id="copyBtn">复制纪要</button><button class="ok" id="txtBtn">导出 TXT</button><button class="sec" onclick="window.print()">打印 / PDF</button><button class="sec" id="clearBtn">清空</button></div>
+<div class="btns"><button id="copyBtn">复制纪要</button><button class="ok" id="txtBtn">导出 TXT</button><button class="ok" id="mdBtn">导出 Markdown</button><button class="sec" id="todoCsvBtn">待办表 CSV</button><button class="sec" id="followBtn">复制跟进通知</button><button class="sec" onclick="window.print()">打印 / PDF</button><button class="sec" id="clearBtn">清空</button></div>
 <p class="hint" id="msg"></p></section>
 <section class="card"><h2>实时预览</h2><div id="preview"></div></section>
 </div>
@@ -64,6 +70,48 @@ $('addTodo').onclick=()=>{addTodo();render()};
 $('copyBtn').onclick=async()=>{try{await navigator.clipboard.writeText(build());$('msg').textContent='已复制到剪贴板，可粘贴到微信 / 邮件 / 文档。'}catch(e){$('msg').textContent='复制失败，请长按预览区手动复制。'}};
 $('txtBtn').onclick=()=>{const name=($('title').value.trim()||'会议纪要')+'.txt';
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+build()],{type:'text/plain;charset=utf-8'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+const TEMPLATES={
+ weekly:{title:'部门周例会',agenda:'上周工作进展\n本周工作计划\n风险与需要协调的事项'},
+ kickoff:{title:'项目启动会',agenda:'项目背景与目标\n范围与交付物\n里程碑与时间节点\n分工与负责人\n风险与依赖'},
+ review:{title:'需求/方案评审会',agenda:'需求/方案背景\n方案要点\n评审意见\n待确认问题'},
+ class:{title:'班会',agenda:'班级事务通知\n学习情况反馈\n活动安排\n意见与建议'}};
+document.querySelectorAll('[data-tpl]').forEach(b=>b.onclick=()=>{
+ const t=TEMPLATES[b.dataset.tpl];
+ if(!$('title').value.trim())$('title').value=t.title;
+ if($('agenda').value.trim()&&!confirm('议题栏已有内容，用模板议题替换吗？'))return;
+ $('agenda').value=t.agenda;render();$('msg').textContent='已载入「'+t.title+'」议题骨架，按实际情况增删。';});
+function todoList(){return [...document.querySelectorAll('.todo')].map(r=>({
+ task:r.querySelector('.t-task').value.trim(),owner:r.querySelector('.t-owner').value.trim(),
+ due:r.querySelector('.t-due').value})).filter(x=>x.task)}
+function buildMd(){
+ const sec=(h,v)=>'\n## '+h+'\n'+(lines(v).length?lines(v).map(x=>'- '+x).join('\n'):'（无）')+'\n';
+ let t='# 会议纪要：'+($('title').value.trim()||'（未填写）')+'\n\n';
+ t+='- 时间：'+fmtTime($('time').value)+'\n- 地点：'+($('place').value.trim()||'—')+
+   '\n- 主持人：'+($('host').value.trim()||'—')+'　记录人：'+($('recorder').value.trim()||'—')+
+   '\n- 参会人员：'+($('attendees').value.trim()||'—')+'\n';
+ if($('absent').value.trim())t+='- 缺席人员：'+$('absent').value.trim()+'\n';
+ t+=sec('会议议题',$('agenda').value)+sec('讨论要点',$('discussion').value)+sec('会议决议',$('decisions').value);
+ const todos=todoList();
+ t+='\n## 待办事项\n'+(todos.length?'| 事项 | 负责人 | 截止 |\n|---|---|---|\n'+
+   todos.map(x=>'| '+x.task.replace(/\|/g,'｜')+' | '+(x.owner||'—')+' | '+(x.due||'—')+' |').join('\n'):'（无）')+'\n';
+ if($('note').value.trim())t+='\n## 备注\n'+$('note').value.trim()+'\n';
+ return t}
+function downloadText(text,name,type){const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob(['\ufeff'+text],{type:type||'text/plain;charset=utf-8'}));
+ a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+$('mdBtn').onclick=()=>downloadText(buildMd(),($('title').value.trim()||'会议纪要')+'.md','text/markdown;charset=utf-8');
+$('todoCsvBtn').onclick=()=>{const todos=todoList();
+ if(!todos.length){$('msg').textContent='还没有待办事项，先添加再导出。';return;}
+ const esc=v=>'"'+String(v).replace(/"/g,'""')+'"';
+ downloadText('序号,事项,负责人,截止日期\n'+todos.map((x,i)=>[i+1,esc(x.task),esc(x.owner),x.due].join(',')).join('\n'),
+  '待办事项.csv','text/csv;charset=utf-8');};
+$('followBtn').onclick=async()=>{const todos=todoList();
+ if(!todos.length){$('msg').textContent='还没有待办事项。';return;}
+ const byOwner={};todos.forEach(x=>{(byOwner[x.owner||'（未指定负责人）']=byOwner[x.owner||'（未指定负责人）']||[]).push(x)});
+ let t='【会议待办】'+($('title').value.trim()||'会议纪要')+'\n'+
+  Object.keys(byOwner).map(o=>'@'+o+' '+byOwner[o].map(x=>x.task+(x.due?'（截止 '+x.due+'）':'')).join('；')).join('\n');
+ try{await navigator.clipboard.writeText(t);$('msg').textContent='跟进通知已复制，可直接发到群里 @ 负责人。';}
+ catch(e){$('msg').textContent='复制失败，请手动复制预览区待办。';}};
 $('clearBtn').onclick=()=>{if(!confirm('确定清空全部内容？'))return;fields.forEach(f=>$(f).value='');$('todos').innerHTML='';addTodo();addTodo();try{localStorage.removeItem('meeting-draft')}catch(e){}render()};
 (function init(){let d=null;try{d=JSON.parse(localStorage.getItem('meeting-draft')||'null')}catch(e){}
  if(d){fields.forEach(f=>$(f).value=d[f]||'');(d.todos&&d.todos.length?d.todos:[{},{}]).forEach(addTodo)}

@@ -10,7 +10,7 @@ canvas{width:100%;height:240px;display:block}.tbl{overflow:auto;max-height:460px
 th,td{padding:7px 8px;border-bottom:1px solid #edf0f5;text-align:right;white-space:nowrap}th{color:#68738a;position:sticky;top:0;background:#fff}
 .note{font-size:12px;color:#98a2b8;line-height:1.7}button{background:#e8eef7;color:#1769e0;border:0;border-radius:9px;padding:9px 14px;font-size:14px;cursor:pointer}
 </style></head><body><div class="wrap">
-<h1>🏠 房贷计算器</h1><p class="sub">等额本息与等额本金对比，含逐月还款明细。利率以银行合同为准，LPR 浮动、提前还款未计入。</p>
+<h1>🏠 房贷计算器</h1><p class="sub">等额本息与等额本金对比，含逐月还款明细。利率以银行合同为准，LPR 浮动未计入；下方可模拟一次提前还款。</p>
 <div class="card"><div class="grid">
 <label>贷款总额（万元）<input id="amount" type="number" value="100" min="0" step="1"></label>
 <label>年利率（%）<input id="rate" type="number" value="3.1" min="0" step="0.05"></label>
@@ -23,10 +23,16 @@ th,td{padding:7px 8px;border-bottom:1px solid #edf0f5;text-align:right;white-spa
 <div class="stat"><span>还款总额（本金+利息）</span><b id="rTotal">—</b></div>
 <div class="stat"><span>另一方式总利息（对比）</span><b id="rOther">—</b></div>
 </div><p class="sub" id="compare"></p></div>
+<div class="card"><h3 style="margin-top:0">提前还款模拟（可选）</h3>
+<div class="grid">
+<label>在第几期后提前还（期）<input id="earlyMonth" type="number" value="36" min="1" step="1"></label>
+<label>提前还款金额（万元）<input id="earlyAmt" type="number" value="0" min="0" step="1"></label>
+<label>提前还后方式<select id="earlyMode"><option value="shorten">月供不变 · 缩短年限（省息更多）</option><option value="reduce">年限不变 · 减少月供</option></select></label>
+</div><p class="sub" id="earlyResult">填提前还款金额后自动测算省下的利息（未计提前还款违约金，以银行合同为准）。</p></div>
 <div class="card"><canvas id="chart" width="860" height="240"></canvas>
 <p class="note">曲线＝剩余本金随年份变化。等额本金前期月供高、总利息少；等额本息月供固定、前期利息占比高。</p></div>
 <div class="card"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
-<h3 style="margin:0">逐月还款明细</h3><button id="toggle">只看每年汇总</button></div>
+<h3 style="margin:0">逐月还款明细</h3><span><button id="csvBtn">导出 CSV</button> <button id="toggle">只看每年汇总</button></span></div>
 <div class="tbl" style="margin-top:10px"><table><thead><tr><th>期数</th><th>月供</th><th>其中本金</th><th>其中利息</th><th>剩余本金</th></tr></thead>
 <tbody id="tbody"></tbody></table></div></div>
 </div><script>
@@ -47,6 +53,30 @@ function schedule(P,annualRate,months,method){
  }
  return{rows,totalInterest,firstPay:rows[0].pay,lastPay:rows[rows.length-1].pay};
 }
+function simulateEarly(P,annualRate,months,method,earlyMonth,earlyAmt,mode){
+ const r=annualRate/12;let bal=P,totalInterest=0,actualMonths=months,nextPay=null;
+ let annuityPay=r>0?P*r*Math.pow(1+r,months)/(Math.pow(1+r,months)-1):P/months;
+ let principalEach=P/months;
+ for(let i=1;i<=months&&bal>0.005;i++){
+  const interest=bal*r;let principal,pay;
+  if(method==="annuity"){pay=annuityPay;principal=pay-interest;}
+  else{principal=principalEach;pay=principal+interest;}
+  if(principal>=bal||i===months){principal=bal;pay=principal+interest;actualMonths=i;}
+  bal=Math.max(0,bal-principal);totalInterest+=interest;
+  if(i===earlyMonth&&bal>0){
+    bal=Math.max(0,bal-Math.min(earlyAmt,bal));
+    const remain=months-i;
+    if(bal<=0.005){actualMonths=i;nextPay=0;break;}
+    if(mode==="reduce"&&remain>0){
+      annuityPay=r>0?bal*r*Math.pow(1+r,remain)/(Math.pow(1+r,remain)-1):bal/remain;
+      principalEach=bal/remain;
+    }
+  }
+  if(i===earlyMonth+1)nextPay=pay;
+  if(bal<=0.005){actualMonths=i;break;}
+ }
+ return{totalInterest,actualMonths,nextPay};
+}
 function calc(){
  const P=Math.max(0,(+$("amount").value||0)*10000);
  const rate=Math.max(0,(+$("rate").value||0)/100);
@@ -62,6 +92,18 @@ function calc(){
  const diff=Math.abs(cur.totalInterest-other.totalInterest);
  $("compare").textContent=(method==="annuity"?"等额本金":"等额本息")+"总利息"+(other.totalInterest<cur.totalInterest?"少":"多")+" ¥"+fmt(diff)+
    "；等额本金首月月供 ¥"+fmt(schedule(P,rate,months,"principal").firstPay)+"，等额本息月供 ¥"+fmt(schedule(P,rate,months,"annuity").firstPay)+"。";
+ /* 提前还款测算 */
+ const earlyAmt=Math.max(0,(+$("earlyAmt").value||0)*10000);
+ const earlyMonth=Math.max(1,Math.round(+$("earlyMonth").value||1));
+ if(earlyAmt>0&&earlyMonth<months){
+   const sim=simulateEarly(P,rate,months,method,earlyMonth,earlyAmt,$("earlyMode").value);
+   const saved=cur.totalInterest-sim.totalInterest;
+   $("earlyResult").textContent="第 "+earlyMonth+" 期后提前还 ¥"+fmt(earlyAmt)+"（"+
+     ($("earlyMode").value==="shorten"?"月供不变缩短年限":"年限不变减少月供")+"）：总利息 ¥"+fmt(sim.totalInterest)+
+     "，省利息约 ¥"+fmt(saved)+"，实际还清期数 "+sim.actualMonths+" 期（原 "+months+" 期）"+
+     (sim.nextPay!=null?"，提前还后下一期月供约 ¥"+fmt(sim.nextPay):"")+"。未计违约金。";
+ }else $("earlyResult").textContent="填提前还款金额后自动测算省下的利息（未计提前还款违约金，以银行合同为准）。";
+ window.__mortRows=cur.rows;
  let rows=cur.rows;
  if(yearlyOnly){rows=[];for(let y=1;y<=years;y++){const seg=cur.rows.slice((y-1)*12,y*12);
    rows.push({i:"第"+y+"年",pay:seg.reduce((s,x)=>s+x.pay,0),principal:seg.reduce((s,x)=>s+x.principal,0),
@@ -88,6 +130,10 @@ function draw(rows,P,years){
  x.textAlign="left";x.fillStyle="#1769e0";x.fillText("— 剩余本金",pad.l+8,pad.t+8);
 }
 $("toggle").onclick=()=>{yearlyOnly=!yearlyOnly;$("toggle").textContent=yearlyOnly?"看逐月明细":"只看每年汇总";calc();};
-["amount","rate","years","method"].forEach(id=>$(id).addEventListener("input",calc));
+["amount","rate","years","method","earlyMonth","earlyAmt","earlyMode"].forEach(id=>$(id).addEventListener("input",calc));
+$("csvBtn").onclick=()=>{const rows=window.__mortRows||[];
+ const csv="期数,月供,本金,利息,剩余本金\n"+rows.map(x=>[x.i,x.pay.toFixed(2),x.principal.toFixed(2),x.interest.toFixed(2),x.bal.toFixed(2)].join(",")).join("\n");
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"}));
+ a.download="还款明细.csv";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);};
 window.addEventListener("resize",calc);calc();
 </script></body></html>

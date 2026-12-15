@@ -24,9 +24,15 @@ th,td{padding:8px;border-bottom:1px solid #edf0f5;text-align:right}th{color:#687
 <button id="swap" title="互换">⇄</button>
 <label>到<select id="to"></select></label>
 </div>
+<div class="row" style="margin-top:10px" id="quickAmts"></div>
 <p id="result">—</p><p class="sub" id="rateLine">汇率：—</p>
-<div class="row"><button id="refresh">↻ 刷新汇率</button></div>
+<div class="row"><button id="refresh">↻ 刷新汇率</button><button class="ghost" id="copyBtn">📋 复制结果</button><button class="ghost" id="favBtn">☆ 收藏此货币对</button></div>
+<div class="row" id="favs" style="margin-top:10px"></div>
 </div>
+<div class="card"><h3 style="margin-top:0">汇率走势（Frankfurter 历史中间价）</h3>
+<div class="row"><button class="ghost" data-days="7">近 7 天</button><button class="ghost" data-days="30">近 30 天</button><button class="ghost" data-days="90">近 90 天</button><span class="sub" id="trendInfo"></span></div>
+<canvas id="trend" style="width:100%;height:200px;display:block;margin-top:8px"></canvas>
+<p class="note">走势为所选货币对的历史中间价，仅供参考位置高低，不预示未来涨跌；个别货币（如新台币）历史数据可能缺失。</p></div>
 <div class="card"><h3 style="margin-top:0">常用货币对人民币（1 单位外币 = ? 元）</h3>
 <div class="tbl"><table><thead><tr><th>货币</th><th>兑人民币</th><th>100元人民币兑</th></tr></thead><tbody id="tbody"></tbody></table></div></div>
 <div class="card"><h3 style="margin-top:0">手动汇率（接口失败时）</h3>
@@ -92,5 +98,71 @@ $("swap").onclick=()=>{const a=$("from").value;$("from").value=$("to").value;$("
 $("applyManual").onclick=()=>{const v=parseFloat($("manualRate").value);
  if(isFinite(v)&&v>0){manual=v;setStatus("✍️ 正在使用手动汇率（未经联网核实）：1 "+$("from").value+" = "+v+" "+$("to").value,"ok");convert();}
  else setStatus("请填入大于 0 的手动汇率。","err");};
+/* 快捷金额 / 复制 / 收藏货币对 / 记住上次选择 */
+[100,500,1000,5000,10000].forEach(v=>{const b=document.createElement("button");
+ b.className="ghost";b.textContent=v.toLocaleString();b.onclick=()=>{$("amount").value=v;convert();saveLast();};
+ $("quickAmts").appendChild(b);});
+function saveLast(){try{localStorage.setItem("fx-last",JSON.stringify(
+ {amount:$("amount").value,from:$("from").value,to:$("to").value}));}catch(e){}}
+try{const last=JSON.parse(localStorage.getItem("fx-last")||"null");
+ if(last){if(last.amount)$("amount").value=last.amount;
+  if(last.from)$("from").value=last.from;if(last.to)$("to").value=last.to;}}catch(e){}
+["amount","from","to"].forEach(id=>$(id).addEventListener("input",saveLast));
+$("swap").addEventListener("click",saveLast);
+$("copyBtn").onclick=async()=>{const t=$("result").textContent+"（"+$("rateLine").textContent+"）";
+ try{await navigator.clipboard.writeText(t);setStatus("✅ 结果已复制："+t,"ok");}
+ catch(e){setStatus("复制失败，请长按结果手动复制。","err");}};
+function loadFavs(){try{return JSON.parse(localStorage.getItem("fx-favs")||"[]");}catch(e){return[];}}
+function showFavs(){const favs=loadFavs();$("favs").innerHTML="";
+ favs.forEach((f,i)=>{const b=document.createElement("button");b.className="ghost";
+  b.textContent="★ "+f.from+"→"+f.to;
+  b.title="点击应用，长按/右键删除";
+  b.onclick=()=>{$("from").value=f.from;$("to").value=f.to;manual=null;convert();saveLast();};
+  b.oncontextmenu=e=>{e.preventDefault();const a=loadFavs();a.splice(i,1);
+    localStorage.setItem("fx-favs",JSON.stringify(a));showFavs();};
+  $("favs").appendChild(b);});}
+$("favBtn").onclick=()=>{const favs=loadFavs(),f={from:$("from").value,to:$("to").value};
+ if(!favs.some(x=>x.from===f.from&&x.to===f.to)){favs.push(f);
+  localStorage.setItem("fx-favs",JSON.stringify(favs.slice(0,8)));}
+ showFavs();setStatus("⭐ 已收藏 "+f.from+"→"+f.to+"（右键收藏按钮可删除）","ok");};
+showFavs();
+/* 历史走势 */
+let trendDays=30;
+async function drawTrend(){
+ const f=$("from").value,t=$("to").value,info=$("trendInfo");
+ if(f===t){info.textContent="两种货币相同，无走势";return;}
+ info.textContent="正在加载走势…";
+ const end=new Date(),start=new Date(Date.now()-(trendDays-1)*86400000);
+ const iso=d=>d.toISOString().slice(0,10);
+ try{
+  const r=await fetch(`https://api.frankfurter.dev/v1/${iso(start)}..${iso(end)}?base=${f}&symbols=${t}`);
+  if(!r.ok)throw new Error("HTTP "+r.status);
+  const j=await r.json();
+  const pts=Object.keys(j.rates||{}).sort().map(d=>({d,v:j.rates[d][t]})).filter(x=>isFinite(x.v));
+  if(pts.length<2)throw new Error("该货币对暂无历史数据");
+  const c=$("trend"),dpr=window.devicePixelRatio||1,W=c.clientWidth||720,H=200;
+  c.width=W*dpr;c.height=H*dpr;const x=c.getContext("2d");x.scale(dpr,dpr);
+  const pad={l:64,r:14,t:14,b:26},iw=W-pad.l-pad.r,ih=H-pad.t-pad.b;
+  let lo=Math.min(...pts.map(p=>p.v)),hi=Math.max(...pts.map(p=>p.v));
+  const span=(hi-lo)||hi*0.01||1;lo-=span*0.15;hi+=span*0.15;
+  const X=i=>pad.l+iw*i/(pts.length-1),Y=v=>pad.t+ih-(v-lo)/(hi-lo)*ih;
+  x.strokeStyle="#e3e8f2";x.fillStyle="#98a2b8";x.font="11px sans-serif";
+  for(let g=0;g<=3;g++){const v=lo+(hi-lo)*g/3,yy=Y(v);
+   x.beginPath();x.moveTo(pad.l,yy);x.lineTo(W-pad.r,yy);x.stroke();
+   x.textAlign="right";x.fillText(fmt(v,4),pad.l-6,yy+4);}
+  x.textAlign="center";x.fillText(pts[0].d.slice(5),X(0)+14,H-8);
+  x.fillText(pts[pts.length-1].d.slice(5),X(pts.length-1)-14,H-8);
+  x.beginPath();pts.forEach((p,i)=>i?x.lineTo(X(i),Y(p.v)):x.moveTo(X(i),Y(p.v)));
+  x.strokeStyle="#1769e0";x.lineWidth=2.2;x.stroke();
+  x.lineTo(X(pts.length-1),pad.t+ih);x.lineTo(X(0),pad.t+ih);x.closePath();
+  x.fillStyle="rgba(23,105,224,.10)";x.fill();
+  const first=pts[0].v,last=pts[pts.length-1].v,ch=(last-first)/first*100;
+  info.textContent=`1 ${f} = ${fmt(last,6)} ${t} · 近${trendDays}天 ${ch>=0?"+":""}${ch.toFixed(2)}% · 最高 ${fmt(Math.max(...pts.map(p=>p.v)),4)} / 最低 ${fmt(Math.min(...pts.map(p=>p.v)),4)}`;
+ }catch(e){info.textContent="走势加载失败："+e.message+"（换个货币对或稍后重试）";}
+}
+document.querySelectorAll("[data-days]").forEach(b=>b.onclick=()=>{trendDays=+b.dataset.days;drawTrend();});
+["from","to"].forEach(id=>$(id).addEventListener("change",drawTrend));
+$("swap").addEventListener("click",()=>setTimeout(drawTrend,0));
+drawTrend();
 fetchRates();
 </script></body></html>

@@ -57,6 +57,13 @@
   </div>
 
   <div class="card">
+    <h2>批量粘贴提取单号</h2>
+    <p class="hint" style="margin:0 0 10px">把发货短信/邮件整段粘进来，自动提取可能的单号（一行一个也可），点单号即填入上方并复制。</p>
+    <textarea id="batch" rows="4" placeholder="粘贴含单号的文本…" style="width:100%;padding:12px 14px;border:1.5px solid #dbe3ea;border-radius:12px;font-size:14px;font-family:inherit;resize:vertical"></textarea>
+    <div style="margin-top:10px"><button class="copy" id="extractBtn" type="button">提取单号</button></div>
+    <div id="batchOut" style="margin-top:12px"></div>
+  </div>
+  <div class="card">
     <h2>选择查询渠道（点击自动复制单号并跳转）</h2>
     <div class="grid" id="sites"></div>
   </div>
@@ -120,21 +127,43 @@ function fallbackCopy(text){
   }catch(e){return false}
 }
 function getHist(){
-  try{return JSON.parse(localStorage.getItem("life_express_hist")||"[]")}catch(e){return[]}
+  try{
+    var h=JSON.parse(localStorage.getItem("life_express_hist")||"[]");
+    return h.map(function(x){return typeof x==="string"?{no:x,note:""}:x}).filter(function(x){return x&&x.no});
+  }catch(e){return[]}
 }
 function saveHist(no){
-  var h=getHist().filter(function(x){return x!==no});
-  h.unshift(no);h=h.slice(0,8);
+  var old=getHist().filter(function(x){return x.no===no})[0];
+  var h=getHist().filter(function(x){return x.no!==no});
+  h.unshift({no:no,note:old?old.note:"",ts:Date.now()});h=h.slice(0,12);
   try{localStorage.setItem("life_express_hist",JSON.stringify(h))}catch(e){}
   renderHist();
 }
 function renderHist(){
   var h=getHist(),wrap=$("histWrap"),box=$("hist");
   wrap.style.display=h.length?"block":"none";box.innerHTML="";
-  h.forEach(function(no){
-    var b=document.createElement("button");b.type="button";b.textContent=no;
-    b.onclick=function(){$("no").value=no;refresh()};
-    box.appendChild(b);
+  h.forEach(function(x){
+    var wrapEl=document.createElement("span");
+    wrapEl.style.cssText="display:inline-flex;gap:2px;align-items:center";
+    var b=document.createElement("button");b.type="button";
+    b.textContent=x.no+(x.note?(" · "+x.note):"");
+    b.title="点击填入；双击改备注";
+    b.onclick=function(){$("no").value=x.no;refresh()};
+    b.ondblclick=function(){
+      var note=prompt("给单号 "+x.no+" 加备注（如：耳机/退货）",x.note||"");
+      if(note===null)return;
+      var all=getHist().map(function(y){if(y.no===x.no)y.note=note.trim();return y});
+      try{localStorage.setItem("life_express_hist",JSON.stringify(all))}catch(e){}
+      renderHist();
+    };
+    var del=document.createElement("button");del.type="button";del.textContent="×";
+    del.title="删除这条记录";del.style.cssText="padding:6px 8px;color:#c0392b";
+    del.onclick=function(){
+      var all=getHist().filter(function(y){return y.no!==x.no});
+      try{localStorage.setItem("life_express_hist",JSON.stringify(all))}catch(e){}
+      renderHist();toast("已删除 "+x.no);
+    };
+    wrapEl.appendChild(b);wrapEl.appendChild(del);box.appendChild(wrapEl);
   });
 }
 $("clearHist").onclick=function(){
@@ -179,6 +208,31 @@ $("no").addEventListener("input",refresh);
 $("no").addEventListener("keydown",function(e){
   if(e.key==="Enter"){$("copyBtn").click()}
 });
+$("extractBtn").onclick=function(){
+  var text=$("batch").value||"";
+  var found=text.toUpperCase().match(/[A-Z]{0,4}\d[A-Z0-9]{7,24}/g)||[];
+  var seen={},list=[];
+  found.forEach(function(x){x=x.replace(/-/g,"");if(!seen[x]&&/\d{6,}/.test(x)){seen[x]=1;list.push(x)}});
+  var out=$("batchOut");out.innerHTML="";
+  if(!list.length){out.innerHTML='<p class="hint">没提取到像单号的内容，检查粘贴的文本，或直接在上方输入单号。</p>';return}
+  var head=document.createElement("p");head.className="hint";
+  head.textContent="提取到 "+list.length+" 个可能的单号（请核对字符），点任意一个填入并复制：";
+  out.appendChild(head);
+  list.slice(0,40).forEach(function(no){
+    var d=detect(no);
+    var b=document.createElement("button");b.type="button";b.className="site";
+    b.style.cssText="margin-bottom:8px;padding:11px 14px";
+    b.innerHTML='<div class="n" style="font-family:ui-monospace,Menlo,monospace;font-size:15px"></div><div class="d"></div>';
+    b.children[0].textContent=no;
+    b.children[1].textContent=d?("可能是："+d.label):"未识别公司，可用快递100查";
+    b.onclick=function(){
+      $("no").value=no;refresh();saveHist(no);
+      copyText(no).then(function(ok){toast(ok?("已复制："+no):"复制失败，请长按手动复制")});
+      window.scrollTo({top:0,behavior:"smooth"});
+    };
+    out.appendChild(b);
+  });
+};
 renderHist();refresh();
 </script>
 </body>

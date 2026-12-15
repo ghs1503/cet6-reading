@@ -17,6 +17,7 @@ th,td{padding:8px;border-bottom:1px solid #edf0f5;text-align:right}th{color:#687
 <label>定投年限（年）<input id="years" type="number" value="10" min="1" max="50" step="1"></label>
 <label>投入时点<select id="when"><option value="begin">每月月初投入</option><option value="end">每月月末投入</option></select></label>
 <label>目标金额（元，可选）<input id="goal" type="number" value="200000" min="0" step="10000"></label>
+<label>定投每年递增（%，可选）<input id="increase" type="number" value="0" min="0" max="50" step="1"></label>
 </div></div>
 <div class="card"><div class="grid">
 <div class="stat"><span>期末总资产</span><b id="rTotal">—</b></div>
@@ -26,6 +27,9 @@ th,td{padding:8px;border-bottom:1px solid #edf0f5;text-align:right}th{color:#687
 </div></div>
 <div class="card"><canvas id="chart" width="860" height="280"></canvas>
 <p class="note">蓝线＝总资产，灰线＝累计本金，两线之间即测算收益。月收益率＝(1+年化)<sup>1/12</sup>−1（有效年化折算）。未计申购/赎回费、税费与波动，实际定投收益随市场涨跌，长期也可能亏损。</p></div>
+<div class="card"><h3 style="margin-top:0">情景对比（收益率 ±2 个百分点）</h3><div class="grid" id="scenario"></div>
+<p class="note">定投收益随市场波动，情景对比只是把假设收益率上下浮动后的测算，不预示实际收益。</p>
+<button id="csvBtn" style="background:#e8eef7;color:#1769e0;border:0;border-radius:9px;padding:9px 14px;font-size:14px;cursor:pointer">导出逐年明细 CSV</button></div>
 <div class="card"><div class="tbl"><table><thead><tr><th>年份</th><th>累计本金</th><th>总资产</th><th>累计收益</th></tr></thead><tbody id="tbody"></tbody></table></div></div>
 </div><script>
 "use strict";const $=id=>document.getElementById(id);
@@ -34,11 +38,13 @@ function calc(){
  const m=Math.max(0,+$("monthly").value||0),init=Math.max(0,+$("initial").value||0);
  const annual=(+$("annual").value||0)/100,years=Math.min(50,Math.max(1,Math.round(+$("years").value||1)));
  const begin=$("when").value==="begin",goal=Math.max(0,+$("goal").value||0);
+ const inc=Math.min(50,Math.max(0,+$("increase").value||0))/100;
  const r=Math.pow(1+annual,1/12)-1,months=years*12;
  let bal=init,principal=init;const pts=[{y:0,bal,principal}],rows=[];
  for(let i=1;i<=months;i++){
-   if(begin){bal=(bal+m)*(1+r);}else{bal=bal*(1+r)+m;}
-   principal+=m;
+   const curM=m*Math.pow(1+inc,Math.floor((i-1)/12));
+   if(begin){bal=(bal+curM)*(1+r);}else{bal=bal*(1+r)+curM;}
+   principal+=curM;
    if(i%12===0){pts.push({y:i/12,bal,principal});rows.push({y:i/12,bal,principal});}
  }
  $("rTotal").textContent="¥"+fmt(bal);$("rPrincipal").textContent="¥"+fmt(principal);
@@ -47,7 +53,25 @@ function calc(){
  const fvInit=init*Math.pow(1+r,months);
  let factor; if(Math.abs(r)<1e-12)factor=months;
  else factor=(Math.pow(1+r,months)-1)/r*(begin?(1+r):1);
- $("rNeed").textContent=goal>0?(goal<=fvInit?"¥0（初始本金已够）":"¥"+fmt((goal-fvInit)/factor)+"/月"):"—";
+ let needTxt="—";
+ if(goal>0){
+   if(goal<=fvInit)needTxt="¥0（初始本金已够）";
+   else if(inc===0)needTxt="¥"+fmt((goal-fvInit)/factor)+"/月";
+   else{ /* 递增定投无闭式解，二分求首年月投 */
+     const fvOf=mm=>{let b=init;for(let i=1;i<=months;i++){const cm=mm*Math.pow(1+inc,Math.floor((i-1)/12));
+       b=begin?(b+cm)*(1+r):b*(1+r)+cm;}return b;};
+     let lo=0,hi=goal;for(let k=0;k<60;k++){const mid=(lo+hi)/2;if(fvOf(mid)<goal)lo=mid;else hi=mid;}
+     needTxt="首月 ¥"+fmt(hi)+"/月起（每年递增）";
+   }
+ }
+ $("rNeed").textContent=needTxt;
+ /* 情景对比 */
+ const fvRate=a=>{const rr=Math.pow(1+a,1/12)-1;let b=init;
+   for(let i=1;i<=months;i++){const cm=m*Math.pow(1+inc,Math.floor((i-1)/12));
+     b=begin?(b+cm)*(1+rr):b*(1+rr)+cm;}return b;};
+ $("scenario").innerHTML=[["悲观",annual-0.02],["中性（当前假设）",annual],["乐观",annual+0.02]].map(([n,a])=>
+   `<div class="stat"><span>${n} 年化 ${(a*100).toFixed(1)}%</span><b>¥${fmt(fvRate(a))}</b></div>`).join("");
+ window.__fundRows=rows;
  $("tbody").innerHTML=rows.map(x=>`<tr><td>第${x.y}年</td><td>¥${fmt(x.principal)}</td><td>¥${fmt(x.bal)}</td><td>¥${fmt(x.bal-x.principal)}</td></tr>`).join("");
  draw(pts);
 }
@@ -76,6 +100,10 @@ function draw(pts){
  x.textAlign="left";x.fillStyle="#1769e0";x.fillText("— 总资产",pad.l+8,pad.t+6);
  x.fillStyle="#68738a";x.fillText("— 累计本金",pad.l+84,pad.t+6);
 }
-["monthly","initial","annual","years","when","goal"].forEach(id=>$(id).addEventListener("input",calc));
+["monthly","initial","annual","years","when","goal","increase"].forEach(id=>$(id).addEventListener("input",calc));
+$("csvBtn").onclick=()=>{const rows=window.__fundRows||[];
+ const csv="年份,累计本金,总资产,累计收益\n"+rows.map(x=>[x.y,Math.round(x.principal),Math.round(x.bal),Math.round(x.bal-x.principal)].join(",")).join("\n");
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"}));
+ a.download="定投测算.csv";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);};
 window.addEventListener("resize",calc);calc();
 </script></body></html>

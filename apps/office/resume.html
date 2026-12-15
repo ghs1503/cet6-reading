@@ -38,7 +38,11 @@ button.sec{background:#e2e8f0;color:#334155}.hint{font-size:12px;color:#94a3b8;l
 <label>教育背景</label><textarea id="education" style="min-height:64px" placeholder="2019–2023 | 某大学 | 计算机科学与技术 本科"></textarea>
 <label>技能（逗号分隔，生成标签）</label><input id="skills" placeholder="JavaScript, Vue, Python, 英语六级">
 <label>证书 / 荣誉 / 其他（可空）</label><textarea id="extra" style="min-height:56px"></textarea>
+<label>版式密度</label>
+<select id="density"><option value="normal">标准</option><option value="compact">紧凑一页（小字号窄边距）</option><option value="loose">宽松（大字号）</option></select>
 <div class="btns"><button onclick="window.print()">打印 / 存 PDF</button><button class="sec" id="sampleBtn">填入示例</button><button class="sec" id="clearBtn">清空</button></div>
+<div class="btns"><button class="sec" id="exportBtn">导出 JSON 备份</button><button class="sec" id="importBtn">导入 JSON</button><input type="file" id="importFile" accept=".json,application/json" hidden></div>
+<p class="hint" id="statHint"></p>
 <p class="hint">导出 PDF：在打印窗口选「另存为 PDF」，纸张 A4，取消勾选页眉页脚效果最佳。</p></section>
 <section><div id="sheet"></div></section>
 </div>
@@ -62,8 +66,33 @@ function render(){const v={};fields.forEach(f=>v[f]=$(f).value);
  h+=sec('证书与荣誉',v.extra);
  if(!v.summary&&!v.experience&&!v.education)h+='<p class="body empty">在左侧填写内容，这里会实时生成简历预览……</p>';
  $('sheet').innerHTML=h;
+ const dens=$('density').value;
+ $('sheet').style.fontSize=dens==='compact'?'13px':dens==='loose'?'16px':'';
+ $('sheet').style.padding=dens==='compact'?'26px 30px':'';
+ document.querySelectorAll('#sheet .body').forEach(el=>{
+   el.style.fontSize=dens==='compact'?'13px':dens==='loose'?'15.5px':'';
+   el.style.lineHeight=dens==='compact'?'1.6':'';});
+ const chars=fields.reduce((n,f)=>n+$(f).value.replace(/\s/g,'').length,0);
+ const pages=Math.max(1,Math.round($('sheet').scrollHeight/1050*10)/10);
+ $('statHint').textContent='全文约 '+chars+' 字 · 预览高度约 '+pages+' 页 A4'+
+   (pages>1.15?'，内容偏长：可切「紧凑一页」或精简经历要点':'，一页左右正合适')+'。';
  try{localStorage.setItem('resume-draft',JSON.stringify({v:v,color:color}))}catch(e){}}
 fields.forEach(f=>$(f).addEventListener('input',render));
+$('density').addEventListener('change',render);
+$('exportBtn').onclick=()=>{const v={};fields.forEach(f=>v[f]=$(f).value);
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([JSON.stringify({v:v,color:color},null,2)],{type:'application/json'}));
+ a.download=($('name').value.trim()||'简历')+'-备份.json';a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),1000);};
+$('importBtn').onclick=()=>$('importFile').click();
+$('importFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;
+ f.text().then(t=>{const d=JSON.parse(t);const v=d.v||d;
+  if(!v||typeof v!=='object')throw new Error('格式不对');
+  fields.forEach(k=>$(k).value=v[k]||'');
+  if(d.color){color=d.color;document.querySelectorAll('.sw').forEach((x,i)=>x.classList.toggle('on',palette[i]===color));}
+  render();$('statHint').textContent='导入成功，已覆盖当前内容。';
+ }).catch(err=>{$('statHint').textContent='导入失败：'+err.message;});
+ e.target.value='';});
 $('sampleBtn').onclick=()=>{const s={name:'张小明',role:'前端开发工程师',phone:'138 0000 0000',email:'xiaoming@example.com',city:'上海',site:'github.com/xiaoming',
  summary:'3 年前端开发经验，熟悉 Vue / React 生态，主导过日活 10 万级产品的前端重构，注重性能与可维护性。',
  experience:'2023.07–至今 | 某科技公司 | 前端开发工程师\n- 负责核心业务页面开发与性能优化，首屏加载时间降低 40%\n- 搭建组件库，覆盖 30+ 业务组件，团队复用率 85%\n\n2022.07–2023.06 | 某互联网公司 | 前端实习生\n- 参与活动页开发，独立交付 12 个营销页面',
