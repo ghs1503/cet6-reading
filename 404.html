@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>页面不存在 · 小柒</title>
+<meta name="description" content="这个页面不存在或已移动">
+<style>
+:root{--bg:#faf6ef;--ink:#2b2118;--muted:#6b5d4f;--accent:#8a5a1d}
+@media(prefers-color-scheme:dark){:root{--bg:#171310;--ink:#f3ead9;--muted:#c9b99b;--accent:#e8b45a}}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
+background:var(--bg);color:var(--ink);min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:24px}
+main{text-align:center;max-width:520px}
+.code{font-size:clamp(64px,16vw,110px);font-weight:800;line-height:1;letter-spacing:-.02em;
+background:linear-gradient(100deg,#b07d3c,#d98e4a 45%,#8a5a1d);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1{font-size:22px;margin:14px 0 8px}
+p{color:var(--muted);line-height:1.7;margin:0 0 26px}
+nav{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+nav a{padding:11px 20px;border-radius:999px;border:1px solid rgba(139,105,62,.35);
+color:var(--accent);text-decoration:none;font-weight:600;background:rgba(255,255,255,.55)}
+nav a:focus-visible{outline:3px solid #b07d3c;outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+  <div class="code" aria-hidden="true">404</div>
+  <h1>这个页面不存在</h1>
+  <p>链接可能已移动或写错了。回到下面任意入口继续：</p>
+  <nav aria-label="常用入口">
+    <a href="/">六级阅读精练</a>
+    <a href="/apps/">应用中心</a>
+    <a href="/chess/">棋类小游戏</a>
+    <a href="/tools/">实用工具箱</a>
+  </nav>
+</main>
+</body>
+</html>
