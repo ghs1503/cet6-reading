@@ -38,7 +38,7 @@ button.sec{background:#e2e8f0;color:#334155}.hint{font-size:12px;color:#94a3b8;l
 <p class="hint" id="byteHint"></p>
 <div class="btns"><button id="pngBtn">下载二维码 PNG</button><button class="sec" id="vcfBtn">下载 .vcf 名片</button><button class="sec" id="copyBtn">复制 vCard 文本</button><button class="sec" onclick="window.print()">打印名片</button></div>
 <p class="hint" id="msg"></p>
-<p class="hint">技术说明：二维码由 CDN 库 qrcodejs 1.0.0（cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js）在浏览器本地绘制，首次打开需联网加载该库；若加载失败，仍可下载 .vcf 文件或复制 vCard 文本分享。中文姓名用 UTF-8 编码，绝大多数手机扫码可正确识别。</p>
+<p class="hint">技术说明：二维码由 CDN 库 qrcode-generator 1.4.4 在浏览器本地绘制（纠错等级 L、版本自动、UTF-8 编码），首次打开需联网加载该库；若加载失败，仍可下载 .vcf 文件或复制 vCard 文本分享。中文姓名用 UTF-8 编码，绝大多数手机扫码可正确识别。</p>
 <label>从 vCard 文本导入（粘贴 BEGIN:VCARD… 整段）</label>
 <textarea id="importText" placeholder="BEGIN:VCARD&#10;VERSION:3.0&#10;FN:张三&#10;…&#10;END:VCARD"></textarea>
 <div class="btns"><button class="sec" id="importBtn">填入表单</button><button class="sec" id="clearBtn">清空名片</button></div>
@@ -48,7 +48,7 @@ button.sec{background:#e2e8f0;color:#334155}.hint{font-size:12px;color:#94a3b8;l
 <div id="qr">填写姓名后<br>二维码显示在这里</div><div class="tip">扫码添加联系人</div>
 </div></section>
 </div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const fields=['name','title','company','phone','email','site','wechat','address','note'];
@@ -58,10 +58,10 @@ function buildVCard(){const v={};fields.forEach(f=>v[f]=$(f).value.trim());
  L.push('FN:'+escV(v.name||'未命名'));L.push('N:'+escV(v.name||'未命名')+';;;;');
  if(v.company)L.push('ORG:'+escV(v.company));
  if(v.title)L.push('TITLE:'+escV(v.title));
- if(v.phone)L.push('TEL;TYPE=CELL:'+v.phone.replace(/[\s-]/g,''));
- if(v.email)L.push('EMAIL;TYPE=INTERNET:'+v.email);
+ if(v.phone)L.push('TEL:'+v.phone.replace(/[\s-]/g,''));
+ if(v.email)L.push('EMAIL:'+v.email);
  if(v.site)L.push('URL:'+(/^https?:\/\//i.test(v.site)?v.site:'https://'+v.site));
- if(v.address)L.push('ADR;TYPE=WORK:;;'+escV(v.address)+';;;;');
+ if(v.address)L.push('ADR:;;'+escV(v.address)+';;;;');
  const notes=[v.note,v.wechat?'微信：'+v.wechat:''].filter(Boolean).join('；');
  if(notes)L.push('NOTE:'+escV(notes));
  L.push('END:VCARD');return L.join('\r\n')}
@@ -75,9 +75,23 @@ function render(){const name=$('name').value.trim();
    bytes>350?'，印刷建议边长 3cm 以上':'，疏密适中，印刷边长 2.5cm 以上即可')+'。生成后请用手机相机扫一次自测。';
  const box=$('qr');box.innerHTML='';
  if(!name){box.innerHTML='填写姓名后<br>二维码显示在这里'}
- else if(typeof QRCode==='undefined'){box.innerHTML='二维码库未加载<br>请联网后刷新页面<br>或下载 .vcf 分享';$('msg').textContent='CDN 二维码库加载失败（可能离线），.vcf 下载与复制功能仍可用。'}
- else{try{const sz=+$('qrSize').value||220;new QRCode(box,{text:text,width:sz,height:sz,correctLevel:QRCode.CorrectLevel.M});$('msg').textContent=''}
-  catch(e){box.innerHTML='内容过长，二维码生成失败<br>请删减备注后重试'}}
+ else if(typeof qrcode==='undefined'){box.innerHTML='二维码库未加载<br>请联网后刷新页面<br>或下载 .vcf 分享';$('msg').textContent='CDN 二维码库加载失败（可能离线），.vcf 下载与复制功能仍可用。'}
+ else{try{
+   qrcode.stringToBytes=qrcode.stringToBytesFuncs['UTF-8'];
+   const qr=qrcode(0,'L');qr.addData(text,'Byte');qr.make();
+   const n=qr.getModuleCount(),sz=+$('qrSize').value||220,quiet=4,cell=sz/(n+quiet*2);
+   const cv=document.createElement('canvas');cv.width=sz;cv.height=sz;
+   const ctx=cv.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,sz,sz);ctx.fillStyle='#000';
+   for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(qr.isDark(r,c))
+     ctx.fillRect(Math.round((c+quiet)*cell),Math.round((r+quiet)*cell),Math.ceil(cell),Math.ceil(cell));
+   box.appendChild(cv);$('msg').textContent=''}
+  catch(e){
+   const labels={note:'备注',address:'地址',company:'公司',site:'网站',wechat:'微信',title:'职位'};
+   const sizes=Object.keys(labels).map(f=>[labels[f],new TextEncoder().encode($(f).value.trim()).length])
+     .filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]);
+   const top=sizes.slice(0,2).map(x=>x[0]+'（'+x[1]+'字节）').join('、');
+   box.innerHTML='内容过长，二维码生成失败<br>请优先删减：'+(top||'备注');
+   $('msg').textContent='当前约 '+bytes+' 字节，超过二维码容量（约2900字节）。优先删减'+(top||'备注')+'，或改用 .vcf 文件分享。'}}
  const data={};fields.forEach(f=>data[f]=$(f).value);
  try{localStorage.setItem('qrcard-draft',JSON.stringify(data))}catch(e){}}
 let timer;fields.forEach(f=>$(f).addEventListener('input',()=>{clearTimeout(timer);timer=setTimeout(render,250)}));
