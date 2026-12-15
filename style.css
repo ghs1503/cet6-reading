@@ -461,7 +461,8 @@ footer .credit { font-weight: 700; color: var(--sub); letter-spacing: 1px; }
 .vocab-table tr:first-child td { border-top: none; }
 .vocab-table td:first-child { white-space: nowrap; }
 .vocab-word { font-weight: 700; color: var(--heading); }
-.vocab-ipa { color: var(--muted); font-size: .9em; margin-left: 4px; }
+.vocab-table .vocab-word { font-size: 1.25em; }
+.vocab-ipa { color: var(--muted); font-size: 1em; margin-left: 4px; }
 .vocab-tag {
   font-size: 11.5px; font-weight: 700; padding: 1px 7px; border-radius: 999px; margin-left: 6px;
 }
@@ -491,7 +492,8 @@ footer .credit { font-weight: 700; color: var(--sub); letter-spacing: 1px; }
   box-shadow: 0 6px 16px rgba(139,124,246,.08);
 }
 .vocab-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
-.vocab-row .vocab-word { font-size: 17px; }
+.vocab-row .vocab-word { font-size: 21px; }
+.vocab-row .vocab-ipa { font-size: 16px; }
 .vocab-main { margin-top: 5px; font-size: 15px; line-height: 1.6; }
 .vocab-syn { margin-top: 3px; font-size: 13.5px; color: var(--muted); }
 .vocab-src { margin-top: 8px; font-size: 13px; color: var(--muted); }
