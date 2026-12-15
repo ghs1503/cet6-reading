@@ -6,13 +6,14 @@
 <title>棋类桌游小游戏 · 五子棋/象棋/斗兽棋/围棋/国际象棋/军棋/狼人杀/三国杀/塔罗牌</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#f6f1e7;color:#2b2118}
-header{padding:40px 20px 18px;text-align:center}h1{margin:0;font-size:44px;letter-spacing:2px}.sub{color:#8a7a63;margin-top:10px;font-size:16px}
-main{max-width:1400px;margin:0 auto;padding:16px 24px 24px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
-.card{background:#fff;border:2px solid #e7dcc6;border-radius:20px;padding:38px 22px;text-align:center;cursor:pointer;transition:.18s;min-height:196px;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.card:hover{border-color:#c89b5a;transform:translateY(-4px) scale(1.015);box-shadow:0 14px 32px rgba(120,90,40,.18)}
+header{padding:28px 16px 12px;text-align:center}h1{margin:0;font-size:32px;letter-spacing:1px}.sub{color:#8a7a63;margin-top:8px;font-size:14px}
+main{max-width:720px;margin:0 auto;padding:12px 16px 20px}
+main:has(#gameView[style*="block"]){max-width:1120px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.card{background:#fff;border:2px solid #e7dcc6;border-radius:16px;padding:24px 16px;text-align:center;cursor:pointer;transition:.18s;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.card:hover{border-color:#c89b5a;transform:translateY(-3px);box-shadow:0 10px 24px rgba(120,90,40,.15)}
 .card:active{transform:translateY(-1px)}
-.card .icon{font-size:66px;line-height:1.1}.card h2{margin:14px 0 6px;font-size:27px}.card p{margin:0;color:#8a7a63;font-size:15px;line-height:1.55}
+.card .icon{font-size:48px;line-height:1.1}.card h2{margin:10px 0 4px;font-size:22px}.card p{margin:0;color:#8a7a63;font-size:14px;line-height:1.5}
 @media(max-width:640px){header{padding:24px 12px 10px}h1{font-size:30px}.sub{font-size:13px}main{padding:10px 12px 16px}.cards{grid-template-columns:repeat(2,1fr);gap:12px}.card{padding:22px 10px;min-height:150px;border-radius:16px}.card .icon{font-size:44px}.card h2{font-size:20px;margin:8px 0 4px}.card p{font-size:12px}}
 #gameView{display:none;max-width:1120px;margin:0 auto}.back{background:#fff;border:2px solid #e7dcc6;border-radius:8px;padding:4px 12px;font-size:14px;cursor:pointer;margin-bottom:4px}
 #gameTitle{text-align:center;margin:0 0 4px;font-size:20px}
@@ -938,6 +939,9 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
       maxWidth: viewport.style ? viewport.style.maxWidth : '',
       marginLeft: viewport.style ? viewport.style.marginLeft : '',
       marginRight: viewport.style ? viewport.style.marginRight : '',
+      position: viewport.style ? viewport.style.position : '',
+      left: viewport.style ? viewport.style.left : '',
+      viewportTransform: viewport.style ? viewport.style.transform : '',
       transition: viewport.style ? viewport.style.transition : '',
       touchAction: viewport.style ? viewport.style.touchAction : '',
       userSelect: viewport.style ? viewport.style.userSelect : '',
@@ -988,15 +992,36 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
         viewport.style.width = orig.width || '';
         viewport.style.height = orig.height || '';
         viewport.style.maxWidth = orig.maxWidth || '';
-        viewport.style.marginLeft = orig.marginLeft || '';
-        viewport.style.marginRight = orig.marginRight || '';
+        viewport.style.marginLeft = orig.marginLeft || 'auto';
+        viewport.style.marginRight = orig.marginRight || 'auto';
+        viewport.style.position = orig.position || '';
+        viewport.style.left = orig.left || '';
+        viewport.style.transform = orig.viewportTransform || '';
         if (content.style) content.style.maxWidth = orig.contentMaxWidth || '';
       } else if (baseW > 0) {
         viewport.style.maxWidth = 'none';
         viewport.style.width = Math.round(baseW * scale) + 'px';
-        // 放大左缘可达向右滚动；缩小居中
-        viewport.style.marginLeft = scale > 1 ? '0' : 'auto';
-        viewport.style.marginRight = scale > 1 ? '0' : 'auto';
+        // 居中放大：左右同时扩展，容器 margin auto 保持中心对齐；
+        // 超出父容器宽度时用 left:50%+translateX(-50%) 真居中
+        viewport.style.marginLeft = 'auto';
+        viewport.style.marginRight = 'auto';
+        var parentW = viewport.parentElement ? viewport.parentElement.clientWidth : 0;
+        if (parentW > 0 && baseW * scale > parentW) {
+          viewport.style.position = 'relative';
+          viewport.style.left = '50%';
+          viewport.style.transform = 'translateX(-50%)';
+        } else {
+          viewport.style.position = orig.position || '';
+          viewport.style.left = orig.left || '';
+          viewport.style.transform = orig.viewportTransform || '';
+        }
+        // 页面横向可滚动时初始居中显示
+        try {
+          var de = doc.documentElement;
+          if (de && de.scrollWidth > de.clientWidth && typeof window !== 'undefined' && window.scrollTo) {
+            window.scrollTo(Math.round((de.scrollWidth - de.clientWidth) / 2), window.scrollY || 0);
+          }
+        } catch (e) {}
         // 内容本身的 max-width（如五子棋 canvas 560px）会封顶棋盘，必须解除
         if (content.style) content.style.maxWidth = 'none';
       }
@@ -1236,6 +1261,9 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
           viewport.style.maxWidth = orig.maxWidth || '';
           viewport.style.marginLeft = orig.marginLeft || '';
           viewport.style.marginRight = orig.marginRight || '';
+          viewport.style.position = orig.position || '';
+          viewport.style.left = orig.left || '';
+          viewport.style.transform = orig.viewportTransform || '';
           viewport.style.transition = orig.transition || '';
           viewport.style.touchAction = orig.touchAction || '';
           viewport.style.userSelect = orig.userSelect || '';
