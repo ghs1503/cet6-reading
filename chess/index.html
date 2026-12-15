@@ -11870,6 +11870,53 @@ body.game-open .game-foot-hint{display:none!important}
   }
 
   // ================= UI =================
+  // 棋盘底图 SVG：格点坐标 X(c)=50+100c、Y(r)=50+100r，与棋子网格
+  // 单元格中心 (c+0.5)/5、(r+0.5)/12 一一对应；行营圆/大本营框/兵站框
+  // 及文字标签均以格点为中心绘制，避免标签落到相邻格造成位置误读。
+  function boardSvg() {
+    function X(c) { return 50 + c * 100; }
+    function Y(r) { return 50 + r * 100; }
+    var out = ['<svg viewBox="0 0 500 1200" preserveAspectRatio="none" style="width:100%;height:100%;display:block">'];
+    out.push('<rect x="0" y="0" width="500" height="600" fill="rgba(36,113,163,.07)"/>');
+    out.push('<rect x="0" y="600" width="500" height="600" fill="rgba(192,57,43,.07)"/>');
+    for (var r = 0; r < ROWS; r++) for (var c = 0; c < COLS; c++) {
+      for (var dr = -1; dr <= 1; dr++) for (var dc = -1; dc <= 1; dc++) {
+        var nr = r + dr, nc = c + dc;
+        if (!inBounds(nr, nc) || (nr * COLS + nc) <= (r * COLS + c)) continue;
+        if (!roadAdjacent(r, c, nr, nc) || railEdge(r, c, nr, nc)) continue;
+        out.push('<line x1="' + X(c) + '" y1="' + Y(r) + '" x2="' + X(nc) + '" y2="' + Y(nr) + '" stroke="#8a6d3b" stroke-width="2.5"/>');
+      }
+    }
+    for (var r2 = 0; r2 < ROWS; r2++) for (var c2 = 0; c2 < COLS; c2++) {
+      [[0,1],[1,0]].forEach(function (d) {
+        var nr = r2 + d[0], nc = c2 + d[1];
+        if (!inBounds(nr, nc) || !railEdge(r2, c2, nr, nc)) return;
+        out.push('<line x1="' + X(c2) + '" y1="' + Y(r2) + '" x2="' + X(nc) + '" y2="' + Y(nr) + '" stroke="#333" stroke-width="9"/>');
+        out.push('<line x1="' + X(c2) + '" y1="' + Y(r2) + '" x2="' + X(nc) + '" y2="' + Y(nr) + '" stroke="#fff" stroke-width="9" stroke-dasharray="10 10"/>');
+        out.push('<line x1="' + X(c2) + '" y1="' + Y(r2) + '" x2="' + X(nc) + '" y2="' + Y(nr) + '" stroke="#555" stroke-width="2"/>');
+      });
+    }
+    out.push('<rect x="0" y="588" width="500" height="24" fill="rgba(93,64,55,.18)"/>');
+    [1, 3].forEach(function (c) {
+      out.push('<path d="M' + (X(c)-34) + ' 612 L' + X(c) + ' 584 L' + (X(c)+34) + ' 612 Z" fill="#8d6e63" stroke="#5d4037" stroke-width="2"/>');
+    });
+    out.push('<text x="250" y="600" text-anchor="middle" dominant-baseline="central" font-size="19" font-weight="700" fill="#5d4037" letter-spacing="14">山界</text>');
+    for (var r3 = 0; r3 < ROWS; r3++) for (var c3 = 0; c3 < COLS; c3++) {
+      if (isCamp(r3, c3)) {
+        out.push('<circle cx="' + X(c3) + '" cy="' + Y(r3) + '" r="40" fill="rgba(46,139,87,.14)" stroke="#2e8b57" stroke-width="3.5"/>');
+        out.push('<text x="' + X(c3) + '" y="' + Y(r3) + '" text-anchor="middle" dominant-baseline="central" font-size="17" font-weight="700" fill="#1e8449">行营</text>');
+      } else if (isHeadquarters(r3, c3)) {
+        var owner = headquartersOwner(r3, c3);
+        out.push('<rect x="' + (X(c3)-44) + '" y="' + (Y(r3)-40) + '" width="88" height="80" rx="8" fill="' + (owner === 'red' ? 'rgba(192,57,43,.16)' : 'rgba(36,113,163,.16)') + '" stroke="' + (owner === 'red' ? '#c0392b' : '#2471a3') + '" stroke-width="4"/>');
+        out.push('<text x="' + X(c3) + '" y="' + Y(r3) + '" text-anchor="middle" dominant-baseline="central" font-size="17" font-weight="700" fill="' + (owner === 'red' ? '#922b21' : '#1a5276') + '">大本营</text>');
+      } else {
+        out.push('<rect x="' + (X(c3)-40) + '" y="' + (Y(r3)-34) + '" width="80" height="68" rx="6" fill="rgba(255,252,240,.55)" stroke="#a98a54" stroke-width="2"/>');
+      }
+    }
+    out.push('</svg>');
+    return out.join('');
+  }
+
   function mount(container) {
     container.innerHTML = '';
     var mode = 'ai';        // 'ai' | 'pvp'，AI 执蓝，玩家执红
@@ -12204,49 +12251,6 @@ body.game-open .game-foot-hint{display:none!important}
     fxZoom(boardWrap, zoomContent);
     installDragGuard(boardWrap);
 
-    function boardSvg() {
-      function X(c) { return 50 + c * 100; }
-      function Y(r) { return 50 + r * 100; }
-      var out = ['<svg viewBox="0 0 500 1200" preserveAspectRatio="none" style="width:100%;height:100%;display:block">'];
-      out.push('<rect x="0" y="0" width="500" height="600" fill="rgba(36,113,163,.07)"/>');
-      out.push('<rect x="0" y="600" width="500" height="600" fill="rgba(192,57,43,.07)"/>');
-      for (var r = 0; r < ROWS; r++) for (var c = 0; c < COLS; c++) {
-        for (var dr = -1; dr <= 1; dr++) for (var dc = -1; dc <= 1; dc++) {
-          var nr = r + dr, nc = c + dc;
-          if (!inBounds(nr, nc) || (nr * COLS + nc) <= (r * COLS + c)) continue;
-          if (!roadAdjacent(r, c, nr, nc) || railEdge(r, c, nr, nc)) continue;
-          out.push('<line x1="' + X(c) + '" y1="' + Y(r) + '" x2="' + X(nc) + '" y2="' + Y(nr) + '" stroke="#8a6d3b" stroke-width="2.5"/>');
-        }
-      }
-      for (var r2 = 0; r2 < ROWS; r2++) for (var c2 = 0; c2 < COLS; c2++) {
-        [[0,1],[1,0]].forEach(function (d) {
-          var nr = r2 + d[0], nc = c2 + d[1];
-          if (!inBounds(nr, nc) || !railEdge(r2, c2, nr, nc)) return;
-          out.push('<line x1="' + X(c2) + '" y1="' + Y(r2) + '" x2="' + X(nc) + '" y2="' + Y(nr) + '" stroke="#333" stroke-width="9"/>');
-          out.push('<line x1="' + X(c2) + '" y1="' + Y(r2) + '" x2="' + X(nc) + '" y2="' + Y(nr) + '" stroke="#fff" stroke-width="9" stroke-dasharray="10 10"/>');
-          out.push('<line x1="' + X(c2) + '" y1="' + Y(r2) + '" x2="' + X(nc) + '" y2="' + Y(nr) + '" stroke="#555" stroke-width="2"/>');
-        });
-      }
-      out.push('<rect x="0" y="588" width="500" height="24" fill="rgba(93,64,55,.18)"/>');
-      [1, 3].forEach(function (c) {
-        out.push('<path d="M' + (X(c)-34) + ' 612 L' + X(c) + ' 584 L' + (X(c)+34) + ' 612 Z" fill="#8d6e63" stroke="#5d4037" stroke-width="2"/>');
-      });
-      out.push('<text x="250" y="607" text-anchor="middle" font-size="19" font-weight="700" fill="#5d4037" letter-spacing="14">山界</text>');
-      for (var r3 = 0; r3 < ROWS; r3++) for (var c3 = 0; c3 < COLS; c3++) {
-        if (isCamp(r3, c3)) {
-          out.push('<circle cx="' + X(c3) + '" cy="' + Y(r3) + '" r="40" fill="rgba(46,139,87,.14)" stroke="#2e8b57" stroke-width="3.5"/>');
-          out.push('<text x="' + X(c3) + '" y="' + (Y(r3)+64) + '" text-anchor="middle" font-size="17" fill="#1e8449">行营</text>');
-        } else if (isHeadquarters(r3, c3)) {
-          var owner = headquartersOwner(r3, c3);
-          out.push('<rect x="' + (X(c3)-44) + '" y="' + (Y(r3)-40) + '" width="88" height="80" rx="8" fill="' + (owner === 'red' ? 'rgba(192,57,43,.16)' : 'rgba(36,113,163,.16)') + '" stroke="' + (owner === 'red' ? '#c0392b' : '#2471a3') + '" stroke-width="4"/>');
-          out.push('<text x="' + X(c3) + '" y="' + (Y(r3)+62) + '" text-anchor="middle" font-size="17" font-weight="700" fill="' + (owner === 'red' ? '#922b21' : '#1a5276') + '">大本营</text>');
-        } else {
-          out.push('<rect x="' + (X(c3)-40) + '" y="' + (Y(r3)-34) + '" width="80" height="68" rx="6" fill="rgba(255,252,240,.55)" stroke="#a98a54" stroke-width="2"/>');
-        }
-      }
-      out.push('</svg>');
-      return out.join('');
-    }
     function drawPath(path) {
       if (!path || path.length < 2) { pathLayer.innerHTML = ''; return; }
       var pts = path.map(function (n) { return (50 + n[1]*100) + ',' + (50 + n[0]*100); }).join(' ');
@@ -12682,7 +12686,10 @@ body.game-open .game-foot-hint{display:none!important}
     railEdge: railEdge,
     roadAdjacent: roadAdjacent,
     AI_DIFFICULTIES: AI_DIFFICULTIES,
-    TYPES: TYPES
+    TYPES: TYPES,
+    CAMPS: CAMPS,
+    HEADQUARTERS: HEADQUARTERS,
+    boardSvg: boardSvg
   };
 
   if (typeof module !== 'undefined' && module.exports) {
