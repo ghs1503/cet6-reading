@@ -66,8 +66,15 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
  *                                   横幅 pointer-events:none，不挡落子。
  *                                   返回横幅元素（无 DOM 时返回 null）。
  *   ChessFX.soundToggle(container)  渲染音效开关按钮并绑定点击（切换
- *                                   soundEnabled 并持久化，多处按钮同步）。
- *                                   返回按钮元素。
+ *                                   soundEnabled 并持久化，多处按钮同步），
+ *                                   并在其后附背景音乐按钮。返回按钮元素。
+ *   ChessFX.musicToggle(container)  背景音乐按钮：点击循环
+ *                                   关 → 中国风 → 钢琴 → 关。生成式合成
+ *                                   （五声音阶拨弦/钢琴琶音），默认关，
+ *                                   曲风持久化，与音效开关独立。
+ *   ChessFX.bgmStart(style?) / bgmStop()
+ *                                   开/关背景音乐；style 取 'chinese'|'piano'。
+ *                                   离开游戏页应调用 bgmStop()。
  *   ChessFX.makeZoomable(viewportEl, contentEl)
  *                                   给棋盘加缩放：棋盘上方工具栏 +/- 与
  *                                   「重置」按钮组（不遮挡棋子）、双指捏合
@@ -544,6 +551,233 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     } catch (e) { /* 音效异常绝不影响对局 */ }
   }
 
+  /* ---------------- 背景音乐（生成式，无外部音频） ----------------
+   * 两档：'chinese' 中国风（五声音阶古筝拨弦 + 笛感长音）、
+   *       'piano' 钢琴曲（柔和琶音和弦进行）。
+   * 默认关，点按钮才播（避开自动播放限制）；曲风持久化到
+   * localStorage 键 'chess-bgm-style'，播放状态不持久化。
+   * 与音效开关独立：关音效不影响音乐，音乐音量低不盖落子音。
+   */
+  var BGM_KEY = 'chess-bgm-style';
+  var bgmStyle = 'chinese';
+  try {
+    var bStore = root.localStorage ||
+      (typeof localStorage !== 'undefined' ? localStorage : null);
+    if (bStore && bStore.getItem(BGM_KEY) === 'piano') bgmStyle = 'piano';
+  } catch (e) { /* 默认中国风 */ }
+  var bgmPlaying = false;
+  var bgmTimer = null;
+  var musicGain = null;
+  var bgmStep = 0;
+  var bgmNextTime = 0;
+  var bgmDegree = 4; // 五声音阶音级位置（随机游走）
+  var musicButtons = [];
+
+  function bgmLabel() {
+    if (!bgmPlaying) return '🎵 音乐：关';
+    return bgmStyle === 'piano' ? '🎵 钢琴' : '🎵 中国风';
+  }
+  function syncMusicButtons() {
+    for (var i = musicButtons.length - 1; i >= 0; i--) {
+      var btn = musicButtons[i];
+      if (btn.isConnected) btn.__fxWasConnected = true;
+      if (btn.__fxWasConnected && btn.isConnected === false) {
+        musicButtons.splice(i, 1); continue;
+      }
+      btn.textContent = bgmLabel();
+      setAttr(btn, 'aria-pressed', bgmPlaying ? 'true' : 'false');
+      setAttr(btn, 'title', '背景音乐：点击切换 关 → 中国风 → 钢琴 → 关');
+    }
+  }
+  function persistBgmStyle() {
+    try {
+      var store = root.localStorage ||
+        (typeof localStorage !== 'undefined' ? localStorage : null);
+      if (store) store.setItem(BGM_KEY, bgmStyle);
+    } catch (e) { /* 忽略 */ }
+  }
+  function ensureMusicGain() {
+    if (!audioCtx || !masterGain) return null;
+    if (!musicGain) {
+      musicGain = audioCtx.createGain();
+      musicGain.gain.value = 0.0001;
+      musicGain.connect(masterGain);
+    }
+    return musicGain;
+  }
+  // 通用乐音：谐波叠加 + 指数衰减，dest 为音乐总线
+  function musicTone(freq, t0, dur, peak, type, harmonics, attack) {
+    var g = audioCtx.createGain();
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(peak, t0 + (attack || 0.005));
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    var out = g;
+    if (audioCtx.createBiquadFilter) {
+      var f = audioCtx.createBiquadFilter();
+      f.type = 'lowpass'; f.frequency.value = 3200;
+      g.connect(f); out = f;
+    }
+    out.connect(musicGain);
+    for (var i = 0; i < harmonics.length; i++) {
+      var osc = audioCtx.createOscillator();
+      osc.type = type;
+      osc.frequency.value = freq * harmonics[i][0];
+      var hg = audioCtx.createGain();
+      hg.gain.value = harmonics[i][1];
+      osc.connect(hg); hg.connect(g);
+      osc.start(t0); osc.stop(t0 + dur + 0.05);
+    }
+  }
+  // 古筝拨弦：三角波基音 + 弱泛音，长衰减
+  function pluck(freq, t0, peak) {
+    musicTone(freq, t0, 1.6, peak, 'triangle',
+      [[1, 1], [2, 0.35], [3, 0.12], [4.02, 0.05]], 0.003);
+  }
+  // 笛感长音：正弦 + 颤音，慢起音
+  function flute(freq, t0, dur, peak) {
+    var osc = audioCtx.createOscillator();
+    osc.type = 'sine'; osc.frequency.value = freq;
+    var lfo = audioCtx.createOscillator();
+    lfo.frequency.value = 5.2;
+    var lfoGain = audioCtx.createGain();
+    lfoGain.gain.value = freq * 0.006;
+    lfo.connect(lfoGain); lfoGain.connect(osc.frequency);
+    var g = audioCtx.createGain();
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(peak, t0 + 0.25);
+    g.gain.setValueAtTime(peak, t0 + Math.max(0.3, dur - 0.3));
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    osc.connect(g); g.connect(musicGain);
+    osc.start(t0); osc.stop(t0 + dur + 0.05);
+    lfo.start(t0); lfo.stop(t0 + dur + 0.05);
+  }
+  // 钢琴：正弦谐波列，衰减比拨弦慢
+  function pianoNote(midi, t0, peak) {
+    var freq = 440 * Math.pow(2, (midi - 69) / 12);
+    musicTone(freq, t0, 2.2, peak, 'sine',
+      [[1, 1], [2, 0.45], [3, 0.18], [4, 0.07]], 0.004);
+  }
+  var PENTA = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21]; // D 宫五声两八度
+  var CHORDS = [ // Am - F - C - G（midi）
+    [57, 60, 64, 69], [53, 57, 60, 65],
+    [55, 60, 64, 67], [55, 59, 62, 67]
+  ];
+  function scheduleStep(step, t0) {
+    if (bgmStyle === 'chinese') {
+      var base = 293.66; // D4
+      if (step % 8 === 0) { // 低音根音/五音交替铺底
+        var lowSemi = (Math.floor(step / 8) % 2 === 0) ? -12 : -5;
+        pluck(base * Math.pow(2, lowSemi / 12), t0, 0.10);
+      }
+      if (step % 16 === 8) { // 笛声长音点缀
+        flute(base * Math.pow(2, PENTA[bgmDegree] / 12), t0, 2.6, 0.045);
+      }
+      if (Math.random() < 0.78) { // 旋律随机游走，留白呼吸
+        var move = [0, 1, 1, -1, -1, 2, -2][Math.floor(Math.random() * 7)];
+        bgmDegree = clamp(bgmDegree + move, 0, PENTA.length - 1);
+        var freq = base * Math.pow(2, PENTA[bgmDegree] / 12);
+        pluck(freq, t0, 0.13);
+        if (Math.random() < 0.22) { // 装饰音（滑指感）
+          var grace = clamp(bgmDegree + (Math.random() < 0.5 ? 1 : -1),
+            0, PENTA.length - 1);
+          pluck(base * Math.pow(2, PENTA[grace] / 12), t0 + 0.16, 0.06);
+        }
+      }
+      return 0.85;
+    }
+    // 钢琴：每小节 8 步琶音 + 低音
+    var bar = Math.floor(step / 8) % CHORDS.length;
+    var pos = step % 8;
+    var chord = CHORDS[bar];
+    if (pos === 0) pianoNote(chord[0] - 12, t0, 0.11);
+    var arp = [0, 1, 2, 3, 2, 1, 2, 3][pos];
+    pianoNote(chord[arp], t0, 0.085);
+    if (pos === 4 && Math.random() < 0.6) { // 高音旋律点缀
+      pianoNote(chord[3] + 12, t0 + 0.25, 0.05);
+    }
+    return 0.5;
+  }
+  function bgmScheduler() {
+    if (!bgmPlaying || !audioCtx) return;
+    while (bgmNextTime < audioCtx.currentTime + 0.7) {
+      var dur = scheduleStep(bgmStep, bgmNextTime);
+      bgmNextTime += dur;
+      bgmStep++;
+    }
+  }
+  function bgmStart(style) {
+    try {
+      if (style === 'chinese' || style === 'piano') bgmStyle = style;
+      gestureSeen = true;
+      if (!ensureCtx()) return false;
+      resumeCtx();
+      if (!ensureMusicGain()) return false;
+      var now = audioCtx.currentTime;
+      musicGain.gain.cancelScheduledValues(now);
+      musicGain.gain.setValueAtTime(Math.max(0.0001, musicGain.gain.value), now);
+      musicGain.gain.exponentialRampToValueAtTime(0.55, now + 0.8);
+      if (!bgmPlaying) {
+        bgmPlaying = true;
+        bgmStep = 0;
+        bgmNextTime = now + 0.08;
+        bgmScheduler();
+        bgmTimer = setInterval(bgmScheduler, 250);
+      } else {
+        // 切曲风：从下一小节起按新风格排（已排的零点几秒自然过渡）
+        bgmStep = 0;
+        bgmNextTime = Math.max(bgmNextTime, now + 0.05);
+      }
+      persistBgmStyle();
+      syncMusicButtons();
+      return true;
+    } catch (e) { return false; }
+  }
+  function bgmStop() {
+    try {
+      bgmPlaying = false;
+      if (bgmTimer) { clearInterval(bgmTimer); bgmTimer = null; }
+      if (audioCtx && musicGain) {
+        var now = audioCtx.currentTime;
+        musicGain.gain.cancelScheduledValues(now);
+        musicGain.gain.setValueAtTime(Math.max(0.0001, musicGain.gain.value), now);
+        musicGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.35);
+      }
+      syncMusicButtons();
+    } catch (e) { /* 忽略 */ }
+  }
+  // 点击循环：关 → 上次曲风 → 另一曲风 → 关
+  function bgmCycle() {
+    if (!bgmPlaying) bgmStart(bgmStyle);
+    else if (bgmStyle === 'chinese') bgmStart('piano');
+    else bgmStop();
+  }
+  function musicToggle(container) {
+    try {
+      if (!doc || !doc.createElement) return null;
+      injectStyles();
+      var btn = doc.createElement('button');
+      btn.type = 'button';
+      addClass(btn, 'chessfx-sound-toggle');
+      addClass(btn, 'chessfx-music-toggle');
+      btn.textContent = bgmLabel();
+      musicButtons.push(btn);
+      syncMusicButtons();
+      if (btn.addEventListener) {
+        btn.addEventListener('click', function (ev) {
+          if (ev && ev.stopPropagation) ev.stopPropagation();
+          bgmCycle();
+        });
+      }
+      if (container && container.appendChild) container.appendChild(btn);
+      return btn;
+    } catch (e) { return null; }
+  }
+  try {
+    if (root.addEventListener) {
+      root.addEventListener('pagehide', bgmStop);
+    }
+  } catch (e) { /* 忽略 */ }
+
   /* ---------------- 大字横幅 ---------------- */
 
   function banner(container, text, opts) {
@@ -619,7 +853,10 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
           if (soundOn) play('select'); // 开启时给一声反馈（兼解锁音频）
         });
       }
-      if (container && container.appendChild) container.appendChild(btn);
+      if (container && container.appendChild) {
+        container.appendChild(btn);
+        musicToggle(container); // 音乐按钮紧随音效按钮，六棋统一
+      }
       return btn;
     } catch (e) {
       return null;
@@ -1134,10 +1371,26 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     play: play,
     banner: banner,
     soundToggle: soundToggle,
+    musicToggle: musicToggle,
+    bgmStart: bgmStart,
+    bgmStop: bgmStop,
     makeZoomable: makeZoomable,
     moveTimer: moveTimer,
     pop: pop
   };
+  Object.defineProperty(ChessFX, 'bgmStyle', {
+    enumerable: true,
+    get: function () { return bgmStyle; },
+    set: function (value) {
+      if (value === 'chinese' || value === 'piano') {
+        bgmStyle = value; persistBgmStyle(); syncMusicButtons();
+      }
+    }
+  });
+  Object.defineProperty(ChessFX, 'bgmPlaying', {
+    enumerable: true,
+    get: function () { return bgmPlaying; }
+  });
   Object.defineProperty(ChessFX, 'soundEnabled', {
     enumerable: true,
     get: function () { return soundOn; },
@@ -12205,7 +12458,9 @@ ORDER.forEach(function(o){
   home.appendChild(d);
 });
 var currentGame=null;
+function stopBgm(){try{if(window.ChessFX&&ChessFX.bgmStop)ChessFX.bgmStop();}catch(e){}}
 function openGame(id){
+  stopBgm();
   if(currentGame&&currentGame.destroy){try{currentGame.destroy()}catch(e){}}
   home.style.display='none';
   var v=document.getElementById('gameView'); v.style.display='block';
@@ -12215,6 +12470,7 @@ function openGame(id){
   window.scrollTo(0,0);
 }
 function goHome(){
+  stopBgm();
   if(currentGame&&currentGame.destroy){try{currentGame.destroy()}catch(e){} currentGame=null;}
   document.getElementById('gameView').style.display='none';
   document.getElementById('gameMount').innerHTML='';
