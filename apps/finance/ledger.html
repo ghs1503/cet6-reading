@@ -23,6 +23,7 @@ canvas{width:100%;height:240px;display:block}.note{font-size:12px;color:#98a2b8;
 <label>分类<select id="category"></select></label>
 <label>日期<input id="date" type="date"></label>
 <label>备注<input id="note" type="text" placeholder="如：食堂午饭"></label>
+<label id="necessaryRow" style="align-self:end;padding-bottom:12px"><input id="necessary" type="checkbox" checked style="width:auto;margin:0 6px 0 0">必要支出（取消勾选 = 非必要，如奶茶、冲动购物）</label>
 </div>
 <div class="row" style="margin-top:14px"><button id="add">＋ 记一笔</button><button class="ghost" id="cancelEdit" style="display:none">取消编辑</button><span class="sub" id="msg"></span></div>
 </div>
@@ -37,8 +38,11 @@ canvas{width:100%;height:240px;display:block}.note{font-size:12px;color:#98a2b8;
 <div class="stat"><span>支出</span><b id="sExp" style="color:#d92d20">¥0</b></div>
 <div class="stat"><span>结余</span><b id="sBal">¥0</b></div>
 <div class="stat"><span>笔数</span><b id="sCount">0</b></div>
+<div class="stat"><span>非必要支出占比</span><b id="sUnnec">—</b></div>
+<div class="stat"><span>累计结余（全部账目）</span><b id="sCum">¥0</b></div>
 </div></div>
 <div class="card"><h3 style="margin-top:0">支出分类占比</h3><canvas id="chart" width="860" height="240"></canvas></div>
+<div class="card"><h3 style="margin-top:0">每日支出趋势</h3><canvas id="trend" width="860" height="200" style="height:200px"></canvas><p class="note" id="trendNote"></p></div>
 <div class="card"><h3 style="margin-top:0">明细</h3><div id="list"></div></div>
 <div class="card"><div class="row">
 <button class="ghost" id="exportBtn">导出 JSON 备份</button><button class="ghost" id="csvBtn">导出 CSV（当前筛选）</button>
@@ -58,13 +62,14 @@ const today=new Date(),iso=d=>d.toISOString().slice(0,10);
 $("date").value=iso(today);$("month").value=iso(today).slice(0,7);
 function save(){localStorage.setItem("ledger-items",JSON.stringify(items));}
 function fillCats(){$("category").innerHTML=CATS[type].map(c=>`<option>${c}</option>`).join("");}
-function setType(t){type=t;$("typeExp").className=t==="expense"?"on-exp":"";$("typeInc").className=t==="income"?"on-inc":"";fillCats();}
+function setType(t){type=t;$("typeExp").className=t==="expense"?"on-exp":"";$("typeInc").className=t==="income"?"on-inc":"";$("necessaryRow").style.display=t==="expense"?"":"none";fillCats();}
 $("typeExp").onclick=()=>setType("expense");$("typeInc").onclick=()=>setType("income");
 $("add").onclick=()=>{
  const amt=parseFloat($("amount").value);
  if(!isFinite(amt)||amt<=0){$("msg").textContent="请填大于 0 的金额";return;}
  const rec={type,amount:amt,category:$("category").value,
-   date:$("date").value||iso(today),note:$("note").value.trim()};
+   date:$("date").value||iso(today),note:$("note").value.trim(),
+   necessary:type==="expense"?$("necessary").checked:true};
  if(editId){const i=items.findIndex(x=>String(x.id)===String(editId));
    if(i>=0)items[i]=Object.assign({},items[i],rec);
    editId=null;$("add").textContent="＋ 记一笔";$("cancelEdit").style.display="none";
@@ -84,16 +89,24 @@ function render(){
  $("sInc").textContent=fmt(inc);$("sExp").textContent=fmt(exp);
  $("sBal").textContent=fmt(inc-exp);$("sBal").style.color=inc-exp>=0?"#079455":"#d92d20";
  $("sCount").textContent=list.length;
+ const unnec=list.filter(x=>x.type==="expense"&&x.necessary===false).reduce((s,x)=>s+x.amount,0);
+ $("sUnnec").textContent=exp>0?fmt(unnec)+"（"+(unnec/exp*100).toFixed(1)+"%）":"—";
+ const cum=items.reduce((s,x)=>s+(x.type==="income"?x.amount:-x.amount),0);
+ $("sCum").textContent=fmt(cum);$("sCum").style.color=cum>=0?"#079455":"#d92d20";
  const budget=parseFloat(localStorage.getItem("ledger-budget"))||0;
  if(document.activeElement!==$("budget"))$("budget").value=budget||"";
  if(budget>0){const pct=Math.min(100,exp/budget*100);
    $("budgetBar").style.width=pct+"%";
-   $("budgetBar").style.background=exp>budget?"#d92d20":pct>80?"#f79009":"#079455";
-   $("budgetText").textContent="本月预算 "+fmt(budget)+" · 已支出 "+fmt(exp)+"（"+(exp/budget*100).toFixed(0)+"%）"+
-     (exp>budget?" · ⚠️ 已超支 "+fmt(exp-budget):" · 还剩 "+fmt(budget-exp));
+   const ratio=exp/budget;
+   $("budgetBar").style.background=ratio>1?"#d92d20":ratio>=0.8?"#eab308":"#079455";
+   $("budgetText").textContent="本月预算 "+fmt(budget)+" · 已支出 "+fmt(exp)+"（"+(ratio*100).toFixed(0)+"%）"+
+     (ratio>1?" · 🔴 已超预算 "+fmt(exp-budget)+"，本月请收紧非必要支出":
+      ratio>=0.8?" · 🟡 已达预算 80%，注意控制，还剩 "+fmt(budget-exp):
+      " · 还剩 "+fmt(budget-exp));
+   $("budgetText").style.color=ratio>1?"#d92d20":ratio>=0.8?"#a16207":"";
  }else{$("budgetBar").style.width="0";$("budgetText").textContent="未设预算（填左侧金额即启用）";}
  $("list").innerHTML=list.length?list.map(x=>`<div class="item"><div>
-   <b>${x.category}</b> ${x.note?escapeHtml(x.note):""}<div class="meta">${x.date}</div></div>
+   <b>${x.category}</b> ${x.note?escapeHtml(x.note):""}${x.type==="expense"?(x.necessary===false?' <span style="background:#fef3c7;color:#92400e;border-radius:99px;padding:1px 8px;font-size:11px">非必要</span>':' <span style="background:#e8eef7;color:#445;border-radius:99px;padding:1px 8px;font-size:11px">必要</span>'):""}<div class="meta">${x.date}</div></div>
    <div class="${x.type==="income"?"amt-inc":"amt-exp"}">${x.type==="income"?"+":"−"}${fmt(x.amount)}</div>
    <button class="del" data-edit="${x.id}" title="编辑" style="font-size:13px">编辑</button>
    <button class="del" data-del="${x.id}" title="删除">✕</button></div>`).join("")
@@ -103,11 +116,37 @@ function render(){
  document.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>{
    const x=items.find(i=>String(i.id)===b.dataset.edit);if(!x)return;
    editId=x.id;setType(x.type);$("amount").value=x.amount;$("category").value=x.category;
-   $("date").value=x.date;$("note").value=x.note||"";
+   $("date").value=x.date;$("note").value=x.note||"";$("necessary").checked=x.necessary!==false;
    $("add").textContent="保存修改";$("cancelEdit").style.display="";
    $("msg").textContent="正在编辑这一笔，改完点「保存修改」";
    window.scrollTo({top:0,behavior:"smooth"});});
- draw(list);
+ draw(list);drawTrend(list);
+}
+function drawTrend(list){
+ const c=$("trend"),dpr=window.devicePixelRatio||1,W=c.clientWidth||860,H=200;
+ c.width=W*dpr;c.height=H*dpr;const x=c.getContext("2d");x.scale(dpr,dpr);
+ const byDay={};list.filter(i=>i.type==="expense").forEach(i=>byDay[i.date]=(byDay[i.date]||0)+i.amount);
+ const days=Object.keys(byDay).sort();
+ x.font="12px sans-serif";
+ if(!days.length){x.fillStyle="#98a2b8";x.textAlign="center";x.fillText("暂无支出数据",W/2,H/2);$("trendNote").textContent="";return;}
+ const vals=days.map(d=>byDay[d]),max=Math.max(...vals,1);
+ const pad={l:52,r:16,t:18,b:30},iw=W-pad.l-pad.r,ih=H-pad.t-pad.b;
+ const X=i=>pad.l+(days.length===1?iw/2:iw*i/(days.length-1)),Y=v=>pad.t+ih-v/max*ih;
+ x.strokeStyle="#e8eef7";x.fillStyle="#98a2b8";x.textAlign="right";
+ for(let g=0;g<=4;g++){const v=max*g/4,yy=Y(v);x.beginPath();x.moveTo(pad.l,yy);x.lineTo(W-pad.r,yy);x.stroke();x.fillText("¥"+Math.round(v),pad.l-6,yy+4);}
+ x.beginPath();vals.forEach((v,i)=>i?x.lineTo(X(i),Y(v)):x.moveTo(X(i),Y(v)));
+ x.strokeStyle="#d92d20";x.lineWidth=2.2;x.lineJoin="round";x.stroke();
+ x.lineTo(X(days.length-1),pad.t+ih);x.lineTo(X(0),pad.t+ih);x.closePath();
+ x.fillStyle="rgba(217,45,32,.10)";x.fill();
+ vals.forEach((v,i)=>{x.beginPath();x.arc(X(i),Y(v),3,0,Math.PI*2);x.fillStyle="#fff";x.fill();x.strokeStyle="#d92d20";x.lineWidth=2;x.stroke();});
+ const mi=vals.indexOf(max);
+ x.fillStyle="#d92d20";x.textAlign="center";x.font="bold 12px sans-serif";
+ x.fillText(fmt(max),Math.min(Math.max(X(mi),40),W-40),Y(max)-8);
+ x.font="12px sans-serif";x.fillStyle="#98a2b8";
+ const step=Math.ceil(days.length/Math.max(4,Math.floor(iw/72)));
+ days.forEach((d,i)=>{if(i%step===0||i===days.length-1)x.fillText(d.slice(5),X(i),H-10);});
+ const avg=vals.reduce((s,v)=>s+v,0)/vals.length;
+ $("trendNote").textContent="共 "+days.length+" 天有支出 · 日均 "+fmt(avg)+" · 最高 "+days[mi]+" "+fmt(max);
 }
 function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function draw(list){
@@ -136,7 +175,7 @@ $("budget").addEventListener("input",()=>{const v=parseFloat($("budget").value)|
  localStorage.setItem("ledger-budget",String(v));render();});
 $("csvBtn").onclick=()=>{const list=filtered();
  const esc=v=>'"'+String(v==null?"":v).replace(/"/g,'""')+'"';
- const csv="日期,类型,分类,金额,备注\n"+list.map(x=>[x.date,x.type==="income"?"收入":"支出",x.category,x.amount,esc(x.note||"")].join(",")).join("\n");
+ const csv="日期,类型,分类,金额,必要性,备注\n"+list.map(x=>[x.date,x.type==="income"?"收入":"支出",x.category,x.amount,x.type==="expense"?(x.necessary===false?"非必要":"必要"):"",esc(x.note||"")].join(",")).join("\n");
  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"}));
  a.download="账目-"+($("month").value||"全部")+".csv";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);};
 $("allMonths").onclick=()=>{$("month").value="";render();};
@@ -154,7 +193,7 @@ $("demo").onclick=()=>{const m=iso(today).slice(0,7);
  const demo=[["expense",28.5,"餐饮",m+"-02","[示例]食堂午饭"],["expense",12,"交通",m+"-03","[示例]地铁"],
   ["expense",199,"购物",m+"-05","[示例]耳机"],["income",1850,"奖学金",m+"-01","[示例]奖学金"],
   ["expense",450,"学习",m+"-08","[示例]教材"]];
- demo.forEach((d,i)=>items.unshift({id:Date.now()+i,type:d[0],amount:d[1],category:d[2],date:d[3],note:d[4]}));
+ demo.forEach((d,i)=>items.unshift({id:Date.now()+i,type:d[0],amount:d[1],category:d[2],date:d[3],note:d[4],necessary:d[2]!=="购物"}));
  save();render();$("msg").textContent="已载入示例数据（备注带[示例]）";};
 $("clear").onclick=()=>{if(confirm("确定清空全部账目？此操作不可恢复，建议先导出备份。")){
   items=[];save();render();}};

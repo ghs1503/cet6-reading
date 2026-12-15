@@ -39,6 +39,10 @@
   .tag{background:#eef0ff;color:#4338ca;border-radius:99px;padding:5px 12px;font-size:13px}
   h3{margin:20px 0 6px;font-size:16px}
   .note{font-size:12px;color:#9ca3af;text-align:center;margin-top:16px;line-height:1.7}
+  .selfcheck{background:#fffbeb;border:1px solid #fde68a;border-radius:14px;padding:14px 16px;margin-top:18px}
+  .selfcheck h3{margin-top:0}
+  .selfcheck p{font-size:14px;line-height:1.7;margin:8px 0}
+  .selfcheck .warn{color:#b45309;font-weight:700}
   [hidden]{display:none!important}
 </style>
 </head>
@@ -88,8 +92,9 @@
       <button class="ghost" id="btn-share" style="flex:1">🔗 复制分享链接</button>
     </div>
     <p class="note" id="share-msg"></p>
-    <button class="primary" id="btn-retest" style="margin-top:8px">重新测试</button>
-    <p class="note">百分比表示该维度的倾向强度，接近 50% 说明两面都比较均衡。</p>
+    <div class="selfcheck" id="r-selfcheck"></div>
+    <button class="primary" id="btn-retest" style="margin-top:14px">重新测试</button>
+    <p class="note">百分比表示该维度的倾向强度，接近 50% 说明两面都比较均衡。<br>免责声明：本测试为娱乐与自我探索参考，网测题目容易受价值暗示影响，结果不构成心理诊断，也不应作为升学、职业或医疗决策的唯一依据。</p>
   </section>
 </div>
 
@@ -313,6 +318,21 @@ if (typeof document !== 'undefined' && document.getElementById('screen-start')) 
     }
     tags('r-strengths', info.strengths);
     tags('r-fields', info.fields);
+    /* 自测对照：网测易受价值暗示，逐维度用生活判据自己核对（声昔自测法思路） */
+    var CRITERIA = {
+      EI:'<b>I / E 看充电方式</b>：累了以后，独处安静待着更能回血 → 偏 I；约人聊天、热闹一下更来劲 → 偏 E。',
+      SN:'<b>N / S 看关注整体还是细节</b>：先想「这事整体意味着什么、以后会怎样」 → 偏 N；先盯具体事实、步骤和眼前细节 → 偏 S。',
+      TF:'<b>T / F 看决策先逻辑还是感受</b>：做决定先算利弊、对错和是否公平一致 → 偏 T；先考虑对人的影响、感受与价值观 → 偏 F。',
+      JP:'<b>P / J 看生活偏灵活还是计划</b>：喜欢提前排好、按计划推进、事情定下来才安心 → 偏 J；喜欢留余地、随机应变、边做边调整 → 偏 P。'
+    };
+    var sc = '<h3>🪞 自测对照（别只信网测）</h3><p>网测题目容易受价值暗示——你选的可能是「想成为的样子」。下面四条判据按真实生活习惯自己对照一遍，若与测试结果不一致，以长期真实行为为准。</p>';
+    DIMS.forEach(function(d){
+      var det = r.detail[d.key];
+      var balanced = det.posPct >= 40 && det.posPct <= 60;
+      sc += '<p>' + CRITERIA[d.key] + '<br>本测：<b>' + d.pos + ' ' + det.posPct + '% / ' + d.neg + ' ' + det.negPct + '%</b>' +
+        (balanced ? ' <span class="warn">⚠ 接近 50%，这一维很均衡、可能测不准，请重点对照上面的自测判据。</span>' : '') + '</p>';
+    });
+    $('r-selfcheck').innerHTML = sc;
     show('screen-result');
   }
   function reset(){ answers = new Array(QUESTIONS.length).fill(0); idx = 0; clearProgress(); }

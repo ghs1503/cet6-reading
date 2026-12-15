@@ -43,6 +43,15 @@
   .legend i{display:inline-block;width:16px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
   .legend i.bar{height:9px;width:10px;border-radius:2px}
   .readout{min-height:20px;font-size:13px;color:#16324a;background:#f2f7fb;border-radius:9px;padding:7px 10px;margin-top:6px}
+  canvas.chart.scrub{touch-action:none}
+  .favs{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 2px;align-items:center}
+  .favs .lab{color:#fff;font-size:13px;opacity:.9}
+  .fav{display:inline-flex;align-items:center;gap:2px;border:1px solid rgba(255,215,130,.8);background:rgba(255,183,3,.22);color:#fff;border-radius:999px;padding:5px 6px 5px 12px;font-size:13px}
+  .fav button{border:0;background:none;color:#fff;cursor:pointer;font-size:13px;padding:2px 4px}
+  .fav .del{opacity:.75;font-size:15px;line-height:1}
+  .star{float:right;border:1px solid #f0c75e;background:#fff8e6;color:#8a6100;border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer}
+  .advice{line-height:1.75;font-size:14.5px}
+  .advice b{color:#1d4e89}
 </style>
 </head>
 <body>
@@ -53,6 +62,7 @@
     <button type="submit">搜索</button>
   </form>
   <div class="quick" id="quick"></div>
+  <div class="favs" id="favs"></div>
   <div id="msg"></div>
   <div id="results"></div>
   <div id="main"></div>
@@ -112,13 +122,53 @@ function search(q,retried){
   }).catch(function(err){msg("搜索失败："+err.message+"，请检查网络后重试。")});
 }
 
+var currentCity=null;
+function getFavs(){try{var f=JSON.parse(localStorage.getItem("life_weather_favs")||"[]");return Array.isArray(f)?f:[]}catch(e){return[]}}
+function setFavs(f){try{localStorage.setItem("life_weather_favs",JSON.stringify(f))}catch(e){}}
+function isFav(c){return !!c&&getFavs().some(function(f){return f.name===c.name&&Math.abs(f.lat-c.lat)<0.01&&Math.abs(f.lon-c.lon)<0.01})}
+function renderFavs(){
+  var box=$("favs"),favs=getFavs();box.innerHTML="";
+  var lab=document.createElement("span");lab.className="lab";lab.textContent=favs.length?"★ 收藏城市：":"★ 还没有收藏城市，在天气卡片上点「收藏」添加";
+  box.appendChild(lab);
+  favs.forEach(function(f,i){
+    var chip=document.createElement("span");chip.className="fav";
+    var go=document.createElement("button");go.type="button";go.textContent=f.name;
+    go.onclick=function(){$("results").innerHTML="";load(f.name,f.lat,f.lon,f.sub)};
+    var del=document.createElement("button");del.type="button";del.className="del";del.textContent="×";del.title="取消收藏 "+f.name;
+    del.onclick=function(){var a=getFavs();a.splice(i,1);setFavs(a);renderFavs();syncStar()};
+    chip.appendChild(go);chip.appendChild(del);box.appendChild(chip);
+  });
+}
+function syncStar(){var b=$("favBtn");if(b&&currentCity)b.textContent=isFav(currentCity)?"★ 已收藏（点取消）":"☆ 收藏此城市"}
+function toggleFav(){
+  if(!currentCity)return;
+  var favs=getFavs();
+  if(isFav(currentCity))favs=favs.filter(function(f){return !(f.name===currentCity.name&&Math.abs(f.lat-currentCity.lat)<0.01&&Math.abs(f.lon-currentCity.lon)<0.01)});
+  else favs.push({name:currentCity.name,lat:currentCity.lat,lon:currentCity.lon,sub:currentCity.sub});
+  setFavs(favs);renderFavs();syncStar();
+}
+function uvLevel(uv){
+  if(uv==null||!isFinite(uv))return"—";
+  if(uv<3)return"低";if(uv<6)return"中等";if(uv<8)return"高";if(uv<11)return"很高";return"极高";
+}
+function adviceText(c,dy){
+  var feel=c.apparent_temperature,rain=dy.precipitation_probability_max?dy.precipitation_probability_max[0]:null,wind=c.wind_speed_10m,uvMax=dy.uv_index_max?dy.uv_index_max[0]:null;
+  var cloth=feel<0?"羽绒服+保暖内衣，帽子手套都戴上":feel<8?"厚外套/棉服，内搭毛衣":feel<15?"外套+长袖，早晚加一层":feel<22?"薄外套或长袖，体感舒适":feel<28?"短袖即可，注意防晒":"短袖短裤，多补水、避开正午暴晒";
+  var parts=["<b>穿衣：</b>体感 "+Math.round(feel)+"°C，建议"+cloth+"。"];
+  if(rain!=null)parts.push("<b>出行：</b>今日降水概率最高 "+rain+"%"+(rain>=60?"，大概率下雨，带伞、鞋选防水的。":rain>=30?"，可能有雨，建议带把折叠伞。":"，基本不用带伞。"));
+  if(wind>=40)parts.push("<b>大风：</b>风速 "+wind+" km/h，骑行/高空作业注意安全，收好阳台物品。");
+  else if(wind>=25)parts.push("<b>风较大：</b>风速 "+wind+" km/h，骑车注意侧风。");
+  if(uvMax!=null&&uvMax>=6)parts.push("<b>防晒：</b>今日紫外线最高 "+(Math.round(uvMax*10)/10)+"（"+uvLevel(uvMax)+"），涂防晒霜、戴帽子。");
+  return parts.join("<br>");
+}
 function load(name,lat,lon,sub){
+  currentCity={name:name,lat:lat,lon:lon,sub:sub};
   msg("正在加载 "+name+" 天气…");
   try{localStorage.setItem("life_weather_city",JSON.stringify({name:name,lat:lat,lon:lon,sub:sub}))}catch(e){}
   var url="https://api.open-meteo.com/v1/forecast?latitude="+lat+"&longitude="+lon
     +"&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m,wind_direction_10m"
-    +"&hourly=temperature_2m,precipitation_probability,weather_code"
-    +"&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset"
+    +"&hourly=temperature_2m,precipitation_probability,weather_code,uv_index"
+    +"&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset,uv_index_max"
     +"&timezone=auto&forecast_days=7";
   fetch(url).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json()})
   .then(function(d){msg("");render(name,sub,d)})
@@ -127,7 +177,10 @@ function load(name,lat,lon,sub){
 function fmtTime(iso){return iso?iso.replace("T"," ").slice(5,16):"—"}
 function render(name,sub,d){
   var c=d.current||{},dy=d.daily||{};
-  var html='<div class="card"><div class="city">'+esc(name)+'</div>'
+  var uvNow=null,hr0=d.hourly||{};
+  if(hr0.time&&hr0.uv_index){for(var ui=0;ui<hr0.time.length;ui++){if(hr0.time[ui]>=String(c.time||"").slice(0,13)){uvNow=hr0.uv_index[ui];break}}}
+  var uvMax=dy.uv_index_max?dy.uv_index_max[0]:null;
+  var html='<div class="card"><button class="star" id="favBtn" type="button"></button><div class="city">'+esc(name)+'</div>'
     +'<div class="sub">'+esc(sub||"")+' · 更新时间 '+esc(fmtTime(c.time))+'（当地时间）</div>'
     +'<div class="now"><div class="temp">'+Math.round(c.temperature_2m)+'°</div><div class="cond">'+esc(cond(c.weather_code))+'</div></div>'
     +'<div class="grid">'
@@ -137,13 +190,16 @@ function render(name,sub,d){
     +cell("今日最高 / 最低",Math.round(dy.temperature_2m_max[0])+"° / "+Math.round(dy.temperature_2m_min[0])+"°")
     +cell("日出",fmtTime(dy.sunrise&&dy.sunrise[0]).slice(6))
     +cell("日落",fmtTime(dy.sunset&&dy.sunset[0]).slice(6))
+    +cell("紫外线指数（当前）",uvNow==null?"—":(Math.round(uvNow*10)/10)+" · "+uvLevel(uvNow))
+    +cell("紫外线指数（今日最高）",uvMax==null?"—":(Math.round(uvMax*10)/10)+" · "+uvLevel(uvMax))
     +'</div></div>';
+  html+='<div class="card"><h2>穿衣 / 出行建议</h2><div class="advice">'+adviceText(c,dy)+'</div></div>';
   var lo=Math.min.apply(null,dy.temperature_2m_min),hi=Math.max.apply(null,dy.temperature_2m_max),span=Math.max(hi-lo,1);
   var WEEK=["周日","周一","周二","周三","周四","周五","周六"];
   html+='<div class="card"><h2>未来 24 小时</h2>'
     +'<div class="legend"><span><i style="background:#e8590c"></i>温度 °C</span><span><i class="bar" style="background:rgba(58,124,165,.45)"></i>降水概率 %</span></div>'
-    +'<canvas class="chart" id="chartHourly" aria-label="未来24小时温度折线与降水概率柱状图"></canvas>'
-    +'<div class="readout" id="readHourly">把手指/鼠标移到图上查看每个小时的读数</div></div>';
+    +'<canvas class="chart scrub" id="chartHourly" aria-label="未来24小时温度折线与降水概率柱状图，可拖动查看读数"></canvas>'
+    +'<div class="readout" id="readHourly">按住并左右拖动（手指或鼠标）查看每个小时的读数</div></div>';
   html+='<div class="card"><h2>未来 7 天高低温与降水概率</h2>'
     +'<div class="legend"><span><i style="background:#e8590c"></i>最高温 °C</span><span><i style="background:#1971c2"></i>最低温 °C</span><span><i class="bar" style="background:rgba(58,124,165,.45)"></i>降水概率 %</span></div>'
     +'<canvas class="chart" id="chartDaily" aria-label="未来7天最高最低温度折线与降水概率柱状图"></canvas>'
@@ -162,6 +218,7 @@ function render(name,sub,d){
   }
   html+='</div>';
   $("main").innerHTML=html;
+  var fb=$("favBtn");if(fb)fb.onclick=toggleFav;syncStar();
   drawCharts(d);
 }
 
@@ -261,14 +318,22 @@ function makeChart(canvasId,readId,labels,series,bars,readText){
     if(idx!==state.sel){state.sel=idx;draw()}
     $(readId).textContent=readText(idx);
   }
-  cv.addEventListener("pointermove",function(e){pick(e.clientX)});
-  cv.addEventListener("pointerdown",function(e){pick(e.clientX)});
-  cv.addEventListener("touchmove",function(e){if(e.touches[0])pick(e.touches[0].clientX)},{passive:true});
+  var scrubbing=false;
+  cv.addEventListener("pointerdown",function(e){scrubbing=true;
+    try{cv.setPointerCapture(e.pointerId)}catch(err){}
+    pick(e.clientX)});
+  cv.addEventListener("pointermove",function(e){
+    if(e.pointerType==="touch"&&!scrubbing)return; /* 触摸须按住拖动 scrub，鼠标悬停直接读数 */
+    pick(e.clientX)});
+  ["pointerup","pointercancel"].forEach(function(t){cv.addEventListener(t,function(){scrubbing=false})});
+  cv.addEventListener("touchstart",function(e){if(e.touches[0]){e.preventDefault();pick(e.touches[0].clientX)}},{passive:false});
+  cv.addEventListener("touchmove",function(e){if(e.touches[0]){e.preventDefault();pick(e.touches[0].clientX)}},{passive:false});
 }
 window.addEventListener("resize",function(){Object.keys(CHARTS).forEach(function(k){CHARTS[k].draw()})});
 
 function cell(k,v){return '<div class="cell"><div class="k">'+esc(k)+'</div><div class="v">'+esc(v)+'</div></div>'}
 
+renderFavs();
 var saved=null;
 try{saved=JSON.parse(localStorage.getItem("life_weather_city")||"null")}catch(e){}
 if(saved&&typeof saved.lat==="number"){load(saved.name,saved.lat,saved.lon,saved.sub)}

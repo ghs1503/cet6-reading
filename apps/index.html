@@ -110,10 +110,16 @@ h2 .count{font-size:12px;font-weight:600;color:var(--muted);border:1px solid var
 .back:hover{transform:translateY(-2px);box-shadow:var(--shadow-4)}
 .back:focus-visible{outline:2.5px solid var(--accent);outline-offset:3px}
 footer{text-align:center;color:var(--muted);font-size:12.5px;margin-top:var(--size-5)}
+/* 滚动入场 reveal（JS 加 .reveal，IntersectionObserver 触发 .in；无 JS 时不隐藏） */
+.card.reveal{opacity:0;transform:translateY(18px);
+  transition:opacity .55s var(--ease-3),transform .55s var(--ease-3),box-shadow .28s var(--ease-3),background .28s var(--ease-3)}
+.card.reveal.in{opacity:1;transform:none}
+.card.reveal.in:hover,.card.reveal.in:focus-visible{transform:translateY(-4px)}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   html{scroll-behavior:auto}
   .card:hover,.back:hover{transform:none}
+  .card.reveal{opacity:1;transform:none}
 }
 </style>
 </head>
@@ -177,5 +183,24 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;margin-top:var(--si
 <a class="back" href="../chess/">← 棋类小游戏</a>
 <footer>小柒应用中心 · 本地运行 · 无需联网</footer>
 </div>
+<script>
+(function(){
+  "use strict";
+  var cards=[].slice.call(document.querySelectorAll(".card"));
+  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches||!("IntersectionObserver" in window))return;
+  cards.forEach(function(c){
+    c.classList.add("reveal");
+    var sibs=[].slice.call(c.parentNode.children).indexOf(c);
+    c.style.transitionDelay=Math.min(sibs,5)*60+"ms";
+  });
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target);
+        setTimeout(function(){en.target.style.transitionDelay=""},700);}
+    });
+  },{threshold:.12,rootMargin:"0px 0px -4% 0px"});
+  cards.forEach(function(c){io.observe(c)});
+})();
+</script>
 </body>
 </html>

@@ -54,6 +54,8 @@ details{margin-top:14px;border-top:1px solid #e8edf5;padding-top:10px}summary{cu
 <label>开始时间（选填）<input id="startTime" type="time"></label>
 <label>结束时间（选填）<input id="endTime" type="time"></label>
 <div class="hint full" id="timeHint"></div>
+<label>单双周<select id="weekType"><option value="all">每周</option><option value="odd">单周</option><option value="even">双周</option></select></label>
+<label>起止周次<span style="display:flex;gap:6px;align-items:center"><input id="weekStart" type="number" min="1" max="30" value="1" style="margin-top:5px">–<input id="weekEnd" type="number" min="1" max="30" value="16" style="margin-top:5px">周</span></label>
 <label>教师（选填）<input id="teacher" placeholder="如：王老师" maxlength="30"></label>
 <label>颜色<input id="color" type="color" value="#bfdbfe" style="padding:4px;height:45px"></label>
 </div>
@@ -73,7 +75,7 @@ details{margin-top:14px;border-top:1px solid #e8edf5;padding-top:10px}summary{cu
 </details>
 <details>
 <summary>📥 文本批量导入（每行一门课）</summary>
-<textarea id="importText" placeholder="示例：&#10;高等数学 周一 1-2节 08:00-09:40 教学楼A301&#10;大学英语 星期三 第3-4节 外语楼205&#10;体育 周五 16:00-17:40 体育馆"></textarea>
+<textarea id="importText" placeholder="示例：&#10;高等数学 周一 1-2节 08:00-09:40 教学楼A301&#10;大学英语 星期三 第3-4节 单周 第1-15周 外语楼205&#10;体育 周五 16:00-17:40 体育馆"></textarea>
 <div class="actions"><button class="secondary" id="importBtn">解析并导入</button></div>
 <p class="hint">支持写节次、写具体时间（08:00-08:45），或两者都写；只写时间时自动推断节次，只写节次时按上方预设显示时间。</p>
 </details>
@@ -123,6 +125,17 @@ function effectiveTime(c){
   return{start:s.start,end:e.end,custom:false};
 }
 function timeLabel(c){const t=effectiveTime(c);return t.start+"-"+t.end;}
+// 单双周/起止周次（旧数据无字段 = 每周 1-16 周）
+function weekLabel(c){
+  const t=c.weekType==="odd"?"单周":c.weekType==="even"?"双周":"每周";
+  const s=c.weekStart||1,e=c.weekEnd||16;
+  return t+" · 第"+s+"–"+e+"周";
+}
+function weeksOverlap(a,b){
+  if(Math.max(a.weekStart||1,b.weekStart||1)>Math.min(a.weekEnd||16,b.weekEnd||16))return false;
+  const ta=a.weekType||"all",tb=b.weekType||"all";
+  return ta==="all"||tb==="all"||ta===tb;
+}
 // 只有具体时间、没写节次时，按预设推断落在第几节（用于课表格子定位）
 function inferPeriods(startTime,endTime){
   let start=1,end=1,best=1e9;
@@ -161,7 +174,7 @@ function render(){
       const span=cs.length?Math.max(...cs.map(c=>c.end-c.start+1)):1;
       html+="<td"+(span>1?" rowspan='"+span+"'":"")+">"+cs.map(c=>
         "<div class='course' style='background:"+esc(c.color||"#bfdbfe")+"'><b>"+esc(c.name)+"</b>"+
-        "<small class='time'>🕐 "+timeLabel(c)+"</small>"+
+        "<small class='time'>🕐 "+timeLabel(c)+"</small><small>"+weekLabel(c)+"</small><br>"+
         (c.place?"<small>📍 "+esc(c.place)+"</small><br>":"")+
         (c.teacher?"<small>"+esc(c.teacher)+"</small>":"")+"</div>").join("")+"</td>";
     }
@@ -170,7 +183,7 @@ function render(){
   $("scheduleTable").innerHTML=html+"</tbody>";
   const sorted=[...courses].sort((a,b)=>a.weekday-b.weekday||a.start-b.start);
   $("courseList").innerHTML=sorted.length?sorted.map(c=>
-    "<div class='item'><div><b>"+esc(c.name)+"</b><small>"+DAYS[c.weekday]+" 第"+c.start+"–"+c.end+"节 · "+timeLabel(c)+
+    "<div class='item'><div><b>"+esc(c.name)+"</b><small>"+DAYS[c.weekday]+" 第"+c.start+"–"+c.end+"节 · "+timeLabel(c)+" · "+weekLabel(c)+
     (c.place?" · "+esc(c.place):"")+(c.teacher?" · "+esc(c.teacher):"")+"</small></div>"+
     "<div style='display:flex;gap:6px'><button class='secondary' data-edit='"+c.id+"'>编辑</button>"+
     "<button class='danger' data-del='"+c.id+"'>删除</button></div></div>").join("")
@@ -183,12 +196,13 @@ function startEdit(id){
   editingId=c.id; $("name").value=c.name; $("weekday").value=c.weekday; $("place").value=c.place||"";
   $("start").value=c.start; $("end").value=c.end; $("teacher").value=c.teacher||""; $("color").value=c.color||"#bfdbfe";
   $("startTime").value=isValidTime(c.startTime)?normTime(c.startTime):""; $("endTime").value=isValidTime(c.endTime)?normTime(c.endTime):"";
+  $("weekType").value=c.weekType||"all"; $("weekStart").value=c.weekStart||1; $("weekEnd").value=c.weekEnd||16;
   updateTimeHint();
   $("formTitle").textContent="编辑课程"; $("saveBtn").textContent="保存修改"; $("cancelEditBtn").hidden=false;
   window.scrollTo({top:0,behavior:"smooth"});
 }
 function resetForm(){editingId=null;$("name").value="";$("place").value="";$("teacher").value="";
-  $("startTime").value="";$("endTime").value="";updateTimeHint();
+  $("startTime").value="";$("endTime").value="";$("weekType").value="all";$("weekStart").value=1;$("weekEnd").value=16;updateTimeHint();
   $("formTitle").textContent="添加课程";$("saveBtn").textContent="＋ 添加到课表";$("cancelEditBtn").hidden=true;}
 $("cancelEditBtn").onclick=resetForm;
 $("saveBtn").onclick=()=>{
@@ -198,9 +212,13 @@ $("saveBtn").onclick=()=>{
   const startTime=$("startTime").value,endTime=$("endTime").value;
   if(!!startTime!==!!endTime)return toast("开始/结束时间要么都填，要么都留空（留空按节次预设）");
   if(startTime&&endTime<=startTime)return toast("结束时间必须晚于开始时间");
-  const data={name,weekday:+$("weekday").value,start,end,startTime,endTime,place:$("place").value.trim(),teacher:$("teacher").value.trim(),color:$("color").value};
-  const conflict=courses.some(c=>String(c.id)!==String(editingId)&&c.weekday===data.weekday&&start<=c.end&&end>=c.start);
-  if(conflict&&!confirm("该时段已有课程，仍要添加吗？"))return;
+  const weekStart=Math.min(30,Math.max(1,parseInt($("weekStart").value)||1));
+  const weekEnd=Math.min(30,Math.max(1,parseInt($("weekEnd").value)||16));
+  if(weekEnd<weekStart)return toast("结束周次不能小于开始周次");
+  const data={name,weekday:+$("weekday").value,start,end,startTime,endTime,weekType:$("weekType").value,weekStart,weekEnd,place:$("place").value.trim(),teacher:$("teacher").value.trim(),color:$("color").value};
+  // 冲突检测：同星期 + 节次重叠 + 周次重叠（含单双周不撞时不算冲突）
+  const conflicts=courses.filter(c=>String(c.id)!==String(editingId)&&c.weekday===data.weekday&&start<=c.end&&end>=c.start&&weeksOverlap(c,data));
+  if(conflicts.length&&!confirm("⚠️ 时间冲突：与「"+conflicts.map(c=>c.name+"（"+DAYS[c.weekday]+" 第"+c.start+"–"+c.end+"节 "+timeLabel(c)+"，"+weekLabel(c)+"）").join("、")+"」重叠。仍要添加吗？"))return;
   if(editingId){Object.assign(courses.find(c=>String(c.id)===String(editingId)),data);toast("已保存修改");}
   else{courses.push({id:Date.now(),...data});toast("已添加："+name);}
   save();render();resetForm();
@@ -209,8 +227,8 @@ $("sampleBtn").onclick=()=>{
   courses=[
     {id:1,name:"高等数学",weekday:1,start:1,end:2,place:"教学楼 A301",teacher:"王老师",color:"#bfdbfe"},
     {id:2,name:"大学英语",weekday:2,start:3,end:4,place:"外语楼 205",teacher:"李老师",color:"#bbf7d0"},
-    {id:3,name:"程序设计",weekday:3,start:5,end:6,place:"实验楼 402",teacher:"张老师",color:"#fde68a"},
-    {id:4,name:"体育",weekday:5,start:7,end:8,place:"体育馆",teacher:"",color:"#fecdd3"}
+    {id:3,name:"程序设计",weekday:3,start:5,end:6,place:"实验楼 402",teacher:"张老师",color:"#fde68a",weekType:"odd",weekStart:1,weekEnd:15},
+    {id:4,name:"体育",weekday:5,start:7,end:8,place:"体育馆",teacher:"",color:"#fecdd3",weekType:"all",weekStart:1,weekEnd:16}
   ];save();render();toast("已填入示例课表");
 };
 $("clearBtn").onclick=()=>{if(courses.length&&confirm("确定清空全部课程吗？")){courses=[];save();render();}};
@@ -293,11 +311,16 @@ function parseCourseText(text){
     else if(tr&&tr.startTime){({start,end}=inferPeriods(tr.startTime,tr.endTime));}
     else{start=1;end=1;}
     start=Math.min(12,Math.max(1,start));end=Math.min(12,Math.max(start,end));
-    let rest=line.replace(wm[0],"").replace(sm?sm[0]:"","").replace(tr?tr.raw:"","").trim();
+    const weekType=/单周/.test(line)?"odd":/双周/.test(line)?"even":"all";
+    const wkm=line.match(/第\s*(\d{1,2})\s*[-~至]\s*(\d{1,2})\s*周/);
+    const weekStart=wkm?Math.min(30,Math.max(1,+wkm[1])):1;
+    const weekEnd=wkm?Math.min(30,Math.max(weekStart,+wkm[2])):16;
+    let rest=line.replace(wm[0],"").replace(sm?sm[0]:"","").replace(tr?tr.raw:"","")
+      .replace(wkm?wkm[0]:"","").replace(/单周|双周|每周/g,"").trim();
     const parts=rest.split(/\s+/).filter(Boolean);
     let place="";
     if(parts.length>1&&/楼|教|室|馆|场|[A-Za-z]?\d{3,}/.test(parts[parts.length-1]))place=parts.pop();
-    out.push({name:parts.join(" ")||"未命名课程",weekday,start,end,
+    out.push({name:parts.join(" ")||"未命名课程",weekday,start,end,weekType,weekStart,weekEnd,
       startTime:tr?tr.startTime:"",endTime:tr?tr.endTime:"",place,teacher:"",color:"#bfdbfe"});
   });
   return out;
