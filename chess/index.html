@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>棋类小游戏 · 五子棋/象棋/斗兽棋/围棋/国际象棋</title>
+<title>棋类小游戏 · 五子棋/象棋/斗兽棋/围棋/国际象棋/军棋</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#f6f1e7;color:#2b2118}
 header{padding:20px 16px 8px;text-align:center}h1{margin:0;font-size:26px}.sub{color:#8a7a63;margin-top:6px;font-size:14px}
@@ -21,7 +21,7 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
 </style>
 </head>
 <body>
-<header><h1>♟️ 棋类小游戏</h1><div class="sub">五种棋 · 双人对弈 / 简单 AI · 点击进入游玩</div></header>
+<header><h1>♟️ 棋类小游戏</h1><div class="sub">六种棋 · 双人对弈 / 人机五档难度（初级→特级大师）· 点击进入游玩</div></header>
 <main>
   <div id="home" class="cards"></div>
   <div id="gameView">
@@ -30,14 +30,20 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     <div id="gameMount"></div>
   </div>
 </main>
-<footer>本地运行 · 无需联网 · AI 为简单难度，适合休闲练习</footer>
+<footer>本地运行 · 无需联网 · 人机难度五档可选，默认中级</footer>
 <script>window.Games={};</script>
 <script>
 'use strict';
 /*
- * 五子棋 (Gomoku) — 15×15，双人 / 简单 AI（AI 执白）
+ * 五子棋 (Gomoku) — 15×15，双人 / 人机五档难度（AI 执白）
  * 棋盘表示：15×15 二维数组 board[y][x]，0=空，1=黑，2=白。
  * x 为列（0-14，自左向右），y 为行（0-14，自上而下）。
+ * 难度（aiMove 第三参 level，可选，默认 2 中级；也接受英文 key / 中文名）：
+ *   1 初级     随机落子为主，只堵活四/成五威胁（带失误率），会自己成五
+ *   2 中级     攻防 pattern 评分（原有 AI）
+ *   3 高级     攻防加权优化 + 双三/双四/四三复合棋型加分
+ *   4 大师     候选剪枝 alpha-beta 搜索（迭代加深至 3 层，时限内截断）
+ *   5 特级大师 更深搜索（迭代加深至 4 层）+ 26 种指定开局定式库
  */
 (function () {
   var SIZE = 15;
@@ -111,10 +117,54 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     ['1', 1]
   ];
 
-  // 假设 player 落在 (x,y)，该点的棋形分
-  function evaluatePoint(board, x, y, player) {
+  /* ---------------- 难度分档 ---------------- */
+  var LEVELS = [
+    { level: 1, key: 'beginner', name: '初级' },
+    { level: 2, key: 'intermediate', name: '中级' },
+    { level: 3, key: 'advanced', name: '高级' },
+    { level: 4, key: 'master', name: '大师' },
+    { level: 5, key: 'grandmaster', name: '特级大师' }
+  ];
+
+  // level 可为 1-5 数字、英文 key 或中文名；无效/缺省一律中级（兼容旧调用）。
+  function normalizeLevel(level) {
+    if (level === undefined || level === null) return 2;
+    if (typeof level === 'number' && isFinite(level)) {
+      var n = Math.round(level);
+      return n >= 1 && n <= 5 ? n : 2;
+    }
+    var s = String(level).trim().toLowerCase();
+    for (var i = 0; i < LEVELS.length; i++) {
+      if (s === LEVELS[i].key || s === LEVELS[i].name ||
+          s === String(LEVELS[i].level)) return LEVELS[i].level;
+    }
+    return 2;
+  }
+
+  // 一线（长 9、中心为落子点）的棋形分；结果缓存，搜索时大量复用。
+  var LINE_CACHE = {};
+  function lineScore(line) {
+    var cached = LINE_CACHE[line];
+    if (cached !== undefined) return cached;
+    var best = 0;
+    for (var p = 0; p < PATTERNS.length; p++) {
+      var pat = PATTERNS[p][0], score = PATTERNS[p][1];
+      if (score <= best) continue; // 表已按分降序，低分无需再查
+      var idx = line.indexOf(pat);
+      while (idx !== -1) {
+        // pattern 必须包含中心点（下标 4）
+        if (idx <= 4 && 4 < idx + pat.length) { best = score; break; }
+        idx = line.indexOf(pat, idx + 1);
+      }
+    }
+    LINE_CACHE[line] = best;
+    return best;
+  }
+
+  // 假设 player 落在 (x,y)，4 个方向各自的棋形分
+  function directionScores(board, x, y, player) {
     var opponent = player === BLACK ? WHITE : BLACK;
-    var total = 0;
+    var scores = [];
     for (var d = 0; d < DIRS.length; d++) {
       var dx = DIRS[d][0], dy = DIRS[d][1];
       var line = '';
@@ -126,51 +176,74 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
         else if (board[ny][nx] === opponent) line += '2';
         else line += '0';
       }
-      var best = 0;
-      for (var p = 0; p < PATTERNS.length; p++) {
-        var pat = PATTERNS[p][0], score = PATTERNS[p][1];
-        if (score <= best) continue; // 表已按分降序，低分无需再查
-        var idx = line.indexOf(pat);
-        while (idx !== -1) {
-          // pattern 必须包含中心点（下标 4）
-          if (idx <= 4 && 4 < idx + pat.length) { best = score; break; }
-          idx = line.indexOf(pat, idx + 1);
-        }
-      }
-      total += best;
+      scores.push(lineScore(line));
     }
-    return total;
+    return scores;
   }
 
-  // 返回 AI（默认执白）最佳落点 {x, y}；棋盘已满时返回 null。
-  function aiMove(board, player) {
-    player = player || WHITE;
-    var opponent = player === BLACK ? WHITE : BLACK;
-    var stones = 0;
-    for (var y = 0; y < SIZE; y++)
-      for (var x = 0; x < SIZE; x++)
-        if (board[y][x] !== EMPTY) stones++;
-    if (stones === SIZE * SIZE) return null;
-    if (stones === 0) return { x: 7, y: 7 };
+  // 假设 player 落在 (x,y)，该点的棋形分（4 方向求和）
+  function evaluatePoint(board, x, y, player) {
+    var dirs = directionScores(board, x, y, player);
+    return dirs[0] + dirs[1] + dirs[2] + dirs[3];
+  }
 
-    var best = null, bestScore = -Infinity;
-    for (var yy = 0; yy < SIZE; yy++) {
-      for (var xx = 0; xx < SIZE; xx++) {
-        if (board[yy][xx] !== EMPTY) continue;
-        // 只考虑已有棋子附近（切比雪夫距离 ≤2）的空点，远处无棋形价值
-        if (!hasNeighbor(board, xx, yy, 2)) continue;
-        var attack = evaluatePoint(board, xx, yy, player);
-        var defense = evaluatePoint(board, xx, yy, opponent);
-        // 轻微中心偏好，仅作同分时的 tie-break
-        var centerBias = 14 - (Math.abs(xx - 7) + Math.abs(yy - 7));
-        var score = attack + defense * 0.9 + centerBias;
-        if (score > bestScore) {
-          bestScore = score;
-          best = { x: xx, y: yy };
-        }
-      }
+  /* 复合棋型加分（高级及以上）：单方向分只能线性叠加，双三/四三/双四的
+   * 实际杀伤远超两条单线之和（对方一手只能堵一处），故按方向分档计数加分。
+   * 档位：成五 ≥1000000，活四 ≥100000，四（冲四/跳冲四）≥10000，
+   *       活三（含跳活三）≥5000，眠三 ≥1000。 */
+  function compositeBonus(dirs) {
+    var liveFour = 0, four = 0, liveThree = 0, three = 0;
+    for (var i = 0; i < dirs.length; i++) {
+      var s = dirs[i];
+      if (s >= 1000000) return 0; // 已成五，无需加分
+      else if (s >= 100000) liveFour++;
+      else if (s >= 10000) four++;
+      else if (s >= 5000) liveThree++;
+      else if (s >= 1000) three++;
     }
-    return best;
+    var fourTotal = liveFour + four;
+    if (fourTotal >= 2) return 120000;                    // 双四
+    if (fourTotal === 1 && liveThree >= 1) return 100000; // 四三
+    if (liveFour >= 1 && three >= 1) return 20000;        // 活四+眠三
+    if (liveThree >= 2) return 45000;                     // 双活三
+    if (liveThree === 1 && three >= 1) return 8000;       // 活三+眠三
+    if (three >= 2) return 3000;                          // 双眠三
+    return 0;
+  }
+
+  /* 单点全信息：进攻分/防守分（对手落此点的分）及各自复合加分。
+   * score 为综合分：advanced=true 用高级权重（攻 1.0 + 防 0.95 + 复合加分），
+   * 否则为中级原公式（攻 + 0.9×防），保证中级行为与旧版一致。 */
+  function pointInfo(board, x, y, player, advanced) {
+    var opponent = player === BLACK ? WHITE : BLACK;
+    var attDirs = [0, 0, 0, 0], defDirs = [0, 0, 0, 0];
+    for (var d = 0; d < DIRS.length; d++) {
+      var dx = DIRS[d][0], dy = DIRS[d][1];
+      var attLine = '', defLine = '';
+      for (var i = -4; i <= 4; i++) {
+        if (i === 0) { attLine += '1'; defLine += '1'; continue; }
+        var nx = x + dx * i, ny = y + dy * i;
+        if (!inBoard(nx, ny)) { attLine += '2'; defLine += '2'; }
+        else if (board[ny][nx] === player) { attLine += '1'; defLine += '2'; }
+        else if (board[ny][nx] === opponent) { attLine += '2'; defLine += '1'; }
+        else { attLine += '0'; defLine += '0'; }
+      }
+      attDirs[d] = lineScore(attLine);
+      defDirs[d] = lineScore(defLine);
+    }
+    var attack = attDirs[0] + attDirs[1] + attDirs[2] + attDirs[3];
+    var defense = defDirs[0] + defDirs[1] + defDirs[2] + defDirs[3];
+    var attackBonus = advanced ? compositeBonus(attDirs) : 0;
+    var defenseBonus = advanced ? compositeBonus(defDirs) : 0;
+    // 轻微中心偏好，仅作同分时的 tie-break
+    var centerBias = 14 - (Math.abs(x - 7) + Math.abs(y - 7));
+    var score = advanced
+      ? attack + attackBonus + (defense + defenseBonus) * 0.95 + centerBias
+      : attack + defense * 0.9 + centerBias;
+    return {
+      x: x, y: y, attack: attack, defense: defense,
+      attackBonus: attackBonus, defenseBonus: defenseBonus, score: score
+    };
   }
 
   function hasNeighbor(board, x, y, dist) {
@@ -184,6 +257,307 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     return false;
   }
 
+  // 候选点：已有棋子切比雪夫距离 ≤2 的空点（远处无棋形价值），按行列序返回。
+  function candidatePoints(board) {
+    var marked = new Array(SIZE * SIZE);
+    var any = false;
+    for (var y = 0; y < SIZE; y++) {
+      for (var x = 0; x < SIZE; x++) {
+        if (board[y][x] === EMPTY) continue;
+        any = true;
+        for (var dy = -2; dy <= 2; dy++) {
+          for (var dx = -2; dx <= 2; dx++) {
+            var nx = x + dx, ny = y + dy;
+            if (inBoard(nx, ny)) marked[ny * SIZE + nx] = true;
+          }
+        }
+      }
+    }
+    if (!any) return [];
+    var pts = [];
+    for (var c = 0; c < SIZE * SIZE; c++) {
+      if (!marked[c]) continue;
+      var px = c % SIZE, py = (c - px) / SIZE;
+      if (board[py][px] === EMPTY) pts.push({ x: px, y: py });
+    }
+    return pts;
+  }
+
+  // 候选点评分并按综合分降序（同分保持行列序，确定性 tie-break）
+  function analyzeCandidates(board, player, advanced) {
+    var pts = candidatePoints(board);
+    var list = [];
+    for (var i = 0; i < pts.length; i++) {
+      var info = pointInfo(board, pts[i].x, pts[i].y, player, advanced);
+      info.order = i;
+      list.push(info);
+    }
+    list.sort(function (a, b) {
+      return b.score - a.score || a.order - b.order;
+    });
+    return list;
+  }
+
+  /* 战术必应点：自己能成五优先取胜；否则对手下手能成五（已有四连）
+   * 必须堵。高级及以上在贪心/搜索/定式之前先查，避免复合加分盖过堵五。
+   * 返回 {x,y} 或 null。 */
+  function tacticalMove(cands) {
+    var i, block = null;
+    for (i = 0; i < cands.length; i++) {
+      if (cands[i].attack >= 1000000) return { x: cands[i].x, y: cands[i].y };
+      if (!block && cands[i].defense >= 1000000) block = cands[i];
+    }
+    return block ? { x: block.x, y: block.y } : null;
+  }
+
+  // 中级（advanced=false，原攻防评分）/ 高级（advanced=true）贪心选点
+  function greedyMove(board, player, advanced) {
+    var cands = analyzeCandidates(board, player, advanced);
+    if (!cands.length) return null;
+    if (advanced) {
+      var tac = tacticalMove(cands);
+      if (tac) return tac;
+    }
+    return { x: cands[0].x, y: cands[0].y };
+  }
+
+  /* 初级：随机落子为主。例外只有两条——自己能成五必下；对手下手能
+   * 做成活四或成五（defense ≥100000）时去堵，但有失误率（默认 25%
+   * 装作没看见，继续随机）。options 可注入 rng / mistakeRate 便于测试。 */
+  function beginnerMove(board, player, options) {
+    var rng = options.rng || Math.random;
+    var mistakeRate = options.mistakeRate !== undefined ? options.mistakeRate : 0.25;
+    var cands = analyzeCandidates(board, player, false);
+    if (!cands.length) return null;
+    var wins = [], threats = [], i;
+    for (i = 0; i < cands.length; i++) {
+      if (cands[i].attack >= 1000000) wins.push(cands[i]);
+      else if (cands[i].defense >= 100000) threats.push(cands[i]);
+    }
+    function pick(list) {
+      var c = list[Math.min(list.length - 1, Math.floor(rng() * list.length))];
+      return { x: c.x, y: c.y };
+    }
+    if (wins.length) return pick(wins);
+    if (threats.length && rng() >= mistakeRate) {
+      // 多个威胁时优先堵成五点（defense 最高一档）
+      var top = threats[0].defense;
+      for (i = 1; i < threats.length; i++) {
+        if (threats[i].defense > top) top = threats[i].defense;
+      }
+      return pick(threats.filter(function (c) { return c.defense === top; }));
+    }
+    return pick(cands);
+  }
+
+  /* ---------------- 大师 / 特级大师：alpha-beta 搜索 ----------------
+   * negamax + alpha-beta 剪枝；每层只展开候选点中综合分 top N
+   * （候选限邻近已有棋子点），迭代加深逐层加深，超时丢弃未完成层、
+   * 用上一完成层的结果，保证时限内必有落子。叶子评估取双方最强
+   * 两处威胁（进攻分+复合加分）之差。 */
+  var WIN_SCORE = 10000000;
+
+  function leafEval(cands) {
+    var att1 = 0, att2 = 0, def1 = 0, def2 = 0;
+    for (var i = 0; i < cands.length; i++) {
+      var a = cands[i].attack + cands[i].attackBonus;
+      var d = cands[i].defense + cands[i].defenseBonus;
+      if (a > att1) { att2 = att1; att1 = a; } else if (a > att2) att2 = a;
+      if (d > def1) { def2 = def1; def1 = d; } else if (d > def2) def2 = d;
+    }
+    return (att1 + att2 * 0.25) - (def1 + def2 * 0.25) * 0.95;
+  }
+
+  function negamax(board, player, depth, alpha, beta, ply, ctx) {
+    if ((++ctx.nodes & 255) === 0 && Date.now() > ctx.deadline) {
+      var err = new Error('search timeout');
+      err.isSearchTimeout = true;
+      throw err;
+    }
+    var cands = analyzeCandidates(board, player, true);
+    if (!cands.length) return 0; // 无候选（满盘）按和棋
+    if (depth === 0) return leafEval(cands);
+    var opponent = player === BLACK ? WHITE : BLACK;
+    var limit = Math.min(ctx.innerTop, cands.length);
+    var best = -Infinity;
+    for (var i = 0; i < limit; i++) {
+      var c = cands[i];
+      board[c.y][c.x] = player;
+      var score = checkWin(board, c.x, c.y, player)
+        ? WIN_SCORE - ply * 1000
+        : -negamax(board, opponent, depth - 1, -beta, -alpha, ply + 1, ctx);
+      board[c.y][c.x] = EMPTY;
+      if (score > best) best = score;
+      if (best > alpha) alpha = best;
+      if (alpha >= beta) break;
+    }
+    return best;
+  }
+
+  function rootSearch(board, player, depth, ctx) {
+    var cands = analyzeCandidates(board, player, true);
+    var opponent = player === BLACK ? WHITE : BLACK;
+    var limit = Math.min(ctx.rootTop, cands.length);
+    var best = null, bestScore = -Infinity, alpha = -Infinity;
+    for (var i = 0; i < limit; i++) {
+      var c = cands[i];
+      board[c.y][c.x] = player;
+      var score = checkWin(board, c.x, c.y, player)
+        ? WIN_SCORE
+        : -negamax(board, opponent, depth - 1, -Infinity, -alpha, 1, ctx);
+      board[c.y][c.x] = EMPTY;
+      if (score > bestScore) {
+        bestScore = score;
+        best = { x: c.x, y: c.y };
+      }
+      if (bestScore > alpha) alpha = bestScore;
+    }
+    return best;
+  }
+
+  // cfg: {maxDepth, timeLimitMs, rootTop, innerTop}
+  function searchMove(board, player, cfg, options) {
+    var cands = analyzeCandidates(board, player, true);
+    if (!cands.length) return null;
+    var tac = tacticalMove(cands);
+    if (tac) return tac;
+    var timeLimit = options.timeLimitMs !== undefined
+      ? options.timeLimitMs : cfg.timeLimitMs;
+    var ctx = {
+      nodes: 0,
+      deadline: Date.now() + timeLimit,
+      rootTop: cfg.rootTop,
+      innerTop: cfg.innerTop
+    };
+    var best = null;
+    for (var depth = 2; depth <= cfg.maxDepth; depth++) {
+      try {
+        var mv = rootSearch(board, player, depth, ctx);
+        if (mv) best = mv;
+      } catch (e) {
+        if (!e.isSearchTimeout) throw e;
+        break; // 本层未算完，用上一完成层结果
+      }
+      if (Date.now() > ctx.deadline) break;
+    }
+    // 连 2 层都没算完（极端超时）时退回高级贪心，保证必有落子
+    return best || { x: cands[0].x, y: cands[0].y };
+  }
+
+  /* ---------------- 特级大师开局定式库 ----------------
+   * 来源类型：公开棋类常识整理。前三手为连珠 26 种指定开局
+   * （直指 13 + 斜指 13，黑1 天元、白2 贴身、黑3 在中央 5×5 内，
+   * 名称与黑3 位置为公开定式常识）；第 4-7 手为本实现按攻防要点
+   * 整理的常见应法（非棋谱原文），由搜索校验过不漏成五/活四威胁。
+   * 坐标为相对天元 (7,7) 的 [dx, dy]（dy 向下为正），着法顺序
+   * 黑、白交替。匹配时考虑全部 8 种旋转/镜像；局面与某条定式
+   * 前缀完全一致（棋子数相等且位置颜色全对）才按定式走下一手，
+   * 对方偏离定式则转入搜索。条目按强度排序：执白先选斜指
+   * （浦月打头，避开直指花月的黑强局面），执黑遇直指走花月、
+   * 遇斜指走浦月。 */
+  var OPENING_BOOK = [
+    // —— 斜指（白2 在黑1 斜侧）——
+    { name: '浦月', type: '斜指', moves: [[0,0], [1,-1], [1,1], [-1,-1], [2,0], [0,-1], [-2,-1]] },
+    { name: '云月', type: '斜指', moves: [[0,0], [1,-1], [1,0], [2,0], [0,-2], [0,2], [0,-1]] },
+    { name: '长星', type: '斜指', moves: [[0,0], [1,-1], [2,-2], [0,-1], [2,-1], [1,0], [2,-3]] },
+    { name: '峡月', type: '斜指', moves: [[0,0], [1,-1], [2,-1], [1,0], [1,1], [1,-2], [-1,-1]] },
+    { name: '恒星', type: '斜指', moves: [[0,0], [1,-1], [2,0], [1,0], [1,1], [1,-2], [-1,-1]] },
+    { name: '水月', type: '斜指', moves: [[0,0], [1,-1], [2,1], [2,-1], [0,-1], [3,-1], [0,-2]] },
+    { name: '流星', type: '斜指', moves: [[0,0], [1,-1], [2,2], [1,1], [0,2], [1,0], [1,2]] },
+    { name: '岚月', type: '斜指', moves: [[0,0], [1,-1], [1,2], [2,0], [0,-2], [1,1], [0,-1]] },
+    { name: '银月', type: '斜指', moves: [[0,0], [1,-1], [0,1], [0,-1], [-1,0], [2,-1], [3,-1]] },
+    { name: '明星', type: '斜指', moves: [[0,0], [1,-1], [0,2], [0,-1], [-1,-1], [1,1], [-1,1]] },
+    { name: '斜月', type: '斜指', moves: [[0,0], [1,-1], [-1,1], [0,-2], [2,0], [-1,-1], [1,0]] },
+    { name: '名月', type: '斜指', moves: [[0,0], [1,-1], [-1,2], [2,0], [0,-2], [1,1], [0,-1]] },
+    { name: '彗星', type: '斜指', moves: [[0,0], [1,-1], [-2,2], [0,-2], [2,0], [-1,-1], [1,0]] },
+    // —— 直指（白2 在黑1 正侧）——
+    { name: '花月', type: '直指', moves: [[0,0], [0,-1], [1,-1], [-1,1], [1,0], [-1,0], [1,-2]] },
+    { name: '寒星', type: '直指', moves: [[0,0], [0,-1], [0,-2], [-1,-1], [1,-1], [-2,-1], [-1,1]] },
+    { name: '溪月', type: '直指', moves: [[0,0], [0,-1], [1,-2], [1,-1], [-1,-1], [2,-1], [1,1]] },
+    { name: '疏星', type: '直指', moves: [[0,0], [0,-1], [2,-2], [1,-1], [2,-1], [1,0], [2,-3]] },
+    { name: '丘月', type: '直指', moves: [[0,0], [0,-1], [1,1], [-1,-1], [1,-1], [-1,1], [1,0]] },
+    { name: '雨月', type: '直指', moves: [[0,0], [0,-1], [1,0], [-1,0], [1,-2], [1,2], [1,-1]] },
+    { name: '残月', type: '直指', moves: [[0,0], [0,-1], [2,-1], [-1,0], [2,-2], [-2,1], [-3,2]] },
+    { name: '金星', type: '直指', moves: [[0,0], [0,-1], [2,0], [-1,0], [2,-3], [2,-1], [1,-1]] },
+    { name: '松月', type: '直指', moves: [[0,0], [0,-1], [0,1], [-1,-1], [1,0], [-2,-1], [-3,-1]] },
+    { name: '新月', type: '直指', moves: [[0,0], [0,-1], [2,1], [-1,0], [-2,1], [-1,-1], [-1,1]] },
+    { name: '瑞星', type: '直指', moves: [[0,0], [0,-1], [0,2], [-1,0], [-3,2], [-1,2], [-1,1]] },
+    { name: '山月', type: '直指', moves: [[0,0], [0,-1], [1,2], [-1,0], [1,-2], [-1,-1], [1,-1]] },
+    { name: '游星', type: '直指', moves: [[0,0], [0,-1], [2,2], [-1,-1], [1,-1], [-1,1], [1,1]] }
+  ];
+
+  // 8 种二面体变换（旋转/镜像），作用于相对坐标
+  var TRANSFORMS = [
+    function (x, y) { return [x, y]; },
+    function (x, y) { return [x, -y]; },
+    function (x, y) { return [-x, y]; },
+    function (x, y) { return [-x, -y]; },
+    function (x, y) { return [y, x]; },
+    function (x, y) { return [y, -x]; },
+    function (x, y) { return [-y, x]; },
+    function (x, y) { return [-y, -x]; }
+  ];
+
+  // 局面命中定式前缀时返回下一手 {x, y}，否则 null。stones 为盘上子数。
+  function bookMove(board, player, stones) {
+    var nextColor = stones % 2 === 0 ? BLACK : WHITE;
+    if (player !== nextColor) return null;
+    for (var b = 0; b < OPENING_BOOK.length; b++) {
+      var entry = OPENING_BOOK[b];
+      if (stones >= entry.moves.length) continue;
+      for (var t = 0; t < TRANSFORMS.length; t++) {
+        var tr = TRANSFORMS[t];
+        var match = true;
+        for (var i = 0; i < stones; i++) {
+          var p = tr(entry.moves[i][0], entry.moves[i][1]);
+          var color = i % 2 === 0 ? BLACK : WHITE;
+          if (board[7 + p[1]][7 + p[0]] !== color) { match = false; break; }
+        }
+        if (!match) continue;
+        var np = tr(entry.moves[stones][0], entry.moves[stones][1]);
+        var nx = 7 + np[0], ny = 7 + np[1];
+        if (inBoard(nx, ny) && board[ny][nx] === EMPTY) return { x: nx, y: ny };
+      }
+    }
+    return null;
+  }
+
+  /* 返回 AI 最佳落点 {x, y}；棋盘已满时返回 null。
+   * player 默认执白；level 默认中级（旧调用 aiMove(board, player) 不变）；
+   * options 可选：{rng, mistakeRate}（初级）、{timeLimitMs}（大师/特级大师）。 */
+  function aiMove(board, player, level, options) {
+    player = player || WHITE;
+    options = options || {};
+    var stones = 0;
+    for (var y = 0; y < SIZE; y++)
+      for (var x = 0; x < SIZE; x++)
+        if (board[y][x] !== EMPTY) stones++;
+    if (stones === SIZE * SIZE) return null;
+    if (stones === 0) return { x: 7, y: 7 };
+
+    switch (normalizeLevel(level)) {
+      case 1:
+        return beginnerMove(board, player, options);
+      case 3:
+        return greedyMove(board, player, true);
+      case 4: // 大师：3 层，时限 2.5s（单步 <3s）
+        return searchMove(board, player,
+          { maxDepth: 3, timeLimitMs: 2500, rootTop: 12, innerTop: 9 }, options);
+      case 5: { // 特级大师：定式优先（战术必应点除外），否则 4 层搜索
+        var cands = analyzeCandidates(board, player, true);
+        if (!cands.length) return null;
+        var tac = tacticalMove(cands);
+        if (tac) return tac;
+        var book = bookMove(board, player, stones);
+        if (book) return book;
+        return searchMove(board, player,
+          { maxDepth: 4, timeLimitMs: 2500, rootTop: 12, innerTop: 8 }, options); // 时限 2.5s，单步 <3s
+      }
+      default: // 2 中级
+        return greedyMove(board, player, false);
+    }
+  }
+
   /* ---------------- 浏览器 UI ---------------- */
   function mount(container) {
     var board = createBoard();
@@ -191,13 +565,20 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     var history = [];          // [{x,y,player}]
     var gameOver = false;
     var mode = 'ai';           // 'ai' = AI 执白，'pvp' = 双人
+    var aiLevel = 2;           // AI 难度 1-5，默认中级；切换不重开、即时生效
     var aiThinking = false;
     var aiTimer = null;
+    var preview = null;        // 待确认的预览落点 {x,y}，null=无预览
+    var confirmEnabled = true; // 落子确认开关，默认开（防手机误触）
 
     container.innerHTML = '';
 
     var root = document.createElement('div');
-    root.style.cssText = 'max-width:520px;margin:0 auto;padding:8px;box-sizing:border-box;' +
+    // 棋盘放大到手机全宽：宽度取 min(96vw, 560px)；left:50%+translateX(-50%)
+    // 使其突破外层容器（如 main 的 max-width+padding）仍以视口中心居中，
+    // 桌面端封顶 560px 不至于过大。
+    root.style.cssText = 'width:min(96vw,560px);max-width:560px;margin:0 auto;padding:0;' +
+      'box-sizing:border-box;position:relative;left:50%;transform:translateX(-50%);' +
       'font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;';
 
     // 模式选择
@@ -220,8 +601,41 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     var aiBtn = makeBtn('人机对弈（AI 执白）');
     var undoBtn = makeBtn('悔棋');
     var restartBtn = makeBtn('重开');
+
+    // AI 难度选择：切换只改 aiLevel，不清盘、不重开；AI 定时器触发时
+    // 读取最新 aiLevel，所以思考途中切换也对本手即时生效。
+    var levelLabel = document.createElement('label');
+    levelLabel.textContent = 'AI 难度：';
+    levelLabel.style.cssText = 'font-size:15px;color:#333;display:flex;' +
+      'align-items:center;gap:4px;';
+    var levelSelect = document.createElement('select');
+    levelSelect.className = 'game-select';
+    levelSelect.style.cssText = 'padding:8px;font-size:15px;border:1px solid #b08968;' +
+      'border-radius:8px;background:#fff8ec;color:#333;cursor:pointer;min-height:40px;';
+    LEVELS.forEach(function (lv) {
+      var opt = document.createElement('option');
+      opt.value = String(lv.level);
+      opt.textContent = lv.name;
+      levelSelect.appendChild(opt);
+    });
+    levelSelect.value = String(aiLevel);
+    levelLabel.appendChild(levelSelect);
+
+    // 落子确认开关（默认开）：关掉后点击立即落子（旧行为）
+    var confirmLabel = document.createElement('label');
+    confirmLabel.style.cssText = 'font-size:15px;color:#333;display:flex;' +
+      'align-items:center;gap:4px;cursor:pointer;min-height:40px;';
+    var confirmToggle = document.createElement('input');
+    confirmToggle.type = 'checkbox';
+    confirmToggle.checked = confirmEnabled;
+    confirmToggle.style.cssText = 'width:20px;height:20px;cursor:pointer;';
+    confirmLabel.appendChild(confirmToggle);
+    confirmLabel.appendChild(document.createTextNode('落子确认'));
+
     controls.appendChild(pvpBtn);
     controls.appendChild(aiBtn);
+    controls.appendChild(levelLabel);
+    controls.appendChild(confirmLabel);
     controls.appendChild(undoBtn);
     controls.appendChild(restartBtn);
 
@@ -231,23 +645,67 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
       'min-height:24px;margin-bottom:8px;color:#333;';
 
     var canvas = document.createElement('canvas');
-    var LOGICAL = 520; // 逻辑分辨率，CSS 自适应容器宽度（max 520px）
+    var LOGICAL = 560; // 逻辑坐标系边长；CSS 宽度 = 根容器宽 min(96vw,560px)，
+                       // 后备像素按 devicePixelRatio 放大（见 resizeCanvas）
     canvas.width = LOGICAL;
     canvas.height = LOGICAL;
-    canvas.style.cssText = 'display:block;width:100%;max-width:520px;height:auto;' +
+    canvas.style.cssText = 'display:block;width:100%;max-width:560px;height:auto;' +
       'aspect-ratio:1/1;border-radius:6px;box-shadow:0 2px 10px rgba(0,0,0,.25);' +
       'touch-action:manipulation;cursor:pointer;-webkit-tap-highlight-color:transparent;';
+
+    // 确认落子操作条（棋盘下方，大按钮方便拇指点；无预览时禁用）
+    var actionBar = document.createElement('div');
+    actionBar.style.cssText = 'display:flex;gap:10px;justify-content:center;margin-top:10px;';
+    var confirmBtn = makeBtn('确认落子');
+    confirmBtn.style.cssText += 'flex:1;max-width:320px;padding:14px 16px;font-size:18px;' +
+      'font-weight:700;min-height:52px;background:#b08968;color:#fff;';
+    var cancelBtn = makeBtn('取消预览');
+    cancelBtn.style.cssText += 'padding:14px 16px;font-size:16px;min-height:52px;';
+    actionBar.appendChild(confirmBtn);
+    actionBar.appendChild(cancelBtn);
 
     root.appendChild(controls);
     root.appendChild(status);
     root.appendChild(canvas);
+    root.appendChild(actionBar);
     container.appendChild(root);
 
     var ctx = canvas.getContext('2d');
-    var PAD = 26;                                  // 棋盘边距（逻辑像素）
-    var CELL = (LOGICAL - PAD * 2) / (SIZE - 1);   // 格距
+    var PAD = 20;                                  // 棋盘边距（逻辑像素，尽量让格距最大）
+    var CELL = (LOGICAL - PAD * 2) / (SIZE - 1);   // 格距 ≈37.1 逻辑像素
+
+    // 高清屏适配：后备像素 = CSS 显示宽 × devicePixelRatio（上限 3），
+    // 再把绘图变换缩放到逻辑坐标系，draw() 全部用逻辑坐标不变。
+    // 点击换算用 CSS 像素（getBoundingClientRect），与 DPR 无关，天然正确。
+    function resizeCanvas() {
+      var rect = canvas.getBoundingClientRect ? canvas.getBoundingClientRect() : null;
+      var cssSize = (rect && rect.width) ? rect.width : (canvas.clientWidth || LOGICAL);
+      var dpr = (typeof window !== 'undefined' && window.devicePixelRatio) || 1;
+      dpr = Math.min(dpr, 3);
+      var backing = Math.max(1, Math.round(cssSize * dpr));
+      if (canvas.width !== backing || canvas.height !== backing) {
+        canvas.width = backing;
+        canvas.height = backing;
+      }
+      ctx.setTransform(backing / LOGICAL, 0, 0, backing / LOGICAL, 0, 0);
+    }
+
+    function coordText(x, y) {
+      return String.fromCharCode(65 + x) + (y + 1); // 列 A-O，行 1-15（自上而下）
+    }
+
+    function refreshConfirmUI() {
+      confirmBtn.disabled = !preview;
+      cancelBtn.disabled = !preview;
+      confirmBtn.style.opacity = preview ? '1' : '0.45';
+      cancelBtn.style.opacity = preview ? '1' : '0.45';
+      confirmBtn.textContent = preview
+        ? '确认落子（' + coordText(preview.x, preview.y) + '）'
+        : '确认落子';
+    }
 
     function draw() {
+      resizeCanvas(); // 每次绘制前同步后备像素（旋转/缩放后自动适配）
       // 棋盘底
       ctx.fillStyle = '#e3b778';
       ctx.fillRect(0, 0, LOGICAL, LOGICAL);
@@ -297,6 +755,46 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
         ctx.lineWidth = 2;
         ctx.stroke();
       }
+      // 预览子：半透明棋子 + 十字准星（整行整列虚线）+ 红圈 + 坐标标注
+      if (preview) {
+        var px = PAD + preview.x * CELL, py = PAD + preview.y * CELL;
+        ctx.save();
+        ctx.strokeStyle = 'rgba(211,47,47,.75)';
+        ctx.lineWidth = 1.5;
+        if (ctx.setLineDash) ctx.setLineDash([7, 5]);
+        ctx.beginPath();
+        ctx.moveTo(PAD, py); ctx.lineTo(LOGICAL - PAD, py);
+        ctx.moveTo(px, PAD); ctx.lineTo(px, LOGICAL - PAD);
+        ctx.stroke();
+        if (ctx.setLineDash) ctx.setLineDash([]);
+        ctx.globalAlpha = 0.55;
+        var pgrad = ctx.createRadialGradient(px - r * 0.35, py - r * 0.35, r * 0.15, px, py, r);
+        if (current === BLACK) { pgrad.addColorStop(0, '#666'); pgrad.addColorStop(1, '#000'); }
+        else { pgrad.addColorStop(0, '#fff'); pgrad.addColorStop(1, '#c9c9c9'); }
+        ctx.beginPath();
+        ctx.arc(px, py, r, 0, Math.PI * 2);
+        ctx.fillStyle = pgrad;
+        ctx.fill();
+        ctx.globalAlpha = 1;
+        ctx.beginPath();
+        ctx.arc(px, py, r * 1.08, 0, Math.PI * 2);
+        ctx.strokeStyle = '#d32f2f';
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+        // 坐标标注（钳制在棋盘内，避开边缘裁切）
+        var label = coordText(preview.x, preview.y);
+        var lx = Math.min(Math.max(px, PAD + 18), LOGICAL - PAD - 18);
+        var ly = py - r - 8 < PAD ? py + r + 22 : py - r - 8;
+        ctx.font = 'bold 20px system-ui,sans-serif';
+        ctx.textAlign = 'center';
+        ctx.lineWidth = 4;
+        ctx.strokeStyle = 'rgba(255,248,236,.9)';
+        ctx.strokeText(label, lx, ly);
+        ctx.fillStyle = '#d32f2f';
+        ctx.fillText(label, lx, ly);
+        ctx.restore();
+      }
+      refreshConfirmUI();
     }
 
     function setStatus(text) { status.textContent = text; }
@@ -306,11 +804,22 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
       pvpBtn.style.color = mode === 'pvp' ? '#fff' : '#333';
       aiBtn.style.background = mode === 'ai' ? '#b08968' : '#fff8ec';
       aiBtn.style.color = mode === 'ai' ? '#fff' : '#333';
+      levelSelect.disabled = mode !== 'ai';
+      levelLabel.style.opacity = mode === 'ai' ? '1' : '0.45';
     }
 
     function turnText() {
-      if (mode === 'ai') return current === BLACK ? '轮到你（黑方）落子' : 'AI（白方）思考中…';
-      return current === BLACK ? '黑方回合' : '白方回合';
+      var hint = confirmEnabled ? ' · 点选后确认' : '';
+      if (mode === 'ai') {
+        return current === BLACK ? '轮到你（黑方）落子' + hint : 'AI（白方）思考中…';
+      }
+      return (current === BLACK ? '黑方回合' : '白方回合') + hint;
+    }
+
+    function previewText() {
+      var who = mode === 'ai' ? '你（黑方）' : (current === BLACK ? '黑方' : '白方');
+      return '预览：' + who + ' ' + coordText(preview.x, preview.y) +
+        ' — 点「确认落子」或再点同一位置';
     }
 
     function restart() {
@@ -320,12 +829,14 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
       history = [];
       gameOver = false;
       aiThinking = false;
+      preview = null;
       refreshModeButtons();
       setStatus(turnText());
       draw();
     }
 
     function place(x, y) {
+      preview = null; // 真正落子（玩家确认或 AI）后清除预览
       board[y][x] = current;
       history.push({ x: x, y: y, player: current });
       draw();
@@ -349,7 +860,7 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
           aiTimer = null;
           aiThinking = false;
           if (gameOver || mode !== 'ai' || current !== WHITE) return;
-          var mv = aiMove(board, WHITE);
+          var mv = aiMove(board, WHITE, aiLevel);
           if (mv) place(mv.x, mv.y);
         }, 300);
       }
@@ -368,8 +879,30 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
       // 点击位置离交叉点太远（超过半格）则忽略，防误触
       if (Math.abs(lx - (PAD + x * CELL)) > CELL * 0.5) return;
       if (Math.abs(ly - (PAD + y * CELL)) > CELL * 0.5) return;
-      if (board[y][x] !== EMPTY) return;
-      place(x, y);
+      if (board[y][x] !== EMPTY) return; // 点已有棋子：忽略，保留现有预览
+      if (!confirmEnabled) { place(x, y); return; }
+      if (preview && preview.x === x && preview.y === y) {
+        place(x, y); // 再次点击同一位置 = 确认落子
+        return;
+      }
+      preview = { x: x, y: y }; // 首次点击/点其他位置：显示或移动预览
+      setStatus(previewText());
+      draw();
+    }
+
+    function commitPreview() {
+      if (!preview || gameOver || aiThinking) return;
+      if (mode === 'ai' && current !== BLACK) return;
+      var p = preview;
+      if (board[p.y][p.x] !== EMPTY) { preview = null; draw(); return; }
+      place(p.x, p.y);
+    }
+
+    function cancelPreview() {
+      if (!preview) return;
+      preview = null;
+      if (!gameOver) setStatus(turnText());
+      draw();
     }
 
     canvas.addEventListener('click', function (e) { onTap(e.clientX, e.clientY); });
@@ -379,10 +912,32 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
       if (t) onTap(t.clientX, t.clientY);
     }, { passive: false });
 
+    confirmBtn.addEventListener('click', commitPreview);
+    cancelBtn.addEventListener('click', cancelPreview);
+    confirmToggle.addEventListener('change', function () {
+      confirmEnabled = !!confirmToggle.checked;
+      if (!confirmEnabled) preview = null; // 关闭确认：清掉待确认预览
+      if (!gameOver && !preview) setStatus(turnText());
+      draw();
+    });
+    // 旋转/缩放窗口后重绘（draw 内 resizeCanvas 同步 DPR 后备像素）
+    var onResize = function () { draw(); };
+    if (typeof window !== 'undefined' && window.addEventListener) {
+      window.addEventListener('resize', onResize);
+    }
+
     pvpBtn.addEventListener('click', function () { mode = 'pvp'; restart(); });
     aiBtn.addEventListener('click', function () { mode = 'ai'; restart(); });
+    levelSelect.addEventListener('change', function () {
+      aiLevel = normalizeLevel(parseInt(levelSelect.value, 10));
+      // 不重开、不动棋盘，只提示当前难度（对局结束/预览中保留原提示）
+      if (!gameOver && !preview) {
+        setStatus(turnText() + '（AI 难度：' + LEVELS[aiLevel - 1].name + '）');
+      }
+    });
     restartBtn.addEventListener('click', restart);
     undoBtn.addEventListener('click', function () {
+      if (preview) { cancelPreview(); return; } // 有预览时先取消预览，不悔已落子
       if (aiThinking || !history.length) return;
       // 人机模式一次悔一轮（AI 白 + 玩家黑），双人模式悔一手
       var steps = mode === 'ai' ? Math.min(2, history.length) : 1;
@@ -403,6 +958,9 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     return {
       destroy: function () {
         if (aiTimer) clearTimeout(aiTimer);
+        if (typeof window !== 'undefined' && window.removeEventListener) {
+          window.removeEventListener('resize', onResize);
+        }
         container.innerHTML = '';
       }
     };
@@ -413,13 +971,17 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     window.Games.gomoku = {
       id: 'gomoku',
       title: '五子棋',
-      desc: '15×15 · 双人/简单AI',
+      desc: '15×15 · 双人/人机五档难度',
       mount: mount
     };
   }
 
   if (typeof module !== 'undefined') {
-    module.exports = { checkWin: checkWin, aiMove: aiMove, createBoard: createBoard };
+    module.exports = {
+      checkWin: checkWin, aiMove: aiMove, createBoard: createBoard,
+      LEVELS: LEVELS, OPENING_BOOK: OPENING_BOOK,
+      normalizeLevel: normalizeLevel, evaluatePoint: evaluatePoint
+    };
   }
 })();
 
@@ -437,7 +999,7 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
  *   着法 move 为 { from: {r, c}, to: {r, c} }（legalMoves 还附带 piece / captured）。
  *
  * 导出（Node）: initialBoard, legalMoves, isInCheck, applyMove,
- *               gameStatus, bestMove（后两者为附加便利函数）。
+ *               gameStatus, bestMove, DIFFICULTIES, OPENING_BOOK, bookMove。
  * 浏览器: 注册 window.Games.xiangqi = { id, title, desc, mount }。
  */
 (function (global) {
@@ -711,10 +1273,140 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     return { over: false, winner: null, reason: null, inCheck: inCheck };
   }
 
-  // ---------------------------------------------------------------- 简单 AI
-  // 2 层 alpha-beta（negamax）：AI 一步 + 对手一步回应，
-  // 评估 = 子力价值 + 简单位置分。能吃悬空子、能躲开一步内的反吃，
-  // 但看不到更深的战术（捉双、弃子攻杀等）。根节点加微小随机扰动避免千篇一律。
+  // ---------------------------------------------------------------- AI（五档难度）
+  /*
+   * 档位（界面可选，默认中级）:
+   *   初级     深度 1，45% 概率从次优着（第 2~8 名、与最佳分差 <=400）中随机选一着
+   *   中级     深度 2，12% 概率从次优着（第 2~5 名、分差 <=180）中随机选一着
+   *   高级     深度 3 + 吃子静态搜索，不随机
+   *   大师     深度 4 + 吃子静态搜索 + 开局库，不随机
+   *   特级大师 深度 5 + 吃子静态搜索 + 开局库，迭代加深 + 2.5 秒时限截断
+   *            （超时用上一层已完成的结果，单步 <3 秒，移动端不卡死）
+   *
+   * 搜索引擎为内部快速实现（Int8Array 棋盘、make/unmake、增量评估、
+   * alpha-beta + 吃子排序/杀手着法/历史表 + Zobrist 置换表），规则与上方
+   * legalMoves 一致；开局库着法与最终返回着法均经 legalMoves 复核合法性。
+   *
+   * 开局库：下列坐标着法序列按公开棋谱中广为流传的常见开局定式
+   * （中炮屏风马、顺炮、列炮、飞相局、仙人指路、起马局、反宫马、过宫炮）
+   * 以坐标形式自行整理，属棋谱知识/事实性着法，不复制受版权保护的代码或文本。
+   * 每条线 10 个半步（红黑各 5 着），按局面签名匹配，红黑双方着法都在库内：
+   * AI 执黑时可应对红方中炮/飞相/仙人指路/起马/过宫炮等常见首着，
+   * AI 执红时亦可按库先行。
+   */
+
+  var DIFFICULTIES = [
+    { id: 'beginner',    name: '初级',     depth: 1, blunderRate: 0.45, blunderPool: 7, blunderWindow: 400, noise: 30, quiescence: false, book: false, timeMs: 1000, nodeCap: 200000 },
+    { id: 'intermediate', name: '中级',    depth: 2, blunderRate: 0.12, blunderPool: 4, blunderWindow: 180, noise: 8,  quiescence: false, book: false, timeMs: 1500, nodeCap: 300000 },
+    { id: 'advanced',    name: '高级',     depth: 3, blunderRate: 0,    blunderPool: 0, blunderWindow: 0,   noise: 0,  quiescence: true,  book: false, timeMs: 2000, nodeCap: 400000 },
+    { id: 'master',      name: '大师',     depth: 4, blunderRate: 0,    blunderPool: 0, blunderWindow: 0,   noise: 0,  quiescence: true,  book: true,  timeMs: 2500, nodeCap: 500000 },
+    { id: 'grandmaster', name: '特级大师', depth: 5, blunderRate: 0,    blunderPool: 0, blunderWindow: 0,   noise: 0,  quiescence: true,  book: true,  timeMs: 2500, nodeCap: 600000 }
+  ];
+
+  function findDifficulty(idOrName) {
+    for (var i = 0; i < DIFFICULTIES.length; i++) {
+      if (DIFFICULTIES[i].id === idOrName || DIFFICULTIES[i].name === idOrName) {
+        return DIFFICULTIES[i];
+      }
+    }
+    return null;
+  }
+
+  // 开局库着法: [fromR, fromC, toR, toC]，红黑交替、红方先行
+  var OPENING_BOOK = [
+    { name: '中炮屏风马', moves: [
+      [7, 7, 7, 4], [0, 7, 2, 6], [9, 7, 7, 6], [0, 1, 2, 2], [9, 8, 8, 8],
+      [3, 6, 4, 6], [8, 8, 8, 5], [0, 8, 1, 8], [9, 1, 7, 2], [3, 4, 4, 4] ] },
+    { name: '中炮顺炮', moves: [
+      [7, 7, 7, 4], [2, 1, 2, 4], [9, 7, 7, 6], [0, 1, 2, 2], [9, 8, 8, 8],
+      [0, 0, 1, 0], [9, 1, 7, 2], [0, 7, 2, 6], [9, 0, 8, 0], [0, 8, 1, 8] ] },
+    { name: '中炮列炮', moves: [
+      [7, 7, 7, 4], [2, 7, 2, 4], [9, 7, 7, 6], [0, 7, 2, 6], [9, 8, 8, 8],
+      [0, 8, 1, 8], [9, 1, 7, 2], [0, 1, 2, 2], [6, 4, 5, 4], [3, 4, 4, 4] ] },
+    { name: '飞相局', moves: [
+      [9, 6, 7, 4], [0, 7, 2, 6], [6, 6, 5, 6], [3, 2, 4, 2], [9, 1, 7, 2],
+      [2, 1, 2, 4], [9, 7, 7, 6], [0, 1, 2, 2], [9, 8, 8, 8], [0, 8, 1, 8] ] },
+    { name: '仙人指路', moves: [
+      [6, 6, 5, 6], [3, 6, 4, 6], [9, 7, 7, 6], [0, 7, 2, 6], [7, 1, 7, 4],
+      [0, 1, 2, 2], [9, 8, 8, 8], [0, 8, 1, 8], [9, 1, 7, 2], [3, 4, 4, 4] ] },
+    { name: '起马局', moves: [
+      [9, 7, 7, 6], [2, 1, 2, 4], [7, 1, 7, 4], [0, 7, 2, 6], [9, 8, 8, 8],
+      [0, 1, 2, 2], [9, 1, 7, 2], [0, 8, 1, 8], [6, 6, 5, 6], [3, 6, 4, 6] ] },
+    { name: '中炮反宫马', moves: [
+      [7, 7, 7, 4], [0, 1, 2, 2], [9, 7, 7, 6], [0, 6, 2, 4], [9, 8, 8, 8],
+      [0, 5, 1, 4], [9, 1, 7, 2], [2, 7, 2, 5], [6, 4, 5, 4], [3, 4, 4, 4] ] },
+    { name: '过宫炮', moves: [
+      [7, 1, 7, 3], [0, 1, 2, 2], [9, 1, 7, 2], [2, 7, 2, 4], [9, 7, 7, 6],
+      [0, 7, 2, 6], [9, 8, 8, 8], [0, 8, 1, 8], [9, 0, 8, 0], [0, 0, 1, 0] ] }
+  ];
+
+  function boardSignature(board) {
+    var s = '';
+    for (var r = 0; r < 10; r++) {
+      for (var c = 0; c < 9; c++) {
+        var p = board[r][c];
+        s += p ? (p.color === RED ? p.type : p.type.toLowerCase()) : '.';
+      }
+    }
+    return s;
+  }
+
+  var bookMap = null; // "签名|走子方" -> [{from:{r,c},to:{r,c}}]
+
+  function buildBook() {
+    bookMap = new Map();
+    OPENING_BOOK.forEach(function (line) {
+      var board = initialBoard();
+      var turn = RED;
+      for (var i = 0; i < line.moves.length; i++) {
+        var mv = line.moves[i];
+        var legal = legalMoves(board, turn);
+        var match = null;
+        for (var j = 0; j < legal.length; j++) {
+          if (legal[j].from.r === mv[0] && legal[j].from.c === mv[1] &&
+              legal[j].to.r === mv[2] && legal[j].to.c === mv[3]) {
+            match = legal[j];
+            break;
+          }
+        }
+        if (!match) break; // 库内着法与规则不符时截断该线，绝不走非法着
+        var key = boardSignature(board) + '|' + turn;
+        var arr = bookMap.get(key);
+        if (!arr) { arr = []; bookMap.set(key, arr); }
+        var dup = arr.some(function (m) {
+          return m.from.r === mv[0] && m.from.c === mv[1] &&
+                 m.to.r === mv[2] && m.to.c === mv[3];
+        });
+        if (!dup) arr.push({ from: { r: mv[0], c: mv[1] }, to: { r: mv[2], c: mv[3] } });
+        board = applyMove(board, match);
+        turn = opponent(turn);
+      }
+    });
+  }
+
+  // 局面命中开局库时随机返回一着库内着法（已复核合法），否则 null
+  function bookMove(board, color, rng) {
+    if (!bookMap) buildBook();
+    var arr = bookMap.get(boardSignature(board) + '|' + color);
+    if (!arr || arr.length === 0) return null;
+    var legal = legalMoves(board, color);
+    var candidates = [];
+    arr.forEach(function (m) {
+      for (var i = 0; i < legal.length; i++) {
+        if (legal[i].from.r === m.from.r && legal[i].from.c === m.from.c &&
+            legal[i].to.r === m.to.r && legal[i].to.c === m.to.c) {
+          candidates.push(legal[i]);
+          break;
+        }
+      }
+    });
+    if (candidates.length === 0) return null;
+    var pick = Math.floor((rng || Math.random)() * candidates.length);
+    if (pick >= candidates.length) pick = candidates.length - 1;
+    return candidates[pick];
+  }
+
+  // ---------------------------------------------------------- 评估（子力+位置）
 
   var PIECE_VALUE = { K: 100000, R: 600, C: 300, H: 270, E: 120, A: 120, P: 60 };
 
@@ -750,54 +1442,616 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     return score;
   }
 
-  // 吃子着法优先排序，提高 alpha-beta 剪枝效率
-  function ordered(moves) {
-    return moves.slice().sort(function (a, b) {
-      var va = a.captured ? PIECE_VALUE[a.captured] : 0;
-      var vb = b.captured ? PIECE_VALUE[b.captured] : 0;
-      return vb - va;
+  // ---------------------------------------------------------- 快速搜索引擎
+  // 棋子编码: 红为正、黑为负，绝对值 1K 2A 3E 4R 5H 6C 7P；格子 idx = r*9+c；
+  // 着法编码: (from << 7) | to。
+
+  var TYPE_CODE = { K: 1, A: 2, E: 3, R: 4, H: 5, C: 6, P: 7 };
+  var CODE_VALUE = [0, 100000, 120, 120, 600, 270, 300, 60];
+  var CODE_TYPE = ['', 'K', 'A', 'E', 'R', 'H', 'C', 'P'];
+  var MATE = 100000;
+  var TIMEOUT = { timeout: true };
+
+  // PST[0=红/1=黑][typeCode][idx] = 子力价值 + 位置分
+  var PST = (function () {
+    var table = [];
+    [RED, BLACK].forEach(function (color) {
+      var byType = [null];
+      for (var t = 1; t <= 7; t++) {
+        var squares = new Int32Array(90);
+        for (var r = 0; r < 10; r++) {
+          for (var c = 0; c < 9; c++) {
+            squares[r * 9 + c] = CODE_VALUE[t] +
+              positionBonus({ color: color, type: CODE_TYPE[t] }, r, c);
+          }
+        }
+        byType.push(squares);
+      }
+      table.push(byType);
     });
+    return table;
+  })();
+
+  // Zobrist 哈希（固定种子，保证可复现）
+  var ZOBRIST = (function () {
+    var seed = 0x9e3779b9;
+    function rand32() {
+      seed ^= seed << 13; seed ^= seed >>> 17; seed ^= seed << 5;
+      return seed | 0;
+    }
+    var table = [];
+    for (var side = 0; side < 2; side++) {
+      var byType = [null];
+      for (var t = 1; t <= 7; t++) {
+        var squares = new Int32Array(90);
+        for (var i = 0; i < 90; i++) squares[i] = rand32();
+        byType.push(squares);
+      }
+      table.push(byType);
+    }
+    return table;
+  })();
+  var SIDE_KEY = 0x51ab3c7d | 0;
+
+  function contribution(code, idx) {
+    return code > 0 ? PST[0][code][idx] : -PST[1][-code][idx];
   }
 
-  function search(board, color, depth, alpha, beta, ply) {
-    var moves = legalMoves(board, color);
-    if (moves.length === 0) return -100000 + ply; // 将死/困毙，越晚输越好
-    if (depth === 0) return evaluate(board, color);
-    var best = -Infinity;
-    var list = ordered(moves);
-    for (var i = 0; i < list.length; i++) {
-      var score = -search(applyMove(board, list[i]), opponent(color),
-        depth - 1, -beta, -alpha, ply + 1);
+  function toFastState(board) {
+    var sq = new Int8Array(90);
+    var state = {
+      sq: sq,
+      kings: { red: -1, black: -1 },
+      evalRed: 0, // 红方视角评估，make/unmake 增量维护
+      hash: 0
+    };
+    for (var r = 0; r < 10; r++) {
+      for (var c = 0; c < 9; c++) {
+        var p = board[r][c];
+        if (!p) continue;
+        var idx = r * 9 + c;
+        var code = TYPE_CODE[p.type] * (p.color === RED ? 1 : -1);
+        sq[idx] = code;
+        if (p.type === 'K') state.kings[p.color] = idx;
+        state.evalRed += contribution(code, idx);
+        state.hash ^= ZOBRIST[p.color === RED ? 0 : 1][TYPE_CODE[p.type]][idx];
+      }
+    }
+    return state;
+  }
+
+  function evalFor(state, color) {
+    return color === RED ? state.evalRed : -state.evalRed;
+  }
+
+  function makeMove(state, move, color) {
+    var from = move >> 7;
+    var to = move & 127;
+    var code = state.sq[from];
+    var captured = state.sq[to];
+    state.sq[to] = code;
+    state.sq[from] = 0;
+    if (code === 1 || code === -1) state.kings[color] = to;
+    state.evalRed += contribution(code, to) - contribution(code, from);
+    if (captured) state.evalRed -= contribution(captured, to);
+    var side = code > 0 ? 0 : 1;
+    state.hash ^= ZOBRIST[side][Math.abs(code)][from] ^ ZOBRIST[side][Math.abs(code)][to];
+    if (captured) {
+      state.hash ^= ZOBRIST[captured > 0 ? 0 : 1][Math.abs(captured)][to];
+    }
+    return captured;
+  }
+
+  function unmakeMove(state, move, color, captured) {
+    var from = move >> 7;
+    var to = move & 127;
+    var code = state.sq[to];
+    state.sq[from] = code;
+    state.sq[to] = captured;
+    if (code === 1 || code === -1) state.kings[color] = from;
+    state.evalRed -= contribution(code, to) - contribution(code, from);
+    if (captured) state.evalRed += contribution(captured, to);
+    var side = code > 0 ? 0 : 1;
+    state.hash ^= ZOBRIST[side][Math.abs(code)][from] ^ ZOBRIST[side][Math.abs(code)][to];
+    if (captured) {
+      state.hash ^= ZOBRIST[captured > 0 ? 0 : 1][Math.abs(captured)][to];
+    }
+  }
+
+  // color 的将帅是否被攻击（车/炮/马/兵 + 将帅照面；仕象在真实对局中够不到对方将帅）
+  function kingAttacked(state, color) {
+    var sq = state.sq;
+    var sign = color === RED ? 1 : -1;
+    var k = state.kings[color];
+    if (k < 0) return true;
+    var kr = (k / 9) | 0;
+    var kc = k % 9;
+
+    // 将帅照面
+    var foeKing = state.kings[opponent(color)];
+    if (foeKing >= 0 && foeKing % 9 === kc) {
+      var lo = Math.min(foeKing, k);
+      var hi = Math.max(foeKing, k);
+      var blocked = false;
+      for (var i = lo + 9; i < hi; i += 9) {
+        if (sq[i]) { blocked = true; break; }
+      }
+      if (!blocked) return true;
+    }
+
+    // 车（第一子）/ 炮（隔一子）四向射线
+    var dirs = [[-1, 0], [1, 0], [0, -1], [0, 1]];
+    for (var d = 0; d < 4; d++) {
+      var seen = 0;
+      var r = kr + dirs[d][0];
+      var c = kc + dirs[d][1];
+      while (r >= 0 && r < 10 && c >= 0 && c < 9) {
+        var cell = sq[r * 9 + c];
+        if (cell) {
+          seen++;
+          if (seen === 1 && cell === -sign * 4) return true; // 敌车
+          if (seen === 2) {
+            if (cell === -sign * 6) return true; // 敌炮隔架
+            break;
+          }
+        }
+        r += dirs[d][0];
+        c += dirs[d][1];
+      }
+    }
+
+    // 马：敌马位置 + 马腿
+    var horseOffsets = [[-2, -1], [-2, 1], [2, -1], [2, 1],
+                        [-1, -2], [1, -2], [-1, 2], [1, 2]];
+    for (var h = 0; h < 8; h++) {
+      var dr = horseOffsets[h][0];
+      var dc = horseOffsets[h][1];
+      var hr = kr + dr;
+      var hc = kc + dc;
+      if (hr < 0 || hr >= 10 || hc < 0 || hc >= 9) continue;
+      if (sq[hr * 9 + hc] !== -sign * 5) continue;
+      var legR = Math.abs(dr) === 2 ? kr + dr / 2 : kr + dr;
+      var legC = Math.abs(dc) === 2 ? kc + dc / 2 : kc + dc;
+      if (!sq[legR * 9 + legC]) return true;
+    }
+
+    // 兵/卒：正面敌兵 + 过河敌兵横攻
+    var foePawn = -sign * 7;
+    var frontRow = color === RED ? kr - 1 : kr + 1; // 敌兵在其前进方向上攻将帅
+    if (frontRow >= 0 && frontRow < 10 && sq[frontRow * 9 + kc] === foePawn) return true;
+    var foeCrossed = color === RED ? kr >= 5 : kr <= 4; // 敌兵（在将帅同行）是否已过河
+    if (foeCrossed) {
+      if (kc > 0 && sq[kr * 9 + kc - 1] === foePawn) return true;
+      if (kc < 8 && sq[kr * 9 + kc + 1] === foePawn) return true;
+    }
+    return false;
+  }
+
+  function genPseudo(state, color, capturesOnly) {
+    var sq = state.sq;
+    var sign = color === RED ? 1 : -1;
+    var moves = [];
+
+    function push(from, tr, tc) {
+      if (tr < 0 || tr >= 10 || tc < 0 || tc >= 9) return;
+      var to = tr * 9 + tc;
+      var target = sq[to];
+      if (target && (target > 0) === (sign > 0)) return; // 己子
+      if (target === -sign) return; // 不吃将帅
+      if (capturesOnly && !target) return;
+      moves.push((from << 7) | to);
+    }
+
+    for (var idx = 0; idx < 90; idx++) {
+      var code = sq[idx];
+      if (!code || (code > 0) !== (sign > 0)) continue;
+      var r = (idx / 9) | 0;
+      var c = idx % 9;
+      var type = Math.abs(code);
+      var dirs = [[-1, 0], [1, 0], [0, -1], [0, 1]];
+      var d, tr, tc;
+
+      if (type === 4 || type === 6) { // 车 / 炮
+        for (d = 0; d < 4; d++) {
+          var screens = 0;
+          tr = r + dirs[d][0];
+          tc = c + dirs[d][1];
+          while (tr >= 0 && tr < 10 && tc >= 0 && tc < 9) {
+            var target = sq[tr * 9 + tc];
+            if (type === 4) {
+              if (target) { push(idx, tr, tc); break; }
+              push(idx, tr, tc);
+            } else {
+              if (screens === 0) {
+                if (target) screens = 1;
+                else push(idx, tr, tc);
+              } else if (target) {
+                push(idx, tr, tc);
+                break;
+              }
+            }
+            tr += dirs[d][0];
+            tc += dirs[d][1];
+          }
+        }
+      } else if (type === 5) { // 马
+        var horseMoves = [[-2, -1, -1, 0], [-2, 1, -1, 0], [2, -1, 1, 0], [2, 1, 1, 0],
+                          [-1, -2, 0, -1], [1, -2, 0, -1], [-1, 2, 0, 1], [1, 2, 0, 1]];
+        for (var h = 0; h < 8; h++) {
+          tr = r + horseMoves[h][0];
+          tc = c + horseMoves[h][1];
+          if (tr < 0 || tr >= 10 || tc < 0 || tc >= 9) continue;
+          if (sq[(r + horseMoves[h][2]) * 9 + (c + horseMoves[h][3])]) continue; // 蹩腿
+          push(idx, tr, tc);
+        }
+      } else if (type === 3) { // 相/象
+        var elephantMoves = [[-2, -2], [-2, 2], [2, -2], [2, 2]];
+        for (var e = 0; e < 4; e++) {
+          tr = r + elephantMoves[e][0];
+          tc = c + elephantMoves[e][1];
+          if (tr < 0 || tr >= 10 || tc < 0 || tc >= 9) continue;
+          if (color === RED && tr < 5) continue;
+          if (color === BLACK && tr > 4) continue;
+          if (sq[(r + elephantMoves[e][0] / 2) * 9 + (c + elephantMoves[e][1] / 2)]) continue;
+          push(idx, tr, tc);
+        }
+      } else if (type === 2) { // 仕/士
+        var advisorMoves = [[-1, -1], [-1, 1], [1, -1], [1, 1]];
+        for (var a = 0; a < 4; a++) {
+          tr = r + advisorMoves[a][0];
+          tc = c + advisorMoves[a][1];
+          if (inPalace(color, tr, tc)) push(idx, tr, tc);
+        }
+      } else if (type === 1) { // 帅/将
+        for (d = 0; d < 4; d++) {
+          tr = r + dirs[d][0];
+          tc = c + dirs[d][1];
+          if (inPalace(color, tr, tc)) push(idx, tr, tc);
+        }
+      } else if (type === 7) { // 兵/卒
+        push(idx, r + (color === RED ? -1 : 1), c);
+        var crossed = color === RED ? r <= 4 : r >= 5;
+        if (crossed) {
+          push(idx, r, c - 1);
+          push(idx, r, c + 1);
+        }
+      }
+    }
+    return moves;
+  }
+
+  function genLegal(state, color, capturesOnly) {
+    var pseudo = genPseudo(state, color, capturesOnly);
+    var legal = [];
+    for (var i = 0; i < pseudo.length; i++) {
+      var captured = makeMove(state, pseudo[i], color);
+      if (!kingAttacked(state, color)) legal.push(pseudo[i]);
+      unmakeMove(state, pseudo[i], color, captured);
+    }
+    return legal;
+  }
+
+  function orderMoves(state, moves, ctx, ply, preferred) {
+    var killers = ctx.killers[ply] || [];
+    var scored = moves.map(function (move) {
+      var from = move >> 7;
+      var to = move & 127;
+      var score = 0;
+      if (move === preferred) score += 10000000;
+      var victim = state.sq[to];
+      if (victim) {
+        // MVV-LVA：先吃大子、用小子吃
+        score += 1000000 + CODE_VALUE[Math.abs(victim)] * 10 -
+          (CODE_VALUE[Math.abs(state.sq[from])] / 10 | 0);
+      } else if (move === killers[0]) {
+        score += 900000;
+      } else if (move === killers[1]) {
+        score += 890000;
+      }
+      score += Math.min(ctx.history[from * 90 + to], 800000);
+      return { move: move, score: score };
+    });
+    scored.sort(function (a, b) { return b.score - a.score; });
+    return scored.map(function (s) { return s.move; });
+  }
+
+  function checkDeadline(ctx) {
+    if ((ctx.nodes & 1023) === 0 &&
+        (Date.now() > ctx.deadline || ctx.nodes > ctx.nodeCap)) {
+      throw TIMEOUT;
+    }
+  }
+
+  // 吃子静态搜索：叶子处继续算吃子交换（被将军时算全部应将着），消除水平线效应
+  function qsearch(state, color, alpha, beta, ply, ctx, legalPre) {
+    ctx.nodes++;
+    checkDeadline(ctx);
+    var moves = legalPre || genLegal(state, color, false);
+    if (moves.length === 0) return -MATE + ply; // 将死/困毙
+    var inCheck = kingAttacked(state, color);
+    var standPat = evalFor(state, color);
+    var best;
+    if (!inCheck) {
+      if (standPat >= beta) return standPat;
+      best = standPat;
+      if (alpha < standPat) alpha = standPat;
+      if (ply >= ctx.qMaxPly) return best;
+    } else {
+      best = -Infinity;
+      if (ply >= ctx.qMaxPly) return standPat;
+    }
+    var candidates = inCheck ? moves : moves.filter(function (move) {
+      return state.sq[move & 127] !== 0;
+    });
+    candidates = orderMoves(state, candidates, ctx, ply, 0);
+    var foe = opponent(color);
+    for (var i = 0; i < candidates.length; i++) {
+      var move = candidates[i];
+      if (!inCheck) {
+        // delta 剪枝：吃掉该子也追不回 alpha 就跳过
+        var victimValue = CODE_VALUE[Math.abs(state.sq[move & 127])];
+        if (standPat + victimValue + 200 < alpha) continue;
+      }
+      var captured = makeMove(state, move, color);
+      var score = -qsearch(state, foe, -beta, -alpha, ply + 1, ctx, null);
+      unmakeMove(state, move, color, captured);
       if (score > best) best = score;
-      if (best > alpha) alpha = best;
+      if (score > alpha) alpha = score;
       if (alpha >= beta) break;
     }
     return best;
   }
 
-  // bestMove(board, color, depth=2, random=4) -> move | null（无合法着法）
-  function bestMove(board, color, depth, random) {
-    if (typeof depth !== 'number') depth = 2;
-    if (typeof random !== 'number') random = 4;
-    var moves = ordered(legalMoves(board, color));
-    if (moves.length === 0) return null;
-    var best = null;
-    var bestScore = -Infinity;
-    var alpha = -Infinity;
+  function search(state, color, depth, alpha, beta, ply, ctx) {
+    ctx.nodes++;
+    checkDeadline(ctx);
+    var alphaOrig = alpha;
+    var ttMove = 0;
+    var key = state.hash ^ (color === BLACK ? SIDE_KEY : 0);
+    if (depth > 0) {
+      var entry = ctx.tt.get(key);
+      if (entry) {
+        ttMove = entry.move;
+        if (entry.depth >= depth) {
+          var ttScore = entry.score;
+          if (ttScore > MATE - 1000) ttScore -= ply;
+          else if (ttScore < -MATE + 1000) ttScore += ply;
+          if (entry.flag === 0) return ttScore; // 精确值
+          if (entry.flag === 1 && ttScore > alpha) alpha = ttScore; // 下界
+          if (entry.flag === 2 && ttScore < beta) beta = ttScore; // 上界
+          if (alpha >= beta) return ttScore;
+        }
+      }
+    }
+
+    var moves = genLegal(state, color, false);
+    if (moves.length === 0) return -MATE + ply;
+    if (depth <= 0) {
+      return ctx.quiescence
+        ? qsearch(state, color, alpha, beta, ply, ctx, moves)
+        : evalFor(state, color);
+    }
+
+    moves = orderMoves(state, moves, ctx, ply, ttMove);
+    var foe = opponent(color);
+    var best = -Infinity;
+    var bestMoveInt = moves[0];
     for (var i = 0; i < moves.length; i++) {
-      var next = applyMove(board, moves[i]);
-      var score = depth <= 1
-        ? evaluate(next, color)
-        : -search(next, opponent(color), depth - 1, -Infinity, -alpha, 1);
-      if (isInCheck(next, opponent(color))) score += 15; // 鼓励将军施压
-      score += Math.random() * random;
-      if (score > bestScore) {
-        bestScore = score;
-        best = moves[i];
+      var move = moves[i];
+      var captured = makeMove(state, move, color);
+      var score = -search(state, foe, depth - 1, -beta, -alpha, ply + 1, ctx);
+      unmakeMove(state, move, color, captured);
+      if (score > best) {
+        best = score;
+        bestMoveInt = move;
+      }
+      if (score > alpha) alpha = score;
+      if (alpha >= beta) {
+        if (!captured) { // 杀手着法 + 历史表
+          var killers = ctx.killers[ply] || (ctx.killers[ply] = [0, 0]);
+          if (killers[0] !== move) {
+            killers[1] = killers[0];
+            killers[0] = move;
+          }
+          ctx.history[(move >> 7) * 90 + (move & 127)] += depth * depth;
+        }
+        break;
+      }
+    }
+
+    if (ctx.tt.size > 300000) ctx.tt.clear();
+    var storeScore = best;
+    if (storeScore > MATE - 1000) storeScore += ply;
+    else if (storeScore < -MATE + 1000) storeScore -= ply;
+    ctx.tt.set(key, {
+      depth: depth,
+      flag: best <= alphaOrig ? 2 : (best >= beta ? 1 : 0),
+      score: storeScore,
+      move: bestMoveInt
+    });
+    return best;
+  }
+
+  // 根节点搜索。ranked=true 时每着全窗口求分并返回排序表（低档随机失误用）；
+  // 否则 alpha-beta 根节点，只保证最佳着精确。
+  function rootSearch(state, color, depth, ctx, ranked, preferred) {
+    var moves = genLegal(state, color, false);
+    if (moves.length === 0) return null;
+    moves = orderMoves(state, moves, ctx, 0, preferred || 0);
+    var foe = opponent(color);
+    var results = [];
+    var alpha = -Infinity;
+    var best = -Infinity;
+    var bestMoveInt = moves[0];
+    for (var i = 0; i < moves.length; i++) {
+      var move = moves[i];
+      var captured = makeMove(state, move, color);
+      var score;
+      if (depth <= 1) {
+        score = ctx.quiescence
+          ? -qsearch(state, foe, -Infinity, Infinity, 1, ctx, null)
+          : evalFor(state, color);
+      } else if (ranked) {
+        score = -search(state, foe, depth - 1, -Infinity, Infinity, 1, ctx);
+      } else {
+        score = -search(state, foe, depth - 1, -Infinity, -alpha, 1, ctx);
+      }
+      unmakeMove(state, move, color, captured);
+      results.push({ move: move, score: score });
+      if (score > best) {
+        best = score;
+        bestMoveInt = move;
       }
       if (score > alpha) alpha = score;
     }
-    return best;
+    if (ranked) {
+      results.sort(function (a, b) { return b.score - a.score; });
+    }
+    return { move: bestMoveInt, score: best, ranked: results };
+  }
+
+  function moveToObject(board, moveInt) {
+    var from = moveInt >> 7;
+    var to = moveInt & 127;
+    var fr = (from / 9) | 0;
+    var fc = from % 9;
+    var tr = (to / 9) | 0;
+    var tc = to % 9;
+    var pieceAt = board[fr][fc];
+    var targetAt = board[tr][tc];
+    return {
+      from: { r: fr, c: fc },
+      to: { r: tr, c: tc },
+      piece: pieceAt ? pieceAt.type : null,
+      captured: targetAt ? targetAt.type : null
+    };
+  }
+
+  /*
+   * bestMove(board, color, difficulty, options) -> move | null（无合法着法）
+   *   difficulty: 'beginner'|'intermediate'|'advanced'|'master'|'grandmaster'
+   *               或中文名（初级/中级/高级/大师/特级大师）；缺省中级。
+   *   兼容旧调用 bestMove(board, color, depth, random)：数字为搜索深度，
+   *               random 为根节点随机扰动幅度（深度>=3 自动带静态搜索，
+   *               深度>=4 迭代加深 + 2.5 秒截断，不走开局库、不随机失误）。
+   *   options: { rng, noise, blunderRate, timeMs, nodeCap, useBook }（测试/微调用）
+   */
+  function bestMove(board, color, difficulty, options) {
+    var level = null;
+    var depth;
+    var noise;
+    var blunderRate;
+    var blunderPool;
+    var blunderWindow;
+    var quiescence;
+    var useBook;
+    var timeMs;
+    var nodeCap;
+    var rng = Math.random;
+
+    if (typeof difficulty === 'number') {
+      depth = Math.max(1, difficulty | 0);
+      noise = typeof options === 'number' ? options : 4;
+      blunderRate = 0;
+      blunderPool = 0;
+      blunderWindow = 0;
+      quiescence = depth >= 3;
+      useBook = false;
+      timeMs = 2500;
+      nodeCap = 600000;
+      options = null;
+    } else {
+      level = findDifficulty(difficulty) || findDifficulty('intermediate');
+      depth = level.depth;
+      noise = level.noise;
+      blunderRate = level.blunderRate;
+      blunderPool = level.blunderPool;
+      blunderWindow = level.blunderWindow;
+      quiescence = level.quiescence;
+      useBook = level.book;
+      timeMs = level.timeMs;
+      nodeCap = level.nodeCap;
+    }
+    if (options && typeof options === 'object') {
+      if (typeof options.rng === 'function') rng = options.rng;
+      if (typeof options.noise === 'number') noise = options.noise;
+      if (typeof options.blunderRate === 'number') blunderRate = options.blunderRate;
+      if (typeof options.timeMs === 'number') timeMs = options.timeMs;
+      if (typeof options.nodeCap === 'number') nodeCap = options.nodeCap;
+      if (typeof options.useBook === 'boolean') useBook = options.useBook;
+      if (typeof options.depth === 'number') depth = Math.max(1, options.depth | 0);
+    }
+
+    if (useBook) {
+      var book = bookMove(board, color, rng);
+      if (book) return book;
+    }
+
+    var state = toFastState(board);
+    var rootMoves = genLegal(state, color, false);
+    if (rootMoves.length === 0) return null;
+    if (rootMoves.length === 1) return moveToObject(board, rootMoves[0]);
+
+    var ctx = {
+      nodes: 0,
+      deadline: Date.now() + timeMs,
+      nodeCap: nodeCap,
+      tt: new Map(),
+      killers: [],
+      history: new Int32Array(90 * 90),
+      quiescence: quiescence,
+      qMaxPly: 24
+    };
+
+    // 全窗口排名只用于低档随机失误（深度 1/2）；高深度只加扰动不值得全窗口代价
+    var ranked = blunderRate > 0 || (noise > 0 && depth <= 2);
+    var result = null;
+    try {
+      if (ranked || depth <= 2) {
+        result = rootSearch(state, color, depth, ctx, ranked, 0);
+      } else {
+        // 迭代加深：逐层加深，超时保留上一层已完成结果
+        var preferred = 0;
+        for (var d = 1; d <= depth; d++) {
+          var layer = rootSearch(state, color, d, ctx, false, preferred);
+          if (layer) {
+            result = layer;
+            preferred = layer.move;
+          }
+          if (result && Math.abs(result.score) > MATE - 1000) break; // 已见杀
+          if (Date.now() > ctx.deadline) break;
+        }
+      }
+    } catch (err) {
+      if (err !== TIMEOUT) throw err;
+      // 超时且无已完成层结果时 result 仍为 null，走下方兜底
+    }
+    if (!result) {
+      // 兜底：吃子优先的第一着（保证总有合法着法返回）
+      var orderedRoot = orderMoves(state, rootMoves, ctx, 0, 0);
+      return moveToObject(board, orderedRoot[0]);
+    }
+
+    var chosen = result.move;
+    if (ranked && result.ranked.length > 0) {
+      var table = result.ranked.map(function (entry) {
+        return { move: entry.move, score: entry.score + rng() * noise };
+      });
+      table.sort(function (a, b) { return b.score - a.score; });
+      chosen = table[0].move;
+      if (blunderRate > 0 && rng() < blunderRate) {
+        var pool = [];
+        for (var i = 1; i < table.length && pool.length < blunderPool; i++) {
+          if (table[0].score - table[i].score <= blunderWindow) pool.push(table[i]);
+        }
+        if (pool.length > 0) {
+          var pick = Math.floor(rng() * pool.length);
+          if (pick >= pool.length) pick = pool.length - 1;
+          chosen = pool[pick].move;
+        }
+      }
+    }
+    return moveToObject(board, chosen);
   }
 
   // ---------------------------------------------------------------- 浏览器 UI
@@ -811,6 +2065,7 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     var board = initialBoard();
     var turn = RED;
     var mode = 'ai'; // 'ai' = AI 执黑（玩家执红），'2p' = 双人
+    var difficulty = 'intermediate'; // AI 难度，默认中级
     var selected = null;      // {r,c}
     var selectedMoves = [];   // 选中棋子的合法着法
     var lastMove = null;
@@ -853,6 +2108,33 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     bar.appendChild(btnUndo);
     bar.appendChild(btnRestart);
     root.appendChild(bar);
+
+    // AI 难度选择（五档，默认中级；切换不重开对局，下一着 AI 生效）
+    var diffBar = document.createElement('div');
+    diffBar.style.cssText =
+      'display:flex;flex-wrap:wrap;gap:6px;align-items:center;' +
+      'justify-content:center;margin-bottom:8px;';
+    var diffLabel = document.createElement('span');
+    diffLabel.textContent = 'AI 难度';
+    diffLabel.style.cssText = 'font-size:14px;color:#5b3a1e;';
+    diffBar.appendChild(diffLabel);
+    var diffButtons = DIFFICULTIES.map(function (level) {
+      var b = makeButton(level.name);
+      b.style.padding = '5px 10px';
+      b.style.fontSize = '14px';
+      b.addEventListener('click', function () {
+        difficulty = level.id;
+        render();
+      });
+      diffBar.appendChild(b);
+      return { id: level.id, btn: b };
+    });
+    root.appendChild(diffBar);
+
+    function difficultyName() {
+      var level = findDifficulty(difficulty);
+      return level ? level.name : '中级';
+    }
 
     // 状态栏
     var status = document.createElement('div');
@@ -944,6 +2226,13 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
         pair[0].style.color = pair[1] ? '#fff' : '#5b3a1e';
         pair[0].style.fontWeight = pair[1] ? '700' : '400';
       });
+      // 难度按钮高亮
+      diffButtons.forEach(function (pair) {
+        var active = pair.id === difficulty;
+        pair.btn.style.background = active ? '#8b5a2b' : '#fff8ec';
+        pair.btn.style.color = active ? '#fff' : '#5b3a1e';
+        pair.btn.style.fontWeight = active ? '700' : '400';
+      });
 
       var targets = {};
       selectedMoves.forEach(function (m) {
@@ -1027,11 +2316,11 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
       if (st.inCheck) msg = '将军！' + msg;
       render(msg);
       if (isAiTurn()) {
-        status.textContent = 'AI 思考中…';
+        status.textContent = 'AI（' + difficultyName() + '）思考中…';
         aiTimer = setTimeout(function () {
           aiTimer = null;
           if (gameOver || !isAiTurn()) return;
-          var mv = bestMove(board, BLACK, 2);
+          var mv = bestMove(board, BLACK, difficulty);
           if (mv) doMove(mv);
         }, 280);
       }
@@ -1120,11 +2409,11 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
       gameOver = false;
       // 若退完仍是 AI 回合（例如只走了 AI 一步的异常情况），让 AI 重新走
       if (isAiTurn()) {
-        render('AI 思考中…');
+        render('AI（' + difficultyName() + '）思考中…');
         aiTimer = setTimeout(function () {
           aiTimer = null;
           if (!gameOver && isAiTurn()) {
-            var mv = bestMove(board, BLACK, 2);
+            var mv = bestMove(board, BLACK, difficulty);
             if (mv) doMove(mv);
           }
         }, 280);
@@ -1151,7 +2440,10 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     isInCheck: isInCheck,
     applyMove: applyMove,
     gameStatus: gameStatus,
-    bestMove: bestMove
+    bestMove: bestMove,
+    DIFFICULTIES: DIFFICULTIES,
+    OPENING_BOOK: OPENING_BOOK,
+    bookMove: bookMove
   };
 
   if (typeof module !== 'undefined' && module.exports) {
@@ -1163,7 +2455,7 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     global.Games.xiangqi = {
       id: 'xiangqi',
       title: '中国象棋',
-      desc: '完整规则 · 双人/简单AI',
+      desc: '完整规则 · 双人/五档AI',
       mount: mount
     };
   }
@@ -1389,32 +2681,295 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     return null;
   }
 
-  // ---- 简单 AI：贪心（吃子价值 + 向对方兽穴推进 + 随机扰动）----
-  function aiChooseMove(board, side) {
+  // ================= AI：五档难度 =================
+  // 初级随机为主（只主动吃大子）；中级 1 层贪心；高级 2 层、大师 3 层、
+  // 特级大师 4 层 alpha-beta（迭代加深 + 时限截断，单步 < 3 秒）。
+  // 随机失误率随档位递减，特级大师为 0。默认中级。
+  var AI_DIFFICULTIES = [
+    { id: 'beginner',    name: '初级',     depth: 0, mistakeRate: 0.80,  noise: 0 },
+    { id: 'intermediate', name: '中级',     depth: 1, mistakeRate: 0.12,  noise: 6 },
+    { id: 'advanced',    name: '高级',     depth: 2, mistakeRate: 0.06,  noise: 3 },
+    { id: 'master',      name: '大师',     depth: 3, mistakeRate: 0.025, noise: 1 },
+    { id: 'grandmaster', name: '特级大师', depth: 4, mistakeRate: 0,     noise: 0, timeLimitMs: 2500 }
+  ];
+  var DIFFICULTY_ALIASES = {
+    1: 'beginner', 2: 'intermediate', 3: 'advanced', 4: 'master', 5: 'grandmaster',
+    easy: 'beginner', normal: 'intermediate', medium: 'intermediate', hard: 'advanced',
+    expert: 'master', 'grand-master': 'grandmaster',
+    '初级': 'beginner', '中级': 'intermediate', '高级': 'advanced',
+    '大师': 'master', '特级大师': 'grandmaster'
+  };
+  function normalizeDifficulty(difficulty) {
+    var d = difficulty;
+    if (d && typeof d === 'object') d = d.difficulty || d.level || d.id;
+    var id = DIFFICULTY_ALIASES[d] || d || 'intermediate';
+    for (var i = 0; i < AI_DIFFICULTIES.length; i++) {
+      if (AI_DIFFICULTIES[i].id === id) return AI_DIFFICULTIES[i];
+    }
+    return AI_DIFFICULTIES[1]; // 未知档位回退默认中级
+  }
+
+  // 子力价值（非线性；鼠能吃象、能入河，价值高于其等级）
+  var PIECE_VALUES = { 1: 230, 2: 300, 3: 390, 4: 500, 5: 630, 6: 800, 7: 930, 8: 1080 };
+  var WIN_SCORE = 100000;
+
+  // 某兽能否一步到达 (tr,tc)（不看落点棋子，用于判断“有无保护”）
+  function canReachSquare(board, r, c, tr, tc) {
+    var piece = board[r][c];
+    if (!piece) return false;
+    var dr = tr - r, dc = tc - c;
+    if (Math.abs(dr) + Math.abs(dc) === 1) return true;
+    // 狮虎跳河：同行/同列，中间全是无鼠河流，落点为对岸第一格
+    if ((piece.rank === 7 || piece.rank === 6) && (dr === 0 || dc === 0)) {
+      var sr = dr === 0 ? 0 : (dr > 0 ? 1 : -1);
+      var sc = dc === 0 ? 0 : (dc > 0 ? 1 : -1);
+      var jr = r + sr, jc = c + sc, jumped = false;
+      while (inBounds(jr, jc) && isRiver(jr, jc)) {
+        if (board[jr][jc]) return false;
+        jumped = true; jr += sr; jc += sc;
+      }
+      return jumped && jr === tr && jc === tc;
+    }
+    return false;
+  }
+
+  // (r,c) 上的兽是否被己方保护（保护者能吃掉最便宜的来犯者）
+  function isDefended(board, r, c, cheapestAttackerRank) {
+    var piece = board[r][c];
+    var attacker = { side: opponent(piece.side), rank: cheapestAttackerRank };
+    for (var i = 0; i < ROWS; i++) {
+      for (var j = 0; j < COLS; j++) {
+        if (i === r && j === c) continue;
+        var p = board[i][j];
+        if (!p || p.side !== piece.side) continue;
+        if (canReachSquare(board, i, j, r, c) && canCapture(p, i, j, attacker, r, c)) return true;
+      }
+    }
+    return false;
+  }
+
+  /*
+   * 评估函数（side 视角，正分对 side 有利）：
+   * 子力差 + 距对方兽穴距离/临穴威胁 + 陷阱/河流位置 + 被吃风险（有无保护）
+   * + 机动性差。
+   */
+  function evaluateBoard(board, side) {
+    var winner = getWinner(board);
+    if (winner) return winner === side ? WIN_SCORE : -WIN_SCORE;
+    var opp = opponent(side);
+    // 双方合法步：机动性 + 每只兽被谁威胁（记录最便宜的来犯者）
+    var mobility = { red: 0, blue: 0 };
+    var attackedBy = { red: {}, blue: {} }; // attackedBy[s][key] = s 方来犯者信息
+    ['red', 'blue'].forEach(function (s) {
+      var ms = legalMoves(board, s);
+      mobility[s] = ms.length;
+      ms.forEach(function (m) {
+        if (!m.captured) return;
+        var key = m.to[0] + ',' + m.to[1];
+        var prev = attackedBy[s][key];
+        if (!prev || PIECE_VALUES[m.piece.rank] < prev.value) {
+          attackedBy[s][key] = { rank: m.piece.rank, value: PIECE_VALUES[m.piece.rank] };
+        }
+      });
+    });
+
+    function scoreSide(s) {
+      var den = DENS[opponent(s)]; // 要进攻的兽穴
+      var total = 0;
+      for (var r = 0; r < ROWS; r++) {
+        for (var c = 0; c < COLS; c++) {
+          var p = board[r][c];
+          if (!p || p.side !== s) continue;
+          var value = PIECE_VALUES[p.rank];
+          total += value;
+          // 距兽穴：越近越好，小兽渗透更值钱；临穴（1~3 步）是直接威胁
+          var dist = Math.abs(r - den[0]) + Math.abs(c - den[1]);
+          var closeness = 11 - dist;
+          total += closeness * 5 + closeness * (9 - p.rank) * 0.8;
+          var denThreat = dist === 1 ? 550 : dist === 2 ? 150 : dist === 3 ? 45 : 0;
+          // 陷阱/河流位置
+          var owner = trapOwner(r, c);
+          if (owner === opponent(s)) total -= 50 + value * 0.18; // 对方陷阱：等级视为 0
+          else if (owner === s) total += 20; // 自己陷阱：守穴位置
+          if (p.rank === 1 && isRiver(r, c)) total += 40; // 河中鼠：安全且挡狮虎跳河
+          total += (3 - Math.abs(c - 3)) * 2; // 中路略优
+          // 被吃风险：被威胁且无保护时按子力比例扣分
+          var attacker = attackedBy[opponent(s)][r + ',' + c];
+          if (attacker) {
+            var defended = isDefended(board, r, c, attacker.rank);
+            var factor;
+            if (owner === opponent(s)) factor = defended ? 0.4 : 0.75;
+            else if (attacker.value < value) factor = defended ? 0.28 : 0.62;
+            else factor = defended ? 0.15 : 0.35;
+            total -= value * factor;
+            // 临穴威胁若会被吃掉则大打折扣（来不及入穴）
+            denThreat *= defended ? 0.6 : 0.15;
+          }
+          total += denThreat;
+        }
+      }
+      return total;
+    }
+    return scoreSide(side) - scoreSide(opp) + (mobility[side] - mobility[opp]) * 2.5;
+  }
+
+  // 搜索内快速落子（棋子对象不可变，只复制行数组；合法性由 legalMoves 保证）
+  function applyMoveFast(board, move) {
+    var next = board.map(function (row) { return row.slice(); });
+    next[move.to[0]][move.to[1]] = next[move.from[0]][move.from[1]];
+    next[move.from[0]][move.from[1]] = null;
+    return next;
+  }
+
+  // 着法排序：入穴 > 吃大子（用小子吃更优先）> 向兽穴推进，提高剪枝效率
+  function orderMoves(moves, side) {
+    var den = DENS[opponent(side)];
+    return moves.slice().sort(function (a, b) {
+      function key(m) {
+        var k = 0;
+        if (m.to[0] === den[0] && m.to[1] === den[1]) k += 100000;
+        if (m.captured) k += PIECE_VALUES[m.captured.rank] * 10 - PIECE_VALUES[m.piece.rank];
+        k -= (Math.abs(m.to[0] - den[0]) + Math.abs(m.to[1] - den[1])) * 5;
+        return k;
+      }
+      return key(b) - key(a);
+    });
+  }
+
+  var SEARCH_TIMEOUT = { timeout: true };
+  function search(board, turn, depth, alpha, beta, rootSide, deadline, state) {
+    if ((++state.nodes & 1023) === 0 && deadline && Date.now() > deadline) throw SEARCH_TIMEOUT;
+    var winner = getWinner(board);
+    if (winner) {
+      // 剩余深度越大说明赢得越早，优先速胜、拖延败局
+      return winner === rootSide ? WIN_SCORE + depth * 1000 : -WIN_SCORE - depth * 1000;
+    }
+    if (depth === 0) return evaluateBoard(board, rootSide);
+    var moves = orderMoves(legalMoves(board, turn), turn);
+    if (!moves.length) return turn === rootSide ? -WIN_SCORE - depth * 1000 : WIN_SCORE + depth * 1000;
+    var i, score;
+    if (turn === rootSide) {
+      var best = -Infinity;
+      for (i = 0; i < moves.length; i++) {
+        score = search(applyMoveFast(board, moves[i]), opponent(turn), depth - 1, alpha, beta, rootSide, deadline, state);
+        if (score > best) best = score;
+        if (best > alpha) alpha = best;
+        if (alpha >= beta) break;
+      }
+      return best;
+    }
+    var worst = Infinity;
+    for (i = 0; i < moves.length; i++) {
+      score = search(applyMoveFast(board, moves[i]), opponent(turn), depth - 1, alpha, beta, rootSide, deadline, state);
+      if (score < worst) worst = score;
+      if (worst < beta) beta = worst;
+      if (alpha >= beta) break;
+    }
+    return worst;
+  }
+
+  // 给根节点每步打分（depth>=4 时用根节点 alpha 剪枝，非最优步分数为上界）
+  function scoreRootMoves(board, side, orderedMoves, depth, deadline, state) {
+    var alpha = -Infinity;
+    var scored = [];
+    for (var i = 0; i < orderedMoves.length; i++) {
+      var m = orderedMoves[i];
+      var score = search(applyMoveFast(board, m), opponent(side), depth - 1,
+        depth >= 4 ? alpha : -Infinity, Infinity, side, deadline, state);
+      scored.push({ move: m, score: score });
+      if (score > alpha) alpha = score;
+    }
+    return scored;
+  }
+
+  function pickRandom(list, rng) {
+    return list[Math.min(list.length - 1, Math.floor(rng() * list.length))];
+  }
+
+  /*
+   * aiChooseMove(board, side, difficulty?)
+   * difficulty: 'beginner'|'intermediate'|'advanced'|'master'|'grandmaster'
+   *             （或 1..5 / 中文名 / {difficulty, timeLimitMs, random}），默认中级。
+   * 无合法步返回 null；返回的步与 legalMoves 同形。
+   */
+  function aiChooseMove(board, side, difficulty) {
     var moves = legalMoves(board, side);
     if (!moves.length) return null;
+    if (moves.length === 1) return moves[0];
+    var cfg = normalizeDifficulty(difficulty);
+    var opts = (difficulty && typeof difficulty === 'object') ? difficulty : {};
+    var rng = typeof opts.random === 'function' ? opts.random : Math.random;
     var den = DENS[opponent(side)];
-    var best = null, bestScore = -Infinity;
-    for (var i = 0; i < moves.length; i++) {
-      var m = moves[i];
-      var score = Math.random() * 3; // 随机
-      if (m.captured) score += m.captured.rank * 10; // 吃子价值
-      if (m.to[0] === den[0] && m.to[1] === den[1]) score += 1000; // 入穴获胜
-      var distBefore = Math.abs(m.from[0] - den[0]) + Math.abs(m.from[1] - den[1]);
-      var distAfter = Math.abs(m.to[0] - den[0]) + Math.abs(m.to[1] - den[1]);
-      score += (distBefore - distAfter) * 2; // 向兽穴推进
-      score += (10 - distAfter) * 0.3;
-      // 落入对方陷阱会被任意吃，轻微回避（除非能入穴/吃大子）
-      if (trapOwner(m.to[0], m.to[1]) === opponent(side)) score -= 6;
-      if (score > bestScore) { bestScore = score; best = m; }
+
+    if (cfg.id === 'beginner') {
+      // 初级：随机为主，只主动吃大子（等级>=6）与入穴；其余基本乱走
+      var winMove = null, bigCaptures = [];
+      moves.forEach(function (m) {
+        if (m.to[0] === den[0] && m.to[1] === den[1]) winMove = m;
+        else if (m.captured && m.captured.rank >= 6) bigCaptures.push(m);
+      });
+      if (winMove && rng() < 0.85) return winMove;
+      if (bigCaptures.length && rng() < 0.75) {
+        bigCaptures.sort(function (a, b) { return b.captured.rank - a.captured.rank; });
+        var topRank = bigCaptures[0].captured.rank;
+        return pickRandom(bigCaptures.filter(function (m) { return m.captured.rank === topRank; }), rng);
+      }
+      if (rng() < 0.8) return pickRandom(moves, rng);
+      // 偶尔认真一步：只看向兽穴推进，不理会吃小子
+      var best = null, bestScore = -Infinity;
+      moves.forEach(function (m) {
+        var dist = Math.abs(m.to[0] - den[0]) + Math.abs(m.to[1] - den[1]);
+        var s = -dist * 2 + rng() * 4;
+        if (s > bestScore) { bestScore = s; best = m; }
+      });
+      return best;
     }
-    return best;
+
+    var ordered = orderMoves(moves, side);
+    var scored = null;
+    if (cfg.id === 'grandmaster') {
+      // 迭代加深 1→4 层，超时保留上一层完整结果，保证单步 < 3 秒
+      var limit = Math.min(opts.timeLimitMs || cfg.timeLimitMs, 2800);
+      var deadline = Date.now() + limit;
+      var state = { nodes: 0 };
+      for (var d = 1; d <= cfg.depth; d++) {
+        try {
+          scored = scoreRootMoves(board, side, ordered, d, deadline, state);
+        } catch (e) {
+          if (e !== SEARCH_TIMEOUT) throw e;
+          break;
+        }
+        // 上一层排序供下一层剪枝
+        ordered = scored.slice().sort(function (a, b) { return b.score - a.score; })
+          .map(function (x) { return x.move; });
+        if (Date.now() > deadline) break;
+      }
+      if (!scored) return ordered[0]; // 极端情况兜底：排序第一步（入穴/吃大子优先）
+    } else {
+      scored = scoreRootMoves(board, side, ordered, cfg.depth, null, { nodes: 0 });
+    }
+
+    // 噪声扰动（档位越高越小）后排序；失误时从次优步中随机挑一步
+    scored.forEach(function (x) { x.score += (rng() * 2 - 1) * cfg.noise; });
+    scored.sort(function (a, b) { return b.score - a.score; });
+    if (cfg.mistakeRate > 0 && scored.length > 1 && rng() < cfg.mistakeRate) {
+      var poolEnd = cfg.id === 'master'
+        ? Math.min(scored.length, 4)
+        : Math.max(2, Math.ceil(scored.length / 2));
+      // 只在接近的局面失误：与最优步分差过大（如漏掉入穴必胜）不算失误候选
+      var pool = scored.slice(1, poolEnd).filter(function (x) {
+        return scored[0].score - x.score <= 350;
+      });
+      if (pool.length) return pickRandom(pool, rng).move;
+    }
+    return scored[0].move;
   }
 
   // ================= UI =================
   function mount(container) {
     container.innerHTML = '';
     var mode = 'ai'; // 'ai' | 'pvp'，AI 执蓝，玩家执红
+    var difficulty = 'intermediate'; // 人机难度，默认中级
     var board = initialBoard();
     var turn = 'red';
     var selected = null; // [r,c]
@@ -1438,11 +2993,27 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
       return b;
     }
     var btnPvp = makeBtn('双人');
-    var btnAi = makeBtn('简单AI');
+    var btnAi = makeBtn('人机对战');
     var btnUndo = makeBtn('悔棋');
     var btnRestart = makeBtn('重开');
+    var diffLabel = document.createElement('label');
+    diffLabel.textContent = '难度 ';
+    diffLabel.style.cssText = 'font-size:15px;display:inline-flex;align-items:center;gap:4px;';
+    var diffSelect = document.createElement('select');
+    diffSelect.setAttribute('aria-label', '人机难度');
+    diffSelect.style.cssText = 'padding:8px;border:1px solid #999;border-radius:8px;background:#fff;' +
+      'font-size:15px;cursor:pointer;min-height:40px;touch-action:manipulation;';
+    AI_DIFFICULTIES.forEach(function (d) {
+      var opt = document.createElement('option');
+      opt.value = d.id;
+      opt.textContent = d.name;
+      diffSelect.appendChild(opt);
+    });
+    diffSelect.value = difficulty;
+    diffLabel.appendChild(diffSelect);
     bar.appendChild(btnPvp);
     bar.appendChild(btnAi);
+    bar.appendChild(diffLabel);
     bar.appendChild(btnUndo);
     bar.appendChild(btnRestart);
     root.appendChild(bar);
@@ -1453,7 +3024,7 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
 
     var boardEl = document.createElement('div');
     boardEl.style.cssText = 'display:grid;grid-template-columns:repeat(7,1fr);gap:2px;' +
-      'width:min(92vw,420px);margin:0 auto;background:#8a6d3b;padding:4px;border-radius:8px;box-sizing:border-box;';
+      'width:min(96vw,480px);margin:0 auto;background:#8a6d3b;padding:4px;border-radius:8px;box-sizing:border-box;';
     root.appendChild(boardEl);
 
     var hint = document.createElement('div');
@@ -1468,10 +3039,13 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     function render() {
       btnPvp.style.background = mode === 'pvp' ? '#ffe1a8' : '#fff';
       btnAi.style.background = mode === 'ai' ? '#ffe1a8' : '#fff';
+      diffSelect.value = difficulty;
+      diffSelect.disabled = mode !== 'ai';
+      diffLabel.style.opacity = mode === 'ai' ? '1' : '0.45';
       if (winner) {
         status.textContent = '🏆 ' + sideName(winner) + '获胜！';
       } else if (mode === 'ai' && turn === 'blue') {
-        status.textContent = '蓝方（AI）思考中…';
+        status.textContent = '蓝方（AI·' + normalizeDifficulty(difficulty).name + '）思考中…';
       } else {
         status.textContent = '轮到' + sideName(turn) + (mode === 'ai' ? '（你）' : '') + '走棋';
       }
@@ -1557,7 +3131,7 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
       aiTimer = setTimeout(function () {
         aiTimer = null;
         if (mode !== 'ai' || winner || turn !== 'blue') return;
-        var m = aiChooseMove(board, 'blue');
+        var m = aiChooseMove(board, 'blue', difficulty);
         if (m) doMove(m);
         else { winner = 'red'; render(); } // AI 无棋可走判负（极少见）
       }, 380);
@@ -1596,6 +3170,8 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
 
     btnPvp.addEventListener('click', function () { mode = 'pvp'; restart(); });
     btnAi.addEventListener('click', function () { mode = 'ai'; restart(); });
+    // 切换难度不重开，下一手 AI 起生效
+    diffSelect.addEventListener('change', function () { difficulty = diffSelect.value; render(); });
     btnRestart.addEventListener('click', restart);
     btnUndo.addEventListener('click', function () {
       if (!history.length) return;
@@ -1619,7 +3195,10 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     initialBoard: initialBoard,
     legalMoves: legalMoves,
     applyMove: applyMove,
-    getWinner: getWinner
+    getWinner: getWinner,
+    aiChooseMove: aiChooseMove,
+    evaluateBoard: evaluateBoard,
+    AI_DIFFICULTIES: AI_DIFFICULTIES
   };
 
   if (typeof module !== 'undefined' && module.exports) {
@@ -1630,7 +3209,7 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     window.Games.jungle = {
       id: 'jungle',
       title: '斗兽棋',
-      desc: '7×9 · 双人/简单AI',
+      desc: '7×9 · 双人/人机五档难度',
       mount: mount
     };
   }
@@ -1638,7 +3217,7 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
 
 </script>
 <script>
-/* 围棋 Go — 9/13/19路 · 双人/简单AI
+/* 围棋 Go — 9/13/19路 · 双人/五档AI（手写弱启发式，非专业AI）
  * 规则：中国规则简化。黑先；无气提子；自杀禁着（能提子除外）；
  * 劫争用全局同形禁着（positional superko，局面哈希历史）；
  * 双方连续停一手自动数子：活子+空，黑贴 3又3/4子（即白加 7.5 目）。
@@ -1802,10 +3381,53 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     };
   }
 
-  /* 简单 AI（明确弱，仅供练手）：逐点试下评分——
+  /* ---------------- AI（五档，均为手写弱启发式） ----------------
+   * 明确说明：这里没有任何神经网络/蒙特卡洛树搜索，与 KataGo、AlphaGo
+   * 等专业 AI（职业级以上）差距巨大。即使最高档也只是「启发式评分 +
+   * 浅层一两手模拟 + 影响力形势评估」，大致仅供初学者练手，
+   * 不作任何段级位承诺。难度区分：
+   *  初级：随机合法点为主，偶尔（约35%）吃子；
+   *  中级：原有弱启发式（提子/救子/打吃/位置评分）；
+   *  高级：中级基础上加连接/切断、眼位、边角优先、打吃追击评估；
+   *  大师：高级候选点 + 模拟对方一手应招 + 气数/眼位死活粗判 +
+   *        影响力形势评估选点；
+   *  特级大师：开局常见布局点（星位/小目/三三等公开知识）+
+   *        更深模拟（19/13路两手、9路三手）+ 候选剪枝 + 时限截断
+   *        （单步预算约2.2秒，含超时用已评估最佳点）。
+   */
+  var DIFFICULTIES = [
+    { id: 'beginner', label: '初级', desc: '随机落子为主，偶尔吃子，适合刚学规则时练手。' },
+    { id: 'intermediate', label: '中级', desc: '弱启发式：会提子、救子、打吃，但不读棋、不算死活。' },
+    { id: 'advanced', label: '高级', desc: '在中级基础上加连接/切断、避填眼、边角优先与打吃追击评估，仍不读棋。' },
+    { id: 'master', label: '大师', desc: '模拟对方一手应招并做影响力形势评估；与专业AI差距巨大，仅供初学者练手。' },
+    { id: 'grandmaster', label: '特级大师', desc: '开局布局点加更深一两手模拟（单步约2秒内）；仍是手写弱AI，远不及KataGo等专业AI。' }
+  ];
+  function normalizeDifficulty(d) {
+    if (d == null) return 'intermediate';
+    var s = String(d).toLowerCase();
+    var aliases = {
+      beginner: 'beginner', easy: 'beginner', '1': 'beginner', '初级': 'beginner',
+      intermediate: 'intermediate', normal: 'intermediate', medium: 'intermediate',
+      '2': 'intermediate', '中级': 'intermediate',
+      advanced: 'advanced', hard: 'advanced', '3': 'advanced', '高级': 'advanced',
+      master: 'master', '4': 'master', '大师': 'master',
+      grandmaster: 'grandmaster', 'grand-master': 'grandmaster',
+      '5': 'grandmaster', '特级大师': 'grandmaster'
+    };
+    return aliases[s] || aliases[d] || 'intermediate';
+  }
+  function difficultyInfo(d) {
+    var id = normalizeDifficulty(d);
+    for (var i = 0; i < DIFFICULTIES.length; i++) {
+      if (DIFFICULTIES[i].id === id) return DIFFICULTIES[i];
+    }
+    return DIFFICULTIES[1];
+  }
+
+  /* 中级：原有弱启发式，逐点试下评分——
    * 提子 >> 救被打吃的己串 > 打吃对方 > 占角/边/三四线，带随机。
    * 不读秒、不算死活、不做形势判断。无好点时返回 null（停一手）。 */
-  function chooseAiMove(game) {
+  function chooseIntermediateMove(game) {
     var size = game.size, color = game.turn, foe = opponent(color);
     var best = null, bestScore = -Infinity;
     for (var y = 0; y < size; y++) for (var x = 0; x < size; x++) {
@@ -1857,6 +3479,397 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     return best;
   }
 
+  /* ---- 高级以上共用工具（棋盘层模拟，不含劫争同形检查；
+   *      第一手候选另用 playMove 做含同形禁着的合法性校验） ---- */
+  function groupInfo(board, size, x, y) {
+    var color = board[y][x], stones = [], seen = {}, libs = {}, stack = [[x, y]];
+    seen[x + ',' + y] = true;
+    while (stack.length) {
+      var cur = stack.pop(), cx = cur[0], cy = cur[1];
+      stones.push(cur);
+      neighbors(size, cx, cy).forEach(function (n) {
+        var nx = n[0], ny = n[1], v = board[ny][nx], k = nx + ',' + ny;
+        if (v === EMPTY) libs[k] = n;
+        else if (v === color && !seen[k]) { seen[k] = true; stack.push(n); }
+      });
+    }
+    var libertyPoints = Object.keys(libs).map(function (k) { return libs[k]; });
+    return { stones: stones, liberties: libertyPoints.length, libertyPoints: libertyPoints };
+  }
+
+  // 在棋盘副本上落子并提子；自杀/占位返回 null（不查劫争同形）
+  function applyOnBoard(board, size, x, y, color) {
+    if (board[y][x] !== EMPTY) return null;
+    var foe = opponent(color);
+    var nb = board.map(function (r) { return r.slice(); });
+    nb[y][x] = color;
+    var captured = 0, checked = {};
+    neighbors(size, x, y).forEach(function (n) {
+      var nx = n[0], ny = n[1], k = nx + ',' + ny;
+      if (nb[ny][nx] !== foe || checked[k]) return;
+      var g = groupInfo(nb, size, nx, ny);
+      g.stones.forEach(function (s) { checked[s[0] + ',' + s[1]] = true; });
+      if (g.liberties === 0) {
+        g.stones.forEach(function (s) { nb[s[1]][s[0]] = EMPTY; });
+        captured += g.stones.length;
+      }
+    });
+    if (groupInfo(nb, size, x, y).liberties === 0) return null;
+    return { board: nb, captured: captured };
+  }
+
+  // 眼位粗判：四邻全为己子（边外不计），且对角对方子不多（假眼粗筛）
+  function isEyeLike(board, size, x, y, color) {
+    var foe = opponent(color), own = 0;
+    var ns = neighbors(size, x, y);
+    for (var i = 0; i < ns.length; i++) {
+      var v = board[ns[i][1]][ns[i][0]];
+      if (v !== color) return false;
+      own++;
+    }
+    if (own < 2) return false;
+    var foeDiag = 0, diagTotal = 0;
+    [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(function (d) {
+      var nx = x + d[0], ny = y + d[1];
+      if (!inBoard(size, nx, ny)) return;
+      diagTotal++;
+      if (board[ny][nx] === foe) foeDiag++;
+    });
+    // 中央眼容忍1个对角对方子，边角眼不容忍（假眼近似）
+    return diagTotal === 4 ? foeDiag <= 1 : foeDiag === 0;
+  }
+
+  function adjacentGroups(board, size, x, y, color) {
+    var groups = [], seen = {};
+    neighbors(size, x, y).forEach(function (n) {
+      var k = n[0] + ',' + n[1];
+      if (board[n[1]][n[0]] !== color || seen[k]) return;
+      var g = groupInfo(board, size, n[0], n[1]);
+      g.stones.forEach(function (s) { seen[s[0] + ',' + s[1]] = true; });
+      groups.push(g);
+    });
+    return groups;
+  }
+
+  /* 高级评分：中级启发式 + 连接/切断、眼位、边角、打吃追击。
+   * 返回 {x,y,score,board,captured} 或 null（非法）。 */
+  function analyzeMove(board, size, color, x, y, opts) {
+    opts = opts || {};
+    var foe = opponent(color);
+    var applied = applyOnBoard(board, size, x, y, color);
+    if (!applied) return null;
+    var nb = applied.board;
+    var s = Math.random() * (opts.randomScale != null ? opts.randomScale : 1.5);
+    s += applied.captured * 30;
+
+    var myGroup = groupInfo(nb, size, x, y);
+    var friendly = adjacentGroups(board, size, x, y, color);
+    var foesBefore = adjacentGroups(board, size, x, y, foe);
+
+    // 救子：被打吃的己串，救后气数仍为1则大打折扣（救不活）
+    friendly.forEach(function (g) {
+      if (g.liberties === 1) s += g.stones.length * (myGroup.liberties > 1 ? 12 : 2);
+      else if (g.liberties === 2) s += 2 + g.stones.length * 0.5;
+    });
+    // 连接：一次连起两串以上己棋；切断：同时贴住两串以上对方棋
+    if (friendly.length >= 2) {
+      var fSize = friendly.reduce(function (a, g) { return a + g.stones.length; }, 0);
+      s += (friendly.length - 1) * (10 + fSize * 1.5);
+    }
+    if (foesBefore.length >= 2) {
+      var oSize = foesBefore.reduce(function (a, g) { return a + g.stones.length; }, 0);
+      s += (foesBefore.length - 1) * (9 + oSize);
+    }
+    // 对角连接/切断的粗略价值
+    [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(function (d) {
+      var nx = x + d[0], ny = y + d[1];
+      if (!inBoard(size, nx, ny)) return;
+      if (board[ny][nx] === color) s += 1.2;
+      else if (board[ny][nx] === foe) s -= 0.4;
+    });
+
+    // 打吃与追击评估：对方逃跑一手后气数如何
+    adjacentGroups(nb, size, x, y, foe).forEach(function (g) {
+      if (g.liberties === 1) {
+        s += g.stones.length * 9;
+        var esc = g.libertyPoints[0];
+        var escape = applyOnBoard(nb, size, esc[0], esc[1], foe);
+        if (!escape) s += g.stones.length * 6; // 无处可逃（逃即自杀）
+        else if (escape.captured > 0) s -= escape.captured * 10; // 逃跑反提
+        else {
+          var eg = groupInfo(escape.board, size, esc[0], esc[1]);
+          if (eg.liberties <= 1) s += g.stones.length * 5; // 逃后仍被打吃
+          else if (eg.liberties === 2) s += g.stones.length * 2;
+          else if (eg.liberties >= 4) s -= g.stones.length * 3; // 追不上，徒劳打吃
+        }
+      } else if (g.liberties === 2) {
+        s += g.stones.length * 1.5;
+      }
+    });
+
+    // 自身气数：自陷打吃重罚
+    if (myGroup.liberties === 1 && applied.captured === 0) s -= myGroup.stones.length * 11;
+    else if (myGroup.liberties === 2) s -= myGroup.stones.length * 1.5;
+    else if (myGroup.liberties >= 4) s += 1;
+
+    // 眼位：不填自己的眼；填对方眼位（破眼）有价值
+    if (isEyeLike(board, size, x, y, color)) s -= 40;
+    else if (isEyeLike(board, size, x, y, foe)) s += 6;
+
+    // 边角优先（金角银边草肚皮）：三四线、角部区域加分，一线/早占中腹减分
+    var edgeDist = Math.min(x, y, size - 1 - x, size - 1 - y);
+    if (edgeDist === 2) s += 5;
+    else if (edgeDist === 3) s += 4.5;
+    else if (edgeDist === 1) s += 1;
+    else if (edgeDist === 0) s -= 3;
+    var moveCount = opts.moveCount != null ? opts.moveCount : size;
+    var inCorner = (x <= 4 || x >= size - 5) && (y <= 4 || y >= size - 5);
+    if (moveCount < size * 1.5 && inCorner && edgeDist >= 2) s += 4;
+    if (moveCount < size && edgeDist > 4) s -= 3;
+
+    // 局部应招：靠近对方上一手多半是战斗要点
+    if (opts.lastMove) {
+      var dist = Math.abs(x - opts.lastMove.x) + Math.abs(y - opts.lastMove.y);
+      if (dist === 1) s += 2;
+      else if (dist === 2) s += 1.5;
+      else if (dist === 3) s += 0.7;
+    }
+    return { x: x, y: y, score: s, board: nb, captured: applied.captured };
+  }
+
+  /* 候选点生成：按高级评分排序取前 limit 个（limit<=0 取全部）。
+   * opts.exactGame：第一手用 playMove 校验（含劫争同形禁着）；
+   * opts.prune：搜索节点只看棋子附近2格与星位等大场点，控制19路耗时。 */
+  function genCandidates(board, size, color, limit, opts) {
+    opts = opts || {};
+    var relevant = null;
+    if (opts.prune) {
+      relevant = {};
+      for (var sy = 0; sy < size; sy++) for (var sx = 0; sx < size; sx++) {
+        if (board[sy][sx] === EMPTY) continue;
+        for (var dy = -2; dy <= 2; dy++) for (var dx = -2; dx <= 2; dx++) {
+          if (inBoard(size, sx + dx, sy + dy)) relevant[(sx + dx) + ',' + (sy + dy)] = true;
+        }
+      }
+      starPoints(size).forEach(function (p) { relevant[p[0] + ',' + p[1]] = true; });
+      // 边上三四线的大场点（脱先价值），每隔几格取一个代表
+      for (var i = 2; i < size - 2; i += 3) {
+        relevant[i + ',2'] = true; relevant[i + ',' + (size - 3)] = true;
+        relevant['2,' + i] = true; relevant[(size - 3) + ',' + i] = true;
+      }
+    }
+    var out = [];
+    for (var y = 0; y < size; y++) for (var x = 0; x < size; x++) {
+      if (board[y][x] !== EMPTY) continue;
+      if (relevant && !relevant[x + ',' + y]) continue;
+      var cand = analyzeMove(board, size, color, x, y, opts);
+      if (!cand) continue;
+      if (opts.exactGame) {
+        var trial = cloneGame(opts.exactGame);
+        if (!playMove(trial, x, y).ok) continue;
+        cand.board = trial.board;
+      }
+      out.push(cand);
+    }
+    out.sort(function (a, b) { return b.score - a.score; });
+    return limit > 0 ? out.slice(0, limit) : out;
+  }
+
+  /* 形势评估（大师以上）：子数差 + 影响力空地估计 + 气数/眼位死活粗判。
+   * 返回以 color 为视角的「目数」近似值。影响力：每子向曼哈顿半径3
+   * 衰减扩散，空点按影响力差软计入一方。 */
+  function evaluateBoard(board, size, color) {
+    var foe = opponent(color);
+    var infl = new Float64Array(size * size);
+    var weights = [0, 2.2, 1.1, 0.5];
+    var myStones = 0, foeStones = 0;
+    for (var y = 0; y < size; y++) for (var x = 0; x < size; x++) {
+      var v = board[y][x];
+      if (v === EMPTY) continue;
+      var sign = v === color ? 1 : -1;
+      if (v === color) myStones++; else foeStones++;
+      for (var dy = -3; dy <= 3; dy++) for (var dx = -3; dx <= 3; dx++) {
+        var d = Math.abs(dx) + Math.abs(dy);
+        if (d === 0 || d > 3) continue;
+        var nx = x + dx, ny = y + dy;
+        if (inBoard(size, nx, ny)) infl[ny * size + nx] += sign * weights[d];
+      }
+    }
+    var value = myStones - foeStones;
+    for (var ey = 0; ey < size; ey++) for (var ex = 0; ex < size; ex++) {
+      if (board[ey][ex] !== EMPTY) continue;
+      var diff = infl[ey * size + ex];
+      value += diff / (Math.abs(diff) + 4.5);
+    }
+    // 死活粗判：只剩一口气的串按近乎被提计；两眼串按活棋加分
+    var seen = {};
+    for (var gy = 0; gy < size; gy++) for (var gx = 0; gx < size; gx++) {
+      var gv = board[gy][gx];
+      if (gv === EMPTY || seen[gx + ',' + gy]) continue;
+      var g = groupInfo(board, size, gx, gy);
+      g.stones.forEach(function (st) { seen[st[0] + ',' + st[1]] = true; });
+      var gSign = gv === color ? 1 : -1;
+      var adj = 0;
+      if (g.liberties === 1) adj -= g.stones.length * 0.95;
+      else if (g.liberties === 2 && g.stones.length >= 3) {
+        adj -= Math.min(g.stones.length * 0.12, 1.5);
+      }
+      var eyeSet = {}, eyes = 0;
+      g.stones.forEach(function (st) {
+        neighbors(size, st[0], st[1]).forEach(function (n) {
+          var k = n[0] + ',' + n[1];
+          if (board[n[1]][n[0]] === EMPTY && !eyeSet[k]) {
+            eyeSet[k] = true;
+            if (isEyeLike(board, size, n[0], n[1], gv)) eyes++;
+          }
+        });
+      });
+      if (eyes >= 2) adj += Math.min(2 + g.stones.length * 0.2, 6);
+      else if (eyes === 1) adj += 0.8;
+      value += gSign * adj;
+    }
+    return value;
+  }
+
+  /* 浅层模拟：depth 为还要模拟的手数，branching[depth] 为该层候选数。
+   * 双方都按「高级评分候选 + 形势评估」选点（极小极大），
+   * 并允许以停一手估值兜底，避免被迫填眼扭曲评估。超时即截断。 */
+  function searchValue(board, size, toMove, rootColor, depth, branching, deadline, moveCount) {
+    if (depth <= 0 || Date.now() > deadline) return evaluateBoard(board, size, rootColor);
+    var limit = branching[depth] || 6;
+    var cands = genCandidates(board, size, toMove, limit, {
+      prune: true, moveCount: moveCount, randomScale: 0.5
+    });
+    var best = evaluateBoard(board, size, rootColor); // 停一手兜底
+    var maximize = toMove === rootColor;
+    for (var i = 0; i < cands.length; i++) {
+      var v = searchValue(cands[i].board, size, opponent(toMove), rootColor,
+        depth - 1, branching, deadline, moveCount + 1);
+      if (maximize ? v > best : v < best) best = v;
+      if (Date.now() > deadline) break;
+    }
+    return best;
+  }
+
+  function chooseSearchMove(game, depth, rootLimit, branching, budgetMs) {
+    var size = game.size, color = game.turn, foe = opponent(color);
+    var root = genCandidates(game.board, size, color, rootLimit, {
+      exactGame: game, moveCount: game.moveCount, lastMove: game.lastMove
+    });
+    if (!root.length || root[0].score < -12) return null;
+    var deadline = Date.now() + budgetMs;
+    // 停一手后对方应招的估值，作为「不如停一手」的参照
+    // （须与落子线同深度比较，否则对方应招的收益会让 AI 误停一手）
+    var passValue = searchValue(game.board, size, foe, color, depth,
+      branching, deadline, game.moveCount + 1);
+    var best = null, bestTotal = -Infinity, bestValue = -Infinity;
+    for (var i = 0; i < root.length; i++) {
+      var v = searchValue(root[i].board, size, foe, color, depth,
+        branching, deadline, game.moveCount + 1);
+      var total = v * 10 + root[i].score * 0.3;
+      if (total > bestTotal) { bestTotal = total; bestValue = v; best = root[i]; }
+      if (Date.now() > deadline) break; // 时限截断：用已评估的最佳点
+    }
+    if (!best) return { x: root[0].x, y: root[0].y };
+    // 终盘所有点都不如停一手时停一手（开局/中盘不触发，避免误停）
+    if (bestValue < passValue - 0.3 && game.moveCount > size * size * 0.5) return null;
+    return { x: best.x, y: best.y };
+  }
+
+  /* 特级大师开局布局点：星位/小目/三三/高目等常见占角点（公开知识），
+   * 前8手且无紧急提子/救子时优先占空角；对方已占角时选挂角距离的点。 */
+  function openingBookMove(game) {
+    var size = game.size;
+    if (game.moveCount >= 8) return null;
+    var top = genCandidates(game.board, size, game.turn, 1, {
+      exactGame: game, moveCount: game.moveCount, lastMove: game.lastMove
+    });
+    if (top.length && (top[0].captured > 0 || top[0].score > 25)) return null; // 先打架
+    var patterns = size === 9
+      ? [[2, 2, 10], [2, 3, 8], [3, 2, 8], [1, 2, 6], [2, 1, 6]]
+      : [[3, 2, 10], [2, 3, 10], [3, 3, 9], [2, 2, 7], [3, 4, 6], [4, 3, 6]];
+    var best = null, bestScore = 0;
+    [[0, 0], [1, 0], [0, 1], [1, 1]].forEach(function (corner) {
+      // 角部5x5区域已有子数：己子占角则不再重复占，对方占角则降权挂角
+      var ownInCorner = 0, foeInCorner = 0;
+      for (var y = 0; y < 5; y++) for (var x = 0; x < 5; x++) {
+        var bx = corner[0] ? size - 1 - x : x;
+        var by = corner[1] ? size - 1 - y : y;
+        if (game.board[by][bx] === game.turn) ownInCorner++;
+        else if (game.board[by][bx] !== EMPTY) foeInCorner++;
+      }
+      if (ownInCorner > 0) return;
+      patterns.forEach(function (p) {
+        var px = corner[0] ? size - 1 - p[0] : p[0];
+        var py = corner[1] ? size - 1 - p[1] : p[1];
+        if (game.board[py][px] !== EMPTY) return;
+        // 不贴子落子
+        for (var dy = -1; dy <= 1; dy++) for (var dx = -1; dx <= 1; dx++) {
+          if (inBoard(size, px + dx, py + dy) && game.board[py + dy][px + dx] !== EMPTY) return;
+        }
+        var s = p[2] + Math.random() * 4 - foeInCorner * 3;
+        if (s > bestScore) {
+          var trial = cloneGame(game);
+          if (playMove(trial, px, py).ok) { bestScore = s; best = { x: px, y: py }; }
+        }
+      });
+    });
+    return best;
+  }
+
+  function chooseBeginnerMove(game) {
+    var size = game.size, color = game.turn;
+    var pool = [], captures = [];
+    for (var y = 0; y < size; y++) for (var x = 0; x < size; x++) {
+      if (game.board[y][x] !== EMPTY) continue;
+      var trial = cloneGame(game);
+      var res = playMove(trial, x, y);
+      if (!res.ok) continue;
+      if (isEyeLike(game.board, size, x, y, color)) continue; // 不填自己的眼
+      pool.push({ x: x, y: y });
+      if (res.captured > 0) captures.push({ x: x, y: y });
+    }
+    if (!pool.length) return null;
+    if (captures.length && Math.random() < 0.35) {
+      return captures[Math.floor(Math.random() * captures.length)];
+    }
+    return pool[Math.floor(Math.random() * pool.length)];
+  }
+
+  function chooseAdvancedMove(game) {
+    var cands = genCandidates(game.board, game.size, game.turn, 1, {
+      exactGame: game, moveCount: game.moveCount, lastMove: game.lastMove
+    });
+    if (!cands.length || cands[0].score < -8) return null;
+    return { x: cands[0].x, y: cands[0].y };
+  }
+
+  /* 人机对战选点。difficulty 可选，默认中级（兼容旧调用 chooseAiMove(game)）。
+   * 返回 {x,y} 或 null（停一手）。 */
+  function chooseAiMove(game, difficulty) {
+    if (game.gameOver) return null;
+    var size = game.size;
+    switch (normalizeDifficulty(difficulty)) {
+      case 'beginner':
+        return chooseBeginnerMove(game);
+      case 'advanced':
+        return chooseAdvancedMove(game);
+      case 'master':
+        // 一手读棋：候选14点，逐点模拟对方最佳应招（10个候选）
+        return chooseSearchMove(game, 1, 14, { 1: 10 }, 1800);
+      case 'grandmaster': {
+        var book = openingBookMove(game);
+        if (book) return book;
+        // 两手模拟（9路三手）；候选剪枝+2.2秒时限截断，单步<3秒
+        if (size <= 9) return chooseSearchMove(game, 3, 12, { 3: 8, 2: 6, 1: 5 }, 2200);
+        if (size <= 13) return chooseSearchMove(game, 2, 12, { 2: 9, 1: 7 }, 2200);
+        return chooseSearchMove(game, 2, 10, { 2: 8, 1: 6 }, 2200);
+      }
+      default:
+        return chooseIntermediateMove(game);
+    }
+  }
+
   /* ---------------- UI ---------------- */
   function starPoints(size) {
     var pts = size === 9 ? [2, 4, 6] : size === 13 ? [3, 6, 9] : [3, 9, 15];
@@ -1891,6 +3904,9 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     }
     var sizeSel = labeled('棋盘', [[9, '9路'], [13, '13路'], [19, '19路']], 13);
     var modeSel = labeled('模式', [['ai', 'AI执白（你执黑）'], ['two', '双人对弈']], 'ai');
+    var diffSel = labeled('难度', DIFFICULTIES.map(function (d) {
+      return [d.id, d.label];
+    }), 'intermediate');
 
     var status = document.createElement('div');
     status.style.cssText = 'font-size:15px;line-height:1.5;margin-bottom:8px;min-height:44px;' +
@@ -1914,8 +3930,14 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
 
     var note = document.createElement('div');
     note.style.cssText = 'font-size:13px;color:#777;line-height:1.6;margin-top:10px;';
-    note.textContent = '规则：中国规则简化，黑先；无气提子，自杀禁着（能提子除外）；劫争全局同形禁着。' +
-      '双方连续停一手自动数子（活子+空，黑贴3又3/4子，即白加7.5目）。不处理死子争议：终局前请自行提净死子。AI很弱，仅供练手。';
+    function updateNote() {
+      var info = difficultyInfo(diffSel.value);
+      note.textContent = '规则：中国规则简化，黑先；无气提子，自杀禁着（能提子除外）；劫争全局同形禁着。' +
+        '双方连续停一手自动数子（活子+空，黑贴3又3/4子，即白加7.5目）。不处理死子争议：终局前请自行提净死子。' +
+        'AI难度「' + info.label + '」：' + info.desc +
+        '本页AI是手写启发式加浅层模拟，与KataGo等专业AI（神经网络+蒙特卡洛树搜索）差距巨大，请勿当作段级位对手。';
+    }
+    updateNote();
 
     root.appendChild(bar); root.appendChild(status); root.appendChild(canvas);
     root.appendChild(btnRow); root.appendChild(note);
@@ -2006,7 +4028,7 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
           aiTimer = null;
           if (!isAiTurn()) return;
           snapshot();
-          var mv = chooseAiMove(game);
+          var mv = chooseAiMove(game, diffSel.value);
           if (!mv) {
             passMove(game);
             message = 'AI 停一手。';
@@ -2062,11 +4084,18 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
       if (aiTimer) { clearTimeout(aiTimer); aiTimer = null; }
       game = createGame(parseInt(sizeSel.value, 10));
       undoStack = [];
-      message = '新局：黑先。' + (modeSel.value === 'ai' ? '你执黑，AI执白（很弱）。' : '双人对弈。');
+      message = '新局：黑先。' + (modeSel.value === 'ai'
+        ? '你执黑，AI执白（难度：' + difficultyInfo(diffSel.value).label + '，弱启发式AI）。'
+        : '双人对弈。');
       render();
     }
     sizeSel.addEventListener('change', restart);
     modeSel.addEventListener('change', restart);
+    diffSel.addEventListener('change', function () {
+      updateNote();
+      message = '难度已切换为「' + difficultyInfo(diffSel.value).label + '」，下一手AI生效（不重开）。';
+      render();
+    });
     global.addEventListener('resize', draw);
 
     restart();
@@ -2080,9 +4109,10 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
   }
 
   var api = {
-    id: 'go', title: '围棋', desc: '9/13/19路 · 双人/简单AI', mount: mount,
+    id: 'go', title: '围棋', desc: '9/13/19路 · 双人/五档AI（弱启发式）', mount: mount,
     createGame: createGame, playMove: playMove, passMove: passMove,
     score: score, chooseAiMove: chooseAiMove, positionHash: positionHash,
+    DIFFICULTIES: DIFFICULTIES, normalizeDifficulty: normalizeDifficulty,
     BLACK: BLACK, WHITE: WHITE
   };
   global.Games = global.Games || {};
@@ -2095,11 +4125,13 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
 </script>
 <script>
 /*
- * 国际象棋（完整规则）· 双人 / 简单 AI（AI 执黑）
+ * 国际象棋（完整规则）· 双人 / AI 五档难度（AI 执黑，默认中级）
  *
  * 规则：各子走法、王车易位（未动 / 无子间隔 / 不被将且经过格与落点不被攻击）、
  *       吃过路兵、升变、将军提示、将死 / 逼和判定、过滤一切送王的非法走法。
- * AI：2 层 alpha-beta 剪枝 + 子力价值 + 位置分（PST 简化版），吃子优先排序。
+ * AI：alpha-beta 剪枝 + 子力价值 + 位置分（PST 简化版），吃子优先排序。
+ *     初级 1 层+高随机失误 / 中级 2 层+小随机 / 高级 3 层 /
+ *     大师 3 层+静态搜索+开局库 / 特级大师 4 层+静态搜索+开局库+时限截断。
  *
  * 棋盘表示：8x8 数组，board[0] 为第 8 横线（黑方底线），board[7] 为第 1 横线。
  * 棋子：白方大写 K Q R B N P，黑方小写 k q r b n p，空格 null。
@@ -2529,7 +4561,7 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     return status;
   }
 
-  /* ---------------- AI：2 层 alpha-beta + 子力 + 位置分 ---------------- */
+  /* ---------------- AI：alpha-beta + 子力 + 位置分，五档难度 ---------------- */
 
   var VALUES = { p: 100, n: 320, b: 330, r: 500, q: 900, k: 20000 };
 
@@ -2632,7 +4664,232 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
 
   var MATE_SCORE = 100000;
 
-  function alphaBeta(state, depth, alpha, beta) {
+  /* ---------------- AI 五档难度 ----------------
+   * blunderRate：以该概率随机失误（初级任意合法步 / 中级限 blunderWindow 内的次优步）；
+   * pickWindow：非失误时在距最优分该范围（厘兵）内的走法中随机挑（初级放宽，中级起仅同分）。
+   * book：局面命中开局库时走库（仅 AI 执黑）；quiescence：静态搜索（吃子/升变延伸）。
+   * timeLimitMs：单步时限，迭代加深逐层完成、超时退回上一层已完成结果（特级大师）。
+   */
+  var DIFFICULTIES = [
+    { id: 'beginner', label: '初级', depth: 1, blunderRate: 0.35, blunderAny: true,
+      blunderWindow: Infinity, pickWindow: 200, quiescence: false, book: false, timeLimitMs: 0 },
+    { id: 'intermediate', label: '中级', depth: 2, blunderRate: 0.10, blunderAny: false,
+      blunderWindow: 150, pickWindow: 0, quiescence: false, book: false, timeLimitMs: 0 },
+    { id: 'advanced', label: '高级', depth: 3, blunderRate: 0, blunderAny: false,
+      blunderWindow: 0, pickWindow: 0, quiescence: false, book: false, timeLimitMs: 0 },
+    { id: 'master', label: '大师', depth: 3, blunderRate: 0, blunderAny: false,
+      blunderWindow: 0, pickWindow: 0, quiescence: true, book: true, timeLimitMs: 0 },
+    { id: 'grandmaster', label: '特级大师', depth: 4, blunderRate: 0, blunderAny: false,
+      blunderWindow: 0, pickWindow: 0, quiescence: true, book: true, timeLimitMs: 2500 }
+  ];
+  var DEFAULT_DIFFICULTY = 'intermediate';
+
+  function difficultyById(id) {
+    for (var i = 0; i < DIFFICULTIES.length; i++) {
+      if (DIFFICULTIES[i].id === id || DIFFICULTIES[i].label === id) return DIFFICULTIES[i];
+    }
+    return null;
+  }
+
+  /*
+   * 难度入参归一化（保持旧导出兼容）：
+   *   数字        -> 旧行为：固定搜索该层数，无失误/开局库/静态搜索（如 findBestMove(s, 2)）
+   *   字符串      -> 档位 id 或中文名（'master' / '大师'）
+   *   对象        -> { difficulty:'master', ... } 或直接传档位配置
+   *   省略        -> 默认中级
+   */
+  function resolveDifficulty(input) {
+    if (typeof input === 'number') {
+      return { id: 'depth-' + input, label: input + ' 层', depth: Math.max(1, Math.floor(input)),
+        blunderRate: 0, blunderAny: false, blunderWindow: 0, pickWindow: 0,
+        quiescence: false, book: false, timeLimitMs: 0 };
+    }
+    if (typeof input === 'string') {
+      var byId = difficultyById(input);
+      if (byId) return byId;
+      throw new Error('未知难度：' + input);
+    }
+    if (input && typeof input === 'object') {
+      if (input.difficulty !== undefined) return resolveDifficulty(input.difficulty);
+      if (typeof input.depth === 'number') return input;
+    }
+    return difficultyById(DEFAULT_DIFFICULTY);
+  }
+
+  /* ---------------- 开局库 ----------------
+   * 主线着法序列：公开开局理论的常见主变，凭公开知识整理（非棋谱数据库抄录）。
+   * 每线 10-12 个半步（双方着法交替），UCI 坐标记录（易位记王的起落格，如 e1g1）。
+   * 匹配方式：把每线从开局重演，记录每个黑方行棋局面的签名 -> 库着；
+   * AI 执黑且当前局面签名命中时走库；多条候选（如 1.e4 后 e5/c5/e6/c6）随机挑一。
+   * 白方偏离主线后局面签名不再命中，自动回落到搜索。
+   */
+  var OPENING_BOOK = [
+    { name: '意大利开局', moves: ['e2e4', 'e7e5', 'g1f3', 'b8c6', 'f1c4', 'f8c5',
+      'c2c3', 'g8f6', 'd2d4', 'e5d4', 'c3d4', 'c5b4'] },
+    { name: '西班牙开局', moves: ['e2e4', 'e7e5', 'g1f3', 'b8c6', 'f1b5', 'a7a6',
+      'b5a4', 'g8f6', 'e1g1', 'f8e7', 'f1e1', 'b7b5'] },
+    { name: '后翼弃兵', moves: ['d2d4', 'd7d5', 'c2c4', 'e7e6', 'b1c3', 'g8f6',
+      'c1g5', 'f8e7', 'e2e3', 'e8g8', 'g1f3', 'h7h6'] },
+    { name: '西西里防御', moves: ['e2e4', 'c7c5', 'g1f3', 'd7d6', 'd2d4', 'c5d4',
+      'f3d4', 'g8f6', 'b1c3', 'a7a6', 'c1e3', 'e7e6'] },
+    { name: '法兰西防御', moves: ['e2e4', 'e7e6', 'd2d4', 'd7d5', 'b1c3', 'g8f6',
+      'e4e5', 'f6d7', 'f2f4', 'c7c5', 'g1f3', 'b8c6'] },
+    { name: '伦敦体系', moves: ['d2d4', 'd7d5', 'c1f4', 'g8f6', 'e2e3', 'e7e6',
+      'g1f3', 'c7c5', 'c2c3', 'b8c6', 'b1d2', 'f8d6'] },
+    { name: '卡罗康防御', moves: ['e2e4', 'c7c6', 'd2d4', 'd7d5', 'b1c3', 'd5e4',
+      'c3e4', 'c8f5', 'e4g3', 'f5g6', 'h2h4', 'h7h6'] }
+  ];
+
+  function squareName(r, c) { return 'abcdefgh'[c] + (8 - r); }
+  function moveToUci(move) {
+    return squareName(move.from[0], move.from[1]) +
+      squareName(move.to[0], move.to[1]) + (move.promotion || '');
+  }
+  function parseUci(uci) {
+    return {
+      from: [8 - Number(uci[1]), 'abcdefgh'.indexOf(uci[0])],
+      to: [8 - Number(uci[3]), 'abcdefgh'.indexOf(uci[2])],
+      promotion: uci[4] || null
+    };
+  }
+
+  /* 局面签名：棋盘 + 行棋方 + 易位权 + 吃过路兵落点（忽略步数计数，容忍着法次序互换） */
+  function positionKey(state) {
+    var rows = [];
+    for (var r = 0; r < 8; r++) {
+      var row = '';
+      for (var c = 0; c < 8; c++) row += state.board[r][c] || '.';
+      rows.push(row);
+    }
+    var cast = state.castling;
+    return rows.join('/') + ' ' + state.turn + ' ' +
+      (cast.wK ? 'K' : '') + (cast.wQ ? 'Q' : '') +
+      (cast.bK ? 'k' : '') + (cast.bQ ? 'q' : '') + ' ' +
+      (state.enPassant ? squareName(state.enPassant[0], state.enPassant[1]) : '-');
+  }
+
+  var bookIndex = null; // 局面签名 -> [UCI, ...]（去重），首次用库时构建
+  function buildBookIndex() {
+    bookIndex = {};
+    OPENING_BOOK.forEach(function (line) {
+      var state = initialBoard();
+      for (var i = 0; i < line.moves.length; i++) {
+        if (state.turn === 'b') { // 只索引 AI 执黑行棋的局面
+          var key = positionKey(state);
+          var list = bookIndex[key] || (bookIndex[key] = []);
+          if (list.indexOf(line.moves[i]) === -1) list.push(line.moves[i]);
+        }
+        try {
+          state = applyMove(state, parseUci(line.moves[i]));
+        } catch (e) {
+          break; // 库着非法则截断该线（正常不应发生，测试会重演全库校验）
+        }
+      }
+    });
+    return bookIndex;
+  }
+
+  /* 局面命中开局库时返回一条库着（合法走法对象）；未命中或非黑方行棋返回 null */
+  function findBookMove(state, random) {
+    if (!state || state.turn !== 'b') return null;
+    var candidates = (bookIndex || buildBookIndex())[positionKey(state)];
+    if (!candidates || !candidates.length) return null;
+    var legal = legalMoves(state);
+    var pool = [];
+    candidates.forEach(function (uci) {
+      for (var i = 0; i < legal.length; i++) {
+        if (moveToUci(legal[i]) === uci) { pool.push(legal[i]); break; }
+      }
+    });
+    if (!pool.length) return null;
+    var rand = typeof random === 'function' ? random : Math.random;
+    return pool[Math.min(pool.length - 1, Math.floor(rand() * pool.length))];
+  }
+
+  /* ---------------- 搜索：alpha-beta + 静态搜索 + 时限截断 ---------------- */
+
+  var SEARCH_TIMEOUT = {}; // 时限截断哨兵（抛出后在根节点捕获，退回已完成层）
+
+  function checkDeadline(ctx) {
+    if (ctx.deadline && (++ctx.nodes & 511) === 0 && Date.now() > ctx.deadline) {
+      throw SEARCH_TIMEOUT;
+    }
+  }
+
+  /*
+   * 静态搜索（quiescence）：主搜索到层后只延伸吃子/升变着法，直到局面安静再评估，
+   * 避免「刚吃子就停在层界、看不见回吃」的水平线效应。
+   * 被将时不能停步评估，改为搜索全部应将着法；延伸上限 12 个半步防爆炸，另有 delta 剪枝。
+   */
+  function quiescence(state, alpha, beta, ctx, qDepth) {
+    checkDeadline(ctx);
+    var maximizing = state.turn === 'w';
+    var inCheck = isInCheck(state, state.turn);
+    var best;
+    if (!inCheck) {
+      var standPat = evaluate(state); // 不吃子、直接按当前局面评估
+      if (qDepth >= 12) return standPat;
+      if (maximizing) {
+        if (standPat >= beta) return standPat;
+        if (standPat > alpha) alpha = standPat;
+      } else {
+        if (standPat <= alpha) return standPat;
+        if (standPat < beta) beta = standPat;
+      }
+      best = standPat;
+    } else {
+      best = maximizing ? -Infinity : Infinity;
+    }
+
+    var moves;
+    if (inCheck) {
+      moves = legalMoves(state);
+      if (moves.length === 0) {
+        return maximizing ? -(MATE_SCORE - qDepth) : (MATE_SCORE - qDepth);
+      }
+    } else {
+      // 只对吃子/升变着法做送王过滤（其余伪合法着法不克隆局面校验，省大量开销）
+      var pseudo = pseudoLegalMoves(state);
+      if (pseudo.length === 0) return 0; // 无子可走且未被将：逼和
+      moves = pseudo.filter(function (m) {
+        return (m.captured || m.promotion) &&
+          !isInCheck(applyUnchecked(state, m), state.turn);
+      });
+    }
+    orderMoves(moves);
+    for (var i = 0; i < moves.length; i++) {
+      // delta 剪枝：吃掉该子也追不回 alpha/beta（含 200 厘兵余量）则跳过；将杀分附近不用
+      if (!inCheck && !moves[i].promotion && moves[i].captured &&
+          Math.abs(alpha) < MATE_SCORE / 2 && Math.abs(beta) < MATE_SCORE / 2) {
+        var gain = VALUES[typeOf(moves[i].captured)] + 200;
+        if (maximizing ? best + gain <= alpha : best - gain >= beta) continue;
+      }
+      var score = quiescence(applyUnchecked(state, moves[i]), alpha, beta, ctx, qDepth + 1);
+      if (maximizing) {
+        if (score > best) best = score;
+        if (best > alpha) alpha = best;
+      } else {
+        if (score < best) best = score;
+        if (best < beta) beta = best;
+      }
+      if (alpha >= beta) break;
+    }
+    return best;
+  }
+
+  function alphaBeta(state, depth, alpha, beta, ctx) {
+    checkDeadline(ctx);
+    if (depth === 0) {
+      if (ctx.quiescence) return quiescence(state, alpha, beta, ctx, 0);
+      // 无静态搜索时保留旧行为：层界先判将死/逼和再评估
+      if (legalMoves(state).length === 0) {
+        if (isInCheck(state, state.turn)) {
+          return state.turn === 'w' ? -MATE_SCORE : MATE_SCORE;
+        }
+        return 0;
+      }
+      return evaluate(state);
+    }
     var moves = legalMoves(state);
     if (moves.length === 0) {
       if (isInCheck(state, state.turn)) {
@@ -2641,13 +4898,12 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
       }
       return 0; // 逼和
     }
-    if (depth === 0) return evaluate(state);
     orderMoves(moves);
     var i, score;
     if (state.turn === 'w') {
       var bestW = -Infinity;
       for (i = 0; i < moves.length; i++) {
-        score = alphaBeta(applyUnchecked(state, moves[i]), depth - 1, alpha, beta);
+        score = alphaBeta(applyUnchecked(state, moves[i]), depth - 1, alpha, beta, ctx);
         if (score > bestW) bestW = score;
         if (bestW > alpha) alpha = bestW;
         if (alpha >= beta) break;
@@ -2656,7 +4912,7 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     }
     var bestB = Infinity;
     for (i = 0; i < moves.length; i++) {
-      score = alphaBeta(applyUnchecked(state, moves[i]), depth - 1, alpha, beta);
+      score = alphaBeta(applyUnchecked(state, moves[i]), depth - 1, alpha, beta, ctx);
       if (score < bestB) bestB = score;
       if (bestB < beta) beta = bestB;
       if (alpha >= beta) break;
@@ -2664,28 +4920,131 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     return bestB;
   }
 
-  /* 为当前行棋方选一步（默认搜索 2 层）；无合法走法返回 null */
-  function findBestMove(state, depth) {
-    var searchDepth = typeof depth === 'number' ? depth : 2;
-    var moves = orderMoves(legalMoves(state));
-    if (!moves.length) return null;
-    var maximizing = state.turn === 'w';
-    var bestScore = maximizing ? -Infinity : Infinity;
-    var bestMoves = [];
+  /*
+   * 根节点逐着评分。初级/中级要按确切分做失误/窗口随机，逐着全窗口；
+   * 高级以上用 alpha/beta 窗口收紧剪枝（未刷新最优的着法分数只是界，标 exact:false，
+   * 选步时只在 exact 着法中挑；迭代加深排序仍可用这些界）。
+   */
+  function scoreRootMoves(state, moves, depth, ctx, exactRoot) {
     var alpha = -Infinity, beta = Infinity;
-    for (var i = 0; i < moves.length; i++) {
-      var score = alphaBeta(applyUnchecked(state, moves[i]), searchDepth - 1, alpha, beta);
-      if (maximizing ? score > bestScore : score < bestScore) {
-        bestScore = score;
-        bestMoves = [moves[i]];
-      } else if (score === bestScore) {
-        bestMoves.push(moves[i]);
-      }
-      if (maximizing && bestScore > alpha) alpha = bestScore;
-      if (!maximizing && bestScore < beta) beta = bestScore;
+    return moves.map(function (move) {
+      var alphaBefore = alpha, betaBefore = beta;
+      var score = alphaBeta(applyUnchecked(state, move), depth - 1,
+        exactRoot ? -Infinity : alpha, exactRoot ? Infinity : beta, ctx);
+      var exact = exactRoot ||
+        (state.turn === 'w' ? score > alphaBefore : score < betaBefore);
+      if (state.turn === 'w' && score > alpha) alpha = score;
+      if (state.turn === 'b' && score < beta) beta = score;
+      return { move: move, score: score, exact: exact };
+    });
+  }
+
+  function sortScored(scored, turn) {
+    return scored.slice().sort(function (a, b) {
+      return turn === 'w' ? b.score - a.score : a.score - b.score;
+    });
+  }
+
+  function pickScored(scored, turn, cfg, random) {
+    var sorted = sortScored(scored, turn);
+    var bestScore = sorted[0].score;
+    function diff(entry) { return turn === 'w' ? bestScore - entry.score : entry.score - bestScore; }
+    function pickUniform(pool) {
+      return pool[Math.min(pool.length - 1, Math.floor(random() * pool.length))];
     }
-    // 同分随机挑一步，避免每局一模一样
-    return bestMoves[Math.floor(Math.random() * bestMoves.length)];
+    // 随机失误：初级任意合法步，中级仅限窗口内的次优步
+    if (cfg.blunderRate > 0 && random() < cfg.blunderRate) {
+      if (cfg.blunderAny) return pickUniform(sorted);
+      var blunderPool = sorted.filter(function (e) {
+        return diff(e) > 0 && diff(e) <= cfg.blunderWindow;
+      });
+      if (blunderPool.length) return pickUniform(blunderPool);
+    }
+    var pool = sorted.filter(function (e) { return e.exact && diff(e) <= cfg.pickWindow; });
+    return pickUniform(pool);
+  }
+
+  /*
+   * 为当前行棋方选一步，返回明细：
+   * { move, difficulty, label, depth（实际完成层数）, score, book（是否走开局库）,
+   *   timedOut, nodes, elapsedMs }；无合法走法时 move 为 null。
+   * options: { random: 随机源（测试注入）, timeLimitMs: 覆盖档位时限 }
+   */
+  function chooseAiMove(state, difficulty, options) {
+    var opts = options || {};
+    if (difficulty && typeof difficulty === 'object' && !options &&
+        (difficulty.random || difficulty.timeLimitMs)) {
+      opts = difficulty;
+    }
+    var cfg = resolveDifficulty(difficulty);
+    var random = typeof opts.random === 'function' ? opts.random : Math.random;
+    var start = Date.now();
+    var moves = orderMoves(legalMoves(state));
+    var result = {
+      move: null, difficulty: cfg.id, label: cfg.label, depth: 0, score: null,
+      book: false, timedOut: false, nodes: 0, elapsedMs: 0
+    };
+    if (!moves.length) return result;
+
+    if (cfg.book) {
+      var bookMove = findBookMove(state, random);
+      if (bookMove) {
+        result.move = bookMove;
+        result.book = true;
+        result.elapsedMs = Date.now() - start;
+        return result;
+      }
+    }
+
+    var timeLimitMs = typeof opts.timeLimitMs === 'number' ? opts.timeLimitMs : cfg.timeLimitMs;
+    var ctx = {
+      quiescence: !!cfg.quiescence,
+      deadline: timeLimitMs > 0 ? start + timeLimitMs : 0,
+      nodes: 0
+    };
+    var exactRoot = cfg.blunderRate > 0 || cfg.pickWindow > 0;
+    var scored = null;
+    var completedDepth = 0;
+    try {
+      if (timeLimitMs > 0) {
+        // 迭代加深：逐层完成并用上一层分数重排根着法；超时抛哨兵，保留上一层结果
+        for (var d = 1; d <= cfg.depth; d++) {
+          if (scored) {
+            moves = sortScored(scored, state.turn).map(function (e) { return e.move; });
+          }
+          scored = scoreRootMoves(state, moves, d, ctx, exactRoot);
+          completedDepth = d;
+        }
+      } else {
+        scored = scoreRootMoves(state, moves, cfg.depth, ctx, exactRoot);
+        completedDepth = cfg.depth;
+      }
+    } catch (e) {
+      if (e !== SEARCH_TIMEOUT) throw e;
+      result.timedOut = true;
+    }
+    result.nodes = ctx.nodes;
+    result.elapsedMs = Date.now() - start;
+    if (!scored) {
+      // 连第 1 层都没跑完（时限极短时）：退回吃子优先排序的第一着，保证合法
+      result.move = moves[0];
+      return result;
+    }
+    var chosen = pickScored(scored, state.turn, cfg, random);
+    result.move = chosen.move;
+    result.score = chosen.score;
+    result.depth = completedDepth;
+    result.timedOut = result.timedOut || completedDepth < cfg.depth;
+    return result;
+  }
+
+  /*
+   * 为当前行棋方选一步（无合法走法返回 null）。
+   * findBestMove(state) 默认中级；findBestMove(state, 2) 旧式固定层数；
+   * findBestMove(state, 'master' | '大师') 按档位。
+   */
+  function findBestMove(state, difficulty, options) {
+    return chooseAiMove(state, difficulty, options).move;
   }
 
   /* ---------------- UI ---------------- */
@@ -2700,6 +5059,7 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     var selected = null;     // [r,c]
     var selectedMoves = [];
     var mode = 'ai';         // 'ai' = 玩家执白 vs AI 执黑；'2p' = 双人
+    var difficulty = DEFAULT_DIFFICULTY; // AI 难度档位 id，默认中级
     var aiTimer = null;
     var aiToken = 0;         // 取消待执行的 AI 落子（重开/悔棋/换模式）
 
@@ -2730,6 +5090,36 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     });
     wrap.appendChild(modeBar);
 
+    // AI 难度选择（五档，默认中级；双人模式下不生效；对局中切换立即按新档位思考）
+    var difficultyBar = document.createElement('div');
+    difficultyBar.style.cssText = 'display:flex;gap:6px;justify-content:center;' +
+      'align-items:center;flex-wrap:wrap;margin:0 0 10px;';
+    var difficultyCaption = document.createElement('span');
+    difficultyCaption.textContent = 'AI 难度：';
+    difficultyCaption.style.cssText = 'font-size:14px;color:#8a7a63;';
+    difficultyBar.appendChild(difficultyCaption);
+    var difficultyButtons = {};
+    DIFFICULTIES.forEach(function (cfg) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.textContent = cfg.label;
+      btn.style.cssText = 'padding:6px 11px;font-size:14px;border-radius:999px;cursor:pointer;' +
+        'border:2px solid #e7dcc6;background:#fff;color:#2b2118;';
+      btn.addEventListener('click', function () {
+        if (difficulty === cfg.id) return;
+        difficulty = cfg.id;
+        render();
+        // 正轮到 AI 时按新难度重新思考
+        if (mode === 'ai' && state.turn === 'b' && !gameStatus(state).over) {
+          cancelAi();
+          maybeAiMove();
+        }
+      });
+      difficultyButtons[cfg.id] = btn;
+      difficultyBar.appendChild(btn);
+    });
+    wrap.appendChild(difficultyBar);
+
     // 状态栏
     var statusBar = document.createElement('div');
     statusBar.style.cssText = 'text-align:center;font-size:16px;font-weight:600;' +
@@ -2739,7 +5129,7 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     // 棋盘
     var boardEl = document.createElement('div');
     boardEl.style.cssText = 'display:grid;grid-template-columns:repeat(8,1fr);' +
-      'width:min(94vw,480px);aspect-ratio:1/1;margin:0 auto;' +
+      'width:min(96vw,520px);aspect-ratio:1/1;margin:0 auto;' +
       'border:3px solid #8a6d3b;border-radius:6px;overflow:hidden;' +
       'box-shadow:0 6px 18px rgba(120,90,40,.25);touch-action:manipulation;';
     wrap.appendChild(boardEl);
@@ -2851,6 +5241,14 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
         modeButtons[key].style.background = active ? '#c89b5a' : '#fff';
         modeButtons[key].style.color = active ? '#fff' : '#2b2118';
         modeButtons[key].style.borderColor = active ? '#c89b5a' : '#e7dcc6';
+      });
+      // 难度按钮高亮（双人模式下整栏变淡，表示不生效）
+      difficultyBar.style.opacity = mode === 'ai' ? '1' : '0.45';
+      Object.keys(difficultyButtons).forEach(function (key) {
+        var active = key === difficulty;
+        difficultyButtons[key].style.background = active ? '#2e7d32' : '#fff';
+        difficultyButtons[key].style.color = active ? '#fff' : '#2b2118';
+        difficultyButtons[key].style.borderColor = active ? '#2e7d32' : '#e7dcc6';
       });
 
       var status = gameStatus(state);
@@ -2982,11 +5380,11 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     function maybeAiMove() {
       if (mode !== 'ai' || state.turn !== 'b') return;
       if (gameStatus(state).over) return;
-      statusBar.textContent = '黑方（AI）思考中…';
+      statusBar.textContent = '黑方（AI·' + difficultyById(difficulty).label + '）思考中…';
       var token = ++aiToken;
       aiTimer = setTimeout(function () {
         if (token !== aiToken) return; // 已重开/悔棋，作废
-        var move = findBestMove(state, 2);
+        var move = findBestMove(state, difficulty);
         if (move) doMove(move);
       }, 350);
     }
@@ -3035,6 +5433,12 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     // 附加导出（测试 / 调试用）
     evaluate: evaluate,
     findBestMove: findBestMove,
+    chooseAiMove: chooseAiMove,
+    findBookMove: findBookMove,
+    moveToUci: moveToUci,
+    DIFFICULTIES: DIFFICULTIES,
+    DEFAULT_DIFFICULTY: DEFAULT_DIFFICULTY,
+    OPENING_BOOK: OPENING_BOOK,
     isInCheck: isInCheck
   };
 
@@ -3046,7 +5450,7 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     window.Games.chess = {
       id: 'chess',
       title: '国际象棋',
-      desc: '完整规则 · 双人/简单AI',
+      desc: '完整规则 · 双人/AI五档难度',
       mount: mount
     };
   }
@@ -3054,7 +5458,1130 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
 
 </script>
 <script>
-var ORDER=[['gomoku','⚫'],['xiangqi','帥'],['jungle','🦁'],['go','⚪'],['chess','♞']];
+'use strict';
+/*
+ * 军棋 / 陆战棋 (Junqi / Luzhanqi)
+ * 12 行 x 5 列。蓝方在上（行 0..5），红方在下（行 6..11），红方先行。
+ * 坐标 board[row][col]，row 0..11（上→下），col 0..4（左→右）。
+ *
+ * 棋盘示意（每方半场 6 行；◎=行营，▣=大本营，═/║=铁路，·=兵站）：
+ *        col:  0    1    2    3    4
+ *   蓝 row0:   ·    ▣    ·    ▣    ·     <- 大本营 (0,1)(0,3)，军旗居其一
+ *      row1:   ═════╪════╪════╪═════     <- 铁路横线
+ *      row2:   ║    ◎    ·    ◎    ║
+ *      row3:   ║    ·    ◎    ·    ║     <- 行营共 5 个/方，X 形
+ *      row4:   ║    ◎    ·    ◎    ║
+ *      row5:   ═════╪════╪════╪═════     <- 前线铁路横线
+ *              山 界（仅 col 0/2/4 可越，col 1/3 不通）
+ *   红 row6:   ═════╪════╪════╪═════     <- 前线铁路横线
+ *      row7:   ║    ◎    ·    ◎    ║
+ *      row8:   ║    ·    ◎    ·    ║
+ *      row9:   ║    ◎    ·    ◎    ║
+ *      row10:  ═════╪════╪════╪═════     <- 铁路横线
+ *      row11:  ·    ▣    ·    ▣    ·     <- 大本营 (11,1)(11,3)
+ *   铁路纵线：col 0、col 4 在 row 1..10 贯通；col 2 仅 row5<->row6
+ *   一小段前线铁路（中线通道）。行营开局留空，其余 25 格为落点。
+ *
+ * 编制（每方 25 子）：司令1 军长1 师长2 旅长2 团长2 营长2 连长3
+ *   排长3 工兵3 炸弹2 地雷3 军旗1。
+ * 布阵约束：军旗在大本营；地雷只在最后两行；炸弹不在第一行（前线行）；
+ *   行营开局不放子。
+ * 行棋：公路一格（直行相邻；斜行仅限与行营相邻的斜线）；铁路上非工兵
+ *   沿直线任意格不可转弯，工兵可沿铁路任意转弯（BFS）；地雷、军旗
+ *   不可移动；进入大本营的棋子不可再移动；行营内棋子不可被攻击
+ *   （但可正常走出、吃出）。
+ * 吃子：司令>军长>师长>旅长>团长>营长>连长>排长>工兵，大吃小、
+ *   同级同归于尽；工兵挖地雷（雷灭工兵存），其余子（包括炸弹）碰雷
+ *   同归于尽；炸弹碰任何子同归于尽（夺军旗除外）；吃掉军旗获胜；
+ *   司令阵亡则该方军旗亮出（revealed）。
+ */
+(function () {
+  var ROWS = 12, COLS = 5;
+
+  var TYPES = {
+    commander: { name: '司令', rank: 9, count: 1, value: 1000 },
+    army:      { name: '军长', rank: 8, count: 1, value: 800 },
+    division:  { name: '师长', rank: 7, count: 2, value: 600 },
+    brigade:   { name: '旅长', rank: 6, count: 2, value: 480 },
+    regiment:  { name: '团长', rank: 5, count: 2, value: 380 },
+    battalion: { name: '营长', rank: 4, count: 2, value: 300 },
+    company:   { name: '连长', rank: 3, count: 3, value: 220 },
+    platoon:   { name: '排长', rank: 2, count: 3, value: 150 },
+    engineer:  { name: '工兵', rank: 1, count: 3, value: 190 },
+    bomb:      { name: '炸弹', rank: 0, count: 2, value: 360 },
+    mine:      { name: '地雷', rank: 0, count: 3, value: 240 },
+    flag:      { name: '军旗', rank: 0, count: 1, value: 2000 },
+    unknown:   { name: '未知', rank: 4, count: 0, value: 300 }
+  };
+  var TYPE_ORDER = ['commander', 'army', 'division', 'brigade', 'regiment',
+    'battalion', 'company', 'platoon', 'engineer', 'bomb', 'mine', 'flag'];
+
+  var CAMPS = {
+    blue: [[2, 1], [2, 3], [3, 2], [4, 1], [4, 3]],
+    red: [[7, 1], [7, 3], [8, 2], [9, 1], [9, 3]]
+  };
+  var HEADQUARTERS = {
+    blue: [[0, 1], [0, 3]],
+    red: [[11, 1], [11, 3]]
+  };
+  var RAIL_ROWS = { 1: true, 5: true, 6: true, 10: true };
+
+  function opponent(side) { return side === 'red' ? 'blue' : 'red'; }
+  function inBounds(r, c) { return r >= 0 && r < ROWS && c >= 0 && c < COLS; }
+  function key(r, c) { return r + ',' + c; }
+  function inList(list, r, c) {
+    for (var i = 0; i < list.length; i++) if (list[i][0] === r && list[i][1] === c) return true;
+    return false;
+  }
+  function isCamp(r, c) { return inList(CAMPS.blue, r, c) || inList(CAMPS.red, r, c); }
+  function campOwner(r, c) {
+    if (inList(CAMPS.blue, r, c)) return 'blue';
+    if (inList(CAMPS.red, r, c)) return 'red';
+    return null;
+  }
+  function isHeadquarters(r, c, side) {
+    if (side) return inList(HEADQUARTERS[side], r, c);
+    return isHeadquarters(r, c, 'red') || isHeadquarters(r, c, 'blue');
+  }
+  function headquartersOwner(r, c) {
+    if (isHeadquarters(r, c, 'blue')) return 'blue';
+    if (isHeadquarters(r, c, 'red')) return 'red';
+    return null;
+  }
+  // 是否铁路格（横线行 / 两侧纵线 row1..10 / 中线前线段 (5,2)(6,2)）
+  function isRail(r, c) {
+    if (!inBounds(r, c)) return false;
+    if (RAIL_ROWS[r]) return true;
+    if ((c === 0 || c === 4) && r >= 1 && r <= 10) return true;
+    if (c === 2 && (r === 5 || r === 6)) return true;
+    return false;
+  }
+  // 两相邻格之间是否有铁路线段
+  function railEdge(r1, c1, r2, c2) {
+    if (Math.abs(r1 - r2) + Math.abs(c1 - c2) !== 1) return false;
+    if (r1 === r2) return !!RAIL_ROWS[r1]; // 横向：只在铁路横线行
+    // 纵向：两侧纵线 row1..10 内；中线仅 5<->6
+    if (c1 === 0 || c1 === 4) {
+      var lo = Math.min(r1, r2), hi = Math.max(r1, r2);
+      return lo >= 1 && hi <= 10;
+    }
+    if (c1 === 2) return Math.min(r1, r2) === 5 && Math.max(r1, r2) === 6;
+    return false;
+  }
+  // 山界：row5<->row6 之间 col1、col3 不通
+  function crossesMountain(r1, c1, r2, c2) {
+    return Math.min(r1, r2) === 5 && Math.max(r1, r2) === 6 && c1 === c2 && (c1 === 1 || c1 === 3);
+  }
+  // 公路线相邻：直行一格（山界除外）；斜行仅当一端是行营
+  function roadAdjacent(r1, c1, r2, c2) {
+    var dr = Math.abs(r1 - r2), dc = Math.abs(c1 - c2);
+    if (dr > 1 || dc > 1 || (dr === 0 && dc === 0)) return false;
+    if (dr === 1 && dc === 1) return isCamp(r1, c1) || isCamp(r2, c2);
+    return !crossesMountain(r1, c1, r2, c2);
+  }
+
+  function makePiece(side, type) {
+    var t = TYPES[type];
+    return { side: side, type: type, name: t.name, rank: t.rank, revealed: false };
+  }
+  function clonePiece(p) {
+    if (!p) return null;
+    var q = { side: p.side, type: p.type, name: p.name || TYPES[p.type].name,
+      rank: p.rank != null ? p.rank : TYPES[p.type].rank, revealed: !!p.revealed };
+    if (p.value != null) q.value = p.value;
+    return q;
+  }
+  function emptyBoard() {
+    var b = [];
+    for (var r = 0; r < ROWS; r++) {
+      var row = [];
+      for (var c = 0; c < COLS; c++) row.push(null);
+      b.push(row);
+    }
+    return b;
+  }
+  function cloneBoard(board) {
+    return board.map(function (row) { return row.map(clonePiece); });
+  }
+  function pieceValue(p) {
+    if (!p) return 0;
+    if (p.value != null) return p.value;
+    return TYPES[p.type] ? TYPES[p.type].value : 0;
+  }
+  function isMovableType(type) { return type !== 'mine' && type !== 'flag'; }
+
+  // ---------- 布阵 ----------
+  // 预设阵型模板：d=0 为底行（大本营行），d=5 为前线行；null=行营留空。
+  // 军旗在左大本营，右大本营放地雷，司令居中靠后，工兵/小子靠前探路。
+  var PRESET = [
+    ['battalion', 'flag', 'regiment', 'mine', 'company'],
+    ['mine', 'division', 'bomb', 'army', 'mine'],
+    ['engineer', null, 'commander', null, 'engineer'],
+    ['brigade', 'platoon', null, 'platoon', 'brigade'],
+    ['division', null, 'battalion', null, 'bomb'],
+    ['engineer', 'company', 'platoon', 'company', 'regiment']
+  ];
+  function placePreset(board, side) {
+    for (var d = 0; d < 6; d++) {
+      var r = side === 'blue' ? d : 11 - d;
+      for (var c = 0; c < COLS; c++) {
+        var type = PRESET[d][c];
+        if (type) board[r][c] = makePiece(side, type);
+      }
+    }
+  }
+  function initialBoard() {
+    var b = emptyBoard();
+    placePreset(b, 'blue');
+    placePreset(b, 'red');
+    return b;
+  }
+
+  function shuffle(list, rng) {
+    var a = list.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(rng() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  // 合法随机布阵：满足军旗/地雷/炸弹/行营约束，其余随机。
+  function randomSide(board, side, rng) {
+    var rows = [];
+    for (var d = 0; d < 6; d++) rows.push(side === 'blue' ? d : 11 - d);
+    var backRows = [rows[0], rows[1]];
+    var frontRow = rows[5];
+    var stations = [];
+    rows.forEach(function (r) {
+      for (var c = 0; c < COLS; c++) if (!isCamp(r, c)) stations.push([r, c]);
+    });
+    var used = {};
+    function take(cells) {
+      var cell = cells[Math.floor(rng() * cells.length)];
+      used[key(cell[0], cell[1])] = true;
+      return cell;
+    }
+    // 军旗：大本营二选一
+    var flagCell = take(HEADQUARTERS[side]);
+    board[flagCell[0]][flagCell[1]] = makePiece(side, 'flag');
+    // 地雷 3：最后两行空位
+    var mineCells = shuffle(stations.filter(function (cell) {
+      return backRows.indexOf(cell[0]) >= 0 && !used[key(cell[0], cell[1])];
+    }), rng).slice(0, 3);
+    mineCells.forEach(function (cell) {
+      used[key(cell[0], cell[1])] = true;
+      board[cell[0]][cell[1]] = makePiece(side, 'mine');
+    });
+    // 其余子：炸弹不在前线行，先给炸弹挑非前线空位
+    var rest = [];
+    TYPE_ORDER.forEach(function (type) {
+      if (type === 'flag' || type === 'mine') return;
+      for (var i = 0; i < TYPES[type].count; i++) rest.push(type);
+    });
+    var free = stations.filter(function (cell) { return !used[key(cell[0], cell[1])]; });
+    var nonFront = shuffle(free.filter(function (cell) { return cell[0] !== frontRow; }), rng);
+    var bombCells = nonFront.slice(0, 2);
+    bombCells.forEach(function (cell) {
+      used[key(cell[0], cell[1])] = true;
+      board[cell[0]][cell[1]] = makePiece(side, 'bomb');
+    });
+    rest = rest.filter(function (t) { return t !== 'bomb'; });
+    var remaining = shuffle(stations.filter(function (cell) {
+      return !used[key(cell[0], cell[1])];
+    }), rng);
+    shuffle(rest, rng).forEach(function (type, i) {
+      var cell = remaining[i];
+      board[cell[0]][cell[1]] = makePiece(side, type);
+    });
+  }
+  function randomBoard(rng) {
+    rng = typeof rng === 'function' ? rng : Math.random;
+    var b = emptyBoard();
+    randomSide(b, 'blue', rng);
+    randomSide(b, 'red', rng);
+    return b;
+  }
+
+  // 校验某方布阵是否合法（编制数量 + 位置约束），返回 {ok, errors[]}
+  function validateLayout(board, side) {
+    var errors = [];
+    var counts = {};
+    var rows = side === 'blue' ? [0, 1, 2, 3, 4, 5] : [6, 7, 8, 9, 10, 11];
+    var backRows = side === 'blue' ? [0, 1] : [11, 10];
+    var frontRow = side === 'blue' ? 5 : 6;
+    for (var r = 0; r < ROWS; r++) {
+      for (var c = 0; c < COLS; c++) {
+        var p = board[r][c];
+        if (!p || p.side !== side) continue;
+        counts[p.type] = (counts[p.type] || 0) + 1;
+        if (rows.indexOf(r) < 0) errors.push(p.name + '不在己方半场 (' + r + ',' + c + ')');
+        if (isCamp(r, c)) errors.push(p.name + '开局不能在行营 (' + r + ',' + c + ')');
+        if (p.type === 'flag' && !isHeadquarters(r, c, side)) errors.push('军旗须在大本营');
+        if (p.type === 'mine' && backRows.indexOf(r) < 0) errors.push('地雷只能在最后两行');
+        if (p.type === 'bomb' && r === frontRow) errors.push('炸弹不能在第一行');
+      }
+    }
+    TYPE_ORDER.forEach(function (type) {
+      if ((counts[type] || 0) !== TYPES[type].count) {
+        errors.push(TYPES[type].name + '数量应为' + TYPES[type].count + '，实际' + (counts[type] || 0));
+      }
+    });
+    return { ok: errors.length === 0, errors: errors };
+  }
+
+  // ---------- 吃子判定 ----------
+  /*
+   * combatOutcome(attacker, defender) -> 'attacker' | 'defender' | 'both'
+   * 夺军旗（含炸弹/工兵夺旗）判 attacker；工兵挖雷 attacker；
+   * 其余碰雷 both；炸弹参与（攻或守）both；其余比等级，同级 both。
+   */
+  function combatOutcome(attacker, defender) {
+    if (!defender) return 'attacker';
+    if (defender.type === 'flag') return 'attacker';
+    if (defender.type === 'mine') return attacker.type === 'engineer' ? 'attacker' : 'both';
+    if (attacker.type === 'bomb' || defender.type === 'bomb') return 'both';
+    var ar = attacker.rank != null ? attacker.rank : TYPES[attacker.type].rank;
+    var dr = defender.rank != null ? defender.rank : TYPES[defender.type].rank;
+    if (ar > dr) return 'attacker';
+    if (ar < dr) return 'defender';
+    return 'both';
+  }
+
+  // ---------- 走法生成 ----------
+  function movesForPiece(board, r, c) {
+    var piece = board[r] && board[r][c];
+    if (!piece || !isMovableType(piece.type)) return [];
+    if (isHeadquarters(r, c)) return []; // 入大本营不可再移动
+    var seen = {};
+    var moves = [];
+    function add(tr, tc) {
+      var k = key(tr, tc);
+      if (seen[k]) return;
+      seen[k] = true;
+      var target = board[tr][tc];
+      moves.push({
+        from: [r, c], to: [tr, tc],
+        piece: clonePiece(piece),
+        captured: target ? clonePiece(target) : null
+      });
+    }
+    function canLand(tr, tc) {
+      var target = board[tr][tc];
+      if (!target) return true;
+      if (target.side === piece.side) return false;
+      if (isCamp(tr, tc)) return false; // 行营内棋子不可被攻击
+      return true;
+    }
+    // 公路一格
+    for (var dr = -1; dr <= 1; dr++) {
+      for (var dc = -1; dc <= 1; dc++) {
+        if (dr === 0 && dc === 0) continue;
+        var nr = r + dr, nc = c + dc;
+        if (!inBounds(nr, nc)) continue;
+        if (!roadAdjacent(r, c, nr, nc)) continue;
+        if (canLand(nr, nc)) add(nr, nc);
+      }
+    }
+    // 铁路
+    if (isRail(r, c)) {
+      if (piece.type === 'engineer') {
+        // 工兵：沿铁路 BFS，可任意转弯；空格可通行，敌子为终点不可穿过
+        var visited = {};
+        visited[key(r, c)] = true;
+        var queue = [[r, c]];
+        while (queue.length) {
+          var cur = queue.shift();
+          var dirs = [[-1, 0], [1, 0], [0, -1], [0, 1]];
+          for (var i = 0; i < dirs.length; i++) {
+            var tr = cur[0] + dirs[i][0], tc = cur[1] + dirs[i][1];
+            if (!inBounds(tr, tc) || visited[key(tr, tc)]) continue;
+            if (!railEdge(cur[0], cur[1], tr, tc)) continue;
+            visited[key(tr, tc)] = true;
+            var target = board[tr][tc];
+            if (!target) { add(tr, tc); queue.push([tr, tc]); }
+            else if (target.side !== piece.side && canLand(tr, tc)) add(tr, tc);
+          }
+        }
+      } else {
+        // 非工兵：沿铁路直线任意格，不可转弯，不可越子
+        var dirs2 = [[-1, 0], [1, 0], [0, -1], [0, 1]];
+        for (var d = 0; d < dirs2.length; d++) {
+          var cr = r, cc = c;
+          while (true) {
+            var tr2 = cr + dirs2[d][0], tc2 = cc + dirs2[d][1];
+            if (!inBounds(tr2, tc2) || !railEdge(cr, cc, tr2, tc2)) break;
+            var t2 = board[tr2][tc2];
+            if (t2) {
+              if (t2.side !== piece.side && canLand(tr2, tc2)) add(tr2, tc2);
+              break;
+            }
+            add(tr2, tc2);
+            cr = tr2; cc = tc2;
+          }
+        }
+      }
+    }
+    return moves;
+  }
+
+  /*
+   * legalMoves(board, side)      -> 该方全部合法步
+   * legalMoves(board, row, col)  -> 该格棋子的合法步
+   * legalMoves(board, [row,col]) -> 同上
+   * 注意：军棋可攻击任何敌子（不论大小），胜负由 combatOutcome 判定；
+   * 仅行营内敌子不可攻击。
+   */
+  function legalMoves(board, sideOrRow, col) {
+    if (typeof sideOrRow === 'number') return movesForPiece(board, sideOrRow, col);
+    if (Array.isArray(sideOrRow)) return movesForPiece(board, sideOrRow[0], sideOrRow[1]);
+    var all = [];
+    for (var r = 0; r < ROWS; r++) {
+      for (var c = 0; c < COLS; c++) {
+        var p = board[r][c];
+        if (p && p.side === sideOrRow) all = all.concat(movesForPiece(board, r, c));
+      }
+    }
+    return all;
+  }
+
+  function normalizeMove(move) {
+    if (!move) return null;
+    var from = move.from || (move.fromRow != null ? [move.fromRow, move.fromCol] : null);
+    var to = move.to || (move.toRow != null ? [move.toRow, move.toCol] : null);
+    if (!from || !to) return null;
+    return { from: [from[0], from[1]], to: [to[0], to[1]] };
+  }
+
+  // 司令阵亡 -> 该方军旗亮出（在新棋盘上标记）
+  function revealFlagIfCommanderDead(board, deadPiece) {
+    if (!deadPiece || deadPiece.type !== 'commander') return false;
+    for (var r = 0; r < ROWS; r++) {
+      for (var c = 0; c < COLS; c++) {
+        var p = board[r][c];
+        if (p && p.side === deadPiece.side && p.type === 'flag') {
+          board[r][c] = clonePiece(p);
+          board[r][c].revealed = true;
+          return true;
+        }
+      }
+    }
+    return false;
+  }
+
+  /*
+   * applyMoveWithResult(board, move) -> {board, battle, winner}
+   * battle 为 null（单纯移动）或 {attacker, defender, outcome,
+   *   flagRevealed: [side...]}；交战双方棋子均标记 revealed（暗棋翻开判定）。
+   * 不修改入参；非法步抛 Error。
+   */
+  function applyMoveWithResult(board, move) {
+    var m = normalizeMove(move);
+    if (!m) throw new Error('invalid move');
+    var fr = m.from[0], fc = m.from[1], tr = m.to[0], tc = m.to[1];
+    if (!inBounds(fr, fc) || !inBounds(tr, tc)) throw new Error('move out of bounds');
+    var piece = board[fr][fc];
+    if (!piece) throw new Error('no piece at from');
+    var legal = movesForPiece(board, fr, fc);
+    var ok = legal.some(function (x) { return x.to[0] === tr && x.to[1] === tc; });
+    if (!ok) {
+      throw new Error('illegal move: ' + piece.name + ' (' + fr + ',' + fc + ') -> (' + tr + ',' + tc + ')');
+    }
+    return applyResolved(board, m);
+  }
+
+  // 已确认合法时的落子+战斗结算（搜索内部复用，不再校验）
+  function applyResolved(board, m) {
+    var fr = m.from[0], fc = m.from[1], tr = m.to[0], tc = m.to[1];
+    var next = board.map(function (row) { return row.slice(); });
+    var attacker = clonePiece(board[fr][fc]);
+    var defender = board[tr][tc] ? clonePiece(board[tr][tc]) : null;
+    next[fr][fc] = null;
+    var battle = null;
+    if (!defender) {
+      next[tr][tc] = attacker;
+    } else {
+      attacker.revealed = true;
+      defender.revealed = true;
+      var outcome = combatOutcome(attacker, defender);
+      battle = { attacker: attacker, defender: defender, outcome: outcome, flagRevealed: [] };
+      if (outcome === 'attacker') next[tr][tc] = attacker;
+      else if (outcome === 'defender') next[tr][tc] = defender;
+      else next[tr][tc] = null;
+      // 司令阵亡亮军旗
+      var dead = [];
+      if (outcome !== 'attacker') dead.push(attacker);
+      if (outcome !== 'defender') dead.push(defender);
+      dead.forEach(function (p) {
+        if (revealFlagIfCommanderDead(next, p)) battle.flagRevealed.push(p.side);
+      });
+    }
+    return { board: next, battle: battle, winner: getWinner(next) };
+  }
+
+  function applyMove(board, move) {
+    return applyMoveWithResult(board, move).board;
+  }
+
+  // 胜负：军旗被夺，或一方无任何可动子。无胜者返回 null。
+  function getWinner(board) {
+    var flags = { red: false, blue: false };
+    var unknowns = { red: 0, blue: 0 }; // 暗棋感知局面：未知子可能就是军旗
+    var movable = { red: 0, blue: 0 };
+    var any = { red: 0, blue: 0 };
+    for (var r = 0; r < ROWS; r++) {
+      for (var c = 0; c < COLS; c++) {
+        var p = board[r][c];
+        if (!p) continue;
+        any[p.side]++;
+        if (p.type === 'flag') flags[p.side] = true;
+        if (p.type === 'unknown') unknowns[p.side]++;
+        if (isMovableType(p.type) && !isHeadquarters(r, c)) movable[p.side]++;
+      }
+    }
+    if (!any.red && !any.blue) return null;
+    if (any.blue && !flags.blue && !unknowns.blue) return 'red';
+    if (any.red && !flags.red && !unknowns.red) return 'blue';
+    if (movable.red === 0 && movable.blue > 0) return 'blue';
+    if (movable.blue === 0 && movable.red > 0) return 'red';
+    return null;
+  }
+
+  // ================= 暗棋信息推断 =================
+  /*
+   * unknownPool(board, side, deadPieces?)
+   * side 视角下对方未翻开棋子的可能构成：全编制 - 对方已翻开存活子
+   * - 已知阵亡子（deadPieces: [{side,type}] 或 type 字符串数组，指对方的）。
+   * 返回 {counts, total, expectedValue, expectedRank,
+   *       probabilities:{flag,mine,bomb,commander,...}}
+   */
+  function unknownPool(board, side, deadPieces) {
+    var enemy = opponent(side);
+    var counts = {};
+    TYPE_ORDER.forEach(function (t) { counts[t] = TYPES[t].count; });
+    for (var r = 0; r < ROWS; r++) {
+      for (var c = 0; c < COLS; c++) {
+        var p = board[r][c];
+        if (p && p.side === enemy && p.revealed && counts[p.type] > 0) counts[p.type]--;
+      }
+    }
+    (deadPieces || []).forEach(function (d) {
+      var type = typeof d === 'string' ? d : d.type;
+      var dSide = typeof d === 'string' ? enemy : d.side;
+      if (dSide === enemy && counts[type] > 0) counts[type]--;
+    });
+    var total = 0, valueSum = 0, rankSum = 0, movableCount = 0;
+    var probabilities = {};
+    TYPE_ORDER.forEach(function (t) {
+      total += counts[t];
+      valueSum += counts[t] * TYPES[t].value;
+      if (isMovableType(t) && t !== 'bomb') { rankSum += counts[t] * TYPES[t].rank; movableCount += counts[t]; }
+    });
+    TYPE_ORDER.forEach(function (t) {
+      probabilities[t] = total > 0 ? counts[t] / total : 0;
+    });
+    return {
+      counts: counts, total: total, probabilities: probabilities,
+      expectedValue: total > 0 ? valueSum / total : 0,
+      expectedRank: movableCount > 0 ? rankSum / movableCount : 4
+    };
+  }
+
+  /*
+   * perceivedBoard(board, side, deadPieces?)
+   * 暗棋下 side 能“看到”的局面：对方未翻开子替换为期望值 unknown 子
+   * （rank/value 取 unknownPool 期望），已翻开子与己方子保持真实。
+   * AI 在暗棋模式只在此局面搜索，不偷看真实子面。
+   */
+  function perceivedBoard(board, side, deadPieces) {
+    var pool = unknownPool(board, side, deadPieces);
+    var enemy = opponent(side);
+    return board.map(function (row) {
+      return row.map(function (p) {
+        if (!p) return null;
+        if (p.side === enemy && !p.revealed) {
+          return { side: enemy, type: 'unknown', name: '未知',
+            rank: pool.expectedRank, value: pool.expectedValue, revealed: false };
+        }
+        return clonePiece(p);
+      });
+    });
+  }
+
+  // ================= AI：五档难度 =================
+  // 初级随机为主；中级 1 层贪心；高级评估+2 层；大师 3 层；
+  // 特级大师 4 层迭代加深+时限截断（单步 <3 秒）。
+  // 暗棋：先转 perceivedBoard（未知子按剩余子力概率取期望），
+  // 根节点再按地雷/炸弹/军旗概率修正进攻收益。
+  var AI_DIFFICULTIES = [
+    { id: 'beginner',     name: '初级',     depth: 0, mistakeRate: 0.75, noise: 0 },
+    { id: 'intermediate', name: '中级',     depth: 1, mistakeRate: 0.10, noise: 18 },
+    { id: 'advanced',     name: '高级',     depth: 2, mistakeRate: 0.05, noise: 9 },
+    { id: 'master',       name: '大师',     depth: 3, mistakeRate: 0.02, noise: 4, timeLimitMs: 2000 },
+    { id: 'grandmaster',  name: '特级大师', depth: 4, mistakeRate: 0,    noise: 0, timeLimitMs: 2400 }
+  ];
+  var DIFFICULTY_ALIASES = {
+    1: 'beginner', 2: 'intermediate', 3: 'advanced', 4: 'master', 5: 'grandmaster',
+    easy: 'beginner', normal: 'intermediate', medium: 'intermediate', hard: 'advanced',
+    expert: 'master', 'grand-master': 'grandmaster',
+    '初级': 'beginner', '中级': 'intermediate', '高级': 'advanced',
+    '大师': 'master', '特级大师': 'grandmaster'
+  };
+  function normalizeDifficulty(difficulty) {
+    var d = difficulty;
+    if (d && typeof d === 'object') d = d.difficulty || d.level || d.id;
+    var id = DIFFICULTY_ALIASES[d] || d || 'intermediate';
+    for (var i = 0; i < AI_DIFFICULTIES.length; i++) {
+      if (AI_DIFFICULTIES[i].id === id) return AI_DIFFICULTIES[i];
+    }
+    return AI_DIFFICULTIES[1];
+  }
+  var WIN_SCORE = 100000;
+
+  /*
+   * 评估（side 视角）：子力差 + 推进/攻旗位置 + 行营/铁路位置
+   * + 工兵挖雷潜力 + 炸弹威慑。未知子按期望价值计。
+   */
+  function evaluateBoard(board, side) {
+    var winner = getWinner(board);
+    if (winner) return winner === side ? WIN_SCORE : -WIN_SCORE;
+    // 对方军旗位置（明棋/已亮旗时攻旗加分；未知则以大本营为目标）
+    var flagPos = { red: null, blue: null };
+    var r, c, p;
+    for (r = 0; r < ROWS; r++) for (c = 0; c < COLS; c++) {
+      p = board[r][c];
+      if (p && p.type === 'flag') flagPos[p.side] = [r, c];
+    }
+    function scoreSide(s) {
+      var enemy = opponent(s);
+      var target = flagPos[enemy] || HEADQUARTERS[enemy][0];
+      var total = 0;
+      for (var rr = 0; rr < ROWS; rr++) {
+        for (var cc = 0; cc < COLS; cc++) {
+          var q = board[rr][cc];
+          if (!q || q.side !== s) continue;
+          var v = pieceValue(q);
+          total += v;
+          if (!isMovableType(q.type)) continue;
+          // 推进：越深入对方半场、越接近军旗越好（大子推进权重更高）
+          var advance = s === 'red' ? (11 - rr) : rr;
+          total += advance * (2 + v / 220);
+          var dist = Math.abs(rr - target[0]) + Math.abs(cc - target[1]);
+          if (dist <= 4) total += (5 - dist) * (6 + v / 90);
+          if (isCamp(rr, cc)) total += 26; // 行营安全
+          if (isRail(rr, cc)) total += 7; // 铁路机动
+          if (q.type === 'engineer' && advance >= 6) total += 30; // 工兵深入挖雷
+          if (q.type === 'bomb' && advance >= 5) total += 18;
+        }
+      }
+      return total;
+    }
+    return scoreSide(side) - scoreSide(opponent(side));
+  }
+
+  function orderMoves(moves) {
+    return moves.slice().sort(function (a, b) {
+      function k(m) {
+        var s = 0;
+        if (m.captured) {
+          if (m.captured.type === 'flag') s += 100000;
+          var outcome = combatOutcome(m.piece, m.captured);
+          if (outcome === 'attacker') s += pieceValue(m.captured) * 10 - pieceValue(m.piece) / 10;
+          else if (outcome === 'both') s += (pieceValue(m.captured) - pieceValue(m.piece)) * 5;
+          else s -= pieceValue(m.piece) * 5;
+        }
+        return s;
+      }
+      return k(b) - k(a);
+    });
+  }
+
+  var SEARCH_TIMEOUT = { timeout: true };
+  function search(board, turn, depth, alpha, beta, rootSide, deadline, state) {
+    if ((++state.nodes & 511) === 0 && deadline && Date.now() > deadline) throw SEARCH_TIMEOUT;
+    var winner = getWinner(board);
+    if (winner) return winner === rootSide ? WIN_SCORE + depth * 1000 : -WIN_SCORE - depth * 1000;
+    if (depth === 0) return evaluateBoard(board, rootSide);
+    var moves = orderMoves(legalMoves(board, turn));
+    if (!moves.length) return turn === rootSide ? -WIN_SCORE - depth * 1000 : WIN_SCORE + depth * 1000;
+    var i, score;
+    if (turn === rootSide) {
+      var best = -Infinity;
+      for (i = 0; i < moves.length; i++) {
+        score = search(applyResolved(board, moves[i]).board, opponent(turn), depth - 1, alpha, beta, rootSide, deadline, state);
+        if (score > best) best = score;
+        if (best > alpha) alpha = best;
+        if (alpha >= beta) break;
+      }
+      return best;
+    }
+    var worst = Infinity;
+    for (i = 0; i < moves.length; i++) {
+      score = search(applyResolved(board, moves[i]).board, opponent(turn), depth - 1, alpha, beta, rootSide, deadline, state);
+      if (score < worst) worst = score;
+      if (worst < beta) beta = worst;
+      if (alpha >= beta) break;
+    }
+    return worst;
+  }
+
+  function scoreRootMoves(board, side, ordered, depth, deadline, state) {
+    var alpha = -Infinity, scored = [];
+    for (var i = 0; i < ordered.length; i++) {
+      var score = search(applyResolved(board, ordered[i]).board, opponent(side),
+        depth - 1, depth >= 3 ? alpha : -Infinity, Infinity, side, deadline, state);
+      scored.push({ move: ordered[i], score: score });
+      if (score > alpha) alpha = score;
+    }
+    return scored;
+  }
+
+  function pickRandom(list, rng) {
+    return list[Math.min(list.length - 1, Math.floor(rng() * list.length))];
+  }
+
+  /*
+   * aiChooseMove(board, side, difficulty?, options?)
+   * difficulty: 五档 id / 1..5 / 中文名 / {difficulty, timeLimitMs, random,
+   *   dark, deadPieces}；options 同样可传 {dark, deadPieces, random}。
+   * dark=true 时 AI 只看 perceivedBoard 并做概率修正。无合法步返回 null。
+   * 返回步的 from/to 在真实棋盘上合法（captured 为感知子面）。
+   */
+  function aiChooseMove(board, side, difficulty, options) {
+    var opts = {};
+    if (difficulty && typeof difficulty === 'object') opts = difficulty;
+    if (options && typeof options === 'object') {
+      for (var k in options) opts[k] = options[k];
+    }
+    var cfg = normalizeDifficulty(difficulty);
+    var rng = typeof opts.random === 'function' ? opts.random : Math.random;
+    var dark = !!(opts.dark || opts.mode === 'dark');
+    var pool = dark ? unknownPool(board, side, opts.deadPieces) : null;
+    var view = dark ? perceivedBoard(board, side, opts.deadPieces) : board;
+
+    var moves = legalMoves(view, side);
+    if (!moves.length) return null;
+    if (moves.length === 1) return moves[0];
+
+    // 暗棋根节点概率修正：进攻未知子时按雷/弹/旗概率调整期望
+    function darkAdjustment(m) {
+      if (!dark || !m.captured || m.captured.type !== 'unknown') return 0;
+      var pr = pool.probabilities;
+      var adj = 0;
+      var myValue = pieceValue(m.piece);
+      if (m.piece.type !== 'engineer') adj -= pr.mine * myValue * 0.9; // 撞雷同归
+      adj -= pr.bomb * myValue * 0.7; // 炸弹同归
+      if (isHeadquarters(m.to[0], m.to[1], opponent(side))) {
+        adj += (pr.flag * 24 + 0.35) * 900; // 大本营未知子很可能是军旗
+      } else {
+        adj += pr.flag * 400;
+      }
+      if (m.piece.type === 'engineer') adj += pr.mine * 160; // 工兵探雷收益
+      if (m.piece.type === 'commander') adj -= (pr.bomb + pr.mine) * 500; // 司令慎探
+      return adj;
+    }
+
+    if (cfg.id === 'beginner') {
+      var flagMoves = moves.filter(function (m) { return m.captured && m.captured.type === 'flag'; });
+      if (flagMoves.length && rng() < 0.85) return flagMoves[0];
+      var good = moves.filter(function (m) {
+        return m.captured && combatOutcome(m.piece, m.captured) === 'attacker' &&
+          pieceValue(m.captured) >= 380;
+      });
+      if (good.length && rng() < 0.7) return pickRandom(good, rng);
+      if (rng() < 0.8) return pickRandom(moves, rng);
+      // 偶尔认真一步：1 层评估
+      var bestM = null, bestS = -Infinity;
+      moves.forEach(function (m) {
+        var s = evaluateBoard(applyResolved(view, m).board, side) + darkAdjustment(m) + rng() * 60;
+        if (s > bestS) { bestS = s; bestM = m; }
+      });
+      return bestM;
+    }
+
+    var ordered = orderMoves(moves);
+    var scored = null;
+    if (cfg.depth >= 3) {
+      var limit = Math.min(opts.timeLimitMs || cfg.timeLimitMs, 2600);
+      var deadline = Date.now() + limit;
+      var state = { nodes: 0 };
+      for (var d = 1; d <= cfg.depth; d++) {
+        try {
+          scored = scoreRootMoves(view, side, ordered, d, deadline, state);
+        } catch (e) {
+          if (e !== SEARCH_TIMEOUT) throw e;
+          break;
+        }
+        ordered = scored.slice().sort(function (a, b) { return b.score - a.score; })
+          .map(function (x) { return x.move; });
+        if (Date.now() > deadline) break;
+      }
+      if (!scored) return ordered[0];
+    } else {
+      scored = scoreRootMoves(view, side, ordered, cfg.depth, null, { nodes: 0 });
+    }
+    scored.forEach(function (x) {
+      x.score += darkAdjustment(x.move) + (rng() * 2 - 1) * cfg.noise;
+    });
+    scored.sort(function (a, b) { return b.score - a.score; });
+    if (cfg.mistakeRate > 0 && scored.length > 1 && rng() < cfg.mistakeRate) {
+      var poolEnd = Math.max(2, Math.ceil(scored.length / 2));
+      var candidates = scored.slice(1, poolEnd).filter(function (x) {
+        return scored[0].score - x.score <= 420;
+      });
+      if (candidates.length) return pickRandom(candidates, rng).move;
+    }
+    return scored[0].move;
+  }
+
+  // ================= UI =================
+  function mount(container) {
+    container.innerHTML = '';
+    var mode = 'ai';        // 'ai' | 'pvp'，AI 执蓝，玩家执红
+    var visibility = 'open'; // 'open' 明棋 | 'dark' 暗棋
+    var difficulty = 'intermediate';
+    var board = initialBoard();
+    var turn = 'red';
+    var selected = null;
+    var history = []; // {board, turn, deadPieces, message}
+    var deadPieces = []; // 已阵亡子（暗棋推断用）
+    var winner = null;
+    var message = '';
+    var aiTimer = null;
+    var passOverlay = false; // 双人暗棋遮挡交接
+
+    var root = document.createElement('div');
+    root.style.cssText = 'font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;' +
+      'max-width:460px;margin:0 auto;padding:10px;box-sizing:border-box;color:#222;';
+
+    var bar = document.createElement('div');
+    bar.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center;margin-bottom:8px;';
+    function makeBtn(text) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = text;
+      b.style.cssText = 'padding:8px 12px;border:1px solid #999;border-radius:8px;background:#fff;' +
+        'font-size:15px;cursor:pointer;min-height:40px;touch-action:manipulation;';
+      return b;
+    }
+    var btnPvp = makeBtn('双人');
+    var btnAi = makeBtn('人机对战');
+    var btnOpen = makeBtn('明棋');
+    var btnDark = makeBtn('暗棋');
+    var btnUndo = makeBtn('悔棋');
+    var btnRestart = makeBtn('重开');
+    var btnPreset = makeBtn('预设布阵');
+    var btnRandom = makeBtn('随机布阵');
+    var diffLabel = document.createElement('label');
+    diffLabel.textContent = '难度 ';
+    diffLabel.style.cssText = 'font-size:15px;display:inline-flex;align-items:center;gap:4px;';
+    var diffSelect = document.createElement('select');
+    diffSelect.setAttribute('aria-label', '人机难度');
+    diffSelect.style.cssText = 'padding:8px;border:1px solid #999;border-radius:8px;background:#fff;' +
+      'font-size:15px;cursor:pointer;min-height:40px;touch-action:manipulation;';
+    AI_DIFFICULTIES.forEach(function (d) {
+      var opt = document.createElement('option');
+      opt.value = d.id;
+      opt.textContent = d.name;
+      diffSelect.appendChild(opt);
+    });
+    diffSelect.value = difficulty;
+    diffLabel.appendChild(diffSelect);
+    [btnPvp, btnAi, btnOpen, btnDark, diffLabel, btnUndo, btnRestart, btnPreset, btnRandom]
+      .forEach(function (el) { bar.appendChild(el); });
+    root.appendChild(bar);
+
+    var status = document.createElement('div');
+    status.style.cssText = 'text-align:center;font-size:16px;font-weight:600;min-height:24px;margin-bottom:2px;';
+    root.appendChild(status);
+    var msgEl = document.createElement('div');
+    msgEl.style.cssText = 'text-align:center;font-size:14px;color:#555;min-height:20px;margin-bottom:8px;';
+    root.appendChild(msgEl);
+
+    var boardWrap = document.createElement('div');
+    boardWrap.style.cssText = 'position:relative;width:min(96vw,440px);margin:0 auto;';
+    var boardEl = document.createElement('div');
+    boardEl.style.cssText = 'display:grid;grid-template-columns:repeat(5,1fr);gap:2px;' +
+      'background:#7a5c2e;padding:4px;border-radius:8px;box-sizing:border-box;';
+    boardWrap.appendChild(boardEl);
+    var overlay = document.createElement('div');
+    overlay.style.cssText = 'position:absolute;inset:0;display:none;align-items:center;justify-content:center;' +
+      'flex-direction:column;gap:14px;background:rgba(40,32,20,.94);border-radius:8px;z-index:5;' +
+      'color:#fff;font-size:17px;text-align:center;padding:20px;box-sizing:border-box;';
+    var overlayText = document.createElement('div');
+    var overlayBtn = makeBtn('开始走棋');
+    overlay.appendChild(overlayText);
+    overlay.appendChild(overlayBtn);
+    boardWrap.appendChild(overlay);
+    root.appendChild(boardWrap);
+
+    var hint = document.createElement('div');
+    hint.textContent = '司令>军长>师长>旅长>团长>营长>连长>排长>工兵 · 工兵挖雷 · 炸弹同归 · ' +
+      '铁路直行任意格、工兵可转弯 · 行营内不可被吃 · 入大本营不可再动 · 夺军旗胜 · 司令阵亡亮军旗';
+    hint.style.cssText = 'text-align:center;font-size:12px;color:#666;margin-top:8px;line-height:1.5;';
+    root.appendChild(hint);
+    container.appendChild(root);
+
+    function sideName(s) { return s === 'red' ? '红方' : '蓝方'; }
+    // 某子在当前视角下是否可见子面
+    function faceVisible(p) {
+      if (visibility === 'open' || p.revealed) return true;
+      if (mode === 'ai') return p.side === 'red'; // 玩家只看自己的子
+      return p.side === turn; // 双人暗棋：只看当前行棋方（配合遮挡交接）
+    }
+
+    function render() {
+      btnPvp.style.background = mode === 'pvp' ? '#ffe1a8' : '#fff';
+      btnAi.style.background = mode === 'ai' ? '#ffe1a8' : '#fff';
+      btnOpen.style.background = visibility === 'open' ? '#ffe1a8' : '#fff';
+      btnDark.style.background = visibility === 'dark' ? '#ffe1a8' : '#fff';
+      diffSelect.value = difficulty;
+      diffSelect.disabled = mode !== 'ai';
+      diffLabel.style.opacity = mode === 'ai' ? '1' : '0.45';
+
+      if (winner) status.textContent = '🏆 ' + sideName(winner) + '夺旗获胜！';
+      else if (mode === 'ai' && turn === 'blue') {
+        status.textContent = '蓝方（AI·' + normalizeDifficulty(difficulty).name + '）思考中…';
+      } else {
+        status.textContent = '轮到' + sideName(turn) + (mode === 'ai' ? '（你）' : '') + '走棋' +
+          (visibility === 'dark' ? '（暗棋）' : '（明棋）');
+      }
+      status.style.color = winner ? '#b8860b' : (turn === 'red' ? '#c0392b' : '#2471a3');
+      msgEl.textContent = message;
+
+      overlay.style.display = passOverlay ? 'flex' : 'none';
+      if (passOverlay) {
+        overlayText.textContent = '遮挡交接：请把设备交给' + sideName(turn) + '，对方请勿偷看';
+        overlayBtn.textContent = '我是' + sideName(turn) + '，开始走棋';
+      }
+
+      var targets = {};
+      if (selected && !passOverlay) {
+        legalMoves(board, selected[0], selected[1]).forEach(function (m) {
+          targets[key(m.to[0], m.to[1])] = m;
+        });
+      }
+
+      boardEl.innerHTML = '';
+      for (var r = 0; r < ROWS; r++) {
+        for (var c = 0; c < COLS; c++) {
+          (function (r, c) {
+            var cell = document.createElement('button');
+            cell.type = 'button';
+            var camp = isCamp(r, c), hq = isHeadquarters(r, c), rail = isRail(r, c);
+            var bg = rail ? '#e8d5a8' : '#f7e7c3';
+            if (camp) bg = '#dcefd2';
+            if (hq) bg = '#f5c6c0';
+            var isSel = selected && selected[0] === r && selected[1] === c;
+            var isTarget = !!targets[key(r, c)];
+            // 山界：row5 底边在 col1/3 加粗
+            var mountain = (r === 5 && (c === 1 || c === 3))
+              ? 'border-bottom:4px solid #5d4037;' : '';
+            cell.style.cssText = 'position:relative;aspect-ratio:1/1.08;border:1px solid #b7950b;' +
+              mountain + 'border-radius:4px;background:' + bg + ';cursor:pointer;padding:0;' +
+              'display:flex;align-items:center;justify-content:center;touch-action:manipulation;' +
+              (rail && !camp && !hq
+                ? 'background-image:repeating-linear-gradient(0deg,transparent,transparent 5px,rgba(122,92,46,.35) 5px,rgba(122,92,46,.35) 7px);'
+                : '') +
+              (isSel ? 'outline:3px solid #f39c12;outline-offset:-3px;' : '');
+
+            var mark = camp ? '行营' : hq ? '大本营' : '';
+            if (mark) {
+              var mk = document.createElement('span');
+              mk.textContent = mark;
+              mk.style.cssText = 'position:absolute;inset:0;display:flex;align-items:center;justify-content:center;' +
+                'font-size:11px;color:' + (hq ? '#922b21' : '#1e8449') + ';opacity:.8;pointer-events:none;' +
+                (camp ? 'border:2px solid rgba(30,132,73,.55);border-radius:50%;margin:12%;' : '');
+              cell.appendChild(mk);
+            }
+
+            var p = board[r][c];
+            if (p) {
+              var disc = document.createElement('span');
+              var isRed = p.side === 'red';
+              var visible = faceVisible(p) && !passOverlay;
+              disc.textContent = visible ? p.name : '军';
+              disc.style.cssText = 'position:relative;z-index:1;width:92%;height:82%;border-radius:6px;' +
+                'display:flex;align-items:center;justify-content:center;font-weight:700;' +
+                'font-size:clamp(12px,3.8vw,17px);box-sizing:border-box;' +
+                (visible
+                  ? 'background:#fff8e7;border:2px solid ' + (isRed ? '#c0392b' : '#2471a3') +
+                    ';color:' + (isRed ? '#c0392b' : '#2471a3') + ';'
+                  : 'background:' + (isRed ? '#922b21' : '#1a5276') +
+                    ';border:2px solid rgba(0,0,0,.35);color:rgba(255,255,255,.85);');
+              cell.appendChild(disc);
+            }
+            if (isTarget) {
+              var dot = document.createElement('span');
+              dot.style.cssText = 'position:absolute;z-index:2;pointer-events:none;' +
+                (p
+                  ? 'inset:2px;border:3px solid rgba(39,174,96,.95);border-radius:6px;box-sizing:border-box;'
+                  : 'width:30%;height:30%;border-radius:50%;background:rgba(39,174,96,.75);');
+              cell.appendChild(dot);
+            }
+            cell.setAttribute('aria-label', r + ',' + c +
+              (p && faceVisible(p) ? ' ' + sideName(p.side) + p.name : p ? ' ' + sideName(p.side) + '暗子' : ''));
+            cell.addEventListener('click', function () { onCell(r, c); });
+            boardEl.appendChild(cell);
+          })(r, c);
+        }
+      }
+    }
+
+    function describeBattle(battle) {
+      if (!battle) return '';
+      var a = sideName(battle.attacker.side) + battle.attacker.name;
+      var d = sideName(battle.defender.side) + battle.defender.name;
+      var text;
+      if (battle.defender.type === 'flag') text = a + ' 夺下 ' + d + '！';
+      else if (battle.outcome === 'attacker') text = a + ' 吃掉 ' + d;
+      else if (battle.outcome === 'defender') text = a + ' 进攻 ' + d + '，被吃掉';
+      else text = a + ' 与 ' + d + ' 同归于尽';
+      battle.flagRevealed.forEach(function (s) {
+        text += '；' + sideName(s) + '司令阵亡，军旗已亮出';
+      });
+      return text;
+    }
+
+    function doMove(move) {
+      history.push({ board: cloneBoard(board), turn: turn,
+        deadPieces: deadPieces.slice(), message: message });
+      var result = applyMoveWithResult(board, move);
+      board = result.board;
+      selected = null;
+      message = describeBattle(result.battle);
+      if (result.battle) {
+        if (result.battle.outcome !== 'attacker') deadPieces.push(result.battle.attacker);
+        if (result.battle.outcome !== 'defender') deadPieces.push(result.battle.defender);
+      }
+      winner = result.winner;
+      if (!winner) {
+        turn = opponent(turn);
+        if (!legalMoves(board, turn).length) winner = opponent(turn);
+      }
+      // 双人暗棋：换人时遮挡交接
+      passOverlay = !winner && mode === 'pvp' && visibility === 'dark';
+      render();
+      maybeAi();
+    }
+
+    function maybeAi() {
+      if (mode !== 'ai' || winner || turn !== 'blue') return;
+      aiTimer = setTimeout(function () {
+        aiTimer = null;
+        if (mode !== 'ai' || winner || turn !== 'blue') return;
+        var m = aiChooseMove(board, 'blue', difficulty,
+          { dark: visibility === 'dark', deadPieces: deadPieces });
+        if (m) doMove(m);
+        else { winner = 'red'; render(); }
+      }, 380);
+    }
+
+    function onCell(r, c) {
+      if (winner || passOverlay) return;
+      if (mode === 'ai' && turn === 'blue') return;
+      var p = board[r][c];
+      if (selected) {
+        var targets = legalMoves(board, selected[0], selected[1]);
+        for (var i = 0; i < targets.length; i++) {
+          if (targets[i].to[0] === r && targets[i].to[1] === c) {
+            doMove(targets[i]);
+            return;
+          }
+        }
+      }
+      if (p && p.side === turn && movesForPiece(board, r, c).length) {
+        selected = (selected && selected[0] === r && selected[1] === c) ? null : [r, c];
+      } else if (p && p.side === turn) {
+        selected = null;
+        message = sideName(turn) + p.name + '不可移动' +
+          (isHeadquarters(r, c) ? '（在大本营内）' : '');
+      } else {
+        selected = null;
+      }
+      render();
+    }
+
+    function restart(newBoard) {
+      if (aiTimer) { clearTimeout(aiTimer); aiTimer = null; }
+      board = newBoard || initialBoard();
+      turn = 'red';
+      selected = null;
+      history = [];
+      deadPieces = [];
+      winner = null;
+      message = visibility === 'dark'
+        ? (mode === 'ai' ? '暗棋：对方子背朝上，交战时翻开判定' : '暗棋双人：换人时遮挡交接，同屏裁判判定')
+        : '';
+      passOverlay = mode === 'pvp' && visibility === 'dark';
+      render();
+    }
+
+    btnPvp.addEventListener('click', function () { mode = 'pvp'; restart(); });
+    btnAi.addEventListener('click', function () { mode = 'ai'; restart(); });
+    btnOpen.addEventListener('click', function () { visibility = 'open'; restart(); });
+    btnDark.addEventListener('click', function () { visibility = 'dark'; restart(); });
+    diffSelect.addEventListener('change', function () { difficulty = diffSelect.value; render(); });
+    btnRestart.addEventListener('click', function () { restart(); });
+    btnPreset.addEventListener('click', function () { restart(initialBoard()); });
+    btnRandom.addEventListener('click', function () { restart(randomBoard()); });
+    overlayBtn.addEventListener('click', function () { passOverlay = false; render(); });
+    btnUndo.addEventListener('click', function () {
+      if (!history.length) return;
+      if (aiTimer) { clearTimeout(aiTimer); aiTimer = null; }
+      var steps = (mode === 'ai' && history.length >= 2 && turn === 'red') ? 2 : 1;
+      var snap = null;
+      for (var i = 0; i < steps; i++) snap = history.pop();
+      board = snap.board;
+      turn = snap.turn;
+      deadPieces = snap.deadPieces;
+      message = snap.message;
+      selected = null;
+      winner = null;
+      passOverlay = false;
+      render();
+      maybeAi();
+    });
+
+    render();
+  }
+
+  var api = {
+    initialBoard: initialBoard,
+    randomBoard: randomBoard,
+    validateLayout: validateLayout,
+    legalMoves: legalMoves,
+    applyMove: applyMove,
+    applyMoveWithResult: applyMoveWithResult,
+    combatOutcome: combatOutcome,
+    getWinner: getWinner,
+    aiChooseMove: aiChooseMove,
+    evaluateBoard: evaluateBoard,
+    unknownPool: unknownPool,
+    perceivedBoard: perceivedBoard,
+    isRail: isRail,
+    isCamp: isCamp,
+    isHeadquarters: isHeadquarters,
+    AI_DIFFICULTIES: AI_DIFFICULTIES,
+    TYPES: TYPES
+  };
+
+  if (typeof module !== 'undefined' && module.exports) {
+    module.exports = api;
+  }
+  if (typeof window !== 'undefined') {
+    window.Games = window.Games || {};
+    window.Games.junqi = {
+      id: 'junqi',
+      title: '军棋',
+      desc: '12×5 陆战棋 · 明棋/暗棋 · 双人/人机五档难度',
+      mount: mount
+    };
+  }
+})();
+
+</script>
+<script>
+var ORDER=[['gomoku','⚫'],['xiangqi','帥'],['jungle','🦁'],['go','⚪'],['chess','♞'],['junqi','🎖️']];
 var home=document.getElementById('home');
 ORDER.forEach(function(o){
   var g=window.Games[o[0]]; if(!g) return;
