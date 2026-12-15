@@ -14,7 +14,7 @@ main{max-width:1400px;margin:0 auto;padding:16px 24px 24px}
 .card:active{transform:translateY(-1px)}
 .card .icon{font-size:66px;line-height:1.1}.card h2{margin:14px 0 6px;font-size:27px}.card p{margin:0;color:#8a7a63;font-size:15px;line-height:1.55}
 @media(max-width:640px){header{padding:24px 12px 10px}h1{font-size:30px}.sub{font-size:13px}main{padding:10px 12px 16px}.cards{grid-template-columns:repeat(2,1fr);gap:12px}.card{padding:22px 10px;min-height:150px;border-radius:16px}.card .icon{font-size:44px}.card h2{font-size:20px;margin:8px 0 4px}.card p{font-size:12px}}
-#gameView{display:none;max-width:980px;margin:0 auto}.back{background:#fff;border:2px solid #e7dcc6;border-radius:8px;padding:4px 12px;font-size:14px;cursor:pointer;margin-bottom:4px}
+#gameView{display:none;max-width:1120px;margin:0 auto}.back{background:#fff;border:2px solid #e7dcc6;border-radius:8px;padding:4px 12px;font-size:14px;cursor:pointer;margin-bottom:4px}
 #gameTitle{text-align:center;margin:0 0 4px;font-size:20px}
 .game-status{text-align:center;font-size:15px;font-weight:600;margin:2px 0;min-height:22px}
 .game-controls{display:flex;gap:4px;justify-content:center;flex-wrap:wrap;margin:4px 0}
@@ -3216,7 +3216,7 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     // 棋盘放大到手机全宽：宽度取 min(96vw, 560px)；left:50%+translateX(-50%)
     // 使其突破外层容器（如 main 的 max-width+padding）仍以视口中心居中，
     // 桌面端封顶 560px 不至于过大。
-    root.style.cssText = 'width:min(96vw,560px);max-width:560px;margin:0 auto;padding:0;' +
+    root.style.cssText = 'width:min(96vw,920px,82vh);max-width:920px;margin:0 auto;padding:0;' +
       'box-sizing:border-box;position:relative;left:50%;transform:translateX(-50%);' +
       'font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;';
 
@@ -3348,7 +3348,7 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
                        // 后备像素按 devicePixelRatio 放大（见 resizeCanvas）
     canvas.width = LOGICAL;
     canvas.height = LOGICAL;
-    canvas.style.cssText = 'display:block;width:100%;max-width:560px;height:auto;' +
+    canvas.style.cssText = 'display:block;width:100%;height:auto;' +
       'aspect-ratio:1/1;border-radius:6px;box-shadow:0 2px 10px rgba(0,0,0,.25);' +
       'touch-action:manipulation;cursor:pointer;-webkit-tap-highlight-color:transparent;';
 
@@ -5890,7 +5890,7 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     var root = document.createElement('div');
     root.className = 'xq-root';
     root.style.cssText =
-      'width:min(96vw,640px);max-width:640px;margin:0 auto;padding:4px 0;box-sizing:border-box;' +
+      'width:min(96vw,880px,74vh);max-width:880px;margin:0 auto;padding:4px 0;box-sizing:border-box;' +
       'font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;' +
       'color:#333;-webkit-tap-highlight-color:transparent;user-select:none;';
 
@@ -6020,7 +6020,7 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     var boardViewport = document.createElement('div');
     boardViewport.className = 'xq-viewport';
     boardViewport.style.cssText =
-      'position:relative;width:min(96vw,600px);margin:0 auto;';
+      'position:relative;width:100%;margin:0 auto;';
     var boardWrap = document.createElement('div');
     boardWrap.className = 'xq-board';
     boardWrap.style.cssText =
@@ -7706,7 +7706,7 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     var root = document.createElement('div');
     // 手机全宽优先：min(96vw,560px)，left:50%+translateX 突破外层容器限宽居中
     root.style.cssText = 'font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;' +
-      'width:min(96vw,560px);max-width:560px;margin:0 auto;padding:0;box-sizing:border-box;color:#222;' +
+      'width:min(96vw,840px,64vh);max-width:840px;margin:0 auto;padding:0;box-sizing:border-box;color:#222;' +
       'position:relative;left:50%;transform:translateX(-50%);';
 
     var bar = document.createElement('div');
@@ -8853,7 +8853,7 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     var root = document.createElement('div');
     // 手机全宽优先：min(96vw,600px)，left:50%+translateX 突破外层容器限宽居中
     root.style.cssText = 'font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;' +
-      'width:min(96vw,600px);max-width:600px;margin:0 auto;padding:0;box-sizing:border-box;color:#222;' +
+      'width:min(96vw,920px,82vh);max-width:920px;margin:0 auto;padding:0;box-sizing:border-box;color:#222;' +
       'position:relative;left:50%;transform:translateX(-50%);';
 
     var bar = document.createElement('div');
@@ -10333,7 +10333,7 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     container.innerHTML = '';
 
     var wrap = document.createElement('div');
-    wrap.style.cssText = 'position:relative;width:min(96vw,640px);max-width:640px;margin:0 auto;' +
+    wrap.style.cssText = 'position:relative;width:min(96vw,920px,82vh);max-width:920px;margin:0 auto;' +
       'font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;' +
       '-webkit-tap-highlight-color:transparent;user-select:none;';
 
@@ -10416,7 +10416,7 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     // 棋盘（手机全宽优先 96vw、封顶 600px；viewport 供 ChessFX 缩放/拖动）
     var boardViewport = document.createElement('div');
     boardViewport.className = 'chess-viewport';
-    boardViewport.style.cssText = 'position:relative;width:min(96vw,600px);margin:0 auto;';
+    boardViewport.style.cssText = 'position:relative;width:100%;margin:0 auto;';
     var boardEl = document.createElement('div');
     boardEl.style.cssText = 'display:grid;grid-template-columns:repeat(8,1fr);' +
       'width:100%;aspect-ratio:1/1;margin:0 auto;' +
@@ -11903,7 +11903,7 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     var root = document.createElement('div');
     // 手机全宽优先：min(96vw,560px)，left:50%+translateX 突破外层容器限宽居中
     root.style.cssText = 'font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;' +
-      'width:min(96vw,560px);max-width:560px;margin:0 auto;padding:0;box-sizing:border-box;color:#222;' +
+      'width:min(96vw,760px);max-width:760px;margin:0 auto;padding:0;box-sizing:border-box;color:#222;' +
       'position:relative;left:50%;transform:translateX(-50%);';
 
     var bar = document.createElement('div');
