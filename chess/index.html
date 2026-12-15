@@ -223,6 +223,26 @@ body.game-open .game-foot-hint{display:none!important}
         '.chessfx-zoombar button:active{transform:scale(.96)}',
         '.chessfx-pop{animation:chessfx-pop-anim .18s cubic-bezier(.2,1.4,.4,1)}',
         '@keyframes chessfx-pop-anim{from{transform:scale(1.25)}to{transform:scale(1)}}',
+
+        '.chessfx-breath{animation:chessfx-breath-anim 1.1s ease-in-out infinite}',
+        '@keyframes chessfx-breath-anim{0%,100%{filter:brightness(1)}50%{filter:brightness(1.22)}}',
+        '.chessfx-hint-pulse{animation:chessfx-hint-anim 1s ease-in-out infinite}',
+        '@keyframes chessfx-hint-anim{0%,100%{opacity:.55}50%{opacity:1}}',
+        '.chessfx-drop{animation:chessfx-drop-anim .28s cubic-bezier(.2,1.5,.4,1)}',
+        '@keyframes chessfx-drop-anim{0%{transform:scale(1.45);opacity:.4}60%{transform:scale(.94);opacity:1}100%{transform:scale(1)}}',
+        '.chessfx-slide-in{animation:chessfx-slide-anim .3s ease-out}',
+        '@keyframes chessfx-slide-anim{from{transform:translateY(-38%) scale(1.12);opacity:.3}to{transform:translateY(0) scale(1);opacity:1}}',
+        '.chessfx-particle{position:absolute;z-index:79;width:8px;height:8px;border-radius:2px;pointer-events:none}',
+        '.chessfx-thinking::after{content:"";animation:chessfx-dots 1.2s steps(4) infinite}',
+        '@keyframes chessfx-dots{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}',
+        '.chessfx-thinking{animation:chessfx-think-pulse 1.2s ease-in-out infinite}',
+        '@keyframes chessfx-think-pulse{0%,100%{opacity:1}50%{opacity:.55}}',
+        '.chessfx-flip{animation:chessfx-flip-anim .55s ease}',
+        '@keyframes chessfx-flip-anim{0%{transform:perspective(600px) rotateY(90deg) scale(.92)}100%{transform:perspective(600px) rotateY(0) scale(1)}}',
+        'html.chessfx-anim-off .chessfx-banner,html.chessfx-anim-off .chessfx-pop,',
+        'html.chessfx-anim-off .chessfx-breath,html.chessfx-anim-off .chessfx-hint-pulse,',
+        'html.chessfx-anim-off .chessfx-drop,html.chessfx-anim-off .chessfx-slide-in,',
+        'html.chessfx-anim-off .chessfx-thinking,html.chessfx-anim-off .chessfx-flip{animation:none!important}',
         '@media (prefers-reduced-motion:reduce){',
         '.chessfx-banner{animation-duration:.01s!important}',
         '.chessfx-pop{animation-duration:.01s}}'
@@ -792,6 +812,151 @@ body.game-open .game-foot-hint{display:none!important}
     }
   } catch (e) { /* 忽略 */ }
 
+
+  /* ---------------- 动画开关与特效 ---------------- */
+
+  var ANIM_KEY = 'chess-anim';
+  var animOn = true;
+  try {
+    if (root.matchMedia && root.matchMedia('(prefers-reduced-motion: reduce)').matches) animOn = false;
+    var astore = root.localStorage || (typeof localStorage !== 'undefined' ? localStorage : null);
+    if (astore) {
+      var asaved = astore.getItem(ANIM_KEY);
+      if (asaved === '0') animOn = false;
+      else if (asaved === '1') animOn = true;
+    }
+  } catch (e) { /* 默认按系统偏好 */ }
+  var animButtons = [];
+  function applyAnimClass() {
+    try {
+      if (doc && doc.documentElement && doc.documentElement.classList) {
+        doc.documentElement.classList.toggle('chessfx-anim-off', !animOn);
+      }
+    } catch (e) { /* 忽略 */ }
+    for (var i = animButtons.length - 1; i >= 0; i--) {
+      var b = animButtons[i];
+      if (b.__fxWasConnected && b.isConnected === false) { animButtons.splice(i, 1); continue; }
+      if (b.isConnected) b.__fxWasConnected = true;
+      b.textContent = animOn ? '✨' : '🚫✨';
+      b.title = animOn ? '动画：开（点击关闭）' : '动画：关（点击开启）';
+    }
+  }
+  function setAnimEnabled(v) {
+    animOn = !!v;
+    try {
+      var st = root.localStorage || (typeof localStorage !== 'undefined' ? localStorage : null);
+      if (st) st.setItem(ANIM_KEY, animOn ? '1' : '0');
+    } catch (e) { /* 忽略 */ }
+    applyAnimClass();
+  }
+  function animToggle(container) {
+    try {
+      if (!doc || !doc.createElement) return null;
+      injectStyles();
+      var btn = doc.createElement('button');
+      btn.type = 'button';
+      addClass(btn, 'chessfx-sound-toggle');
+      animButtons.push(btn);
+      applyAnimClass();
+      if (btn.addEventListener) btn.addEventListener('click', function (ev) {
+        if (ev && ev.stopPropagation) ev.stopPropagation();
+        setAnimEnabled(!animOn);
+      });
+      if (container && container.appendChild) container.appendChild(btn);
+      return btn;
+    } catch (e) { return null; }
+  }
+  // 落子/走子入场：mode 'drop' 弹跳落下 / 'slide' 滑入
+  function drop(el, mode) {
+    try {
+      if (!el || !animOn) return el;
+      injectStyles();
+      var cls = mode === 'slide' ? 'chessfx-slide-in' : 'chessfx-drop';
+      removeClass(el, cls);
+      if (el.offsetWidth != null) void el.offsetWidth;
+      addClass(el, cls);
+      setTimeout(function () { removeClass(el, cls); }, 420);
+      return el;
+    } catch (e) { return el; }
+  }
+  function flip(el) {
+    try {
+      if (!el || !animOn) return el;
+      injectStyles();
+      removeClass(el, 'chessfx-flip');
+      if (el.offsetWidth != null) void el.offsetWidth;
+      addClass(el, 'chessfx-flip');
+      setTimeout(function () { removeClass(el, 'chessfx-flip'); }, 650);
+      return el;
+    } catch (e) { return el; }
+  }
+  // 吃子粒子爆发：x/y 为容器内百分比 0-100
+  function burst(container, x, y, color) {
+    try {
+      if (!container || !container.appendChild || !doc || !animOn) return;
+      injectStyles(); ensureRelative(container);
+      var colors = [color || '#e74c3c', '#f39c12', '#fff3cd', '#c0392b'];
+      for (var i = 0; i < 14; i++) {
+        var p = doc.createElement('div');
+        addClass(p, 'chessfx-particle');
+        p.style.left = x + '%'; p.style.top = y + '%';
+        p.style.background = colors[i % colors.length];
+        container.appendChild(p);
+        var ang = (Math.PI * 2 * i) / 14 + Math.random() * 0.5;
+        var dist = 34 + Math.random() * 46;
+        if (p.animate) {
+          p.animate([
+            { transform: 'translate(-50%,-50%) scale(1)', opacity: 1 },
+            { transform: 'translate(calc(-50% + ' + Math.cos(ang) * dist + 'px),calc(-50% + ' + Math.sin(ang) * dist + 'px)) rotate(220deg) scale(.3)', opacity: 0 }
+          ], { duration: 520 + Math.random() * 220, easing: 'cubic-bezier(.1,.8,.3,1)' });
+        }
+        (function (el) { setTimeout(function () { removeEl(el); }, 820); })(p);
+      }
+    } catch (e) { /* 忽略 */ }
+  }
+  // 胜负彩带粒子
+  function confetti(container) {
+    try {
+      if (!container || !container.appendChild || !doc || !animOn) return;
+      injectStyles(); ensureRelative(container);
+      var colors = ['#e74c3c', '#f1c40f', '#2ecc71', '#3498db', '#9b59b6', '#ff8fab'];
+      for (var i = 0; i < 46; i++) {
+        var p = doc.createElement('div');
+        addClass(p, 'chessfx-particle');
+        p.style.left = (4 + Math.random() * 92) + '%';
+        p.style.top = '-4%';
+        p.style.background = colors[i % colors.length];
+        if (i % 3 === 0) p.style.borderRadius = '50%';
+        container.appendChild(p);
+        if (p.animate) {
+          p.animate([
+            { transform: 'translateY(0) rotate(0deg)', opacity: 1 },
+            { transform: 'translateY(' + (260 + Math.random() * 260) + 'px) translateX(' + (Math.random() * 90 - 45) + 'px) rotate(' + (360 + Math.random() * 540) + 'deg)', opacity: 0 }
+          ], { duration: 1400 + Math.random() * 1100, delay: Math.random() * 350, easing: 'cubic-bezier(.2,.7,.4,1)', fill: 'forwards' });
+        }
+        (function (el) { setTimeout(function () { removeEl(el); }, 3000); })(p);
+      }
+    } catch (e) { /* 忽略 */ }
+  }
+  // AI 思考指示：状态文字含「思考中」时自动加动画点（全局观察一次）
+  var thinkingWatchStarted = false;
+  function watchThinking() {
+    try {
+      if (thinkingWatchStarted || !doc || !doc.body || typeof MutationObserver === 'undefined') return;
+      thinkingWatchStarted = true;
+      var scan = function () {
+        var els = doc.querySelectorAll('.game-status,[class*="status"]');
+        for (var i = 0; i < els.length; i++) {
+          var t = els[i].textContent || '';
+          if (/思考中|AI.*思考/.test(t)) addClass(els[i], 'chessfx-thinking');
+          else removeClass(els[i], 'chessfx-thinking');
+        }
+      };
+      new MutationObserver(scan).observe(doc.body, { childList: true, subtree: true, characterData: true });
+      scan();
+    } catch (e) { /* 忽略 */ }
+  }
+
   /* ---------------- 大字横幅 ---------------- */
 
   function banner(container, text, opts) {
@@ -829,6 +994,7 @@ body.game-open .game-foot-hint{display:none!important}
       }
       setAttr(el, 'aria-live', 'polite');
       container.appendChild(el);
+      if (/胜|赢|将死|checkmate|入穴|夺旗/i.test(str)) confetti(container);
 
       var removed = false;
       var timer = setTimeout(function () {
@@ -870,6 +1036,7 @@ body.game-open .game-foot-hint{display:none!important}
       if (container && container.appendChild) {
         container.appendChild(btn);
         musicToggle(container); // 音乐按钮紧随音效按钮，六棋统一
+        animToggle(container); // 动画开关紧随其后
       }
       return btn;
     } catch (e) {
@@ -881,7 +1048,7 @@ body.game-open .game-foot-hint{display:none!important}
 
   function pop(el, duration) {
     try {
-      if (!el) return null;
+      if (!el || !animOn) return el;
       injectStyles();
       var dur = (typeof duration === 'number' && duration > 0) ? duration : 180;
       if (el.animate) {
@@ -1425,7 +1592,12 @@ body.game-open .game-foot-hint{display:none!important}
     bgmStop: bgmStop,
     makeZoomable: makeZoomable,
     moveTimer: moveTimer,
-    pop: pop
+    pop: pop,
+    drop: drop,
+    flip: flip,
+    burst: burst,
+    confetti: confetti,
+    animToggle: animToggle
   };
   Object.defineProperty(ChessFX, 'bgmStyle', {
     enumerable: true,
@@ -1440,13 +1612,18 @@ body.game-open .game-foot-hint{display:none!important}
     enumerable: true,
     get: function () { return bgmPlaying; }
   });
+  Object.defineProperty(ChessFX, 'animEnabled', {
+    enumerable: true,
+    get: function () { return animOn; },
+    set: function (value) { setAnimEnabled(value); }
+  });
   Object.defineProperty(ChessFX, 'soundEnabled', {
     enumerable: true,
     get: function () { return soundOn; },
     set: function (value) { setSoundEnabled(value); }
   });
 
-  if (doc) injectStyles();
+  if (doc) { injectStyles(); applyAnimClass(); watchThinking(); }
   root.ChessFX = ChessFX;
   if (typeof module !== 'undefined' && module.exports) {
     module.exports = ChessFX;
@@ -3162,6 +3339,14 @@ body.game-open .game-foot-hint{display:none!important}
       var f = fxApi();
       if (f && typeof f.play === 'function') { try { f.play(name); } catch (e) {} }
     }
+function fxAnim(el, mode) {
+      var f = fxApi();
+      if (el && f && typeof f.drop === 'function') { try { f.drop(el, mode); } catch (e) {} }
+    }
+    function fxBurst(container, x, y) {
+      var f = fxApi();
+      if (f && typeof f.burst === 'function') { try { f.burst(container, x, y); } catch (e) {} }
+    }
     function fxBanner(el, text) {
       var f = fxApi();
       if (f && el && typeof f.banner === 'function') {
@@ -3917,8 +4102,23 @@ body.game-open .game-foot-hint{display:none!important}
       }
     }
 
+    var animHistLen = -1, animStart = 0;
     function draw() {
       resizeCanvas(); // 每次绘制前同步后备像素（旋转/缩放后自动适配）
+      var fxA = fxApi();
+      var animOn = !fxA || fxA.animEnabled !== false;
+      if (history.length !== animHistLen) {
+        animHistLen = history.length;
+        animStart = (typeof performance !== 'undefined' ? performance.now() : Date.now());
+        if (animOn && history.length && typeof requestAnimationFrame !== 'undefined') {
+          var tickAnim = function () {
+            var now = (typeof performance !== 'undefined' ? performance.now() : Date.now());
+            if (now - animStart < 280) { draw(); requestAnimationFrame(tickAnim); }
+          };
+          requestAnimationFrame(tickAnim);
+        }
+      }
+      var animT = animOn ? Math.min(1, ((typeof performance !== 'undefined' ? performance.now() : Date.now()) - animStart) / 260) : 1;
       var CELL = cell();
       var T = theme();
       drawBackground(T);
@@ -3962,7 +4162,9 @@ body.game-open .game-foot-hint{display:none!important}
         for (var x = 0; x < size; x++) {
           var v = board[y][x];
           if (v === EMPTY) continue;
-          drawStone(PAD + x * CELL, PAD + y * CELL, r, v, T, x * 31 + y * 7 + 1);
+          var isLast = history.length && history[history.length - 1].x === x && history[history.length - 1].y === y;
+          var rr = isLast ? r * (1.4 - 0.4 * animT) : r;
+          drawStone(PAD + x * CELL, PAD + y * CELL, rr, v, T, x * 31 + y * 7 + 1);
         }
       }
       // 最后一手标记
@@ -5775,6 +5977,15 @@ body.game-open .game-foot-hint{display:none!important}
     var fx = chessFX();
     if (el && fx && typeof fx.pop === 'function') fx.pop(el);
   }
+
+  function fxAnim(el, mode) {
+    var fx = chessFX();
+    if (el && fx && typeof fx.drop === 'function') fx.drop(el, mode);
+  }
+  function fxBurst(container, x, y) {
+    var fx = chessFX();
+    if (fx && typeof fx.burst === 'function') fx.burst(container, x, y);
+  }
   // 拖动/缩放后松手不误触发落子点击（位移超过阈值则吞掉这次 click）
   function suppressDragClick(viewport) {
     var startX = null, startY = null;
@@ -6391,7 +6602,7 @@ body.game-open .game-foot-hint{display:none!important}
           var p = board[rr][cc];
           if (p) {
             var disc = document.createElement('div');
-            disc.className = 'xq-piece';
+            disc.className = 'xq-piece' + (isSel ? ' chessfx-breath' : '');
             var isSel = selected && selected.r === rr && selected.c === cc;
             var pc = t.pieces[p.color];
             disc.textContent = GLYPH[p.color][p.type];
@@ -6413,6 +6624,7 @@ body.game-open .game-foot-hint{display:none!important}
           var tgt = targets[rr + ',' + cc];
           if (tgt) {
             var hint = document.createElement('div');
+            hint.className = 'chessfx-hint-pulse';
             if (tgt.captured) { // 可吃子：红圈
               hint.style.cssText =
                 'position:absolute;inset:2%;border-radius:50%;' +
@@ -6448,10 +6660,11 @@ body.game-open .game-foot-hint{display:none!important}
       return turn === RED ? '红方走' : '黑方走';
     }
 
-    function popAt(to) {
+    function popAt(to, captured) {
       if (!to || !cells[to.r] || !cells[to.r][to.c]) return;
       var cellEl = cells[to.r][to.c];
-      fxPop(cellEl.querySelector ? cellEl.querySelector('.xq-piece') : null);
+      fxAnim(cellEl.querySelector ? cellEl.querySelector('.xq-piece') : null, 'slide');
+      if (captured) fxBurst(boardViewport, (to.c + 0.5) / 9 * 100, (to.r + 0.5) / 10 * 100);
     }
 
     // 每步倒计时超时：判超时方负（AI 思考超时同样判负）
@@ -6487,7 +6700,7 @@ body.game-open .game-foot-hint{display:none!important}
         var how = st.reason === 'checkmate' ? '将死' : '困毙';
         render(winnerName + '胜！（' + (mover === RED ? '黑方' : '红方') +
           '被' + how + '）共 ' + moveCount + ' 步');
-        if (moveInfo && moveInfo.captured) popAt(moveInfo.to);
+        if (moveInfo) popAt(moveInfo.to, moveInfo.captured);
         var playerWon = mode === '2p' ||
           (mode === 'online' ? st.winner === myColor : st.winner === RED);
         fxBanner(boardViewport,
@@ -6501,7 +6714,7 @@ body.game-open .game-foot-hint{display:none!important}
       var msg = turnText() + ' · 第 ' + (moveCount + 1) + ' 步';
       if (st.inCheck) msg = '将军！' + msg;
       render(msg);
-      if (moveInfo && moveInfo.captured) popAt(moveInfo.to);
+      if (moveInfo) popAt(moveInfo.to, moveInfo.captured);
       if (st.inCheck) {
         fxBanner(boardViewport, '将军', 'check');
         fxPlay('check');
@@ -7677,6 +7890,15 @@ body.game-open .game-foot-hint{display:none!important}
       var f = fxApi();
       if (f && el && typeof f.pop === 'function') { try { f.pop(el); } catch (e) {} }
     }
+
+    function fxAnim(el, mode) {
+      var f = fxApi();
+      if (el && f && typeof f.drop === 'function') { try { f.drop(el, mode); } catch (e) {} }
+    }
+    function fxBurst(container, x, y) {
+      var f = fxApi();
+      if (f && typeof f.burst === 'function') { try { f.burst(container, x, y); } catch (e) {} }
+    }
     function fxSoundToggle(el) {
       var f = fxApi();
       if (!f || !el || typeof f.soundToggle !== 'function') return;
@@ -8042,6 +8264,7 @@ body.game-open .game-foot-hint{display:none!important}
             var p = board[r][c];
             if (p) {
               var disc = document.createElement('span');
+              if (isSel) disc.className = 'chessfx-breath';
               var isRed = p.side === 'red';
               disc.textContent = (p.name || NAMES[p.rank]) + p.rank;
               disc.style.cssText = 'position:relative;z-index:1;width:86%;height:86%;border-radius:50%;' +
@@ -8056,6 +8279,7 @@ body.game-open .game-foot-hint{display:none!important}
               var isDenTarget = selected && board[selected[0]][selected[1]] &&
                 isDen(r, c, opponent(board[selected[0]][selected[1]].side));
               var dot = document.createElement('span');
+              dot.className = 'chessfx-hint-pulse';
               if (tm.captured) {
                 // 能吃：红色高亮圈 + 淡红底
                 dot.style.cssText = 'position:absolute;z-index:2;width:94%;height:94%;border-radius:50%;' +
@@ -8105,7 +8329,9 @@ body.game-open .game-foot-hint{display:none!important}
       // 回合变化启动对方倒计时（AI 思考计入）；终局停表
       if (winner) timerCall('stop'); else timerCall('turn', turn);
       render();
-      fxPop(boardEl.children[move.to[0] * COLS + move.to[1]]);
+      var destCell = boardEl.children[move.to[0] * COLS + move.to[1]];
+      fxAnim(destCell ? destCell.querySelector('span') : null, 'slide');
+      if (capturedPiece) fxBurst(boardViewport, (move.to[1] + 0.5) / COLS * 100, (move.to[0] + 0.5) / ROWS * 100);
       if (winner) {
         announceWinner(enteredDen
           ? '🏆 ' + sideName(winner) + '攻入兽穴获胜！'
@@ -9104,6 +9330,14 @@ body.game-open .game-foot-hint{display:none!important}
       var f = fxApi();
       if (f && typeof f.play === 'function') { try { f.play(name); } catch (e) {} }
     }
+function fxAnim(el, mode) {
+      var f = fxApi();
+      if (el && f && typeof f.drop === 'function') { try { f.drop(el, mode); } catch (e) {} }
+    }
+    function fxBurst(container, x, y) {
+      var f = fxApi();
+      if (f && typeof f.burst === 'function') { try { f.burst(container, x, y); } catch (e) {} }
+    }
     function fxBanner(el, text) {
       var f = fxApi();
       if (f && el && typeof f.banner === 'function') {
@@ -9212,7 +9446,27 @@ body.game-open .game-foot-hint{display:none!important}
       draw();
     }
 
+    var animMoveCount = -1, animStart = 0, animCaptures = 0;
     function draw() {
+      var fxA = fxApi();
+      var animOn = !fxA || fxA.animEnabled !== false;
+      if (game.moveCount !== animMoveCount) {
+        var capTotal = (game.captures[BLACK] || 0) + (game.captures[WHITE] || 0);
+        if (capTotal > animCaptures && game.lastMove) {
+          fxBurst(boardViewport, (game.lastMove.x + 1) / (game.size + 1) * 100, (game.lastMove.y + 1) / (game.size + 1) * 100);
+        }
+        animCaptures = capTotal;
+        animMoveCount = game.moveCount;
+        animStart = (typeof performance !== 'undefined' ? performance.now() : Date.now());
+        if (animOn && game.lastMove && typeof requestAnimationFrame !== 'undefined') {
+          var tickAnim = function () {
+            var now = (typeof performance !== 'undefined' ? performance.now() : Date.now());
+            if (now - animStart < 280) { draw(); requestAnimationFrame(tickAnim); }
+          };
+          requestAnimationFrame(tickAnim);
+        }
+      }
+      var animT = animOn ? Math.min(1, ((typeof performance !== 'undefined' ? performance.now() : Date.now()) - animStart) / 260) : 1;
       var size = game.size;
       var cssSize = canvas.clientWidth || 560;
       var dpr = global.devicePixelRatio || 1;
@@ -9241,6 +9495,7 @@ body.game-open .game-foot-hint{display:none!important}
         var v = game.board[y][x];
         if (v === EMPTY) continue;
         var cx = pad + x * cell, cy = pad + y * cell, r = cell * 0.47;
+        if (game.lastMove && game.lastMove.x === x && game.lastMove.y === y) r *= (1.4 - 0.4 * animT);
         var grad = ctx.createRadialGradient(cx - r * 0.35, cy - r * 0.35, r * 0.15, cx, cy, r);
         if (v === BLACK) { grad.addColorStop(0, '#666'); grad.addColorStop(1, '#0a0a0a'); }
         else { grad.addColorStop(0, '#ffffff'); grad.addColorStop(1, '#c9c9c9'); }
@@ -10343,6 +10598,15 @@ body.game-open .game-foot-hint{display:none!important}
     var fx = chessFX();
     if (el && fx && typeof fx.pop === 'function') fx.pop(el);
   }
+
+  function fxAnim(el, mode) {
+    var fx = chessFX();
+    if (el && fx && typeof fx.drop === 'function') fx.drop(el, mode);
+  }
+  function fxBurst(container, x, y) {
+    var fx = chessFX();
+    if (fx && typeof fx.burst === 'function') fx.burst(container, x, y);
+  }
   /* 拖动/缩放后松手不误触发落子点击（位移超过阈值则吞掉这次 click） */
   function suppressDragClick(viewport) {
     var startX = null, startY = null;
@@ -10654,7 +10918,7 @@ body.game-open .game-foot-hint{display:none!important}
 
             if (piece) {
               var glyph = document.createElement('span');
-              glyph.className = 'chess-piece';
+              glyph.className = 'chess-piece' + (selected && selected[0] === r && selected[1] === c ? ' chessfx-breath' : '');
               glyph.textContent = GLYPHS[typeOf(piece)];
               glyph.style.cssText = 'pointer-events:none;' + (colorOf(piece) === 'w'
                 ? 'color:#ffffff;text-shadow:0 0 2px #000,1px 1px 1px #000,-1px -1px 1px #000,1px -1px 1px #000,-1px 1px 1px #000;'
@@ -10666,6 +10930,7 @@ body.game-open .game-foot-hint{display:none!important}
             var targetMove = targets[r + ',' + c];
             if (targetMove) {
               var dot = document.createElement('span');
+              dot.className = 'chessfx-hint-pulse';
               if (targetMove.captured) {
                 dot.style.cssText = 'position:absolute;inset:3%;border-radius:50%;pointer-events:none;' +
                   'border:4px solid rgba(46,125,50,.75);box-sizing:border-box;';
@@ -10747,10 +11012,11 @@ body.game-open .game-foot-hint{display:none!important}
       selectedMoves = [];
       render();
       // 特效/音效：胜负 > 将军 > 吃子 > 落子
+      var destCell = boardEl.children[move.to[0] * 8 + move.to[1]];
+      fxAnim(destCell && destCell.querySelector
+        ? destCell.querySelector('.chess-piece') : null, 'slide');
       if (move.captured) {
-        var destCell = boardEl.children[move.to[0] * 8 + move.to[1]];
-        fxPop(destCell && destCell.querySelector
-          ? destCell.querySelector('.chess-piece') : null);
+        fxBurst(boardViewport, (move.to[1] + 0.5) / 8 * 100, (move.to[0] + 0.5) / 8 * 100);
       }
       var status = gameStatus(state);
       if (status.over) {
@@ -12040,6 +12306,15 @@ body.game-open .game-foot-hint{display:none!important}
       var f = fxApi();
       if (f && el && typeof f.pop === 'function') { try { f.pop(el); } catch (e) {} }
     }
+
+    function fxAnim(el, mode) {
+      var f = fxApi();
+      if (el && f && typeof f.drop === 'function') { try { f.drop(el, mode); } catch (e) {} }
+    }
+    function fxBurst(container, x, y) {
+      var f = fxApi();
+      if (f && typeof f.burst === 'function') { try { f.burst(container, x, y); } catch (e) {} }
+    }
     function fxSoundToggle(el) {
       var f = fxApi();
       if (!f || !el || typeof f.soundToggle !== 'function') return;
@@ -12427,6 +12702,7 @@ body.game-open .game-foot-hint{display:none!important}
             var p = board[r][c];
             if (p) {
               var disc = document.createElement('span');
+              if (isSel) disc.className = 'chessfx-breath';
               var isRed = p.side === 'red';
               var visible = (phase === 'deploy'
                 ? (mode === 'ai' ? (visibility === 'open' || p.side === 'red') : p.side === deploySide || visibility === 'open')
@@ -12459,6 +12735,7 @@ body.game-open .game-foot-hint{display:none!important}
             }
             if (isTarget) {
               var dot = document.createElement('span');
+              dot.className = 'chessfx-hint-pulse';
               dot.style.cssText = 'position:absolute;z-index:2;pointer-events:none;' +
                 (p
                   ? 'inset:1px;border:3.5px solid rgba(231,76,60,.95);border-radius:8px;box-sizing:border-box;'
@@ -12525,6 +12802,8 @@ body.game-open .game-foot-hint{display:none!important}
         result + '</div></div>' + card(battle.defender, '防守') + '</div>';
       battleLayer.style.display = 'flex';
       var inner = battleLayer.firstChild;
+      var fxA = fxApi();
+      if (fxA && typeof fxA.flip === 'function') { try { fxA.flip(inner); } catch (e) {} }
       if (inner && inner.animate) {
         inner.animate([{ transform: 'scaleX(0) scale(.8)', opacity: 0 },
           { transform: 'scaleX(1) scale(1)', opacity: 1 }],
@@ -12592,7 +12871,9 @@ body.game-open .game-foot-hint{display:none!important}
       drawPath(pathForMove(history[history.length-1].board, move.from, move.to));
       setTimeout(function () { drawPath(null); }, 900);
       if (result.battle) showBattleFx(result.battle);
-      fxPop(boardEl.children[move.to[0] * COLS + move.to[1]]);
+      var destCell = boardEl.children[move.to[0] * COLS + move.to[1]];
+      fxAnim(destCell ? destCell.querySelector('span') : null, 'slide');
+      if (result.battle) fxBurst(boardWrap, (move.to[1] + 0.5) / COLS * 100, (move.to[0] + 0.5) / ROWS * 100);
       var battle = result.battle;
       var flagCaptured = !!(battle && battle.defender.type === 'flag');
       var bombBoth = !!(battle && battle.outcome === 'both' &&

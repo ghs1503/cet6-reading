@@ -527,7 +527,30 @@ footer{text-align:center;color:#a08b6d;padding:20px;font-size:13px}
     '.ww-rules{margin:10px 0;font-size:14px;line-height:1.8;background:#fffbe6;border:1px solid #f0e0a0;border-radius:10px;padding:8px 12px}',
     '.ww-rules summary{cursor:pointer;font-weight:600}',
     '.ww-select{width:100%;padding:12px;font-size:16px;border-radius:10px;border:1px solid #ccc;margin:6px 0}',
-    '.ww-sound{text-align:right;font-size:14px;color:#555}'
+    '.ww-sound{text-align:right;font-size:14px;color:#555}',
+    '.ww-wrap{transition:background .8s ease,color .8s ease;border-radius:14px}',
+    '.ww-wrap.ww-night{background:linear-gradient(180deg,#14162e,#23264a);color:#e8eaf6}',
+    '.ww-wrap.ww-night .ww-card{background:#2b2d42;color:#e8eaf6;border-color:#454a75}',
+    '.ww-wrap.ww-night .ww-msg,.ww-wrap.ww-night .ww-log{background:#1d1f38;color:#dfe3ff;border-color:#454a75}',
+    '.ww-wrap.ww-day{animation:ww-sunrise 1.2s ease}',
+    '@keyframes ww-sunrise{from{background:#2b2d42}to{background:transparent}}',
+    '.ww-phase{animation:ww-phase-in .45s cubic-bezier(.2,1.4,.4,1)}',
+    '@keyframes ww-phase-in{from{opacity:0;transform:translateY(-14px) scale(.96)}to{opacity:1;transform:none}}',
+    '.ww-card{animation:ww-card-in .4s ease both;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}',
+    '@keyframes ww-card-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}',
+    '.ww-grid .ww-card:nth-child(2){animation-delay:.05s}.ww-grid .ww-card:nth-child(3){animation-delay:.1s}',
+    '.ww-grid .ww-card:nth-child(4){animation-delay:.15s}.ww-grid .ww-card:nth-child(5){animation-delay:.2s}',
+    '.ww-grid .ww-card:nth-child(6){animation-delay:.25s}.ww-grid .ww-card:nth-child(7){animation-delay:.3s}',
+    '.ww-grid .ww-card:nth-child(8){animation-delay:.35s}.ww-grid .ww-card:nth-child(9){animation-delay:.4s}',
+    '.ww-card.ww-pick:hover{transform:translateY(-4px);box-shadow:0 10px 22px rgba(69,123,157,.3)}',
+    '.ww-card.ww-selected{animation:ww-sel-pulse 1s ease-in-out infinite}',
+    '@keyframes ww-sel-pulse{0%,100%{box-shadow:0 0 0 0 rgba(69,123,157,.55)}50%{box-shadow:0 0 0 8px rgba(69,123,157,0)}}',
+    '.ww-card.ww-dead{filter:grayscale(.85)}',
+    '.ww-wrap.ww-vote .ww-phase{background:linear-gradient(90deg,#6a4c93,#457b9d)}',
+    '.ww-btn{transition:transform .15s ease,opacity .15s ease}.ww-btn:hover{transform:translateY(-1px)}',
+    '.ww-msg{animation:ww-card-in .35s ease both}',
+    'html.chessfx-anim-off .ww-wrap *{animation:none!important;transition:none!important}',
+    '@media (prefers-reduced-motion:reduce){.ww-wrap *{animation:none!important;transition:none!important}}',
   ].join('\n');
 
   var RULES_HTML =
@@ -593,16 +616,35 @@ footer{text-align:center;color:#a08b6d;padding:20px;font-size:13px}
       return html;
     }
 
+    var animOn = true;
+    try {
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) animOn = false;
+      var savedAnim = window.localStorage && window.localStorage.getItem('chess-anim');
+      if (savedAnim === '0') animOn = false; else if (savedAnim === '1') animOn = true;
+    } catch (e) { /* 忽略 */ }
+    function applyAnim() {
+      document.documentElement.classList.toggle('chessfx-anim-off', !animOn);
+    }
     function screen(phaseText, bodyHtml) {
+      applyAnim();
+      wrap.classList.toggle('ww-night', /夜晚|天黑|狼人请|预言家请|女巫请/.test(phaseText));
+      wrap.classList.toggle('ww-day', /天亮|白天|发言/.test(phaseText));
+      wrap.classList.toggle('ww-vote', /投票/.test(phaseText));
       wrap.innerHTML =
         '<div class="ww-title">🐺 狼人杀（9人局）</div>' +
         '<div class="ww-sound"><label><input type="checkbox" id="ww-sound"' +
-        (soundOn ? ' checked' : '') + '> 音效</label></div>' +
+        (soundOn ? ' checked' : '') + '> 音效</label> <label><input type="checkbox" id="ww-anim"' +
+        (animOn ? ' checked' : '') + '> 动画</label></div>' +
         '<div class="ww-phase">' + esc(phaseText) + '</div>' + bodyHtml +
         (state ? '<div class="ww-log"><b>对局记录</b><br>' +
           state.log.map(esc).join('<br>') + '</div>' : '') + RULES_HTML;
       var cb = wrap.querySelector('#ww-sound');
       if (cb) cb.addEventListener('change', function () { soundOn = cb.checked; if (soundOn) beep(880); });
+      var ab = wrap.querySelector('#ww-anim');
+      if (ab) ab.addEventListener('change', function () {
+        animOn = ab.checked; applyAnim();
+        try { window.localStorage.setItem('chess-anim', animOn ? '1' : '0'); } catch (e) {}
+      });
     }
 
     function btn(id, text, cls) {
@@ -924,7 +966,6 @@ footer{text-align:center;color:#a08b6d;padding:20px;font-size:13px}
     _logic: logic
   };
 })(typeof window !== 'undefined' ? window : globalThis);
-
 </script>
 <script>
 /*

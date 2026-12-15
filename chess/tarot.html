@@ -25,8 +25,27 @@ input,select{width:100%;padding:12px;border-radius:12px;border:1px solid #7a63c7
 .opt{display:block;width:100%;text-align:left;margin:8px 0;border-radius:12px}.opt.right{background:#1e6b3a}.opt.wrong{background:#8e2a2a}
 footer{color:#a99bd6;font-size:12px;text-align:center;line-height:1.7;padding:18px}
 @media(max-width:560px){.slot{width:128px}.card{width:128px;height:205px}.back{width:42px;height:66px}}
+
+.card{transition:transform .25s ease,box-shadow .25s ease}
+.card:hover{transform:translateY(-5px);box-shadow:0 14px 30px rgba(140,110,255,.45)}
+.flip-wrap .card{animation:flipIn .6s cubic-bezier(.2,1.3,.4,1)}
+@keyframes flipIn{0%{transform:perspective(700px) rotateY(92deg) scale(.9);opacity:.2}60%{transform:perspective(700px) rotateY(-12deg) scale(1.05)}100%{transform:perspective(700px) rotateY(0) scale(1);opacity:1}}
+.card.face-down{animation:dealIn .45s ease both}
+@keyframes dealIn{from{opacity:0;transform:translateY(18px) rotate(-3deg)}to{opacity:1;transform:none}}
+.back{transition:transform .2s ease,box-shadow .2s ease}
+.back:hover{transform:translateY(-8px) rotate(-2deg);box-shadow:0 12px 24px rgba(140,110,255,.5)}
+.back.picked{animation:pickGlow .8s ease-in-out infinite alternate}
+@keyframes pickGlow{from{box-shadow:0 0 4px rgba(255,215,106,.5)}to{box-shadow:0 0 18px rgba(255,215,106,.95)}}
+.pile{transition:transform .2s ease}.pile:hover{transform:translateY(-6px) scale(1.04)}
+#stage{animation:stageIn .4s ease}
+@keyframes stageIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.reading{animation:stageIn .5s ease both}
+.shuffle{animation:sh .5s infinite alternate,shuffleGlow 1s ease-in-out infinite alternate}
+@keyframes shuffleGlow{from{text-shadow:0 0 6px rgba(160,130,255,.4)}to{text-shadow:0 0 22px rgba(190,160,255,.95)}}
+html.chessfx-anim-off *{animation:none!important;transition:none!important}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body><div class="wrap">
-<h1>🔮 塔罗牌</h1><div class="sub">测验与使用 · 78 张完整牌库 · 正逆位解读<br><a href="index.html" style="color:#cbbfff">← 返回棋类桌游首页</a></div>
+<h1>🔮 塔罗牌</h1><div class="sub">测验与使用 · 78 张完整牌库 · 正逆位解读<br><a href="index.html" style="color:#cbbfff">← 返回棋类桌游首页</a> · <label style="cursor:pointer"><input type="checkbox" id="animToggle" checked onchange="setAnim(this.checked)"> 动画</label></div>
 <div class="tabs">
 <button data-tab="read" class="on">开始占卜</button><button data-tab="daily">每日一牌</button><button data-tab="lib">牌义查询</button><button data-tab="quiz">牌义测验</button><button data-tab="guide">使用指南</button>
 </div>
@@ -70,6 +89,9 @@ function suitClass(c){return c.arcana==="大阿卡纳"?"major":({权杖:"wands",
 </script>
 <script>
 let S={step:0,question:"",spread:"three",deck:[],picked:[],flipped:new Set()};
+let justFlipped=-1;
+function setAnim(on){document.documentElement.classList.toggle("chessfx-anim-off",!on);try{localStorage.setItem("chess-anim",on?"1":"0")}catch(e){}}
+(function(){let on=true;try{if(matchMedia("(prefers-reduced-motion: reduce)").matches)on=false;const v=localStorage.getItem("chess-anim");if(v==="0")on=false;else if(v==="1")on=true}catch(e){}document.addEventListener("DOMContentLoaded",()=>{const t=document.getElementById("animToggle");if(t)t.checked=on;setAnim(on)})})();
 const stepNames=["静心提问","选牌阵","洗牌","切牌","抽牌","翻牌解读"];
 function esc(s){return s.replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]))}
 document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("on",x===b));["read","daily","lib","quiz","guide"].forEach(t=>document.getElementById("tab-"+t).hidden=t!==b.dataset.tab)});
@@ -96,10 +118,10 @@ function step4(){S.step=4;const need=SPREADS[S.spread].pos.length;
 function pick(i){if(S.picked.some(p=>p.i===i))return;S.picked.push({i,card:S.deck[i],rev:Math.random()<0.35});step4()}
 function step5(){S.step=5;const sp=SPREADS[S.spread];
  stage(`<h2 class="center">${sp.name}</h2>${S.question?`<p class="small center">问题：「${esc(S.question)}」</p>`:""}<p class="small center">逐张点击翻牌，或一键全翻。</p>
- <div class="board">${S.picked.map((p,i)=>`<div class="slot"><div class="pos">${sp.pos[i][0]}</div><div onclick="flip(${i})">${cardHTML(p.card,p.rev,!S.flipped.has(i))}</div><div class="hint">${sp.pos[i][1]}</div></div>`).join("")}</div>
+ <div class="board">${S.picked.map((p,i)=>`<div class="slot"><div class="pos">${sp.pos[i][0]}</div><div class="${(justFlipped===i||justFlipped===-2)&&S.flipped.has(i)?"flip-wrap":""}" onclick="flip(${i})">${cardHTML(p.card,p.rev,!S.flipped.has(i))}</div><div class="hint">${sp.pos[i][1]}</div></div>`).join("")}</div>
  <p class="center"><button onclick="flipAll()">全部翻开</button> <button onclick="step0()">重新占卜</button></p><div id="readings"></div>`);
  renderReadings()}
-function flip(i){S.flipped.add(i);step5()}function flipAll(){S.picked.forEach((_,i)=>S.flipped.add(i));step5()}
+function flip(i){justFlipped=i;S.flipped.add(i);step5()}function flipAll(){justFlipped=-2;S.picked.forEach((_,i)=>S.flipped.add(i));step5()}
 function renderReadings(){const el=document.getElementById("readings");if(!el)return;const sp=SPREADS[S.spread];
  const done=S.picked.map((p,i)=>S.flipped.has(i)?readingHTML(p.card,p.rev,sp.pos[i][0]):"").join("");
  let summary="";
@@ -115,7 +137,7 @@ function renderReadings(){const el=document.getElementById("readings");if(!el)re
 function daily(){const d=new Date(),seed=d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate();
  let x=seed;const rng=()=>{x=(x*1103515245+12345)%2147483648;return x/2147483648};
  const p=drawCards(1,rng)[0];
- document.getElementById("dailyBox").innerHTML=`<div class="slot" style="margin:auto">${cardHTML(p.card,p.rev)}</div>`;
+ document.getElementById("dailyBox").innerHTML=`<div class="slot flip-wrap" style="margin:auto">${cardHTML(p.card,p.rev)}</div>`;
  document.getElementById("dailyRead").innerHTML=readingHTML(p.card,p.rev,"今日指引")}
 function renderLib(){const q=document.getElementById("q").value.trim(),f=document.getElementById("filter").value;
  const list=DECK.filter(c=>(!f||c.suit===f||c.arcana===f)&&(!q||(c.name+c.en+c.up+c.rev+c.love).includes(q)));
