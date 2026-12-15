@@ -1132,6 +1132,9 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
  *   3 高级     攻防加权优化 + 双三/双四/四三复合棋型加分
  *   4 大师     候选剪枝 alpha-beta 搜索（迭代加深至 3 层，时限内截断）
  *   5 特级大师 更深搜索（迭代加深至 4 层）+ 26 种指定开局定式库
+ * 棋盘主题（6 种，localStorage 键 'gomoku-theme' 持久化，切换只重绘不丢对局）：
+ *   classic 经典木纹 / chinese 中国风 / ink 水墨风 /
+ *   tech 科技风 / space 航天风 / food 美食风
  */
 (function () {
   var SIZE = 15;
@@ -1227,6 +1230,79 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
           s === String(LEVELS[i].level)) return LEVELS[i].level;
     }
     return 2;
+  }
+
+  /* ---------------- 棋盘主题 ----------------
+   * 纯数据配色表，draw() 按当前主题取色；背景装饰与棋子纹理在
+   * drawBackground / drawStone 里按 id 分支。black/white 为径向渐变
+   * 色标（2 或 3 个）；accent 用于最后一手标记/预览子/坐标标注，
+   * win 用于获胜连线与五子描边，均保证与底色强对比、清晰可辨。 */
+  var THEME_KEY = 'gomoku-theme';
+  var THEMES = [
+    { id: 'classic', name: '经典木纹', bg: '#e3b778', grid: '#7a5a33', gridWidth: 1,
+      star: '#7a5a33', black: ['#666666', '#000000'], white: ['#ffffff', '#c9c9c9'],
+      blackEdge: 'rgba(0,0,0,.35)', whiteEdge: 'rgba(0,0,0,.35)',
+      accent: '#d32f2f', win: 'rgba(211,47,47,.9)', labelHalo: 'rgba(255,248,236,.9)',
+      gloss: 0, glow: 0, canvasShadow: '0 2px 10px rgba(0,0,0,.25)' },
+    { id: 'chinese', name: '中国风', bg: '#f5e6c4', grid: '#7a3b26', gridWidth: 1.1,
+      star: '#9c2b1e', black: ['#6b4a3f', '#2b1710', '#120806'],
+      white: ['#fffdf4', '#f3e3bd', '#dfc491'],
+      blackEdge: '#5d2a1a', whiteEdge: '#b08d57',
+      accent: '#c0271b', win: 'rgba(192,39,27,.92)', labelHalo: 'rgba(255,250,235,.92)',
+      gloss: 0.35, glow: 0, canvasShadow: '0 2px 12px rgba(110,20,35,.45)' },
+    { id: 'ink', name: '水墨风', bg: '#f7f4ec', grid: 'rgba(35,35,35,.78)', gridWidth: 1,
+      star: '#222222', black: ['#6a6a6a', '#222222', '#050505'],
+      white: ['#ffffff', '#eceae2', '#c9c9c4'],
+      blackEdge: 'rgba(0,0,0,.5)', whiteEdge: 'rgba(60,60,60,.55)',
+      accent: '#b03a2e', win: 'rgba(176,58,46,.92)', labelHalo: 'rgba(247,244,236,.95)',
+      gloss: 0.18, glow: 0, canvasShadow: '0 2px 10px rgba(0,0,0,.3)' },
+    { id: 'tech', name: '科技风', bg: '#070b1a', grid: 'rgba(0,229,255,.55)', gridWidth: 1.2,
+      star: '#00e5ff', black: ['#ce93d8', '#6a1b9a', '#160a2e'],
+      white: ['#ffffff', '#b2ebf2', '#00acc1'],
+      blackEdge: '#ff40c8', whiteEdge: '#00e5ff',
+      accent: '#ffea00', win: 'rgba(255,234,0,.95)', labelHalo: 'rgba(7,11,26,.9)',
+      gloss: 0.5, glow: 14, canvasShadow: '0 0 18px rgba(0,229,255,.45)' },
+    { id: 'space', name: '航天风', bg: '#081638', grid: 'rgba(147,197,253,.5)', gridWidth: 1.1,
+      star: '#ffe082', black: ['#8ec5ff', '#2456c8', '#071a4d'],
+      white: ['#ffffff', '#e2e8f0', '#94a3b8'],
+      blackEdge: 'rgba(147,197,253,.9)', whiteEdge: 'rgba(226,232,240,.9)',
+      accent: '#ffb300', win: 'rgba(255,179,0,.95)', labelHalo: 'rgba(8,22,56,.9)',
+      gloss: 0.45, glow: 8, canvasShadow: '0 0 18px rgba(59,130,246,.5)' },
+    { id: 'food', name: '美食风', bg: '#fff1d6', grid: '#a9713f', gridWidth: 1.3,
+      star: '#b3542e', black: ['#a9743f', '#6b3f1d', '#3d2110'],
+      white: ['#ffffff', '#fff6e8', '#ecd9b8'],
+      blackEdge: '#5a3418', whiteEdge: '#d9b98a',
+      accent: '#d84315', win: 'rgba(216,67,21,.92)', labelHalo: 'rgba(255,248,236,.95)',
+      gloss: 0.55, glow: 0, canvasShadow: '0 2px 12px rgba(160,90,30,.4)' }
+  ];
+
+  function normalizeTheme(id) {
+    for (var i = 0; i < THEMES.length; i++) {
+      if (THEMES[i].id === id) return THEMES[i];
+    }
+    return THEMES[0]; // 无效/缺省一律经典木纹
+  }
+
+  // localStorage 判空 + try/catch：Node 环境（无 window/localStorage）
+  // 或 file:// 等存储不可用时静默回退默认主题，绝不崩。
+  function themeStorage() {
+    try {
+      return (typeof window !== 'undefined' && window.localStorage) ||
+        (typeof localStorage !== 'undefined' ? localStorage : null);
+    } catch (e) { return null; }
+  }
+  function loadThemeId() {
+    try {
+      var store = themeStorage();
+      var id = store && store.getItem(THEME_KEY);
+      return normalizeTheme(id).id;
+    } catch (e) { return THEMES[0].id; }
+  }
+  function saveThemeId(id) {
+    try {
+      var store = themeStorage();
+      if (store) store.setItem(THEME_KEY, normalizeTheme(id).id);
+    } catch (e) { /* 存储不可用时静默，本次切换仍生效 */ }
   }
 
   // 一线（长 9、中心为落子点）的棋形分；结果缓存，搜索时大量复用。
@@ -1661,6 +1737,8 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     var winLine = null;        // 获胜五连 [{x,y}...]，用于连线高亮
     var endAnnounced = false;  // 胜负 banner/音效只播一次
     var moveTimerCtl = null;   // ChessFX.moveTimer 控制器（缺席时为 null）
+    var themeId = loadThemeId(); // 棋盘主题，localStorage 持久化（Node/无存储时默认经典）
+    function theme() { return normalizeTheme(themeId); }
 
     /* ---- 共享特效模块 window.ChessFX（games/fx.js）----
      * 全部判空+try/catch：模块未加载（如 Node 测试）时静默跳过，绝不崩。 */
@@ -1821,6 +1899,41 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     controls.appendChild(restartBtn);
     fxSoundToggle(controls); // 音效开关（ChessFX 缺席时无操作）
 
+    // 主题切换按钮组（六主题）：切换只改 themeId + 持久化 + 重绘，
+    // 不清盘、不重开，对局/预览/胜负连线原样保留。
+    var themeBar = document.createElement('div');
+    themeBar.className = 'game-theme-bar';
+    themeBar.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px;align-items:center;' +
+      'justify-content:center;margin-bottom:8px;';
+    var themeLabel = document.createElement('span');
+    themeLabel.textContent = '主题：';
+    themeLabel.style.cssText = 'font-size:15px;color:#333;';
+    themeBar.appendChild(themeLabel);
+    var themeBtns = THEMES.map(function (t) {
+      var b = makeBtn(t.name);
+      b.style.cssText += 'padding:6px 12px;font-size:15px;min-height:40px;';
+      b.setAttribute('aria-pressed', t.id === themeId ? 'true' : 'false');
+      b.addEventListener('click', function () {
+        if (themeId === t.id) return;
+        themeId = t.id;
+        saveThemeId(themeId);
+        refreshThemeButtons();
+        draw(); // 只重绘，不动 board/history/preview/winLine
+      });
+      themeBar.appendChild(b);
+      return { id: t.id, btn: b };
+    });
+    function refreshThemeButtons() {
+      themeBtns.forEach(function (entry) {
+        var active = entry.id === themeId;
+        entry.btn.style.background = active ? '#b08968' : '#fff8ec';
+        entry.btn.style.color = active ? '#fff' : '#333';
+        entry.btn.style.fontWeight = active ? '700' : '400';
+        entry.btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+      canvas.style.boxShadow = theme().canvasShadow;
+    }
+
     var status = document.createElement('div');
     status.className = 'game-status';
     status.style.cssText = 'text-align:center;font-size:16px;font-weight:600;' +
@@ -1864,6 +1977,7 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     timerBar.className = 'game-move-timer';
 
     root.appendChild(controls);
+    root.appendChild(themeBar);
     root.appendChild(playHint);
     root.appendChild(status);
     root.appendChild(timerBar);
@@ -1871,6 +1985,7 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     root.appendChild(actionBar);
     container.appendChild(root);
     fxZoom(boardViewport, canvas);
+    refreshThemeButtons(); // 按持久化主题高亮按钮 + 棋盘阴影（canvas 已创建）
     moveTimerCtl = fxMoveTimer(timerBar); // ChessFX 缺席时为 null，后续调用判空
 
     var ctx = canvas.getContext('2d');
@@ -1908,14 +2023,340 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
         : '确认落子';
     }
 
+    /* ---- 主题绘制 ----
+     * 背景装饰全部画在网格/棋子之前（棋子可覆盖边角装饰，不遮挡对局）；
+     * 装饰位置用确定性伪随机，重绘不闪烁。 */
+    function seededRand(seed) {
+      var s = (seed * 2654435761) >>> 0;
+      return function () {
+        s = (s * 1664525 + 1013904223) >>> 0;
+        return s / 4294967296;
+      };
+    }
+
+    // 回纹单元：方形螺旋折线（中国风边框）
+    function meanderUnit(cx, cy, s, rot) {
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(rot);
+      ctx.beginPath();
+      ctx.moveTo(-s, s);
+      ctx.lineTo(s, s); ctx.lineTo(s, -s); ctx.lineTo(-s * 0.35, -s);
+      ctx.lineTo(-s * 0.35, s * 0.35); ctx.lineTo(s * 0.35, s * 0.35);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawBackground(T) {
+      var i, x, y, g, rnd;
+      ctx.fillStyle = T.bg;
+      ctx.fillRect(0, 0, LOGICAL, LOGICAL);
+      if (T.id === 'classic') {
+        // 木纹：横向波浪细纹 + 少量木结
+        ctx.strokeStyle = 'rgba(122,90,51,.16)';
+        ctx.lineWidth = 1.4;
+        for (i = 0; i < 26; i++) {
+          y = 12 + i * 21;
+          ctx.beginPath();
+          for (x = 0; x <= LOGICAL; x += 16) {
+            var yy = y + Math.sin(x / 90 + i * 1.7) * 3.5;
+            if (x === 0) ctx.moveTo(x, yy); else ctx.lineTo(x, yy);
+          }
+          ctx.stroke();
+        }
+        rnd = seededRand(7);
+        ctx.strokeStyle = 'rgba(122,90,51,.2)';
+        for (i = 0; i < 5; i++) {
+          ctx.beginPath();
+          ctx.ellipse(rnd() * LOGICAL, rnd() * LOGICAL, 9 + rnd() * 8, 4 + rnd() * 3,
+            rnd() * 0.6 - 0.3, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+      } else if (T.id === 'chinese') {
+        // 红木边框 + 宣纸内芯 + 金色回纹带
+        ctx.fillStyle = '#6e1423';
+        ctx.fillRect(0, 0, LOGICAL, LOGICAL);
+        ctx.fillStyle = T.bg;
+        ctx.fillRect(17, 17, LOGICAL - 34, LOGICAL - 34);
+        // 宣纸纤维感：极淡横纹
+        ctx.strokeStyle = 'rgba(160,120,60,.10)';
+        ctx.lineWidth = 1;
+        for (y = 30; y < LOGICAL - 20; y += 13) {
+          ctx.beginPath(); ctx.moveTo(17, y); ctx.lineTo(LOGICAL - 17, y); ctx.stroke();
+        }
+        ctx.strokeStyle = '#d4af37';
+        ctx.lineWidth = 1.6;
+        for (x = 30; x <= LOGICAL - 30; x += 26) {
+          meanderUnit(x, 8.5, 5.5, 0);
+          meanderUnit(x, LOGICAL - 8.5, 5.5, Math.PI);
+        }
+        for (y = 30; y <= LOGICAL - 30; y += 26) {
+          meanderUnit(8.5, y, 5.5, Math.PI / 2);
+          meanderUnit(LOGICAL - 8.5, y, 5.5, -Math.PI / 2);
+        }
+        ctx.strokeStyle = '#9c2b1e';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(17, 17, LOGICAL - 34, LOGICAL - 34);
+      } else if (T.id === 'ink') {
+        // 水墨晕染：灰色径向墨团 + 淡墨大字水印 + 竖排毛笔字 + 朱红印章
+        var blobs = [[110, 90, 150], [470, 150, 120], [150, 470, 130], [440, 460, 160], [280, 280, 190]];
+        blobs.forEach(function (b) {
+          g = ctx.createRadialGradient(b[0], b[1], 0, b[0], b[1], b[2]);
+          g.addColorStop(0, 'rgba(40,40,40,.13)');
+          g.addColorStop(0.7, 'rgba(40,40,40,.05)');
+          g.addColorStop(1, 'rgba(40,40,40,0)');
+          ctx.fillStyle = g;
+          ctx.fillRect(b[0] - b[2], b[1] - b[2], b[2] * 2, b[2] * 2);
+        });
+        ctx.save();
+        ctx.fillStyle = 'rgba(30,30,30,.07)';
+        ctx.font = '300px KaiTi,STKaiti,"Ma Shan Zheng",serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('棋', LOGICAL / 2, LOGICAL / 2 + 8);
+        ctx.fillStyle = 'rgba(30,30,30,.16)';
+        ctx.font = '40px KaiTi,STKaiti,"Ma Shan Zheng",serif';
+        '五子棋'.split('').forEach(function (ch, idx) {
+          ctx.fillText(ch, 52, 66 + idx * 46);
+        });
+        // 朱红印章（右下边角，棋子落此可覆盖）
+        ctx.fillStyle = 'rgba(176,58,46,.88)';
+        ctx.fillRect(LOGICAL - 60, LOGICAL - 60, 40, 40);
+        ctx.fillStyle = 'rgba(255,250,240,.95)';
+        ctx.font = '26px KaiTi,STKaiti,serif';
+        ctx.fillText('棋', LOGICAL - 40, LOGICAL - 39);
+        ctx.restore();
+      } else if (T.id === 'tech') {
+        // 深色底 + 点阵 + 霓虹边框/转角
+        g = ctx.createLinearGradient(0, 0, LOGICAL, LOGICAL);
+        g.addColorStop(0, '#0a1230'); g.addColorStop(0.55, '#070b1a'); g.addColorStop(1, '#12082e');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, LOGICAL, LOGICAL);
+        ctx.fillStyle = 'rgba(0,229,255,.16)';
+        for (x = 28; x < LOGICAL; x += 28) {
+          for (y = 28; y < LOGICAL; y += 28) {
+            ctx.beginPath(); ctx.arc(x, y, 1.2, 0, Math.PI * 2); ctx.fill();
+          }
+        }
+        ctx.save();
+        ctx.strokeStyle = 'rgba(0,229,255,.8)';
+        ctx.lineWidth = 2;
+        ctx.shadowColor = '#00e5ff'; ctx.shadowBlur = 12;
+        ctx.strokeRect(7, 7, LOGICAL - 14, LOGICAL - 14);
+        ctx.strokeStyle = '#ff40c8';
+        ctx.shadowColor = '#ff40c8';
+        var L = 34, m = 7;
+        [[m, m, 1, 1], [LOGICAL - m, m, -1, 1], [m, LOGICAL - m, 1, -1],
+         [LOGICAL - m, LOGICAL - m, -1, -1]].forEach(function (c) {
+          ctx.beginPath();
+          ctx.moveTo(c[0] + c[2] * L, c[1]);
+          ctx.lineTo(c[0], c[1]);
+          ctx.lineTo(c[0], c[1] + c[3] * L);
+          ctx.stroke();
+        });
+        ctx.restore();
+      } else if (T.id === 'space') {
+        // 星空深蓝 + 星云 + 星点 + 轨道椭圆
+        g = ctx.createRadialGradient(LOGICAL / 2, LOGICAL / 2, 60, LOGICAL / 2, LOGICAL / 2, LOGICAL * 0.75);
+        g.addColorStop(0, '#10265e'); g.addColorStop(0.6, '#081638'); g.addColorStop(1, '#03081f');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, LOGICAL, LOGICAL);
+        [[140, 120, 170, 'rgba(124,58,237,.20)'], [440, 420, 190, 'rgba(37,99,235,.20)'],
+         [470, 110, 120, 'rgba(236,72,153,.12)']].forEach(function (b) {
+          var ng = ctx.createRadialGradient(b[0], b[1], 0, b[0], b[1], b[2]);
+          ng.addColorStop(0, b[3]); ng.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.fillStyle = ng;
+          ctx.fillRect(b[0] - b[2], b[1] - b[2], b[2] * 2, b[2] * 2);
+        });
+        rnd = seededRand(42);
+        for (i = 0; i < 170; i++) {
+          var sx = rnd() * LOGICAL, sy = rnd() * LOGICAL, sr = rnd();
+          ctx.fillStyle = 'rgba(255,255,255,' + (0.25 + sr * 0.75).toFixed(2) + ')';
+          ctx.beginPath();
+          ctx.arc(sx, sy, sr < 0.85 ? 1.1 : 2, 0, Math.PI * 2);
+          ctx.fill();
+          if (sr > 0.93) { // 少量亮星加十字光芒
+            ctx.strokeStyle = 'rgba(255,255,255,.55)';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(sx - 6, sy); ctx.lineTo(sx + 6, sy);
+            ctx.moveTo(sx, sy - 6); ctx.lineTo(sx, sy + 6);
+            ctx.stroke();
+          }
+        }
+        // 轨道线（虚线椭圆，绕天元）
+        ctx.save();
+        ctx.strokeStyle = 'rgba(147,197,253,.28)';
+        ctx.lineWidth = 1.2;
+        if (ctx.setLineDash) ctx.setLineDash([6, 7]);
+        [[150, 58, -0.4], [225, 88, 0.35], [275, 150, -0.15]].forEach(function (o) {
+          ctx.beginPath();
+          ctx.ellipse(LOGICAL / 2, LOGICAL / 2, o[0], o[1], o[2], 0, Math.PI * 2);
+          ctx.stroke();
+        });
+        ctx.restore();
+      } else if (T.id === 'food') {
+        // 暖色桌布格纹 + 蒸笼竹边框
+        ctx.fillStyle = 'rgba(216,67,21,.10)';
+        for (x = 0; x < LOGICAL; x += 56) ctx.fillRect(x, 0, 28, LOGICAL);
+        for (y = 0; y < LOGICAL; y += 56) ctx.fillRect(0, y, LOGICAL, 28);
+        ctx.strokeStyle = '#c98f4e';
+        ctx.lineWidth = 13;
+        ctx.strokeRect(6.5, 6.5, LOGICAL - 13, LOGICAL - 13);
+        // 竹编竖纹（边框上）
+        ctx.strokeStyle = 'rgba(122,79,32,.55)';
+        ctx.lineWidth = 2;
+        for (i = 14; i < LOGICAL; i += 18) {
+          ctx.beginPath();
+          ctx.moveTo(i, 1); ctx.lineTo(i, 13);
+          ctx.moveTo(i, LOGICAL - 13); ctx.lineTo(i, LOGICAL - 1);
+          ctx.moveTo(1, i); ctx.lineTo(13, i);
+          ctx.moveTo(LOGICAL - 13, i); ctx.lineTo(LOGICAL - 1, i);
+          ctx.stroke();
+        }
+        ctx.strokeStyle = '#a9713f';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(14, 14, LOGICAL - 28, LOGICAL - 28);
+      }
+    }
+
+    // 单颗棋子：渐变 + 描边 + 光泽/发光 + 主题纹理（seed 保证纹理位置稳定）
+    function drawStone(cx, cy, r, player, T, seed) {
+      var isBlack = player === BLACK;
+      var stops = isBlack ? T.black : T.white;
+      var edge = isBlack ? T.blackEdge : T.whiteEdge;
+      // 航天风黑子：星球光环后半圈（先于球体，球体遮住中间）
+      if (T.id === 'space' && isBlack) {
+        ctx.save();
+        ctx.strokeStyle = 'rgba(255,213,128,.85)';
+        ctx.lineWidth = Math.max(2, r * 0.17);
+        ctx.beginPath();
+        ctx.ellipse(cx, cy, r * 1.38, r * 0.44, -0.35, Math.PI, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      }
+      // 水墨风：墨晕外扩
+      if (T.id === 'ink' && isBlack) {
+        ctx.beginPath();
+        ctx.arc(cx, cy, r * 1.1, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(20,20,20,.14)';
+        ctx.fill();
+      }
+      ctx.save();
+      if (T.glow) { // 科技/航天：发光棋子
+        ctx.shadowColor = edge;
+        ctx.shadowBlur = T.glow;
+      } else if (T.id !== 'classic') { // 其余主题柔和投影，经典保持原样
+        ctx.shadowColor = 'rgba(0,0,0,.28)';
+        ctx.shadowBlur = 4;
+        ctx.shadowOffsetY = 2;
+      }
+      var grad = ctx.createRadialGradient(cx - r * 0.35, cy - r * 0.35, r * 0.15, cx, cy, r);
+      if (stops.length === 3) {
+        grad.addColorStop(0, stops[0]); grad.addColorStop(0.55, stops[1]); grad.addColorStop(1, stops[2]);
+      } else {
+        grad.addColorStop(0, stops[0]); grad.addColorStop(1, stops[1]);
+      }
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.fillStyle = grad;
+      ctx.fill();
+      ctx.restore();
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.strokeStyle = edge;
+      ctx.lineWidth = T.glow ? 1.8 : 1;
+      ctx.stroke();
+
+      // 球面内纹理（裁剪到棋子内）
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(cx, cy, r - 0.5, 0, Math.PI * 2);
+      ctx.clip();
+      if (T.id === 'space' && isBlack) {
+        // 深蓝星球纬度纹理带
+        ctx.strokeStyle = 'rgba(191,219,254,.4)';
+        ctx.lineWidth = r * 0.14;
+        [-0.45, 0.05, 0.5].forEach(function (off) {
+          ctx.beginPath();
+          ctx.ellipse(cx, cy + off * r, r * 1.05, r * 0.34, 0, 0.15 * Math.PI, 0.85 * Math.PI);
+          ctx.stroke();
+        });
+      } else if (T.id === 'space' && !isBlack) {
+        // 月球陨石坑
+        ctx.fillStyle = 'rgba(100,116,139,.35)';
+        [[-0.35, -0.2, 0.2], [0.3, 0.15, 0.26], [0.05, -0.5, 0.14], [-0.15, 0.45, 0.16], [0.5, -0.35, 0.12]]
+          .forEach(function (c) {
+            ctx.beginPath();
+            ctx.arc(cx + c[0] * r, cy + c[1] * r, c[2] * r, 0, Math.PI * 2);
+            ctx.fill();
+          });
+      } else if (T.id === 'food' && isBlack) {
+        // 芝麻汤圆/饼干：芝麻粒
+        var rnd = seededRand(seed || 1);
+        ctx.fillStyle = 'rgba(255,236,200,.85)';
+        for (var i = 0; i < 16; i++) {
+          var a = rnd() * Math.PI * 2, d = Math.sqrt(rnd()) * r * 0.82;
+          ctx.save();
+          ctx.translate(cx + Math.cos(a) * d, cy + Math.sin(a) * d);
+          ctx.rotate(rnd() * Math.PI);
+          ctx.beginPath();
+          ctx.ellipse(0, 0, r * 0.09, r * 0.045, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+      } else if (T.id === 'food' && !isBlack) {
+        // 汤圆底部暖色阴影弧
+        ctx.strokeStyle = 'rgba(210,170,110,.55)';
+        ctx.lineWidth = r * 0.16;
+        ctx.beginPath();
+        ctx.arc(cx, cy, r * 0.88, 0.25 * Math.PI, 0.75 * Math.PI);
+        ctx.stroke();
+      } else if (T.id === 'tech') {
+        // 科技风内圈光环
+        ctx.strokeStyle = edge;
+        ctx.globalAlpha = 0.55;
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.arc(cx, cy, r * 0.66, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.globalAlpha = 1;
+      }
+      ctx.restore();
+
+      // 航天风黑子：光环前半圈（压在球体下缘）
+      if (T.id === 'space' && isBlack) {
+        ctx.save();
+        ctx.strokeStyle = 'rgba(255,213,128,.9)';
+        ctx.lineWidth = Math.max(2, r * 0.17);
+        ctx.beginPath();
+        ctx.ellipse(cx, cy, r * 1.38, r * 0.44, -0.35, 0, Math.PI);
+        ctx.stroke();
+        ctx.restore();
+      }
+      // 光泽高光（经典木纹 gloss=0 保持原有渐变高光）
+      if (T.gloss) {
+        ctx.save();
+        ctx.translate(cx - r * 0.38, cy - r * 0.42);
+        ctx.rotate(-0.6);
+        ctx.beginPath();
+        ctx.ellipse(0, 0, r * 0.34, r * 0.18, 0, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(255,255,255,' +
+          (T.id === 'food' && !isBlack ? Math.min(0.85, T.gloss + 0.25) : T.gloss).toFixed(2) + ')';
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
     function draw() {
       resizeCanvas(); // 每次绘制前同步后备像素（旋转/缩放后自动适配）
-      // 棋盘底
-      ctx.fillStyle = '#e3b778';
-      ctx.fillRect(0, 0, LOGICAL, LOGICAL);
+      var T = theme();
+      drawBackground(T);
       // 网格
-      ctx.strokeStyle = '#7a5a33';
-      ctx.lineWidth = 1;
+      ctx.save();
+      if (T.id === 'tech') { ctx.shadowColor = '#00e5ff'; ctx.shadowBlur = 6; }
+      ctx.strokeStyle = T.grid;
+      ctx.lineWidth = T.gridWidth;
       ctx.beginPath();
       for (var i = 0; i < SIZE; i++) {
         var p = PAD + i * CELL;
@@ -1923,13 +2364,26 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
         ctx.moveTo(p, PAD); ctx.lineTo(p, LOGICAL - PAD);
       }
       ctx.stroke();
-      // 星位
-      ctx.fillStyle = '#7a5a33';
+      ctx.restore();
+      // 星位（科技/航天为发光星点，其余为圆点）
       [3, 7, 11].forEach(function (sx) {
         [3, 7, 11].forEach(function (sy) {
+          var cx0 = PAD + sx * CELL, cy0 = PAD + sy * CELL;
+          ctx.save();
+          if (T.glow) { ctx.shadowColor = T.star; ctx.shadowBlur = 10; }
+          ctx.fillStyle = T.star;
           ctx.beginPath();
-          ctx.arc(PAD + sx * CELL, PAD + sy * CELL, 3.5, 0, Math.PI * 2);
+          ctx.arc(cx0, cy0, T.id === 'food' ? 4 : 3.5, 0, Math.PI * 2);
           ctx.fill();
+          if (T.id === 'space' || T.id === 'tech') {
+            ctx.strokeStyle = T.star;
+            ctx.lineWidth = 1.4;
+            ctx.beginPath();
+            ctx.moveTo(cx0 - 8, cy0); ctx.lineTo(cx0 + 8, cy0);
+            ctx.moveTo(cx0, cy0 - 8); ctx.lineTo(cx0, cy0 + 8);
+            ctx.stroke();
+          }
+          ctx.restore();
         });
       });
       // 棋子
@@ -1938,28 +2392,22 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
         for (var x = 0; x < SIZE; x++) {
           var v = board[y][x];
           if (v === EMPTY) continue;
-          var cx = PAD + x * CELL, cy = PAD + y * CELL;
-          var grad = ctx.createRadialGradient(cx - r * 0.35, cy - r * 0.35, r * 0.15, cx, cy, r);
-          if (v === BLACK) { grad.addColorStop(0, '#666'); grad.addColorStop(1, '#000'); }
-          else { grad.addColorStop(0, '#fff'); grad.addColorStop(1, '#c9c9c9'); }
-          ctx.beginPath();
-          ctx.arc(cx, cy, r, 0, Math.PI * 2);
-          ctx.fillStyle = grad;
-          ctx.fill();
-          ctx.strokeStyle = 'rgba(0,0,0,.35)';
-          ctx.stroke();
+          drawStone(PAD + x * CELL, PAD + y * CELL, r, v, T, x * 31 + y * 7 + 1);
         }
       }
       // 最后一手标记
       if (history.length) {
         var last = history[history.length - 1];
+        ctx.save();
+        if (T.glow) { ctx.shadowColor = T.accent; ctx.shadowBlur = 8; }
         ctx.beginPath();
         ctx.arc(PAD + last.x * CELL, PAD + last.y * CELL, r * 0.32, 0, Math.PI * 2);
-        ctx.strokeStyle = '#d32f2f';
-        ctx.lineWidth = 2;
+        ctx.strokeStyle = T.accent;
+        ctx.lineWidth = 2.5;
         ctx.stroke();
+        ctx.restore();
       }
-      // 获胜五连高亮：红色连线贯穿 + 五子放大重绘 + 红圈标记
+      // 获胜五连高亮：主题色连线贯穿 + 五子放大重绘 + 主题色圈标记
       if (winLine && winLine.length >= 5) {
         var w0 = winLine[0], w1 = winLine[winLine.length - 1];
         var ax = PAD + w0.x * CELL, ay = PAD + w0.y * CELL;
@@ -1967,29 +2415,32 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
         var wlen = Math.hypot(bx - ax, by - ay) || 1;
         var ux = (bx - ax) / wlen, uy = (by - ay) / wlen;
         ctx.save();
-        ctx.strokeStyle = 'rgba(211,47,47,.9)';
+        ctx.strokeStyle = T.win;
+        if (T.glow) { ctx.shadowColor = T.win; ctx.shadowBlur = 12; }
         ctx.lineWidth = 6;
         ctx.lineCap = 'round';
         ctx.beginPath();
         ctx.moveTo(ax - ux * CELL * 0.45, ay - uy * CELL * 0.45);
         ctx.lineTo(bx + ux * CELL * 0.45, by + uy * CELL * 0.45);
         ctx.stroke();
+        ctx.restore();
         winLine.forEach(function (pt) {
           var cx2 = PAD + pt.x * CELL, cy2 = PAD + pt.y * CELL, rr = r * 1.16;
-          var g2 = ctx.createRadialGradient(cx2 - rr * 0.35, cy2 - rr * 0.35, rr * 0.15, cx2, cy2, rr);
-          if (board[pt.y][pt.x] === BLACK) { g2.addColorStop(0, '#666'); g2.addColorStop(1, '#000'); }
-          else { g2.addColorStop(0, '#fff'); g2.addColorStop(1, '#c9c9c9'); }
+          drawStone(cx2, cy2, rr, board[pt.y][pt.x], T, pt.x * 31 + pt.y * 7 + 1);
+          ctx.save();
+          if (T.glow) { ctx.shadowColor = T.accent; ctx.shadowBlur = 10; }
           ctx.beginPath(); ctx.arc(cx2, cy2, rr, 0, Math.PI * 2);
-          ctx.fillStyle = g2; ctx.fill();
-          ctx.strokeStyle = '#d32f2f'; ctx.lineWidth = 3; ctx.stroke();
+          ctx.strokeStyle = T.accent; ctx.lineWidth = 3; ctx.stroke();
+          ctx.restore();
         });
-        ctx.restore();
       }
-      // 预览子：半透明棋子 + 十字准星（整行整列虚线）+ 红圈 + 坐标标注
+      // 预览子：半透明棋子 + 十字准星（整行整列虚线）+ 主题色圈 + 坐标标注
       if (preview) {
         var px = PAD + preview.x * CELL, py = PAD + preview.y * CELL;
         ctx.save();
-        ctx.strokeStyle = 'rgba(211,47,47,.75)';
+        ctx.strokeStyle = T.accent;
+        ctx.globalAlpha = 0.75;
+        if (T.glow) { ctx.shadowColor = T.accent; ctx.shadowBlur = 8; }
         ctx.lineWidth = 1.5;
         if (ctx.setLineDash) ctx.setLineDash([7, 5]);
         ctx.beginPath();
@@ -1998,35 +2449,32 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
         ctx.stroke();
         if (ctx.setLineDash) ctx.setLineDash([]);
         ctx.globalAlpha = 0.55;
-        var pgrad = ctx.createRadialGradient(px - r * 0.35, py - r * 0.35, r * 0.15, px, py, r);
-        if (current === BLACK) { pgrad.addColorStop(0, '#666'); pgrad.addColorStop(1, '#000'); }
-        else { pgrad.addColorStop(0, '#fff'); pgrad.addColorStop(1, '#c9c9c9'); }
-        ctx.beginPath();
-        ctx.arc(px, py, r, 0, Math.PI * 2);
-        ctx.fillStyle = pgrad;
-        ctx.fill();
+        ctx.shadowBlur = 0;
+        drawStone(px, py, r, current, T, preview.x * 31 + preview.y * 7 + 1);
         ctx.globalAlpha = 1;
+        if (T.glow) { ctx.shadowColor = T.accent; ctx.shadowBlur = 8; }
         ctx.beginPath();
         ctx.arc(px, py, r * 1.08, 0, Math.PI * 2);
-        ctx.strokeStyle = '#d32f2f';
+        ctx.strokeStyle = T.accent;
         ctx.lineWidth = 2.5;
         ctx.stroke();
+        ctx.shadowBlur = 0;
         // 坐标标注（钳制在棋盘内，避开边缘裁切）
         var label = coordText(preview.x, preview.y);
         var lx = Math.min(Math.max(px, PAD + 18), LOGICAL - PAD - 18);
         var ly = py - r - 8 < PAD ? py + r + 22 : py - r - 8;
         ctx.font = 'bold 20px system-ui,sans-serif';
         ctx.textAlign = 'center';
+        ctx.textBaseline = 'alphabetic';
         ctx.lineWidth = 4;
-        ctx.strokeStyle = 'rgba(255,248,236,.9)';
+        ctx.strokeStyle = T.labelHalo;
         ctx.strokeText(label, lx, ly);
-        ctx.fillStyle = '#d32f2f';
+        ctx.fillStyle = T.accent;
         ctx.fillText(label, lx, ly);
         ctx.restore();
       }
       refreshConfirmUI();
     }
-
     function setStatus(text) { status.textContent = text; }
 
     function refreshModeButtons() {
@@ -2261,7 +2709,9 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     module.exports = {
       checkWin: checkWin, aiMove: aiMove, createBoard: createBoard,
       LEVELS: LEVELS, OPENING_BOOK: OPENING_BOOK,
-      normalizeLevel: normalizeLevel, evaluatePoint: evaluatePoint
+      normalizeLevel: normalizeLevel, evaluatePoint: evaluatePoint,
+      THEMES: THEMES, THEME_KEY: THEME_KEY, normalizeTheme: normalizeTheme,
+      loadThemeId: loadThemeId, saveThemeId: saveThemeId
     };
   }
 })();
@@ -3372,11 +3822,122 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     }, true);
   }
 
+
+  // ---------------------------------------------------------------- 主题
+  /*
+   * 三套主题：classic 经典木纹（原有配色）、ink 水墨风（宣纸白底、墨色线条，
+   * 红方白子朱砂字 / 黑方墨子白字，黑白分明）、redwood 红木中国风（深红木底、
+   * 金色线条、回纹/云纹边框装饰，红方象牙金盘红字 / 黑方黑漆盘金字）。
+   * 选择持久化到 localStorage['xiangqi-theme']；Node / 存储不可用时判空静默，
+   * 默认经典木纹。切换只重绘外观，不触碰对局状态。
+   */
+  var THEME_STORAGE_KEY = 'xiangqi-theme';
+  var THEMES = {
+    classic: {
+      id: 'classic', name: '经典木纹',
+      boardBg: 'linear-gradient(160deg,#f3dcab,#eac98d)',
+      boardBorder: '3px solid #8b5a2b',
+      boardShadow: '0 4px 14px rgba(0,0,0,.18)',
+      line: '#8b5a2b', river: '#8b5a2b', riverFont: '', riverShadow: 'none',
+      pieces: {
+        red:   { ink: '#c0392b', border: '#c0392b', inner: '#fff8ec',
+                 bg: 'radial-gradient(circle at 35% 30%,#fffdf4,#f7e3b0 70%,#eccf8f)' },
+        black: { ink: '#222', border: '#222', inner: '#fff8ec',
+                 bg: 'radial-gradient(circle at 35% 30%,#fffdf4,#f7e3b0 70%,#eccf8f)' }
+      },
+      selectedShadow: '0 0 0 3px #f1c40f,0 2px 6px rgba(0,0,0,.35)',
+      pieceDrop: '0 2px 4px rgba(0,0,0,.3)',
+      lastMove: 'rgba(46,160,67,.28)',
+      dot: 'rgba(46,160,67,.75)', dotShadow: 'none',
+      capture: 'rgba(192,57,43,.85)',
+      ui: { rootText: '#333', accent: '#8b5a2b', accentText: '#fff',
+            btnBg: '#fff8ec', btnText: '#5b3a1e', btnBorder: '#b08968',
+            label: '#5b3a1e', status: '#5b3a1e', hint: '#6b6257' }
+    },
+    ink: {
+      id: 'ink', name: '水墨风',
+      boardBg:
+        'radial-gradient(ellipse at 18% 8%,rgba(90,82,70,.10),transparent 42%),' +
+        'radial-gradient(ellipse at 85% 92%,rgba(90,82,70,.09),transparent 45%),' +
+        'repeating-linear-gradient(0deg,rgba(120,110,90,.035) 0 1px,transparent 1px 5px),' +
+        'linear-gradient(165deg,#fdfbf3,#f5efe0 55%,#ede4cf)',
+      boardBorder: '3px solid #44403a',
+      boardShadow: '0 4px 16px rgba(60,54,44,.20)',
+      line: '#45403a', river: '#4a443c',
+      riverFont: '"STKaiti","KaiTi","PingFang SC",serif', riverShadow: 'none',
+      pieces: {
+        red:   { ink: '#a62b1f', border: '#a62b1f', inner: 'rgba(166,43,31,.35)',
+                 bg: 'radial-gradient(circle at 35% 30%,#fffef8,#f6f0dd 68%,#e3d7ba)' },
+        black: { ink: '#f5efe0', border: '#16130f', inner: 'rgba(245,239,224,.5)',
+                 bg: 'radial-gradient(circle at 35% 30%,#5a544c,#2e2a25 62%,#16130f)' }
+      },
+      selectedShadow: '0 0 0 2px #fdfbf3,0 0 0 5px #b3392b,0 3px 8px rgba(50,45,38,.35)',
+      pieceDrop: '0 2px 5px rgba(50,45,38,.28)',
+      lastMove: 'rgba(120,110,90,.26)',
+      dot: 'rgba(63,58,51,.62)', dotShadow: '0 0 0 2px rgba(253,251,243,.65)',
+      capture: 'rgba(166,43,31,.9)',
+      ui: { rootText: '#33302a', accent: '#3f3a33', accentText: '#f7f2e4',
+            btnBg: '#f8f4e9', btnText: '#3f3a33', btnBorder: '#b8ad97',
+            label: '#4a443c', status: '#33302a', hint: '#7a7264' }
+    },
+    redwood: {
+      id: 'redwood', name: '红木中国风',
+      boardBg:
+        'repeating-linear-gradient(92deg,rgba(255,190,120,.055) 0 2px,transparent 2px 11px),' +
+        'repeating-linear-gradient(88deg,rgba(0,0,0,.16) 0 1px,transparent 1px 17px),' +
+        'linear-gradient(160deg,#75291a,#4c150d 52%,#5f1e12 82%,#471209)',
+      boardBorder: '3px solid #c9a24b',
+      boardShadow: '0 6px 20px rgba(40,8,4,.45),inset 0 0 0 2px rgba(233,200,119,.35),' +
+        'inset 0 0 42px rgba(0,0,0,.45)',
+      line: '#d8b25e', river: '#eccf87',
+      riverFont: '"STKaiti","KaiTi","PingFang SC",serif',
+      riverShadow: '0 1px 3px rgba(0,0,0,.65)',
+      pieces: {
+        red:   { ink: '#a51f16', border: '#e3bc66', inner: 'rgba(165,31,22,.45)',
+                 bg: 'radial-gradient(circle at 35% 30%,#fff6dc,#f0d69a 68%,#d9ae5f)' },
+        black: { ink: '#eecf85', border: '#c9a24b', inner: 'rgba(238,207,133,.45)',
+                 bg: 'radial-gradient(circle at 35% 30%,#4a3527,#241611 62%,#120b08)' }
+      },
+      selectedShadow: '0 0 0 3px #ffd76a,0 0 14px 4px rgba(255,199,64,.75),0 3px 8px rgba(0,0,0,.6)',
+      pieceDrop: '0 3px 7px rgba(0,0,0,.55)',
+      lastMove: 'rgba(255,214,106,.28)',
+      dot: 'rgba(255,214,106,.92)', dotShadow: '0 0 8px 2px rgba(255,199,64,.55)',
+      capture: 'rgba(255,122,92,.95)',
+      ui: { rootText: '#4a2418', accent: '#6e2418', accentText: '#f3d98b',
+            btnBg: '#fdf3e0', btnText: '#6e2418', btnBorder: '#c9a24b',
+            label: '#6e2418', status: '#5c1d12', hint: '#8a6d4f' }
+    }
+  };
+  var THEME_ORDER = ['classic', 'ink', 'redwood'];
+
+  function themeStorage() {
+    try {
+      if (typeof window !== 'undefined' && window.localStorage) return window.localStorage;
+      if (typeof localStorage !== 'undefined') return localStorage;
+    } catch (e) { /* file:// 等环境访问 localStorage 可能抛错 */ }
+    return null;
+  }
+  function loadTheme() {
+    try {
+      var store = themeStorage();
+      var saved = store ? store.getItem(THEME_STORAGE_KEY) : null;
+      if (saved && THEMES[saved]) return saved;
+    } catch (e) { /* 存储不可用时用默认主题 */ }
+    return 'classic';
+  }
+  function saveTheme(id) {
+    try {
+      var store = themeStorage();
+      if (store && THEMES[id]) store.setItem(THEME_STORAGE_KEY, id);
+    } catch (e) { /* 存储不可用时静默，本次切换仍生效 */ }
+  }
+
   function mount(container) {
     var board = initialBoard();
     var turn = RED;
     var mode = 'ai'; // 'ai' = AI 执黑（玩家执红），'2p' = 双人
     var difficulty = 'intermediate'; // AI 难度，默认中级
+    var theme = loadTheme(); // 主题（localStorage 持久化，默认经典木纹）
     var selected = null;      // {r,c}
     var selectedMoves = [];   // 选中棋子的合法着法
     var lastMove = null;
@@ -3449,6 +4010,34 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     });
     root.appendChild(diffBar);
 
+
+    // 主题选择（切换只换外观并持久化，不重开对局、不丢选中/历史）
+    var themeBar = document.createElement('div');
+    themeBar.style.cssText =
+      'display:flex;flex-wrap:wrap;gap:6px;align-items:center;' +
+      'justify-content:center;margin-bottom:8px;';
+    var themeLabel = document.createElement('span');
+    themeLabel.textContent = '主题';
+    themeLabel.style.cssText = 'font-size:15px;color:#5b3a1e;';
+    themeBar.appendChild(themeLabel);
+    var themeButtons = THEME_ORDER.map(function (id) {
+      var b = makeButton(THEMES[id].name);
+      b.style.padding = '8px 12px';
+      b.style.fontSize = '15px';
+      b.style.minHeight = '40px';
+      b.setAttribute('data-theme', id);
+      b.addEventListener('click', function () {
+        if (theme === id) return;
+        theme = id;
+        saveTheme(id);
+        applyTheme();
+        render(); // 仅重绘：棋盘/选中/可走点/历史/倒计时均保持
+      });
+      themeBar.appendChild(b);
+      return { id: id, btn: b };
+    });
+    root.appendChild(themeBar);
+
     function difficultyName() {
       var level = findDifficulty(difficulty);
       return level ? level.name : '中级';
@@ -3499,6 +4088,7 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     svg.setAttribute('viewBox', '0 0 9 10');
     svg.setAttribute('preserveAspectRatio', 'none');
     svg.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;pointer-events:none;';
+    var lineEls = [];
     function line(x1, y1, x2, y2) {
       var l = document.createElementNS(svgNS, 'line');
       l.setAttribute('x1', x1); l.setAttribute('y1', y1);
@@ -3506,6 +4096,7 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
       l.setAttribute('stroke', '#8b5a2b');
       l.setAttribute('stroke-width', '0.035');
       svg.appendChild(l);
+      lineEls.push(l);
     }
     var i;
     for (i = 0; i < 10; i++) line(0.5, i + 0.5, 8.5, i + 0.5);      // 横线
@@ -3518,7 +4109,16 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     line(3.5, 7.5, 5.5, 9.5); line(5.5, 7.5, 3.5, 9.5);              // 红九宫
     boardWrap.appendChild(svg);
 
+    // 主题装饰层（水墨：墨晕/细框/朱砂印；红木：回纹/云纹边框；经典：空）
+    var decorSvg = document.createElementNS(svgNS, 'svg');
+    decorSvg.setAttribute('viewBox', '0 0 9 10');
+    decorSvg.setAttribute('preserveAspectRatio', 'none');
+    decorSvg.style.cssText =
+      'position:absolute;inset:0;width:100%;height:100%;pointer-events:none;';
+    boardWrap.appendChild(decorSvg);
+
     // 楚河汉界
+    var riverEls = [];
     [['楚 河', '18%'], ['漢 界', '68%']].forEach(function (pair) {
       var t = document.createElement('div');
       t.textContent = pair[0];
@@ -3527,6 +4127,7 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
         'font-size:clamp(15px,4.5vw,24px);letter-spacing:4px;' +
         'color:#8b5a2b;font-weight:600;pointer-events:none;';
       boardWrap.appendChild(t);
+      riverEls.push(t);
     });
 
     // 9x10 点击格
@@ -3565,20 +4166,96 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
       return mode === 'ai' && turn === BLACK && !gameOver;
     }
 
+
+    // 按当前主题重绘棋盘外观（背景/线条/河界字/装饰/控件配色）；棋子与
+    // 高亮/可走点在 render() 中按主题绘制。经典木纹与原有配色一致。
+    function decorEl(name, attrs) {
+      var el = document.createElementNS(svgNS, name);
+      Object.keys(attrs).forEach(function (k) { el.setAttribute(k, attrs[k]); });
+      decorSvg.appendChild(el);
+      return el;
+    }
+    function drawDecor() {
+      while (decorSvg.firstChild) decorSvg.removeChild(decorSvg.firstChild);
+      if (theme === 'ink') {
+        // 宣纸细框 + 四角淡墨晕 + 河界右端朱砂印
+        decorEl('rect', { x: 0.16, y: 0.16, width: 8.68, height: 9.68, fill: 'none',
+          stroke: '#4a443c', 'stroke-width': 0.028, opacity: 0.38 });
+        decorEl('rect', { x: 0.27, y: 0.27, width: 8.46, height: 9.46, fill: 'none',
+          stroke: '#4a443c', 'stroke-width': 0.02, opacity: 0.16 });
+        [[1.1, 0.9, 1.5, 0.55, 0.05], [7.9, 9.1, 1.6, 0.6, 0.05],
+         [8.2, 1.4, 1.0, 0.4, 0.04], [0.8, 8.6, 1.0, 0.42, 0.04]].forEach(function (e) {
+          decorEl('ellipse', { cx: e[0], cy: e[1], rx: e[2], ry: e[3],
+            fill: '#4a443c', opacity: e[4] });
+        });
+        decorEl('rect', { x: 8.3, y: 4.8, width: 0.4, height: 0.4, rx: 0.05,
+          fill: '#b3392b', opacity: 0.88 });
+        var seal = decorEl('text', { x: 8.5, y: 5.0, 'text-anchor': 'middle',
+          'dominant-baseline': 'central', 'font-size': 0.3, fill: '#fdf6e9',
+          'font-family': '"STKaiti","KaiTi",serif' });
+        seal.textContent = '棋';
+      } else if (theme === 'redwood') {
+        // 金色内框 + 四边回纹（方回纹单元） + 四角云纹（同心云头）
+        var gold = '#d8b25e';
+        decorEl('rect', { x: 0.37, y: 0.37, width: 8.26, height: 9.26, fill: 'none',
+          stroke: gold, 'stroke-width': 0.025, opacity: 0.6 });
+        function meander(x, y, s) {
+          var pts = [[0.12, 0.88], [0.12, 0.12], [0.88, 0.12], [0.88, 0.88],
+                     [0.34, 0.88], [0.34, 0.34], [0.66, 0.34], [0.66, 0.66], [0.5, 0.66]];
+          var d = pts.map(function (pt, idx) {
+            return (idx === 0 ? 'M' : 'L') + (x + pt[0] * s).toFixed(3) +
+              ',' + (y + pt[1] * s).toFixed(3);
+          }).join(' ');
+          decorEl('path', { d: d, fill: 'none', stroke: gold,
+            'stroke-width': 0.028, opacity: 0.75, 'stroke-linejoin': 'round' });
+        }
+        var u;
+        for (u = 0.55; u < 8.2; u += 0.42) { meander(u, 0.05, 0.24); meander(u, 9.71, 0.24); }
+        for (u = 0.55; u < 9.2; u += 0.42) { meander(0.05, u, 0.24); meander(8.71, u, 0.24); }
+        [[0.17, 0.17], [8.83, 0.17], [0.17, 9.83], [8.83, 9.83]].forEach(function (cn) {
+          decorEl('circle', { cx: cn[0], cy: cn[1], r: 0.13, fill: 'none',
+            stroke: gold, 'stroke-width': 0.03, opacity: 0.85 });
+          decorEl('circle', { cx: cn[0], cy: cn[1], r: 0.07, fill: 'none',
+            stroke: gold, 'stroke-width': 0.026, opacity: 0.85 });
+          decorEl('circle', { cx: cn[0], cy: cn[1], r: 0.025, fill: gold, opacity: 0.9 });
+        });
+      }
+    }
+    function applyTheme() {
+      var t = THEMES[theme];
+      boardWrap.style.background = t.boardBg;
+      boardWrap.style.border = t.boardBorder;
+      boardWrap.style.boxShadow = t.boardShadow;
+      lineEls.forEach(function (l) { l.setAttribute('stroke', t.line); });
+      riverEls.forEach(function (el) {
+        el.style.color = t.river;
+        el.style.fontFamily = t.riverFont;
+        el.style.textShadow = t.riverShadow;
+      });
+      drawDecor();
+      root.style.color = t.ui.rootText;
+      status.style.color = t.ui.status;
+      diffLabel.style.color = t.ui.label;
+      themeLabel.style.color = t.ui.label;
+      playHint.style.color = t.ui.hint;
+      [btnAi, btn2p, btnUndo, btnRestart]
+        .concat(diffButtons.map(function (d) { return d.btn; }))
+        .concat(themeButtons.map(function (d) { return d.btn; }))
+        .forEach(function (b) { b.style.borderColor = t.ui.btnBorder; });
+    }
+
     function render(statusText) {
-      // 模式按钮高亮
-      [[btnAi, mode === 'ai'], [btn2p, mode === '2p']].forEach(function (pair) {
-        pair[0].style.background = pair[1] ? '#8b5a2b' : '#fff8ec';
-        pair[0].style.color = pair[1] ? '#fff' : '#5b3a1e';
-        pair[0].style.fontWeight = pair[1] ? '700' : '400';
-      });
-      // 难度按钮高亮
-      diffButtons.forEach(function (pair) {
-        var active = pair.id === difficulty;
-        pair.btn.style.background = active ? '#8b5a2b' : '#fff8ec';
-        pair.btn.style.color = active ? '#fff' : '#5b3a1e';
-        pair.btn.style.fontWeight = active ? '700' : '400';
-      });
+      var t = THEMES[theme];
+      // 模式/难度/主题按钮高亮（配色随主题）
+      function paintButton(btn, active) {
+        btn.style.background = active ? t.ui.accent : t.ui.btnBg;
+        btn.style.color = active ? t.ui.accentText : t.ui.btnText;
+        btn.style.fontWeight = active ? '700' : '400';
+      }
+      paintButton(btnAi, mode === 'ai');
+      paintButton(btn2p, mode === '2p');
+      diffButtons.forEach(function (pair) { paintButton(pair.btn, pair.id === difficulty); });
+      themeButtons.forEach(function (pair) { paintButton(pair.btn, pair.id === theme); });
 
       var targets = {};
       selectedMoves.forEach(function (m) {
@@ -3594,7 +4271,7 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
           if (lastMove &&
               ((lastMove.from.r === rr && lastMove.from.c === cc) ||
                (lastMove.to.r === rr && lastMove.to.c === cc))) {
-            cell.style.background = 'rgba(46,160,67,.28)';
+            cell.style.background = t.lastMove;
             cell.style.borderRadius = '50%';
           } else {
             cell.style.borderRadius = '';
@@ -3605,35 +4282,36 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
             var disc = document.createElement('div');
             disc.className = 'xq-piece';
             var isSel = selected && selected.r === rr && selected.c === cc;
-            var ink = p.color === RED ? '#c0392b' : '#222';
+            var pc = t.pieces[p.color];
             disc.textContent = GLYPH[p.color][p.type];
             disc.style.cssText =
               'width:88%;aspect-ratio:1/1;border-radius:50%;' +
               'display:flex;align-items:center;justify-content:center;' +
               'font-size:clamp(18px,7vw,36px);font-weight:700;line-height:1;' +
               'font-family:"STKaiti","KaiTi","PingFang SC",serif;' +
-              'color:' + ink + ';' +
-              'background:radial-gradient(circle at 35% 30%,#fffdf4,#f7e3b0 70%,#eccf8f);' +
-              'border:2px solid ' + ink + ';' +
+              'color:' + pc.ink + ';' +
+              'background:' + pc.bg + ';' +
+              'border:2px solid ' + pc.border + ';' +
               'box-shadow:' + (isSel
-                ? '0 0 0 3px #f1c40f,0 2px 6px rgba(0,0,0,.35)'
-                : 'inset 0 0 0 2px #fff8ec,0 2px 4px rgba(0,0,0,.3)') + ';' +
+                ? t.selectedShadow
+                : 'inset 0 0 0 2px ' + pc.inner + ',' + t.pieceDrop) + ';' +
               'box-sizing:border-box;pointer-events:none;';
             cell.appendChild(disc);
           }
 
-          var t = targets[rr + ',' + cc];
-          if (t) {
+          var tgt = targets[rr + ',' + cc];
+          if (tgt) {
             var hint = document.createElement('div');
-            if (t.captured) { // 可吃子：红圈
+            if (tgt.captured) { // 可吃子：红圈
               hint.style.cssText =
                 'position:absolute;inset:2%;border-radius:50%;' +
-                'border:3px solid rgba(192,57,43,.85);pointer-events:none;' +
+                'border:3px solid ' + t.capture + ';pointer-events:none;' +
                 'box-sizing:border-box;';
             } else { // 可走点：圆点
               hint.style.cssText =
                 'position:absolute;width:26%;aspect-ratio:1/1;border-radius:50%;' +
-                'background:rgba(46,160,67,.75);pointer-events:none;';
+                'background:' + t.dot + ';box-shadow:' + t.dotShadow +
+                ';pointer-events:none;';
             }
             cell.appendChild(hint);
           }
@@ -3815,6 +4493,7 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
       }
     });
 
+    applyTheme();
     reset('ai');
 
     return {
@@ -3837,7 +4516,12 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     bestMove: bestMove,
     DIFFICULTIES: DIFFICULTIES,
     OPENING_BOOK: OPENING_BOOK,
-    bookMove: bookMove
+    bookMove: bookMove,
+    THEMES: THEMES,
+    THEME_ORDER: THEME_ORDER,
+    THEME_STORAGE_KEY: THEME_STORAGE_KEY,
+    loadTheme: loadTheme,
+    saveTheme: saveTheme
   };
 
   if (typeof module !== 'undefined' && module.exports) {
