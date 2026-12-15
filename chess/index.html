@@ -356,7 +356,7 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     var g = audioCtx.createGain();
     var peak = o.gain != null ? o.gain : 0.3;
     g.gain.setValueAtTime(0.0001, t0);
-    g.gain.exponentialRampToValueAtTime(peak, t0 + 0.004);
+    g.gain.exponentialRampToValueAtTime(peak, t0 + (o.attack || 0.004));
     g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
     src.connect(f);
     f.connect(g);
@@ -365,27 +365,58 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     src.stop(t0 + dur + 0.05);
   }
 
+  // 清脆木质敲击：真实棋子落木棋盘 = 极短高频瞬态（接触面「咔」）
+  // + 木腔共鸣（400–700Hz 正弦快速衰减）+ 弱高泛音。
+  // weight 控制力度（1=普通落子，>1 更重更低，<1 更轻）。
+  // 每次 ±3% 随机微调音高，避免机械重复感。
+  function woodKnock(at, weight) {
+    var w = weight || 1;
+    var detune = 0.97 + Math.random() * 0.06;
+    var cavity = (620 / Math.sqrt(w)) * detune; // 越重腔频越低
+    // 接触瞬态：2.2kHz 带通噪声爆，1ms 起音、25ms 衰减，清脆的关键
+    noise({
+      at: at, dur: 0.028, filterType: 'bandpass', filterFreq: 2200 * detune,
+      q: 0.9, gain: 0.5 * w, attack: 0.001
+    });
+    // 极高频咔哒：3.5kHz 高通，12ms，给「脆」感
+    noise({
+      at: at, dur: 0.014, filterType: 'highpass', filterFreq: 3400,
+      gain: 0.16 * w, attack: 0.001
+    });
+    // 木腔共鸣：正弦微下滑，70ms 衰减
+    tone({
+      at: at, type: 'sine', freq: cavity, freqEnd: cavity * 0.78,
+      dur: 0.075, gain: 0.38 * w, attack: 0.0015
+    });
+    // 高泛音：腔频约 2 倍，衰减更快
+    tone({
+      at: at, type: 'sine', freq: cavity * 2.02, freqEnd: cavity * 1.7,
+      dur: 0.035, gain: 0.1 * w, attack: 0.001
+    });
+    // 重击时的低频底：棋盘整体震动
+    if (w > 1.15) {
+      tone({
+        at: at, type: 'sine', freq: 190 * detune, freqEnd: 110,
+        dur: 0.14, gain: 0.3 * (w - 0.6), attack: 0.002
+      });
+    }
+  }
+
   var SOUNDS = {
-    // 落子：短促木声（噪声敲击 + 低频木腔共鸣下滑）
+    // 落子：一声清脆木敲
     move: function () {
-      noise({ dur: 0.055, filterFreq: 950, gain: 0.35 });
-      tone({ type: 'sine', freq: 215, freqEnd: 95, dur: 0.1, gain: 0.45 });
-      tone({ type: 'triangle', freq: 340, freqEnd: 180, dur: 0.045, gain: 0.18 });
+      woodKnock(0, 1);
     },
-    // 吃子：更重更低的双段打击
+    // 吃子：重敲落子 + 45ms 后被吃子轻磕声，稍重于落子
     capture: function () {
-      noise({ dur: 0.16, filterFreq: 620, gain: 0.6 });
-      tone({ type: 'sine', freq: 152, freqEnd: 50, dur: 0.24, gain: 0.8 });
-      noise({ at: 0.045, dur: 0.1, filterFreq: 520, gain: 0.4 });
-      tone({ at: 0.045, type: 'sine', freq: 118, freqEnd: 58, dur: 0.16, gain: 0.5 });
+      woodKnock(0, 1.45);
+      woodKnock(0.05, 0.55);
     },
-    // 将军：警示双音（A5 → D6，带高八度泛音）
+    // 将军：双敲（两声清脆木敲）+ 一缕高音警示
     check: function () {
-      var notes = [880, 1174.66];
-      for (var i = 0; i < notes.length; i++) {
-        tone({ at: i * 0.14, type: 'triangle', freq: notes[i], dur: 0.15, gain: 0.32 });
-        tone({ at: i * 0.14, type: 'sine', freq: notes[i] * 2, dur: 0.12, gain: 0.08 });
-      }
+      woodKnock(0, 1.25);
+      woodKnock(0.14, 1.4);
+      tone({ at: 0.14, type: 'sine', freq: 1567.98, dur: 0.16, gain: 0.07 });
     },
     // 胜利：上行琶音 C5-E5-G5-C6，末音加和声延长
     win: function () {
@@ -409,10 +440,9 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
         });
       }
     },
-    // 选子：轻点
+    // 选子：指尖轻磕棋子（极轻木敲）
     select: function () {
-      noise({ dur: 0.03, filterType: 'highpass', filterFreq: 2200, gain: 0.05 });
-      tone({ type: 'sine', freq: 720, freqEnd: 560, dur: 0.055, gain: 0.12 });
+      woodKnock(0, 0.32);
     },
     // 非法落子：低沉 buzz
     illegal: function () {
