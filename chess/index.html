@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>棋类桌游小游戏 · 五子棋/象棋/斗兽棋/围棋/国际象棋/军棋/狼人杀/三国杀/塔罗牌</title>
+<title>棋类桌游小游戏 · 五子棋/象棋/斗兽棋/围棋/国际象棋/军棋/狼人杀/三国杀/塔罗牌/MBTI/贪吃蛇/数独</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#f6f1e7;color:#2b2118}
 header{padding:28px 16px 12px;text-align:center}h1{margin:0;font-size:32px;letter-spacing:1px}.sub{color:#8a7a63;margin-top:8px;font-size:14px}
@@ -35,7 +35,7 @@ body.game-open .game-foot-hint{display:none!important}
 </style>
 </head>
 <body>
-<header><h1>♟️ 棋类小游戏</h1><div class="sub">六种棋 + 狼人杀 / 三国杀 / 塔罗牌 · 双人对弈 / 人机五档难度（初级→特级大师）· 点击进入游玩</div></header>
+<header><h1>♟️ 棋类小游戏</h1><div class="sub">六种棋 + 狼人杀 / 三国杀 / 塔罗牌 / MBTI / 贪吃蛇 / 数独 · 双人对弈 / 人机五档难度（初级→特级大师）· 点击进入游玩</div></header>
 <main>
   <div id="home" class="cards"></div>
   <div id="gameView">
@@ -13265,10 +13265,13 @@ ORDER.forEach(function(o){
   d.onclick=function(){location.href='board.html'};
   home.appendChild(d);
 });
-[['🔮','塔罗牌','78张牌 · 六种牌阵 · 每日一牌/牌义测验']].forEach(function(o){
+[['🔮','塔罗牌','78张牌 · 六种牌阵 · 每日一牌/牌义测验','tarot.html'],
+ ['🧠','MBTI 性格测试','60题测出你的16型人格','../apps/fun/mbti.html'],
+ ['🐍','贪吃蛇','键盘触屏都能玩 · 三档难度','../apps/fun/snake.html'],
+ ['🔢','数独','三档难度 · 唯一解判错提示','../apps/fun/sudoku.html']].forEach(function(o){
   var d=document.createElement('div'); d.className='card';
   d.innerHTML='<div class="icon">'+o[0]+'</div><h2>'+o[1]+'</h2><p>'+o[2]+'</p>';
-  d.onclick=function(){location.href='tarot.html'};
+  d.onclick=function(){location.href=o[3]};
   home.appendChild(d);
 });
 var currentGame=null;
