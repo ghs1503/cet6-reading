@@ -26,7 +26,7 @@ button.sec{background:#e2e8f0;color:#334155}.hint{font-size:12px;color:#94a3b8;l
 @media(max-width:900px){.wrap{grid-template-columns:1fr}#sheet{padding:28px 22px;min-height:auto}#sheet h1{font-size:26px}}
 @page{size:A4;margin:12mm}
 @media print{header,.formcard{display:none!important}body{background:#fff}.wrap{display:block;margin:0;padding:0}#sheet{box-shadow:none;max-width:none;min-height:auto;padding:0}}
-</style><link rel="stylesheet" href="/apps/assets/enhance.css?v=20261216"><link rel="stylesheet" href="../../assets/feature.css?v=20261216a">
+</style><link rel="stylesheet" href="/apps/assets/enhance.css?v=20261216"><link rel="stylesheet" href="../../assets/feature.css?v=20261216b">
 </head><body>
 <header><h1>简历制作</h1><p>左侧填写，右侧实时预览 · 点「打印 / 存 PDF」即可导出 A4 简历</p></header>
 <div class="wrap">
@@ -107,5 +107,5 @@ $('clearBtn').onclick=()=>{if(!confirm('确定清空简历内容？'))return;fie
  if(d&&d.v){fields.forEach(f=>$(f).value=d.v[f]||'');if(d.color){color=d.color;
   document.querySelectorAll('.sw').forEach((x,i)=>x.classList.toggle('on',palette[i]===color))}}}catch(e){}
  render()})();
-</script><script src="/apps/assets/enhance.js?v=20261216" defer></script><script src="../../assets/feature.js?v=20261216a" defer></script>
+</script><script src="/apps/assets/enhance.js?v=20261216" defer></script><script src="../../assets/feature.js?v=20261216b" defer></script>
 </body></html>

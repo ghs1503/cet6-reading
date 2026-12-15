@@ -10,7 +10,7 @@ label{font-size:13px;color:#68738a;display:block}input,select{width:100%;font-si
 .stat{background:#f7f9fc;border-radius:10px;padding:12px}.stat b{display:block;font-size:20px;margin-top:4px}.stat span{font-size:12px;color:#68738a}
 canvas{width:100%;height:280px;display:block}.tbl{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:520px;font-size:14px}
 th,td{padding:8px;border-bottom:1px solid #edf0f5;text-align:right}th{color:#68738a}.note{font-size:12px;color:#98a2b8;line-height:1.7}
-</style><link rel="stylesheet" href="/apps/assets/enhance.css?v=20261216"><link rel="stylesheet" href="../../assets/feature.css?v=20261216a">
+</style><link rel="stylesheet" href="/apps/assets/enhance.css?v=20261216"><link rel="stylesheet" href="../../assets/feature.css?v=20261216b">
 </head><body><div class="wrap">
 <h1>🌱 基金定投计算器</h1><p class="sub">按月复利测算：每月投入固定金额，年化收益率折算为月收益率。仅为数学测算，不代表基金实际收益。</p>
 <div class="card"><div class="grid">
@@ -109,5 +109,5 @@ $("csvBtn").onclick=()=>{const rows=window.__fundRows||[];
  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"}));
  a.download="定投测算.csv";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);};
 window.addEventListener("resize",calc);calc();
-</script><script src="/apps/assets/enhance.js?v=20261216" defer></script><script src="../../assets/feature.js?v=20261216a" defer></script>
+</script><script src="/apps/assets/enhance.js?v=20261216" defer></script><script src="../../assets/feature.js?v=20261216b" defer></script>
 </body></html>

@@ -46,7 +46,7 @@ footer{color:#a99bd6;font-size:12px;text-align:center;line-height:1.7;padding:18
 @keyframes shuffleGlow{from{text-shadow:0 0 6px rgba(160,130,255,.4)}to{text-shadow:0 0 22px rgba(190,160,255,.95)}}
 html.chessfx-anim-off *{animation:none!important;transition:none!important}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style><link rel="stylesheet" href="../assets/feature.css?v=20261216a">
+</style><link rel="stylesheet" href="../assets/feature.css?v=20261216b">
 </head><body><div class="wrap">
 <h1>🔮 塔罗牌</h1><div class="sub">测验与使用 · 78 张完整牌库 · 正逆位解读<br><a href="index.html" style="color:#cbbfff">← 返回棋类桌游首页</a> · <label style="cursor:pointer"><input type="checkbox" id="animToggle" checked onchange="setAnim(this.checked)"> 动画</label></div>
 <div class="tabs">
@@ -166,5 +166,5 @@ function answer(v){const q=quiz.qs[quiz.i],ok=(q.type===2?v==="right":v===q.c.id
  document.getElementById("qfb").innerHTML=`<p class="small">${ok?"✅ 答对了":"❌ 答错了"}：${q.c.name} 正位「${q.c.up}」，逆位「${q.c.rev}」。</p><button onclick="quiz.i++;nextQuiz()">下一题</button>`;
  document.querySelectorAll("#quizBox .opt").forEach(b=>b.disabled=true)}
 step0();renderLib();
-</script><script src="../assets/feature.js?v=20261216a" defer></script>
+</script><script src="../assets/feature.js?v=20261216b" defer></script>
 </body></html>
