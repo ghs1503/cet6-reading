@@ -230,7 +230,11 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
   function syncToggleButtons() {
     for (var i = toggleButtons.length - 1; i >= 0; i--) {
       var btn = toggleButtons[i];
-      if (btn.isConnected === false) { toggleButtons.splice(i, 1); continue; }
+      if (btn.isConnected) btn.__fxWasConnected = true;
+      // 创建后尚未 append 的按钮 isConnected=false，不能误删（否则文字永不设置）
+      if (btn.__fxWasConnected && btn.isConnected === false) {
+        toggleButtons.splice(i, 1); continue;
+      }
       btn.textContent = soundOn ? '🔊 音效：开' : '🔇 音效：关';
       setAttr(btn, 'aria-pressed', soundOn ? 'true' : 'false');
       setAttr(btn, 'title', soundOn ? '关闭音效' : '开启音效');
@@ -459,6 +463,10 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
       noise({ dur: 0.12, filterFreq: 560, gain: 0.5 });
       tone({ type: 'sine', freq: 140, freqEnd: 52, dur: 0.2, gain: 0.6 });
     },
+    // 倒计时提示：短促滴声
+    tick: function () {
+      tone({ type: 'sine', freq: 1046.5, dur: 0.07, gain: 0.22 });
+    },
     // 入穴胜利号角：锯齿+三角叠音上行号角（G4-C5-E5-G5），末音延长
     den: function () {
       var notes = [392, 523.25, 659.25, 783.99];
@@ -496,7 +504,11 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
         if (!gestureSeen && ua && !ua.hasBeenActive && !ua.isActive) return;
         if (!ensureCtx()) return;
       }
-      resumeCtx();
+      if (audioCtx.state === 'suspended') {
+        var pr = null;
+        try { pr = audioCtx.resume(); } catch (e) { /* 忽略 */ }
+        if (pr && pr.then) { pr.then(function () { try { fn(opts); } catch (e) {} }); return; }
+      }
       fn(opts);
     } catch (e) { /* 音效异常绝不影响对局 */ }
   }
@@ -566,6 +578,7 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
       var btn = doc.createElement('button');
       btn.type = 'button';
       addClass(btn, 'chessfx-sound-toggle');
+      btn.textContent = soundOn ? '🔊 音效：开' : '🔇 音效：关';
       toggleButtons.push(btn);
       syncToggleButtons();
       if (btn.addEventListener) {
@@ -965,13 +978,132 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     return controller;
   }
 
-  /* ---------------- 导出 ---------------- */
+    /* ---------------- 每步倒计时 ----------------
+   * ChessFX.moveTimer(container, { sides:[{id,label}], onTimeout(sideId),
+   *   defaultSeconds }) 渲染时限选择（关/10秒/30秒/60秒/3分钟，默认关）
+   *   与双方剩余时间。turn(sideId) 轮到某方（同方重复调用不重置，
+   *   选子重渲染安全）；reset(sideId) 强制重计（重开/悔棋）；
+   *   stop() 停表（终局）；destroy() 移除。超时回调一次，最后5秒
+   *   变红+滴声。AI 思考时间计入其回合。 */
+  function moveTimer(container, opts) {
+    opts = opts || {};
+    var sides = opts.sides && opts.sides.length ? opts.sides
+      : [{ id: 'a', label: '先手' }, { id: 'b', label: '后手' }];
+    var limit = typeof opts.defaultSeconds === 'number' ? opts.defaultSeconds : 0;
+    var current = null;
+    var deadline = 0;
+    var interval = null;
+    var fired = false;
+    var lastTickSec = -1;
+    var displays = {};
+
+    var wrap = null;
+    if (doc && doc.createElement && container && container.appendChild) {
+      injectStyles();
+      wrap = doc.createElement('div');
+      wrap.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px;align-items:center;' +
+        'justify-content:center;margin:6px 0;font-size:15px;';
+      var lab = doc.createElement('span');
+      lab.textContent = '每步时限';
+      wrap.appendChild(lab);
+      var sel = doc.createElement('select');
+      sel.style.cssText = 'font-size:15px;padding:6px 8px;border-radius:8px;' +
+        'border:1px solid #b08968;background:#fff8ec;color:#5b3a1e;min-height:38px;';
+      [[0, '关'], [10, '10秒'], [30, '30秒'], [60, '60秒'], [180, '3分钟']]
+        .forEach(function (o) {
+          var op = doc.createElement('option');
+          op.value = String(o[0]); op.textContent = o[1];
+          if (o[0] === limit) op.selected = true;
+          sel.appendChild(op);
+        });
+      sel.value = String(limit);
+      if (sel.addEventListener) sel.addEventListener('change', function () {
+        limit = parseInt(sel.value, 10) || 0;
+        if (current) reset(current);
+        renderDisplay();
+      });
+      wrap.appendChild(sel);
+      sides.forEach(function (s) {
+        var d = doc.createElement('span');
+        d.style.cssText = 'padding:6px 12px;border-radius:8px;border:1px solid #d8c9a8;' +
+          'background:#fff;font-weight:600;min-width:96px;text-align:center;';
+        displays[s.id] = d;
+        wrap.appendChild(d);
+      });
+      container.appendChild(wrap);
+    }
+
+    function fmt(sec) {
+      sec = Math.max(0, Math.ceil(sec));
+      return Math.floor(sec / 60) + ':' + ('0' + (sec % 60)).slice(-2);
+    }
+    function remaining() {
+      if (!limit || !current) return limit;
+      return Math.max(0, (deadline - Date.now()) / 1000);
+    }
+    function renderDisplay() {
+      sides.forEach(function (s) {
+        var d = displays[s.id]; if (!d) return;
+        var active = current === s.id && limit > 0;
+        var rem = active ? remaining() : limit;
+        d.textContent = s.label + ' ' + (limit ? fmt(rem) : '--:--');
+        d.style.background = active ? '#ffe9b8' : '#fff';
+        d.style.color = (active && rem <= 5.05) ? '#d32f2f' : '#5b3a1e';
+        d.style.borderColor = active ? '#c89b5a' : '#d8c9a8';
+      });
+    }
+    function stopInterval() {
+      if (interval) { clearInterval(interval); interval = null; }
+    }
+    function tick() {
+      if (!limit || !current) { renderDisplay(); return; }
+      var rem = remaining();
+      renderDisplay();
+      var sec = Math.ceil(rem);
+      if (rem <= 5.05 && rem > 0 && sec !== lastTickSec) {
+        lastTickSec = sec; play('tick');
+      }
+      if (rem <= 0 && !fired) {
+        fired = true;
+        var side = current;
+        stopInterval();
+        if (typeof opts.onTimeout === 'function') opts.onTimeout(side);
+      }
+    }
+    function startInterval() {
+      stopInterval();
+      if (limit > 0 && current) interval = setInterval(tick, 200);
+    }
+    function reset(sideId) {
+      current = sideId; fired = false; lastTickSec = -1;
+      deadline = Date.now() + limit * 1000;
+      renderDisplay(); startInterval();
+    }
+    function turn(sideId) {
+      if (current === sideId && !fired && limit > 0 && interval) {
+        renderDisplay(); return; // 同方重渲染不重置
+      }
+      if (current === sideId && !limit) { renderDisplay(); return; }
+      reset(sideId);
+    }
+    function stop() { stopInterval(); current = null; renderDisplay(); }
+    renderDisplay();
+    return {
+      turn: turn, reset: reset, stop: stop,
+      setLimit: function (sec) { limit = sec || 0; if (current) reset(current); renderDisplay(); },
+      getLimit: function () { return limit; },
+      destroy: function () { stopInterval(); removeEl(wrap); }
+    };
+  }
+
+/* ---------------- 导出 ---------------- */
 
   var ChessFX = {
     play: play,
     banner: banner,
     soundToggle: soundToggle,
     makeZoomable: makeZoomable,
+    moveTimer: moveTimer,
     pop: pop
   };
   Object.defineProperty(ChessFX, 'soundEnabled', {
@@ -1528,6 +1660,7 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     var confirmEnabled = true; // 落子确认开关，默认开（防手机误触）
     var winLine = null;        // 获胜五连 [{x,y}...]，用于连线高亮
     var endAnnounced = false;  // 胜负 banner/音效只播一次
+    var moveTimerCtl = null;   // ChessFX.moveTimer 控制器（缺席时为 null）
 
     /* ---- 共享特效模块 window.ChessFX（games/fx.js）----
      * 全部判空+try/catch：模块未加载（如 Node 测试）时静默跳过，绝不崩。 */
@@ -1561,6 +1694,52 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
       if (f && viewport && content && typeof f.makeZoomable === 'function') {
         try { f.makeZoomable(viewport, content); } catch (e) {}
       }
+    }
+    /* 每步倒计时（ChessFX.moveTimer）：时限选择/双方剩余/最后5秒变红滴声
+     * 由共享模块渲染；本游戏只在回合变化 turn、重开/悔棋 reset、终局 stop。
+     * AI 思考（setTimeout+计算）计入白方回合。模块缺席时全部静默跳过。 */
+    function fxMoveTimer(el) {
+      var f = fxApi();
+      if (!f || !el || typeof f.moveTimer !== 'function') return null;
+      try {
+        return f.moveTimer(el, {
+          sides: [{ id: 'black', label: '黑方' }, { id: 'white', label: '白方' }],
+          onTimeout: onTimerTimeout
+        });
+      } catch (e) { return null; }
+    }
+    function timerSide(player) { return player === BLACK ? 'black' : 'white'; }
+    function timerTurn(player) {
+      if (moveTimerCtl) { try { moveTimerCtl.turn(timerSide(player)); } catch (e) {} }
+    }
+    function timerReset(player) {
+      if (moveTimerCtl) { try { moveTimerCtl.reset(timerSide(player)); } catch (e) {} }
+    }
+    function timerStop() {
+      if (moveTimerCtl) { try { moveTimerCtl.stop(); } catch (e) {} }
+    }
+    // 超时判负：终局、取消 AI 定时器、状态栏+横幅+音效播报超时胜负
+    function onTimerTimeout(sideId) {
+      if (gameOver) return;
+      gameOver = true;
+      preview = null;
+      if (aiTimer) { clearTimeout(aiTimer); aiTimer = null; }
+      aiThinking = false;
+      timerStop();
+      var loserBlack = sideId === 'black';
+      var loser = loserBlack ? '黑方' : '白方';
+      var winner = loserBlack ? '白方' : '黑方';
+      if (mode === 'ai') {
+        loser = loserBlack ? '你（黑方）' : 'AI（白方）';
+        winner = loserBlack ? 'AI（白方）' : '你（黑方）';
+      }
+      setStatus('⏰ ' + loser + '超时，' + winner + '获胜！');
+      if (!endAnnounced) {
+        endAnnounced = true;
+        fxBanner(boardViewport, '⏰ ' + loser + '超时，🏆 ' + winner + '获胜！');
+        fxPlay(mode === 'ai' && loserBlack ? 'lose' : 'win');
+      }
+      draw();
     }
     // 缩放拖动后抑制随之而来的 click/touchend，避免拖动被误判为落子预览
     var dragStart = null, dragMoved = false, suppressTapUntil = 0;
@@ -1680,13 +1859,19 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     playHint.style.cssText = 'text-align:center;font-size:13px;line-height:1.5;' +
       'color:#6b6257;margin:0 0 6px;padding:0 4px;';
 
+    // 每步倒计时条（状态栏下方、棋盘上方；moveTimer 在此渲染时限选择与双方剩余）
+    var timerBar = document.createElement('div');
+    timerBar.className = 'game-move-timer';
+
     root.appendChild(controls);
     root.appendChild(playHint);
     root.appendChild(status);
+    root.appendChild(timerBar);
     root.appendChild(boardViewport);
     root.appendChild(actionBar);
     container.appendChild(root);
     fxZoom(boardViewport, canvas);
+    moveTimerCtl = fxMoveTimer(timerBar); // ChessFX 缺席时为 null，后续调用判空
 
     var ctx = canvas.getContext('2d');
     var PAD = 20;                                  // 棋盘边距（逻辑像素，尽量让格距最大）
@@ -1879,6 +2064,7 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
       endAnnounced = false;
       refreshModeButtons();
       setStatus(turnText());
+      timerReset(current); // 重开（含模式切换/首次 mount）：黑方重新计时
       draw();
     }
 
@@ -1909,6 +2095,7 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
       draw(); // winLine 已就绪，获胜连线随本手一并画出
       if (winLine) {
         gameOver = true;
+        timerStop(); // 终局停表
         var name = current === BLACK ? '黑方' : '白方';
         if (mode === 'ai') name = current === BLACK ? '你（黑方）' : 'AI（白方）';
         setStatus('🎉 ' + name + '获胜！');
@@ -1921,6 +2108,7 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
       }
       if (isFull(board)) {
         gameOver = true;
+        timerStop(); // 终局停表
         setStatus('棋盘已满，和棋。');
         if (!endAnnounced) {
           endAnnounced = true;
@@ -1930,6 +2118,7 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
       }
       fxPlay('move');
       current = current === BLACK ? WHITE : BLACK;
+      timerTurn(current); // 回合变化：对方开始计时（AI 思考计入白方）
       setStatus(turnText());
       if (mode === 'ai' && current === WHITE && !gameOver) {
         aiThinking = true;
@@ -2040,6 +2229,7 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
       endAnnounced = false;
       current = history.length % 2 === 0 ? BLACK : WHITE;
       setStatus(turnText());
+      timerReset(current); // 悔棋（含超时/获胜后悔棋复活）：当前方重新计时
       draw();
     });
 
@@ -2048,6 +2238,7 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     return {
       destroy: function () {
         if (aiTimer) clearTimeout(aiTimer);
+        if (moveTimerCtl) { try { moveTimerCtl.destroy(); } catch (e) {} moveTimerCtl = null; }
         if (typeof window !== 'undefined' && window.removeEventListener) {
           window.removeEventListener('resize', onResize);
         }
@@ -3192,6 +3383,7 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     var history = [];         // {board, turn, lastMove}
     var gameOver = false;
     var aiTimer = null;
+    var timer = null; // 每步倒计时（ChessFX.moveTimer，缺失时为 null）
     var moveCount = 0;
 
     container.innerHTML = '';
@@ -3275,6 +3467,17 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     playHint.style.cssText = 'text-align:center;font-size:13px;line-height:1.5;' +
       'color:#6b6257;margin:-2px 0 8px;padding:0 4px;';
     root.appendChild(status);
+    // 每步倒计时（状态栏下方；时限选择与双方剩余时间由 ChessFX 渲染，默认关）
+    var timerBar = document.createElement('div');
+    timerBar.className = 'xq-timer';
+    root.appendChild(timerBar);
+    var fxForTimer = chessFX();
+    if (fxForTimer && typeof fxForTimer.moveTimer === 'function') {
+      timer = fxForTimer.moveTimer(timerBar, {
+        sides: [{ id: RED, label: '红方' }, { id: BLACK, label: '黑方' }],
+        onTimeout: onTimeout
+      });
+    }
     root.appendChild(playHint);
 
     // 棋盘（手机全宽优先 96vw、封顶 600px；viewport 供 ChessFX 缩放/拖动）
@@ -3438,6 +3641,13 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
       }
 
       if (statusText) status.textContent = statusText;
+
+      // 倒计时与回合同步：终局停表，否则轮到当前方（同方重复调用不重置，
+      // 选子/切难度等重渲染安全；AI 回合在落子前已切换，思考时间计入其回合）
+      if (timer) {
+        if (gameOver) timer.stop();
+        else timer.turn(turn);
+      }
     }
 
     function turnText() {
@@ -3449,6 +3659,22 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
       if (!to || !cells[to.r] || !cells[to.r][to.c]) return;
       var cellEl = cells[to.r][to.c];
       fxPop(cellEl.querySelector ? cellEl.querySelector('.xq-piece') : null);
+    }
+
+    // 每步倒计时超时：判超时方负（AI 思考超时同样判负）
+    function onTimeout(sideId) {
+      if (gameOver) return;
+      gameOver = true;
+      if (aiTimer) { clearTimeout(aiTimer); aiTimer = null; }
+      var winner = opponent(sideId);
+      var loserName = sideId === RED ? '红方' : '黑方';
+      var winnerName = winner === RED ? '红方' : '黑方';
+      render(loserName + '超时，' + winnerName + '胜');
+      var playerWon = mode === '2p' || winner === RED;
+      fxBanner(boardViewport,
+        mode === 'ai' ? (winner === RED ? '你赢了！' : 'AI 获胜') : winnerName + '胜！',
+        playerWon ? 'win' : 'lose');
+      fxPlay(playerWon ? 'win' : 'lose');
     }
 
     function afterMove(mover, moveInfo) {
@@ -3543,6 +3769,7 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
       history = [];
       gameOver = false;
       moveCount = 0;
+      if (timer) timer.reset(turn); // 重开/换模式：当前方重新计时
       render(turnText() + (mode === 'ai' ? ' · 你执红先行' : ' · 双人对弈'));
     }
 
@@ -3572,6 +3799,7 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
       selected = null;
       selectedMoves = [];
       gameOver = false;
+      if (timer) timer.reset(turn); // 悔棋（含超时后悔棋）：当前方重新计时
       // 若退完仍是 AI 回合（例如只走了 AI 一步的异常情况），让 AI 重新走
       if (isAiTurn()) {
         render('AI（' + difficultyName() + '）思考中…');
@@ -3592,6 +3820,7 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     return {
       destroy: function () {
         if (aiTimer) clearTimeout(aiTimer);
+        if (timer) timer.destroy();
         container.innerHTML = '';
       }
     };
@@ -4282,6 +4511,8 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     var winner = null;
     var aiTimer = null;
     var endAnnounced = false; // 胜负 banner/音效只播一次
+    var timeoutLoser = null; // 超时判负方（状态栏显示超时胜负）
+    var moveTimer = null; // ChessFX.moveTimer 实例（模块缺失时为 null）
 
     /* ---- 共享特效模块 window.ChessFX（games/fx.js）----
      * 全部判空+try/catch：模块未加载（如 Node 测试）时静默跳过，绝不崩。 */
@@ -4319,6 +4550,34 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
       if (f && viewport && content && typeof f.makeZoomable === 'function') {
         try { f.makeZoomable(viewport, content); } catch (e) {}
       }
+    }
+    /* ---- 每步倒计时（ChessFX.moveTimer，Node/模块缺失时静默跳过）----
+     * 回合变化 turn(当前方)（AI 思考计入其回合）；终局 stop()；
+     * 重开/悔棋 reset(当前方)；超时判该方负。 */
+    function timerCall(method, arg) {
+      if (moveTimer && typeof moveTimer[method] === 'function') {
+        try { moveTimer[method](arg); } catch (e) {}
+      }
+    }
+    function onMoveTimeout(side) {
+      if (winner) return;
+      if (aiTimer) { clearTimeout(aiTimer); aiTimer = null; }
+      timeoutLoser = side;
+      winner = opponent(side);
+      selected = null;
+      timerCall('stop');
+      render();
+      announceWinner('⏰ ' + sideName(side) + '超时，' + sideName(winner) + '获胜！');
+    }
+    function initMoveTimer(host) {
+      var f = fxApi();
+      if (!f || typeof f.moveTimer !== 'function') return;
+      try {
+        moveTimer = f.moveTimer(host, {
+          sides: [{ id: 'red', label: '红方' }, { id: 'blue', label: '蓝方' }],
+          onTimeout: onMoveTimeout
+        });
+      } catch (e) { moveTimer = null; }
     }
     // 缩放拖动后抑制随之而来的 click，避免拖动被误判为选子/落子
     var dragStart = null, dragMoved = false, suppressTapUntil = 0;
@@ -4390,6 +4649,11 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     var status = document.createElement('div');
     status.style.cssText = 'text-align:center;font-size:16px;font-weight:600;min-height:24px;margin-bottom:2px;';
     root.appendChild(status);
+
+    // 每步倒计时（状态栏下方：时限选择 + 双方剩余时间）
+    var timerHost = document.createElement('div');
+    root.appendChild(timerHost);
+    initMoveTimer(timerHost);
 
     // 选中棋子提示行：可走几格、能吃谁、危险警告
     var selHint = document.createElement('div');
@@ -4524,7 +4788,9 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
       diffSelect.value = difficulty;
       diffSelect.disabled = mode !== 'ai';
       diffLabel.style.opacity = mode === 'ai' ? '1' : '0.45';
-      if (winner) {
+      if (timeoutLoser) {
+        status.textContent = '⏰ ' + sideName(timeoutLoser) + '超时，' + sideName(winner) + '获胜！';
+      } else if (winner) {
         status.textContent = '🏆 ' + sideName(winner) + '获胜！';
       } else if (mode === 'ai' && turn === 'blue') {
         status.textContent = '蓝方（AI·' + normalizeDifficulty(difficulty).name + '）思考中…';
@@ -4691,6 +4957,8 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
       selected = null;
       winner = getWinner(board);
       if (!winner) turn = opponent(turn);
+      // 回合变化启动对方倒计时（AI 思考计入）；终局停表
+      if (winner) timerCall('stop'); else timerCall('turn', turn);
       render();
       fxPop(boardEl.children[move.to[0] * COLS + move.to[1]]);
       if (winner) {
@@ -4717,7 +4985,7 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
         var m = aiChooseMove(board, 'blue',
           { difficulty: difficulty, avoidBoards: avoidBoards });
         if (m) doMove(m);
-        else { winner = 'red'; render(); announceWinner(); } // AI 无棋可走判负（极少见）
+        else { winner = 'red'; timerCall('stop'); render(); announceWinner(); } // AI 无棋可走判负（极少见）
       }, 380);
     }
 
@@ -4751,8 +5019,10 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
       selected = null;
       history = [];
       winner = null;
+      timeoutLoser = null;
       endAnnounced = false;
       render();
+      timerCall('reset', turn); // 重开：当前方（红方）重新计时
     }
 
     btnPvp.addEventListener('click', function () { mode = 'pvp'; restart(); });
@@ -4771,12 +5041,15 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
       turn = snap.turn;
       selected = null;
       winner = null;
+      timeoutLoser = null;
       endAnnounced = false;
       render();
+      timerCall('reset', turn); // 悔棋：当前方重新计时
       maybeAi();
     });
 
     render();
+    timerCall('turn', turn); // 开局轮到红方（时限默认关，选时限后从红方计）
     if (!rulesSeen()) showRules(true); // 首次进入：三步上手弹窗
   }
 
@@ -5543,7 +5816,11 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     playHint.textContent = '玩法：黑先，围空多者胜；气尽提子，双停数子。';
     playHint.style.cssText = 'text-align:center;font-size:13px;line-height:1.5;' +
       'color:#6b6257;margin:0 0 6px;padding:0 4px;';
+    // 每步倒计时条（状态栏下方、棋盘上方；moveTimer 在此渲染时限选择与双方剩余）
+    var timerBar = document.createElement('div');
+    timerBar.className = 'game-move-timer';
     root.appendChild(bar); root.appendChild(playHint); root.appendChild(status);
+    root.appendChild(timerBar);
     root.appendChild(boardViewport);
     root.appendChild(btnRow); root.appendChild(note);
     container.appendChild(root);
@@ -5587,6 +5864,52 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
         try { f.makeZoomable(viewport, content); } catch (e) {}
       }
     }
+    /* 每步倒计时（ChessFX.moveTimer）：时限选择/双方剩余/最后5秒变红滴声
+     * 由共享模块渲染；本游戏只在回合变化 turn、重开/悔棋 reset、终局 stop。
+     * AI 思考（setTimeout+计算）计入白方回合。模块缺席时全部静默跳过。 */
+    var moveTimerCtl = null;
+    function fxMoveTimer(el) {
+      var f = fxApi();
+      if (!f || !el || typeof f.moveTimer !== 'function') return null;
+      try {
+        return f.moveTimer(el, {
+          sides: [{ id: 'black', label: '黑方' }, { id: 'white', label: '白方' }],
+          onTimeout: onTimerTimeout
+        });
+      } catch (e) { return null; }
+    }
+    function timerSide(color) { return color === BLACK ? 'black' : 'white'; }
+    function timerTurn(color) {
+      if (moveTimerCtl) { try { moveTimerCtl.turn(timerSide(color)); } catch (e) {} }
+    }
+    function timerReset(color) {
+      if (moveTimerCtl) { try { moveTimerCtl.reset(timerSide(color)); } catch (e) {} }
+    }
+    function timerStop() {
+      if (moveTimerCtl) { try { moveTimerCtl.stop(); } catch (e) {} }
+    }
+    // 超时判负：终局、取消 AI 定时器、状态栏+横幅+音效播报超时胜负（不数子）
+    function onTimerTimeout(sideId) {
+      if (game.gameOver) return;
+      game.gameOver = true;
+      if (aiTimer) { clearTimeout(aiTimer); aiTimer = null; }
+      timerStop();
+      var loserBlack = sideId === 'black';
+      var loser = loserBlack ? '黑方' : '白方';
+      var winner = loserBlack ? '白方' : '黑方';
+      if (modeSel.value === 'ai') {
+        loser = loserBlack ? '你（黑方）' : 'AI（白方）';
+        winner = loserBlack ? 'AI（白方）' : '你（黑方）';
+      }
+      message = '⏰ ' + loser + '超时，' + winner + '获胜！';
+      if (!endAnnounced) {
+        endAnnounced = true;
+        fxBanner(boardViewport, '⏰ ' + loser + '超时，🏆 ' + winner + '获胜！');
+        fxPlay(modeSel.value === 'ai' && loserBlack ? 'lose' : 'win');
+      }
+      render();
+    }
+    moveTimerCtl = fxMoveTimer(timerBar); // ChessFX 缺席时为 null，后续调用判空
     // 缩放拖动后抑制随之而来的 click，避免拖动被误判为落子
     var dragStart = null, dragMoved = false, suppressTapUntil = 0;
     function trackDragStart(x, y) { dragStart = { x: x, y: y }; dragMoved = false; }
@@ -5671,6 +5994,9 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     }
 
     function afterAction() {
+      // 回合变化（落子/停一手均经此）：对方开始计时，AI 思考计入白方；
+      // 双方停一手终局数子后停表。非法落子不经此，当前方时钟继续走。
+      if (game.gameOver) timerStop(); else timerTurn(game.turn);
       if (game.gameOver) {
         message = '双方停一手，终局。' + scoreText();
         if (!endAnnounced) {
@@ -5753,9 +6079,11 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
       if (modeSel.value === 'ai' && game.turn === WHITE && undoStack.length) game = undoStack.pop();
       message = '已悔棋。';
       endAnnounced = false;
+      timerReset(game.turn); // 悔棋（含超时后悔棋复活）：当前方重新计时
       render();
     });
     button('终局数子', function () {
+      timerStop(); // 终局数子后停表（继续落子则 afterAction 重新 turn 计时）
       message = scoreText();
       render();
     });
@@ -5769,6 +6097,7 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
       message = '新局：黑先。' + (modeSel.value === 'ai'
         ? '你执黑，AI执白（难度：' + difficultyInfo(diffSel.value).label + '，弱启发式AI）。'
         : '双人对弈。');
+      timerReset(game.turn); // 重开（含改棋盘/模式/首次 mount）：黑方重新计时
       render();
     }
     sizeSel.addEventListener('change', restart);
@@ -5784,6 +6113,7 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     return {
       destroy: function () {
         if (aiTimer) clearTimeout(aiTimer);
+        if (moveTimerCtl) { try { moveTimerCtl.destroy(); } catch (e) {} moveTimerCtl = null; }
         global.removeEventListener('resize', draw);
         container.innerHTML = '';
       }
@@ -6774,6 +7104,9 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     var difficulty = DEFAULT_DIFFICULTY; // AI 难度档位 id，默认中级
     var aiTimer = null;
     var aiToken = 0;         // 取消待执行的 AI 落子（重开/悔棋/换模式）
+    var timer = null;        // 每步倒计时（ChessFX.moveTimer，缺失时为 null）
+    var gameOver = false;    // 超时判负标记（棋盘终局仍由 gameStatus 判定）
+    var timeoutText = null;  // 超时结果文案（状态栏优先显示）
 
     container.innerHTML = '';
 
@@ -6824,7 +7157,7 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
         difficulty = cfg.id;
         render();
         // 正轮到 AI 时按新难度重新思考
-        if (mode === 'ai' && state.turn === 'b' && !gameStatus(state).over) {
+        if (mode === 'ai' && state.turn === 'b' && !gameOver && !gameStatus(state).over) {
           cancelAi();
           maybeAiMove();
         }
@@ -6846,6 +7179,18 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
       'color:#6b6257;margin:0 0 2px;padding:0 4px;';
     wrap.appendChild(playHint);
     wrap.appendChild(statusBar);
+
+    // 每步倒计时（状态栏下方；时限选择与双方剩余时间由 ChessFX 渲染，默认关）
+    var timerBar = document.createElement('div');
+    timerBar.className = 'chess-timer';
+    wrap.appendChild(timerBar);
+    var fxForTimer = chessFX();
+    if (fxForTimer && typeof fxForTimer.moveTimer === 'function') {
+      timer = fxForTimer.moveTimer(timerBar, {
+        sides: [{ id: 'w', label: '白方' }, { id: 'b', label: '黑方' }],
+        onTimeout: onTimeout
+      });
+    }
 
     // 棋盘（手机全宽优先 96vw、封顶 600px；viewport 供 ChessFX 缩放/拖动）
     var boardViewport = document.createElement('div');
@@ -6987,7 +7332,14 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
       });
 
       var status = gameStatus(state);
-      statusBar.textContent = statusText(status);
+      statusBar.textContent = timeoutText || statusText(status);
+      // 倒计时与回合同步：终局（将死/和棋/超时）停表，否则轮到当前方
+      // （同方重复调用不重置，选子/切难度等重渲染安全；AI 回合在落子前
+      // 已由 doMove 的 render 切换，思考时间计入其回合）
+      if (timer) {
+        if (gameOver || status.over) timer.stop();
+        else timer.turn(state.turn);
+      }
       undoBtn.disabled = history.length === 0;
       undoBtn.style.opacity = history.length === 0 ? '0.45' : '1';
 
@@ -7070,7 +7422,7 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     function onCellClick(r, c) {
       if (pendingPromotion) return;
       if (!isHumanTurn()) return;
-      if (gameStatus(state).over) return;
+      if (gameOver || gameStatus(state).over) return;
 
       // 点到可走格 -> 落子（升变先弹窗）
       if (selected) {
@@ -7103,6 +7455,24 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
         selectedMoves = [];
       }
       render();
+    }
+
+    // 每步倒计时超时：判超时方负（AI 思考超时同样判负）
+    function onTimeout(sideId) {
+      if (gameOver || gameStatus(state).over) return;
+      gameOver = true;
+      cancelAi();
+      hidePromotion();
+      var winner = opponent(sideId);
+      var loserName = sideId === 'w' ? '白方' : '黑方';
+      var winnerName = winner === 'w' ? '白方' : '黑方';
+      timeoutText = loserName + '超时，' + winnerName + '胜';
+      render(); // 状态栏显示超时结果，render 内停表
+      var playerWon = mode === '2p' || winner === 'w';
+      fxBanner(boardViewport,
+        mode === 'ai' ? (winner === 'w' ? '你赢了！' : 'AI 获胜') : winnerName + '胜！',
+        playerWon ? 'win' : 'lose');
+      fxPlay(playerWon ? 'win' : 'lose');
     }
 
     function doMove(move) {
@@ -7142,7 +7512,7 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
 
     function maybeAiMove() {
       if (mode !== 'ai' || state.turn !== 'b') return;
-      if (gameStatus(state).over) return;
+      if (gameOver || gameStatus(state).over) return;
       statusBar.textContent = '黑方（AI·' + difficultyById(difficulty).label + '）思考中…';
       var token = ++aiToken;
       aiTimer = setTimeout(function () {
@@ -7169,6 +7539,9 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
       lastMove = entry.lastMove;
       selected = null;
       selectedMoves = [];
+      gameOver = false; // 超时后悔棋可继续对局
+      timeoutText = null;
+      if (timer) timer.reset(state.turn); // 悔棋：当前方重新计时
       render();
     }
 
@@ -7180,10 +7553,21 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
       lastMove = null;
       selected = null;
       selectedMoves = [];
+      gameOver = false;
+      timeoutText = null;
+      if (timer) timer.reset(state.turn); // 重开/换模式：当前方重新计时
       render();
     }
 
     render();
+
+    return {
+      destroy: function () {
+        cancelAi();
+        if (timer) timer.destroy();
+        container.innerHTML = '';
+      }
+    };
   }
 
   /* ---------------- 导出 / 注册 ---------------- */
@@ -8012,6 +8396,9 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     var aiTimer = null;
     var passOverlay = false; // 双人暗棋遮挡交接
     var endAnnounced = false; // 胜负 banner/音效只播一次
+    var timeoutLoser = null; // 超时判负方（状态栏显示超时胜负）
+    var moveTimer = null; // ChessFX.moveTimer 实例（模块缺失时为 null）
+    var started = false; // 布阵阶段不计时；正式行棋（首次选子/落子或重开）才启动
 
     /* ---- 共享特效模块 window.ChessFX（games/fx.js）----
      * 全部判空+try/catch：模块未加载（如 Node 测试）时静默跳过，绝不崩。 */
@@ -8049,6 +8436,35 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
       if (f && viewport && content && typeof f.makeZoomable === 'function') {
         try { f.makeZoomable(viewport, content); } catch (e) {}
       }
+    }
+    /* ---- 每步倒计时（ChessFX.moveTimer，Node/模块缺失时静默跳过）----
+     * 布阵阶段不计时，正式行棋才 turn(当前方)（AI 思考计入其回合）；
+     * 终局 stop()；重开/悔棋 reset(当前方)；超时判该方负。 */
+    function timerCall(method, arg) {
+      if (moveTimer && typeof moveTimer[method] === 'function') {
+        try { moveTimer[method](arg); } catch (e) {}
+      }
+    }
+    function onMoveTimeout(side) {
+      if (winner) return;
+      if (aiTimer) { clearTimeout(aiTimer); aiTimer = null; }
+      timeoutLoser = side;
+      winner = opponent(side);
+      selected = null;
+      passOverlay = false;
+      timerCall('stop');
+      render();
+      announceWinner('⏰ ' + sideName(side) + '超时，' + sideName(winner) + '获胜！');
+    }
+    function initMoveTimer(host) {
+      var f = fxApi();
+      if (!f || typeof f.moveTimer !== 'function') return;
+      try {
+        moveTimer = f.moveTimer(host, {
+          sides: [{ id: 'red', label: '红方' }, { id: 'blue', label: '蓝方' }],
+          onTimeout: onMoveTimeout
+        });
+      } catch (e) { moveTimer = null; }
     }
     // 缩放拖动后抑制随之而来的 click，避免拖动被误判为选子/落子
     var dragStart = null, dragMoved = false, suppressTapUntil = 0;
@@ -8124,6 +8540,10 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
       'color:#6b6257;margin:0 0 6px;padding:0 4px;';
     root.appendChild(playHint);
     root.appendChild(status);
+    // 每步倒计时（状态栏下方：时限选择 + 双方剩余时间）
+    var timerHost = document.createElement('div');
+    root.appendChild(timerHost);
+    initMoveTimer(timerHost);
     var msgEl = document.createElement('div');
     msgEl.style.cssText = 'text-align:center;font-size:15px;color:#555;min-height:20px;margin-bottom:8px;';
     root.appendChild(msgEl);
@@ -8173,7 +8593,9 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
       diffSelect.disabled = mode !== 'ai';
       diffLabel.style.opacity = mode === 'ai' ? '1' : '0.45';
 
-      if (winner) status.textContent = '🏆 ' + sideName(winner) + '夺旗获胜！';
+      if (timeoutLoser) {
+        status.textContent = '⏰ ' + sideName(timeoutLoser) + '超时，' + sideName(winner) + '获胜！';
+      } else if (winner) status.textContent = '🏆 ' + sideName(winner) + '夺旗获胜！';
       else if (mode === 'ai' && turn === 'blue') {
         status.textContent = '蓝方（AI·' + normalizeDifficulty(difficulty).name + '）思考中…';
       } else {
@@ -8302,6 +8724,11 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
       }
       // 双人暗棋：换人时遮挡交接
       passOverlay = !winner && mode === 'pvp' && visibility === 'dark';
+      started = true; // 已正式行棋
+      // 回合变化启动对方倒计时（AI 思考计入）；终局停表；
+      // 遮挡交接期间不计时，点「开始走棋」后再 turn
+      if (winner || passOverlay) timerCall('stop');
+      else timerCall('turn', turn);
       render();
       fxPop(boardEl.children[move.to[0] * COLS + move.to[1]]);
       var battle = result.battle;
@@ -8331,13 +8758,14 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
         var m = aiChooseMove(board, 'blue', difficulty,
           { dark: visibility === 'dark', deadPieces: deadPieces });
         if (m) doMove(m);
-        else { winner = 'red'; render(); announceWinner(); }
+        else { winner = 'red'; timerCall('stop'); render(); announceWinner(); }
       }, 380);
     }
 
     function onCell(r, c) {
       if (winner || passOverlay) return;
       if (mode === 'ai' && turn === 'blue') return;
+      if (!started) { started = true; timerCall('turn', turn); } // 布阵结束，正式行棋才计时
       var p = board[r][c];
       if (selected) {
         var targets = legalMoves(board, selected[0], selected[1]);
@@ -8363,7 +8791,9 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
       render();
     }
 
-    function restart(newBoard) {
+    // layoutPhase=true 为重新布阵（预设/随机）：布阵阶段不计时，
+    // 首次选子正式行棋时才 turn；普通重开直接 reset(当前方)。
+    function restart(newBoard, layoutPhase) {
       if (aiTimer) { clearTimeout(aiTimer); aiTimer = null; }
       board = newBoard || initialBoard();
       turn = 'red';
@@ -8371,12 +8801,17 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
       history = [];
       deadPieces = [];
       winner = null;
+      timeoutLoser = null;
+      started = !layoutPhase;
       endAnnounced = false;
       message = visibility === 'dark'
         ? (mode === 'ai' ? '暗棋：对方子背朝上，交战时翻开判定' : '暗棋双人：换人时遮挡交接，同屏裁判判定')
         : '';
       passOverlay = mode === 'pvp' && visibility === 'dark';
       render();
+      // 布阵阶段/遮挡交接不计时；重开当前方重新计时
+      if (layoutPhase || passOverlay) timerCall('stop');
+      else timerCall('reset', turn);
     }
 
     btnPvp.addEventListener('click', function () { mode = 'pvp'; restart(); });
@@ -8385,9 +8820,13 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     btnDark.addEventListener('click', function () { visibility = 'dark'; restart(); });
     diffSelect.addEventListener('change', function () { difficulty = diffSelect.value; render(); });
     btnRestart.addEventListener('click', function () { restart(); });
-    btnPreset.addEventListener('click', function () { restart(initialBoard()); });
-    btnRandom.addEventListener('click', function () { restart(randomBoard()); });
-    overlayBtn.addEventListener('click', function () { passOverlay = false; render(); });
+    btnPreset.addEventListener('click', function () { restart(initialBoard(), true); });
+    btnRandom.addEventListener('click', function () { restart(randomBoard(), true); });
+    overlayBtn.addEventListener('click', function () {
+      passOverlay = false;
+      render();
+      if (started) timerCall('turn', turn); // 交接完成才启动当前方倒计时
+    });
     btnUndo.addEventListener('click', function () {
       if (!history.length) return;
       if (aiTimer) { clearTimeout(aiTimer); aiTimer = null; }
@@ -8400,13 +8839,16 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
       message = snap.message;
       selected = null;
       winner = null;
+      timeoutLoser = null;
+      started = true;
       endAnnounced = false;
       passOverlay = false;
       render();
+      timerCall('reset', turn); // 悔棋：当前方重新计时
       maybeAi();
     });
 
-    render();
+    render(); // mount 时为布阵阶段，不启动倒计时，首次选子才 turn
   }
 
   var api = {
