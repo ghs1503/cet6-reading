@@ -11871,28 +11871,84 @@ body.game-open .game-foot-hint{display:none!important}
 
   // ================= UI =================
   // 棋子字体（系统字体栈，无需联网加载；无对应字体时逐级回退）
+  // stroke: 细笔画字体（行楷/仿宋/宋体）靠描边补足笔画粗细，
+  // 否则小字号下蓝字在浅黄底上发虚；黑体本身粗，只需轻描边。
   var PIECE_FONTS = [
-    { id: 'kaiti', name: '楷体', family: '"KaiTi","STKaiti","Kaiti SC","楷体",serif', weight: 800 },
-    { id: 'lishu', name: '隶书', family: '"LiSu","STLiti","隶书","KaiTi",serif', weight: 800 },
-    { id: 'heiti', name: '黑体粗', family: '"SimHei","STHeiti","PingFang SC","Microsoft YaHei","黑体",sans-serif', weight: 900 },
-    { id: 'songti', name: '宋体', family: '"SimSun","STSong","Songti SC","宋体",serif', weight: 800 },
-    { id: 'xingkai', name: '行楷', family: '"STXingkai","华文行楷","Xingkai SC","KaiTi","STKaiti",cursive', weight: 800 },
-    { id: 'fangsong', name: '仿宋', family: '"FangSong","STFangsong","Fangsong SC","仿宋",serif', weight: 800 }
+    { id: 'kaiti', name: '楷体', family: '"KaiTi","STKaiti","Kaiti SC","楷体",serif', weight: 800, stroke: 0.45 },
+    { id: 'lishu', name: '隶书', family: '"LiSu","STLiti","隶书","KaiTi",serif', weight: 800, stroke: 0.4 },
+    { id: 'heiti', name: '黑体粗', family: '"SimHei","STHeiti","PingFang SC","Microsoft YaHei","黑体",sans-serif', weight: 900, stroke: 0.25 },
+    { id: 'songti', name: '宋体', family: '"SimSun","STSong","Songti SC","宋体",serif', weight: 800, stroke: 0.55 },
+    { id: 'xingkai', name: '行楷', family: '"STXingkai","华文行楷","Xingkai SC","KaiTi","STKaiti",cursive', weight: 900, stroke: 0.8 },
+    { id: 'fangsong', name: '仿宋', family: '"FangSong","STFangsong","Fangsong SC","仿宋",serif', weight: 800, stroke: 0.65 }
   ];
   function pieceFont(id) {
     for (var i = 0; i < PIECE_FONTS.length; i++) if (PIECE_FONTS[i].id === id) return PIECE_FONTS[i];
     return PIECE_FONTS[0];
   }
-
+  // 六版配色（设置里「配色」切换、持久化）：每版红蓝棋子底/字
+  // 对比度均 >5.8:1，棋盘底色与棋子拉开，六种字体下都清晰。
+  var COLOR_SCHEMES = [
+    { id: 'classic', name: '经典红蓝', desc: '红底白字/深蓝底白字，浅色棋盘',
+      red: { bg: ['#a93226', '#7b241c'], border: '#641e16', ink: '#ffffff' },
+      blue: { bg: ['#1f618d', '#0b2f4a'], border: '#08263d', ink: '#ffffff' },
+      board: 'linear-gradient(180deg,#dfe9f5 0%,#eef2e4 48%,#f7e8d8 52%,#f9e2dc 100%)',
+      frame: '#6d4c1f', halfBlue: 'rgba(36,113,163,.07)', halfRed: 'rgba(192,57,43,.07)' },
+    { id: 'redblack', name: '红盘黑字', desc: '浅红/浅蓝棋子配黑字，暖红棋盘',
+      red: { bg: ['#f1948a', '#ec7063'], border: '#922b21', ink: '#1a1a1a' },
+      blue: { bg: ['#85c1e9', '#5dade2'], border: '#1a5276', ink: '#1a1a1a' },
+      board: 'linear-gradient(180deg,#f9ebea 0%,#f5cba7 48%,#f0b27a 52%,#e5989b 100%)',
+      frame: '#7b241c', halfBlue: 'rgba(93,173,226,.12)', halfRed: 'rgba(236,112,99,.14)' },
+    { id: 'military', name: '墨绿军旅', desc: '锈红/墨绿军装色，橄榄棋盘',
+      red: { bg: ['#935116', '#6e5100'], border: '#4d3800', ink: '#ffffff' },
+      blue: { bg: ['#145a32', '#0b3d21'], border: '#062b16', ink: '#ffffff' },
+      board: 'linear-gradient(180deg,#e8eeda 0%,#d5dbb8 48%,#c9cfa3 52%,#b7bd8f 100%)',
+      frame: '#3b4a1f', halfBlue: 'rgba(20,90,50,.10)', halfRed: 'rgba(147,81,22,.10)' },
+    { id: 'retro', name: '米黄复古', desc: '米黄牌面红/蓝墨字，老棋盘味',
+      red: { bg: ['#fff8e6', '#f5deb3'], border: '#922b21', ink: '#7b150c' },
+      blue: { bg: ['#fff8e6', '#f5deb3'], border: '#1a5276', ink: '#062f52' },
+      board: 'linear-gradient(180deg,#f7ecd2 0%,#f3e2b8 50%,#ecd9ac 100%)',
+      frame: '#8a6d3b', halfBlue: 'rgba(26,82,118,.06)', halfRed: 'rgba(146,43,33,.06)' },
+    { id: 'night', name: '深色夜战', desc: '深色棋盘，金边，红蓝深底白字',
+      red: { bg: ['#922b21', '#641e16'], border: '#f0c75e', ink: '#ffffff' },
+      blue: { bg: ['#154360', '#0b2f4a'], border: '#f0c75e', ink: '#ffffff' },
+      board: 'linear-gradient(180deg,#1b2631 0%,#212f3d 48%,#2c3e50 52%,#1a252f 100%)',
+      frame: '#f0c75e', halfBlue: 'rgba(93,173,226,.10)', halfRed: 'rgba(236,112,99,.10)' },
+    { id: 'fresh', name: '清新浅色', desc: '白牌红/蓝字，薄荷天蓝棋盘',
+      red: { bg: ['#ffffff', '#fdedec'], border: '#e74c3c', ink: '#922b21' },
+      blue: { bg: ['#ffffff', '#ebf5fb'], border: '#2e86c1', ink: '#1a5276' },
+      board: 'linear-gradient(180deg,#eaf6fb 0%,#e8f8f0 50%,#fdf2e9 100%)',
+      frame: '#7fb3d5', halfBlue: 'rgba(46,134,193,.08)', halfRed: 'rgba(231,76,60,.08)' }
+  ];
+  function colorScheme(id) {
+    for (var i = 0; i < COLOR_SCHEMES.length; i++) if (COLOR_SCHEMES[i].id === id) return COLOR_SCHEMES[i];
+    return COLOR_SCHEMES[0];
+  }
+  function pieceFaceStyle(fontId, isRed, schemeId) {
+    var f = pieceFont(fontId);
+    var side = colorScheme(schemeId)[isRed ? 'red' : 'blue'];
+    var darkInk = side.ink !== '#ffffff';
+    return {
+      ink: side.ink,
+      bg: side.bg,
+      disc: 'background:linear-gradient(160deg,' + side.bg[0] + ',' + side.bg[1] + ');' +
+        'border:2.5px solid ' + side.border + ';color:' + side.ink + ';' +
+        'box-shadow:0 2px 5px rgba(0,0,0,.4), inset 0 0 0 2px rgba(255,255,255,.85);',
+      text: '-webkit-text-stroke:' + f.stroke + 'px ' + side.ink + ';' +
+        (darkInk
+          ? 'text-shadow:0 0 3px rgba(255,255,255,.9),0 1px 0 rgba(255,255,255,.9);'
+          : 'text-shadow:0 1px 2px rgba(0,0,0,.75),0 0 4px rgba(0,0,0,.45);')
+    };
+  }
   // 棋盘底图 SVG：格点坐标 X(c)=50+100c、Y(r)=50+100r，与棋子网格
   // 单元格中心 (c+0.5)/5、(r+0.5)/12 一一对应；行营圆/大本营框/兵站框
   // 及文字标签均以格点为中心绘制，避免标签落到相邻格造成位置误读。
-  function boardSvg() {
+  function boardSvg(schemeId) {
+    var scheme = colorScheme(schemeId);
     function X(c) { return 50 + c * 100; }
     function Y(r) { return 50 + r * 100; }
     var out = ['<svg viewBox="0 0 500 1200" preserveAspectRatio="none" style="width:100%;height:100%;display:block">'];
-    out.push('<rect x="0" y="0" width="500" height="600" fill="rgba(36,113,163,.07)"/>');
-    out.push('<rect x="0" y="600" width="500" height="600" fill="rgba(192,57,43,.07)"/>');
+    out.push('<rect x="0" y="0" width="500" height="600" fill="' + scheme.halfBlue + '"/>');
+    out.push('<rect x="0" y="600" width="500" height="600" fill="' + scheme.halfRed + '"/>');
     for (var r = 0; r < ROWS; r++) for (var c = 0; c < COLS; c++) {
       for (var dr = -1; dr <= 1; dr++) for (var dc = -1; dc <= 1; dc++) {
         var nr = r + dr, nc = c + dc;
@@ -11917,8 +11973,9 @@ body.game-open .game-foot-hint{display:none!important}
     out.push('<text x="250" y="600" text-anchor="middle" dominant-baseline="central" font-size="19" font-weight="700" fill="#5d4037" letter-spacing="14">山界</text>');
     for (var r3 = 0; r3 < ROWS; r3++) for (var c3 = 0; c3 < COLS; c3++) {
       if (isCamp(r3, c3)) {
-        out.push('<circle cx="' + X(c3) + '" cy="' + Y(r3) + '" r="40" fill="rgba(46,139,87,.14)" stroke="#2e8b57" stroke-width="3.5"/>');
-        out.push('<text x="' + X(c3) + '" y="' + Y(r3) + '" text-anchor="middle" dominant-baseline="central" font-size="17" font-weight="700" fill="#1e8449">行营</text>');
+        out.push('<circle cx="' + X(c3) + '" cy="' + Y(r3) + '" r="45" fill="none" stroke="#ffffff" stroke-width="7"/>');
+        out.push('<circle cx="' + X(c3) + '" cy="' + Y(r3) + '" r="43" fill="rgba(144,238,144,.55)" stroke="#147a3d" stroke-width="6"/>');
+        out.push('<text x="' + X(c3) + '" y="' + Y(r3) + '" text-anchor="middle" dominant-baseline="central" font-size="21" font-weight="900" fill="#0b5d2a" stroke="#ffffff" stroke-width="0.8" paint-order="stroke">行营</text>');
       } else if (isHeadquarters(r3, c3)) {
         var owner = headquartersOwner(r3, c3);
         out.push('<rect x="' + (X(c3)-44) + '" y="' + (Y(r3)-40) + '" width="88" height="80" rx="8" fill="' + (owner === 'red' ? 'rgba(192,57,43,.16)' : 'rgba(36,113,163,.16)') + '" stroke="' + (owner === 'red' ? '#c0392b' : '#2471a3') + '" stroke-width="4"/>');
@@ -11937,9 +11994,12 @@ body.game-open .game-foot-hint{display:none!important}
     var visibility = 'open'; // 'open' 明棋 | 'dark' 暗棋
     var difficulty = 'intermediate';
     var pieceFontId = 'kaiti';
+    var colorSchemeId = 'classic';
     try {
       var savedFont = window.localStorage && window.localStorage.getItem('junqi-piece-font');
       if (savedFont) pieceFontId = pieceFont(savedFont).id;
+      var savedScheme = window.localStorage && window.localStorage.getItem('junqi-color-scheme');
+      if (savedScheme) colorSchemeId = colorScheme(savedScheme).id;
     } catch (e) {}
     var board = initialBoard();
     var turn = 'red';
@@ -12103,7 +12163,20 @@ body.game-open .game-foot-hint{display:none!important}
     fontSelect.value = pieceFontId;
     fontSelect.style.fontFamily = pieceFont(pieceFontId).family;
     fontLabel.appendChild(fontSelect);
-    [btnPvp, btnAi, btnOpen, btnDark, diffLabel, fontLabel, btnUndo, btnRestart, btnPreset, btnRandom, btnStart, btnDeploySide]
+    var schemeLabel = document.createElement('label');
+    schemeLabel.textContent = '配色 ';
+    schemeLabel.style.cssText = fontLabel.style.cssText;
+    var schemeSelect = document.createElement('select');
+    schemeSelect.setAttribute('aria-label', '军棋配色');
+    schemeSelect.style.cssText = diffSelect.style.cssText;
+    COLOR_SCHEMES.forEach(function (sc) {
+      var opt = document.createElement('option');
+      opt.value = sc.id; opt.textContent = sc.name; opt.title = sc.desc;
+      schemeSelect.appendChild(opt);
+    });
+    schemeSelect.value = colorSchemeId;
+    schemeLabel.appendChild(schemeSelect);
+    [btnPvp, btnAi, btnOpen, btnDark, diffLabel, fontLabel, schemeLabel, btnUndo, btnRestart, btnPreset, btnRandom, btnStart, btnDeploySide]
       .forEach(function (el) { bar.appendChild(el); });
     fxSoundToggle(bar); // 音效开关放控制栏（ChessFX 缺席时无操作）
     root.appendChild(bar);
@@ -12135,7 +12208,7 @@ body.game-open .game-foot-hint{display:none!important}
     boardWrap.appendChild(zoomContent);
     var boardBg = document.createElement('div');
     boardBg.style.cssText = 'position:absolute;inset:0;pointer-events:none;';
-    boardBg.innerHTML = boardSvg();
+    boardBg.innerHTML = boardSvg(colorSchemeId);
     zoomContent.appendChild(boardBg);
     var boardEl = document.createElement('div');
     boardEl.style.cssText = 'position:relative;display:grid;grid-template-columns:repeat(5,1fr);' +
@@ -12148,8 +12221,8 @@ body.game-open .game-foot-hint{display:none!important}
     battleLayer.style.cssText = 'position:absolute;inset:0;display:none;align-items:center;' +
       'justify-content:center;z-index:6;pointer-events:none;';
     boardWrap.appendChild(battleLayer);
-    boardWrap.style.background = 'linear-gradient(180deg,#dfe9f5 0%,#eef2e4 48%,#f7e8d8 52%,#f9e2dc 100%)';
-    boardWrap.style.border = '3px solid #6d4c1f';
+    boardWrap.style.background = colorScheme(colorSchemeId).board;
+    boardWrap.style.border = '3px solid ' + colorScheme(colorSchemeId).frame;
     boardWrap.style.boxShadow = '0 6px 24px rgba(60,40,10,.25)';
     var overlay = document.createElement('div');
     overlay.style.cssText = 'position:absolute;inset:0;display:none;align-items:center;justify-content:center;' +
@@ -12359,20 +12432,30 @@ body.game-open .game-foot-hint{display:none!important}
                 ? (mode === 'ai' ? (visibility === 'open' || p.side === 'red') : p.side === deploySide || visibility === 'open')
                 : faceVisible(p)) && !passOverlay;
               var icon = { flag: '🚩', bomb: '💣', mine: '✸', engineer: '⛏', commander: '★' }[p.type] || '';
+              var face = pieceFaceStyle(pieceFontId, isRed, colorSchemeId);
               disc.innerHTML = visible
                 ? '<span style="font-size:.62em;line-height:1">' + (icon || '◆'.repeat(Math.max(1, Math.ceil(p.rank/3)))) + '</span>' +
-                  '<span style="line-height:1.15">' + p.name + '</span>'
-                : '<span style="font-size:1.15em;line-height:1">🎖</span><span style="line-height:1.1">军棋</span>';
+                  '<span style="line-height:1.15;' + face.text + '">' + p.name + '</span>'
+                : '<span style="font-size:1.15em;line-height:1">🎖</span>' +
+                  '<span style="line-height:1.1;' + face.text + '">军棋</span>';
               disc.style.cssText = 'position:relative;z-index:1;width:94%;height:88%;border-radius:7px;' +
                 'display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:' + pieceFont(pieceFontId).weight + ';font-family:' + pieceFont(pieceFontId).family + ';' +
                 'font-size:clamp(14px,4vw,21px);box-sizing:border-box;letter-spacing:1px;' +
-                'box-shadow:0 2px 5px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.7);' +
                 (visible
-                  ? 'background:linear-gradient(160deg,#fffdf4,#f3e2b8);border:2.5px solid ' + (isRed ? '#c0392b' : '#2471a3') +
-                    ';color:' + (isRed ? '#a93226' : '#1a5276') + ';'
-                  : 'background:repeating-linear-gradient(45deg,' + (isRed ? '#922b21,#922b21 6px,#7b241c 6px,#7b241c 12px' : '#1a5276,#1a5276 6px,#154360 6px,#154360 12px') +
-                    ');border:2.5px solid rgba(0,0,0,.4);color:rgba(255,255,255,.92);');
+                  ? face.disc
+                  : 'background:repeating-linear-gradient(45deg,' + face.bg[0] + ',' + face.bg[0] + ' 6px,' + face.bg[1] + ' 6px,' + face.bg[1] + ' 12px' +
+                    ');border:2.5px solid rgba(0,0,0,.4);color:' + face.ink + ';' +
+                    'box-shadow:0 2px 5px rgba(0,0,0,.35), inset 0 0 0 2px rgba(255,255,255,.55);') +
+                (isCamp(r, c) ? 'box-shadow:0 0 0 3.5px #1db954,0 2px 5px rgba(0,0,0,.35), inset 0 0 0 2px #ffffff;' : '');
               cell.appendChild(disc);
+              if (isCamp(r, c)) {
+                var campBadge = document.createElement('span');
+                campBadge.textContent = '行营';
+                campBadge.style.cssText = 'position:absolute;z-index:3;left:1px;top:1px;pointer-events:none;' +
+                  'background:#147a3d;color:#ffffff;font-size:10px;font-weight:900;line-height:1.35;' +
+                  'padding:0 4px;border-radius:6px;border:1.5px solid #ffffff;box-shadow:0 1px 3px rgba(0,0,0,.4);';
+                cell.appendChild(campBadge);
+              }
             }
             if (isTarget) {
               var dot = document.createElement('span');
@@ -12426,9 +12509,10 @@ body.game-open .game-foot-hint{display:none!important}
       if (!battle) return;
       function card(piece, label) {
         var isRed = piece.side === 'red';
-        return '<div style="background:linear-gradient(160deg,#fffdf4,#f3e2b8);border:3px solid ' +
-          (isRed ? '#c0392b' : '#2471a3') + ';color:' + (isRed ? '#a93226' : '#1a5276') +
-          ';border-radius:10px;padding:10px 14px;font-weight:800;font-size:20px;text-align:center;' +
+        var face = pieceFaceStyle(pieceFontId, isRed, colorSchemeId);
+        return '<div style="' + face.disc + 'border-width:3px;' +
+          ';border-radius:10px;padding:10px 14px;font-weight:' + pieceFont(pieceFontId).weight +
+          ';font-family:' + pieceFont(pieceFontId).family + ';font-size:20px;text-align:center;' + face.text +
           'box-shadow:0 8px 24px rgba(0,0,0,.4)"><div style="font-size:12px">' + label + '</div>' +
           sideName(piece.side) + '·' + piece.name + '</div>';
       }
@@ -12633,6 +12717,13 @@ body.game-open .game-foot-hint{display:none!important}
       pieceFontId = pieceFont(fontSelect.value).id;
       fontSelect.style.fontFamily = pieceFont(pieceFontId).family;
       try { window.localStorage.setItem('junqi-piece-font', pieceFontId); } catch (e) {}
+    });
+    schemeSelect.addEventListener('change', function () {
+      colorSchemeId = colorScheme(schemeSelect.value).id;
+      try { window.localStorage.setItem('junqi-color-scheme', colorSchemeId); } catch (e) {}
+      boardBg.innerHTML = boardSvg(colorSchemeId);
+      boardWrap.style.background = colorScheme(colorSchemeId).board;
+      boardWrap.style.border = '3px solid ' + colorScheme(colorSchemeId).frame;
       render();
     });
     btnRestart.addEventListener('click', function () { restart(randomBoard(), true); });
@@ -12732,7 +12823,10 @@ body.game-open .game-foot-hint{display:none!important}
     HEADQUARTERS: HEADQUARTERS,
     boardSvg: boardSvg,
     PIECE_FONTS: PIECE_FONTS,
-    pieceFont: pieceFont
+    pieceFont: pieceFont,
+    pieceFaceStyle: pieceFaceStyle,
+    COLOR_SCHEMES: COLOR_SCHEMES,
+    colorScheme: colorScheme
   };
 
   if (typeof module !== 'undefined' && module.exports) {
