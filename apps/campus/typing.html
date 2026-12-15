@@ -22,7 +22,7 @@ textarea:disabled{background:#f0f2f7}
 #timer{font-size:22px;font-weight:800}
 table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:7px 8px;border-bottom:1px solid #edf0f5;text-align:left}th{color:#68738a}
 </style><link rel="stylesheet" href="/apps/assets/enhance.css?v=20261216"></head><body><div class="wrap">
-<h1>⌨️ 打字测试</h1><p class="sub">中英文短文，30 / 60 秒限时，逐字标色。开始输入后自动计时；中文按字/分钟，英文按 WPM（每 5 个正确字符计 1 词）。历史最佳保存在本机。</p>
+<h1>⌨️ 打字测试</h1><p class="sub">中英文短文，30 / 60 秒限时，逐字标色。点「开始计时」或直接输入第一个字（中文组字也算）即开始倒计时；中文按字/分钟，英文按 WPM（每 5 个正确字符计 1 词）。历史最佳保存在本机。</p>
 
 <div class="card">
 <div class="row">
@@ -36,9 +36,10 @@ table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:7px 8px;b
 </div>
 <div class="bar"><i id="prog"></i></div>
 <div id="passage"></div>
-<textarea id="input" rows="3" placeholder="点这里开始打字，输入第一个字后开始计时…" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+<textarea id="input" rows="3" placeholder="点这里开始打字，输入第一个字后开始计时…" inputmode="text" enterkeyhint="done" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
 <div class="row" style="margin-top:12px">
-<button id="restart">↻ 重新开始</button>
+<button id="startBtn">▶ 开始计时</button>
+<button class="ghost" id="restart">↻ 重新开始</button>
 <button class="ghost" id="newText">🔀 换一篇</button>
 <span class="sub" id="msg">禁止粘贴；打错的字标红，可退格修正。</span>
 </div>
@@ -73,7 +74,7 @@ const TEXTS={
   "Good code is easy to read and easy to change. Keep each function short, choose clear names, and test one part at a time. When something breaks, read the error message first. Most problems become smaller once you understand them.",
   "A walk in the hills is a fine way to spend the weekend. The path follows a stream through pine trees, and the air smells fresh. From the top you can see the whole city, and the lights come on as the sun goes down."
  ]};
-let lang="zh",dur=30,text="",startedAt=null,timerId=null,finished=false;
+let lang="zh",dur=30,text="",startedAt=null,timerId=null,finished=false,composing=false,composeBase=0;
 function pickText(){
  const arr=TEXTS[lang];
  let t=arr[Math.floor(Math.random()*arr.length)];
@@ -81,8 +82,12 @@ function pickText(){
  return t;
 }
 function esc(c){return c==="&"?"&amp;":c==="<"?"&lt;":c===">"?"&gt;":c;}
+function committedValue(){
+ const v=$("input").value;
+ return composing?v.slice(0,composeBase):v;
+}
 function render(){
- const typed=$("input").value;
+ const typed=committedValue();
  let html="",correct=0;
  for(let i=0;i<text.length;i++){
   if(i<typed.length){
@@ -102,7 +107,7 @@ function updateStats(final){
  const r=render(),min=elapsedMin();
  const speed=min>0?(lang==="zh"?r.correct/min:(r.correct/5)/min):0;
  $("speedK").textContent=lang==="zh"?"速度（字/分钟）":"速度（WPM）";
- $("speed").textContent=startedAt?speed.toFixed(lang==="zh"?0:1):"—";
+ $("speed").textContent=!startedAt?"—":((Date.now()-startedAt)<2000&&!final?"…":speed.toFixed(lang==="zh"?0:1));
  $("acc").textContent=r.typed?(r.correct/r.typed*100).toFixed(1)+"%":"—";
  $("counts").textContent=r.typed+" / "+r.correct;
  return{speed:speed,acc:r.typed?r.correct/r.typed*100:0,correct:r.correct,typed:r.typed};
@@ -125,6 +130,7 @@ function finish(reason){
  if(finished)return;finished=true;
  clearInterval(timerId);
  $("input").disabled=true;
+ $("startBtn").disabled=true;$("startBtn").textContent="✔ 已结算";
  const s=updateStats(true);
  const b=loadBest();
  let note=reason;
@@ -140,7 +146,8 @@ function finish(reason){
 function reset(newT){
  clearInterval(timerId);
  if(newT||!text)text=pickText();
- startedAt=null;finished=false;
+ startedAt=null;finished=false;composing=false;composeBase=0;
+ $("startBtn").disabled=false;$("startBtn").textContent="▶ 开始计时";
  $("input").value="";$("input").disabled=false;
  $("timer").textContent=dur.toFixed(1)+" 秒";
  $("prog").style.width="100%";
@@ -148,7 +155,10 @@ function reset(newT){
  updateStats(false);showBest();
 }
 function startTimer(){
+ if(startedAt||finished)return;
  startedAt=Date.now();
+ $("startBtn").disabled=true;$("startBtn").textContent="⏱ 计时中…";
+ $("msg").textContent="计时中，打错标红，可退格修正。";
  timerId=setInterval(()=>{
   const left=dur-(Date.now()-startedAt)/1000;
   if(left<=0){$("timer").textContent="0.0 秒";$("prog").style.width="0%";finish("⏰ 时间到！");}
@@ -156,14 +166,22 @@ function startTimer(){
    $("prog").style.width=(left/dur*100)+"%";updateStats(false);}
  },100);
 }
-$("input").addEventListener("input",e=>{
+function handleInput(){
  if(finished)return;
- if(e.isComposing)return; /* 中文输入法组字中不计时不结算 */
- if(!startedAt&&$("input").value.length>0)startTimer();
+ if($("input").value.length>0)startTimer();
+ if(composing){updateStats(false);return;} /* 组字中只计时刷新，不截断不结算 */
  if($("input").value.length>text.length)$("input").value=$("input").value.slice(0,text.length);
  updateStats(false);
  if($("input").value.length>=text.length)finish("✅ 全文打完！");
-});
+}
+$("input").addEventListener("input",handleInput);
+$("input").addEventListener("compositionstart",()=>{
+ composeBase=$("input").value.length;composing=true;startTimer();});
+$("input").addEventListener("compositionupdate",()=>{startTimer();updateStats(false);});
+$("input").addEventListener("compositionend",()=>{
+ composing=false;handleInput();});
+$("passage").addEventListener("click",()=>{if(!finished)$("input").focus();});
+$("startBtn").onclick=()=>{startTimer();$("input").focus();};
 $("input").addEventListener("paste",e=>{e.preventDefault();
  $("msg").textContent="🚫 不能粘贴，要自己打哦。";});
 document.querySelectorAll("[data-lang]").forEach(b=>b.onclick=()=>{
