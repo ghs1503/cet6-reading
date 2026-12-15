@@ -6,17 +6,17 @@
 <title>棋类桌游小游戏 · 五子棋/象棋/斗兽棋/围棋/国际象棋/军棋/狼人杀/三国杀/塔罗牌</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#f6f1e7;color:#2b2118}
-header{padding:20px 16px 8px;text-align:center}h1{margin:0;font-size:26px}.sub{color:#8a7a63;margin-top:6px;font-size:14px}
-main{max-width:720px;margin:0 auto;padding:16px}
+header{padding:12px 16px 4px;text-align:center}h1{margin:0;font-size:24px}.sub{color:#8a7a63;margin-top:4px;font-size:13px}
+main{max-width:720px;margin:0 auto;padding:8px 12px}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
 .card{background:#fff;border:2px solid #e7dcc6;border-radius:16px;padding:22px 14px;text-align:center;cursor:pointer;transition:.15s}
 .card:hover{border-color:#c89b5a;transform:translateY(-2px);box-shadow:0 6px 18px rgba(120,90,40,.15)}
 .card .icon{font-size:42px;line-height:1}.card h2{margin:10px 0 4px;font-size:19px}.card p{margin:0;color:#8a7a63;font-size:13px}
-#gameView{display:none}.back{background:#fff;border:2px solid #e7dcc6;border-radius:10px;padding:8px 16px;font-size:15px;cursor:pointer;margin-bottom:12px}
-#gameTitle{text-align:center;margin:4px 0 12px}
-.game-status{text-align:center;font-size:16px;font-weight:600;margin:10px 0;min-height:24px}
-.game-controls{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0}
-.game-btn,.game-controls button,.game-controls select{background:#fff;border:2px solid #e7dcc6;border-radius:10px;padding:8px 14px;font-size:15px;cursor:pointer}
+#gameView{display:none}.back{background:#fff;border:2px solid #e7dcc6;border-radius:8px;padding:4px 12px;font-size:14px;cursor:pointer;margin-bottom:4px}
+#gameTitle{text-align:center;margin:0 0 4px;font-size:20px}
+.game-status{text-align:center;font-size:15px;font-weight:600;margin:2px 0;min-height:22px}
+.game-controls{display:flex;gap:4px;justify-content:center;flex-wrap:wrap;margin:4px 0}
+.game-btn,.game-controls button,.game-controls select{background:#fff;border:1px solid #e7dcc6;border-radius:8px;padding:5px 10px;font-size:14px;cursor:pointer;min-height:34px}
 footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
 </style>
 </head>
@@ -186,15 +186,16 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
         '26%{opacity:1;transform:translate(-50%,-50%) scale(1)}',
         '78%{opacity:1;transform:translate(-50%,-50%) scale(1)}',
         '100%{opacity:0;transform:translate(-50%,-50%) translateY(-10px) scale(1.06)}}',
-        '.chessfx-sound-toggle{font-size:16px;font-family:inherit;cursor:pointer;',
-        'min-height:38px;padding:6px 14px;border-radius:10px;',
+        '.chessfx-sound-toggle{font-size:15px;font-family:inherit;cursor:pointer;',
+        'min-height:34px;min-width:38px;padding:4px 8px;border-radius:8px;',
         'border:1px solid rgba(0,0,0,.18);background:rgba(255,255,255,.9);',
         'color:#222;box-shadow:0 2px 8px rgba(0,0,0,.15);touch-action:manipulation}',
         '.chessfx-sound-toggle:active{transform:scale(.96)}',
-        '.chessfx-zoombar{display:flex;gap:6px;justify-content:flex-end;',
-        'align-items:center;margin:0 auto 8px;max-width:96vw;box-sizing:border-box}',
+        '.chessfx-zoombar{display:flex;gap:4px;justify-content:flex-end;',
+        'align-items:center;margin:0 auto 4px;max-width:96vw;box-sizing:border-box}',
+        '.game-play-hint{display:none!important}',
         '.chessfx-zoombar button{font-size:18px;font-family:inherit;cursor:pointer;',
-        'min-width:38px;height:38px;padding:0 8px;line-height:1;border-radius:10px;',
+        'min-width:34px;height:32px;padding:0 7px;line-height:1;border-radius:8px;',
         'border:1px solid rgba(0,0,0,.18);background:rgba(255,255,255,.88);',
         'color:#222;box-shadow:0 2px 8px rgba(0,0,0,.15);touch-action:manipulation}',
         '.chessfx-zoombar button.chessfx-zoom-reset{font-size:15px;padding:0 10px}',
@@ -235,7 +236,7 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
       if (btn.__fxWasConnected && btn.isConnected === false) {
         toggleButtons.splice(i, 1); continue;
       }
-      btn.textContent = soundOn ? '🔊 音效：开' : '🔇 音效：关';
+      btn.textContent = soundOn ? '🔊' : '🔇';
       setAttr(btn, 'aria-pressed', soundOn ? 'true' : 'false');
       setAttr(btn, 'title', soundOn ? '关闭音效' : '开启音效');
     }
@@ -608,7 +609,7 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
       var btn = doc.createElement('button');
       btn.type = 'button';
       addClass(btn, 'chessfx-sound-toggle');
-      btn.textContent = soundOn ? '🔊 音效：开' : '🔇 音效：关';
+      btn.textContent = soundOn ? '🔊' : '🔇';
       toggleButtons.push(btn);
       syncToggleButtons();
       if (btn.addEventListener) {
@@ -800,8 +801,9 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     }
 
     var hint = doc.createElement('span');
-    hint.textContent = '放大后滑动页面看全盘';
+    hint.textContent = '🔍';
     hint.style.cssText = 'font-size:13px;color:#8a7a63;margin-right:auto;align-self:center';
+    hint.title = '放大后滑动页面看全盘';
     bar.appendChild(hint);
     makeButton('+', '放大棋盘', '', function () { zoomCenter(scale * 1.25); });
     makeButton('−', '缩小棋盘', '', function () { zoomCenter(scale / 1.25); });
@@ -1031,14 +1033,14 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     if (doc && doc.createElement && container && container.appendChild) {
       injectStyles();
       wrap = doc.createElement('div');
-      wrap.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px;align-items:center;' +
-        'justify-content:center;margin:6px 0;font-size:15px;';
+      wrap.style.cssText = 'display:flex;flex-wrap:wrap;gap:4px;align-items:center;' +
+        'justify-content:center;margin:2px 0 4px;font-size:13px;';
       var lab = doc.createElement('span');
-      lab.textContent = '每步时限';
+      lab.textContent = '⏱ 时限';
       wrap.appendChild(lab);
       var sel = doc.createElement('select');
-      sel.style.cssText = 'font-size:15px;padding:6px 8px;border-radius:8px;' +
-        'border:1px solid #b08968;background:#fff8ec;color:#5b3a1e;min-height:38px;';
+      sel.style.cssText = 'font-size:13px;padding:3px 5px;border-radius:7px;' +
+        'border:1px solid #b08968;background:#fff8ec;color:#5b3a1e;min-height:30px;';
       [[0, '关'], [10, '10秒'], [30, '30秒'], [60, '60秒'], [180, '3分钟']]
         .forEach(function (o) {
           var op = doc.createElement('option');
@@ -1055,8 +1057,8 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
       wrap.appendChild(sel);
       sides.forEach(function (s) {
         var d = doc.createElement('span');
-        d.style.cssText = 'padding:6px 12px;border-radius:8px;border:1px solid #d8c9a8;' +
-          'background:#fff;font-weight:600;min-width:96px;text-align:center;';
+        d.style.cssText = 'padding:3px 8px;border-radius:7px;border:1px solid #d8c9a8;' +
+          'background:#fff;font-weight:600;min-width:76px;text-align:center;font-size:13px;';
         displays[s.id] = d;
         wrap.appendChild(d);
       });
@@ -1148,7 +1150,6 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     module.exports = ChessFX;
   }
 })();
-
 </script>
 <script>
 'use strict';
@@ -1907,11 +1908,23 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     var session = null;
     var destroyed = false;
 
-    var root = el('div', 'border:1px solid rgba(128,128,128,.45);border-radius:12px;' +
-      'padding:14px 16px;max-width:520px;font-size:14px;line-height:1.6');
-    root.appendChild(el('div', 'font-weight:700;font-size:16px;margin-bottom:4px', '双人联机'));
+    var root = el('div', 'border:1px solid rgba(128,128,128,.45);border-radius:10px;' +
+      'padding:6px 12px;max-width:520px;font-size:14px;line-height:1.6;width:100%;box-sizing:border-box');
+    var panelHead = el('button', 'display:block;width:100%;text-align:left;background:transparent;' +
+      'border:none;color:inherit;cursor:pointer;font-weight:700;font-size:15px;padding:4px 0', '🌐 双人联机 ▸');
+    panelHead.type = 'button';
+    root.appendChild(panelHead);
+    var panelBody = el('div', 'display:none;padding-top:6px');
+    root.appendChild(panelBody);
+    var panelOpen = false;
+    function setPanelOpen(open) {
+      panelOpen = !!open;
+      panelBody.style.display = panelOpen ? 'block' : 'none';
+      panelHead.textContent = panelOpen ? '🌐 双人联机 ▾' : '🌐 双人联机 ▸';
+    }
+    panelHead.addEventListener('click', function () { setPanelOpen(!panelOpen); });
     var statusEl = el('div', 'opacity:.85;margin-bottom:10px', '未连接：创建房间发给朋友，或输入房间码加入。');
-    root.appendChild(statusEl);
+    panelBody.appendChild(statusEl);
 
     // 创建 / 加入行
     var row = el('div', 'display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px');
@@ -1923,7 +1936,7 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     row.appendChild(createBtn);
     row.appendChild(codeInput);
     row.appendChild(joinBtn);
-    root.appendChild(row);
+    panelBody.appendChild(row);
 
     // 房间码 / 链接行（创建或加入后显示）
     var shareRow = el('div', 'display:none;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px');
@@ -1934,12 +1947,12 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     shareRow.appendChild(shareInput);
     shareRow.appendChild(copyBtn);
     shareRow.appendChild(leaveBtn);
-    root.appendChild(shareRow);
+    panelBody.appendChild(shareRow);
 
     // 聊天
     var chatLog = el('div', 'display:none;max-height:140px;overflow-y:auto;' +
       'border:1px solid rgba(128,128,128,.35);border-radius:8px;padding:8px 10px;margin-bottom:8px');
-    root.appendChild(chatLog);
+    panelBody.appendChild(chatLog);
     var chatRow = el('div', 'display:none;gap:8px;margin-bottom:10px');
     var chatInput = el('input', INPUT + ';flex:1');
     chatInput.placeholder = '给对方发句话…';
@@ -1947,7 +1960,7 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     var chatBtn = el('button', BTN, '发送');
     chatRow.appendChild(chatInput);
     chatRow.appendChild(chatBtn);
-    root.appendChild(chatRow);
+    panelBody.appendChild(chatRow);
 
     // 手动连接码兜底
     var manualBox = el('details', 'margin-bottom:10px');
@@ -1970,9 +1983,9 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     manualBox.appendChild(offerBtn);
     manualBox.appendChild(manualArea);
     manualBox.appendChild(manualRow);
-    root.appendChild(manualBox);
+    panelBody.appendChild(manualBox);
 
-    root.appendChild(el('div', 'opacity:.7;font-size:13px',
+    panelBody.appendChild(el('div', 'opacity:.7;font-size:13px',
       '需双方同时在线，NAT/防火墙可能连接失败，可换网络或用手动连接码。' +
       '对局数据点对点直连，不经过服务器。'));
 
@@ -2012,6 +2025,7 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
         game: game,
         onReady: function (info) {
           if (destroyed) return;
+          setPanelOpen(true);
           shareInput.value = info.link || info.code;
           shareRow.style.display = 'flex';
           setStatus(role === 'host'
@@ -2129,6 +2143,7 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     });
 
     if (opts.autoJoinCode) {
+      setPanelOpen(true);
       codeInput.value = opts.autoJoinCode;
       setStatus('检测到邀请房间 ' + opts.autoJoinCode + '，正在加入…');
       adoptSession(joinRoom(opts.autoJoinCode, callbacks('guest')), 'guest');
@@ -2169,7 +2184,6 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
   if (typeof window !== 'undefined') window.ChessOnline = ChessOnline;
   if (typeof module !== 'undefined') module.exports = ChessOnline;
 })();
-
 </script>
 <script>
 'use strict';
@@ -2914,21 +2928,21 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     // 模式选择
     var controls = document.createElement('div');
     controls.className = 'game-controls';
-    controls.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px;align-items:center;' +
-      'justify-content:center;margin-bottom:8px;';
+    controls.style.cssText = 'display:flex;flex-wrap:wrap;gap:4px;align-items:center;' +
+      'justify-content:center;margin-bottom:4px;';
 
     function makeBtn(text) {
       var b = document.createElement('button');
       b.type = 'button';
       b.className = 'game-btn';
       b.textContent = text;
-      b.style.cssText = 'padding:8px 16px;font-size:16px;border:1px solid #b08968;' +
-        'border-radius:8px;background:#fff8ec;color:#333;cursor:pointer;min-height:44px;';
+      b.style.cssText = 'padding:5px 10px;font-size:14px;border:1px solid #b08968;' +
+        'border-radius:8px;background:#fff8ec;color:#333;cursor:pointer;min-height:34px;';
       return b;
     }
 
     var pvpBtn = makeBtn('双人对弈');
-    var aiBtn = makeBtn('人机对弈（AI 执白）');
+    var aiBtn = makeBtn('人机对弈');
     var onlineBtn = makeBtn('联机对战');
     var undoBtn = makeBtn('悔棋');
     var resignBtn = makeBtn('认输');
@@ -2938,13 +2952,13 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     // AI 难度选择：切换只改 aiLevel，不清盘、不重开；AI 定时器触发时
     // 读取最新 aiLevel，所以思考途中切换也对本手即时生效。
     var levelLabel = document.createElement('label');
-    levelLabel.textContent = 'AI 难度：';
-    levelLabel.style.cssText = 'font-size:16px;color:#333;display:flex;' +
+    levelLabel.textContent = '难度';
+    levelLabel.style.cssText = 'font-size:14px;color:#333;display:flex;' +
       'align-items:center;gap:4px;';
     var levelSelect = document.createElement('select');
     levelSelect.className = 'game-select';
-    levelSelect.style.cssText = 'padding:8px;font-size:16px;border:1px solid #b08968;' +
-      'border-radius:8px;background:#fff8ec;color:#333;cursor:pointer;min-height:44px;';
+    levelSelect.style.cssText = 'padding:4px;font-size:14px;border:1px solid #b08968;' +
+      'border-radius:8px;background:#fff8ec;color:#333;cursor:pointer;min-height:34px;';
     LEVELS.forEach(function (lv) {
       var opt = document.createElement('option');
       opt.value = String(lv.level);
@@ -2956,8 +2970,8 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
 
     // 落子确认开关（默认开）：关掉后点击立即落子（旧行为）
     var confirmLabel = document.createElement('label');
-    confirmLabel.style.cssText = 'font-size:16px;color:#333;display:flex;' +
-      'align-items:center;gap:4px;cursor:pointer;min-height:44px;';
+    confirmLabel.style.cssText = 'font-size:14px;color:#333;display:flex;' +
+      'align-items:center;gap:3px;cursor:pointer;min-height:34px;';
     var confirmToggle = document.createElement('input');
     confirmToggle.type = 'checkbox';
     confirmToggle.checked = confirmEnabled;
@@ -2979,15 +2993,15 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     // 不清盘、不重开，对局/预览/胜负连线原样保留。
     var themeBar = document.createElement('div');
     themeBar.className = 'game-theme-bar';
-    themeBar.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px;align-items:center;' +
-      'justify-content:center;margin-bottom:8px;';
+    themeBar.style.cssText = 'display:flex;flex-wrap:wrap;gap:4px;align-items:center;' +
+      'justify-content:center;margin:4px 0;';
     var themeLabel = document.createElement('span');
     themeLabel.textContent = '主题：';
     themeLabel.style.cssText = 'font-size:15px;color:#333;';
     themeBar.appendChild(themeLabel);
     var themeBtns = THEMES.map(function (t) {
       var b = makeBtn(t.name);
-      b.style.cssText += 'padding:6px 12px;font-size:15px;min-height:40px;';
+      b.style.cssText += 'padding:4px 9px;font-size:13px;min-height:32px;';
       b.setAttribute('aria-pressed', t.id === themeId ? 'true' : 'false');
       b.addEventListener('click', function () {
         if (themeId === t.id) return;
@@ -3012,8 +3026,8 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
 
     var status = document.createElement('div');
     status.className = 'game-status';
-    status.style.cssText = 'text-align:center;font-size:16px;font-weight:600;' +
-      'min-height:24px;margin-bottom:8px;color:#333;';
+    status.style.cssText = 'text-align:center;font-size:15px;font-weight:600;' +
+      'min-height:22px;margin-bottom:2px;color:#333;';
 
     var canvas = document.createElement('canvas');
     var LOGICAL = 560; // 逻辑坐标系边长；CSS 宽度 = 根容器宽 min(96vw,560px)，
@@ -3055,16 +3069,22 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     // 联机面板挂载点（控制区下方；ChessOnline 缺席时保持空、不占位）
     var onlineBar = document.createElement('div');
     onlineBar.className = 'game-online-panel';
-    onlineBar.style.cssText = 'margin:0 auto 8px;width:100%;box-sizing:border-box;';
+    onlineBar.style.cssText = 'margin:8px auto 4px;width:100%;box-sizing:border-box;';
 
+    var settings = document.createElement('details');
+    settings.style.cssText = 'text-align:center;margin-bottom:2px;';
+    var settingsSummary = document.createElement('summary');
+    settingsSummary.textContent = '⚙ 设置（主题）';
+    settingsSummary.style.cssText = 'cursor:pointer;font-size:13px;color:#8a7a63;padding:2px;';
+    settings.appendChild(settingsSummary);
+    settings.appendChild(themeBar);
     root.appendChild(controls);
-    root.appendChild(onlineBar);
-    root.appendChild(themeBar);
-    root.appendChild(playHint);
+    root.appendChild(settings);
     root.appendChild(status);
     root.appendChild(timerBar);
     root.appendChild(boardViewport);
     root.appendChild(actionBar);
+    root.appendChild(onlineBar);
     container.appendChild(root);
 
     /* ---- 规则弹窗：首次进入三步上手，之后点「📖 规则」重看 ---- */
@@ -3072,8 +3092,8 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     btnRules.type = 'button';
     btnRules.textContent = '📖 规则';
     btnRules.setAttribute('aria-label', "查看五子棋规则");
-    btnRules.style.cssText = 'padding:8px 14px;font-size:16px;border:1px solid #b08968;' +
-      'border-radius:8px;background:#fff8ec;color:#333;cursor:pointer;min-height:44px;' +
+    btnRules.style.cssText = 'padding:5px 10px;font-size:14px;border:1px solid #b08968;' +
+      'border-radius:8px;background:#fff8ec;color:#333;cursor:pointer;min-height:34px;' +
       'touch-action:manipulation;';
     controls.appendChild(btnRules);
     var RULES_SEEN_KEY = "gomoku-rules-seen-v1";
@@ -4270,7 +4290,6 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     };
   }
 })();
-
 </script>
 <script>
 /*
@@ -5524,15 +5543,15 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     // 模式选择 + 操作按钮
     var bar = document.createElement('div');
     bar.style.cssText =
-      'display:flex;flex-wrap:wrap;gap:8px;align-items:center;' +
-      'justify-content:center;margin-bottom:8px;';
+      'display:flex;flex-wrap:wrap;gap:4px;align-items:center;' +
+      'justify-content:center;margin-bottom:4px;';
 
     function makeButton(text) {
       var b = document.createElement('button');
       b.type = 'button';
       b.textContent = text;
       b.style.cssText =
-        'padding:10px 16px;font-size:16px;min-height:44px;min-width:44px;' +
+        'padding:5px 10px;font-size:14px;min-height:34px;min-width:38px;' +
         'border-radius:8px;cursor:pointer;box-sizing:border-box;' +
         'border:1px solid #b08968;background:#fff8ec;color:#5b3a1e;';
       return b;
@@ -5557,18 +5576,16 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
 
     // AI 难度选择（五档，默认中级；切换不重开对局，下一着 AI 生效）
     var diffBar = document.createElement('div');
-    diffBar.style.cssText =
-      'display:flex;flex-wrap:wrap;gap:6px;align-items:center;' +
-      'justify-content:center;margin-bottom:8px;';
+    diffBar.style.cssText = 'display:contents;';
     var diffLabel = document.createElement('span');
-    diffLabel.textContent = 'AI 难度';
-    diffLabel.style.cssText = 'font-size:15px;color:#5b3a1e;';
+    diffLabel.textContent = '难度';
+    diffLabel.style.cssText = 'font-size:13px;color:#5b3a1e;';
     diffBar.appendChild(diffLabel);
     var diffButtons = DIFFICULTIES.map(function (level) {
       var b = makeButton(level.name);
-      b.style.padding = '8px 12px';
-      b.style.fontSize = '15px';
-      b.style.minHeight = '40px';
+      b.style.padding = '4px 8px';
+      b.style.fontSize = '13px';
+      b.style.minHeight = '32px';
       b.addEventListener('click', function () {
         if (mode === 'online') return; // 联机禁用 AI，难度选择无效
         difficulty = level.id;
@@ -5577,23 +5594,23 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
       diffBar.appendChild(b);
       return { id: level.id, btn: b };
     });
-    root.appendChild(diffBar);
+    bar.appendChild(diffBar);
 
 
     // 主题选择（切换只换外观并持久化，不重开对局、不丢选中/历史）
     var themeBar = document.createElement('div');
     themeBar.style.cssText =
-      'display:flex;flex-wrap:wrap;gap:6px;align-items:center;' +
-      'justify-content:center;margin-bottom:8px;';
+      'display:flex;flex-wrap:wrap;gap:4px;align-items:center;' +
+      'justify-content:center;margin:4px 0;';
     var themeLabel = document.createElement('span');
     themeLabel.textContent = '主题';
     themeLabel.style.cssText = 'font-size:15px;color:#5b3a1e;';
     themeBar.appendChild(themeLabel);
     var themeButtons = THEME_ORDER.map(function (id) {
       var b = makeButton(THEMES[id].name);
-      b.style.padding = '8px 12px';
-      b.style.fontSize = '15px';
-      b.style.minHeight = '40px';
+      b.style.padding = '4px 8px';
+      b.style.fontSize = '13px';
+      b.style.minHeight = '32px';
       b.setAttribute('data-theme', id);
       b.addEventListener('click', function () {
         if (theme === id) return;
@@ -5605,7 +5622,14 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
       themeBar.appendChild(b);
       return { id: id, btn: b };
     });
-    root.appendChild(themeBar);
+    var settings = document.createElement('details');
+    settings.style.cssText = 'text-align:center;margin-bottom:2px;';
+    var settingsSummary = document.createElement('summary');
+    settingsSummary.textContent = '⚙ 设置（主题）';
+    settingsSummary.style.cssText = 'cursor:pointer;font-size:13px;color:#8a7a63;padding:2px;';
+    settings.appendChild(settingsSummary);
+    settings.appendChild(themeBar);
+    root.appendChild(settings);
 
     function difficultyName() {
       var level = findDifficulty(difficulty);
@@ -5616,8 +5640,8 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     var status = document.createElement('div');
     status.className = 'xq-status';
     status.style.cssText =
-      'text-align:center;font-size:18px;font-weight:600;min-height:28px;' +
-      'margin-bottom:8px;color:#5b3a1e;';
+      'text-align:center;font-size:16px;font-weight:600;min-height:24px;' +
+      'margin-bottom:2px;color:#5b3a1e;';
     // 玩法提示（常显小字，状态栏下方、棋盘上方）
     var playHint = document.createElement('div');
     playHint.className = 'game-play-hint';
@@ -5720,8 +5744,8 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     btnRules.type = 'button';
     btnRules.textContent = '📖 规则';
     btnRules.setAttribute('aria-label', "查看中国象棋规则");
-    btnRules.style.cssText = 'padding:8px 14px;font-size:16px;border:1px solid #b08968;' +
-      'border-radius:8px;background:#fff8ec;color:#333;cursor:pointer;min-height:44px;' +
+    btnRules.style.cssText = 'padding:5px 10px;font-size:14px;border:1px solid #b08968;' +
+      'border-radius:8px;background:#fff8ec;color:#333;cursor:pointer;min-height:34px;' +
       'touch-action:manipulation;';
     bar.appendChild(btnRules);
     var RULES_SEEN_KEY = "xiangqi-rules-seen-v1";
@@ -6580,7 +6604,6 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     };
   }
 })(typeof window !== 'undefined' ? window : null);
-
 </script>
 <script>
 'use strict';
@@ -7332,14 +7355,14 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
       'position:relative;left:50%;transform:translateX(-50%);';
 
     var bar = document.createElement('div');
-    bar.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center;margin-bottom:8px;';
+    bar.style.cssText = 'display:flex;gap:4px;flex-wrap:wrap;align-items:center;justify-content:center;margin-bottom:4px;';
 
     function makeBtn(text) {
       var b = document.createElement('button');
       b.type = 'button';
       b.textContent = text;
-      b.style.cssText = 'padding:8px 14px;border:1px solid #999;border-radius:8px;background:#fff;' +
-        'font-size:16px;cursor:pointer;min-height:44px;touch-action:manipulation;';
+      b.style.cssText = 'padding:5px 10px;border:1px solid #999;border-radius:8px;background:#fff;' +
+        'font-size:14px;cursor:pointer;min-height:34px;touch-action:manipulation;';
       return b;
     }
     var btnPvp = makeBtn('双人');
@@ -7350,11 +7373,11 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     btnRules.setAttribute('aria-label', '查看斗兽棋规则');
     var diffLabel = document.createElement('label');
     diffLabel.textContent = '难度 ';
-    diffLabel.style.cssText = 'font-size:16px;display:inline-flex;align-items:center;gap:4px;';
+    diffLabel.style.cssText = 'font-size:14px;display:inline-flex;align-items:center;gap:3px;';
     var diffSelect = document.createElement('select');
     diffSelect.setAttribute('aria-label', '人机难度');
-    diffSelect.style.cssText = 'padding:8px;border:1px solid #999;border-radius:8px;background:#fff;' +
-      'font-size:16px;cursor:pointer;min-height:44px;touch-action:manipulation;';
+    diffSelect.style.cssText = 'padding:4px;border:1px solid #999;border-radius:8px;background:#fff;' +
+      'font-size:14px;cursor:pointer;min-height:34px;touch-action:manipulation;';
     AI_DIFFICULTIES.forEach(function (d) {
       var opt = document.createElement('option');
       opt.value = d.id;
@@ -7373,7 +7396,7 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     root.appendChild(bar);
 
     var status = document.createElement('div');
-    status.style.cssText = 'text-align:center;font-size:16px;font-weight:600;min-height:24px;margin-bottom:2px;';
+    status.style.cssText = 'text-align:center;font-size:15px;font-weight:600;min-height:22px;margin-bottom:2px;';
     root.appendChild(status);
 
     // 每步倒计时（状态栏下方：时限选择 + 双方剩余时间）
@@ -7383,7 +7406,7 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
 
     // 选中棋子提示行：可走几格、能吃谁、危险警告
     var selHint = document.createElement('div');
-    selHint.style.cssText = 'text-align:center;font-size:14px;color:#555;min-height:20px;margin-bottom:6px;line-height:1.4;';
+    selHint.style.cssText = 'text-align:center;font-size:13px;color:#555;min-height:18px;margin-bottom:2px;line-height:1.3;';
     selHint.textContent = '👆 点一只自己的兽，就能看到它能走哪、能吃谁';
     root.appendChild(selHint);
 
@@ -7806,7 +7829,6 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     };
   }
 })();
-
 </script>
 <script>
 /* 围棋 Go — 9/13/19路 · 双人/五档AI（手写弱启发式，非专业AI）
@@ -8479,13 +8501,13 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
       'position:relative;left:50%;transform:translateX(-50%);';
 
     var bar = document.createElement('div');
-    bar.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px;font-size:16px;';
+    bar.style.cssText = 'display:flex;flex-wrap:wrap;gap:4px;align-items:center;justify-content:center;margin-bottom:4px;font-size:14px;';
     function labeled(labelText, options, value) {
       var wrap = document.createElement('label');
       wrap.style.cssText = 'display:inline-flex;gap:4px;align-items:center;';
       wrap.appendChild(document.createTextNode(labelText));
       var sel = document.createElement('select');
-      sel.style.cssText = 'font-size:16px;padding:8px;min-height:44px;border-radius:8px;border:1px solid #bbb;background:#fff;';
+      sel.style.cssText = 'font-size:14px;padding:4px;min-height:34px;border-radius:8px;border:1px solid #bbb;background:#fff;';
       options.forEach(function (o) {
         var op = document.createElement('option');
         op.value = o[0]; op.textContent = o[1];
@@ -8497,7 +8519,7 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
       return sel;
     }
     var sizeSel = labeled('棋盘', [[9, '9路'], [13, '13路'], [19, '19路']], 13);
-    var modeSel = labeled('模式', [['ai', 'AI执白（你执黑）'], ['two', '双人对弈']], 'ai');
+    var modeSel = labeled('模式', [['ai', '人机'], ['two', '双人']], 'ai');
     var diffSel = labeled('难度', DIFFICULTIES.map(function (d) {
       return [d.id, d.label];
     }), 'intermediate');
@@ -8505,8 +8527,8 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     fxSoundToggle(bar); // 音效开关放控制栏（ChessFX 缺席时无操作）
 
     var status = document.createElement('div');
-    status.style.cssText = 'font-size:16px;line-height:1.5;margin-bottom:8px;min-height:44px;' +
-      'background:#f7f3ea;border:1px solid #e3d9c2;border-radius:10px;padding:8px 10px;';
+    status.style.cssText = 'font-size:14px;line-height:1.4;margin-bottom:4px;min-height:24px;text-align:center;' +
+      'background:#f7f3ea;border:1px solid #e3d9c2;border-radius:8px;padding:4px 8px;';
 
     var canvas = document.createElement('canvas');
     canvas.style.cssText = 'display:block;width:100%;height:auto;aspect-ratio:1/1;margin:0 auto;' +
@@ -8514,11 +8536,11 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
       '-webkit-tap-highlight-color:transparent;';
 
     var btnRow = document.createElement('div');
-    btnRow.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px;';
+    btnRow.style.cssText = 'display:contents;';
     function button(text, fn) {
       var b = document.createElement('button');
       b.textContent = text;
-      b.style.cssText = 'font-size:16px;padding:9px 16px;min-height:44px;border-radius:10px;border:1px solid #b09a6a;' +
+      b.style.cssText = 'font-size:14px;padding:5px 10px;min-height:34px;border-radius:8px;border:1px solid #b09a6a;' +
         'background:#fff8ec;color:#4a3a1a;cursor:pointer;touch-action:manipulation;';
       b.addEventListener('click', fn);
       btnRow.appendChild(b);
@@ -8526,7 +8548,7 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     }
 
     var note = document.createElement('div');
-    note.style.cssText = 'font-size:13px;color:#777;line-height:1.6;margin-top:10px;';
+    note.style.cssText = 'display:none;';
     function updateNote() {
       var info = difficultyInfo(diffSel.value);
       note.textContent = '规则：中国规则简化，黑先；无气提子，自杀禁着（能提子除外）；劫争全局同形禁着。' +
@@ -8552,7 +8574,7 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     root.appendChild(bar); root.appendChild(playHint); root.appendChild(status);
     root.appendChild(timerBar);
     root.appendChild(boardViewport);
-    root.appendChild(btnRow); root.appendChild(note);
+    bar.appendChild(btnRow); root.appendChild(note);
     container.appendChild(root);
 
     /* ---- 规则弹窗：首次进入三步上手，之后点「📖 规则」重看 ---- */
@@ -8560,8 +8582,8 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     btnRules.type = 'button';
     btnRules.textContent = '📖 规则';
     btnRules.setAttribute('aria-label', "查看围棋规则");
-    btnRules.style.cssText = 'padding:8px 14px;font-size:16px;border:1px solid #b08968;' +
-      'border-radius:8px;background:#fff8ec;color:#333;cursor:pointer;min-height:44px;' +
+    btnRules.style.cssText = 'padding:5px 10px;font-size:14px;border:1px solid #b08968;' +
+      'border-radius:8px;background:#fff8ec;color:#333;cursor:pointer;min-height:34px;' +
       'touch-action:manipulation;';
     bar.appendChild(btnRules);
     var RULES_SEEN_KEY = "go-rules-seen-v1";
@@ -8977,7 +8999,6 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     module.exports = api;
   }
 })(typeof window !== 'undefined' ? window : globalThis);
-
 </script>
 <script>
 /*
@@ -9961,13 +9982,13 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
 
     // 模式选择
     var modeBar = document.createElement('div');
-    modeBar.style.cssText = 'display:flex;gap:8px;justify-content:center;margin:4px 0 10px;';
+    modeBar.style.cssText = 'display:flex;gap:4px;justify-content:center;flex-wrap:wrap;align-items:center;margin:2px 0 4px;';
     var modeButtons = {};
-    [['ai', '🤖 AI 执黑（你执白）'], ['2p', '👥 双人对弈']].forEach(function (item) {
+    [['ai', '🤖 人机'], ['2p', '👥 双人']].forEach(function (item) {
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.textContent = item[1];
-      btn.style.cssText = 'padding:10px 16px;font-size:16px;min-height:44px;min-width:44px;' +
+      btn.style.cssText = 'padding:5px 10px;font-size:14px;min-height:34px;min-width:38px;' +
         'box-sizing:border-box;border-radius:10px;cursor:pointer;' +
         'border:2px solid #e7dcc6;background:#fff;color:#2b2118;';
       btn.addEventListener('click', function () {
@@ -9982,18 +10003,17 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
 
     // AI 难度选择（五档，默认中级；双人模式下不生效；对局中切换立即按新档位思考）
     var difficultyBar = document.createElement('div');
-    difficultyBar.style.cssText = 'display:flex;gap:6px;justify-content:center;' +
-      'align-items:center;flex-wrap:wrap;margin:0 0 10px;';
+    difficultyBar.style.cssText = 'display:contents;';
     var difficultyCaption = document.createElement('span');
-    difficultyCaption.textContent = 'AI 难度：';
-    difficultyCaption.style.cssText = 'font-size:15px;color:#8a7a63;';
+    difficultyCaption.textContent = '难度';
+    difficultyCaption.style.cssText = 'font-size:13px;color:#8a7a63;';
     difficultyBar.appendChild(difficultyCaption);
     var difficultyButtons = {};
     DIFFICULTIES.forEach(function (cfg) {
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.textContent = cfg.label;
-      btn.style.cssText = 'padding:8px 13px;font-size:15px;min-height:40px;min-width:44px;' +
+      btn.style.cssText = 'padding:4px 8px;font-size:13px;min-height:32px;min-width:38px;' +
         'box-sizing:border-box;border-radius:999px;cursor:pointer;' +
         'border:2px solid #e7dcc6;background:#fff;color:#2b2118;';
       btn.addEventListener('click', function () {
@@ -10009,12 +10029,12 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
       difficultyButtons[cfg.id] = btn;
       difficultyBar.appendChild(btn);
     });
-    wrap.appendChild(difficultyBar);
+    modeBar.appendChild(difficultyBar);
 
     // 状态栏
     var statusBar = document.createElement('div');
-    statusBar.style.cssText = 'text-align:center;font-size:18px;font-weight:600;' +
-      'margin:6px 0 10px;min-height:28px;color:#2b2118;';
+    statusBar.style.cssText = 'text-align:center;font-size:16px;font-weight:600;' +
+      'margin:2px 0;min-height:24px;color:#2b2118;';
     // 玩法提示（常显小字，控制栏下方、状态栏上方）
     var playHint = document.createElement('div');
     playHint.className = 'game-play-hint';
@@ -10050,12 +10070,12 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
 
     // 操作按钮
     var controls = document.createElement('div');
-    controls.style.cssText = 'display:flex;gap:8px;justify-content:center;margin:12px 0 4px;';
+    controls.style.cssText = 'display:contents;';
     function controlButton(label, handler) {
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.textContent = label;
-      btn.style.cssText = 'padding:10px 18px;font-size:16px;min-height:44px;min-width:44px;' +
+      btn.style.cssText = 'padding:5px 10px;font-size:14px;min-height:34px;min-width:38px;' +
         'box-sizing:border-box;border-radius:10px;cursor:pointer;' +
         'border:2px solid #e7dcc6;background:#fff;color:#2b2118;';
       btn.addEventListener('click', handler);
@@ -10070,11 +10090,11 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     if (fxForToggle && typeof fxForToggle.soundToggle === 'function') {
       fxForToggle.soundToggle(controls);
     }
-    wrap.appendChild(controls);
+    modeBar.appendChild(controls);
 
     var hint = document.createElement('div');
     hint.textContent = '点选棋子，再点高亮格落子；兵到底线可升变后/车/象/马。';
-    hint.style.cssText = 'text-align:center;font-size:15px;color:#8a7a63;margin-top:6px;';
+    hint.style.cssText = 'display:none;';
     wrap.appendChild(hint);
 
     // 升变选择弹窗
@@ -10639,7 +10659,6 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     };
   }
 })();
-
 </script>
 <script>
 'use strict';
@@ -11530,13 +11549,13 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
       'position:relative;left:50%;transform:translateX(-50%);';
 
     var bar = document.createElement('div');
-    bar.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center;margin-bottom:8px;';
+    bar.style.cssText = 'display:flex;gap:4px;flex-wrap:wrap;align-items:center;justify-content:center;margin-bottom:4px;';
     function makeBtn(text) {
       var b = document.createElement('button');
       b.type = 'button';
       b.textContent = text;
-      b.style.cssText = 'padding:8px 12px;border:1px solid #999;border-radius:8px;background:#fff;' +
-        'font-size:16px;cursor:pointer;min-height:44px;touch-action:manipulation;';
+      b.style.cssText = 'padding:5px 9px;border:1px solid #999;border-radius:8px;background:#fff;' +
+        'font-size:14px;cursor:pointer;min-height:34px;touch-action:manipulation;';
       return b;
     }
     var btnPvp = makeBtn('双人');
@@ -11549,11 +11568,11 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     var btnRandom = makeBtn('随机布阵');
     var diffLabel = document.createElement('label');
     diffLabel.textContent = '难度 ';
-    diffLabel.style.cssText = 'font-size:16px;display:inline-flex;align-items:center;gap:4px;';
+    diffLabel.style.cssText = 'font-size:14px;display:inline-flex;align-items:center;gap:3px;';
     var diffSelect = document.createElement('select');
     diffSelect.setAttribute('aria-label', '人机难度');
-    diffSelect.style.cssText = 'padding:8px;border:1px solid #999;border-radius:8px;background:#fff;' +
-      'font-size:16px;cursor:pointer;min-height:44px;touch-action:manipulation;';
+    diffSelect.style.cssText = 'padding:4px;border:1px solid #999;border-radius:8px;background:#fff;' +
+      'font-size:14px;cursor:pointer;min-height:34px;touch-action:manipulation;';
     AI_DIFFICULTIES.forEach(function (d) {
       var opt = document.createElement('option');
       opt.value = d.id;
@@ -11568,7 +11587,7 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     root.appendChild(bar);
 
     var status = document.createElement('div');
-    status.style.cssText = 'text-align:center;font-size:16px;font-weight:600;min-height:24px;margin-bottom:2px;';
+    status.style.cssText = 'text-align:center;font-size:15px;font-weight:600;min-height:22px;margin-bottom:2px;';
     // 玩法提示（常显小字，控制栏下方、状态栏上方）
     var playHint = document.createElement('div');
     playHint.className = 'game-play-hint';
@@ -11582,7 +11601,7 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     root.appendChild(timerHost);
     initMoveTimer(timerHost);
     var msgEl = document.createElement('div');
-    msgEl.style.cssText = 'text-align:center;font-size:15px;color:#555;min-height:20px;margin-bottom:8px;';
+    msgEl.style.cssText = 'text-align:center;font-size:13px;color:#555;min-height:18px;margin-bottom:2px;';
     root.appendChild(msgEl);
 
     // boardWrap 即棋盘 viewport：makeZoomable 对 boardEl 缩放/拖动，
@@ -11616,8 +11635,8 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     btnRules.type = 'button';
     btnRules.textContent = '📖 规则';
     btnRules.setAttribute('aria-label', "查看军棋规则");
-    btnRules.style.cssText = 'padding:8px 14px;font-size:16px;border:1px solid #b08968;' +
-      'border-radius:8px;background:#fff8ec;color:#333;cursor:pointer;min-height:44px;' +
+    btnRules.style.cssText = 'padding:5px 10px;font-size:14px;border:1px solid #b08968;' +
+      'border-radius:8px;background:#fff8ec;color:#333;cursor:pointer;min-height:34px;' +
       'touch-action:manipulation;';
     bar.appendChild(btnRules);
     var RULES_SEEN_KEY = "junqi-rules-seen-v1";
@@ -12039,7 +12058,6 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     };
   }
 })();
-
 </script>
 <script>
 var ORDER=[['gomoku','⚫'],['xiangqi','帥'],['jungle','🦁'],['go','⚪'],['chess','♞'],['junqi','🎖️']];
