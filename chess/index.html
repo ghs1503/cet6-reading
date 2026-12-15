@@ -21,6 +21,17 @@ main:has(#gameView[style*="block"]){max-width:1120px}
 .game-controls{display:flex;gap:4px;justify-content:center;flex-wrap:wrap;margin:4px 0}
 .game-btn,.game-controls button,.game-controls select{background:#fff;border:1px solid #e7dcc6;border-radius:8px;padding:5px 10px;font-size:14px;cursor:pointer;min-height:34px}
 footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
+/* 一屏适配：游戏页隐藏页眉页脚，工具栏+状态+棋盘放进 100dvh；
+   棋盘宽 = min(可用宽, (100dvh - 工具栏等占用) × 宽高比)，各棋 root 公式引用下列变量。
+   缩放放大时棋盘超出屏幕，允许页面滚动查看（不设 overflow:hidden）。 */
+:root{--chrome-gomoku:368px;--chrome-square:240px;--chrome-xiangqi:298px;--chrome-jungle:246px;--chrome-junqi:284px}
+@media(min-width:760px){:root{--chrome-gomoku:330px;--chrome-square:212px;--chrome-xiangqi:260px;--chrome-jungle:208px;--chrome-junqi:208px}}
+body.game-open header,body.game-open footer{display:none}
+body.game-open main{padding:6px 8px 8px}
+body.game-open #gameView{position:relative}
+body.game-open .back{position:absolute;left:0;top:0;z-index:5;margin:0}
+body.game-open #gameTitle{height:34px;line-height:34px;margin:0}
+body.game-open .game-foot-hint{display:none!important}
 </style>
 </head>
 <body>
@@ -3244,7 +3255,7 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     // 棋盘放大到手机全宽：宽度取 min(96vw, 560px)；left:50%+translateX(-50%)
     // 使其突破外层容器（如 main 的 max-width+padding）仍以视口中心居中，
     // 桌面端封顶 560px 不至于过大。
-    root.style.cssText = 'width:min(96vw,920px,82vh);max-width:920px;margin:0 auto;padding:0;' +
+    root.style.cssText = 'width:min(96vw,1120px);max-width:1120px;margin:0 auto;padding:0;' +
       'box-sizing:border-box;position:relative;left:50%;transform:translateX(-50%);' +
       'font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;';
 
@@ -3393,7 +3404,7 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
 
     // 棋盘 viewport：makeZoomable 在此容器内对 canvas 做缩放/拖动变换
     var boardViewport = document.createElement('div');
-    boardViewport.style.cssText = 'position:relative;width:100%;overflow:hidden;' +
+    boardViewport.style.cssText = 'position:relative;width:min(100%,920px,calc(100dvh - var(--chrome-gomoku,368px)));margin:0 auto;overflow:hidden;' +
       'border-radius:6px;';
     boardViewport.appendChild(canvas);
 
@@ -5918,7 +5929,7 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     var root = document.createElement('div');
     root.className = 'xq-root';
     root.style.cssText =
-      'width:min(96vw,880px,74vh);max-width:880px;margin:0 auto;padding:4px 0;box-sizing:border-box;' +
+      'width:min(96vw,1120px);max-width:1120px;margin:0 auto;padding:4px 0;box-sizing:border-box;' +
       'font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;' +
       'color:#333;-webkit-tap-highlight-color:transparent;user-select:none;';
 
@@ -6048,7 +6059,7 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     var boardViewport = document.createElement('div');
     boardViewport.className = 'xq-viewport';
     boardViewport.style.cssText =
-      'position:relative;width:100%;margin:0 auto;';
+      'position:relative;width:min(100%,880px,calc((100dvh - var(--chrome-xiangqi,298px))*0.9));margin:0 auto;';
     var boardWrap = document.createElement('div');
     boardWrap.className = 'xq-board';
     boardWrap.style.cssText =
@@ -7734,7 +7745,7 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     var root = document.createElement('div');
     // 手机全宽优先：min(96vw,560px)，left:50%+translateX 突破外层容器限宽居中
     root.style.cssText = 'font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;' +
-      'width:min(96vw,840px,64vh);max-width:840px;margin:0 auto;padding:0;box-sizing:border-box;color:#222;' +
+      'width:min(96vw,1120px);max-width:1120px;margin:0 auto;padding:0;box-sizing:border-box;color:#222;' +
       'position:relative;left:50%;transform:translateX(-50%);';
 
     var bar = document.createElement('div');
@@ -7795,7 +7806,7 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
 
     // 棋盘 viewport：makeZoomable 在此容器内对棋盘网格做缩放/拖动变换
     var boardViewport = document.createElement('div');
-    boardViewport.style.cssText = 'position:relative;width:100%;overflow:hidden;border-radius:8px;';
+    boardViewport.style.cssText = 'position:relative;width:min(100%,840px,calc((100dvh - var(--chrome-jungle,246px))*0.778));margin:0 auto;overflow:hidden;border-radius:8px;';
     var boardEl = document.createElement('div');
     boardEl.style.cssText = 'display:grid;grid-template-columns:repeat(7,1fr);gap:2px;' +
       'width:100%;margin:0 auto;background:#8a6d3b;padding:4px;border-radius:8px;box-sizing:border-box;';
@@ -7803,10 +7814,12 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     root.appendChild(boardViewport);
 
     var hint = document.createElement('div');
+    hint.className = 'game-foot-hint';
     hint.textContent = '🟦 河：只有鼠能下水，狮虎可跳过　🟧 陷阱：踩进对方陷阱等级变0　🟥 兽穴：冲进对方兽穴获胜';
     hint.style.cssText = 'text-align:center;font-size:12px;color:#666;margin-top:8px;line-height:1.6;';
     root.appendChild(hint);
     var hint2 = document.createElement('div');
+    hint2.className = 'game-foot-hint';
     hint2.textContent = '大小：象8 > 狮7 > 虎6 > 豹5 > 狼4 > 狗3 > 猫2 > 鼠1（但鼠能吃象！）· 点「📖 规则」看详细玩法';
     hint2.style.cssText = 'text-align:center;font-size:12px;color:#666;margin-top:2px;line-height:1.6;';
     root.appendChild(hint2);
@@ -8881,7 +8894,7 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     var root = document.createElement('div');
     // 手机全宽优先：min(96vw,600px)，left:50%+translateX 突破外层容器限宽居中
     root.style.cssText = 'font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;' +
-      'width:min(96vw,920px,82vh);max-width:920px;margin:0 auto;padding:0;box-sizing:border-box;color:#222;' +
+      'width:min(96vw,1120px);max-width:1120px;margin:0 auto;padding:0;box-sizing:border-box;color:#222;' +
       'position:relative;left:50%;transform:translateX(-50%);';
 
     var bar = document.createElement('div');
@@ -8944,7 +8957,7 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
 
     // 棋盘 viewport：makeZoomable 在此容器内对 canvas 做缩放/拖动变换
     var boardViewport = document.createElement('div');
-    boardViewport.style.cssText = 'position:relative;width:100%;overflow:hidden;border-radius:6px;';
+    boardViewport.style.cssText = 'position:relative;width:min(100%,920px,calc(100dvh - var(--chrome-square,240px)));margin:0 auto;overflow:hidden;border-radius:6px;';
     boardViewport.appendChild(canvas);
     // 玩法提示（常显小字，控制栏下方、状态栏上方）
     var playHint = document.createElement('div');
@@ -10361,7 +10374,7 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     container.innerHTML = '';
 
     var wrap = document.createElement('div');
-    wrap.style.cssText = 'position:relative;width:min(96vw,920px,82vh);max-width:920px;margin:0 auto;' +
+    wrap.style.cssText = 'position:relative;width:min(96vw,1120px);max-width:1120px;margin:0 auto;' +
       'font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;' +
       '-webkit-tap-highlight-color:transparent;user-select:none;';
 
@@ -10444,7 +10457,7 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     // 棋盘（手机全宽优先 96vw、封顶 600px；viewport 供 ChessFX 缩放/拖动）
     var boardViewport = document.createElement('div');
     boardViewport.className = 'chess-viewport';
-    boardViewport.style.cssText = 'position:relative;width:100%;margin:0 auto;';
+    boardViewport.style.cssText = 'position:relative;width:min(100%,920px,calc(100dvh - var(--chrome-square,240px)));margin:0 auto;';
     var boardEl = document.createElement('div');
     boardEl.style.cssText = 'display:grid;grid-template-columns:repeat(8,1fr);' +
       'width:100%;aspect-ratio:1/1;margin:0 auto;' +
@@ -11970,7 +11983,7 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     var root = document.createElement('div');
     // 手机全宽优先：min(96vw,560px)，left:50%+translateX 突破外层容器限宽居中
     root.style.cssText = 'font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;' +
-      'width:min(96vw,760px);max-width:760px;margin:0 auto;padding:0;box-sizing:border-box;color:#222;' +
+      'width:min(96vw,1120px);max-width:1120px;margin:0 auto;padding:0;box-sizing:border-box;color:#222;' +
       'position:relative;left:50%;transform:translateX(-50%);';
 
     var bar = document.createElement('div');
@@ -12034,7 +12047,7 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     // boardWrap 即棋盘 viewport：makeZoomable 对 boardEl 缩放/拖动，
     // 遮挡 overlay 是其同级子元素，不随棋盘变换，交接遮挡不受影响。
     var boardWrap = document.createElement('div');
-    boardWrap.style.cssText = 'position:relative;width:100%;margin:0 auto;overflow:hidden;border-radius:8px;';
+    boardWrap.style.cssText = 'position:relative;width:min(100%,760px,calc((100dvh - var(--chrome-junqi,284px))*0.417));margin:0 auto;overflow:hidden;border-radius:8px;';
     var zoomContent = document.createElement('div');
     zoomContent.style.cssText = 'position:relative;width:100%;';
     boardWrap.appendChild(zoomContent);
@@ -12068,6 +12081,7 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
     root.appendChild(boardWrap);
 
     var hint = document.createElement('div');
+    hint.className = 'game-foot-hint';
     hint.textContent = '司令>军长>师长>旅长>团长>营长>连长>排长>工兵 · 工兵挖雷 · 炸弹同归 · ' +
       '铁路直行任意格、工兵可转弯 · 行营内不可被吃 · 入大本营不可再动 · 夺军旗胜 · 司令阵亡亮军旗';
     hint.style.cssText = 'text-align:center;font-size:12px;color:#666;margin-top:8px;line-height:1.5;';
@@ -12829,7 +12843,7 @@ function openGame(id){
   stopBgm();
   if(currentGame&&currentGame.destroy){try{currentGame.destroy()}catch(e){}}
   home.style.display='none';
-  var v=document.getElementById('gameView'); v.style.display='block';
+  var v=document.getElementById('gameView'); v.style.display='block';document.body.classList.add('game-open');
   document.getElementById('gameTitle').textContent=window.Games[id].title;
   var m=document.getElementById('gameMount'); m.innerHTML='';
   currentGame=window.Games[id].mount(m)||null;
@@ -12838,7 +12852,7 @@ function openGame(id){
 function goHome(){
   stopBgm();
   if(currentGame&&currentGame.destroy){try{currentGame.destroy()}catch(e){} currentGame=null;}
-  document.getElementById('gameView').style.display='none';
+  document.getElementById('gameView').style.display='none';document.body.classList.remove('game-open');
   document.getElementById('gameMount').innerHTML='';
   home.style.display='grid';
 }
