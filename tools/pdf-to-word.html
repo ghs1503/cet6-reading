@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDF 转 Word 在线免费 - PDF 提取文字生成 docx 文档 | 实用工具站</title>
+<meta name="description" content="把 PDF 里的文字提取出来生成 Word（.docx）文档下载，浏览器本地处理不上传。适合文字版 PDF，扫描件和复杂排版不保留。">
+<meta name="keywords" content="PDF转Word,PDF转docx,PDF提取文字,PDF转文档">
+<link rel="canonical" href="https://guohs0824.cc.cd/tools/pdf-to-word.html">
+<link rel="stylesheet" href="assets/tools.css">
+<script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+<a class="logo" href="./">实用<span>工具站</span></a>
+<nav><a href="./">全部工具</a><a href="image-compress.html">图片压缩</a><a href="pdf-merge.html">PDF合并</a><a href="qrcode.html">二维码</a></nav>
+</div></header>
+<main class="wrap">
+<div class="crumb"><a href="./">全部工具</a> / PDF 转 Word</div>
+<h1 class="page-title">📄 PDF 转 Word</h1>
+<p class="page-sub">把 PDF 里的文字提取出来，生成 Word（.docx）文档下载。</p>
+<div class="privacy-note">🔒 本地处理：文件只在你的浏览器里运算，不上传服务器。</div>
+<section class="card">
+<div class="dropzone" id="zone">拖拽 PDF 到这里，或<strong>点击选择 PDF</strong><br><small>转换后自动下载同名 .docx 文档</small></div>
+<input type="file" id="file" accept="application/pdf" class="hidden">
+<div class="msg" id="msg"></div>
+</section>
+<section class="card faq"><h2>PDF 转 Word 使用说明与常见问题</h2>
+<h3>转换效果怎么样？</h3><p>这是文字提取型转换：按页提取 PDF 中的文字并按行整理成段落，生成可编辑的 .docx。原来的字体、颜色、表格框线、图片和复杂排版不会保留，适合拿文字内容继续编辑的场景。</p>
+<h3>扫描件 PDF 能转吗？</h3><p>不能。扫描图片型 PDF 里没有文字层，提取不到内容，需要先做 OCR 文字识别。加密 PDF 也无法转换。</p>
+<h3>我的文件会被上传到服务器吗？</h3>
+<p>不会。本站所有工具都在你的浏览器本地运行，文件和输入内容不会发送到任何服务器，关掉页面即清除，隐私安全。</p>
+<h3>收费吗？需要注册吗？</h3>
+<p>完全免费，无需注册登录，打开即用。</p></section>
+</main>
+<footer class="site-footer"><div class="footer-inner">
+<span>实用在线工具站 · 免费 · 无需注册</span>
+<span>🔒 所有文件均在浏览器本地处理，不上传服务器</span>
+</div></footer>
+<script src="assets/tools.js"></script>
+<script>
+var zone=document.getElementById('zone'),input=document.getElementById('file'),
+    msg=document.getElementById('msg');
+function escXml(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+/* 按文字坐标把一页的文本项拼成行 */
+function pageLines(items){
+  var lines=[],cur=null;
+  items.forEach(function(it){
+    if(!it.str)return;
+    var y=Math.round(it.transform[5]);
+    if(!cur||Math.abs(cur.y-y)>2){cur={y:y,parts:[]};lines.push(cur);}
+    cur.parts.push({x:it.transform[4],s:it.str});
+    if(it.hasEOL)cur=null;
+  });
+  return lines.map(function(l){
+    l.parts.sort(function(a,b){return a.x-b.x;});
+    return l.parts.map(function(p){return p.s;}).join('').trim();
+  }).filter(Boolean);
+}
+async function makeDocx(pages){
+  var body='';
+  pages.forEach(function(lines,pi){
+    if(pi>0)body+='<w:p><w:r><w:br w:type="page"/></w:r></w:p>';
+    lines.forEach(function(line){
+      body+='<w:p><w:r><w:t xml:space="preserve">'+escXml(line)+'</w:t></w:r></w:p>';
+    });
+  });
+  var docXml='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'+
+    '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>'+body+
+    '<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440"/></w:sectPr>'+
+    '</w:body></w:document>';
+  var zip=new JSZip();
+  zip.file('[Content_Types].xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'+
+    '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'+
+    '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'+
+    '<Default Extension="xml" ContentType="application/xml"/>'+
+    '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>');
+  zip.folder('_rels').file('.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'+
+    '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+
+    '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>');
+  zip.folder('word').file('document.xml',docXml);
+  return zip.generateAsync({type:'blob',mimeType:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});
+}
+Tools.bindDropzone(zone,input,async function(fs){
+  var f=fs[0];
+  if(!f||!/\.pdf$/i.test(f.name)){Tools.showMsg(msg,'请选择 PDF 文件','err');return;}
+  if(typeof pdfjsLib==='undefined'||typeof JSZip==='undefined'){
+    Tools.showMsg(msg,'转换组件加载失败（CDN 未响应），请检查网络后刷新页面重试。','err');return;
+  }
+  pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
+  try{
+    Tools.showMsg(msg,'正在提取文字…','info');
+    var pdf=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise;
+    var pages=[],totalChars=0;
+    for(var i=1;i<=pdf.numPages;i++){
+      Tools.showMsg(msg,'正在提取第 '+i+' / '+pdf.numPages+' 页…','info');
+      var page=await pdf.getPage(i);
+      var tc=await page.getTextContent();
+      var lines=pageLines(tc.items);
+      lines.forEach(function(l){totalChars+=l.length;});
+      pages.push(lines);
+    }
+    if(!totalChars){
+      Tools.showMsg(msg,'没有提取到文字：这可能是扫描图片型 PDF（无文字层），需要先做 OCR 识别。','err');return;
+    }
+    var blob=await makeDocx(pages);
+    Tools.downloadBlob(blob,f.name.replace(/\.pdf$/i,'')+'.docx');
+    Tools.showMsg(msg,'转换完成：共 '+pdf.numPages+' 页、约 '+totalChars+' 字，已开始下载 .docx。复杂排版与图片不保留。','ok');
+  }catch(e){
+    Tools.showMsg(msg,'转换失败，PDF 可能已加密或损坏：'+e.message,'err');
+  }
+});
+</script>
+</body>
+</html>
