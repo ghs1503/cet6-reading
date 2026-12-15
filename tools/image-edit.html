@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>图片编辑在线免费 - 裁剪、旋转翻转、改尺寸、加水印、马赛克打码 | 实用工具站</title>
+<meta name="description" content="在线编辑图片：拖拽裁剪、旋转与翻转、修改尺寸、添加文字水印（位置/透明度/平铺）、涂抹马赛克打码，导出 PNG/JPG，本地处理不上传。">
+<meta name="keywords" content="图片编辑,在线裁剪图片,图片加水印,马赛克打码,图片旋转,改图片尺寸">
+<link rel="canonical" href="https://guohs0824.cc.cd/tools/image-edit.html">
+<link rel="stylesheet" href="assets/tools.css">
+<style>
+.editor-wrap{background:repeating-conic-gradient(#e8eef6 0 25%,#f7fafd 0 50%) 0 0/20px 20px;border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center}
+#stage{max-width:100%;height:auto;display:block;margin:0 auto;touch-action:none;cursor:crosshair}
+.mode-btn.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+.tool-group{border:1px solid var(--line);border-radius:10px;padding:14px;margin-top:14px}
+.tool-group h3{margin:0 0 10px;font-size:15px}
+.inline-field{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.inline-field label{font-size:14px;color:var(--muted)}
+.inline-field input[type=number]{width:110px}
+.inline-field input[type=text]{flex:1;min-width:160px}
+.inline-field select{width:auto}
+.inline-field input[type=range]{width:140px}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+<a class="logo" href="./">实用<span>工具站</span></a>
+<nav><a href="./">全部工具</a><a href="image-compress.html">图片压缩</a><a href="pdf-merge.html">PDF合并</a><a href="qrcode.html">二维码</a></nav>
+</div></header>
+<main class="wrap">
+<div class="crumb"><a href="./">全部工具</a> / 图片编辑</div>
+<h1 class="page-title">🖼️ 图片编辑</h1>
+<p class="page-sub">裁剪、旋转翻转、改尺寸、加文字水印、马赛克打码，编辑完下载 PNG / JPG。</p>
+<div class="privacy-note">🔒 本地处理：图片只在你的浏览器里运算，不上传服务器，打码截图放心用。</div>
+
+<section class="card">
+<div class="dropzone" id="zone">拖拽图片到这里，或<strong>点击选择图片</strong><br><small>支持 JPG / PNG / WebP 等常见格式，换图会清空当前编辑</small></div>
+<input type="file" id="file" accept="image/*" class="hidden">
+<div class="msg" id="msg"></div>
+
+<div id="editor" class="hidden">
+<div class="row" style="margin:16px 0 10px">
+<span id="imgInfo" style="color:var(--muted);font-size:14px"></span>
+<span style="flex:1"></span>
+<button class="btn ghost small" id="undoBtn" disabled>↩ 撤销</button>
+<button class="btn ghost small" id="resetBtn">恢复原图</button>
+</div>
+<div class="editor-wrap"><canvas id="stage"></canvas></div>
+<p style="color:var(--muted);font-size:13px;margin:8px 0 0" id="modeHint">当前模式：裁剪 —— 在图片上拖拽框选要保留的区域，然后点「应用裁剪」。</p>
+
+<div class="tool-group">
+<h3>✂️ 裁剪 / 🎨 马赛克（在图片上拖拽操作）</h3>
+<div class="row">
+<button class="btn ghost small mode-btn active" data-mode="crop">裁剪模式</button>
+<button class="btn ghost small mode-btn" data-mode="mosaic">马赛克模式</button>
+<button class="btn small" id="cropApply" disabled>应用裁剪</button>
+<button class="btn ghost small" id="cropClear" disabled>取消选框</button>
+</div>
+<div class="inline-field" style="margin-top:12px">
+<label>马赛克画笔大小 <span id="brushVal">60</span>px</label>
+<input type="range" id="brushSize" min="10" max="240" value="60">
+<label>像素块大小 <span id="pixelVal">12</span>px</label>
+<input type="range" id="pixelSize" min="4" max="48" value="12">
+</div>
+</div>
+
+<div class="tool-group">
+<h3>🔄 旋转与翻转</h3>
+<div class="row">
+<button class="btn ghost small" id="rotL">↺ 左转 90°</button>
+<button class="btn ghost small" id="rotR">↻ 右转 90°</button>
+<button class="btn ghost small" id="flipH">⇋ 水平翻转</button>
+<button class="btn ghost small" id="flipV">⇵ 垂直翻转</button>
+</div>
+</div>
+
+<div class="tool-group">
+<h3>📐 修改尺寸</h3>
+<div class="inline-field">
+<label>宽</label><input type="number" id="resizeW" min="1">
+<label>高</label><input type="number" id="resizeH" min="1">
+<label class="checks" style="display:inline-flex"><input type="checkbox" id="lockRatio" checked> 锁定比例</label>
+<button class="btn small" id="resizeApply">应用尺寸</button>
+</div>
+<div class="row" style="margin-top:10px">
+<button class="btn ghost small" data-scale="0.5">缩小到 50%</button>
+<button class="btn ghost small" data-scale="0.25">缩小到 25%</button>
+<button class="btn ghost small" data-scale="2">放大到 200%</button>
+</div>
+</div>
+
+<div class="tool-group">
+<h3>💧 文字水印</h3>
+<div class="inline-field">
+<input type="text" id="wmText" placeholder="水印文字，例如：仅供内部使用" value="仅供内部使用">
+<input type="color" id="wmColor" value="#ffffff" title="水印颜色">
+</div>
+<div class="inline-field" style="margin-top:10px">
+<label>位置</label>
+<select id="wmPos">
+<option value="tile" selected>全图平铺（斜向）</option>
+<option value="center">居中</option>
+<option value="top-left">左上角</option>
+<option value="top-center">顶部居中</option>
+<option value="top-right">右上角</option>
+<option value="bottom-left">左下角</option>
+<option value="bottom-center">底部居中</option>
+<option value="bottom-right">右下角</option>
+</select>
+<label>字号 <span id="wmSizeVal">36</span>px</label>
+<input type="range" id="wmSize" min="12" max="160" value="36">
+<label>透明度 <span id="wmOpacityVal">35</span>%</label>
+<input type="range" id="wmOpacity" min="5" max="100" value="35">
+<button class="btn small" id="wmApply">添加水印</button>
+</div>
+</div>
+
+<div class="tool-group">
+<h3>⬇️ 下载</h3>
+<div class="inline-field">
+<label>格式</label>
+<select id="dlFormat"><option value="image/png">PNG</option><option value="image/jpeg">JPG</option></select>
+<label id="qualityWrap" class="hidden">JPG 质量 <span id="qualityVal">92</span>%</label>
+<input type="range" id="dlQuality" class="hidden" min="40" max="100" value="92">
+<button class="btn" id="downloadBtn">下载图片</button>
+</div>
+</div>
+</div>
+</section>
+
+<section class="card faq"><h2>图片编辑使用说明与常见问题</h2>
+<h3>怎么裁剪？</h3><p>上传图片后默认是裁剪模式，在图片上按住拖拽框选要保留的区域（手机上用手指拖），松手后点「应用裁剪」。选框不满意可以重新拖或点「取消选框」。</p>
+<h3>马赛克打码怎么用？</h3><p>切到「马赛克模式」，在要遮挡的区域（姓名、号码、头像等）上涂抹即可像素化；画笔越大涂得越快，像素块越大遮得越严。涂错了点「撤销」。</p>
+<h3>水印平铺是什么意思？</h3><p>把水印文字斜向重复铺满整张图，适合证件照、截图防盗用；也可以选固定位置只加一处。透明度越低越不遮挡原图。</p>
+<h3>编辑会降低画质吗？</h3><p>裁剪、旋转、翻转、水印、马赛克都不改变其余像素；下载选 PNG 无损，选 JPG 会有轻微压缩（质量可调）。改尺寸缩小会丢弃像素，建议先裁剪打码、最后再改尺寸。</p>
+<h3>我的文件会被上传到服务器吗？</h3>
+<p>不会。本站所有工具都在你的浏览器本地运行，文件和输入内容不会发送到任何服务器，关掉页面即清除，隐私安全。</p>
+<h3>收费吗？需要注册吗？</h3>
+<p>完全免费，无需注册登录，打开即用。</p></section>
+
+</main>
+<footer class="site-footer"><div class="footer-inner">
+<span>实用在线工具站 · 免费 · 无需注册</span>
+<span>🔒 所有文件均在浏览器本地处理，不上传服务器</span>
+</div></footer>
+<script src="assets/tools.js"></script>
+<script>
+function $(id){return document.getElementById(id);}
+var zone=$('zone'),input=$('file'),msg=$('msg'),stage=$('stage'),sctx=stage.getContext('2d');
+var work=document.createElement('canvas'),wctx=work.getContext('2d');
+var original=document.createElement('canvas');
+var fileName='image',mode='crop',cropRect=null,undoStack=[];
+var MAX_UNDO=20;
+
+Tools.bindDropzone(zone,input,function(fs){
+  var f=fs[0];
+  if(!f||!/^image\//.test(f.type)){Tools.showMsg(msg,'请选择图片文件','err');return;}
+  var url=URL.createObjectURL(f),img=new Image();
+  img.onload=function(){
+    URL.revokeObjectURL(url);
+    fileName=f.name.replace(/\.[^.]+$/,'')||'image';
+    original.width=work.width=img.naturalWidth;
+    original.height=work.height=img.naturalHeight;
+    original.getContext('2d').drawImage(img,0,0);
+    wctx.drawImage(img,0,0);
+    undoStack=[];cropRect=null;
+    $('editor').classList.remove('hidden');
+    Tools.hideMsg(msg);
+    syncUI();render();
+    Tools.toast('图片已载入，开始编辑吧');
+  };
+  img.onerror=function(){URL.revokeObjectURL(url);Tools.showMsg(msg,'图片读取失败，换一张试试','err');};
+  img.src=url;
+});
+
+function syncUI(){
+  $('imgInfo').textContent='当前尺寸：'+work.width+' × '+work.height+' px';
+  $('resizeW').value=work.width;$('resizeH').value=work.height;
+  $('undoBtn').disabled=!undoStack.length;
+  $('cropApply').disabled=!cropRect;
+  $('cropClear').disabled=!cropRect;
+}
+function render(){
+  stage.width=work.width;stage.height=work.height;
+  sctx.drawImage(work,0,0);
+  if(cropRect&&mode==='crop'){
+    var r=cropRect;
+    sctx.save();
+    sctx.fillStyle='rgba(10,25,47,.45)';
+    sctx.fillRect(0,0,stage.width,r.y);
+    sctx.fillRect(0,r.y+r.h,stage.width,stage.height-r.y-r.h);
+    sctx.fillRect(0,r.y,r.x,r.h);
+    sctx.fillRect(r.x+r.w,r.y,stage.width-r.x-r.w,r.h);
+    sctx.strokeStyle='#2563eb';sctx.lineWidth=Math.max(2,stage.width/400);
+    sctx.setLineDash([10,6]);
+    sctx.strokeRect(r.x,r.y,r.w,r.h);
+    sctx.setLineDash([]);
+    sctx.fillStyle='#2563eb';
+    sctx.font='bold '+Math.max(14,stage.width/45)+'px sans-serif';
+    sctx.fillText(Math.round(r.w)+' × '+Math.round(r.h),r.x+8,r.y+Math.max(20,stage.width/40));
+    sctx.restore();
+  }
+}
+function pushUndo(){
+  var c=document.createElement('canvas');
+  c.width=work.width;c.height=work.height;
+  c.getContext('2d').drawImage(work,0,0);
+  undoStack.push(c);
+  if(undoStack.length>MAX_UNDO)undoStack.shift();
+}
+function replaceWork(srcCanvas){
+  work.width=srcCanvas.width;work.height=srcCanvas.height;
+  wctx.drawImage(srcCanvas,0,0);
+  cropRect=null;syncUI();render();
+}
+$('undoBtn').onclick=function(){
+  var prev=undoStack.pop();if(!prev)return;
+  replaceWork(prev);syncUI();
+};
+$('resetBtn').onclick=function(){
+  pushUndo();replaceWork(original);syncUI();Tools.toast('已恢复原图（可撤销）');
+};
+
+/* ---------- 模式切换 ---------- */
+var hints={
+  crop:'当前模式：裁剪 —— 在图片上拖拽框选要保留的区域，然后点「应用裁剪」。',
+  mosaic:'当前模式：马赛克 —— 在图片上按住涂抹，要遮挡的区域会被像素化。'
+};
+document.querySelectorAll('.mode-btn').forEach(function(b){
+  b.onclick=function(){
+    mode=b.dataset.mode;
+    document.querySelectorAll('.mode-btn').forEach(function(x){x.classList.toggle('active',x===b);});
+    $('modeHint').textContent=hints[mode];
+    render();
+  };
+});
+
+/* ---------- 画布指针操作（裁剪框选 / 马赛克涂抹） ---------- */
+var dragging=false,dragStart=null,mosaicDirty=false;
+function toImageCoords(e){
+  var rect=stage.getBoundingClientRect();
+  return {
+    x:Math.max(0,Math.min(work.width,(e.clientX-rect.left)*work.width/rect.width)),
+    y:Math.max(0,Math.min(work.height,(e.clientY-rect.top)*work.height/rect.height))
+  };
+}
+stage.addEventListener('pointerdown',function(e){
+  e.preventDefault();
+  stage.setPointerCapture(e.pointerId);
+  dragging=true;
+  var p=toImageCoords(e);
+  if(mode==='crop'){dragStart=p;cropRect=null;}
+  else{pushUndo();mosaicDirty=true;stampMosaic(p);}
+});
+stage.addEventListener('pointermove',function(e){
+  if(!dragging)return;
+  var p=toImageCoords(e);
+  if(mode==='crop'&&dragStart){
+    cropRect={
+      x:Math.min(dragStart.x,p.x),y:Math.min(dragStart.y,p.y),
+      w:Math.abs(p.x-dragStart.x),h:Math.abs(p.y-dragStart.y)
+    };
+    render();
+  }else if(mode==='mosaic'){
+    stampMosaic(p);render();
+  }
+});
+function endDrag(){
+  if(!dragging)return;
+  dragging=false;
+  if(mode==='crop'){
+    if(cropRect&&(cropRect.w<4||cropRect.h<4))cropRect=null;
+    syncUI();render();
+  }else if(mosaicDirty){
+    mosaicDirty=false;syncUI();
+  }
+}
+stage.addEventListener('pointerup',endDrag);
+stage.addEventListener('pointercancel',endDrag);
+
+function stampMosaic(p){
+  var brush=+$('brushSize').value,pixel=Math.max(2,+$('pixelSize').value);
+  var x=Math.max(0,Math.floor(p.x-brush/2)),y=Math.max(0,Math.floor(p.y-brush/2));
+  var w=Math.min(brush,work.width-x),h=Math.min(brush,work.height-y);
+  if(w<=0||h<=0)return;
+  var sw=Math.max(1,Math.round(w/pixel)),sh=Math.max(1,Math.round(h/pixel));
+  var tmp=document.createElement('canvas');tmp.width=sw;tmp.height=sh;
+  tmp.getContext('2d').drawImage(work,x,y,w,h,0,0,sw,sh);
+  wctx.save();
+  wctx.imageSmoothingEnabled=false;
+  wctx.drawImage(tmp,0,0,sw,sh,x,y,w,h);
+  wctx.restore();
+}
+$('brushSize').oninput=function(){$('brushVal').textContent=this.value;};
+$('pixelSize').oninput=function(){$('pixelVal').textContent=this.value;};
+
+/* ---------- 裁剪 ---------- */
+$('cropClear').onclick=function(){cropRect=null;syncUI();render();};
+$('cropApply').onclick=function(){
+  if(!cropRect)return;
+  pushUndo();
+  var r={x:Math.round(cropRect.x),y:Math.round(cropRect.y),
+         w:Math.max(1,Math.round(cropRect.w)),h:Math.max(1,Math.round(cropRect.h))};
+  var c=document.createElement('canvas');c.width=r.w;c.height=r.h;
+  c.getContext('2d').drawImage(work,r.x,r.y,r.w,r.h,0,0,r.w,r.h);
+  replaceWork(c);syncUI();Tools.toast('裁剪完成');
+};
+
+/* ---------- 旋转 / 翻转 ---------- */
+function transform(fn,swap){
+  pushUndo();
+  var c=document.createElement('canvas');
+  c.width=swap?work.height:work.width;
+  c.height=swap?work.width:work.height;
+  var ctx=c.getContext('2d');
+  fn(ctx,c);
+  ctx.drawImage(work,0,0);
+  replaceWork(c);syncUI();
+}
+$('rotR').onclick=function(){transform(function(ctx,c){ctx.translate(c.width,0);ctx.rotate(Math.PI/2);},true);};
+$('rotL').onclick=function(){transform(function(ctx,c){ctx.translate(0,c.height);ctx.rotate(-Math.PI/2);},true);};
+$('flipH').onclick=function(){transform(function(ctx,c){ctx.translate(c.width,0);ctx.scale(-1,1);},false);};
+$('flipV').onclick=function(){transform(function(ctx,c){ctx.translate(0,c.height);ctx.scale(1,-1);},false);};
+
+/* ---------- 改尺寸 ---------- */
+$('resizeW').addEventListener('input',function(){
+  if($('lockRatio').checked&&work.width)
+    $('resizeH').value=Math.max(1,Math.round(this.value*work.height/work.width))||'';
+});
+$('resizeH').addEventListener('input',function(){
+  if($('lockRatio').checked&&work.height)
+    $('resizeW').value=Math.max(1,Math.round(this.value*work.width/work.height))||'';
+});
+function doResize(w,h){
+  w=Math.max(1,Math.min(20000,Math.round(w)));
+  h=Math.max(1,Math.min(20000,Math.round(h)));
+  if(w===work.width&&h===work.height){Tools.toast('尺寸未变化');return;}
+  pushUndo();
+  var c=document.createElement('canvas');c.width=w;c.height=h;
+  var ctx=c.getContext('2d');
+  ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
+  ctx.drawImage(work,0,0,w,h);
+  replaceWork(c);syncUI();Tools.toast('已改为 '+w+' × '+h);
+}
+$('resizeApply').onclick=function(){doResize(+$('resizeW').value||work.width,+$('resizeH').value||work.height);};
+document.querySelectorAll('[data-scale]').forEach(function(b){
+  b.onclick=function(){var s=+b.dataset.scale;doResize(work.width*s,work.height*s);};
+});
+
+/* ---------- 文字水印 ---------- */
+$('wmSize').oninput=function(){$('wmSizeVal').textContent=this.value;};
+$('wmOpacity').oninput=function(){$('wmOpacityVal').textContent=this.value;};
+$('wmApply').onclick=function(){
+  var text=$('wmText').value.trim();
+  if(!text){Tools.toast('请先输入水印文字');$('wmText').focus();return;}
+  pushUndo();
+  var size=+$('wmSize').value,pos=$('wmPos').value;
+  wctx.save();
+  wctx.globalAlpha=+$('wmOpacity').value/100;
+  wctx.fillStyle=$('wmColor').value;
+  wctx.font='bold '+size+'px "PingFang SC","Microsoft YaHei",sans-serif';
+  wctx.textBaseline='middle';
+  var tw=wctx.measureText(text).width,pad=Math.max(12,size*0.6);
+  if(pos==='tile'){
+    wctx.translate(work.width/2,work.height/2);
+    wctx.rotate(-Math.PI/7);
+    var stepX=tw+size*3,stepY=size*3.2;
+    var diag=Math.hypot(work.width,work.height);
+    wctx.textAlign='center';
+    for(var y=-diag/2;y<diag/2+stepY;y+=stepY)
+      for(var x=-diag/2;x<diag/2+stepX;x+=stepX)
+        wctx.fillText(text,x,y);
+  }else{
+    var x,y;
+    if(pos.indexOf('left')>=0){x=pad;wctx.textAlign='left';}
+    else if(pos.indexOf('right')>=0){x=work.width-pad;wctx.textAlign='right';}
+    else{x=work.width/2;wctx.textAlign='center';}
+    if(pos.indexOf('top')===0)y=pad+size/2;
+    else if(pos.indexOf('bottom')===0)y=work.height-pad-size/2;
+    else y=work.height/2;
+    /* 深色描边保证浅色水印在浅底上也看得见 */
+    wctx.strokeStyle='rgba(0,0,0,.35)';wctx.lineWidth=Math.max(1,size/24);
+    wctx.strokeText(text,x,y);
+    wctx.fillText(text,x,y);
+  }
+  wctx.restore();
+  syncUI();render();Tools.toast('水印已添加（可撤销）');
+};
+
+/* ---------- 下载 ---------- */
+$('dlFormat').onchange=function(){
+  var jpg=this.value==='image/jpeg';
+  $('qualityWrap').classList.toggle('hidden',!jpg);
+  $('dlQuality').classList.toggle('hidden',!jpg);
+};
+$('dlQuality').oninput=function(){$('qualityVal').textContent=this.value;};
+$('downloadBtn').onclick=function(){
+  var fmt=$('dlFormat').value,ext=fmt==='image/jpeg'?'jpg':'png';
+  var out=work;
+  if(fmt==='image/jpeg'){ /* JPG 无透明通道，先垫白底 */
+    out=document.createElement('canvas');out.width=work.width;out.height=work.height;
+    var ctx=out.getContext('2d');
+    ctx.fillStyle='#fff';ctx.fillRect(0,0,out.width,out.height);
+    ctx.drawImage(work,0,0);
+  }
+  out.toBlob(function(blob){
+    if(!blob){Tools.showMsg(msg,'导出失败，请重试','err');return;}
+    Tools.downloadBlob(blob,fileName+'-edited.'+ext);
+    Tools.toast('已下载 '+Tools.formatBytes(blob.size));
+  },fmt,+$('dlQuality').value/100);
+};
+</script>
+</body>
+</html>

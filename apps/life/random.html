@@ -1,0 +1,245 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>随机决策 · 转盘 / 抽签 / 分组</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#f4f6f9;color:#1a2233}
+.wrap{max-width:820px;margin:auto;padding:16px}h1{font-size:22px}h3{margin-top:0}.sub{color:#68738a;font-size:13px;line-height:1.6}
+.card{background:#fff;border-radius:14px;padding:16px;margin:14px 0;box-shadow:0 1px 4px #0001}
+label{font-size:13px;color:#68738a;display:block}input,select,textarea{width:100%;font-size:16px;padding:11px;border:1px solid #ccd4e2;border-radius:9px;margin-top:5px;background:#fff;color:inherit;font-family:inherit}
+textarea{line-height:1.7;resize:vertical}
+button{background:#1769e0;color:#fff;border:0;border-radius:9px;padding:11px 16px;font-size:15px;cursor:pointer}
+button.ghost{background:#e8eef7;color:#1769e0}button:disabled{opacity:.5;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.note{font-size:12px;color:#98a2b8;line-height:1.7}.big{font-size:28px;font-weight:800;margin:8px 0;word-break:break-all}
+.chk{display:flex;gap:6px;align-items:center;font-size:14px;color:#3d4a63}.chk input{width:auto;margin:0}
+#wheel{width:min(340px,86vw);height:min(340px,86vw);display:block;margin:6px auto}
+.pill{display:inline-block;background:#eef4ff;color:#1769e0;border-radius:99px;padding:4px 12px;margin:3px;font-size:14px;font-weight:600}
+.group{background:#f7f9fc;border:1px solid #e6ebf3;border-radius:12px;padding:12px;margin:8px 0;line-height:1.8}
+.dice{font-size:56px;line-height:1.2;letter-spacing:8px}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:7px 8px;border-bottom:1px solid #edf0f5;text-align:left}th{color:#68738a}
+</style><link rel="stylesheet" href="/apps/assets/enhance.css?v=20261216"></head><body><div class="wrap">
+<h1>🎡 随机决策</h1><p class="sub">转盘、抽签点名、随机分组、随机数、骰子硬币。随机数用浏览器加密级随机源 crypto.getRandomValues，全部本地运行。</p>
+
+<div class="card"><h3>🎡 幸运转盘</h3>
+<label>选项（每行一个）<textarea id="opts" rows="5">火锅
+烧烤
+寿司
+拉面
+饺子
+沙拉</textarea></label>
+<canvas id="wheel" width="680" height="680"></canvas>
+<p class="big" id="wheelResult" style="text-align:center">点「开始旋转」</p>
+<div class="row" style="justify-content:center">
+<button id="spin">🎡 开始旋转</button>
+<label class="chk"><input type="checkbox" id="removeWin"> 抽中后自动移除该选项</label>
+<button class="ghost" id="removeLast" disabled>移除上次抽中</button>
+</div>
+<p class="sub" id="wheelHist"></p></div>
+
+<div class="card"><h3>🎋 抽签 / 随机点名</h3>
+<label>名单（每行一个，或用空格/逗号分隔）<textarea id="names" rows="4" placeholder="张三&#10;李四&#10;王五&#10;赵六"></textarea></label>
+<div class="grid" style="margin-top:10px">
+<label>抽取人数<input id="pickN" type="number" value="1" min="1"></label>
+<label class="chk" style="align-self:end;padding-bottom:12px"><input type="checkbox" id="pickUnique" checked> 不重复抽取</label>
+</div>
+<div class="row"><button id="pickBtn">🎋 开始抽取</button><span class="sub" id="pickMsg"></span></div>
+<div id="pickOut" style="margin-top:8px"></div></div>
+
+<div class="card"><h3>👥 随机分组</h3>
+<p class="sub">使用上方名单。选「按组数」或「按每组人数」，人数除不尽时多出的人均匀分到前几组。</p>
+<div class="grid">
+<label>方式<select id="grpMode"><option value="groups">按组数分</option><option value="size">按每组人数分</option></select></label>
+<label>组数 / 每组人数<input id="grpN" type="number" value="2" min="1"></label>
+</div>
+<div class="row"><button id="grpBtn">👥 开始分组</button><button class="ghost" id="grpCopy">📋 复制分组结果</button><span class="sub" id="grpMsg"></span></div>
+<div id="grpOut"></div></div>
+
+<div class="card"><h3>🔢 随机数</h3>
+<div class="grid">
+<label>最小值（含）<input id="rMin" type="number" value="1"></label>
+<label>最大值（含）<input id="rMax" type="number" value="100"></label>
+<label>个数<input id="rCount" type="number" value="5" min="1" max="1000"></label>
+<label class="chk" style="align-self:end;padding-bottom:12px"><input type="checkbox" id="rUnique"> 不重复</label>
+<label class="chk" style="align-self:end;padding-bottom:12px"><input type="checkbox" id="rSort"> 从小到大排序</label>
+</div>
+<div class="row"><button id="randBtn">🔢 生成</button><span class="sub" id="randMsg"></span></div>
+<div id="randOut" style="margin-top:8px"></div></div>
+
+<div class="card"><h3>🎲 骰子 / 🪙 抛硬币</h3>
+<div class="row" style="margin-top:0">
+<button id="diceBtn">🎲 掷一颗骰子</button>
+<button id="dice2Btn" class="ghost">🎲🎲 掷两颗</button>
+<button id="coinBtn">🪙 抛硬币</button>
+<button id="statReset" class="ghost">清零统计</button>
+</div>
+<p class="dice" id="diceOut">⚀</p>
+<p class="big" id="coinOut" style="font-size:22px"></p>
+<table><thead><tr><th>项目</th><th>次数</th><th>占比</th></tr></thead><tbody id="statTbl"></tbody></table>
+<p class="note">统计只记本次打开页面期间的次数；次数越多，占比越接近理论概率（大数定律）。</p></div>
+</div><script>
+"use strict";const $=id=>document.getElementById(id);
+/* 加密级随机整数 [0,n)，拒绝采样避免取模偏差 */
+function randInt(n){
+ if(n<=0)return 0;
+ const max=Math.floor(4294967296/n)*n,buf=new Uint32Array(1);
+ let x;do{crypto.getRandomValues(buf);x=buf[0];}while(x>=max);
+ return x%n;
+}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=randInt(i+1);const t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function parseList(s){return s.split(/[\n,，、;；\s]+/).map(x=>x.trim()).filter(Boolean);}
+function esc(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+
+/* ---------- 转盘 ---------- */
+const COLORS=["#1769e0","#f04438","#22b573","#ffb020","#8b5cf6","#ec4899","#06b6d4","#f97316","#84cc16","#6366f1"];
+let angle=0,spinning=false,lastWin=null,wheelHist=[];
+function options(){return $("opts").value.split("\n").map(x=>x.trim()).filter(Boolean);}
+function drawWheel(){
+ const opts=options(),cv=$("wheel"),ctx=cv.getContext("2d"),S=cv.width,c=S/2,R=c-8;
+ ctx.clearRect(0,0,S,S);
+ if(!opts.length){ctx.fillStyle="#98a2b8";ctx.font="28px sans-serif";ctx.textAlign="center";
+  ctx.fillText("请先填写选项",c,c);return;}
+ const step=Math.PI*2/opts.length;
+ opts.forEach((o,i)=>{
+  const a0=angle+i*step,a1=a0+step;
+  ctx.beginPath();ctx.moveTo(c,c);ctx.arc(c,c,R,a0,a1);ctx.closePath();
+  ctx.fillStyle=COLORS[i%COLORS.length];ctx.fill();
+  ctx.strokeStyle="#fff";ctx.lineWidth=3;ctx.stroke();
+  ctx.save();ctx.translate(c,c);ctx.rotate(a0+step/2);
+  ctx.fillStyle="#fff";ctx.font="bold 30px sans-serif";ctx.textAlign="right";ctx.textBaseline="middle";
+  const label=o.length>8?o.slice(0,8)+"…":o;
+  ctx.fillText(label,R-18,0);ctx.restore();
+ });
+ ctx.beginPath();ctx.arc(c,c,44,0,Math.PI*2);ctx.fillStyle="#fff";ctx.fill();
+ ctx.strokeStyle="#d5dbe8";ctx.lineWidth=3;ctx.stroke();
+ /* 顶部指针 */
+ ctx.beginPath();ctx.moveTo(c-20,2);ctx.lineTo(c+20,2);ctx.lineTo(c,44);ctx.closePath();
+ ctx.fillStyle="#1a2233";ctx.fill();
+}
+$("opts").addEventListener("input",drawWheel);
+$("spin").onclick=()=>{
+ const opts=options();
+ if(spinning)return;
+ if(opts.length<2){$("wheelResult").textContent="至少填 2 个选项";return;}
+ spinning=true;$("spin").disabled=true;$("wheelResult").textContent="旋转中…";
+ const step=Math.PI*2/opts.length;
+ const win=randInt(opts.length);
+ /* 目标：让 win 扇区中心停在顶部指针（-90°）处，再加 5–8 圈 */
+ const target=-Math.PI/2-(win*step+step/2);
+ const cur=((angle%(Math.PI*2))+Math.PI*2)%(Math.PI*2);
+ let delta=((target-cur)%(Math.PI*2)+Math.PI*2)%(Math.PI*2);
+ delta+=(5+randInt(4))*Math.PI*2;
+ const start=angle,t0=performance.now(),dur=4200;
+ function frame(t){
+  const p=Math.min(1,(t-t0)/dur),ease=1-Math.pow(1-p,4);
+  angle=start+delta*ease;drawWheel();
+  if(p<1)requestAnimationFrame(frame);
+  else{
+   spinning=false;$("spin").disabled=false;
+   lastWin=opts[win];
+   $("wheelResult").textContent="🎉 抽中："+lastWin;
+   $("removeLast").disabled=false;
+   wheelHist.unshift(lastWin);
+   $("wheelHist").textContent="历史抽中："+wheelHist.slice(0,12).join("、");
+   if($("removeWin").checked)removeOption(lastWin);
+  }
+ }
+ requestAnimationFrame(frame);
+};
+function removeOption(name){
+ const opts=options(),i=opts.indexOf(name);
+ if(i<0)return;opts.splice(i,1);
+ $("opts").value=opts.join("\n");lastWin=null;$("removeLast").disabled=true;drawWheel();
+ if(opts.length===1)$("wheelResult").textContent="只剩最后一个选项："+opts[0];
+}
+$("removeLast").onclick=()=>{if(lastWin)removeOption(lastWin);};
+drawWheel();
+
+/* ---------- 抽签点名 ---------- */
+$("pickBtn").onclick=()=>{
+ const names=parseList($("names").value),n=Math.max(1,parseInt($("pickN").value)||1);
+ const uniq=$("pickUnique").checked;
+ if(!names.length){$("pickMsg").textContent="请先填写名单";return;}
+ if(uniq&&n>names.length){$("pickMsg").textContent="不重复抽取时，人数不能超过名单总数（"+names.length+"）";return;}
+ $("pickMsg").textContent="共 "+names.length+" 人，抽 "+n+" 人"+(uniq?"（不重复）":"（可重复）");
+ const out=uniq?shuffle(names.slice()).slice(0,n)
+  :Array.from({length:n},()=>names[randInt(names.length)]);
+ $("pickOut").innerHTML=out.map(x=>'<span class="pill">'+esc(x)+"</span>").join("");
+};
+
+/* ---------- 随机分组 ---------- */
+let grpText="";
+$("grpBtn").onclick=()=>{
+ const names=parseList($("names").value),mode=$("grpMode").value;
+ let k=Math.max(1,parseInt($("grpN").value)||1);
+ if(names.length<2){$("grpMsg").textContent="请先在上方填写至少 2 人名单";return;}
+ const groups=mode==="groups"?Math.min(k,names.length):Math.ceil(names.length/k);
+ const shuffled=shuffle(names.slice()),buckets=Array.from({length:groups},()=>[]);
+ shuffled.forEach((name,i)=>buckets[i%groups].push(name));
+ grpText=buckets.map((g,i)=>"第"+(i+1)+"组（"+g.length+"人）："+g.join("、")).join("\n");
+ $("grpOut").innerHTML=buckets.map((g,i)=>'<div class="group"><b>第 '+(i+1)+" 组</b>（"+g.length+" 人）<br>"+
+  g.map(x=>'<span class="pill">'+esc(x)+"</span>").join("")+"</div>").join("");
+ $("grpMsg").textContent="共 "+names.length+" 人，分 "+groups+" 组";
+};
+$("grpCopy").onclick=async()=>{
+ if(!grpText){$("grpMsg").textContent="先分组再复制";return;}
+ try{await navigator.clipboard.writeText(grpText);$("grpMsg").textContent="✅ 已复制分组结果";}
+ catch(e){$("grpMsg").textContent="复制失败，请手动选中复制";}
+};
+
+/* ---------- 随机数 ---------- */
+$("randBtn").onclick=()=>{
+ let lo=parseInt($("rMin").value),hi=parseInt($("rMax").value);
+ const count=Math.min(1000,Math.max(1,parseInt($("rCount").value)||1));
+ if(!isFinite(lo)||!isFinite(hi)){$("randMsg").textContent="请填写整数范围";return;}
+ if(lo>hi){const t=lo;lo=hi;hi=t;}
+ const span=hi-lo+1;
+ if($("rUnique").checked&&count>span){
+  $("randMsg").textContent="不重复时个数不能超过范围大小（"+span+"）";return;}
+ let out;
+ if($("rUnique").checked){
+  const pool=new Set();
+  if(span<=200000){const all=Array.from({length:span},(_,i)=>lo+i);out=shuffle(all).slice(0,count);}
+  else{while(pool.size<count)pool.add(lo+randInt(span));out=[...pool];}
+ }else out=Array.from({length:count},()=>lo+randInt(span));
+ if($("rSort").checked)out.sort((a,b)=>a-b);
+ $("randMsg").textContent="范围 "+lo+"–"+hi+"，共 "+count+" 个";
+ $("randOut").innerHTML=out.map(x=>'<span class="pill">'+x+"</span>").join("");
+};
+
+/* ---------- 骰子 / 硬币 ---------- */
+const FACES=["⚀","⚁","⚂","⚃","⚄","⚅"];
+const stat={dice:[0,0,0,0,0,0],coin:[0,0]};
+function renderStat(){
+ const dTotal=stat.dice.reduce((a,b)=>a+b,0),cTotal=stat.coin[0]+stat.coin[1];
+ const rows=stat.dice.map((v,i)=>["骰子 "+(i+1)+" 点 "+FACES[i],v,dTotal]);
+ rows.push(["硬币 正面",stat.coin[0],cTotal],["硬币 反面",stat.coin[1],cTotal]);
+ $("statTbl").innerHTML=rows.map(r=>"<tr><td>"+r[0]+"</td><td>"+r[1]+"</td><td>"+
+  (r[2]?(r[1]/r[2]*100).toFixed(1)+"%":"—")+"</td></tr>").join("");
+}
+function rollDice(n){
+ let ticks=0;
+ const iv=setInterval(()=>{
+  $("diceOut").textContent=Array.from({length:n},()=>FACES[randInt(6)]).join("");
+  if(++ticks>=8){clearInterval(iv);
+   const vals=Array.from({length:n},()=>randInt(6));
+   vals.forEach(v=>stat.dice[v]++);
+   $("diceOut").textContent=vals.map(v=>FACES[v]).join("");
+   $("coinOut").textContent=n>1?"点数："+vals.map(v=>v+1).join(" + ")+" = "+vals.reduce((a,b)=>a+b+1,0):"点数："+(vals[0]+1);
+   renderStat();}
+ },60);
+}
+$("diceBtn").onclick=()=>rollDice(1);
+$("dice2Btn").onclick=()=>rollDice(2);
+$("coinBtn").onclick=()=>{
+ let ticks=0;
+ const iv=setInterval(()=>{
+  $("coinOut").textContent=randInt(2)?"🪙 正面":"🪙 反面";
+  if(++ticks>=8){clearInterval(iv);
+   const v=randInt(2);stat.coin[v]++;
+   $("coinOut").textContent=v?"🪙 正面":"🪙 反面";
+   renderStat();}
+ },60);
+};
+$("statReset").onclick=()=>{stat.dice=[0,0,0,0,0,0];stat.coin=[0,0];
+ $("diceOut").textContent="⚀";$("coinOut").textContent="";renderStat();};
+renderStat();
+</script><script src="/apps/assets/enhance.js?v=20261216" defer></script></body></html>

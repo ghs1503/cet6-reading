@@ -1,0 +1,296 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>口算速答与 24 点</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#f4f6f9;color:#1a2233}
+.wrap{max-width:820px;margin:auto;padding:16px}h1{font-size:22px}h3{margin-top:0}.sub{color:#68738a;font-size:13px;line-height:1.6}
+.card{background:#fff;border-radius:14px;padding:16px;margin:14px 0;box-shadow:0 1px 4px #0001}
+label{font-size:13px;color:#68738a;display:block}
+input{width:100%;font-size:20px;padding:11px;border:1px solid #ccd4e2;border-radius:9px;margin-top:5px;background:#fff;color:inherit}
+button{background:#1769e0;color:#fff;border:0;border-radius:9px;padding:11px 16px;font-size:15px;cursor:pointer}
+button.ghost{background:#e8eef7;color:#3d4a63}button.ghost.on{background:#1769e0;color:#fff;font-weight:700}
+button:disabled{opacity:.5;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.note{font-size:12px;color:#98a2b8;line-height:1.7}
+#question{font-size:44px;font-weight:800;text-align:center;margin:18px 0 6px;letter-spacing:1px}
+#feedback{text-align:center;font-size:17px;min-height:26px;font-weight:700}
+.bar{height:10px;background:#e8eef7;border-radius:5px;overflow:hidden;margin:12px 0}
+.bar i{display:block;height:100%;width:100%;background:#1769e0;transition:width .2s linear}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin-top:12px}
+.res .item{background:#f7f9fc;border:1px solid #e6ebf3;border-radius:12px;padding:12px;text-align:center}
+.res .k{font-size:13px;color:#68738a}.res .v{font-size:24px;font-weight:800;margin:4px 0}
+.cards{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:14px 0}
+.pcard{width:72px;height:96px;border:2px solid #ccd4e2;border-radius:12px;background:#fff;
+ display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:800;box-shadow:0 2px 6px #0001}
+.ops{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0}
+.ops button{width:48px;height:44px;font-size:20px;padding:0}
+#expr{font-size:20px;text-align:center}
+#exprMsg{text-align:center;font-size:16px;min-height:24px;font-weight:700}
+</style><link rel="stylesheet" href="/apps/assets/enhance.css?v=20261216"></head><body><div class="wrap">
+<h1>🧮 口算与 24 点</h1><p class="sub">60 秒四则速答练反应，24 点练巧算。纯本地运行，历史最佳保存在本机。</p>
+
+<div class="card"><h3>⚡ 60 秒口算速答</h3>
+<div class="row">
+<button class="ghost on" data-diff="easy">简单（20 以内加减）</button>
+<button class="ghost" data-diff="mid">中等（两位数加减 + 表内乘除）</button>
+<button class="ghost" data-diff="hard">困难（三位数加减 + 两位数乘一位）</button>
+</div>
+<div class="bar"><i id="prog"></i></div>
+<p id="question">点「开始」出题</p>
+<p id="feedback"></p>
+<div class="row" style="justify-content:center">
+<input id="answer" type="number" inputmode="numeric" placeholder="输入答案后回车" style="max-width:220px;text-align:center" disabled>
+<button id="startBtn">▶ 开始 60 秒</button>
+<button class="ghost" id="skipBtn" disabled>跳过</button>
+</div>
+<div class="res">
+<div class="item"><div class="k">剩余时间</div><div class="v" id="timeLeft">60</div></div>
+<div class="item"><div class="k">得分</div><div class="v" id="score">0</div></div>
+<div class="item"><div class="k">答对 / 答题</div><div class="v" id="hitRate">0 / 0</div></div>
+<div class="item"><div class="k">连对</div><div class="v" id="streak">0</div></div>
+<div class="item"><div class="k">历史最佳（同难度）</div><div class="v" id="bestScore">—</div></div>
+</div>
+<p class="note">计分：答对得 10 分，连对每满 5 题额外 +5 分；答错不扣分但连对清零，跳过计入答题数。回车或点「提交」判分，答对自动下一题。</p>
+<div class="row"><button id="submitBtn" disabled>提交答案</button><span class="sub" id="quizMsg"></span></div>
+</div>
+
+<div class="card"><h3>🃏 24 点</h3>
+<p class="sub">用下面 4 个数（每个恰好用一次）通过 + − × ÷ 和括号凑出 24。题目保证有解。点数字和运算符按钮可拼表达式，也可以直接打字（支持 * / x ÷ 等写法）。</p>
+<div class="cards" id="numCards"></div>
+<div class="ops" id="opBtns"></div>
+<input id="expr" type="text" placeholder="例如 (8-4)*(9-3)" autocomplete="off" spellcheck="false">
+<p id="exprMsg"></p>
+<div class="row" style="justify-content:center">
+<button id="checkBtn">✔ 检查</button>
+<button class="ghost" id="hintBtn">💡 提示（看一种解法）</button>
+<button class="ghost" id="newPuzzle">🔀 换一题</button>
+</div>
+<p class="sub" id="puzzleStat" style="text-align:center"></p>
+<p class="note">表达式由自写解析器严格校验：只允许数字、+ − × ÷、括号和空格，每个给定数字必须恰好用一次，不执行任何代码。</p>
+</div>
+</div><script>
+"use strict";const $=id=>document.getElementById(id);
+function randInt(n){const buf=new Uint32Array(1);crypto.getRandomValues(buf);return buf[0]%n;}
+function ri(lo,hi){return lo+randInt(hi-lo+1);}
+
+/* ================= 口算速答 ================= */
+let diff="easy",quizOn=false,curAns=null,score=0,answered=0,correctN=0,streakN=0,endAt=0,timerId=null;
+function genQuestion(){
+ let a,b,op,text,ans;
+ const ops=diff==="easy"?["+","-"]:["+","-","×","÷"];
+ op=ops[randInt(ops.length)];
+ if(diff==="easy"){
+  a=ri(2,20);b=ri(2,20);
+  if(op==="-"&&b>a){const t=a;a=b;b=t;}
+ }else if(diff==="mid"){
+  if(op==="×"){a=ri(3,9);b=ri(3,9);}
+  else if(op==="÷"){b=ri(3,9);ans=ri(3,12);a=b*ans;}
+  else{a=ri(15,99);b=ri(11,99);if(op==="-"&&b>a){const t=a;a=b;b=t;}}
+ }else{
+  if(op==="×"){a=ri(12,99);b=ri(3,9);}
+  else if(op==="÷"){b=ri(3,9);ans=ri(12,99);a=b*ans;}
+  else{a=ri(120,999);b=ri(110,999);if(op==="-"&&b>a){const t=a;a=b;b=t;}}
+ }
+ if(ans===undefined)ans=op==="+"?a+b:op==="-"?a-b:op==="×"?a*b:a/b;
+ text=a+" "+op+" "+b+" = ?";
+ return{text:text,ans:ans};
+}
+function nextQuestion(){
+ const q=genQuestion();curAns=q.ans;
+ $("question").textContent=q.text;
+ $("answer").value="";$("answer").focus();
+}
+function bestKey(){return "math-best-"+diff;}
+function showBest(){
+ let v=null;try{v=localStorage.getItem(bestKey());}catch(e){}
+ $("bestScore").textContent=v===null?"—":v;
+}
+function updateQuizUI(){
+ $("score").textContent=score;
+ $("hitRate").textContent=correctN+" / "+answered;
+ $("streak").textContent=streakN;
+}
+function endQuiz(){
+ quizOn=false;clearInterval(timerId);
+ $("answer").disabled=true;$("submitBtn").disabled=true;$("skipBtn").disabled=true;
+ $("startBtn").disabled=false;$("startBtn").textContent="▶ 再来一局";
+ $("timeLeft").textContent="0";$("prog").style.width="0%";
+ const acc=answered?Math.round(correctN/answered*100):0;
+ let note="⏰ 时间到！得分 "+score+"，答对 "+correctN+"/"+answered+"（正确率 "+acc+"%）";
+ let old=null;try{old=localStorage.getItem(bestKey());}catch(e){}
+ if(old===null||score>+old){
+  try{localStorage.setItem(bestKey(),String(score));}catch(e){}
+  note+=" 🎉 新纪录！";
+ }
+ $("quizMsg").textContent=note;
+ $("question").textContent="本局结束";
+ showBest();
+}
+$("startBtn").onclick=()=>{
+ score=0;answered=0;correctN=0;streakN=0;quizOn=true;
+ $("feedback").textContent="";$("quizMsg").textContent="";
+ $("answer").disabled=false;$("submitBtn").disabled=false;$("skipBtn").disabled=false;
+ $("startBtn").disabled=true;
+ updateQuizUI();nextQuestion();
+ endAt=Date.now()+60000;
+ clearInterval(timerId);
+ timerId=setInterval(()=>{
+  const left=(endAt-Date.now())/1000;
+  if(left<=0)endQuiz();
+  else{$("timeLeft").textContent=Math.ceil(left);
+   $("prog").style.width=(left/60*100)+"%";}
+ },100);
+ $("timeLeft").textContent="60";$("prog").style.width="100%";
+};
+function submitAnswer(){
+ if(!quizOn)return;
+ const v=$("answer").value.trim();
+ if(v===""||!isFinite(+v)){$("feedback").textContent="先填一个数字答案";$("feedback").style.color="#8a5a00";return;}
+ answered++;
+ if(+v===curAns){
+  correctN++;streakN++;
+  let gain=10;if(streakN%5===0)gain+=5;
+  score+=gain;
+  $("feedback").textContent="✅ 答对了 +"+gain+(streakN>=5?"（连对 "+streakN+"）":"");
+  $("feedback").style.color="#067647";
+ }else{
+  streakN=0;
+  $("feedback").textContent="❌ 不对，正确答案是 "+curAns;
+  $("feedback").style.color="#b42318";
+ }
+ updateQuizUI();nextQuestion();
+}
+$("submitBtn").onclick=submitAnswer;
+$("answer").addEventListener("keydown",e=>{if(e.key==="Enter")submitAnswer();});
+$("skipBtn").onclick=()=>{if(!quizOn)return;answered++;streakN=0;
+ $("feedback").textContent="⏭ 已跳过（答案 "+curAns+"）";$("feedback").style.color="#68738a";
+ updateQuizUI();nextQuestion();};
+document.querySelectorAll("[data-diff]").forEach(b=>b.onclick=()=>{
+ diff=b.dataset.diff;
+ document.querySelectorAll("[data-diff]").forEach(x=>x.classList.toggle("on",x===b));
+ if(quizOn){clearInterval(timerId);quizOn=false;
+  $("answer").disabled=true;$("submitBtn").disabled=true;$("skipBtn").disabled=true;
+  $("startBtn").disabled=false;$("question").textContent="点「开始」出题";}
+ showBest();});
+showBest();
+
+/* ================= 24 点 ================= */
+/* 求解器：分数精确运算，递归两两合并 */
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t;}return a||1;}
+function frac(n,d){if(d<0){n=-n;d=-d;}const g=gcd(n,d);return{n:n/g,d:d/g};}
+function solve24(nums){
+ const start=nums.map(n=>({v:frac(n,1),e:String(n)}));
+ function rec(items){
+  if(items.length===1)return items[0].v.n===24&&items[0].v.d===1?items[0].e:null;
+  for(let i=0;i<items.length;i++)for(let j=0;j<items.length;j++){
+   if(i===j)continue;
+   const A=items[i],B=items[j],rest=items.filter((_,k)=>k!==i&&k!==j);
+   const cand=[
+    {v:frac(A.v.n*B.v.d+B.v.n*A.v.d,A.v.d*B.v.d),e:"("+A.e+"+"+B.e+")"},
+    {v:frac(A.v.n*B.v.d-B.v.n*A.v.d,A.v.d*B.v.d),e:"("+A.e+"-"+B.e+")"},
+    {v:frac(A.v.n*B.v.n,A.v.d*B.v.d),e:"("+A.e+"×"+B.e+")"}
+   ];
+   if(B.v.n!==0)cand.push({v:frac(A.v.n*B.v.d,A.v.d*B.v.n),e:"("+A.e+"÷"+B.e+")"});
+   for(const c of cand){
+    const r=rec(rest.concat([c]));
+    if(r)return r;
+   }
+  }
+  return null;
+ }
+ return rec(start);
+}
+let puzzle=[],solution=null,solvedCount=0,seenCount=0;
+function newPuzzle(){
+ let nums=null,sol=null,guard=0;
+ while(!sol&&guard++<500){
+  nums=[ri(1,13),ri(1,13),ri(1,13),ri(1,13)];
+  sol=solve24(nums);
+ }
+ puzzle=nums;solution=sol;seenCount++;
+ $("numCards").innerHTML=nums.map(n=>'<div class="pcard">'+n+"</div>").join("");
+ $("expr").value="";$("exprMsg").textContent="";
+ updatePuzzleStat();
+}
+function updatePuzzleStat(){
+ $("puzzleStat").textContent="已解出 "+solvedCount+" 题 · 共遇到 "+seenCount+" 题";
+}
+["+","−","×","÷","(",")","⌫"].forEach(op=>{
+ const b=document.createElement("button");b.className="ghost";b.textContent=op;
+ b.onclick=()=>{
+  if(op==="⌫")$("expr").value=$("expr").value.slice(0,-1);
+  else $("expr").value+=op;
+  $("expr").focus();
+ };
+ $("opBtns").appendChild(b);
+});
+/* 数字按钮随题目刷新：点卡片把数字填进表达式 */
+$("numCards").addEventListener("click",e=>{
+ const card=e.target.closest(".pcard");
+ if(card){$("expr").value+=card.textContent;$("expr").focus();}
+});
+/* 安全表达式解析：分词 + 递归下降，只认数字与四则括号 */
+function evalExpr(src){
+ const s=src.replace(/[×xX]/g,"*").replace(/[÷]/g,"/").replace(/−/g,"-").replace(/\s+/g,"");
+ if(!s)throw new Error("表达式是空的");
+ if(!/^[0-9+\-*/().]+$/.test(s))throw new Error("只能包含数字、+ - × ÷ 和括号");
+ let pos=0;const used=[];
+ function peek(){return s[pos];}
+ function parseExpr(){
+  let v=parseTerm();
+  while(peek()==="+"||peek()==="-"){const op=s[pos++];const r=parseTerm();
+   v=op==="+"?v+r:v-r;}
+  return v;
+ }
+ function parseTerm(){
+  let v=parseFactor();
+  while(peek()==="*"||peek()==="/"){const op=s[pos++];const r=parseFactor();
+   if(op==="/"&&Math.abs(r)<1e-12)throw new Error("不能除以 0");
+   v=op==="*"?v*r:v/r;}
+  return v;
+ }
+ function parseFactor(){
+  if(peek()==="("){pos++;const v=parseExpr();
+   if(peek()!==")")throw new Error("括号不配对");pos++;return v;}
+  if(peek()==="-"){pos++;return -parseFactor();}
+  if(peek()==="+"){pos++;return parseFactor();}
+  const m=/^\d+(\.\d+)?/.exec(s.slice(pos));
+  if(!m)throw new Error("这里应该是一个数字或左括号（位置 "+(pos+1)+"）");
+  pos+=m[0].length;
+  const val=parseFloat(m[0]);
+  used.push(val);
+  return val;
+ }
+ const value=parseExpr();
+ if(pos!==s.length)throw new Error("表达式有多余字符（位置 "+(pos+1)+"），运算符之间要写完整");
+ return{value:value,used:used};
+}
+function checkExpr(){
+ const src=$("expr").value,msg=$("exprMsg");
+ let r;
+ try{r=evalExpr(src);}
+ catch(e){msg.textContent="⚠️ "+e.message;msg.style.color="#b42318";return;}
+ const want=puzzle.slice().sort((a,b)=>a-b);
+ const got=r.used.slice().sort((a,b)=>a-b);
+ if(got.length!==want.length||got.some((v,i)=>v!==want[i])){
+  msg.textContent="⚠️ 必须把 "+want.join("、")+" 每个恰好用一次，你用了："+
+   (got.length?got.join("、"):"（无）");
+  msg.style.color="#b42318";return;
+ }
+ if(Math.abs(r.value-24)<1e-9){
+  msg.textContent="🎉 正确！"+src+" = 24";
+  msg.style.color="#067647";
+  solvedCount++;updatePuzzleStat();
+ }else{
+  msg.textContent="结果是 "+(Math.round(r.value*10000)/10000)+"，还不是 24，再想想。";
+  msg.style.color="#8a5a00";
+ }
+}
+$("checkBtn").onclick=checkExpr;
+$("expr").addEventListener("keydown",e=>{if(e.key==="Enter")checkExpr();});
+$("hintBtn").onclick=()=>{
+ const msg=$("exprMsg");
+ msg.textContent=solution?("💡 一种解法："+solution+" = 24（照着输入或自己再想一种）"):"这题暂时没算出解法，换一题试试";
+ msg.style.color="#1769e0";
+};
+$("newPuzzle").onclick=newPuzzle;
+newPuzzle();
+</script><script src="/apps/assets/enhance.js?v=20261216" defer></script></body></html>

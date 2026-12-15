@@ -1,0 +1,101 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>健康计算 · BMI / BMR / TDEE</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#f4f6f9;color:#1a2233}
+.wrap{max-width:820px;margin:auto;padding:16px}h1{font-size:22px}.sub{color:#68738a;font-size:13px;line-height:1.6}
+.card{background:#fff;border-radius:14px;padding:16px;margin:14px 0;box-shadow:0 1px 4px #0001}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+label{font-size:13px;color:#68738a;display:block}input,select,textarea{width:100%;font-size:16px;padding:11px;border:1px solid #ccd4e2;border-radius:9px;margin-top:5px;background:#fff;color:inherit}
+button{background:#1769e0;color:#fff;border:0;border-radius:9px;padding:11px 16px;font-size:15px;cursor:pointer}
+button.ghost{background:#e8eef7;color:#1769e0}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.note{font-size:12px;color:#98a2b8;line-height:1.7}.big{font-size:30px;font-weight:800;margin:4px 0}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.res .item{background:#f7f9fc;border:1px solid #e6ebf3;border-radius:12px;padding:14px}
+.res .k{font-size:13px;color:#68738a}.res .v{font-size:24px;font-weight:800;margin:4px 0;word-break:break-all}.res .d{font-size:12px;color:#68738a;line-height:1.6}
+.bar{height:12px;border-radius:6px;background:linear-gradient(90deg,#4da3ff 0 18%,#22b573 18% 42%,#ffb020 42% 62%,#f04438 62% 100%);position:relative;margin:22px 4px 6px}
+.bar i{position:absolute;top:-6px;width:4px;height:24px;background:#1a2233;border-radius:2px;transform:translateX(-50%)}
+.scale{display:flex;justify-content:space-between;font-size:11px;color:#98a2b8}
+.tag{display:inline-block;padding:2px 10px;border-radius:99px;font-size:13px;font-weight:700}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:8px;border-bottom:1px solid #edf0f5;text-align:left}th{color:#68738a}
+.tbl{overflow-x:auto}
+</style><link rel="stylesheet" href="/apps/assets/enhance.css?v=20261216"></head><body><div class="wrap">
+<h1>🩺 健康计算</h1><p class="sub">BMI、基础代谢（BMR）、每日总消耗（TDEE）与理想体重，全部在本机计算，不上传任何数据。结果仅供参考，不构成医疗建议。</p>
+
+<div class="card"><div class="grid">
+<label>身高（厘米）<input id="h" type="number" inputmode="decimal" value="170" min="50" max="260" step="any"></label>
+<label>体重（公斤）<input id="w" type="number" inputmode="decimal" value="65" min="10" max="400" step="any"></label>
+<label>年龄（岁）<input id="age" type="number" inputmode="numeric" value="22" min="1" max="120"></label>
+<label>性别<select id="sex"><option value="m">男</option><option value="f">女</option></select></label>
+<label>日常活动量<select id="act">
+<option value="1.2">久坐（几乎不运动）×1.2</option>
+<option value="1.375" selected>轻度活动（每周运动 1–3 天）×1.375</option>
+<option value="1.55">中度活动（每周运动 3–5 天）×1.55</option>
+<option value="1.725">高度活动（每周运动 6–7 天）×1.725</option>
+<option value="1.9">极高强度（体力劳动/双倍训练）×1.9</option>
+</select></label>
+</div>
+<p class="sub" id="err" style="color:#b42318"></p>
+</div>
+
+<div class="card"><h3 style="margin-top:0">计算结果</h3>
+<div class="res">
+<div class="item"><div class="k">BMI 体质指数</div><div class="v" id="bmi">—</div><div class="d"><span class="tag" id="bmiTag">—</span><br><span id="bmiDesc"></span></div></div>
+<div class="item"><div class="k">健康体重范围</div><div class="v" id="range">—</div><div class="d">按中国成人标准 BMI 18.5–23.9 反推</div></div>
+<div class="item"><div class="k">理想体重（BMI=22）</div><div class="v" id="ideal">—</div><div class="d" id="idealDiff"></div></div>
+<div class="item"><div class="k">BMR 基础代谢</div><div class="v" id="bmr">—</div><div class="d">Mifflin–St Jeor 公式，静息状态每日消耗</div></div>
+<div class="item"><div class="k">TDEE 每日总消耗</div><div class="v" id="tdee">—</div><div class="d">BMR × 活动系数，维持体重约需摄入</div></div>
+<div class="item"><div class="k">建议饮水量</div><div class="v" id="water">—</div><div class="d">按 30–35 ml/公斤体重粗估，不含食物水分</div></div>
+</div>
+<div class="bar"><i id="marker" style="left:30%"></i></div>
+<div class="scale"><span>14 偏瘦</span><span>18.5 正常</span><span>24 超重</span><span>28 肥胖</span><span>40</span></div>
+</div>
+
+<div class="card"><h3 style="margin-top:0">热量参考（按 TDEE 推算）</h3>
+<div class="tbl"><table><thead><tr><th>目标</th><th>每日摄入约</th><th>说明</th></tr></thead><tbody id="calTbl"></tbody></table></div>
+<p class="note">减重缺口一般建议不超过 500 千卡/天，且不低于基础代谢太多；增重盈余 250–500 千卡/天。速度因人而异，长期极端节食有健康风险。</p></div>
+
+<div class="card"><h3 style="margin-top:0">公式与说明</h3>
+<p class="sub">BMI = 体重(kg) ÷ 身高(m)²。分类采用中国成人标准：&lt;18.5 偏瘦，18.5–23.9 正常，24.0–27.9 超重，≥28.0 肥胖（WHO 国际标准超重/肥胖界值分别为 25 / 30）。</p>
+<p class="sub">BMR（Mifflin–St Jeor）：男 = 10×体重 + 6.25×身高(cm) − 5×年龄 + 5；女 = 10×体重 + 6.25×身高(cm) − 5×年龄 − 161（单位千卡/天）。TDEE = BMR × 活动系数。</p>
+<p class="note">⚠️ BMI 不区分肌肉与脂肪，运动员、孕妇、儿童青少年及老年人不适用上述成人分类。以上均为公式估算，个体差异可达 ±10% 以上，仅供参考；如有健康疑问请咨询医生。</p></div>
+</div><script>
+"use strict";const $=id=>document.getElementById(id);
+const f1=n=>n.toFixed(1),f0=n=>Math.round(n).toLocaleString("zh-CN");
+function calc(){
+ const h=parseFloat($("h").value),w=parseFloat($("w").value),age=parseFloat($("age").value);
+ const sex=$("sex").value,act=parseFloat($("act").value);
+ if(!(h>=50&&h<=260)||!(w>=10&&w<=400)||!(age>=1&&age<=120)){
+  $("err").textContent="请填写合理范围：身高 50–260 cm、体重 10–400 kg、年龄 1–120 岁。";return;}
+ $("err").textContent="";
+ const hm=h/100,bmi=w/(hm*hm);
+ let cat,color,desc;
+ if(bmi<18.5){cat="偏瘦";color="#e3f0ff";desc="低于健康范围，注意营养摄入。";}
+ else if(bmi<24){cat="正常";color="#e2f6ec";desc="处于健康范围，继续保持。";}
+ else if(bmi<28){cat="超重";color="#fff3d6";desc="高于健康范围，建议增加活动量。";}
+ else{cat="肥胖";color="#ffe4e0";desc="明显高于健康范围，建议咨询医生制定计划。";}
+ $("bmi").textContent=f1(bmi);
+ const tag=$("bmiTag");tag.textContent=cat;tag.style.background=color;
+ $("bmiDesc").textContent=desc;
+ $("marker").style.left=Math.min(100,Math.max(0,(bmi-14)/(40-14)*100))+"%";
+ const lo=18.5*hm*hm,hi=23.9*hm*hm,ideal=22*hm*hm;
+ $("range").textContent=f1(lo)+"–"+f1(hi)+" kg";
+ $("ideal").textContent=f1(ideal)+" kg";
+ const diff=w-ideal;
+ $("idealDiff").textContent=Math.abs(diff)<0.05?"与当前体重基本一致":
+  "当前体重比理想值"+(diff>0?"高":"低")+" "+f1(Math.abs(diff))+" kg";
+ const bmr=10*w+6.25*h-5*age+(sex==="m"?5:-161);
+ const tdee=bmr*act;
+ $("bmr").textContent=f0(bmr)+" 千卡/天";
+ $("tdee").textContent=f0(tdee)+" 千卡/天";
+ $("water").textContent=f0(w*30)+"–"+f0(w*35)+" ml/天";
+ const rows=[["维持体重",tdee,"摄入 ≈ 消耗"],
+  ["温和减重（−0.25 kg/周左右）",tdee-250,"每日缺口约 250 千卡"],
+  ["减重（−0.5 kg/周左右）",tdee-500,"每日缺口约 500 千卡，不宜再大"],
+  ["增重/增肌",tdee+300,"每日盈余约 300 千卡，配合力量训练"]];
+ $("calTbl").innerHTML=rows.map(r=>"<tr><td>"+r[0]+"</td><td><b>"+f0(Math.max(r[1],0))+" 千卡</b></td><td>"+r[2]+"</td></tr>").join("");
+ try{localStorage.setItem("life-health",JSON.stringify({h:h,w:w,age:age,sex:sex,act:$("act").value}));}catch(e){}
+}
+try{const s=JSON.parse(localStorage.getItem("life-health")||"null");
+ if(s){$("h").value=s.h;$("w").value=s.w;$("age").value=s.age;$("sex").value=s.sex;$("act").value=s.act;}}catch(e){}
+["h","w","age","sex","act"].forEach(id=>$(id).addEventListener("input",calc));
+calc();
+</script><script src="/apps/assets/enhance.js?v=20261216" defer></script></body></html>

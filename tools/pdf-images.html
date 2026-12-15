@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDF 转图片 / 图片转 PDF 在线免费 - PDF 每页导出 PNG，多图合并成 PDF | 实用工具站</title>
+<meta name="description" content="PDF 逐页转成 PNG/JPG 图片下载（可选清晰度倍率）；多张图片排序后合并成一个 PDF。浏览器本地处理不上传。">
+<meta name="keywords" content="PDF转图片,PDF转PNG,图片转PDF,多图合并PDF,JPG转PDF">
+<link rel="canonical" href="https://guohs0824.cc.cd/tools/pdf-images.html">
+<link rel="stylesheet" href="assets/tools.css">
+<script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+<style>
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tab-btn{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:15px;cursor:pointer;min-height:40px;color:var(--ink)}
+.tab-btn:hover{border-color:var(--brand);color:var(--brand)}
+.tab-btn.active{background:var(--brand);border-color:var(--brand);color:#fff}
+.tab-panel{display:none}
+.tab-panel.active{display:block}
+.page-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px;margin-top:16px}
+.page-card{border:1px solid var(--line);border-radius:10px;padding:10px;background:#f8fafc;text-align:center}
+.page-card img{max-width:100%;max-height:220px;border:1px solid var(--line);border-radius:6px;background:#fff}
+.page-card .cap{font-size:13px;color:var(--muted);margin:8px 0}
+.thumb{width:56px;height:56px;object-fit:cover;border-radius:8px;border:1px solid var(--line);flex:0 0 auto;background:#fff}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+<a class="logo" href="./">实用<span>工具站</span></a>
+<nav><a href="./">全部工具</a><a href="image-compress.html">图片压缩</a><a href="pdf-merge.html">PDF合并</a><a href="qrcode.html">二维码</a></nav>
+</div></header>
+<main class="wrap">
+<div class="crumb"><a href="./">全部工具</a> / PDF 与图片互转</div>
+<h1 class="page-title">🔁 PDF 与图片互转</h1>
+<p class="page-sub">PDF 逐页导出为图片，或把多张图片按顺序合并成一个 PDF。</p>
+<div class="privacy-note">🔒 本地处理：文件只在你的浏览器里运算，不上传服务器。</div>
+
+<section class="card">
+<div class="tabs" id="tabs">
+<button class="tab-btn active" data-tab="pdf2img">📄 PDF 转图片</button>
+<button class="tab-btn" data-tab="img2pdf">🖼️ 图片转 PDF</button>
+</div>
+
+<!-- PDF 转图片 -->
+<div class="tab-panel active" id="panel-pdf2img">
+<div class="dropzone" id="zonePdf">拖拽 PDF 到这里，或<strong>点击选择 PDF</strong><br><small>逐页渲染成图片，可单张或全部下载</small></div>
+<input type="file" id="filePdf" accept="application/pdf" class="hidden">
+<div class="row" style="margin-top:16px">
+<div class="field" style="flex:1;min-width:150px;margin:0"><label>清晰度（倍率）</label>
+<select id="scale">
+<option value="1">1× 标准（约 72 DPI）</option>
+<option value="1.5">1.5×</option>
+<option value="2" selected>2× 清晰（约 144 DPI，推荐）</option>
+<option value="3">3× 高清（约 216 DPI）</option>
+<option value="4">4× 超清（文件较大）</option>
+</select></div>
+<div class="field" style="flex:1;min-width:150px;margin:0"><label>图片格式</label>
+<select id="imgFormat"><option value="image/png">PNG（无损）</option><option value="image/jpeg">JPG（体积小）</option></select></div>
+<button class="btn ghost hidden" id="downloadAll" style="align-self:flex-end">全部下载</button>
+</div>
+<div class="msg" id="msgPdf"></div>
+<div class="page-grid" id="pageGrid"></div>
+</div>
+
+<!-- 图片转 PDF -->
+<div class="tab-panel" id="panel-img2pdf">
+<div class="dropzone" id="zoneImg">拖拽图片到这里，或<strong>点击选择图片</strong><br><small>可多选、可多次添加，用 ↑ ↓ 调整顺序，每张图占一页</small></div>
+<input type="file" id="fileImg" accept="image/*" multiple class="hidden">
+<ul class="filelist" id="imgList"></ul>
+<div class="row" style="margin-top:16px">
+<div class="field" style="flex:1;min-width:170px;margin:0"><label>页面尺寸</label>
+<select id="pageSize">
+<option value="fit" selected>按图片尺寸（无白边）</option>
+<option value="a4-auto">A4（按图片横竖自动方向）</option>
+<option value="a4-portrait">A4 竖版</option>
+<option value="a4-landscape">A4 横版</option>
+<option value="letter-auto">Letter（自动方向）</option>
+</select></div>
+<div class="field" style="flex:1;min-width:150px;margin:0"><label>页边距（A4/Letter 时，mm）</label>
+<input type="number" id="margin" value="10" min="0" max="60"></div>
+<button class="btn" id="makePdf" disabled style="align-self:flex-end">生成 PDF 并下载</button>
+</div>
+<div class="msg" id="msgImg"></div>
+</div>
+</section>
+
+<section class="card faq"><h2>PDF 与图片互转使用说明与常见问题</h2>
+<h3>PDF 转图片选几倍清晰度？</h3><p>发微信、做 PPT 用 2× 足够清晰；要打印或放大看小字选 3×–4×，但文件体积和处理时间都会变大。PNG 无损但体积大，JPG 体积小适合照片类页面。</p>
+<h3>「全部下载」只下了一张怎么办？</h3><p>浏览器可能会拦截连续多个下载，请在地址栏的下载提示里允许本站下载多个文件，然后再点一次「全部下载」；也可以逐张点每页下方的下载按钮。</p>
+<h3>图片转 PDF 时顺序怎么调？</h3><p>添加图片后用每行右侧的 ↑ ↓ 按钮调整顺序，PDF 按列表从上到下的顺序生成；不需要的图点 ✕ 删除。</p>
+<h3>页面尺寸怎么选？</h3><p>「按图片尺寸」每页和图片一样大、没有白边，适合截图合集；要打印选 A4，图片会等比缩放居中放入页面。</p>
+<h3>加密 PDF 能转吗？</h3><p>带打开密码的 PDF 无法转换，请先解除密码再试。</p>
+<h3>我的文件会被上传到服务器吗？</h3>
+<p>不会。本站所有工具都在你的浏览器本地运行，文件和输入内容不会发送到任何服务器，关掉页面即清除，隐私安全。</p>
+<h3>收费吗？需要注册吗？</h3>
+<p>完全免费，无需注册登录，打开即用。</p></section>
+
+</main>
+<footer class="site-footer"><div class="footer-inner">
+<span>实用在线工具站 · 免费 · 无需注册</span>
+<span>🔒 所有文件均在浏览器本地处理，不上传服务器</span>
+</div></footer>
+<script src="assets/tools.js"></script>
+<script>
+function $(id){return document.getElementById(id);}
+
+/* ---------- tabs ---------- */
+$('tabs').addEventListener('click',function(e){
+  var btn=e.target.closest('.tab-btn');if(!btn)return;
+  document.querySelectorAll('.tab-btn').forEach(function(b){b.classList.toggle('active',b===btn);});
+  document.querySelectorAll('.tab-panel').forEach(function(p){
+    p.classList.toggle('active',p.id==='panel-'+btn.dataset.tab);
+  });
+});
+
+/* ================= PDF 转图片 ================= */
+var renderedPages=[]; /* {blob,name,url} */
+Tools.bindDropzone($('zonePdf'),$('filePdf'),async function(fs){
+  var f=fs[0],msg=$('msgPdf');
+  if(!f||!/\.pdf$/i.test(f.name)){Tools.showMsg(msg,'请选择 PDF 文件','err');return;}
+  if(typeof pdfjsLib==='undefined'){
+    Tools.showMsg(msg,'PDF 组件加载失败（CDN 未响应），请检查网络后刷新页面重试。','err');return;
+  }
+  pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
+  renderedPages.forEach(function(p){URL.revokeObjectURL(p.url);});
+  renderedPages=[];$('pageGrid').innerHTML='';
+  $('downloadAll').classList.add('hidden');
+  var scale=parseFloat($('scale').value)||2;
+  var fmt=$('imgFormat').value,ext=fmt==='image/jpeg'?'jpg':'png';
+  var base=f.name.replace(/\.pdf$/i,'');
+  try{
+    Tools.showMsg(msg,'正在打开 PDF…','info');
+    var pdf=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise;
+    for(var i=1;i<=pdf.numPages;i++){
+      Tools.showMsg(msg,'正在渲染第 '+i+' / '+pdf.numPages+' 页…','info');
+      var page=await pdf.getPage(i);
+      var vp=page.getViewport({scale:scale});
+      var canvas=document.createElement('canvas');
+      canvas.width=Math.floor(vp.width);canvas.height=Math.floor(vp.height);
+      var ctx=canvas.getContext('2d');
+      ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);
+      await page.render({canvasContext:ctx,viewport:vp}).promise;
+      var blob=await new Promise(function(r){canvas.toBlob(r,fmt,0.92);});
+      if(!blob)throw new Error('第 '+i+' 页导出失败');
+      var name=base+'-第'+i+'页.'+ext;
+      var item={blob:blob,name:name,url:URL.createObjectURL(blob)};
+      renderedPages.push(item);
+      var card=document.createElement('div');card.className='page-card';
+      var img=document.createElement('img');img.src=item.url;img.alt='第 '+i+' 页';
+      var cap=document.createElement('div');cap.className='cap';
+      cap.textContent='第 '+i+' 页 · '+canvas.width+'×'+canvas.height+' · '+Tools.formatBytes(blob.size);
+      var btn=document.createElement('button');btn.className='btn small';btn.textContent='下载本页';
+      (function(it){btn.onclick=function(){Tools.downloadBlob(it.blob,it.name);};})(item);
+      card.appendChild(img);card.appendChild(cap);card.appendChild(btn);
+      $('pageGrid').appendChild(card);
+    }
+    $('downloadAll').classList.remove('hidden');
+    Tools.showMsg(msg,'完成：共 '+pdf.numPages+' 页，已按 '+scale+'× 渲染为 '+ext.toUpperCase()+
+      '。点每页下方按钮单张下载，或点「全部下载」。','ok');
+  }catch(e){
+    Tools.showMsg(msg,'转换失败，PDF 可能已加密或损坏：'+e.message,'err');
+  }
+});
+$('downloadAll').onclick=function(){
+  if(!renderedPages.length)return;
+  Tools.toast('开始下载 '+renderedPages.length+' 张图片，若被浏览器拦截请允许下载多个文件');
+  renderedPages.forEach(function(p,i){
+    setTimeout(function(){Tools.downloadBlob(p.blob,p.name);},i*350);
+  });
+};
+
+/* ================= 图片转 PDF ================= */
+var imgItems=[]; /* {file,url} */
+Tools.bindDropzone($('zoneImg'),$('fileImg'),function(fs){
+  var imgs=fs.filter(function(f){return /^image\//.test(f.type);});
+  if(!imgs.length){Tools.showMsg($('msgImg'),'没有可用的图片文件','err');return;}
+  imgs.forEach(function(f){imgItems.push({file:f,url:URL.createObjectURL(f)});});
+  Tools.hideMsg($('msgImg'));
+  renderImgList();
+});
+function renderImgList(){
+  var list=$('imgList');
+  list.innerHTML='';
+  imgItems.forEach(function(it,i){
+    var li=document.createElement('li');
+    var thumb=document.createElement('img');thumb.className='thumb';thumb.src=it.url;thumb.alt='';
+    var name=document.createElement('span');name.className='name';
+    name.textContent=(i+1)+'. '+it.file.name;
+    var size=document.createElement('span');size.className='size';
+    size.textContent=Tools.formatBytes(it.file.size);
+    li.appendChild(thumb);li.appendChild(name);li.appendChild(size);
+    [['↑','上移',-1],['↓','下移',1],['✕','删除',0]].forEach(function(spec){
+      var b=document.createElement('button');
+      b.className='icon-btn';b.textContent=spec[0];b.title=spec[1];
+      if(spec[2]===-1)b.disabled=i===0;
+      if(spec[2]===1)b.disabled=i===imgItems.length-1;
+      b.onclick=function(){
+        if(spec[2]===0){URL.revokeObjectURL(it.url);imgItems.splice(i,1);}
+        else{
+          var j=i+spec[2],tmp=imgItems[i];imgItems[i]=imgItems[j];imgItems[j]=tmp;
+        }
+        renderImgList();
+      };
+      li.appendChild(b);
+    });
+    list.appendChild(li);
+  });
+  $('makePdf').disabled=!imgItems.length;
+}
+function loadImage(url){
+  return new Promise(function(resolve,reject){
+    var img=new Image();
+    img.onload=function(){resolve(img);};
+    img.onerror=function(){reject(new Error('图片读取失败'));};
+    img.src=url;
+  });
+}
+$('makePdf').onclick=async function(){
+  var msg=$('msgImg'),btn=$('makePdf');
+  if(!imgItems.length)return;
+  if(!window.jspdf||!window.jspdf.jsPDF){
+    Tools.showMsg(msg,'PDF 生成组件加载失败（CDN 未响应），请检查网络后刷新页面重试。','err');return;
+  }
+  btn.disabled=true;btn.textContent='生成中…';
+  try{
+    var jsPDF=window.jspdf.jsPDF;
+    var mode=$('pageSize').value;
+    var margin=Math.max(0,Math.min(60,+$('margin').value||0));
+    var doc=null;
+    for(var i=0;i<imgItems.length;i++){
+      Tools.showMsg(msg,'正在处理第 '+(i+1)+' / '+imgItems.length+' 张…','info');
+      var img=await loadImage(imgItems[i].url);
+      var iw=img.naturalWidth,ih=img.naturalHeight;
+      /* 转 JPEG 数据（垫白底），兼容 WebP 等 jsPDF 不直接支持的格式 */
+      var canvas=document.createElement('canvas');canvas.width=iw;canvas.height=ih;
+      var ctx=canvas.getContext('2d');
+      ctx.fillStyle='#fff';ctx.fillRect(0,0,iw,ih);
+      ctx.drawImage(img,0,0);
+      var dataUrl=canvas.toDataURL('image/jpeg',0.92);
+      var orient=iw>=ih?'landscape':'portrait';
+      if(mode==='fit'){
+        /* 页面 = 图片尺寸（px 按 96dpi 换算 mm） */
+        var pw=iw*25.4/96,ph=ih*25.4/96;
+        if(!doc)doc=new jsPDF({orientation:orient,unit:'mm',format:[pw,ph]});
+        else doc.addPage([pw,ph],orient);
+        doc.addImage(dataUrl,'JPEG',0,0,pw,ph);
+      }else{
+        var fmt=mode.indexOf('letter')===0?'letter':'a4';
+        var pageOrient=mode==='a4-portrait'?'portrait':
+                       mode==='a4-landscape'?'landscape':orient;
+        if(!doc)doc=new jsPDF({orientation:pageOrient,unit:'mm',format:fmt});
+        else doc.addPage(fmt,pageOrient);
+        var pageW=doc.internal.pageSize.getWidth(),
+            pageH=doc.internal.pageSize.getHeight();
+        var availW=pageW-margin*2,availH=pageH-margin*2;
+        var s=Math.min(availW/iw,availH/ih);
+        var w=iw*s,h=ih*s;
+        doc.addImage(dataUrl,'JPEG',(pageW-w)/2,(pageH-h)/2,w,h);
+      }
+    }
+    var first=imgItems[0].file.name.replace(/\.[^.]+$/,'');
+    var outName=(imgItems.length===1?first:first+'等'+imgItems.length+'张')+'.pdf';
+    Tools.downloadBlob(doc.output('blob'),outName);
+    Tools.showMsg(msg,'生成完成：共 '+imgItems.length+' 页，已开始下载 '+outName+'。','ok');
+  }catch(e){
+    Tools.showMsg(msg,'生成失败：'+e.message,'err');
+  }finally{
+    btn.disabled=!imgItems.length;btn.textContent='生成 PDF 并下载';
+  }
+};
+</script>
+</body>
+</html>
