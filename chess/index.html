@@ -11870,6 +11870,20 @@ body.game-open .game-foot-hint{display:none!important}
   }
 
   // ================= UI =================
+  // 棋子字体（系统字体栈，无需联网加载；无对应字体时逐级回退）
+  var PIECE_FONTS = [
+    { id: 'kaiti', name: '楷体', family: '"KaiTi","STKaiti","Kaiti SC","楷体",serif', weight: 800 },
+    { id: 'lishu', name: '隶书', family: '"LiSu","STLiti","隶书","KaiTi",serif', weight: 800 },
+    { id: 'heiti', name: '黑体粗', family: '"SimHei","STHeiti","PingFang SC","Microsoft YaHei","黑体",sans-serif', weight: 900 },
+    { id: 'songti', name: '宋体', family: '"SimSun","STSong","Songti SC","宋体",serif', weight: 800 },
+    { id: 'xingkai', name: '行楷', family: '"STXingkai","华文行楷","Xingkai SC","KaiTi","STKaiti",cursive', weight: 800 },
+    { id: 'fangsong', name: '仿宋', family: '"FangSong","STFangsong","Fangsong SC","仿宋",serif', weight: 800 }
+  ];
+  function pieceFont(id) {
+    for (var i = 0; i < PIECE_FONTS.length; i++) if (PIECE_FONTS[i].id === id) return PIECE_FONTS[i];
+    return PIECE_FONTS[0];
+  }
+
   // 棋盘底图 SVG：格点坐标 X(c)=50+100c、Y(r)=50+100r，与棋子网格
   // 单元格中心 (c+0.5)/5、(r+0.5)/12 一一对应；行营圆/大本营框/兵站框
   // 及文字标签均以格点为中心绘制，避免标签落到相邻格造成位置误读。
@@ -11922,6 +11936,11 @@ body.game-open .game-foot-hint{display:none!important}
     var mode = 'ai';        // 'ai' | 'pvp'，AI 执蓝，玩家执红
     var visibility = 'open'; // 'open' 明棋 | 'dark' 暗棋
     var difficulty = 'intermediate';
+    var pieceFontId = 'kaiti';
+    try {
+      var savedFont = window.localStorage && window.localStorage.getItem('junqi-piece-font');
+      if (savedFont) pieceFontId = pieceFont(savedFont).id;
+    } catch (e) {}
     var board = initialBoard();
     var turn = 'red';
     var selected = null;
@@ -12068,7 +12087,23 @@ body.game-open .game-foot-hint{display:none!important}
     });
     diffSelect.value = difficulty;
     diffLabel.appendChild(diffSelect);
-    [btnPvp, btnAi, btnOpen, btnDark, diffLabel, btnUndo, btnRestart, btnPreset, btnRandom, btnStart, btnDeploySide]
+    var fontLabel = document.createElement('label');
+    fontLabel.textContent = '字体 ';
+    fontLabel.style.cssText = 'font-size:14px;display:inline-flex;align-items:center;gap:3px;';
+    var fontSelect = document.createElement('select');
+    fontSelect.setAttribute('aria-label', '棋子字体');
+    fontSelect.style.cssText = diffSelect.style.cssText;
+    PIECE_FONTS.forEach(function (f) {
+      var opt = document.createElement('option');
+      opt.value = f.id;
+      opt.textContent = f.name;
+      opt.style.fontFamily = f.family;
+      fontSelect.appendChild(opt);
+    });
+    fontSelect.value = pieceFontId;
+    fontSelect.style.fontFamily = pieceFont(pieceFontId).family;
+    fontLabel.appendChild(fontSelect);
+    [btnPvp, btnAi, btnOpen, btnDark, diffLabel, fontLabel, btnUndo, btnRestart, btnPreset, btnRandom, btnStart, btnDeploySide]
       .forEach(function (el) { bar.appendChild(el); });
     fxSoundToggle(bar); // 音效开关放控制栏（ChessFX 缺席时无操作）
     root.appendChild(bar);
@@ -12329,7 +12364,7 @@ body.game-open .game-foot-hint{display:none!important}
                   '<span style="line-height:1.15">' + p.name + '</span>'
                 : '<span style="font-size:1.15em;line-height:1">🎖</span><span style="line-height:1.1">军棋</span>';
               disc.style.cssText = 'position:relative;z-index:1;width:94%;height:88%;border-radius:7px;' +
-                'display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;' +
+                'display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:' + pieceFont(pieceFontId).weight + ';font-family:' + pieceFont(pieceFontId).family + ';' +
                 'font-size:clamp(14px,4vw,21px);box-sizing:border-box;letter-spacing:1px;' +
                 'box-shadow:0 2px 5px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.7);' +
                 (visible
@@ -12594,6 +12629,12 @@ body.game-open .game-foot-hint{display:none!important}
     btnOpen.addEventListener('click', function () { visibility = 'open'; restart(); });
     btnDark.addEventListener('click', function () { visibility = 'dark'; restart(); });
     diffSelect.addEventListener('change', function () { difficulty = diffSelect.value; render(); });
+    fontSelect.addEventListener('change', function () {
+      pieceFontId = pieceFont(fontSelect.value).id;
+      fontSelect.style.fontFamily = pieceFont(pieceFontId).family;
+      try { window.localStorage.setItem('junqi-piece-font', pieceFontId); } catch (e) {}
+      render();
+    });
     btnRestart.addEventListener('click', function () { restart(randomBoard(), true); });
     btnStart.addEventListener('click', function () {
       var v1 = validateLayout(board, 'red'), v2 = validateLayout(board, 'blue');
@@ -12689,7 +12730,9 @@ body.game-open .game-foot-hint{display:none!important}
     TYPES: TYPES,
     CAMPS: CAMPS,
     HEADQUARTERS: HEADQUARTERS,
-    boardSvg: boardSvg
+    boardSvg: boardSvg,
+    PIECE_FONTS: PIECE_FONTS,
+    pieceFont: pieceFont
   };
 
   if (typeof module !== 'undefined' && module.exports) {
