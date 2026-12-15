@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>棋类小游戏 · 五子棋/象棋/斗兽棋/围棋/国际象棋/军棋</title>
+<title>棋类桌游小游戏 · 五子棋/象棋/斗兽棋/围棋/国际象棋/军棋/狼人杀/三国杀</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#f6f1e7;color:#2b2118}
 header{padding:20px 16px 8px;text-align:center}h1{margin:0;font-size:26px}.sub{color:#8a7a63;margin-top:6px;font-size:14px}
@@ -21,7 +21,7 @@ footer{text-align:center;color:#b3a284;font-size:12px;padding:20px}
 </style>
 </head>
 <body>
-<header><h1>♟️ 棋类小游戏</h1><div class="sub">六种棋 · 双人对弈 / 人机五档难度（初级→特级大师）· 点击进入游玩</div></header>
+<header><h1>♟️ 棋类小游戏</h1><div class="sub">六种棋 + 狼人杀 / 三国杀 · 双人对弈 / 人机五档难度（初级→特级大师）· 点击进入游玩</div></header>
 <main>
   <div id="home" class="cards"></div>
   <div id="gameView">
@@ -8459,6 +8459,13 @@ ORDER.forEach(function(o){
   var d=document.createElement('div'); d.className='card';
   d.innerHTML='<div class="icon">'+o[1]+'</div><h2>'+g.title+'</h2><p>'+(g.desc||'')+'</p>';
   d.onclick=function(){openGame(o[0])};
+  home.appendChild(d);
+});
+[['🐺','狼人杀','9人局 · 3狼3民+预言家女巫猎人 · 单人 vs AI'],
+ ['⚔️','三国杀','3人局 · 7名武将技能 · 杀闪桃酒 · 单人 vs AI']].forEach(function(o){
+  var d=document.createElement('div'); d.className='card';
+  d.innerHTML='<div class="icon">'+o[0]+'</div><h2>'+o[1]+'</h2><p>'+o[2]+'</p>';
+  d.onclick=function(){location.href='board.html'};
   home.appendChild(d);
 });
 function openGame(id){
