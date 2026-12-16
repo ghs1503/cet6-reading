@@ -388,8 +388,10 @@ body.game-open .game-foot-hint{display:none!important}
     } catch (e) { return null; }
   }
 
+  var cachedChineseVoice = null;
   function pickChineseVoice(synth) {
     try {
+      if (cachedChineseVoice) return cachedChineseVoice;
       var voices = synth.getVoices ? synth.getVoices() : [];
       var best = null, bestScore = -1;
       for (var i = 0; i < voices.length; i++) {
@@ -405,9 +407,12 @@ body.game-open .game-foot-hint{display:none!important}
           if (/yunxi|yunyang|yunjian|yunfeng|kangkang|云希|云扬|云健|云枫|康康/i.test(name)) score += 12;
           else if (/xiaoxiao|xiaoyi|tingting|meijia|sin-ji|晓晓|晓伊|婷婷|美佳/i.test(name)) score -= 6;
           if (v.default) score += 1;
+          // 本地音色启动远快于在线音色，吃子语音要跟手，优先本地
+          if (v.localService) score += 8;
           if (score > bestScore) { bestScore = score; best = v; }
         }
       }
+      if (best) cachedChineseVoice = best;
       return best;
     } catch (e) { return null; }
   }
@@ -420,30 +425,34 @@ body.game-open .game-foot-hint{display:none!important}
       if (synth.getVoices) synth.getVoices();
       if (synth.addEventListener) {
         synth.addEventListener('voiceschanged', function () {
-          try { synth.getVoices(); } catch (e) { /* 忽略 */ }
+          cachedChineseVoice = null;
+          try { pickChineseVoice(synth); } catch (e) { /* 忽略 */ }
         });
       }
+      pickChineseVoice(synth);
     } catch (e) { /* 忽略 */ }
   })();
 
-  function speak(text) {
+  function speak(text, opts) {
     try {
       if (!voiceOn || !text) return false;
       var synth = speechSynth();
       var Utter = root.SpeechSynthesisUtterance ||
         (typeof SpeechSynthesisUtterance !== 'undefined' ? SpeechSynthesisUtterance : null);
       if (!synth || !Utter || !synth.speak) return false;
-      // 队列里已堆了好几句（连吃连将跟不上）时清掉旧的，只读最新，
-      // 但「吃」后紧跟「将军」这种两句排队要保留、依次读完。
+      // 对局语音必须跟手：interrupt 时先清掉正在读/排队的旧句，
+      // 否则「吃」会排在上一句「将军」后面，吃完过一会儿才响。
+      // 吃子又将军由调用方合并成一句「吃，将军」，不会互相打断。
       try {
-        if (synth.pending && synth.speaking && synth.__fxQueued >= 2) {
+        if ((opts && opts.interrupt) ||
+            (synth.pending && synth.speaking && synth.__fxQueued >= 2)) {
           synth.cancel();
           synth.__fxQueued = 0;
         }
       } catch (e) { /* 忽略 */ }
       var u = new Utter(String(text));
       u.lang = 'zh-CN';
-      u.rate = 0.82; // 语速放慢，字正腔圆
+      u.rate = 0.9; // 略放慢保留分量感，但起音跟手
       u.pitch = 0.55; // 音调压低，浑厚雄厚的低音男声感
       u.volume = 1.0;
       var voice = pickChineseVoice(synth);
@@ -6578,7 +6587,8 @@ function fxAnim(el, mode) {
   // 语音读字：吃子读「吃」、将军读「将军」；语音关/不支持时回退合成音效
   function fxSpeak(text, fallbackSound) {
     var fx = chessFX();
-    if (fx && typeof fx.speak === 'function' && fx.speak(text)) return true;
+    if (fx && typeof fx.speak === 'function' &&
+        fx.speak(text, { interrupt: true })) return true;
     if (fallbackSound) fxPlay(fallbackSound);
     return false;
   }
@@ -7445,6 +7455,8 @@ function fxAnim(el, mode) {
         winner = st.winner;
         var winnerName = st.winner === RED ? '红方' : '黑方';
         var how = st.reason === 'checkmate' ? '将死' : '困毙';
+        // 语音先于重绘/动画触发，避免吃子声晚于落子画面
+        if (moveInfo && moveInfo.captured) fxSpeak('吃', null);
         render(winnerName + '胜！（' + (mover === RED ? '黑方' : '红方') +
           '被' + how + '）共 ' + moveCount + ' 步');
         if (moveInfo) popAt(moveInfo.to, moveInfo.captured);
@@ -7455,26 +7467,28 @@ function fxAnim(el, mode) {
             : mode === 'online' ? (st.winner === myColor ? '你赢了！' : '对方获胜')
             : winnerName + '胜！',
           playerWon ? 'win' : 'lose');
-        if (moveInfo && moveInfo.captured) fxSpeak('吃', null);
         fxPlay(playerWon ? 'win' : 'lose');
         return;
       }
       var msg = turnText() + ' · 第 ' + (moveCount + 1) + ' 步';
       if (st.inCheck) msg = '将军！' + msg;
-      render(msg);
-      if (moveInfo) popAt(moveInfo.to, moveInfo.captured);
-      // 语音读字：吃子读「吃」，将军读「将军」；吃子又将军依次读两句
-      // （speechSynthesis 自然排队），语音关/不支持时回退原来的合成音效。
-      if (moveInfo && moveInfo.captured) {
+      // 语音读字先于重绘/动画立即触发：吃子读「吃」，将军读「将军」，
+      // 吃子又将军合并一句「吃，将军」，不再排队等上一句读完。
+      var capturedNow = !!(moveInfo && moveInfo.captured);
+      if (capturedNow && st.inCheck) {
+        fxPlay('move');
+        fxSpeak('吃，将军', 'xq-capture');
+      } else if (capturedNow) {
         fxPlay('move'); // 轻落子声垫底，语音读「吃」
         fxSpeak('吃', 'xq-capture');
-      }
-      if (st.inCheck) {
-        fxBanner(boardViewport, '将军', 'check');
+      } else if (st.inCheck) {
         fxSpeak('将军', 'xq-check');
-      } else if (!(moveInfo && moveInfo.captured)) {
+      } else {
         fxPlay('move');
       }
+      render(msg);
+      if (moveInfo) popAt(moveInfo.to, moveInfo.captured);
+      if (st.inCheck) fxBanner(boardViewport, '将军', 'check');
       if (isAiTurn()) {
         status.textContent = 'AI（' + difficultyName() + '）思考中…';
         requestAiMove();
