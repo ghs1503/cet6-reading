@@ -7,112 +7,143 @@
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../icon-192.png">
 <style>
-*{box-sizing:border-box}html,body{margin:0;padding:0}
-body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;background:#123524;color:#f3ead2;-webkit-font-smoothing:antialiased}
-a{color:#ffd98a}
-.topbar{display:flex;align-items:center;gap:10px;padding:8px 14px;background:rgba(0,0,0,.35);flex-wrap:wrap}
-.topbar h1{font-size:19px;margin:0;letter-spacing:2px}
+/* Hallmark stamp: mahjong table, felt-and-ivory material, no glass/glow/emoji icons. Critique: real tile faces carry the page; chrome stays quiet. */
+:root{
+  --felt:#1d5c39;--felt-deep:#123d27;--rail:#4a2f16;--rail-edge:#2e1c0c;
+  --ink:#f2ead6;--ink-dim:#c9bd9c;--gold:#d9a441;--gold-ink:#2b1c04;
+  --panel:rgba(10,32,20,.55);--line:rgba(242,234,214,.22);
+  --ivory:#fbf6e7;--ivory-edge:#c9b98d;--tile-green:#2e7a45;
+  --red:#b3271e;--blue:#17548f;--green:#1e7a34;
+  --font:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
+  --font-kai:KaiTi,STKaiti,"Kaiti SC",serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;overflow-x:clip}
+body{font-family:var(--font);background:var(--felt-deep);color:var(--ink);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+a{color:var(--ink)}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:8px;padding:6px 12px}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,a:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media (hover:hover){button:hover{background:rgba(242,234,214,.1)}}
+button.primary{background:var(--gold);color:var(--gold-ink);font-weight:700;border-color:var(--gold)}
+.topbar{display:flex;align-items:center;gap:10px;padding:7px 14px;background:rgba(0,0,0,.28);flex-wrap:wrap}
+.topbar h1{font-size:18px;margin:0;font-weight:700;letter-spacing:3px}
 .topbar .sp{flex:1}
-button{font:inherit;cursor:pointer;border:1px solid rgba(255,217,138,.5);background:rgba(255,255,255,.08);color:#f3ead2;border-radius:9px;padding:6px 12px}
-button:hover{background:rgba(255,255,255,.18)}button:disabled{opacity:.45;cursor:default}
-button.primary{background:linear-gradient(180deg,#e8b64c,#c98d1f);color:#2b1c04;font-weight:700;border-color:#ffe1a0}
-#rotateTip{display:none;text-align:center;padding:8px;background:#7a4d16;color:#fff;font-size:14px}
+#modeName{color:var(--gold);font-size:14px}
+#rotateTip{display:none;text-align:center;padding:8px;background:var(--rail);color:var(--ink);font-size:14px}
 @media (orientation:portrait) and (max-width:700px){#rotateTip{display:block}}
-#rotateTip .ph{display:inline-block;animation:rot 1.6s ease-in-out infinite}
-@keyframes rot{0%,100%{transform:rotate(0)}50%{transform:rotate(90deg)}}
 #modeSelect{max-width:1060px;margin:18px auto;padding:0 14px}
-#modeSelect h2{text-align:center;margin:6px 0 4px}
-#modeSelect .sub{text-align:center;color:#cdbf9d;font-size:13.5px;margin-bottom:16px;line-height:1.7}
-.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
-.modeCard{background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.04));border:1.5px solid rgba(255,217,138,.35);border-radius:16px;padding:16px;cursor:pointer;transition:transform .15s,border-color .15s}
-.modeCard:hover{transform:translateY(-3px);border-color:#ffd98a}
-.modeCard.sel{border-color:#ffd98a;background:linear-gradient(160deg,rgba(232,182,76,.25),rgba(255,255,255,.05));box-shadow:0 6px 24px rgba(0,0,0,.35)}
-.modeCard .mt{font-size:20px;font-weight:800;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.modeCard .tag{font-size:11px;background:#c0392b;color:#fff;border-radius:6px;padding:2px 7px;font-weight:700}
-.modeCard .tag.g{background:#2e7a4d}.modeCard .tag.b{background:#3a639e}.modeCard .tag.p{background:#7a4f9e}
-.modeCard ul{margin:10px 0 0;padding-left:17px;font-size:13px;line-height:1.75;color:#e7dcbd}
-.modeCard .diff{margin-top:10px;font-size:12.5px;color:#ffd98a;line-height:1.6}
+#modeSelect h2{text-align:center;margin:6px 0 4px;font-size:22px}
+#modeSelect .sub{text-align:center;color:var(--ink-dim);font-size:13.5px;margin-bottom:16px;line-height:1.7}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.modeCard{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;cursor:pointer;transition:transform .15s ease,border-color .15s ease}
+@media (hover:hover){.modeCard:hover{transform:translateY(-2px);border-color:var(--gold)}}
+.modeCard.sel{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+.modeCard .mt{font-size:19px;font-weight:700;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.modeCard .tag{font-size:11px;background:var(--red);color:#fff;border-radius:4px;padding:2px 7px;font-weight:700}
+.modeCard .tag.g{background:var(--tile-green)}.modeCard .tag.b{background:var(--blue)}.modeCard .tag.p{background:#5d4a7a}
+.modeCard ul{margin:10px 0 0;padding-left:17px;font-size:13px;line-height:1.75;color:var(--ink-dim)}
+.modeCard .diff{margin-top:10px;font-size:12.5px;color:var(--gold);line-height:1.6}
 .opts{display:flex;gap:12px;align-items:center;justify-content:center;margin:18px 0 8px;flex-wrap:wrap;font-size:14px}
 .opts select{font:inherit;padding:6px 8px;border-radius:8px}
-#startBtn{font-size:18px;padding:12px 42px;border-radius:12px}
-#tableWrap{display:none;padding:6px}
-#table{position:relative;max-width:1280px;margin:0 auto;background:radial-gradient(ellipse at 50% 42%,#2e7a4d 0%,#1e5c38 55%,#14402a 100%);border:10px solid #5d3a17;border-radius:22px;box-shadow:inset 0 0 60px rgba(0,0,0,.5),0 10px 40px rgba(0,0,0,.5);min-height:min(94vh,780px);overflow:hidden}
+#startBtn{font-size:17px;padding:11px 40px;border-radius:9px}
+#tableWrap{display:none;padding:5px}
+#table{position:relative;max-width:1280px;margin:0 auto;height:min(780px,calc(100dvh - 56px));min-height:340px;background:radial-gradient(ellipse at 50% 40%,#26704a 0%,var(--felt) 58%,#17492d 100%);border:9px solid var(--rail);outline:1px solid var(--rail-edge);border-radius:20px;box-shadow:inset 0 0 46px rgba(0,0,0,.42);overflow:hidden}
 .seat{position:absolute;display:flex;flex-direction:column;align-items:center;gap:3px;z-index:3}
-.seat .who{background:rgba(0,0,0,.45);border:1px solid rgba(255,217,138,.4);border-radius:10px;padding:3px 10px;font-size:13px;white-space:nowrap}
-.seat .who b{color:#ffd98a}.seat .who .sc{color:#9fe8b4;font-weight:700}.seat .who .sc.neg{color:#ff9d8a}
-.seat.turn .who{border-color:#ffd98a;box-shadow:0 0 14px rgba(255,217,138,.8)}
-.seat .badge{display:inline-block;background:#c0392b;color:#fff;border-radius:5px;padding:0 5px;font-size:11px;margin-left:4px}
-.seat .badge.hu{background:#e8b64c;color:#2b1c04}.seat .badge.que{background:#3a639e}
-#seatTop{top:6px;left:50%;transform:translateX(-50%)}
-#seatLeft{left:6px;top:46%;transform:translateY(-50%)}
-#seatRight{right:6px;top:46%;transform:translateY(-50%)}
-#seatBottom{bottom:4px;left:50%;transform:translateX(-50%);width:100%}
+.seat .who{background:rgba(0,0,0,.42);border:1px solid var(--line);border-radius:8px;padding:3px 10px;font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.seat .who b{color:var(--gold)}.seat .who .sc{color:#9fe8b4;font-weight:700}.seat .who .sc.neg{color:#ff9d8a}
+.seat.turn .who{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+.seat .badge{display:inline-block;background:var(--red);color:#fff;border-radius:4px;padding:0 5px;font-size:11px;margin-left:4px}
+.seat .badge.hu{background:var(--gold);color:var(--gold-ink)}.seat .badge.que{background:var(--blue)}
+#seatTop{top:5px;left:50%;transform:translateX(-50%)}
+#seatLeft{left:5px;top:44%;transform:translateY(-50%)}
+#seatRight{right:5px;top:44%;transform:translateY(-50%)}
+#seatBottom{bottom:2px;left:50%;transform:translateX(-50%);width:100%}
 .backs{display:flex;gap:1px}
-.back{width:16px;height:23px;border-radius:3px;background:linear-gradient(160deg,#3fae6a,#1e7a44);border:1px solid #0f4d2a;box-shadow:inset 0 0 0 2px rgba(255,255,255,.25)}
+.back{width:15px;height:22px;border-radius:3px;background:#2e7a45;border:1px solid #0f4d2a;box-shadow:inset 0 0 0 2px rgba(255,255,255,.22)}
 #seatLeft .backs,#seatRight .backs{flex-direction:column}
-#seatLeft .back,#seatRight .back{width:23px;height:14px}
-.melds{display:flex;gap:5px;min-height:28px;flex-wrap:wrap;justify-content:center}
-.meld{display:flex;gap:1px;background:rgba(0,0,0,.25);padding:2px;border-radius:6px}
-#center{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);text-align:center;z-index:2;width:min(580px,60%)}
-#centerInfo{background:rgba(0,0,0,.4);border:1px solid rgba(255,217,138,.35);border-radius:14px;padding:7px 14px;font-size:13.5px;line-height:1.6}
-#centerInfo .big{font-size:16px;font-weight:800;color:#ffd98a}
-#discards{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:7px}
-.river{background:rgba(0,0,0,.22);border-radius:10px;padding:5px;min-height:50px}
-.river .rn{font-size:11px;color:#cdbf9d;text-align:left}
+#seatLeft .back,#seatRight .back{width:22px;height:13px}
+.melds{display:flex;gap:5px;min-height:26px;flex-wrap:wrap;justify-content:center}
+.meld{display:flex;gap:1px;background:rgba(0,0,0,.22);padding:2px;border-radius:6px}
+#center{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);text-align:center;z-index:2;width:min(560px,58%)}
+#centerInfo{background:rgba(0,0,0,.34);border:1px solid var(--line);border-radius:10px;padding:6px 12px;font-size:13px;line-height:1.55;font-variant-numeric:tabular-nums}
+#centerInfo .big{font-size:15px;font-weight:700;color:var(--gold)}
+#discards{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:6px}
+.river{background:rgba(0,0,0,.18);border-radius:8px;padding:4px;min-height:44px}
+.river .rn{font-size:11px;color:var(--ink-dim);text-align:left}
 .river .tiles{display:flex;flex-wrap:wrap;gap:2px}
-#banner{position:absolute;left:50%;top:36%;transform:translate(-50%,-50%) scale(.6);font-size:62px;font-weight:900;color:#ffd98a;text-shadow:0 4px 0 #7a4d16,0 8px 28px rgba(0,0,0,.7);opacity:0;pointer-events:none;z-index:9;letter-spacing:6px;white-space:nowrap}
+#banner{position:absolute;left:50%;top:34%;transform:translate(-50%,-50%) scale(.6);font-size:58px;font-weight:900;font-family:var(--font-kai);color:var(--gold);text-shadow:0 3px 0 #6b4510,0 8px 24px rgba(0,0,0,.65);opacity:0;pointer-events:none;z-index:9;letter-spacing:8px;white-space:nowrap}
 #banner.show{animation:bannerPop 1.15s ease forwards}
-@keyframes bannerPop{0%{opacity:0;transform:translate(-50%,-50%) scale(.5)}18%{opacity:1;transform:translate(-50%,-50%) scale(1.12)}30%{transform:translate(-50%,-50%) scale(1)}78%{opacity:1}100%{opacity:0;transform:translate(-50%,-58%) scale(1)}}
-.tile{position:relative;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(175deg,#fffdf4 0%,#f7efdb 70%,#e9dcbc 100%);border:1px solid #b8a678;border-bottom:4px solid #2e7a4d;border-radius:6px;box-shadow:0 2px 5px rgba(0,0,0,.4),inset 0 1px 0 #fff;color:#222;user-select:none;flex:none}
-.tile .num{font-weight:800;line-height:1.05}
-.tile .suit{line-height:1.05;font-family:KaiTi,STKaiti,serif;font-weight:700}
-.tile.wan .num{color:#1d3a8f}.tile.wan .suit{color:#c0392b}
-.tile.tong .num{color:#1d6e8f}.tile.tiao .num{color:#1e7a34}
-.tile.zi .suit{font-size:1.45em}.tile.zhong .suit{color:#c0392b}.tile.fa .suit{color:#1e7a34}.tile.bai .suit{color:#3a639e}
-.tile .dots{line-height:.95;letter-spacing:1px}
-.tile.hun::after{content:"混";position:absolute;top:-7px;right:-5px;background:#c0392b;color:#fff;font-size:10px;font-weight:800;border-radius:50%;width:17px;height:17px;display:grid;place-items:center;box-shadow:0 1px 4px rgba(0,0,0,.5);z-index:2}
-.tile.last{outline:2.5px solid #ffd98a;outline-offset:1px}
+@keyframes bannerPop{0%{opacity:0;transform:translate(-50%,-50%) scale(.55)}18%{opacity:1;transform:translate(-50%,-50%) scale(1.1)}30%{transform:translate(-50%,-50%) scale(1)}78%{opacity:1}100%{opacity:0;transform:translate(-50%,-58%) scale(1)}}
+/* 实体牌：象牙面 + 绿色竹背底边，牌面图案由 SVG 按真实牌样绘制 */
+.tile{position:relative;display:block;background:linear-gradient(175deg,#fffdf4 0%,var(--ivory) 68%,#eee2c4 100%);border:1px solid var(--ivory-edge);border-bottom:5px solid var(--tile-green);border-radius:6px;box-shadow:0 2px 4px rgba(0,0,0,.38),inset 0 1px 0 #fff;user-select:none;flex:none;overflow:visible}
+.tile svg{display:block;width:100%;height:100%}
+.tile.hun::after{content:"混";position:absolute;top:-7px;right:-5px;background:var(--red);color:#fff;font-size:10px;font-weight:700;border-radius:50%;width:17px;height:17px;display:grid;place-items:center;box-shadow:0 1px 4px rgba(0,0,0,.5);z-index:2}
+.tile.last{outline:2.5px solid var(--gold);outline-offset:1px}
 .tile.pop{animation:pop .28s ease}
-@keyframes pop{0%{transform:translateY(-14px) scale(1.15)}100%{transform:none}}
-.ts{width:25px;height:35px;font-size:11.5px}.ts .suit{font-size:12.5px}.ts .dots{font-size:7.5px}
-.tm{width:33px;height:46px;font-size:14.5px}.tm .suit{font-size:16px}.tm .dots{font-size:9.5px}
-#myHand{display:flex;gap:3px;justify-content:center;align-items:flex-end;padding:4px 6px 2px;flex-wrap:nowrap;overflow-x:auto}
-#myHand .tile{width:clamp(37px,6vw,55px);height:clamp(53px,8.6vw,77px);font-size:clamp(15px,2.5vw,22px);cursor:pointer;transition:transform .12s}
-#myHand .tile .suit{font-size:1.15em}#myHand .tile .dots{font-size:.6em}
-#myHand .tile:hover{transform:translateY(-7px)}
-#myHand .tile.sel{transform:translateY(-14px);outline:2.5px solid #ffd98a}
-#myHand .tile.dim{opacity:.42}
-#myHand .gap{width:14px;flex:none}
-#actions{display:flex;gap:9px;justify-content:center;padding:6px;flex-wrap:wrap;min-height:47px;align-items:center}
-#actions button{font-size:17px;font-weight:800;padding:9px 24px;border-radius:11px}
-#actions .huBtn{background:linear-gradient(180deg,#ff7a5c,#c0392b);color:#fff;border-color:#ffb59d}
-#hintBar{text-align:center;font-size:13.5px;color:#ffe9b0;min-height:21px;padding:0 10px}
-#log{max-width:1280px;margin:8px auto 0;background:rgba(0,0,0,.35);border-radius:12px;padding:8px 14px;font-size:13px;line-height:1.7;max-height:105px;overflow-y:auto;color:#e7dcbd}
+@keyframes pop{0%{transform:translateY(-12px) scale(1.12)}100%{transform:none}}
+.ts{width:25px;height:35px}
+.tm{width:32px;height:45px}
+/* 手牌一屏排下：14 张弹性均分，永不横向滚动 */
+#myHand{display:flex;gap:clamp(1px,.35vw,3px);justify-content:center;align-items:flex-end;width:min(980px,100%);margin:0 auto;padding:20px 8px 3px;flex-wrap:nowrap;overflow:hidden}
+#myHand .tileWrap{flex:1 1 0;min-width:0;max-width:58px;display:block}
+#myHand .tile{width:100%;height:auto;aspect-ratio:5/7;cursor:pointer;transition:transform .14s ease,box-shadow .14s ease}
+@media (hover:hover){#myHand .tile:hover{transform:translateY(-8px)}}
+#myHand .tile.sel{transform:translateY(-17px);outline:2.5px solid var(--gold);outline-offset:1px;box-shadow:0 10px 18px rgba(0,0,0,.45),inset 0 1px 0 #fff}
+#myHand .tile.dim{opacity:.45}
+#myHand .gap{flex:0 0 clamp(4px,1.4vw,16px)}
+#actions{display:flex;gap:9px;justify-content:center;padding:5px;flex-wrap:wrap;min-height:44px;align-items:center}
+#actions button{font-size:16px;font-weight:700;padding:8px 22px;border-radius:9px;background:rgba(0,0,0,.3)}
+#actions .huBtn{background:var(--red);color:#fff;border-color:var(--red)}
+#hintBar{text-align:center;font-size:13px;color:#ffe9b0;min-height:19px;padding:0 10px}
+#log{max-width:1280px;margin:7px auto 0;background:rgba(0,0,0,.3);border-radius:10px;padding:7px 14px;font-size:13px;line-height:1.65;max-height:96px;overflow-y:auto;overscroll-behavior:contain;color:var(--ink-dim)}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.62);display:none;place-items:center;z-index:50;padding:14px}
 .modal.open{display:grid}
-.modal .box{background:#fdf8ea;color:#2b2118;border-radius:18px;max-width:660px;width:100%;max-height:88vh;overflow-y:auto;padding:20px 22px;box-shadow:0 18px 60px rgba(0,0,0,.6)}
+.modal .box{background:#fdf8ea;color:#2b2118;border-radius:14px;max-width:660px;width:100%;max-height:88dvh;overflow-y:auto;overscroll-behavior:contain;padding:20px 22px;box-shadow:0 18px 60px rgba(0,0,0,.6)}
 .modal h3{margin:0 0 10px;font-size:20px}
-.modal table{width:100%;border-collapse:collapse;font-size:14px}
+.modal table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
 .modal td,.modal th{border-bottom:1px solid #e3d5b3;padding:6px 8px;text-align:left}
 .modal .rowBtns{display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap}
 .modal button{background:#fff;color:#2b2118;border-color:#c9b586}
-.modal button.primary{background:linear-gradient(180deg,#e8b64c,#c98d1f);color:#2b1c04}
+.modal button.primary{background:var(--gold);color:var(--gold-ink);border-color:var(--gold)}
 .rulesTxt{font-size:14px;line-height:1.85;white-space:pre-wrap}
 .winTiles{display:flex;flex-wrap:wrap;gap:3px;margin:8px 0}
-@media (max-width:760px){#center{width:68%}#banner{font-size:42px}.river{min-height:38px}}
+@media (max-width:760px){#center{width:66%}#banner{font-size:40px}.river{min-height:36px}.ts{width:21px;height:30px}}
+@media (orientation:landscape) and (max-height:500px){
+  .topbar{padding:4px 12px}.topbar h1{font-size:16px}
+  #table{height:calc(100dvh - 44px);min-height:0;border-width:6px;border-radius:14px}
+  #log{display:none}
+  #center{top:45%;width:54%}
+  #centerInfo{font-size:12px;padding:4px 10px}
+  .river{min-height:24px}
+  .river .rn{display:none}
+  .back{width:12px;height:17px}
+  #seatLeft .back,#seatRight .back{width:17px;height:11px}
+  .melds{min-height:0}
+  #hintBar{min-height:17px;font-size:12.5px}
+  #myHand{padding-top:18px}
+  #myHand .tileWrap{max-width:52px}
+  #actions{min-height:38px;padding:3px}
+  #actions button{font-size:15px;padding:6px 18px}
+}
+@media (prefers-reduced-motion:reduce){
+  .modeCard,#myHand .tile{transition:none}
+  #banner.show,.tile.pop{animation:none}
+  #banner.show{opacity:1;transform:translate(-50%,-50%)}
+}
 </style>
 </head>
 <body>
 <div class="topbar">
   <a href="index.html" style="text-decoration:none">← 棋牌站</a>
-  <h1>🀄 麻将</h1><span id="modeName" style="color:#ffd98a;font-size:14px"></span>
+  <h1>麻将</h1><span id="modeName" ></span>
   <div class="sp"></div>
-  <button id="rulesBtn">📖 规则</button>
-  <button id="soundBtn">🔊 音效</button>
+  <button id="rulesBtn">规则</button>
+  <button id="soundBtn">音效：开</button>
   <button id="newRoundBtn" style="display:none">新一局</button>
   <button id="backModeBtn" style="display:none">换玩法</button>
 </div>
-<div id="rotateTip"><span class="ph">📱</span> 横屏牌桌更舒服，把手机横过来玩</div>
+<div id="rotateTip">横屏牌桌更舒服，把手机横过来玩</div>
 <div id="modeSelect">
   <h2>选一种麻将打法</h2>
   <div class="sub">四种玩法规则完全不同，点卡片看清区别再开局 · 四人对局，你 vs 三个 AI</div>
@@ -426,22 +457,100 @@ function sndClaim(){beep(880,0.14,"triangle",0.14);setTimeout(function(){beep(11
 function sndHu(){[523,659,784,1046].forEach(function(f,i){setTimeout(function(){beep(f,0.28,"triangle",0.16)},i*130)})}
 function $(id){return document.getElementById(id)}
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+
+/* ===== 真实麻将牌面（按实体牌样绘制，viewBox 60x84） ===== */
+var TILE_BLUE="#17548f",TILE_GREEN="#1e7a34",TILE_RED="#b3271e",TILE_BLACK="#22252b";
+function tongDot(x,y,r,c){
+  return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="none" stroke="'+c+'" stroke-width="'+Math.max(1.6,r*.34)+'"/>'
+       + '<circle cx="'+x+'" cy="'+y+'" r="'+(r*.52)+'" fill="none" stroke="'+c+'" stroke-width="'+Math.max(1.1,r*.2)+'"/>'
+       + '<circle cx="'+x+'" cy="'+y+'" r="'+Math.max(1.2,r*.2)+'" fill="'+c+'"/>';
+}
+function bamboo(x,y,h,c){
+  var w=h*.34;
+  return '<g><rect x="'+(x-w/2)+'" y="'+(y-h/2)+'" width="'+w+'" height="'+h+'" rx="'+(w/2)+'" fill="'+c+'"/>'
+       + '<rect x="'+(x-w/2)+'" y="'+(y-1.1)+'" width="'+w+'" height="2.2" fill="#fbf6e7"/>'
+       + '<rect x="'+(x-w/2+1.2)+'" y="'+(y-h/2+2)+'" width="1.6" height="'+(h-4)+'" rx=".8" fill="rgba(255,255,255,.45)"/>'
+       + '<path d="M'+x+' '+(y-h/2)+' q-5 -4 -8 -3 M'+x+' '+(y-h/2)+' q5 -4 8 -3" stroke="'+c+'" stroke-width="1.7" fill="none" stroke-linecap="round"/></g>';
+}
+var P2=[[30,24],[30,60]],P3=[[18,20],[30,42],[42,64]],
+    P4=[[19,24],[41,24],[19,60],[41,60]],
+    P5=[[17,20],[43,20],[30,42],[17,64],[43,64]],
+    P6=[[19,17],[41,17],[19,42],[41,42],[19,67],[41,67]],
+    P7=[[15,14],[30,20],[45,26],[19,50],[41,50],[19,70],[41,70]],
+    P8=[[19,14],[41,14],[19,33],[41,33],[19,52],[41,52],[19,71],[41,71]],
+    P9=[[15,17],[30,17],[45,17],[15,42],[30,42],[45,42],[15,67],[30,67],[45,67]];
+var POS={2:P2,3:P3,4:P4,5:P5,6:P6,7:P7,8:P8,9:P9};
+function tongFace(r){
+  if(r===1){ /* 一筒：大圆纹 */
+    var petals="";
+    for(var i=0;i<8;i++){var a=i*Math.PI/4;
+      petals+='<circle cx="'+(30+15.5*Math.cos(a)).toFixed(1)+'" cy="'+(42+15.5*Math.sin(a)).toFixed(1)+'" r="4.6" fill="none" stroke="'+TILE_GREEN+'" stroke-width="2.4"/>';}
+    return '<circle cx="30" cy="42" r="25" fill="none" stroke="'+TILE_BLUE+'" stroke-width="4"/>'
+         + '<circle cx="30" cy="42" r="20.5" fill="none" stroke="'+TILE_RED+'" stroke-width="2"/>'+petals
+         + '<circle cx="30" cy="42" r="8.5" fill="none" stroke="'+TILE_BLUE+'" stroke-width="3"/>'
+         + '<circle cx="30" cy="42" r="3.4" fill="'+TILE_RED+'"/>';
+  }
+  var rad=r<=4?12.5:r===5?10.5:r<=7?9.5:8.2;
+  var cols=[TILE_BLUE,TILE_GREEN,TILE_RED];
+  return POS[r].map(function(p,i){
+    var c=(r===5&&i===2)?TILE_RED:cols[i%2===0?0:1];
+    if(r===2)c=i===0?TILE_GREEN:TILE_BLUE;
+    if(r===7&&i<3)c=TILE_RED;
+    if(r===9)c=cols[Math.floor(i/3)];
+    return tongDot(p[0],p[1],rad,c);
+  }).join("");
+}
+function tiaoFace(r){
+  if(r===1){ /* 一条：鸟（幺鸡） */
+    return '<path d="M14 66 Q30 58 46 66" stroke="'+TILE_GREEN+'" stroke-width="3" fill="none" stroke-linecap="round"/>'
+      + '<path d="M22 62 L12 76 M26 60 L20 77 M30 59 L28 77" stroke="'+TILE_RED+'" stroke-width="3" fill="none" stroke-linecap="round"/>'
+      + '<ellipse cx="31" cy="46" rx="13" ry="16" fill="'+TILE_GREEN+'" transform="rotate(-14 31 46)"/>'
+      + '<ellipse cx="28" cy="48" rx="7.5" ry="11" fill="'+TILE_BLUE+'" transform="rotate(-14 28 48)"/>'
+      + '<circle cx="40" cy="27" r="8" fill="'+TILE_GREEN+'"/>'
+      + '<path d="M47 25 L56 29 L47 33 Z" fill="'+TILE_RED+'"/>'
+      + '<path d="M36 20 Q34 11 28 9 M40 19 Q41 10 36 7" stroke="'+TILE_RED+'" stroke-width="2.6" fill="none" stroke-linecap="round"/>'
+      + '<circle cx="42" cy="26" r="1.9" fill="#fff"/><circle cx="42.4" cy="26" r="1" fill="'+TILE_BLACK+'"/>'
+      + '<path d="M30 61 L29 67 M36 60 L37 66" stroke="'+TILE_BLACK+'" stroke-width="2" stroke-linecap="round"/>';
+  }
+  var pos=r===7?[[30,13],[19,34],[41,34],[19,53],[41,53],[19,72],[41,72]]:POS[r];
+  var h=r<=4?30:r===5?26:r<=7?21:16.5;
+  if(r===8)h=16; if(r===9)h=21;
+  return pos.map(function(p,i){
+    var c=TILE_GREEN;
+    if(r===2)c=i===0?TILE_GREEN:TILE_BLUE;
+    if(r===5&&i===2)c=TILE_RED;
+    if(r===7&&i===0)c=TILE_RED;
+    if(r===9)c=[TILE_GREEN,TILE_RED,TILE_BLUE][Math.floor(i/3)];
+    return bamboo(p[0],p[1],h,c);
+  }).join("");
+}
+function tileFace(t){
+  var kai='font-family="KaiTi,STKaiti,serif" font-weight="700" text-anchor="middle"';
+  if(t>=34){
+    var fc=(t-34)%2?TILE_GREEN:TILE_RED;
+    return '<text x="30" y="40" font-size="30" fill="'+fc+'" '+kai+'>'+FLOWER[t-34]+'</text>'
+      + '<g fill="'+fc+'"><circle cx="30" cy="58" r="3.2"/><circle cx="23" cy="63" r="3.2"/><circle cx="37" cy="63" r="3.2"/><circle cx="26" cy="69" r="3.2"/><circle cx="34" cy="69" r="3.2"/></g>'
+      + '<circle cx="30" cy="63" r="2.6" fill="'+TILE_BLUE+'"/>';
+  }
+  if(t>=27){
+    if(t===33) /* 白板：蓝框 */
+      return '<rect x="13" y="15" width="34" height="54" fill="none" stroke="'+TILE_BLUE+'" stroke-width="3.4"/>'
+           + '<rect x="19" y="21" width="22" height="42" fill="none" stroke="'+TILE_BLUE+'" stroke-width="1.8"/>';
+    var zc=t===31?TILE_RED:t===32?TILE_GREEN:TILE_BLACK;
+    return '<text x="30" y="58" font-size="42" fill="'+zc+'" '+kai+'>'+ZI[t-27]+'</text>';
+  }
+  var s=suitOf(t),r=rankOf(t);
+  if(s===0) /* 万：蓝数字 + 红萬 */
+    return '<text x="30" y="35" font-size="31" fill="'+TILE_BLUE+'" '+kai+'>'+CN_NUM[r-1]+'</text>'
+         + '<text x="30" y="74" font-size="35" fill="'+TILE_RED+'" '+kai+'>萬</text>';
+  if(s===1)return tongFace(r);
+  return tiaoFace(r);
+}
 function tileHTML(t,size,extra){
   var cls="tile "+(size||"ts")+" "+(extra||"");
   if(G&&G.hunTile===t)cls+=" hun";
-  if(t>=34)return '<span class="'+cls+' zi bai"><span class="suit">'+FLOWER[t-34]+'</span><span class="num" style="font-size:.62em;color:#c0392b">花</span></span>';
-  if(t>=27){
-    var zc=t===31?"zhong":t===32?"fa":"bai";
-    return '<span class="'+cls+' zi '+zc+'"><span class="suit">'+ZI[t-27]+'</span></span>';
-  }
-  var s=suitOf(t),r=rankOf(t);
-  if(s===0)return '<span class="'+cls+' wan"><span class="num">'+CN_NUM[r-1]+'</span><span class="suit">萬</span></span>';
-  if(s===1){
-    var dots="●".repeat(Math.min(r,5))+(r>5?"<br>"+"●".repeat(r-5):"");
-    return '<span class="'+cls+' tong"><span class="num">'+CN_NUM[r-1]+'筒</span><span class="dots" style="color:#1d6e8f">'+dots+'</span></span>';
-  }
-  var bars="▮".repeat(Math.min(r,5))+(r>5?"<br>"+"▮".repeat(r-5):"");
-  return '<span class="'+cls+' tiao"><span class="num">'+CN_NUM[r-1]+'条</span><span class="dots" style="color:#1e7a34">'+bars+'</span></span>';
+  return '<span class="'+cls+'" title="'+tileName(t)+'" role="img" aria-label="'+tileName(t)+'">'
+       + '<svg viewBox="0 0 60 84" aria-hidden="true">'+tileFace(t)+'</svg></span>';
 }
 function sortHand(h){h.sort(function(a,b){return a-b})}
 function log(msg){
@@ -633,14 +742,14 @@ function updateHint(){
   }else if(pl.hand.length%3===1){
     var waits2=waitingTiles(pl.hand,pl.melds.length,G.hunTile);
     if(waits2.length){
-      hint="🎯 你已听牌：听 "+waits2.map(function(t){return tileName(t)+"(剩"+remainingOf(t)+")"}).join("、")+
+      hint="你已听牌：听 "+waits2.map(function(t){return tileName(t)+"(剩"+remainingOf(t)+")"}).join("、")+
         (mode.id==="henan"?"（河南只能自摸）":"");
       if(mode.minFan>0){
         var okFan=waits2.some(function(t){
           var w=isWinHand(pl.hand.concat([t]),pl.melds.length,G.hunTile);
           return w&&canHu(mode,pl.hand.concat([t]),pl.melds,w,{},pl.que);
         });
-        if(!okFan)hint+=" ⚠️ 番数不足 8 番，还不能和";
+        if(!okFan)hint+=" 番数不足 8 番，还不能和";
       }
     }else{
       hint="向听 "+shanten(pl.hand,pl.melds.length,G.hunTile)+"（还差几步听牌）";
@@ -680,7 +789,7 @@ async function beginTurn(p,isFirst){
   var canSelf=win&&canHu(G.mode,pl.hand,pl.melds,win,{selfDraw:true,kongBloom:G.kongBloom,flowers:pl.flowers.length},pl.que);
   if(p===0){
     var btns=[];
-    if(canSelf)btns.push({label:"🀄 自摸胡！",cls:"huBtn",fn:function(){doHu(0,true,-1,win)}});
+    if(canSelf)btns.push({label:"自摸胡",cls:"huBtn",fn:function(){doHu(0,true,-1,win)}});
     // 暗杠/补杠选项
     kongOptions(0).forEach(function(k){
       btns.push({label:k.label,fn:function(){doSelfKong(0,k)}});
@@ -757,7 +866,7 @@ async function doSelfKong(p,k){
   var canSelf=win&&canHu(G.mode,pl.hand,pl.melds,win,{selfDraw:true,kongBloom:true,flowers:pl.flowers.length},pl.que);
   if(p===0){
     var btns=[];
-    if(canSelf)btns.push({label:"🀄 杠上开花！",cls:"huBtn",fn:function(){doHu(0,true,-1,win)}});
+    if(canSelf)btns.push({label:"杠上开花",cls:"huBtn",fn:function(){doHu(0,true,-1,win)}});
     kongOptions(0).forEach(function(kk){btns.push({label:kk.label,fn:function(){doSelfKong(0,kk)}})});
     setActions(btns);updateHint();
   }else{
@@ -778,7 +887,7 @@ async function checkRobKong(p,tile){
       if(q===0){
         return await new Promise(function(resolve){
           setActions([
-            {label:"🀄 抢杠胡！",cls:"huBtn",fn:function(){setActions([]);doHu(0,false,p,win,tile);resolve(true)}},
+            {label:"抢杠胡",cls:"huBtn",fn:function(){setActions([]);doHu(0,false,p,win,tile);resolve(true)}},
             {label:"过",fn:function(){setActions([]);resolve(false)}}
           ]);
           $("hintBar").textContent=NAMES[p]+" 补杠 "+tileName(tile)+"，你可以抢杠胡！";
@@ -825,7 +934,7 @@ function onTileClick(idx){
   if(!myTurnActive())return;
   var pl=G.players[0],t=pl.hand[idx];
   if(G.mode.dingQue&&pl.que>=0&&suitOf(t)!==pl.que&&pl.hand.some(function(x){return suitOf(x)===pl.que})){
-    $("hintBar").textContent="⚠️ 定缺未打完，必须先打【"+["万","筒","条"][pl.que]+"】";
+    $("hintBar").textContent="定缺未打完，必须先打【"+["万","筒","条"][pl.que]+"】";
     beep(220,0.15,"square",0.08);return;
   }
   if(selectedIdx===idx){
@@ -922,7 +1031,7 @@ async function collectClaims(from,tile){
   return null;
 }
 function claimLabel(o,tile){
-  if(o.kind==="hu")return "🀄 胡 "+tileName(tile);
+  if(o.kind==="hu")return "胡 "+tileName(tile);
   if(o.kind==="kongZhi")return "杠 "+tileName(tile);
   if(o.kind==="pung")return "碰 "+tileName(tile);
   if(o.kind==="chow")return "吃 "+o.tiles.map(tileName).join("")+"+"+tileName(tile);
@@ -968,7 +1077,7 @@ async function doClaimMeld(q,claim,from,tile){
     var canSelf=win&&canHu(G.mode,pl.hand,pl.melds,win,{selfDraw:true,kongBloom:true,flowers:pl.flowers.length},pl.que);
     if(canSelf){
       if(q===0){
-        setActions([{label:"🀄 杠上开花！",cls:"huBtn",fn:function(){doHu(0,true,-1,win)}}]);
+        setActions([{label:"杠上开花",cls:"huBtn",fn:function(){doHu(0,true,-1,win)}}]);
         updateHint();return;
       }else{doHu(q,true,-1,win);return}
     }
@@ -1092,7 +1201,7 @@ function settleRound(winner){
       "<td><b>"+G.scores[p]+"</b></td></tr>";
   }
   var title=winner===-1?"流局结算":(mode.blood?"血战结束":"本局结束");
-  showModal("<h3>🀄 "+title+" · "+mode.name+" 第"+G.round+"局</h3>"+
+  showModal("<h3>"+title+" · "+mode.name+" 第"+G.round+"局</h3>"+
     "<table><tr><th>玩家</th><th>牌型 / 说明</th><th>总分</th></tr>"+rows+"</table>"+
     "<div class='rowBtns'><button class='primary' id='nextRoundBtn'>下一局</button>"+
     "<button id='changeModeBtn2'>换玩法</button></div>");
@@ -1192,7 +1301,7 @@ function renderModeCards(){
   $("modeCards").innerHTML=order.map(function(id){
     var m=MODES[id];
     return "<div class='modeCard"+(id===selectedMode?" sel":"")+"' data-mode='"+id+"'>"+
-      "<div class='mt'>🀄 "+m.name+"<span class='tag "+m.tagCls+"'>"+m.tag+"</span></div>"+
+      "<div class='mt'>"+m.name+"<span class='tag "+m.tagCls+"'>"+m.tag+"</span></div>"+
       "<ul>"+m.points.map(function(x){return "<li>"+esc(x)+"</li>"}).join("")+"</ul>"+
       "<div class='diff'>"+esc(m.diff)+"</div></div>";
   }).join("");
@@ -1204,7 +1313,7 @@ function renderModeCards(){
   });
   var m=MODES[selectedMode];
   $("paoWrap").style.display=selectedMode==="henan"?"":"none";
-  $("modeDetail").innerHTML="已选 <b style='color:#ffd98a'>"+m.name+"</b>："+m.tiles+" 张牌 · "+
+  $("modeDetail").innerHTML="已选 <b style='color:var(--gold)'>"+m.name+"</b>："+m.tiles+" 张牌 · "+
     (m.canChow?"可吃":"不能吃")+" · "+(m.winByDiscard?"可点炮胡":"只能自摸")+
     (m.dingQue?" · 定缺":"")+(m.blood?" · 血战到底":"")+(m.hun?" · 混牌":"")+
     (m.flowers?" · 带花牌":"")+(m.minFan?" · "+m.minFan+"番起和":" · 无起胡门槛");
@@ -1215,7 +1324,7 @@ function showRules(){
     var o=MODES[id];
     return "<button data-rule-mode='"+id+"'>"+o.name+"</button>";
   }).join("");
-  showModal("<h3>📖 "+m.name+" 规则</h3><div class='rulesTxt'>"+esc(m.rules)+"</div>"+
+  showModal("<h3>"+m.name+" 规则</h3><div class='rulesTxt'>"+esc(m.rules)+"</div>"+
     "<p style='font-size:13px;color:#6b5d4f'>听牌提示：轮到你时点选手牌会显示打出后听什么牌；等待时牌桌下方常驻显示你的听牌与剩余张数。</p>"+
     "<div class='rowBtns'>"+others+"<button class='primary' id='closeRules'>知道了</button></div>");
   $("closeRules").onclick=closeModal;
@@ -1223,14 +1332,14 @@ function showRules(){
     b.onclick=function(){
       if(!G)selectedMode=b.getAttribute("data-rule-mode");
       var mm=MODES[b.getAttribute("data-rule-mode")];
-      showModal("<h3>📖 "+mm.name+" 规则</h3><div class='rulesTxt'>"+esc(mm.rules)+"</div>"+
+      showModal("<h3>"+mm.name+" 规则</h3><div class='rulesTxt'>"+esc(mm.rules)+"</div>"+
         "<div class='rowBtns'><button class='primary' onclick='document.getElementById(\"modal\").classList.remove(\"open\")'>知道了</button></div>");
       if(!G)renderModeCards();
     };
   });
 }
 $("rulesBtn").onclick=showRules;
-$("soundBtn").onclick=function(){soundOn=!soundOn;this.textContent=soundOn?"🔊 音效":"🔇 静音"};
+$("soundBtn").onclick=function(){soundOn=!soundOn;this.textContent=soundOn?"音效：开":"音效：关"};
 $("startBtn").onclick=function(){newGame(selectedMode)};
 $("newRoundBtn").onclick=function(){if(G){closeModal();G.round++;startRound()}};
 $("backModeBtn").onclick=function(){closeModal();backToModes()};
