@@ -1712,7 +1712,7 @@ body.game-open .game-foot-hint{display:none!important}
  *       （内含 SDP 与 ICE 候选，即双方 IP 候选，只发给对局对方，不要公开贴出）。
  */
 (function () {
-  var PEERJS_CDN = 'https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js';
+  var PEERJS_CDN = 'https://fastly.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js';
   var PEER_NS = 'guohschess-';            // PeerJS 云上全局命名空间，避免与他人 id 撞名
   var CODE_LEN = 6;                       // 房间码长度（6 位短码）
   // 去掉易混淆字符（0/O、1/I/L）的 31 字符表，31^6 ≈ 8.9 亿种组合

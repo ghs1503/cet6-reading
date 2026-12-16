@@ -10,9 +10,9 @@
 <meta name="keywords" content="PDF转图片,PDF转PNG,图片转PDF,多图合并PDF,JPG转PDF">
 <link rel="canonical" href="https://guohs0824.cc.cd/tools/pdf-images.html">
 <link rel="stylesheet" href="assets/tools.css">
-<script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script src="https://fastly.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
+<script src="https://fastly.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+<script src="https://fastly.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
 <style>
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
 .tab-btn{background:#fff;border:1px solid var(--line);border-radius:6px;padding:8px 14px;font-size:14.5px;cursor:pointer;min-height:40px;color:var(--ink)}
@@ -212,7 +212,7 @@ Tools.bindDropzone($('zonePdf'),$('filePdf'),async function(fs){
   if(typeof pdfjsLib==='undefined'){
     Tools.showMsg(msg,'PDF 组件加载失败（CDN 未响应），请检查网络后刷新页面重试。','err');return;
   }
-  pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
+  pdfjsLib.GlobalWorkerOptions.workerSrc='https://fastly.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
   try{
     Tools.showMsg(msg,'正在打开 PDF…','info');
     pdfDoc=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise;

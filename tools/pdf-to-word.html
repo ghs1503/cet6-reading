@@ -10,8 +10,8 @@
 <meta name="keywords" content="PDF转Word,PDF转docx,PDF提取文字,PDF转文档">
 <link rel="canonical" href="https://guohs0824.cc.cd/tools/pdf-to-word.html">
 <link rel="stylesheet" href="assets/tools.css">
-<script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script src="https://fastly.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
+<script src="https://fastly.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
 <link rel="stylesheet" href="../assets/feature.css?v=20261216b">
 </head>
 <body>
@@ -536,7 +536,7 @@ Tools.bindDropzone(zone,input,async function(fs){
   if(typeof pdfjsLib==='undefined'||typeof JSZip==='undefined'){
     Tools.showMsg(msg,'转换组件加载失败（CDN 未响应），请检查网络后刷新页面重试。','err');return;
   }
-  pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
+  pdfjsLib.GlobalWorkerOptions.workerSrc='https://fastly.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
   try{
     Tools.showMsg(msg,'正在转换…','info');
     var res=await convertPdf(await f.arrayBuffer(),function(i,n){
