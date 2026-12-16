@@ -973,6 +973,7 @@ footer{text-align:center;color:#a08b6d;padding:20px;font-size:13px}
   };
 })(typeof window !== 'undefined' ? window : globalThis);
 </script>
+<script src="portraits.js?v=20261216"></script>
 <script>
 /*
 * 三国杀单机版（身份局）—— 自包含模块，可合并进单文件 HTML，也可在 Node 测试。
@@ -2599,8 +2600,8 @@ var CSS=[
 ,'.sgs-f-wei{--fc:#2b4c7e;--fc2:#7fb0e0;--fbg:#e8eff7}.sgs-f-shu{--fc:#8c2f1b;--fc2:#e08a5a;--fbg:#f9ece4}.sgs-f-wu{--fc:#1e6b4f;--fc2:#6fc7a5;--fbg:#e6f3ec}.sgs-f-qun{--fc:#5b3a8c;--fc2:#b79ae0;--fbg:#f0eaf9}'
 ,'.sgs-general{position:relative;overflow:hidden;border:3px solid var(--fc,#a98a5b)!important;border-radius:14px!important;background:linear-gradient(165deg,var(--fbg,#fff8ec),#fffdf6 55%,var(--fbg,#fff8ec))!important;padding:0!important;transition:transform .18s,box-shadow .18s}'
 ,'button.sgs-general:hover{transform:translateY(-4px) scale(1.02);box-shadow:0 12px 24px rgba(60,40,10,.28)}'
-,'.sgs-portrait{position:relative;height:132px;overflow:hidden;background:linear-gradient(160deg,var(--fc),var(--fc2))}'
-,'.sgs-portrait svg{position:absolute;inset:0;width:100%;height:100%}'
+,'.sgs-portrait{position:relative;height:172px;overflow:hidden;background:linear-gradient(160deg,var(--fc),var(--fc2))}'
+,' .sgs-portrait svg,.sgs-portrait img.sgs-pimg{position:absolute;inset:0;width:100%;height:100%}.sgs-portrait img.sgs-pimg{object-fit:cover;object-position:center 18%}'
 ,'.sgs-portrait .sgs-pname{position:absolute;left:10px;bottom:6px;color:#fff;font-size:30px;font-weight:900;letter-spacing:3px;text-shadow:0 2px 6px rgba(0,0,0,.55);font-family:"STKaiti","KaiTi","PingFang SC",serif}'
 ,'.sgs-idbadge{position:absolute;left:7px;top:7px;z-index:3;width:29px;height:29px;border-radius:50%;background:rgba(255,248,236,.95);border:2px solid #d9a441;color:#8c2f1b;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:15px;box-shadow:0 2px 6px rgba(0,0,0,.4)}'
 ,'.sgs-portrait:after{content:"";position:absolute;left:0;right:0;bottom:0;height:44%;background:linear-gradient(transparent,rgba(20,10,2,.55));pointer-events:none}'
@@ -2839,6 +2840,11 @@ var spec=GENERAL_ICONS[g.id]||['scholar','short','sword','#8c2f1b','#f2c79b','#1
 var figures=spec[6]==='twins'
 ?bustSVG(['helmet','short',spec[2],'#5b3a8c',spec[4],spec[5],'',''],-2,.86)+bustSVG(['helmet','none',spec[2],'#3a2a5e',spec[4],spec[5],'',''],32,.86)
 :bustSVG(spec,12,1);
+var pimg=(typeof window!=='undefined'&&window.SGS_PORTRAITS&&window.SGS_PORTRAITS[g.id])||'';
+if(pimg)return '<div class="sgs-portrait" title="'+esc(g.name+' · '+spec[7])+'"><img class="sgs-pimg" src="'+pimg+'" alt="'+esc(g.name+'立绘')+'" loading="lazy">'+
+'<span class="sgs-idbadge" title="'+esc(spec[7])+'">'+esc(PROP_BADGE[spec[2]]||'将')+'</span>'+
+'<span class="sgs-seal">'+esc(g.faction)+'</span>'+
+'<span class="sgs-pname">'+esc(g.name)+'</span></div>';
 return '<div class="sgs-portrait" title="'+esc(g.name+' · '+spec[7]+'（自绘图标）')+'"><svg viewBox="0 0 140 120" preserveAspectRatio="xMidYMid slice" role="img" aria-label="'+esc(g.name+'自绘头像：'+spec[7])+'">'+
 '<defs><linearGradient id="'+gid+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="rgba(255,255,255,.34)"/><stop offset=".55" stop-color="rgba(255,255,255,0)"/><stop offset="1" stop-color="rgba(0,0,0,.34)"/></linearGradient></defs>'+
 '<rect width="140" height="120" fill="url(#'+gid+')"/>'+
