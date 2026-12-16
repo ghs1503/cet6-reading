@@ -2602,6 +2602,11 @@ var CSS=[
 ,'.sgs-portrait{position:relative;height:132px;overflow:hidden;background:linear-gradient(160deg,var(--fc),var(--fc2))}'
 ,'.sgs-portrait svg{position:absolute;inset:0;width:100%;height:100%}'
 ,'.sgs-portrait .sgs-pname{position:absolute;left:10px;bottom:6px;color:#fff;font-size:30px;font-weight:900;letter-spacing:3px;text-shadow:0 2px 6px rgba(0,0,0,.55);font-family:"STKaiti","KaiTi","PingFang SC",serif}'
+,'.sgs-idbadge{position:absolute;left:7px;top:7px;z-index:3;width:29px;height:29px;border-radius:50%;background:rgba(255,248,236,.95);border:2px solid #d9a441;color:#8c2f1b;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:15px;box-shadow:0 2px 6px rgba(0,0,0,.4)}'
+,'.sgs-portrait:after{content:"";position:absolute;left:0;right:0;bottom:0;height:44%;background:linear-gradient(transparent,rgba(20,10,2,.55));pointer-events:none}'
+,'.sgs-portrait .sgs-pname{z-index:3}.sgs-seal{z-index:3}'
+,'.sgs-skillpop-card .sgs-portrait{width:96px;height:116px;float:left;margin:0 14px 8px 0;border-radius:12px;border:2px solid #c9971c}'
+,'.sgs-skillpop-card .sgs-portrait .sgs-pname{font-size:19px;letter-spacing:1px}'
 ,'.sgs-seal{position:absolute;right:8px;top:8px;background:#b02a1e;color:#fff;font-weight:900;border-radius:6px;padding:2px 7px;font-size:15px;box-shadow:0 2px 5px rgba(0,0,0,.35);transform:rotate(3deg)}'
 ,'.sgs-gbody{padding:9px 12px 12px;line-height:1.55}'
 ,'.sgs-jades{letter-spacing:2px;font-size:16px}.sgs-jade-on{color:#1e9e6a;text-shadow:0 0 5px rgba(30,158,106,.65)}.sgs-jade-off{color:#c9b896}'
@@ -2693,20 +2698,160 @@ return s+' '+Math.max(p.hp,0)+'/'+p.maxHp;
 var FACTION_CLASS={'魏':'sgs-f-wei','蜀':'sgs-f-shu','吴':'sgs-f-wu','群':'sgs-f-qun'};
 var FACTION_MOTIF={'魏':'🌊','蜀':'🐉','吴':'⛵','群':'⭐'};
 function hashStr(str){var h=0;for(var i=0;i<str.length;i++)h=(h*31+str.charCodeAt(i))>>>0;return h;}
+/* ===== 40 武将自绘 SVG 头像图标（无官方原画）=====
+   每人规格: [帽饰, 胡须, 特色道具, 袍色, 肤色, 发色, 特征, 特色说明]
+   道具/帽饰均为代码自绘的通用器物与服饰，不临摹任何官方卡面。 */
+var GENERAL_ICONS={
+caocao:['crown','long','sword','#243b63','#f2c79b','#1c1c22','','冠冕长髯 · 倚天剑'],
+simayi:['scholar','goatee','scroll','#334155','#eec39a','#2a2a2a','sharp','鹰视狼顾 · 谋略卷轴'],
+xiahoudun:['helmet','short','spear','#3a4a63','#e8b98a','#1c1c22','eyepatch','独眼刚烈 · 长枪'],
+zhangliao:['helmet','short','halberd','#2b4c7e','#f0c096','#1c1c22','','威震逍遥津 · 钩镰戟'],
+xuchu:['wild','wild','hammer','#6b4a26','#d99a68','#141414','broad','虎痴壮汉 · 大锤'],
+guojia:['scholar','none','gourd','#4a5d7e','#f6d3ac','#2a2a2a','','鬼才酒葫芦 · 遗计'],
+zhenji:['female','none','moon','#7fb0e0','#ffe3c2','#241a2e','','洛神凌波 · 月华'],
+liubei:['crown','short','doublesword','#8c2f1b','#f2c79b','#1c1c22','ears','仁德双股剑 · 大耳'],
+guanyu:['turban','long','guandao','#1e6b3a','#c65a3a','#141414','','红脸长髯 · 青龙偃月刀'],
+zhangfei:['wild','wild','snake','#3d3d3d','#c98a5e','#0d0d0d','','豹头环眼 · 丈八蛇矛'],
+zhaoyun:['silver','none','spear','#e8edf2','#f6d3ac','#1c1c22','','银甲白袍 · 龙胆枪'],
+zhugeliang:['scholar','short','fan','#f3ead2','#f2c79b','#2a2a2a','','纶巾羽扇 · 观星'],
+machao:['silver','none','horse','#c9971c','#f0c096','#1c1c22','','西凉锦马超 · 银甲金枪'],
+huangzhong:['helmet','white','bow','#7a4a1e','#e8b98a','#e8e2d4','old','老将白须 · 烈弓'],
+sunquan:['crown','purple','sword','#5b3a8c','#f2c79b','#3a2a4a','','紫髯碧眼 · 制衡之剑'],
+zhouyu:['feather','none','qin','#8c2f1b','#ffe3c2','#1c1c22','','儒将抚琴 · 赤壁火'],
+lvmeng:['helmet','short','book','#1e6b4f','#eec39a','#1c1c22','','士别三日 · 兵书'],
+luxun:['scholar','none','fire','#2e7d6b','#ffe3c2','#1c1c22','young','少年都督 · 火烧连营'],
+ganning:['turban','none','bells','#b03a1e','#d99a68','#141414','','锦帆铃铛 · 奇袭'],
+huanggai:['bun','white','chain','#6b4a26','#e8b98a','#e8e2d4','old','苦肉老将 · 铁索火船'],
+daqiao:['female','none','butterfly','#c96a8a','#ffe3c2','#241a2e','','国色流离 · 蝴蝶'],
+huatuo:['doctor','white','medicine','#e6f3ec','#f0c096','#e8e2d4','old','神医青囊 · 药葫芦'],
+lvbu:['pheasant','none','halberd','#7a1e1e','#f0c096','#141414','','雉鸡翎 · 方天画戟'],
+diaochan:['flower','none','flower','#a8325e','#ffe3c2','#241a2e','','闭月羞花 · 舞袖'],
+yuanshao:['crown','short','arrows','#8a6d1f','#f2c79b','#1c1c22','','四世三公 · 乱击万箭'],
+zhanghe:['helmet','none','spear','#4a5d7e','#f6d3ac','#1c1c22','','巧变名将 · 长枪'],
+xuhuang:['helmet','short','axe','#3a4a63','#eec39a','#1c1c22','','断粮大斧 · 周亚夫之风'],
+caoren:['helmet','short','shield','#2b4c7e','#e8b98a','#1c1c22','','据守坚城 · 盾甲'],
+xiahouyuan:['helmet','short','bow','#54687e','#f0c096','#1c1c22','','神速千里 · 疾风弓'],
+weiyan:['wild','short','bone','#7a2e1e','#d99a68','#5e1a1a','','狂骨反骨 · 骨刃'],
+pangtong:['phoenix','short','phoenix','#8c5a1b','#eec39a','#2a2a2a','','凤雏 · 连环涅槃'],
+fazheng:['scholar','goatee','scales','#6b3a2e','#f2c79b','#2a2a2a','','恩怨分明 · 天平'],
+jiangwei:['silver','none','flag','#a83a20','#ffe3c2','#1c1c22','young','少年麒麟 · 挑衅战旗'],
+taishici:['helmet','none','dualji','#1e6b4f','#eec39a','#1c1c22','','天义双戟'],
+sunshangxiang:['female','none','bow','#c0392b','#ffe3c2','#241a2e','','弓腰姬 · 红妆弯弓'],
+xiaoqiao:['flower','none','fan','#e08ab0','#ffe3c2','#241a2e','','天香小乔 · 团扇'],
+zhoutai:['helmet','short','sword','#33523f','#d99a68','#141414','scar','不屈伤痕 · 长剑'],
+yanliangwenchou:['twins','short','twin','#5b3a8c','#eec39a','#1c1c22','twins','双雄并立 · 双枪'],
+dongzhuo:['crown','short','wine','#4a2e5e','#e8a87e','#1c1c22','fat','酒池肉林 · 酒樽'],
+jiaxu:['scholar','goatee','curtain','#2e2e3e','#eec39a','#3a3a3a','','帷幕毒士 · 幕帘']
+};
+var PROP_BADGE={sword:'剑',doublesword:'双',spear:'枪',halberd:'戟',guandao:'刀',snake:'矛',axe:'斧',hammer:'锤',bow:'弓',fan:'扇',scroll:'谋',book:'书',gourd:'酒',medicine:'药',moon:'月',flower:'花',butterfly:'蝶',fire:'火',bells:'铃',chain:'索',shield:'盾',scales:'衡',horse:'马',phoenix:'凤',flag:'旗',bone:'骨',wine:'樽',curtain:'幕',arrows:'箭',qin:'琴',dualji:'戟',twin:'双'};
+function propSVG(kind){
+var steel='#dfe6ee',edge='#8fa3b8',gold='#d9a441',wood='#6b4a26';
+switch(kind){
+case 'sword':return '<path d="M88 98 L93 42 L97 34 L96 46 L92 98 Z" fill="'+steel+'" stroke="'+edge+'"/><rect x="85" y="96" width="13" height="4" rx="2" fill="'+gold+'"/><rect x="89" y="99" width="5" height="12" rx="2" fill="'+wood+'"/>';
+case 'doublesword':return '<path d="M80 100 L90 44 L94 36 L93 48 L86 100Z" fill="'+steel+'" stroke="'+edge+'"/><path d="M96 100 L86 50 L83 42 L89 48 L100 98Z" fill="#f3d9a4" stroke="'+gold+'"/><circle cx="83" cy="104" r="4" fill="'+gold+'"/><circle cx="97" cy="104" r="4" fill="#8c2f1b"/>';
+case 'spear':return '<rect x="90" y="42" width="4" height="70" rx="2" fill="'+wood+'"/><path d="M92 24 L97 44 L87 44Z" fill="'+steel+'" stroke="'+edge+'"/><path d="M92 44 q-8 8 -5 18 q6-8 5-18 M92 44 q8 8 5 18 q-6-8-5-18" fill="#c0392b"/>';
+case 'halberd':return '<rect x="90" y="40" width="4" height="72" rx="2" fill="'+wood+'"/><path d="M92 22 L97 42 L87 42Z" fill="'+steel+'" stroke="'+edge+'"/><path d="M90 38 q-16 2 -18 16 q10-4 18-2Z" fill="'+steel+'" stroke="'+edge+'"/><path d="M94 38 q10 0 12 10 q-7-2-12 0Z" fill="'+steel+'" stroke="'+edge+'"/>';
+case 'guandao':return '<rect x="90" y="52" width="4" height="60" rx="2" fill="'+wood+'"/><path d="M92 54 q-20-8-16-32 q14 2 20 18 q3 9-4 14Z" fill="#bfe3c8" stroke="#1e6b3a" stroke-width="2"/><circle cx="92" cy="56" r="4" fill="'+gold+'"/>';
+case 'snake':return '<rect x="90" y="48" width="4" height="64" rx="2" fill="'+wood+'"/><path d="M92 48 q-9-6 0-11 q9-5 0-13" fill="none" stroke="'+steel+'" stroke-width="4" stroke-linecap="round"/>';
+case 'axe':return '<rect x="90" y="40" width="4" height="72" rx="2" fill="'+wood+'"/><path d="M92 36 q18 4 16 22 q-9 6-16 2Z" fill="'+steel+'" stroke="'+edge+'"/>';
+case 'hammer':return '<rect x="90" y="58" width="4" height="54" rx="2" fill="'+wood+'"/><rect x="78" y="36" width="28" height="22" rx="5" fill="#8a7358" stroke="#5b4a2f" stroke-width="2"/><rect x="78" y="44" width="28" height="5" fill="'+gold+'"/>';
+case 'bow':return '<path d="M94 28 q-22 34 0 68" fill="none" stroke="'+wood+'" stroke-width="4" stroke-linecap="round"/><path d="M94 28 L94 96" stroke="#f3e2c2" stroke-width="1.6"/><path d="M76 62 L98 62 M98 62 l-8-4 M98 62 l-8 4" stroke="'+steel+'" stroke-width="3" fill="none"/>';
+case 'fan':return '<g fill="#fff8ec" stroke="#d9c49a"><ellipse cx="92" cy="48" rx="7" ry="20"/><ellipse cx="80" cy="54" rx="6" ry="17" transform="rotate(-24 80 54)"/><ellipse cx="99" cy="56" rx="5" ry="15" transform="rotate(18 99 56)"/></g><rect x="89" y="66" width="5" height="34" rx="2" fill="'+wood+'"/>';
+case 'scroll':return '<rect x="76" y="42" width="22" height="52" rx="4" fill="#fdf3da" stroke="#c9ab72" stroke-width="2"/><path d="M82 54h10M82 64h10M82 74h7" stroke="#8a7358" stroke-width="2.4" stroke-linecap="round"/><rect x="73" y="38" width="28" height="7" rx="3" fill="'+wood+'"/><rect x="73" y="92" width="28" height="7" rx="3" fill="'+wood+'"/>';
+case 'book':return '<path d="M87 46 q-10-6-16-2 v46 q6-4 16 2Z" fill="#fdf3da" stroke="#c9ab72" stroke-width="2"/><path d="M87 46 q10-6 16-2 v46 q-6-4-16 2Z" fill="#fff8ec" stroke="#c9ab72" stroke-width="2"/><path d="M87 46v46" stroke="#c9ab72" stroke-width="2"/>';
+case 'gourd':case 'medicine':var gc=kind==='medicine'?'#3f9e6a':'#c98a3a';return '<circle cx="87" cy="58" r="11" fill="'+gc+'"/><circle cx="87" cy="82" r="16" fill="'+gc+'"/><rect x="83" y="40" width="8" height="9" rx="2" fill="'+wood+'"/><path d="M87 40 q8-10 16-8 q-4 9-16 8" fill="#3f9e6a"/>'+(kind==='medicine'?'<path d="M87 74v16M79 82h16" stroke="#fff" stroke-width="5" stroke-linecap="round"/>':'<circle cx="82" cy="76" r="4" fill="rgba(255,255,255,.45)"/>');
+case 'moon':return '<path d="M96 34 a26 26 0 1 0 8 44 a20 20 0 1 1-8-44Z" fill="#ffe9b8" stroke="'+gold+'" stroke-width="2"/><circle cx="76" cy="40" r="2.6" fill="#fff"/><circle cx="70" cy="62" r="2" fill="#fff"/>';
+case 'flower':return '<g fill="#f2a7c3" stroke="#c96a8a"><circle cx="87" cy="48" r="10"/><circle cx="74" cy="60" r="10"/><circle cx="100" cy="60" r="10"/><circle cx="79" cy="74" r="10"/><circle cx="95" cy="74" r="10"/></g><circle cx="87" cy="62" r="8" fill="#ffe9b8"/><path d="M87 78 q-2 18-8 28 M87 88 q12-4 16 4 q-10 6-16-4" fill="none" stroke="#3f9e6a" stroke-width="3"/>';
+case 'butterfly':return '<ellipse cx="76" cy="54" rx="13" ry="9" fill="#b79ae0" transform="rotate(-28 76 54)"/><ellipse cx="98" cy="54" rx="13" ry="9" fill="#f2a7c3" transform="rotate(28 98 54)"/><ellipse cx="78" cy="72" rx="10" ry="7" fill="#7fb0e0" transform="rotate(24 78 72)"/><ellipse cx="96" cy="72" rx="10" ry="7" fill="#ffe9b8" transform="rotate(-24 96 72)"/><rect x="85" y="48" width="4" height="34" rx="2" fill="#3a2a4a"/><path d="M87 48 q-8-12-16-14 M87 48 q8-12 16-14" fill="none" stroke="#3a2a4a" stroke-width="2"/>';
+case 'fire':return '<path d="M87 30 q16 22 12 40 q-3 16-12 22 q-10-6-13-22 q-3-16 7-30 q1 10 7 13 q-3-13-1-23Z" fill="#e85a3a"/><path d="M87 58 q9 12 6 24 q-2 8-6 11 q-5-3-7-11 q-2-11 7-24Z" fill="#ffb347"/><path d="M70 104 h34" stroke="'+wood+'" stroke-width="5" stroke-linecap="round"/>';
+case 'bells':return '<path d="M72 40 q15-10 30 0" fill="none" stroke="'+wood+'" stroke-width="3"/><g fill="'+gold+'" stroke="#a87c1e"><circle cx="74" cy="52" r="8"/><circle cx="88" cy="58" r="9"/><circle cx="100" cy="50" r="7"/></g><g fill="#8c2f1b"><circle cx="74" cy="55" r="2.4"/><circle cx="88" cy="61" r="2.6"/><circle cx="100" cy="53" r="2.2"/></g><path d="M88 67 v22" stroke="#c0392b" stroke-width="4" stroke-linecap="round"/>';
+case 'chain':return '<g fill="none" stroke="#8fa3b8" stroke-width="4"><circle cx="80" cy="46" r="9"/><circle cx="92" cy="60" r="9"/><circle cx="80" cy="74" r="9"/><circle cx="92" cy="88" r="9"/></g>';
+case 'shield':return '<path d="M87 34 l18 6 v26 q0 24-18 36 q-18-12-18-36 V40Z" fill="#7a8aa0" stroke="#42506a" stroke-width="3"/><path d="M87 42 l11 4 v20 q0 17-11 26 q-11-9-11-26 V46Z" fill="#aebccf"/><circle cx="87" cy="66" r="7" fill="'+gold+'"/>';
+case 'scales':return '<rect x="85" y="36" width="4" height="62" fill="'+wood+'"/><path d="M68 44 h38" stroke="'+wood+'" stroke-width="4" stroke-linecap="round"/><path d="M70 44 l-8 18 M70 44 l8 18 M62 62 a8 6 0 0 0 16 0Z" fill="'+gold+'"/><path d="M104 44 l-8 18 M104 44 l8 18 M96 62 a8 6 0 0 0 16 0Z" fill="'+gold+'" transform="translate(-8 0)"/><circle cx="87" cy="36" r="5" fill="'+gold+'"/>';
+case 'horse':return '<path d="M78 104 L82 66 L70 48 L78 34 L88 44 L100 40 L98 56 L90 64 L94 104Z" fill="#8a5a34" stroke="#5e3a1e" stroke-width="2"/><path d="M78 34 q14-8 22 4 l-10 4 q-8-8-12-8Z" fill="#3a2412"/><circle cx="86" cy="52" r="3" fill="#141414"/><path d="M72 50 l-6 10 M98 56 l6 6" stroke="#5e3a1e" stroke-width="3"/>';
+case 'phoenix':return '<path d="M87 96 q-20-18-14-44 q10 14 14 14 q0-20 12-32 q2 18-4 28 q12-8 16-20 q6 26-10 42 q-7 8-14 12Z" fill="#e85a3a"/><circle cx="88" cy="70" r="7" fill="#ffb347"/><path d="M94 66 l12-4-8 10Z" fill="'+gold+'"/>';
+case 'flag':return '<rect x="78" y="30" width="4" height="80" fill="'+wood+'"/><path d="M82 32 h24 l-7 11 7 11 H82Z" fill="#c0392b"/><text x="91" y="49" font-size="13" font-weight="900" fill="#ffe9b8" text-anchor="middle">姜</text>';
+case 'bone':return '<g transform="rotate(24 87 68)" fill="#f3ead2" stroke="#c9b896" stroke-width="2"><rect x="81" y="44" width="12" height="48" rx="6"/><circle cx="80" cy="42" r="9"/><circle cx="94" cy="42" r="9"/><circle cx="80" cy="94" r="9"/><circle cx="94" cy="94" r="9"/></g>';
+case 'wine':return '<path d="M70 52 h34 l-5 22 q-12 7-24 0Z" fill="'+gold+'" stroke="#a87c1e" stroke-width="2"/><path d="M74 60 h26" stroke="#7a1e3a" stroke-width="5"/><rect x="84" y="78" width="6" height="14" fill="#a87c1e"/><path d="M72 96 h30" stroke="#a87c1e" stroke-width="5" stroke-linecap="round"/><path d="M80 42 q4-6 0-12 M93 42 q4-6 0-12" fill="none" stroke="rgba(255,255,255,.8)" stroke-width="2.6" stroke-linecap="round"/>';
+case 'curtain':return '<path d="M68 34 h38 v58 q-9-10-19 0 q-10-10-19 0Z" fill="#3a3a5e"/><path d="M76 34 v52 M87 34 v56 M98 34 v52" stroke="#23233c" stroke-width="4"/><rect x="64" y="28" width="46" height="7" rx="3" fill="'+gold+'"/>';
+case 'arrows':return '<g stroke="'+wood+'" stroke-width="3.4"><path d="M76 104 L70 44"/><path d="M87 106 L87 40"/><path d="M98 104 L104 44"/></g><g fill="'+steel+'"><path d="M70 30 l6 16-12 0Z"/><path d="M87 26 l6 16-12 0Z"/><path d="M104 30 l6 16-12 0Z"/></g><g fill="#c0392b"><path d="M76 104 l-8 8 10-2Z"/><path d="M87 106 l-6 9 12 0Z"/><path d="M98 104 l8 8-10-2Z"/></g>';
+case 'qin':return '<rect x="66" y="62" width="42" height="17" rx="8" fill="#5e3a1e" transform="rotate(-16 87 70)"/><g stroke="#f3e2c2" stroke-width="1.4"><path d="M68 64 L106 52"/><path d="M69 69 L107 57"/><path d="M70 74 L108 62"/></g><circle cx="78" cy="64" r="2.4" fill="#f3e2c2"/><path d="M84 40 q10-8 18 0 q-9 4-18 0Z" fill="#e85a3a" opacity=".85"/>';
+case 'dualji':return '<path d="M78 106 L72 48 M96 106 L102 48" stroke="'+wood+'" stroke-width="4"/><path d="M72 34 l6 16-12 0Z M102 34 l6 16-12 0Z" fill="'+steel+'"/><path d="M70 52 q-12 2-13 13 q8-3 13-1Z M104 52 q12 2 13 13 q-8-3-13-1Z" fill="'+steel+'" stroke="'+edge+'"/>';
+case 'twin':return '<path d="M76 108 L68 46 M98 108 L106 46" stroke="'+wood+'" stroke-width="4"/><path d="M68 30 l7 18-14 0Z M106 30 l7 18-14 0Z" fill="'+steel+'" stroke="'+edge+'"/><path d="M68 48 q-7 7-4 15 M106 48 q7 7 4 15" fill="none" stroke="#c0392b" stroke-width="4"/>';
+default:return '';
+}
+}
+function hatSVG(kind,hair,robe){
+switch(kind){
+case 'crown':return '<path d="M32 40 q18-16 36 0 l-3-14 q-15-9-30 0Z" fill="#2e2e3e"/><rect x="31" y="36" width="38" height="8" rx="3" fill="#d9a441"/><circle cx="50" cy="24" r="5" fill="#c0392b"/><path d="M34 44 v16 M66 44 v16" stroke="#d9a441" stroke-width="3"/>';
+case 'scholar':return '<path d="M33 42 q17-20 34 0 l-4-16 q-13-10-26 0Z" fill="#3a3a4a"/><rect x="32" y="38" width="36" height="7" rx="3" fill="#23232e"/><path d="M66 34 q12-6 14 4 q-8 4-14-4Z" fill="#3a3a4a"/>';
+case 'helmet':case 'silver':var hc=kind==='silver'?'#cfd8e3':'#5a6a80',hd=kind==='silver'?'#8fa3b8':'#334155';return '<path d="M31 46 q0-24 19-24 q19 0 19 24 l-6 3 q-13-6-26 0Z" fill="'+hc+'" stroke="'+hd+'" stroke-width="2"/><path d="M50 22 v-9" stroke="#c0392b" stroke-width="5" stroke-linecap="round"/><circle cx="50" cy="34" r="4.4" fill="#d9a441"/><path d="M33 46 q-4 14 2 24 M67 46 q4 14-2 24" fill="none" stroke="'+hd+'" stroke-width="5"/>';
+case 'pheasant':return '<path d="M44 30 q-26-24-40-24 q16 16 34 30Z" fill="#e8b13a"/><path d="M56 30 q26-24 40-24 q-16 16-34 30Z" fill="#e8b13a"/><path d="M31 46 q0-24 19-24 q19 0 19 24 l-6 3 q-13-6-26 0Z" fill="#7a1e1e" stroke="#d9a441" stroke-width="2"/><circle cx="50" cy="34" r="5" fill="#d9a441"/>';
+case 'female':case 'flower':return '<path d="M33 48 q-2-26 17-26 q19 0 17 26 q-8-13-17-13 q-9 0-17 13Z" fill="'+hair+'"/><circle cx="50" cy="20" r="8" fill="'+hair+'"/><circle cx="64" cy="28" r="5" fill="#f2a7c3"/><circle cx="64" cy="28" r="2.2" fill="#ffe9b8"/>'+(kind==='flower'?'<circle cx="36" cy="30" r="4.6" fill="#f2a7c3"/><circle cx="36" cy="30" r="2" fill="#ffe9b8"/>':'')+'<path d="M62 34 v14" stroke="#d9a441" stroke-width="2.6"/><circle cx="62" cy="50" r="3" fill="#7fb0e0"/>';
+case 'bun':case 'doctor':return '<path d="M34 44 q16-18 32 0 l-3-12 q-13-9-26 0Z" fill="'+hair+'"/><circle cx="50" cy="24" r="7" fill="'+hair+'"/><rect x="42" y="29" width="16" height="4" rx="2" fill="#8a7358"/>';
+case 'wild':return '<path d="M31 48 q-6-28 19-30 q25 2 19 30 q-5-14-11-16 q2 7 0 10 q-8-9-16-8 q-8 1-11 14Z" fill="'+hair+'"/>';
+case 'turban':return '<path d="M32 44 q18-20 36 0 l-2-15 q-16-11-32 0Z" fill="'+robe+'"/><path d="M32 40 q18 8 36 0" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="4"/><circle cx="50" cy="28" r="4.6" fill="#d9a441"/>';
+case 'feather':return '<path d="M33 44 q17-19 34 0 l-3-13 q-14-10-28 0Z" fill="#8c2f1b"/><path d="M62 30 q16-16 24-14 q-6 14-20 20Z" fill="#f3ead2" stroke="#c9b896"/><rect x="32" y="40" width="36" height="6" rx="3" fill="#d9a441"/>';
+case 'phoenix':return '<path d="M34 44 q16-18 32 0 l-3-12 q-13-9-26 0Z" fill="#5e3a1e"/><path d="M50 26 q-4-14 6-20 q2 12-6 20 M50 26 q4-14-6-20 q-2 12 6 20" fill="#e85a3a"/>';
+case 'twins':return '';
+default:return '<path d="M33 44 q17-19 34 0 q-8-11-17-11 q-9 0-17 11Z" fill="'+hair+'"/>';
+}
+}
+function beardSVG(kind,hair){
+var c=kind==='white'?'#e8e2d4':kind==='purple'?'#6a4a8c':hair;
+switch(kind){
+case 'long':return '<path d="M36 62 q14 34 14 44 q0-10 14-44 q-14 9-28 0Z" fill="'+c+'"/>';
+case 'wild':return '<path d="M33 58 q-4 26 8 34 l4-10 5 14 5-14 4 10 q12-8 8-34 q-17 10-34 0Z" fill="'+c+'"/>';
+case 'white':return '<path d="M37 62 q13 28 13 38 q0-10 13-38 q-13 8-26 0Z" fill="'+c+'"/>';
+case 'goatee':return '<path d="M43 66 q7 16 7 24 q0-8 7-24 q-7 5-14 0Z" fill="'+c+'"/>';
+case 'short':case 'purple':return '<path d="M36 60 q14 18 28 0 q-3 16-14 18 q-11-2-14-18Z" fill="'+c+'"/>';
+default:return '';
+}
+}
+function bustSVG(spec,cx,scale){
+var hat=spec[0],beard=spec[1],robe=spec[3],skin=spec[4],hair=spec[5],mark=spec[6];
+var fat=mark==='fat',broad=mark==='broad'||fat,rx=fat?21:17;
+var s='<g transform="translate('+cx+' 0) scale('+scale+')">';
+if(hat==='female'||hat==='flower')s+='<path d="M30 44 q-8 44 2 66 l10-4 q-6-34-4-58Z M70 44 q8 44-2 66 l-10-4 q6-34 4-58Z" fill="'+hair+'"/>';
+s+='<path d="M'+(broad?8:16)+' 120 C'+(broad?10:18)+' 94 32 84 50 84 C68 84 '+(broad?90:82)+' 94 '+(broad?92:84)+' 120Z" fill="'+robe+'"/>';
+s+='<path d="M38 86 L50 104 L62 86 L56 84 L50 94 L44 84Z" fill="rgba(255,248,236,.92)"/>';
+s+='<path d="M24 104 q26 8 52 0 M28 114 q22 7 44 0" fill="none" stroke="rgba(0,0,0,.28)" stroke-width="3"/>';
+s+='<rect x="43" y="70" width="14" height="16" rx="5" fill="'+skin+'"/>';
+s+='<circle cx="'+(50-rx)+'" cy="54" r="'+(mark==='ears'?6:4.4)+'" fill="'+skin+'"/><circle cx="'+(50+rx)+'" cy="54" r="'+(mark==='ears'?6:4.4)+'" fill="'+skin+'"/>';
+s+='<ellipse cx="50" cy="52" rx="'+rx+'" ry="21" fill="'+skin+'"/>';
+s+=beardSVG(beard,hair);
+var browY=mark==='sharp'?47:48;
+s+='<path d="M38 '+browY+' q5-3 9-1 M53 '+(browY-1)+' q4-2 9 1" fill="none" stroke="#2a2018" stroke-width="2.6" stroke-linecap="round"/>';
+if(mark==='eyepatch')s+='<circle cx="43" cy="53" r="6.4" fill="#1c1c22"/><path d="M34 42 L62 58" stroke="#1c1c22" stroke-width="3"/>';
+else s+='<circle cx="43" cy="53" r="2.3" fill="#241a12"/>';
+s+='<circle cx="57" cy="53" r="2.3" fill="#241a12"/>';
+if(mark==='scar')s+='<path d="M60 42 l5 14 M63 48 l5 2" stroke="#a83a20" stroke-width="2.2" stroke-linecap="round"/>';
+s+='<path d="M50 54 q-2 6 1 8" fill="none" stroke="rgba(120,70,40,.65)" stroke-width="2" stroke-linecap="round"/>';
+if(beard==='none')s+='<path d="M44 67 q6 4 12 0" fill="none" stroke="#a85a4a" stroke-width="2.6" stroke-linecap="round"/>';
+if(hat==='female'||hat==='flower')s+='<circle cx="39" cy="62" r="4" fill="rgba(242,140,160,.5)"/><circle cx="61" cy="62" r="4" fill="rgba(242,140,160,.5)"/>';
+s+=hatSVG(hat,hair,robe);
+return s+'</g>';
+}
 function portraitHTML(g){
-var h=hashStr(g.id),sunX=18+h%58,sunY=16+h%26,m1=38+h%22,m2=30+(h>>3)%26;
+var h=hashStr(g.id),sunX=16+h%34,sunY=15+h%22,m1=30+h%20;
 var gid='sg'+g.id;
-return '<div class="sgs-portrait"><svg viewBox="0 0 100 120" preserveAspectRatio="none" aria-hidden="true">'+
+var spec=GENERAL_ICONS[g.id]||['scholar','short','sword','#8c2f1b','#f2c79b','#1c1c22','',g.name];
+var figures=spec[6]==='twins'
+?bustSVG(['helmet','short',spec[2],'#5b3a8c',spec[4],spec[5],'',''],-2,.86)+bustSVG(['helmet','none',spec[2],'#3a2a5e',spec[4],spec[5],'',''],32,.86)
+:bustSVG(spec,12,1);
+return '<div class="sgs-portrait" title="'+esc(g.name+' · '+spec[7]+'（自绘图标）')+'"><svg viewBox="0 0 140 120" preserveAspectRatio="xMidYMid slice" role="img" aria-label="'+esc(g.name+'自绘头像：'+spec[7])+'">'+
 '<defs><linearGradient id="'+gid+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="rgba(255,255,255,.34)"/><stop offset=".55" stop-color="rgba(255,255,255,0)"/><stop offset="1" stop-color="rgba(0,0,0,.34)"/></linearGradient></defs>'+
-'<rect width="100" height="120" fill="url(#'+gid+')"/>'+
-'<circle cx="'+sunX+'" cy="'+sunY+'" r="11" fill="rgba(255,233,184,.85)"/>'+
-'<path d="M0 120 L'+m1+' '+(66+h%18)+' L'+(m1+24)+' 120 Z" fill="rgba(0,0,0,.28)"/>'+
-'<path d="M34 120 L'+(58+m2%20)+' '+(54+(h>>5)%20)+' L100 120 Z" fill="rgba(0,0,0,.4)"/>'+
-'<path d="M0 '+(88+h%12)+' Q 25 '+(76+h%10)+' 50 '+(88+h%8)+' T 100 '+(84+h%12)+' V120 H0 Z" fill="rgba(255,255,255,.16)"/>'+
-'<text x="86" y="104" font-size="17" text-anchor="middle" opacity=".9">'+(FACTION_MOTIF[g.faction]||'⚔')+'</text></svg>'+
+'<rect width="140" height="120" fill="url(#'+gid+')"/>'+
+'<circle cx="'+sunX+'" cy="'+sunY+'" r="11" fill="rgba(255,233,184,.8)"/>'+
+'<path d="M0 120 L'+m1+' '+(72+h%14)+' L'+(m1+26)+' 120 Z" fill="rgba(0,0,0,.22)"/>'+
+'<path d="M0 '+(96+h%8)+' Q 35 '+(86+h%8)+' 70 '+(96+h%6)+' T 140 '+(92+h%8)+' V120 H0 Z" fill="rgba(255,255,255,.14)"/>'+
+figures+'<g transform="translate(32 0)">'+propSVG(spec[2])+'</g>'+
+'<text x="10" y="112" font-size="13" opacity=".85">'+(FACTION_MOTIF[g.faction]||'⚔')+'</text></svg>'+
+'<span class="sgs-idbadge" title="'+esc(spec[7])+'">'+esc(PROP_BADGE[spec[2]]||'将')+'</span>'+
 '<span class="sgs-seal">'+esc(g.faction)+'</span>'+
 '<span class="sgs-pname">'+esc(g.name)+'</span></div>';
 }
+logic.GENERAL_ICONS=GENERAL_ICONS; logic.portraitHTML=portraitHTML;
 function hpJades(p){
 var s='<span class="sgs-jades" title="体力">';
 for(var i=0;i<p.maxHp;i++)s+='<span class="'+(i<p.hp?'sgs-jade-on':'sgs-jade-off')+'">◆</span>';
@@ -2859,7 +3004,7 @@ var g=generalById(parts[0]); var sk=g&&g.skills[parseInt(parts[1],10)];
 if(!sk)return;
 var old=root.querySelector('.sgs-skillpop'); if(old)old.remove();
 var ov=document.createElement('div'); ov.className='sgs-skillpop';
-ov.innerHTML='<div class="sgs-skillpop-card"><h3 style="margin:0 0 6px">'+(SKILL_ICONS[sk.name]||'✦')+' 【'+esc(sk.name)+'】</h3>'+
+ov.innerHTML='<div class="sgs-skillpop-card">'+portraitHTML(g)+'<h3 style="margin:0 0 6px">'+(SKILL_ICONS[sk.name]||'✦')+' 【'+esc(sk.name)+'】</h3>'+
 '<p style="margin:4px 0;color:#8a7358">'+esc(g.name)+' · '+esc(g.faction)+'势力 · 体力'+g.hp+'</p>'+
 '<p>'+esc(sk.desc)+'</p><p><small>同武将技能：'+g.skills.map(function(x){return '【'+esc(x.name)+'】';}).join(' ')+'</small></p>'+
 '<div class="sgs-actions"><button class="sgs-primary" data-closepop>知道了</button></div></div>';
