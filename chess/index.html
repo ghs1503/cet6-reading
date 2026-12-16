@@ -3361,7 +3361,13 @@ body.game-open .game-foot-hint{display:none!important}
     var current = BLACK;       // 黑先
     var history = [];          // [{x,y,player}]
     var gameOver = false;
-    var mode = 'ai';           // 'ai' = AI 执白，'pvp' = 双人，'online' = 联机
+    var mode = 'ai';           // 'ai' = 人机（可选边），'pvp' = 双人，'online' = 联机
+    var humanColor = BLACK;    // 人机选边：BLACK=我执黑先手，WHITE=我执白后手
+    try {
+      var storeC = themeStorage();
+      if (storeC && storeC.getItem('gomoku-human-color') === 'white') humanColor = WHITE;
+    } catch (e) { humanColor = BLACK; }
+    function aiColor() { return humanColor === BLACK ? WHITE : BLACK; }
     /* ---- 联机状态（ChessOnline 面板/会话；模块缺席时全部保持空）---- */
     var onlinePanel = null;    // mountPanel 返回的 {destroy,getSession,setStatus}
     var onlineSession = null;  // 当前会话（创建/加入后由 onSession 注入）
@@ -3440,7 +3446,7 @@ function fxAnim(el, mode) {
     function colorLabel(player) { return player === BLACK ? '黑方' : '白方'; }
     // 按模式给一方命名：人机 你/AI，联机 你/对方，双人 黑方/白方
     function sideLabel(player) {
-      if (mode === 'ai') return player === BLACK ? '你（黑方）' : 'AI（白方）';
+      if (mode === 'ai') return (player === humanColor ? '你（' : 'AI（') + colorLabel(player) + '）';
       if (mode === 'online' && myColor) {
         return (player === myColor ? '你（' : '对方（') + colorLabel(player) + '）';
       }
@@ -3471,7 +3477,7 @@ function fxAnim(el, mode) {
       if (!endAnnounced) {
         endAnnounced = true;
         fxBanner(boardViewport, '⏰ ' + loser + '超时，🏆 ' + winner + '获胜！');
-        fxPlay((mode === 'ai' && loserBlack) ||
+        fxPlay((mode === 'ai' && loserColor === humanColor) ||
           (mode === 'online' && loserColor === myColor) ? 'lose' : 'win');
       }
       draw();
@@ -3515,6 +3521,8 @@ function fxAnim(el, mode) {
 
     var pvpBtn = makeBtn('双人对弈');
     var aiBtn = makeBtn('人机对弈');
+    var blackBtn = makeBtn('⚫ 我执黑·先手');
+    var whiteBtn = makeBtn('⚪ 我执白·后手');
     var onlineBtn = makeBtn('联机对战');
     var undoBtn = makeBtn('悔棋');
     var resignBtn = makeBtn('认输');
@@ -3571,6 +3579,8 @@ function fxAnim(el, mode) {
 
     controls.appendChild(pvpBtn);
     controls.appendChild(aiBtn);
+    controls.appendChild(blackBtn);
+    controls.appendChild(whiteBtn);
     controls.appendChild(onlineBtn);
     controls.appendChild(levelLabel);
     controls.appendChild(sizeLabel);
@@ -3749,14 +3759,14 @@ function fxAnim(el, mode) {
       var steps = document.createElement('div');
       steps.style.cssText = 'background:#fff3d6;border:2px solid #f0c75e;border-radius:12px;' +
         'padding:10px 14px;margin-bottom:12px;font-size:15px;';
-      ["1️⃣ 黑棋先下（人机时你执黑、AI 执白），轮流在交叉点上落一子", "2️⃣ 点一个空点先预览，再点「确认落子」（或再点一下同一位置）才算落下", "3️⃣ 横、竖、斜任意方向先连成五子的一方获胜！"].forEach(function (line) {
+      ["1️⃣ 黑棋先下（人机时可点「我执黑·先手」或「我执白·后手」选边），轮流在交叉点上落一子", "2️⃣ 点一个空点先预览，再点「确认落子」（或再点一下同一位置）才算落下", "3️⃣ 横、竖、斜任意方向先连成五子的一方获胜！"].forEach(function (line) {
         var d = document.createElement('div');
         d.textContent = line;
         d.style.cssText = 'margin:4px 0;';
         steps.appendChild(d);
       });
       card.appendChild(steps);
-      [["🎯 怎么赢", "棋盘可选 15×15（标准）/19×19/25×25（上方「棋盘」下拉，长局选大棋盘），棋子落在交叉点上。谁先在横、竖、斜任一方向连成五子谁赢；连成六子以上的长连在本版也算赢。棋盘下满还没人连五，就是和棋。"], ["⚫ 黑先白后", "永远黑棋先下，双方轮流每人一子。落下的棋子不能移动，也不能吃掉对方的棋子，只能靠抢先连成五子、或堵住对方的连线取胜。"], ["👆 预览确认落子", "默认开着「落子确认」防手机误触：点空点会出现半透明预览子和坐标，点棋盘下方「确认落子」或再点一下同一位置才真正落子；点别的位置可改预览，点「取消预览」可撤销。关掉「落子确认」开关后，点一下立即落子。"], ["🚫 禁手说明", "正式连珠比赛对黑棋有三三、四四、长连等禁手限制。本版没有禁手：黑白双方双三、双四、长连都可以下，新手放心下，不会因为下出某种棋形被判负。"], ["💡 看懂威胁", "四子连线两头都空叫「活四」，下一步必成五，基本赢定；一头被堵叫「冲四」，对方必须堵另一头。三子两头空叫「活三」，不堵就会变活四。记住口诀：先堵对方的四，再堵活三，有空再自己连。"], ["🎮 模式", "双人对弈同屏轮流下；人机对弈 AI 执白，有初级到特级大师五档；联机对战房主执黑、客人执白。悔棋、重开、换主题都在上方按钮里。"]].forEach(function (pair) {
+      [["🎯 怎么赢", "棋盘可选 15×15（标准）/19×19/25×25（上方「棋盘」下拉，长局选大棋盘），棋子落在交叉点上。谁先在横、竖、斜任一方向连成五子谁赢；连成六子以上的长连在本版也算赢。棋盘下满还没人连五，就是和棋。"], ["⚫ 黑先白后", "永远黑棋先下，双方轮流每人一子。落下的棋子不能移动，也不能吃掉对方的棋子，只能靠抢先连成五子、或堵住对方的连线取胜。"], ["👆 预览确认落子", "默认开着「落子确认」防手机误触：点空点会出现半透明预览子和坐标，点棋盘下方「确认落子」或再点一下同一位置才真正落子；点别的位置可改预览，点「取消预览」可撤销。关掉「落子确认」开关后，点一下立即落子。"], ["🚫 禁手说明", "正式连珠比赛对黑棋有三三、四四、长连等禁手限制。本版没有禁手：黑白双方双三、双四、长连都可以下，新手放心下，不会因为下出某种棋形被判负。"], ["💡 看懂威胁", "四子连线两头都空叫「活四」，下一步必成五，基本赢定；一头被堵叫「冲四」，对方必须堵另一头。三子两头空叫「活三」，不堵就会变活四。记住口诀：先堵对方的四，再堵活三，有空再自己连。"], ["🎮 模式", "双人对弈同屏轮流下；人机对弈可选执黑先手或执白后手（选白时 AI 先落子），有初级到特级大师五档；联机对战房主执黑、客人执白。悔棋、重开、换主题都在上方按钮里。"]].forEach(function (pair) {
         var d = document.createElement('div');
         d.style.cssText = 'margin:8px 0;font-size:15px;';
         var head = document.createElement('span');
@@ -4310,6 +4320,12 @@ function fxAnim(el, mode) {
       onlineBtn.style.background = mode === 'online' ? '#b08968' : '#fff8ec';
       onlineBtn.style.color = mode === 'online' ? '#fff' : '#333';
       resignBtn.style.display = mode === 'online' ? '' : 'none';
+      blackBtn.style.background = mode === 'ai' && humanColor === BLACK ? '#333' : '#fff8ec';
+      blackBtn.style.color = mode === 'ai' && humanColor === BLACK ? '#fff' : '#333';
+      blackBtn.style.fontWeight = mode === 'ai' && humanColor === BLACK ? '700' : '400';
+      whiteBtn.style.background = mode === 'ai' && humanColor === WHITE ? '#b08968' : '#fff8ec';
+      whiteBtn.style.color = mode === 'ai' && humanColor === WHITE ? '#fff' : '#333';
+      whiteBtn.style.fontWeight = mode === 'ai' && humanColor === WHITE ? '700' : '400';
       levelSelect.disabled = mode !== 'ai';
       levelLabel.style.opacity = mode === 'ai' ? '1' : '0.45';
       var guestLocked = mode === 'online' && onlineRole === 'guest';
@@ -4321,7 +4337,9 @@ function fxAnim(el, mode) {
     function turnText() {
       var hint = confirmEnabled ? ' · 点选后确认' : '';
       if (mode === 'ai') {
-        return current === BLACK ? '轮到你（黑方）落子' + hint : 'AI（白方）思考中…';
+        return current === humanColor
+          ? '轮到你（' + colorLabel(humanColor) + '）落子' + hint
+          : 'AI（' + colorLabel(aiColor()) + '）思考中…';
       }
       if (mode === 'online') {
         if (!onlineRole || !onlineSession) {
@@ -4363,6 +4381,21 @@ function fxAnim(el, mode) {
       setStatus(turnText());
       timerReset(current); // 重开（含模式切换/首次 mount）：黑方重新计时
       draw();
+      scheduleAiMove(); // 我执白时 AI 执黑先行
+    }
+
+    // 人机轮到 AI 时延迟落子（place 后与 restart 选白开局共用）
+    function scheduleAiMove() {
+      if (mode !== 'ai' || current !== aiColor() || gameOver) return;
+      aiThinking = true;
+      if (aiTimer) clearTimeout(aiTimer);
+      aiTimer = setTimeout(function () {
+        aiTimer = null;
+        aiThinking = false;
+        if (gameOver || mode !== 'ai' || current !== aiColor()) return;
+        var mv = aiMove(board, aiColor(), aiLevel);
+        if (mv) place(mv.x, mv.y);
+      }, 300);
     }
 
     // 返回 (x,y) 处获胜方向的整条连子（>=5，长连全含），无胜返回 null
@@ -4399,7 +4432,7 @@ function fxAnim(el, mode) {
         if (!endAnnounced && !syncing) {
           endAnnounced = true;
           fxBanner(boardViewport, '🏆 ' + name + '获胜！');
-          fxPlay((mode === 'ai' && current === WHITE) ||
+          fxPlay((mode === 'ai' && current !== humanColor) ||
             (mode === 'online' && current !== myColor) ? 'lose' : 'win');
         }
       } else if (isFull(board)) {
@@ -4426,21 +4459,12 @@ function fxAnim(el, mode) {
           setStatus(status.textContent + '（⚠ 落子发送失败，连接可能已断开）');
         }
       }
-      if (mode === 'ai' && current === WHITE && !gameOver) {
-        aiThinking = true;
-        aiTimer = setTimeout(function () {
-          aiTimer = null;
-          aiThinking = false;
-          if (gameOver || mode !== 'ai' || current !== WHITE) return;
-          var mv = aiMove(board, WHITE, aiLevel);
-          if (mv) place(mv.x, mv.y);
-        }, 300);
-      }
+      scheduleAiMove();
     }
 
     function onTap(clientX, clientY) {
       if (gameOver || aiThinking) return;
-      if (mode === 'ai' && current !== BLACK) return;
+      if (mode === 'ai' && current !== humanColor) return;
       if (onlineInputLocked()) { setStatus(turnText()); return; }
       var rect = canvas.getBoundingClientRect();
       if (!rect.width || !rect.height) return;
@@ -4469,7 +4493,7 @@ function fxAnim(el, mode) {
 
     function commitPreview() {
       if (!preview || gameOver || aiThinking) return;
-      if (mode === 'ai' && current !== BLACK) return;
+      if (mode === 'ai' && current !== humanColor) return;
       if (onlineInputLocked()) { setStatus(turnText()); return; }
       var p = preview;
       if (board[p.y][p.x] !== EMPTY) { preview = null; draw(); return; }
@@ -4568,6 +4592,7 @@ function fxAnim(el, mode) {
       setStatus((prefix || '') + turnText());
       timerReset(current); // 悔棋（含超时/获胜后悔棋复活）：当前方重新计时
       draw();
+      scheduleAiMove();
       return true;
     }
 
@@ -4780,6 +4805,24 @@ function fxAnim(el, mode) {
 
     pvpBtn.addEventListener('click', function () { switchMode('pvp'); });
     aiBtn.addEventListener('click', function () { switchMode('ai'); });
+    function chooseColor(color) {
+      if (mode === 'online' && onlineSessionActive()) {
+        setStatus('联机进行中，请先断开再选边。');
+        return;
+      }
+      humanColor = color;
+      try {
+        var store = themeStorage();
+        if (store) store.setItem('gomoku-human-color', color === WHITE ? 'white' : 'black');
+      } catch (e) { /* 存储不可用时静默 */ }
+      mode = 'ai';
+      restart();
+      setStatus(color === BLACK
+        ? '你执黑先手，轮到你落子。'
+        : '你执白后手，AI 执黑先行…');
+    }
+    blackBtn.addEventListener('click', function () { chooseColor(BLACK); });
+    whiteBtn.addEventListener('click', function () { chooseColor(WHITE); });
     onlineBtn.addEventListener('click', function () { switchMode('online'); });
     levelSelect.addEventListener('change', function () {
       aiLevel = normalizeLevel(parseInt(levelSelect.value, 10));
@@ -4856,10 +4899,13 @@ function fxAnim(el, mode) {
         }
         return;
       }
-      // 人机模式一次悔一轮（AI 白 + 玩家黑），双人模式悔一手
-      var steps = mode === 'ai' ? Math.min(2, history.length) : 1;
-      // 人机模式若刚下完黑子就获胜（历史为奇数），只悔最后一手即可回到玩家回合
-      if (mode === 'ai' && history.length % 2 === 1) steps = 1;
+      // 人机模式悔到玩家上一个决策点：步数奇偶按选边算
+      // （执黑：历史奇数悔1/偶数悔2；执白相反），双人模式悔一手
+      var steps = 1;
+      if (mode === 'ai') {
+        steps = ((history.length % 2 === 1) === (humanColor === BLACK)) ? 1 : 2;
+        steps = Math.min(steps, history.length);
+      }
       applyUndo(steps);
     });
 
@@ -7119,7 +7165,7 @@ function fxAnim(el, mode) {
 
     function cancelAiRequest() {
       aiRequestId++;
-      cancelAiRequest();
+      if (aiTimer) { clearTimeout(aiTimer); aiTimer = null; }
     }
 
     function afterMove(mover, moveInfo) {
@@ -9696,7 +9742,7 @@ function fxAnim(el, mode) {
       var steps = document.createElement('div');
       steps.style.cssText = 'background:#fff3d6;border:2px solid #f0c75e;border-radius:12px;' +
         'padding:10px 14px;margin-bottom:12px;font-size:15px;';
-      ["1️⃣ 黑棋先下（人机时你执黑、AI 执白），点交叉点落子，新手建议先玩 9 路小棋盘", "2️⃣ 把对方棋子周围的「气」堵光，就能把它们提掉（吃掉）", "3️⃣ 双方都觉得没地方可下了就各「停一手」，自动数子，围得多的赢"].forEach(function (line) {
+      ["1️⃣ 黑棋先下（人机时可点「我执黑·先手」或「我执白·后手」选边），点交叉点落子，新手建议先玩 9 路小棋盘", "2️⃣ 把对方棋子周围的「气」堵光，就能把它们提掉（吃掉）", "3️⃣ 双方都觉得没地方可下了就各「停一手」，自动数子，围得多的赢"].forEach(function (line) {
         var d = document.createElement('div');
         d.textContent = line;
         d.style.cssText = 'margin:4px 0;';
