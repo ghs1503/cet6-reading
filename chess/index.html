@@ -5257,15 +5257,15 @@ function fxAnim(el, mode) {
     { id: 'grandmaster', name: '特级大师', depth: 5, blunderRate: 0,    blunderPool: 0, blunderWindow: 0,   noise: 0,  quiescence: true,  book: true,  timeMs: 2500, nodeCap: 600000, evalW: 0.6 },
     // 专业一~九段：段位越高搜索越深、用时越长、结构评估权重越大（见 structuralEval），
     // 均带开局库+静态搜索+迭代加深，超时保留上一层结果；残局（子力少）自动再加深。
-    { id: 'pro1', name: '专业一段', depth: 5, blunderRate: 0, blunderPool: 0, blunderWindow: 0, noise: 0, quiescence: true, book: true, timeMs: 3000, nodeCap: 900000,  evalW: 0.5,  pro: 1 },
-    { id: 'pro2', name: '专业二段', depth: 5, blunderRate: 0, blunderPool: 0, blunderWindow: 0, noise: 0, quiescence: true, book: true, timeMs: 4000, nodeCap: 1100000, evalW: 0.6,  pro: 2 },
-    { id: 'pro3', name: '专业三段', depth: 6, blunderRate: 0, blunderPool: 0, blunderWindow: 0, noise: 0, quiescence: true, book: true, timeMs: 4000, nodeCap: 1300000, evalW: 0.7,  pro: 3 },
-    { id: 'pro4', name: '专业四段', depth: 6, blunderRate: 0, blunderPool: 0, blunderWindow: 0, noise: 0, quiescence: true, book: true, timeMs: 5000, nodeCap: 1600000, evalW: 0.8,  pro: 4 },
-    { id: 'pro5', name: '专业五段', depth: 7, blunderRate: 0, blunderPool: 0, blunderWindow: 0, noise: 0, quiescence: true, book: true, timeMs: 5000, nodeCap: 1900000, evalW: 0.85, pro: 5 },
-    { id: 'pro6', name: '专业六段', depth: 7, blunderRate: 0, blunderPool: 0, blunderWindow: 0, noise: 0, quiescence: true, book: true, timeMs: 6000, nodeCap: 2200000, evalW: 0.9,  pro: 6 },
-    { id: 'pro7', name: '专业七段', depth: 8, blunderRate: 0, blunderPool: 0, blunderWindow: 0, noise: 0, quiescence: true, book: true, timeMs: 6000, nodeCap: 2600000, evalW: 0.95, pro: 7 },
-    { id: 'pro8', name: '专业八段', depth: 8, blunderRate: 0, blunderPool: 0, blunderWindow: 0, noise: 0, quiescence: true, book: true, timeMs: 7000, nodeCap: 3000000, evalW: 1,    pro: 8 },
-    { id: 'pro9', name: '专业九段', depth: 9, blunderRate: 0, blunderPool: 0, blunderWindow: 0, noise: 0, quiescence: true, book: true, timeMs: 8000, nodeCap: 3600000, evalW: 1,    pro: 9 }
+    { id: 'pro1', name: '专业一段', depth: 5, blunderRate: 0, blunderPool: 0, blunderWindow: 0, noise: 0, quiescence: true, book: true, timeMs: 700, nodeCap: 900000,  evalW: 0.5,  pro: 1 },
+    { id: 'pro2', name: '专业二段', depth: 5, blunderRate: 0, blunderPool: 0, blunderWindow: 0, noise: 0, quiescence: true, book: true, timeMs: 900, nodeCap: 1100000, evalW: 0.6,  pro: 2 },
+    { id: 'pro3', name: '专业三段', depth: 6, blunderRate: 0, blunderPool: 0, blunderWindow: 0, noise: 0, quiescence: true, book: true, timeMs: 1100, nodeCap: 1300000, evalW: 0.7,  pro: 3 },
+    { id: 'pro4', name: '专业四段', depth: 6, blunderRate: 0, blunderPool: 0, blunderWindow: 0, noise: 0, quiescence: true, book: true, timeMs: 1400, nodeCap: 1600000, evalW: 0.8,  pro: 4 },
+    { id: 'pro5', name: '专业五段', depth: 7, blunderRate: 0, blunderPool: 0, blunderWindow: 0, noise: 0, quiescence: true, book: true, timeMs: 1700, nodeCap: 1900000, evalW: 0.85, pro: 5 },
+    { id: 'pro6', name: '专业六段', depth: 7, blunderRate: 0, blunderPool: 0, blunderWindow: 0, noise: 0, quiescence: true, book: true, timeMs: 2000, nodeCap: 2200000, evalW: 0.9,  pro: 6 },
+    { id: 'pro7', name: '专业七段', depth: 8, blunderRate: 0, blunderPool: 0, blunderWindow: 0, noise: 0, quiescence: true, book: true, timeMs: 2400, nodeCap: 2600000, evalW: 0.95, pro: 7 },
+    { id: 'pro8', name: '专业八段', depth: 8, blunderRate: 0, blunderPool: 0, blunderWindow: 0, noise: 0, quiescence: true, book: true, timeMs: 2800, nodeCap: 3000000, evalW: 1,    pro: 8 },
+    { id: 'pro9', name: '专业九段', depth: 9, blunderRate: 0, blunderPool: 0, blunderWindow: 0, noise: 0, quiescence: true, book: true, timeMs: 3500, nodeCap: 3600000, evalW: 1,    pro: 9 }
   ];
 
   function findDifficulty(idOrName) {
@@ -5336,7 +5336,47 @@ function fxAnim(el, mode) {
     { name: '中炮急进中兵', moves: [
       [7, 7, 7, 4], [0, 7, 2, 6], [9, 7, 7, 6], [0, 8, 0, 7], [9, 8, 9, 7],
       [0, 1, 2, 2], [6, 6, 5, 6], [3, 6, 4, 6], [9, 7, 3, 7], [2, 7, 2, 8],
-      [6, 4, 5, 4], [0, 3, 1, 4] ] }
+      [6, 4, 5, 4], [0, 3, 1, 4] ] },
+    // 185讲逐讲精读后补充（A布局精选+B飞刀陷阱）：高车保马/五八炮/横车七路马/
+    // 仙人指路对兵·飞象/飞象对左中炮/反攻马五七炮/右三步虎/左炮封车/锁葫芦炮/
+    // 士角炮。着法按各讲体系与正确应对整理，坐标自行换算、逐着合法性复核；
+    // 弃马局核心教训（贪吃马被打死车）由结构评估困车项+搜索识别，不入贪吃线。
+    { name: '中炮五八炮', moves: [
+      [7, 7, 7, 4], [0, 7, 2, 6], [9, 7, 7, 6], [0, 8, 0, 7], [9, 8, 9, 7],
+      [0, 1, 2, 2], [6, 6, 5, 6], [3, 6, 4, 6], [9, 7, 3, 7], [2, 7, 2, 8],
+      [7, 1, 7, 3], [0, 3, 1, 4] ] },
+    { name: '横车七路马', moves: [
+      [7, 7, 7, 4], [0, 7, 2, 6], [9, 7, 7, 6], [0, 8, 0, 7], [9, 8, 9, 7],
+      [0, 1, 2, 2], [6, 6, 5, 6], [3, 6, 4, 6], [9, 7, 5, 7], [2, 7, 2, 8],
+      [9, 1, 7, 2], [0, 3, 1, 4] ] },
+    { name: '仙人指路对兵局', moves: [
+      [6, 6, 5, 6], [3, 6, 4, 6], [9, 7, 7, 6], [0, 7, 2, 6], [7, 1, 7, 4],
+      [0, 1, 2, 2], [9, 8, 9, 7], [0, 8, 0, 7], [9, 1, 7, 2], [0, 3, 1, 4] ] },
+    { name: '仙人指路飞象局', moves: [
+      [6, 6, 5, 6], [0, 2, 2, 4], [9, 7, 7, 6], [0, 7, 2, 6], [9, 8, 9, 7],
+      [0, 8, 0, 7], [7, 1, 7, 3], [0, 1, 2, 2], [9, 1, 7, 2], [0, 3, 1, 4] ] },
+    { name: '飞象局对左中炮', moves: [
+      [9, 6, 7, 4], [2, 1, 2, 4], [9, 7, 7, 6], [0, 7, 2, 6], [9, 8, 9, 7],
+      [0, 8, 0, 7], [9, 1, 7, 2], [3, 6, 4, 6], [6, 6, 5, 6], [0, 1, 2, 2] ] },
+    { name: '中炮反攻马五七炮', moves: [
+      [7, 7, 7, 4], [0, 1, 2, 2], [9, 7, 7, 6], [2, 7, 2, 5], [9, 8, 9, 7],
+      [0, 7, 2, 6], [6, 6, 5, 6], [3, 6, 4, 6], [7, 1, 7, 2], [0, 2, 2, 4] ] },
+    { name: '当头炮对右三步虎', moves: [
+      [7, 7, 7, 4], [0, 1, 2, 2], [9, 7, 7, 6], [2, 1, 2, 0], [9, 1, 7, 2],
+      [0, 0, 0, 1], [9, 0, 9, 1], [0, 1, 6, 1], [9, 8, 9, 7], [3, 6, 4, 6] ] },
+    { name: '屏风马左炮封车（黑）', moves: [
+      [7, 7, 7, 4], [0, 7, 2, 6], [9, 7, 7, 6], [3, 6, 4, 6], [9, 8, 9, 7],
+      [0, 8, 0, 7], [6, 6, 5, 6], [2, 7, 6, 7], [9, 1, 7, 2], [0, 2, 2, 4] ] },
+    { name: '仙人指路锁葫芦炮', moves: [
+      [6, 6, 5, 6], [2, 1, 2, 2], [9, 6, 7, 4], [0, 7, 2, 6], [9, 7, 7, 6],
+      [0, 8, 0, 7], [9, 8, 9, 7], [3, 2, 4, 2], [7, 1, 2, 1], [0, 2, 2, 4] ] },
+    { name: '士角炮对屏风马', moves: [
+      [7, 7, 7, 5], [0, 7, 2, 6], [9, 7, 7, 6], [0, 8, 0, 7], [9, 8, 9, 7],
+      [0, 1, 2, 2], [6, 6, 5, 6], [3, 6, 4, 6], [9, 1, 7, 2], [0, 3, 1, 4] ] },
+    { name: '中炮过河车盘河马', moves: [
+      [7, 7, 7, 4], [0, 7, 2, 6], [9, 7, 7, 6], [0, 8, 0, 7], [9, 8, 9, 7],
+      [0, 1, 2, 2], [6, 6, 5, 6], [3, 6, 4, 6], [9, 7, 3, 7], [2, 7, 2, 8],
+      [3, 7, 3, 6], [0, 3, 1, 4], [9, 1, 7, 2], [2, 8, 1, 8] ] }
   ];
 
   function boardSignature(board) {
@@ -5529,6 +5569,22 @@ function fxAnim(el, mode) {
    * 二鬼拍门（车占对方士角线）、士象完整、中兵过河、将帅裸露。
    * 仅在叶子评估时按档位 evalW 权重叠加（大师以上），低档不启用保持原棋力梯度。
    */
+  var structCache = new Map(); // hash -> structuralEval（跨着法复用，叶子评估热路径）
+  function structuralEvalCached(state) {
+    var v = structCache.get(state.hash);
+    if (v !== undefined) return v;
+    v = structuralEval(state);
+    if (structCache.size > 200000) structCache.clear();
+    structCache.set(state.hash, v);
+    return v;
+  }
+  var persistentTT = {}; // evalW -> Map，跨着法复用置换表（同评估权重才共享）
+  function ttFor(evalW, quiescence) {
+    var k = evalW + '|' + (quiescence ? 1 : 0);
+    if (!persistentTT[k]) persistentTT[k] = new Map();
+    return persistentTT[k];
+  }
+
   function structuralEval(state) {
     var sq = state.sq;
     var score = 0;
@@ -5578,13 +5634,73 @@ function fxAnim(el, mode) {
     if (cnt.blackA === 2 && cnt.blackE === 2) score -= 18;
     if (cnt.redA === 0) score -= 25;
     if (cnt.blackA === 0) score += 25;
+    if (cnt.redE === 0) score -= 18;
+    if (cnt.blackE === 0) score += 18;
+    // 185讲精读补充母题（弃马局75讲为核心：吃子贪快被打死车/抽车；
+    // 高车保马、双车、下底炮、卧槽、铁门栓、封车困车、马后炮、重炮）：
+    // ① 困车/封车：车机动格数（四向空位+可吃子）越少越危险，过河车尤甚
+    // ② 马后炮/重炮：炮与己马/己炮同线且中间无子、直指对方九宫方向
+    // ③ 铁门栓雏形：车压对方底线两行 + 炮同在对方半场底区协同
+    // ④ 九宫攻子协同：车/炮/马/过河兵压入对方九宫周边，件数越多杀势越重
+    var palaceAtk = { red: 0, black: 0 };
+    var bottomRook = { red: false, black: false };
+    var bottomCannon = { red: false, black: false };
+    for (var i2 = 0; i2 < 90; i2++) {
+      var code2 = sq[i2];
+      if (!code2) continue;
+      var r2 = (i2 / 9) | 0, c2 = i2 % 9;
+      var red2 = code2 > 0, sign2 = red2 ? 1 : -1, t2 = red2 ? code2 : -code2;
+      var wr2 = red2 ? r2 : 9 - r2;
+      if (t2 === 4) { // 车机动
+        var mob = 0;
+        var dirs = DIRS4;
+        for (var d = 0; d < 4; d++) {
+          var rr = r2 + dirs[d][0], cc = c2 + dirs[d][1];
+          while (rr >= 0 && rr < 10 && cc >= 0 && cc < 9) {
+            var occ = sq[rr * 9 + cc];
+            if (!occ) mob++;
+            else { if ((occ > 0) !== red2) mob++; break; }
+            rr += dirs[d][0]; cc += dirs[d][1];
+          }
+        }
+        if (mob <= 2) score -= sign2 * (wr2 <= 4 ? 70 : 40);       // 困车将死
+        else if (mob <= 4) score -= sign2 * (wr2 <= 4 ? 35 : 18);  // 封车受制
+        else if (mob >= 12) score += sign2 * 10;                    // 车路通畅
+        if (wr2 <= 1) bottomRook[red2 ? 'red' : 'black'] = true;
+      } else if (t2 === 6) { // 炮：马后炮/重炮同线无子
+        if (wr2 <= 2) bottomCannon[red2 ? 'red' : 'black'] = true;
+        var step2 = red2 ? -9 : 9;
+        for (var j2 = i2 + step2; j2 >= 0 && j2 < 90; j2 += step2) {
+          var occ2 = sq[j2];
+          if (!occ2) continue;
+          if ((occ2 > 0) === red2 && (Math.abs(occ2) === 5 || Math.abs(occ2) === 6)) {
+            var jr = (j2 / 9) | 0;
+            if (red2 ? jr <= 4 : jr >= 5) score += sign2 * 26; // 马后炮/重炮压境
+          }
+          break;
+        }
+      } else if (t2 === 5) { // 马腿被蹩且在对方半场：马路不通
+        var legR = red2 ? r2 - 1 : r2 + 1;
+        if (wr2 <= 4 && legR >= 0 && legR < 10 && sq[legR * 9 + c2]) {
+          score -= sign2 * 14;
+        }
+      }
+      // 九宫攻子计数（车炮马兵压到对方底三行中路）
+      if ((t2 === 4 || t2 === 6 || t2 === 5 || t2 === 7) && wr2 <= 2 && c2 >= 2 && c2 <= 6) {
+        palaceAtk[red2 ? 'red' : 'black']++;
+      }
+    }
+    if (bottomRook.red && bottomCannon.red) score += 34;   // 铁门栓协同（红）
+    if (bottomRook.black && bottomCannon.black) score -= 34;
+    if (palaceAtk.red >= 3) score += 30; else if (palaceAtk.red === 2) score += 14;
+    if (palaceAtk.black >= 3) score -= 30; else if (palaceAtk.black === 2) score -= 14;
     return score;
   }
 
   function evalLeaf(state, color, ctx) {
     var base = evalFor(state, color);
     if (!ctx || !ctx.evalW) return base;
-    var st = structuralEval(state);
+    var st = structuralEvalCached(state);
     return base + Math.round((color === RED ? st : -st) * ctx.evalW);
   }
 
@@ -5622,6 +5738,13 @@ function fxAnim(el, mode) {
     }
   }
 
+  var DIRS4 = [[-1, 0], [1, 0], [0, -1], [0, 1]];
+  var HORSE_OFF = [[-2, -1], [-2, 1], [2, -1], [2, 1], [-1, -2], [1, -2], [-1, 2], [1, 2]];
+  var HORSE_MOVES = [[-2, -1, -1, 0], [-2, 1, -1, 0], [2, -1, 1, 0], [2, 1, 1, 0],
+                     [-1, -2, 0, -1], [1, -2, 0, -1], [-1, 2, 0, 1], [1, 2, 0, 1]];
+  var ELEPHANT_MOVES = [[-2, -2], [-2, 2], [2, -2], [2, 2]];
+  var ADVISOR_MOVES = [[-1, -1], [-1, 1], [1, -1], [1, 1]];
+
   // color 的将帅是否被攻击（车/炮/马/兵 + 将帅照面；仕象在真实对局中够不到对方将帅）
   function kingAttacked(state, color) {
     var sq = state.sq;
@@ -5644,7 +5767,7 @@ function fxAnim(el, mode) {
     }
 
     // 车（第一子）/ 炮（隔一子）四向射线
-    var dirs = [[-1, 0], [1, 0], [0, -1], [0, 1]];
+    var dirs = DIRS4;
     for (var d = 0; d < 4; d++) {
       var seen = 0;
       var r = kr + dirs[d][0];
@@ -5665,8 +5788,7 @@ function fxAnim(el, mode) {
     }
 
     // 马：敌马位置 + 马腿
-    var horseOffsets = [[-2, -1], [-2, 1], [2, -1], [2, 1],
-                        [-1, -2], [1, -2], [-1, 2], [1, 2]];
+    var horseOffsets = HORSE_OFF;
     for (var h = 0; h < 8; h++) {
       var dr = horseOffsets[h][0];
       var dc = horseOffsets[h][1];
@@ -5712,7 +5834,7 @@ function fxAnim(el, mode) {
       var r = (idx / 9) | 0;
       var c = idx % 9;
       var type = Math.abs(code);
-      var dirs = [[-1, 0], [1, 0], [0, -1], [0, 1]];
+      var dirs = DIRS4;
       var d, tr, tc;
 
       if (type === 4 || type === 6) { // 车 / 炮
@@ -5739,8 +5861,7 @@ function fxAnim(el, mode) {
           }
         }
       } else if (type === 5) { // 马
-        var horseMoves = [[-2, -1, -1, 0], [-2, 1, -1, 0], [2, -1, 1, 0], [2, 1, 1, 0],
-                          [-1, -2, 0, -1], [1, -2, 0, -1], [-1, 2, 0, 1], [1, 2, 0, 1]];
+        var horseMoves = HORSE_MOVES;
         for (var h = 0; h < 8; h++) {
           tr = r + horseMoves[h][0];
           tc = c + horseMoves[h][1];
@@ -5749,7 +5870,7 @@ function fxAnim(el, mode) {
           push(idx, tr, tc);
         }
       } else if (type === 3) { // 相/象
-        var elephantMoves = [[-2, -2], [-2, 2], [2, -2], [2, 2]];
+        var elephantMoves = ELEPHANT_MOVES;
         for (var e = 0; e < 4; e++) {
           tr = r + elephantMoves[e][0];
           tc = c + elephantMoves[e][1];
@@ -5760,7 +5881,7 @@ function fxAnim(el, mode) {
           push(idx, tr, tc);
         }
       } else if (type === 2) { // 仕/士
-        var advisorMoves = [[-1, -1], [-1, 1], [1, -1], [1, 1]];
+        var advisorMoves = ADVISOR_MOVES;
         for (var a = 0; a < 4; a++) {
           tr = r + advisorMoves[a][0];
           tc = c + advisorMoves[a][1];
@@ -5830,9 +5951,15 @@ function fxAnim(el, mode) {
   function qsearch(state, color, alpha, beta, ply, ctx, legalPre) {
     ctx.nodes++;
     checkDeadline(ctx);
-    var moves = legalPre || genLegal(state, color, false);
-    if (moves.length === 0) return -MATE + ply; // 将死/困毙
     var inCheck = kingAttacked(state, color);
+    // 非将军时只生成吃子着（快得多）；无吃子时才全生成判困毙
+    var moves = legalPre || genLegal(state, color, !inCheck);
+    if (moves.length === 0) {
+      if (!inCheck && !legalPre && genLegal(state, color, false).length > 0) {
+        return evalLeaf(state, color, ctx);
+      }
+      return -MATE + ply; // 将死/困毙
+    }
     var standPat = evalLeaf(state, color, ctx);
     var best;
     if (!inCheck) {
@@ -5846,7 +5973,7 @@ function fxAnim(el, mode) {
     }
     var candidates = inCheck ? moves : moves.filter(function (move) {
       return state.sq[move & 127] !== 0;
-    });
+    }); // legalPre 传入时含安静着，仍过滤
     candidates = orderMoves(state, candidates, ctx, ply, 0);
     var foe = opponent(color);
     for (var i = 0; i < candidates.length; i++) {
@@ -5888,17 +6015,30 @@ function fxAnim(el, mode) {
       }
     }
 
-    var moves = genLegal(state, color, false);
-    if (moves.length === 0) return -MATE + ply;
     if (depth <= 0) {
       return ctx.quiescence
-        ? qsearch(state, color, alpha, beta, ply, ctx, moves)
+        ? qsearch(state, color, alpha, beta, ply, ctx, null)
         : evalLeaf(state, color, ctx);
     }
+    var moves = genLegal(state, color, false);
+    if (moves.length === 0) return -MATE + ply;
 
     moves = orderMoves(state, moves, ctx, ply, ttMove);
     var foe = opponent(color);
     var inCheckNow = ply > 0 && depth >= 2 && kingAttacked(state, color);
+    // 空着剪枝：深度>=4、非将军、静态评估已达 beta 时跳过一手试探，
+    // 对方仍破不了 beta 则剪枝（象棋残局慎用：子力少时禁用防逼和/困毙误判）
+    if (depth >= 4 && ply > 0 && !inCheckNow && ctx.evalW > 0) {
+      var staticEval = evalLeaf(state, color, ctx);
+      if (staticEval >= beta && Math.abs(beta) < MATE - 1000) {
+        var pieceCnt = 0;
+        for (var pi = 0; pi < 90; pi++) if (state.sq[pi]) pieceCnt++;
+        if (pieceCnt > 14) {
+          var nullScore = -search(state, foe, depth - 3, -beta, -beta + 1, ply + 1, ctx);
+          if (nullScore >= beta) return nullScore;
+        }
+      }
+    }
     var best = -Infinity;
     var bestMoveInt = moves[0];
     for (var i = 0; i < moves.length; i++) {
@@ -5936,7 +6076,7 @@ function fxAnim(el, mode) {
       }
     }
 
-    if (ctx.tt.size > 300000) ctx.tt.clear();
+    if (ctx.tt.size > 500000) ctx.tt.clear();
     var storeScore = best;
     if (storeScore > MATE - 1000) storeScore += ply;
     else if (storeScore < -MATE + 1000) storeScore -= ply;
@@ -6085,7 +6225,7 @@ function fxAnim(el, mode) {
       nodes: 0,
       deadline: Date.now() + timeMs,
       nodeCap: nodeCap,
-      tt: new Map(),
+      tt: ttFor(evalW, quiescence),
       killers: [],
       history: new Int32Array(90 * 90),
       quiescence: quiescence,
@@ -6102,13 +6242,20 @@ function fxAnim(el, mode) {
       } else {
         // 迭代加深：逐层加深，超时保留上一层已完成结果
         var preferred = 0;
+        var searchStart = Date.now();
         for (var d = 1; d <= depth; d++) {
+          var layerStart = Date.now();
           var layer = rootSearch(state, color, d, ctx, false, preferred);
+          var layerMs = Date.now() - layerStart;
           if (layer) {
             result = layer;
             preferred = layer.move;
           }
           if (result && Math.abs(result.score) > MATE - 1000) break; // 已见杀
+          // 时间管理：下一层通常是本层 3-5 倍，预估超预算就不开新层，
+          // 避免每步都烧满时限（专业段慢的主因），棋力取已完成最深层
+          var elapsed = Date.now() - searchStart;
+          if (elapsed + layerMs * 3 > timeMs) break;
           if (Date.now() > ctx.deadline) break;
         }
       }
@@ -6312,6 +6459,9 @@ function fxAnim(el, mode) {
     var history = [];         // {board, turn, lastMove}
     var gameOver = false;
     var aiTimer = null;
+    var aiWorker = null;      // Web Worker（AI 思考不卡界面），失败回退主线程
+    var aiWorkerFailed = false;
+    var aiRequestId = 0;      // 递增请求号，悔棋/重开后旧结果作废
     var timer = null; // 每步倒计时（ChessFX.moveTimer，缺失时为 null）
     var moveCount = 0;
     var winner = null;      // 终局胜方（将死/困毙/超时/认输），未终局为 null
@@ -6886,7 +7036,7 @@ function fxAnim(el, mode) {
       if (gameOver) return;
       gameOver = true;
       winner = opponent(sideId);
-      if (aiTimer) { clearTimeout(aiTimer); aiTimer = null; }
+      cancelAiRequest();
       // 联机时我方超时：以认输消息通知对方同步判负（无超时消息类型）
       if (mode === 'online' && onlineConnected && onlineSession &&
           sideId === myColor) {
@@ -6903,6 +7053,73 @@ function fxAnim(el, mode) {
           : winnerName + '胜！',
         playerWon ? 'win' : 'lose');
       fxPlay(playerWon ? 'win' : 'lose');
+    }
+
+    // AI 着法请求：优先 Web Worker（Blob 内联本引擎源码），思考时界面可滚动/点按；
+    // Worker 不可用（旧浏览器/文件协议限制）自动回退主线程同步计算。
+    function ensureAiWorker() {
+      if (aiWorker || aiWorkerFailed) return aiWorker;
+      try {
+        if (typeof Worker === 'undefined' || typeof Blob === 'undefined' ||
+            typeof URL === 'undefined' || !URL.createObjectURL) {
+          aiWorkerFailed = true; return null;
+        }
+        var src = null;
+        var scripts = document.querySelectorAll('script');
+        for (var i = 0; i < scripts.length; i++) {
+          var txt = scripts[i].textContent || '';
+          if (txt.indexOf('inline: games/xiangqi.js') >= 0 ||
+              txt.indexOf('XiangqiEngine') >= 0 && txt.indexOf('OPENING_BOOK') >= 0) {
+            src = txt; break;
+          }
+        }
+        if (!src) { aiWorkerFailed = true; return null; }
+        var handler = '\nself.onmessage=function(e){var d=e.data;' +
+          'try{var mv=self.XiangqiEngine.bestMove(d.board,d.color,d.difficulty);' +
+          'self.postMessage({id:d.id,move:mv});}' +
+          'catch(err){self.postMessage({id:d.id,move:null,error:String(err)});}};';
+        aiWorker = new Worker(URL.createObjectURL(
+          new Blob([src + handler], { type: 'text/javascript' })));
+        aiWorker.onerror = function () { aiWorkerFailed = true; };
+      } catch (e) {
+        aiWorkerFailed = true; aiWorker = null;
+      }
+      return aiWorker;
+    }
+
+    function requestAiMove() {
+      var requestId = ++aiRequestId;
+      var snapshot = board;
+      var level = difficulty;
+      function apply(mv) {
+        if (requestId !== aiRequestId) return; // 已悔棋/重开/销毁，旧结果作废
+        if (gameOver || !isAiTurn()) return;
+        if (mv) doMove(mv);
+      }
+      aiTimer = setTimeout(function () {
+        aiTimer = null;
+        if (gameOver || !isAiTurn()) return;
+        var worker = ensureAiWorker();
+        if (!worker) { apply(bestMove(snapshot, BLACK, level)); return; }
+        var done = false;
+        worker.onmessage = function (e) {
+          if (!e.data || e.data.id !== requestId || done) return;
+          done = true;
+          if (e.data.move) apply(e.data.move);
+          else apply(bestMove(snapshot, BLACK, level)); // Worker 异常回退
+        };
+        try {
+          worker.postMessage({ id: requestId, board: snapshot, color: BLACK, difficulty: level });
+        } catch (e) {
+          aiWorkerFailed = true;
+          apply(bestMove(snapshot, BLACK, level));
+        }
+      }, 280);
+    }
+
+    function cancelAiRequest() {
+      aiRequestId++;
+      cancelAiRequest();
     }
 
     function afterMove(mover, moveInfo) {
@@ -6937,12 +7154,7 @@ function fxAnim(el, mode) {
       }
       if (isAiTurn()) {
         status.textContent = 'AI（' + difficultyName() + '）思考中…';
-        aiTimer = setTimeout(function () {
-          aiTimer = null;
-          if (gameOver || !isAiTurn()) return;
-          var mv = bestMove(board, BLACK, difficulty);
-          if (mv) doMove(mv);
-        }, 280);
+        requestAiMove();
       }
     }
 
@@ -7013,7 +7225,7 @@ function fxAnim(el, mode) {
     }
 
     function reset(newMode) {
-      if (aiTimer) { clearTimeout(aiTimer); aiTimer = null; }
+      cancelAiRequest();
       if (newMode) mode = newMode;
       board = initialBoard();
       turn = RED;
@@ -7039,7 +7251,7 @@ function fxAnim(el, mode) {
     // （通常退 AI+玩家两步；若 AI 尚未落子或玩家刚将死 AI，只退玩家一步），
     // 双人/联机退一步。调用方负责联机时的请求/确认流程。
     function performUndo() {
-      if (aiTimer) { clearTimeout(aiTimer); aiTimer = null; }
+      cancelAiRequest();
       if (history.length === 0) return false;
       var steps = 0;
       var snap = null;
@@ -7065,13 +7277,7 @@ function fxAnim(el, mode) {
       // 若退完仍是 AI 回合（例如只走了 AI 一步的异常情况），让 AI 重新走
       if (isAiTurn()) {
         render('AI（' + difficultyName() + '）思考中…');
-        aiTimer = setTimeout(function () {
-          aiTimer = null;
-          if (!gameOver && isAiTurn()) {
-            var mv = bestMove(board, BLACK, difficulty);
-            if (mv) doMove(mv);
-          }
-        }, 280);
+        requestAiMove();
       } else {
         render(turnText() + ' · 已悔棋');
       }
@@ -7170,7 +7376,7 @@ function fxAnim(el, mode) {
       winner = opponent(loserColor);
       selected = null;
       selectedMoves = [];
-      if (aiTimer) { clearTimeout(aiTimer); aiTimer = null; }
+      cancelAiRequest();
       render(text);
       var won = winner === myColor;
       fxBanner(boardViewport, won ? '你赢了！' : '对方获胜', won ? 'win' : 'lose');
@@ -7383,7 +7589,8 @@ function fxAnim(el, mode) {
     return {
       destroy: function () {
         destroyed = true;
-        if (aiTimer) clearTimeout(aiTimer);
+        cancelAiRequest();
+        if (aiWorker) { aiWorker.terminate(); aiWorker = null; }
         if (timer) timer.destroy();
         if (onlinePanel) onlinePanel.destroy();
         container.innerHTML = '';
@@ -7416,6 +7623,7 @@ function fxAnim(el, mode) {
     module.exports = api;
   }
 
+  if (global) global.XiangqiEngine = api; // Web Worker 内取引擎
   if (global && typeof global.document !== 'undefined') {
     global.Games = global.Games || {};
     global.Games.xiangqi = {
@@ -7425,7 +7633,7 @@ function fxAnim(el, mode) {
       mount: mount
     };
   }
-})(typeof window !== 'undefined' ? window : null);
+})(typeof window !== 'undefined' ? window : (typeof self !== 'undefined' ? self : null));
 </script>
 <script>
 /* inline: games/jungle.js */
