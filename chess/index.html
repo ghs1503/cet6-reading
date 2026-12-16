@@ -7000,6 +7000,28 @@ function fxAnim(el, mode) {
       'position:absolute;inset:0;display:grid;' +
       'grid-template-columns:repeat(9,1fr);grid-template-rows:repeat(10,1fr);';
     boardWrap.appendChild(grid);
+    // 对方上一步轨迹层：箭头/起点圈/落点光圈，盖在棋子之上但不挡点击
+    var moveStyle = document.createElement('style');
+    moveStyle.textContent =
+      '@keyframes xq-trail-flow{to{stroke-dashoffset:-0.42}}' +
+      '@keyframes xq-last-pulse{0%,100%{transform:scale(1);filter:brightness(1.12)}' +
+      '50%{transform:scale(1.09);filter:brightness(1.38)}}' +
+      '@keyframes xq-ring-pulse{0%,100%{opacity:.95}50%{opacity:.45}}' +
+      '.xq-trail-line{animation:xq-trail-flow .55s linear infinite}' +
+      '.xq-last-ring{animation:xq-ring-pulse 1s ease-in-out infinite}' +
+      '.xq-last-opponent{animation:xq-last-pulse .9s ease-in-out infinite}' +
+      'html.chessfx-anim-off .xq-trail-line,html.chessfx-anim-off .xq-last-ring,' +
+      'html.chessfx-anim-off .xq-last-opponent{animation:none!important}' +
+      '@media (prefers-reduced-motion:reduce){.xq-trail-line,.xq-last-ring,' +
+      '.xq-last-opponent{animation:none!important}}';
+    root.appendChild(moveStyle);
+    var moveSvg = document.createElementNS(svgNS, 'svg');
+    moveSvg.setAttribute('viewBox', '0 0 9 10');
+    moveSvg.setAttribute('preserveAspectRatio', 'none');
+    moveSvg.setAttribute('class', 'xq-move-trail');
+    moveSvg.style.cssText =
+      'position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:6;';
+    boardWrap.appendChild(moveSvg);
     boardViewport.appendChild(boardWrap);
     root.appendChild(boardViewport);
     // 双人联机面板挂载点（棋盘下方，mount 末尾判空后挂 ChessOnline 面板）
@@ -7228,6 +7250,77 @@ function fxAnim(el, mode) {
         .forEach(function (b) { b.style.borderColor = t.ui.btnBorder; });
     }
 
+    // 上一步是不是对方走的：人机看 AI 方、联机看非我方、双人两边都标记
+    function lastMoveIsOpponent() {
+      if (!lastMove) return false;
+      var pc = board[lastMove.to.r] && board[lastMove.to.r][lastMove.to.c];
+      if (!pc) return false;
+      if (mode === 'ai') return pc.color === aiColor();
+      if (mode === 'online') return pc.color !== myColor;
+      return true;
+    }
+    // 画对方上一步轨迹：起点虚线圈 + 粗箭头（白色描边垫底）+ 沿途圆点 + 落点光圈
+    function drawMoveTrail(flip) {
+      while (moveSvg.firstChild) moveSvg.removeChild(moveSvg.firstChild);
+      if (!lastMove || !lastMoveIsOpponent()) return;
+      var mover = board[lastMove.to.r][lastMove.to.c].color;
+      var main = mover === RED ? '#e63b12' : '#1565d8';
+      function pt(sq) {
+        return { x: (flip ? 8 - sq.c : sq.c) + 0.5,
+                 y: (flip ? 9 - sq.r : sq.r) + 0.5 };
+      }
+      function el(name, attrs) {
+        var e = document.createElementNS(svgNS, name);
+        Object.keys(attrs).forEach(function (k) { e.setAttribute(k, attrs[k]); });
+        moveSvg.appendChild(e);
+        return e;
+      }
+      var a = pt(lastMove.from), b = pt(lastMove.to);
+      var dx = b.x - a.x, dy = b.y - a.y;
+      var len = Math.sqrt(dx * dx + dy * dy) || 1;
+      var ux = dx / len, uy = dy / len;
+      // 箭头终点收在落点棋子边缘外，箭头指向棋子
+      var ex = b.x - ux * 0.46, ey = b.y - uy * 0.46;
+      var sx = a.x + ux * 0.30, sy = a.y + uy * 0.30;
+      var defs = el('defs', {});
+      var marker = document.createElementNS(svgNS, 'marker');
+      marker.setAttribute('id', 'xq-trail-arrow');
+      marker.setAttribute('viewBox', '0 0 10 10');
+      marker.setAttribute('refX', '8'); marker.setAttribute('refY', '5');
+      marker.setAttribute('markerWidth', '3.2'); marker.setAttribute('markerHeight', '3.2');
+      marker.setAttribute('orient', 'auto-start-reverse');
+      var tri = document.createElementNS(svgNS, 'path');
+      tri.setAttribute('d', 'M0,0 L10,5 L0,10 z');
+      tri.setAttribute('fill', main);
+      tri.setAttribute('stroke', '#fff'); tri.setAttribute('stroke-width', '1.2');
+      marker.appendChild(tri); defs.appendChild(marker);
+      // 起点：虚线圈 + 中心点，标明从哪来
+      el('circle', { cx: a.x, cy: a.y, r: 0.34, fill: 'rgba(255,255,255,.35)',
+        stroke: main, 'stroke-width': 0.07, 'stroke-dasharray': '0.14 0.09',
+        'class': 'xq-last-ring' });
+      el('circle', { cx: a.x, cy: a.y, r: 0.09, fill: main,
+        stroke: '#fff', 'stroke-width': 0.035 });
+      // 轨迹线：白描边垫底 + 彩色虚线流动
+      el('line', { x1: sx, y1: sy, x2: ex, y2: ey, stroke: '#fff',
+        'stroke-width': 0.20, 'stroke-linecap': 'round', opacity: 0.85 });
+      el('line', { x1: sx, y1: sy, x2: ex, y2: ey, stroke: main,
+        'stroke-width': 0.115, 'stroke-linecap': 'round',
+        'stroke-dasharray': '0.24 0.18', 'marker-end': 'url(#xq-trail-arrow)',
+        'class': 'xq-trail-line' });
+      // 沿途轨迹点（长距离更明显）
+      var dots = Math.max(0, Math.floor(len) - 1);
+      for (var di = 1; di <= dots; di++) {
+        var f = di / (dots + 1);
+        el('circle', { cx: a.x + dx * f, cy: a.y + dy * f, r: 0.075,
+          fill: '#ffd54f', stroke: main, 'stroke-width': 0.03, opacity: 0.95 });
+      }
+      // 落点：双层光圈
+      el('circle', { cx: b.x, cy: b.y, r: 0.47, fill: 'none',
+        stroke: '#ffb300', 'stroke-width': 0.085, 'class': 'xq-last-ring' });
+      el('circle', { cx: b.x, cy: b.y, r: 0.40, fill: 'none',
+        stroke: main, 'stroke-width': 0.045, opacity: 0.9 });
+    }
+
     function render(statusText) {
       var t = THEMES[theme];
       // 模式/难度/主题按钮高亮（配色随主题）
@@ -7273,10 +7366,14 @@ function fxAnim(el, mode) {
           cell.innerHTML = '';
           cell.style.background = '';
 
-          if (lastMove &&
-              ((lastMove.from.r === rr && lastMove.from.c === cc) ||
-               (lastMove.to.r === rr && lastMove.to.c === cc))) {
-            cell.style.background = t.lastMove;
+          var isLastFrom = lastMove && lastMove.from.r === rr && lastMove.from.c === cc;
+          var isLastTo = lastMove && lastMove.to.r === rr && lastMove.to.c === cc;
+          if (isLastFrom || isLastTo) {
+            cell.style.background = lastMoveIsOpponent()
+              ? (isLastTo
+                  ? 'radial-gradient(circle,rgba(255,179,0,.75) 0 55%,rgba(255,87,34,.45) 72%,transparent 78%)'
+                  : 'radial-gradient(circle,rgba(255,213,79,.65) 0 45%,transparent 72%)')
+              : t.lastMove;
             cell.style.borderRadius = '50%';
           } else {
             cell.style.borderRadius = '';
@@ -7285,8 +7382,10 @@ function fxAnim(el, mode) {
           var p = board[rr][cc];
           if (p) {
             var disc = document.createElement('div');
-            disc.className = 'xq-piece' + (isSel ? ' chessfx-breath' : '');
             var isSel = selected && selected.r === rr && selected.c === cc;
+            var isOppLast = isLastTo && lastMoveIsOpponent();
+            disc.className = 'xq-piece' + (isSel ? ' chessfx-breath' : '') +
+              (isOppLast ? ' xq-last-opponent' : '');
             var pc = t.pieces[p.color];
             disc.textContent = GLYPH[p.color][p.type];
             disc.style.cssText =
@@ -7295,11 +7394,15 @@ function fxAnim(el, mode) {
               'font-size:clamp(18px,7vw,36px);font-weight:700;line-height:1;' +
               'font-family:"STKaiti","KaiTi","PingFang SC",serif;' +
               'color:' + pc.ink + ';' +
-              'background:' + pc.bg + ';' +
-              'border:2px solid ' + pc.border + ';' +
+              'background:' + (isOppLast
+                ? 'radial-gradient(circle at 35% 30%,#fffde7,#ffe082 55%,#ffb300)'
+                : pc.bg) + ';' +
+              'border:' + (isOppLast ? '3px solid #e65100' : '2px solid ' + pc.border) + ';' +
               'box-shadow:' + (isSel
                 ? t.selectedShadow
-                : 'inset 0 0 0 2px ' + pc.inner + ',' + t.pieceDrop) + ';' +
+                : isOppLast
+                  ? '0 0 0 3px #fff,0 0 0 6px #ff8f00,0 0 18px 7px rgba(255,143,0,.85),0 3px 8px rgba(0,0,0,.45)'
+                  : 'inset 0 0 0 2px ' + pc.inner + ',' + t.pieceDrop) + ';' +
               'box-sizing:border-box;pointer-events:none;';
             cell.appendChild(disc);
           }
@@ -7323,6 +7426,8 @@ function fxAnim(el, mode) {
           }
         }
       }
+
+      drawMoveTrail(flip);
 
       if (statusText) status.textContent = statusText;
 
@@ -7990,7 +8095,6 @@ function fxAnim(el, mode) {
     };
   }
 })(typeof window !== 'undefined' ? window : (typeof self !== 'undefined' ? self : null));
-
 </script>
 <script>
 'use strict';
