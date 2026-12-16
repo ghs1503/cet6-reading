@@ -466,11 +466,17 @@ function tongDot(x,y,r,c){
        + '<circle cx="'+x+'" cy="'+y+'" r="'+Math.max(1.2,r*.2)+'" fill="'+c+'"/>';
 }
 function bamboo(x,y,h,c){
-  var w=h*.34;
-  return '<g><rect x="'+(x-w/2)+'" y="'+(y-h/2)+'" width="'+w+'" height="'+h+'" rx="'+(w/2)+'" fill="'+c+'"/>'
-       + '<rect x="'+(x-w/2)+'" y="'+(y-1.1)+'" width="'+w+'" height="2.2" fill="#fbf6e7"/>'
-       + '<rect x="'+(x-w/2+1.2)+'" y="'+(y-h/2+2)+'" width="1.6" height="'+(h-4)+'" rx=".8" fill="rgba(255,255,255,.45)"/>'
-       + '<path d="M'+x+' '+(y-h/2)+' q-5 -4 -8 -3 M'+x+' '+(y-h/2)+' q5 -4 8 -3" stroke="'+c+'" stroke-width="1.7" fill="none" stroke-linecap="round"/></g>';
+  /* 正规竹节（线刻风）：描边竹竿身 + 中间竹节横纹 + 竖向竹纹，无叶无须 */
+  var w=Math.max(5.4,h*.34),hw=w/2,y0=y-h/2,y1=y+h/2,sw=h>=21?2.5:2;
+  var rim=h>=19
+    ? '<path d="M'+(x-hw+1.6)+' '+(y0+3.6)+' L'+(x+hw-1.6)+' '+(y0+3.6)+' M'+(x-hw+1.6)+' '+(y1-3.6)+' L'+(x+hw-1.6)+' '+(y1-3.6)+'" stroke="'+c+'" stroke-width="1.4" stroke-linecap="round" opacity=".75"/>'
+    : '';
+  return '<g fill="none" stroke="'+c+'">'
+    + '<rect x="'+(x-hw)+'" y="'+y0+'" width="'+w+'" height="'+h+'" rx="'+hw+'" stroke-width="'+sw+'"/>'
+    + '<path d="M'+(x-hw)+' '+y+' L'+(x+hw)+' '+y+'" stroke-width="'+(sw*.9)+'"/>'
+    + '<path d="M'+x+' '+(y0+3)+' L'+x+' '+(y1-3)+'" stroke-width="1.2" opacity=".5"/>'
+    + rim
+    + '</g>';
 }
 var P2=[[30,24],[30,60]],P3=[[18,20],[30,42],[42,64]],
     P4=[[19,24],[41,24],[19,60],[41,60]],
@@ -501,16 +507,16 @@ function tongFace(r){
   }).join("");
 }
 function tiaoFace(r){
-  if(r===1){ /* 一条：鸟（幺鸡） */
-    return '<path d="M14 66 Q30 58 46 66" stroke="'+TILE_GREEN+'" stroke-width="3" fill="none" stroke-linecap="round"/>'
-      + '<path d="M22 62 L12 76 M26 60 L20 77 M30 59 L28 77" stroke="'+TILE_RED+'" stroke-width="3" fill="none" stroke-linecap="round"/>'
-      + '<ellipse cx="31" cy="46" rx="13" ry="16" fill="'+TILE_GREEN+'" transform="rotate(-14 31 46)"/>'
-      + '<ellipse cx="28" cy="48" rx="7.5" ry="11" fill="'+TILE_BLUE+'" transform="rotate(-14 28 48)"/>'
-      + '<circle cx="40" cy="27" r="8" fill="'+TILE_GREEN+'"/>'
-      + '<path d="M47 25 L56 29 L47 33 Z" fill="'+TILE_RED+'"/>'
-      + '<path d="M36 20 Q34 11 28 9 M40 19 Q41 10 36 7" stroke="'+TILE_RED+'" stroke-width="2.6" fill="none" stroke-linecap="round"/>'
-      + '<circle cx="42" cy="26" r="1.9" fill="#fff"/><circle cx="42.4" cy="26" r="1" fill="'+TILE_BLACK+'"/>'
-      + '<path d="M30 61 L29 67 M36 60 L37 66" stroke="'+TILE_BLACK+'" stroke-width="2" stroke-linecap="round"/>';
+  if(r===1){ /* 一条：简洁幺鸡（栖枝小鸟） */
+    return '<path d="M25 50 L10 67 Q21 66 28 57 Z" fill="'+TILE_BLUE+'"/>'
+      + '<path d="M27 54 L15 70 Q24 67 29 60 Z" fill="'+TILE_RED+'" opacity=".85"/>'
+      + '<path d="M28 63 Q17 49 26 35 Q33 24 43 30 Q49 41 43 54 Q37 65 28 63 Z" fill="'+TILE_GREEN+'"/>'
+      + '<ellipse cx="32" cy="48" rx="5.2" ry="8.6" fill="#fbf6e7" opacity=".92" transform="rotate(-16 32 48)"/>'
+      + '<circle cx="42" cy="26" r="8.6" fill="'+TILE_GREEN+'"/>'
+      + '<path d="M50 24 L58 28 L50 32 Z" fill="'+TILE_RED+'"/>'
+      + '<circle cx="44" cy="24.5" r="1.7" fill="'+TILE_BLACK+'"/>'
+      + '<path d="M12 69 Q30 64 48 69" stroke="'+TILE_GREEN+'" stroke-width="3" fill="none" stroke-linecap="round"/>'
+      + '<path d="M31 62 L30 67 M37 61 L38 66.5" stroke="'+TILE_BLACK+'" stroke-width="1.8" stroke-linecap="round"/>';
   }
   var pos=r===7?[[30,13],[19,34],[41,34],[19,53],[41,53],[19,72],[41,72]]:POS[r];
   var h=r<=4?30:r===5?26:r<=7?21:16.5;
