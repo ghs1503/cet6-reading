@@ -401,7 +401,9 @@ body.game-open .game-foot-hint{display:none!important}
         else if (lang.indexOf('zh') === 0) score = 40;
         else if (/chinese|中文|普通话|mandarin/i.test(name)) score = 30;
         if (score >= 0) {
-          if (/xiaoxiao|xiaoyi|yunxi|yunyang|tingting|meijia|sin-ji|晓晓|晓伊|云希/i.test(name)) score += 5;
+          // 浑厚雄厚：优先中文男声（云希/云扬/云健/康康等），女声降权
+          if (/yunxi|yunyang|yunjian|yunfeng|kangkang|云希|云扬|云健|云枫|康康/i.test(name)) score += 12;
+          else if (/xiaoxiao|xiaoyi|tingting|meijia|sin-ji|晓晓|晓伊|婷婷|美佳/i.test(name)) score -= 6;
           if (v.default) score += 1;
           if (score > bestScore) { bestScore = score; best = v; }
         }
@@ -441,8 +443,8 @@ body.game-open .game-foot-hint{display:none!important}
       } catch (e) { /* 忽略 */ }
       var u = new Utter(String(text));
       u.lang = 'zh-CN';
-      u.rate = 1.0;
-      u.pitch = 1.0;
+      u.rate = 0.82; // 语速放慢，字正腔圆
+      u.pitch = 0.55; // 音调压低，浑厚雄厚的低音男声感
       u.volume = 1.0;
       var voice = pickChineseVoice(synth);
       if (voice) u.voice = voice;
