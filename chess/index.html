@@ -6555,7 +6555,18 @@ function fxAnim(el, mode) {
   function mount(container) {
     var board = initialBoard();
     var turn = RED;
-    var mode = 'ai'; // 'ai' = AI 执黑（玩家执红），'2p' = 双人，'online' = 双人联机
+    var mode = 'ai'; // 'ai' = 人机（可选边），'2p' = 双人，'online' = 双人联机
+    var humanColor = RED; // 人机选边：RED=我执红先手，BLACK=我执黑后手（AI 执红先行、棋盘翻转）
+    try {
+      var storeSide = themeStorage();
+      if (storeSide && storeSide.getItem('xiangqi-human-color') === 'black') humanColor = BLACK;
+    } catch (e) { humanColor = RED; }
+    function aiColor() { return humanColor === RED ? BLACK : RED; }
+    // 棋盘翻转视角：人机执黑 / 联机客人执黑时黑方在下
+    function flipped() {
+      return (mode === 'ai' && humanColor === BLACK) ||
+        (mode === 'online' && myColor === BLACK);
+    }
     var difficulty = 'intermediate'; // AI 难度，默认中级
     var theme = loadTheme(); // 主题（localStorage 持久化，默认经典木纹）
     var selected = null;      // {r,c}
@@ -6606,13 +6617,17 @@ function fxAnim(el, mode) {
       return b;
     }
 
-    var btnAi = makeButton('AI 执黑');
+    var btnAi = makeButton('人机对弈');
+    var btnRed = makeButton('🔴 我执红·先手');
+    var btnBlack = makeButton('⚫ 我执黑·后手');
     var btn2p = makeButton('双人对弈');
     var btnUndo = makeButton('悔棋');
     var btnRestart = makeButton('重开');
     var btnResign = makeButton('认输');
     btnResign.style.display = 'none'; // 仅联机模式显示（render 中切换）
     bar.appendChild(btnAi);
+    bar.appendChild(btnRed);
+    bar.appendChild(btnBlack);
     bar.appendChild(btn2p);
     bar.appendChild(btnUndo);
     bar.appendChild(btnRestart);
@@ -6882,7 +6897,7 @@ function fxAnim(el, mode) {
       var steps = document.createElement('div');
       steps.style.cssText = 'background:#fff3d6;border:2px solid #f0c75e;border-radius:12px;' +
         'padding:10px 14px;margin-bottom:12px;font-size:15px;';
-      ["1️⃣ 红方先走（人机时你执红、AI 执黑），点一颗自己的棋子，圆点是能走的位置、红圈是能吃的子", "2️⃣ 每种棋子走法不同：车直来直去、马走日字、炮隔一子打（详见下面）", "3️⃣ 把对方的将/帅逼到无路可逃（将死或困毙），你就赢了"].forEach(function (line) {
+      ["1️⃣ 红方先走（人机时可点「我执红·先手」或「我执黑·后手」选边，选黑时棋盘翻转、AI 执红先行），点一颗自己的棋子，圆点是能走的位置、红圈是能吃的子", "2️⃣ 每种棋子走法不同：车直来直去、马走日字、炮隔一子打（详见下面）", "3️⃣ 把对方的将/帅逼到无路可逃（将死或困毙），你就赢了"].forEach(function (line) {
         var d = document.createElement('div');
         d.textContent = line;
         d.style.cssText = 'margin:4px 0;';
@@ -6948,7 +6963,7 @@ function fxAnim(el, mode) {
     }
 
     function isAiTurn() {
-      return mode === 'ai' && turn === BLACK && !gameOver;
+      return mode === 'ai' && turn === aiColor() && !gameOver;
     }
 
 
@@ -7023,7 +7038,7 @@ function fxAnim(el, mode) {
       diffLabel.style.color = t.ui.label;
       themeLabel.style.color = t.ui.label;
       playHint.style.color = t.ui.hint;
-      [btnAi, btn2p, btnUndo, btnRestart, btnResign, btnRules]
+      [btnAi, btnRed, btnBlack, btn2p, btnUndo, btnRestart, btnResign, btnRules]
         .concat(diffButtons.map(function (d) { return d.btn; }))
         .concat(themeButtons.map(function (d) { return d.btn; }))
         .forEach(function (b) { b.style.borderColor = t.ui.btnBorder; });
@@ -7038,6 +7053,10 @@ function fxAnim(el, mode) {
         btn.style.fontWeight = active ? '700' : '400';
       }
       paintButton(btnAi, mode === 'ai');
+      paintButton(btnRed, mode === 'ai' && humanColor === RED);
+      paintButton(btnBlack, mode === 'ai' && humanColor === BLACK);
+      btnRed.style.display = mode === 'ai' ? '' : 'none';
+      btnBlack.style.display = mode === 'ai' ? '' : 'none';
       paintButton(btn2p, mode === '2p');
       paintButton(btnResign, false);
       btnResign.style.display = mode === 'online' ? '' : 'none';
@@ -7047,6 +7066,17 @@ function fxAnim(el, mode) {
       diffButtons.forEach(function (pair) { paintButton(pair.btn, pair.id === difficulty); });
       proSelect.value = difficulty.indexOf('pro') === 0 ? difficulty : '';
       themeButtons.forEach(function (pair) { paintButton(pair.btn, pair.id === theme); });
+
+      // 翻转视角：按显示顺序重排格子（点击绑定的是逻辑坐标，不受影响）；
+      // 楚河/漢界左右互换，与旋转后的棋盘一致
+      var flip = flipped();
+      for (var dr = 0; dr < 10; dr++) {
+        for (var dc = 0; dc < 9; dc++) {
+          grid.appendChild(cells[flip ? 9 - dr : dr][flip ? 8 - dc : dc]);
+        }
+      }
+      riverEls[0].style.left = flip ? '68%' : '18%';
+      riverEls[1].style.left = flip ? '18%' : '68%';
 
       var targets = {};
       selectedMoves.forEach(function (m) {
@@ -7121,7 +7151,10 @@ function fxAnim(el, mode) {
     }
 
     function turnText() {
-      if (mode === 'ai') return turn === RED ? '红方走（你）' : '黑方走（AI）';
+      if (mode === 'ai') {
+        return (turn === RED ? '红方走（' : '黑方走（') +
+          (turn === humanColor ? '你）' : 'AI）');
+      }
       if (mode === 'online') {
         var who = turn === myColor ? '你' : '对方';
         return (turn === RED ? '红方走（' : '黑方走（') + who + '）';
@@ -7133,7 +7166,11 @@ function fxAnim(el, mode) {
       if (!to || !cells[to.r] || !cells[to.r][to.c]) return;
       var cellEl = cells[to.r][to.c];
       fxAnim(cellEl.querySelector ? cellEl.querySelector('.xq-piece') : null, 'slide');
-      if (captured) fxBurst(boardViewport, (to.c + 0.5) / 9 * 100, (to.r + 0.5) / 10 * 100);
+      if (captured) {
+        var fx = flipped() ? 8 - to.c : to.c;
+        var fy = flipped() ? 9 - to.r : to.r;
+        fxBurst(boardViewport, (fx + 0.5) / 9 * 100, (fy + 0.5) / 10 * 100);
+      }
     }
 
     // 每步倒计时超时：判超时方负（AI 思考超时同样判负）
@@ -7151,9 +7188,9 @@ function fxAnim(el, mode) {
       var winnerName = winner === RED ? '红方' : '黑方';
       render(loserName + '超时，' + winnerName + '胜');
       var playerWon = mode === '2p' ||
-        (mode === 'online' ? winner === myColor : winner === RED);
+        (mode === 'online' ? winner === myColor : winner === humanColor);
       fxBanner(boardViewport,
-        mode === 'ai' ? (winner === RED ? '你赢了！' : 'AI 获胜')
+        mode === 'ai' ? (winner === humanColor ? '你赢了！' : 'AI 获胜')
           : mode === 'online' ? (winner === myColor ? '你赢了！' : '对方获胜')
           : winnerName + '胜！',
         playerWon ? 'win' : 'lose');
@@ -7205,19 +7242,19 @@ function fxAnim(el, mode) {
         aiTimer = null;
         if (gameOver || !isAiTurn()) return;
         var worker = ensureAiWorker();
-        if (!worker) { apply(bestMove(snapshot, BLACK, level)); return; }
+        if (!worker) { apply(bestMove(snapshot, aiColor(), level)); return; }
         var done = false;
         worker.onmessage = function (e) {
           if (!e.data || e.data.id !== requestId || done) return;
           done = true;
           if (e.data.move) apply(e.data.move);
-          else apply(bestMove(snapshot, BLACK, level)); // Worker 异常回退
+          else apply(bestMove(snapshot, aiColor(), level)); // Worker 异常回退
         };
         try {
-          worker.postMessage({ id: requestId, board: snapshot, color: BLACK, difficulty: level });
+          worker.postMessage({ id: requestId, board: snapshot, color: aiColor(), difficulty: level });
         } catch (e) {
           aiWorkerFailed = true;
-          apply(bestMove(snapshot, BLACK, level));
+          apply(bestMove(snapshot, aiColor(), level));
         }
       }, 280);
     }
@@ -7238,9 +7275,9 @@ function fxAnim(el, mode) {
           '被' + how + '）共 ' + moveCount + ' 步');
         if (moveInfo) popAt(moveInfo.to, moveInfo.captured);
         var playerWon = mode === '2p' ||
-          (mode === 'online' ? st.winner === myColor : st.winner === RED);
+          (mode === 'online' ? st.winner === myColor : st.winner === humanColor);
         fxBanner(boardViewport,
-          mode === 'ai' ? (st.winner === RED ? '你赢了！' : 'AI 获胜')
+          mode === 'ai' ? (st.winner === humanColor ? '你赢了！' : 'AI 获胜')
             : mode === 'online' ? (st.winner === myColor ? '你赢了！' : '对方获胜')
             : winnerName + '胜！',
           playerWon ? 'win' : 'lose');
@@ -7353,8 +7390,16 @@ function fxAnim(el, mode) {
       if (mode === 'online') {
         render('联机对局 · ' + (myColor === RED ? '你执红先行' : '你执黑，等待红方先行') +
           (onlineConnected ? '' : '（等待对方加入）'));
+      } else if (mode === 'ai') {
+        if (humanColor === RED) {
+          render(turnText() + ' · 你执红先行');
+        } else {
+          render('你执黑后手，AI 执红先行…');
+          status.textContent = 'AI（' + difficultyName() + '）思考中…';
+          requestAiMove();
+        }
       } else {
-        render(turnText() + (mode === 'ai' ? ' · 你执红先行' : ' · 双人对弈'));
+        render(turnText() + ' · 双人对弈');
       }
     }
 
@@ -7370,7 +7415,7 @@ function fxAnim(el, mode) {
         do {
           snap = history.pop();
           steps++;
-        } while (history.length > 0 && snap.turn !== RED);
+        } while (history.length > 0 && snap.turn !== humanColor);
       } else {
         snap = history.pop();
         steps = 1;
@@ -7406,6 +7451,17 @@ function fxAnim(el, mode) {
     btnAi.addEventListener('click', function () {
       if (!guardModeSwitch()) reset('ai');
     });
+    function chooseSide(color) {
+      if (guardModeSwitch()) return;
+      humanColor = color;
+      try {
+        var store = themeStorage();
+        if (store) store.setItem('xiangqi-human-color', color === BLACK ? 'black' : 'red');
+      } catch (e) { /* 存储不可用时本次选择仍生效 */ }
+      reset('ai');
+    }
+    btnRed.addEventListener('click', function () { chooseSide(RED); });
+    btnBlack.addEventListener('click', function () { chooseSide(BLACK); });
     btn2p.addEventListener('click', function () {
       if (!guardModeSwitch()) reset('2p');
     });
