@@ -1,0 +1,1245 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>麻将 · 小柒</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../icon-192.png">
+<style>
+*{box-sizing:border-box}html,body{margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;background:#123524;color:#f3ead2;-webkit-font-smoothing:antialiased}
+a{color:#ffd98a}
+.topbar{display:flex;align-items:center;gap:10px;padding:8px 14px;background:rgba(0,0,0,.35);flex-wrap:wrap}
+.topbar h1{font-size:19px;margin:0;letter-spacing:2px}
+.topbar .sp{flex:1}
+button{font:inherit;cursor:pointer;border:1px solid rgba(255,217,138,.5);background:rgba(255,255,255,.08);color:#f3ead2;border-radius:9px;padding:6px 12px}
+button:hover{background:rgba(255,255,255,.18)}button:disabled{opacity:.45;cursor:default}
+button.primary{background:linear-gradient(180deg,#e8b64c,#c98d1f);color:#2b1c04;font-weight:700;border-color:#ffe1a0}
+#rotateTip{display:none;text-align:center;padding:8px;background:#7a4d16;color:#fff;font-size:14px}
+@media (orientation:portrait) and (max-width:700px){#rotateTip{display:block}}
+#rotateTip .ph{display:inline-block;animation:rot 1.6s ease-in-out infinite}
+@keyframes rot{0%,100%{transform:rotate(0)}50%{transform:rotate(90deg)}}
+#modeSelect{max-width:1060px;margin:18px auto;padding:0 14px}
+#modeSelect h2{text-align:center;margin:6px 0 4px}
+#modeSelect .sub{text-align:center;color:#cdbf9d;font-size:13.5px;margin-bottom:16px;line-height:1.7}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.modeCard{background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.04));border:1.5px solid rgba(255,217,138,.35);border-radius:16px;padding:16px;cursor:pointer;transition:transform .15s,border-color .15s}
+.modeCard:hover{transform:translateY(-3px);border-color:#ffd98a}
+.modeCard.sel{border-color:#ffd98a;background:linear-gradient(160deg,rgba(232,182,76,.25),rgba(255,255,255,.05));box-shadow:0 6px 24px rgba(0,0,0,.35)}
+.modeCard .mt{font-size:20px;font-weight:800;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.modeCard .tag{font-size:11px;background:#c0392b;color:#fff;border-radius:6px;padding:2px 7px;font-weight:700}
+.modeCard .tag.g{background:#2e7a4d}.modeCard .tag.b{background:#3a639e}.modeCard .tag.p{background:#7a4f9e}
+.modeCard ul{margin:10px 0 0;padding-left:17px;font-size:13px;line-height:1.75;color:#e7dcbd}
+.modeCard .diff{margin-top:10px;font-size:12.5px;color:#ffd98a;line-height:1.6}
+.opts{display:flex;gap:12px;align-items:center;justify-content:center;margin:18px 0 8px;flex-wrap:wrap;font-size:14px}
+.opts select{font:inherit;padding:6px 8px;border-radius:8px}
+#startBtn{font-size:18px;padding:12px 42px;border-radius:12px}
+#tableWrap{display:none;padding:6px}
+#table{position:relative;max-width:1280px;margin:0 auto;background:radial-gradient(ellipse at 50% 42%,#2e7a4d 0%,#1e5c38 55%,#14402a 100%);border:10px solid #5d3a17;border-radius:22px;box-shadow:inset 0 0 60px rgba(0,0,0,.5),0 10px 40px rgba(0,0,0,.5);min-height:min(94vh,780px);overflow:hidden}
+.seat{position:absolute;display:flex;flex-direction:column;align-items:center;gap:3px;z-index:3}
+.seat .who{background:rgba(0,0,0,.45);border:1px solid rgba(255,217,138,.4);border-radius:10px;padding:3px 10px;font-size:13px;white-space:nowrap}
+.seat .who b{color:#ffd98a}.seat .who .sc{color:#9fe8b4;font-weight:700}.seat .who .sc.neg{color:#ff9d8a}
+.seat.turn .who{border-color:#ffd98a;box-shadow:0 0 14px rgba(255,217,138,.8)}
+.seat .badge{display:inline-block;background:#c0392b;color:#fff;border-radius:5px;padding:0 5px;font-size:11px;margin-left:4px}
+.seat .badge.hu{background:#e8b64c;color:#2b1c04}.seat .badge.que{background:#3a639e}
+#seatTop{top:6px;left:50%;transform:translateX(-50%)}
+#seatLeft{left:6px;top:46%;transform:translateY(-50%)}
+#seatRight{right:6px;top:46%;transform:translateY(-50%)}
+#seatBottom{bottom:4px;left:50%;transform:translateX(-50%);width:100%}
+.backs{display:flex;gap:1px}
+.back{width:16px;height:23px;border-radius:3px;background:linear-gradient(160deg,#3fae6a,#1e7a44);border:1px solid #0f4d2a;box-shadow:inset 0 0 0 2px rgba(255,255,255,.25)}
+#seatLeft .backs,#seatRight .backs{flex-direction:column}
+#seatLeft .back,#seatRight .back{width:23px;height:14px}
+.melds{display:flex;gap:5px;min-height:28px;flex-wrap:wrap;justify-content:center}
+.meld{display:flex;gap:1px;background:rgba(0,0,0,.25);padding:2px;border-radius:6px}
+#center{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);text-align:center;z-index:2;width:min(580px,60%)}
+#centerInfo{background:rgba(0,0,0,.4);border:1px solid rgba(255,217,138,.35);border-radius:14px;padding:7px 14px;font-size:13.5px;line-height:1.6}
+#centerInfo .big{font-size:16px;font-weight:800;color:#ffd98a}
+#discards{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:7px}
+.river{background:rgba(0,0,0,.22);border-radius:10px;padding:5px;min-height:50px}
+.river .rn{font-size:11px;color:#cdbf9d;text-align:left}
+.river .tiles{display:flex;flex-wrap:wrap;gap:2px}
+#banner{position:absolute;left:50%;top:36%;transform:translate(-50%,-50%) scale(.6);font-size:62px;font-weight:900;color:#ffd98a;text-shadow:0 4px 0 #7a4d16,0 8px 28px rgba(0,0,0,.7);opacity:0;pointer-events:none;z-index:9;letter-spacing:6px;white-space:nowrap}
+#banner.show{animation:bannerPop 1.15s ease forwards}
+@keyframes bannerPop{0%{opacity:0;transform:translate(-50%,-50%) scale(.5)}18%{opacity:1;transform:translate(-50%,-50%) scale(1.12)}30%{transform:translate(-50%,-50%) scale(1)}78%{opacity:1}100%{opacity:0;transform:translate(-50%,-58%) scale(1)}}
+.tile{position:relative;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(175deg,#fffdf4 0%,#f7efdb 70%,#e9dcbc 100%);border:1px solid #b8a678;border-bottom:4px solid #2e7a4d;border-radius:6px;box-shadow:0 2px 5px rgba(0,0,0,.4),inset 0 1px 0 #fff;color:#222;user-select:none;flex:none}
+.tile .num{font-weight:800;line-height:1.05}
+.tile .suit{line-height:1.05;font-family:KaiTi,STKaiti,serif;font-weight:700}
+.tile.wan .num{color:#1d3a8f}.tile.wan .suit{color:#c0392b}
+.tile.tong .num{color:#1d6e8f}.tile.tiao .num{color:#1e7a34}
+.tile.zi .suit{font-size:1.45em}.tile.zhong .suit{color:#c0392b}.tile.fa .suit{color:#1e7a34}.tile.bai .suit{color:#3a639e}
+.tile .dots{line-height:.95;letter-spacing:1px}
+.tile.hun::after{content:"混";position:absolute;top:-7px;right:-5px;background:#c0392b;color:#fff;font-size:10px;font-weight:800;border-radius:50%;width:17px;height:17px;display:grid;place-items:center;box-shadow:0 1px 4px rgba(0,0,0,.5);z-index:2}
+.tile.last{outline:2.5px solid #ffd98a;outline-offset:1px}
+.tile.pop{animation:pop .28s ease}
+@keyframes pop{0%{transform:translateY(-14px) scale(1.15)}100%{transform:none}}
+.ts{width:25px;height:35px;font-size:11.5px}.ts .suit{font-size:12.5px}.ts .dots{font-size:7.5px}
+.tm{width:33px;height:46px;font-size:14.5px}.tm .suit{font-size:16px}.tm .dots{font-size:9.5px}
+#myHand{display:flex;gap:3px;justify-content:center;align-items:flex-end;padding:4px 6px 2px;flex-wrap:nowrap;overflow-x:auto}
+#myHand .tile{width:clamp(37px,6vw,55px);height:clamp(53px,8.6vw,77px);font-size:clamp(15px,2.5vw,22px);cursor:pointer;transition:transform .12s}
+#myHand .tile .suit{font-size:1.15em}#myHand .tile .dots{font-size:.6em}
+#myHand .tile:hover{transform:translateY(-7px)}
+#myHand .tile.sel{transform:translateY(-14px);outline:2.5px solid #ffd98a}
+#myHand .tile.dim{opacity:.42}
+#myHand .gap{width:14px;flex:none}
+#actions{display:flex;gap:9px;justify-content:center;padding:6px;flex-wrap:wrap;min-height:47px;align-items:center}
+#actions button{font-size:17px;font-weight:800;padding:9px 24px;border-radius:11px}
+#actions .huBtn{background:linear-gradient(180deg,#ff7a5c,#c0392b);color:#fff;border-color:#ffb59d}
+#hintBar{text-align:center;font-size:13.5px;color:#ffe9b0;min-height:21px;padding:0 10px}
+#log{max-width:1280px;margin:8px auto 0;background:rgba(0,0,0,.35);border-radius:12px;padding:8px 14px;font-size:13px;line-height:1.7;max-height:105px;overflow-y:auto;color:#e7dcbd}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.62);display:none;place-items:center;z-index:50;padding:14px}
+.modal.open{display:grid}
+.modal .box{background:#fdf8ea;color:#2b2118;border-radius:18px;max-width:660px;width:100%;max-height:88vh;overflow-y:auto;padding:20px 22px;box-shadow:0 18px 60px rgba(0,0,0,.6)}
+.modal h3{margin:0 0 10px;font-size:20px}
+.modal table{width:100%;border-collapse:collapse;font-size:14px}
+.modal td,.modal th{border-bottom:1px solid #e3d5b3;padding:6px 8px;text-align:left}
+.modal .rowBtns{display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+.modal button{background:#fff;color:#2b2118;border-color:#c9b586}
+.modal button.primary{background:linear-gradient(180deg,#e8b64c,#c98d1f);color:#2b1c04}
+.rulesTxt{font-size:14px;line-height:1.85;white-space:pre-wrap}
+.winTiles{display:flex;flex-wrap:wrap;gap:3px;margin:8px 0}
+@media (max-width:760px){#center{width:68%}#banner{font-size:42px}.river{min-height:38px}}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <a href="index.html" style="text-decoration:none">← 棋牌站</a>
+  <h1>🀄 麻将</h1><span id="modeName" style="color:#ffd98a;font-size:14px"></span>
+  <div class="sp"></div>
+  <button id="rulesBtn">📖 规则</button>
+  <button id="soundBtn">🔊 音效</button>
+  <button id="newRoundBtn" style="display:none">新一局</button>
+  <button id="backModeBtn" style="display:none">换玩法</button>
+</div>
+<div id="rotateTip"><span class="ph">📱</span> 横屏牌桌更舒服，把手机横过来玩</div>
+<div id="modeSelect">
+  <h2>选一种麻将打法</h2>
+  <div class="sub">四种玩法规则完全不同，点卡片看清区别再开局 · 四人对局，你 vs 三个 AI</div>
+  <div class="modes" id="modeCards"></div>
+  <div class="opts">
+    <label>AI 难度 <select id="diffSel"><option value="0">初级</option><option value="1" selected>普通</option><option value="2">高手</option></select></label>
+    <span id="paoWrap" style="display:none">下跑
+      <select id="paoSel"><option value="0">不下跑</option><option value="1" selected>下跑 1 分</option><option value="2">下跑 2 分</option><option value="3">下跑 3 分</option></select>
+    </span>
+    <button id="startBtn" class="primary">开局</button>
+  </div>
+  <div class="sub" id="modeDetail"></div>
+</div>
+<div id="tableWrap">
+  <div id="table">
+    <div class="seat" id="seatTop"></div>
+    <div class="seat" id="seatLeft"></div>
+    <div class="seat" id="seatRight"></div>
+    <div id="center"><div id="centerInfo"></div><div id="discards"></div></div>
+    <div id="banner"></div>
+    <div class="seat" id="seatBottom">
+      <div class="melds" id="myMelds"></div>
+      <div id="hintBar"></div>
+      <div id="myHand"></div>
+      <div id="actions"></div>
+    </div>
+  </div>
+  <div id="log"></div>
+</div>
+<div class="modal" id="modal"><div class="box" id="modalBox"></div></div>
+<script>
+"use strict";
+var CN_NUM=["一","二","三","四","五","六","七","八","九"];
+var ZI=["东","南","西","北","中","发","白"];
+var FLOWER=["春","夏","秋","冬","梅","兰","竹","菊"];
+function suitOf(t){return t<9?0:t<18?1:t<27?2:3}
+function rankOf(t){return t%9+1}
+function tileName(t){
+  if(t>=34)return FLOWER[t-34]+"花";
+  if(t>=27)return ZI[t-27];
+  return CN_NUM[t%9]+["万","筒","条"][suitOf(t)];
+}
+function countsOf(hand){var c=new Array(34).fill(0);hand.forEach(function(t){if(t<34)c[t]++});return c}
+function canMelds(c,need,hun){
+  var i=0;while(i<34&&c[i]===0)i++;
+  if(i===34)return hun>=need*3;
+  if(need===0)return false;
+  var use=Math.min(c[i],3),lack=3-use;
+  if(lack<=hun){c[i]-=use;if(canMelds(c,need-1,hun-lack)){c[i]+=use;return true}c[i]+=use}
+  if(suitOf(i)<3&&rankOf(i)<=7){
+    var a=Math.min(c[i],1),b=Math.min(c[i+1],1),d=Math.min(c[i+2],1);
+    var lack2=3-a-b-d;
+    if(lack2<=hun){c[i]-=a;c[i+1]-=b;c[i+2]-=d;
+      if(canMelds(c,need-1,hun-lack2)){c[i]+=a;c[i+1]+=b;c[i+2]+=d;return true}
+      c[i]+=a;c[i+1]+=b;c[i+2]+=d}
+  }
+  return false;
+}
+function isWinCounts(c0,openMelds,hunTile){
+  var c=c0.slice(),hun=0;
+  if(hunTile!=null&&hunTile>=0){hun=c[hunTile];c[hunTile]=0}
+  var total=c.reduce(function(a,b){return a+b},0)+hun;
+  if(hun>=4&&openMelds===0)return{type:"fourHun"};
+  if(openMelds===0&&total===14){
+    var pairs=0,singles=0;
+    for(var i=0;i<34;i++){if(c[i]===2||c[i]===4)pairs+=c[i]/2;else if(c[i]===1)singles++;else if(c[i]===3){pairs++;singles++}}
+    if(singles<=hun){
+      var h2=hun-singles;
+      if(pairs+singles+Math.floor(h2/2)>=7)return{type:"seven"};
+    }
+  }
+  var need=4-openMelds;
+  for(var j=0;j<34;j++){
+    if(c[j]>=2){c[j]-=2;if(canMelds(c.slice(),need,hun))return{type:"normal"};c[j]+=2}
+    if(c[j]>=1&&hun>=1){c[j]-=1;if(canMelds(c.slice(),need,hun-1))return{type:"normal"};c[j]+=1}
+  }
+  if(hun>=2&&canMelds(c.slice(),need,hun-2))return{type:"normal"};
+  return null;
+}
+function isWinHand(hand,openMelds,hunTile){return isWinCounts(countsOf(hand),openMelds,hunTile)}
+function waitingTiles(hand,openMelds,hunTile){
+  var res=[];
+  for(var t=0;t<34;t++)if(isWinHand(hand.concat([t]),openMelds,hunTile))res.push(t);
+  return res;
+}
+function shantenBasic(c0,openMelds){
+  var best=8;
+  function rec(c,mentsu,taatsu,pair){
+    var i=0;while(i<34&&c[i]===0)i++;
+    if(i===34){
+      var m=mentsu+openMelds,t=Math.min(taatsu,Math.max(0,4-m));
+      var s=8-2*m-t-(pair?1:0);
+      if(s<best)best=s;return;
+    }
+    if(best<=-1)return;
+    if(c[i]>=3){c[i]-=3;rec(c,mentsu+1,taatsu,pair);c[i]+=3}
+    if(!pair&&c[i]>=2){c[i]-=2;rec(c,mentsu,taatsu,true);c[i]+=2}
+    if(suitOf(i)<3&&rankOf(i)<=7&&c[i+1]>0&&c[i+2]>0){c[i]--;c[i+1]--;c[i+2]--;rec(c,mentsu+1,taatsu,pair);c[i]++;c[i+1]++;c[i+2]++}
+    if(taatsu<4){
+      if(c[i]>=2){c[i]-=2;rec(c,mentsu,taatsu+1,pair);c[i]+=2}
+      if(suitOf(i)<3&&rankOf(i)<=8&&c[i+1]>0){c[i]--;c[i+1]--;rec(c,mentsu,taatsu+1,pair);c[i]++;c[i+1]++}
+      if(suitOf(i)<3&&rankOf(i)<=7&&c[i+2]>0){c[i]--;c[i+2]--;rec(c,mentsu,taatsu+1,pair);c[i]++;c[i+2]++}
+    }
+    c[i]--;rec(c,mentsu,taatsu,pair);c[i]++;
+  }
+  rec(c0.slice(),0,0,false);
+  return best;
+}
+var _shantenCache={};
+function shanten(hand,openMelds,hunTile){
+  var _key=countsOf(hand).join(",")+"|"+openMelds+"|"+hunTile;
+  if(_shantenCache[_key]!=null)return _shantenCache[_key];
+  var _r=shantenCalc(hand,openMelds,hunTile);
+  if(Object.keys(_shantenCache).length>4000)_shantenCache={};
+  _shantenCache[_key]=_r;return _r;
+}
+function shantenCalc(hand,openMelds,hunTile){
+  var c=countsOf(hand),hun=0;
+  if(hunTile!=null&&hunTile>=0){hun=c[hunTile];c[hunTile]=0}
+  var variants=[c];
+  if(hun>0){
+    var cand={};
+    for(var i=0;i<34;i++)if(c[i]>0){cand[i]=1;if(suitOf(i)<3){if(rankOf(i)>1)cand[i-1]=1;if(rankOf(i)<9)cand[i+1]=1}}
+    Object.keys(cand).forEach(function(k){var v=c.slice();v[+k]+=hun;variants.push(v)});
+  }
+  var best=99;
+  variants.forEach(function(v){
+    var s=shantenBasic(v,openMelds);
+    if(openMelds===0){
+      var pairs=0,kinds=0;
+      for(var i=0;i<34;i++){if(v[i]>=2)pairs++;if(v[i]>0)kinds++}
+      s=Math.min(s,6-pairs+Math.max(0,7-kinds));
+    }
+    if(s<best)best=s;
+  });
+  return best;
+}
+function ukeire(hand,openMelds,hunTile,seen){
+  var base=shanten(hand,openMelds,hunTile),sum=0,kinds=0;
+  for(var t=0;t<34;t++){
+    if(shanten(hand.concat([t]),openMelds,hunTile)<base){kinds++;sum+=Math.max(0,4-(seen?seen[t]:0))}
+  }
+  return{count:sum,kinds:kinds,shanten:base};
+}
+
+/* ============ 四种玩法（严格区分） ============ */
+var MODES={
+  chuan:{id:"chuan",name:"川麻 · 血战到底",tag:"血战到底",tagCls:"",
+    tiles:108,suits:3,canChow:false,winByDiscard:true,selfDrawBonus:true,
+    dingQue:true,blood:true,hun:false,flowers:false,minFan:0,base:1,capFan:3,
+    points:["108 张：只有万/筒/条，没有字牌","开局定缺：选一门缺门，必须先打完缺门牌","只能碰、杠，不能吃牌","血战到底：一家胡了不结束，胡家退出，其余继续打到三家胡或牌墙摸完","可点炮胡、可自摸（自摸加番），杠分即时结算","流局查叫：没听牌的赔听牌的；没缺门的（花猪）赔大牌"],
+    diff:"和河南区别：川麻没混牌、能点炮、要定缺、胡了还要继续血战；河南只能自摸。",
+    rules:"【川麻·血战到底】\n· 用牌 108 张（万/筒/条各 36），无字牌无花牌。\n· 定缺：开局每家选一门为缺门，手里缺门牌必须优先打出，打完缺门前不能胡牌，也不能碰/杠缺门牌。\n· 只能碰、杠，不能吃。\n· 血战到底：一家胡牌后该家退出本局（不再摸打），其余三家继续；直到三家胡牌或牌墙摸完才结算。点炮只赔胡家，自摸三家付。\n· 番数：平胡 0 番、对对胡 1 番、七对 2 番、清一色 2 番、带根（四张相同）每根 +1 番、自摸 +1 番、杠上开花 +1 番；得分 = 底分 1 × 2^番数，3 番封顶（8 分）。\n· 杠分：直杠（点杠）放杠者付 2 分；弯杠（补杠）三家各付 1 分；暗杠三家各付 2 分。被抢杠则杠分不成立。\n· 流局查叫：牌墙摸完，未听牌者赔每位听牌者 4 分（大牌）；未打完缺门（花猪）赔每位已胡/听牌者 8 分。\n· 庄家胡或流局连庄，闲家胡换庄。"},
+  henan:{id:"henan",name:"河南推倒胡",tag:"混牌·只能自摸",tagCls:"g",
+    tiles:108,suits:3,canChow:false,winByDiscard:false,selfDrawBonus:false,
+    dingQue:false,blood:false,hun:true,flowers:false,minFan:0,base:1,capFan:99,
+    points:["108 张万/筒/条，有混牌（赖子）代替任意牌","只能自摸胡，不能点炮胡（别人打的牌胡不了）","只能碰、杠，不能吃；混牌不能碰杠","四张混牌直接胡；七对、杠上开花翻倍","下跑加注：开局选 0–3 分，输赢都按（底分+双方跑分）算","一家自摸本局结束"],
+    diff:"和川麻区别：河南有混牌、只能自摸、无定缺、一家胡就结束；川麻能点炮还要血战。",
+    rules:"【河南推倒胡（郑州版）】\n· 用牌 108 张（万/筒/条），无字牌。发牌后翻一张明牌，明牌的下一张（9 的下一张是 1）为本局混牌，同种 4 张都是混。\n· 混牌可代替任意牌凑胡型；不能用来碰、杠；混牌可以打出，别人不能胡这张。手里有 4 张混牌可直接胡。\n· 只能碰、杠，不能吃。\n· 只能自摸胡（含杠上开花），不能点炮胡、不能抢杠胡。无起胡门槛，凑成 4 组+1 对或七对即可。\n· 倍数：平胡 1 倍、七对 2 倍、杠上开花 2 倍、清一色 4 倍、四混 4 倍。\n· 下跑：开局自愿下跑 0–3 分。结算每笔 =（底分 1 + 双方下跑分）× 倍数，自摸三家各付。\n· 杠分：直杠放杠者付、补杠三家各付、暗杠三家各付，金额 = 底分+双方跑分（暗杠双倍）。\n· 一家自摸本局结束；庄胡/流局连庄，闲胡换庄。"},
+  guangdong:{id:"guangdong",name:"广东鸡平胡",tag:"可吃·算番",tagCls:"b",
+    tiles:136,suits:4,canChow:true,winByDiscard:true,selfDrawBonus:false,
+    dingQue:false,blood:false,hun:false,flowers:false,minFan:0,base:1,capFan:7,
+    points:["136 张：万/筒/条 + 东南西北中发白","能吃（只能吃上家）、能碰、能杠","可点炮胡、可自摸，无起胡门槛（鸡胡也能胡）","算番：鸡胡 0 番、平胡 1 番、对对胡/混一色 3 番、七对 4 番、清一色 7 番","得分 = 底分 × 2^番数；自摸三家付，点炮一家付双份","一家胡本局结束"],
+    diff:"和川麻/河南区别：广东有字牌、能吃牌；川麻河南都不能吃且无字牌。",
+    rules:"【广东鸡平胡】\n· 用牌 136 张（万/筒/条 + 风牌东南西北 + 三元中发白），无花牌、无赖子。\n· 能吃（仅上家）、碰、杠；可点炮胡、可自摸、可抢杠胡。无起胡门槛。\n· 番数：鸡胡（什么番都没有）0 番；平胡（全顺子+将非字牌）1 番；对对胡 3 番；混一色 3 番；七对 4 番；小三元 5 番；清一色 7 番；大三元 8 番（封顶按 7 番计）。门清自摸另 +1 番。\n· 得分 = 底分 1 × 2^番数。自摸三家各付一份；点炮由放炮者付两份。\n· 杠不另计分（只为补牌做牌）。\n· 一家胡本局结束；庄胡/流局连庄，闲胡换庄。"},
+  guobiao:{id:"guobiao",name:"国标麻将（简化）",tag:"144张·8番起和",tagCls:"p",
+    tiles:144,suits:4,canChow:true,winByDiscard:true,selfDrawBonus:false,
+    dingQue:false,blood:false,hun:false,flowers:true,minFan:8,base:8,capFan:99,
+    points:["144 张：136 张 + 春夏秋冬梅兰竹菊 8 张花牌，摸花亮出补牌","能吃、碰、杠；可点炮、可自摸","8 番起和：番数不够不能胡（花牌番不算起胡）","本页为简化算番：清一色/七对 24 番、碰碰和/混一色 6 番等常用番种","计分：自摸三家各付 8+番数；点和放炮者付 8+番数、另两家各付 8","一家和牌本局结束，每局轮庄"],
+    diff:"和广东区别：国标多花牌、必须 8 番起和、番种多；广东鸡胡 0 番也能胡。",
+    rules:"【国标麻将（简化版）】\n· 用牌 144 张（万/筒/条+字牌+8 张花牌）。摸到花牌亮出并从牌尾补一张，每张花 +1 番（不计入起胡番数）。\n· 能吃（仅上家）、碰、杠；可点炮和、可自摸、可抢杠和。\n· 8 番起和：除花牌外番数合计不足 8 番不能和牌（听牌提示会标出）。\n· 简化番表（常用番种）：清一色 24、七对 24、混一色 6、碰碰和 6、全求人 6、门前清 2、平和 2、断幺 2、双暗刻 2、三元刻（中/发/白刻）2、一般高 1、喜相逢 1、连六 1、老少副 1、幺九刻 1、无字 1、明杠 1、暗杠 2、自摸 1、花牌每张 1。完整 81 番种未全收录，冷门大番（十三幺等）按七对/清一色等近似。\n· 计分：底分 8。自摸三家各付 8+总番；点和放炮者付 8+总番，另两家各付 8。\n· 一家和牌本局结束；每局轮庄。"}
+};
+/* 牌型分析：花色构成/对对/清一色等 */
+function handFeatures(hand,melds){
+  var all=hand.slice();
+  melds.forEach(function(m){m.tiles.forEach(function(t){all.push(t)})});
+  var suits={},hasZi=false;
+  all.forEach(function(t){if(t>=27)hasZi=true;else suits[suitOf(t)]=1});
+  var suitKinds=Object.keys(suits).length;
+  return{all:all,suitKinds:suitKinds,hasZi:hasZi,
+    qingYiSe:suitKinds===1&&!hasZi,
+    hunYiSe:suitKinds===1&&hasZi,
+    ziYiSe:suitKinds===0};
+}
+function isDuiDui(hand,melds,winType){
+  if(winType==="seven")return false;
+  // 副露全刻/杠 + 手牌全刻+将
+  for(var i=0;i<melds.length;i++)if(melds[i].kind==="chow")return false;
+  var c=countsOf(hand),pairs=0;
+  for(var j=0;j<34;j++){if(c[j]%3===2)pairs++;else if(c[j]%3!==0)return false}
+  return pairs===1;
+}
+function countGen(hand,melds){ // 根：四张相同
+  var c=countsOf(hand),g=0;
+  melds.forEach(function(m){if(m.kind.indexOf("kong")>=0)g++});
+  for(var i=0;i<34;i++)if(c[i]===4)g++;
+  return g;
+}
+/* 算番/倍数：返回 {fan,mult,label} mult 用于底分×2^fan 型；河南 mult 为倍数 */
+function scoreHand(mode,hand,melds,winType,opts){
+  opts=opts||{};
+  var f=handFeatures(hand,melds),labels=[],fan=0,mult=1;
+  var dui=isDuiDui(hand,melds,winType);
+  if(mode.id==="henan"){
+    if(winType==="fourHun"){mult=4;labels.push("四混 4倍")}
+    else{
+      if(f.qingYiSe){mult*=4;labels.push("清一色 4倍")}
+      if(winType==="seven"){mult*=2;labels.push("七对 2倍")}
+      if(opts.kongBloom){mult*=2;labels.push("杠上开花 2倍")}
+      if(!labels.length)labels.push("平胡 1倍");
+    }
+    return{fan:0,mult:mult,label:labels.join(" · ")};
+  }
+  if(mode.id==="chuan"){
+    if(dui){fan+=1;labels.push("对对胡 1番")}
+    if(winType==="seven"){fan+=2;labels.push("七对 2番")}
+    if(f.qingYiSe){fan+=2;labels.push("清一色 2番")}
+    var gen=countGen(hand,melds);
+    if(gen){fan+=gen;labels.push(gen+"根 +"+gen+"番")}
+    if(opts.selfDraw){fan+=1;labels.push("自摸 +1番")}
+    if(opts.kongBloom){fan+=1;labels.push("杠上开花 +1番")}
+    if(!labels.length)labels.push("平胡 0番");
+    fan=Math.min(fan,mode.capFan);
+    return{fan:fan,mult:Math.pow(2,fan),label:labels.join(" · ")};
+  }
+  if(mode.id==="guangdong"){
+    var c=countsOf(hand);
+    melds.forEach(function(m){m.tiles.forEach(function(t){c[t]++})});
+    var sanYuanKe=[31,32,33].filter(function(t){return c[t]>=3}).length;
+    var sanYuanPair=[31,32,33].filter(function(t){return c[t]===2}).length;
+    if(sanYuanKe===3){fan=8;labels.push("大三元 8番")}
+    else if(f.qingYiSe){fan=7;labels.push("清一色 7番")}
+    else if(sanYuanKe===2&&sanYuanPair===1){fan=5;labels.push("小三元 5番")}
+    else if(winType==="seven"){fan=4;labels.push("七对 4番")}
+    else{
+      if(dui){fan+=3;labels.push("对对胡 3番")}
+      if(f.hunYiSe){fan+=3;labels.push("混一色 3番")}
+      if(!fan&&!f.hasZi&&melds.every(function(m){return m.kind==="chow"})&&!dui){
+        // 平胡近似：无字、全顺子副露、手牌无刻
+        var cc=countsOf(hand),hasKe=false;
+        for(var i=0;i<34;i++)if(cc[i]>=3)hasKe=true;
+        if(!hasKe){fan=1;labels.push("平胡 1番")}
+      }
+    }
+    if(opts.selfDraw&&melds.length===0){fan+=1;labels.push("门清自摸 +1番")}
+    if(!labels.length)labels.push("鸡胡 0番");
+    fan=Math.min(fan,mode.capFan);
+    return{fan:fan,mult:Math.pow(2,fan),label:labels.join(" · ")};
+  }
+  // 国标简化
+  if(f.qingYiSe){fan+=24;labels.push("清一色24")}
+  if(winType==="seven"){fan+=24;labels.push("七对24")}
+  if(f.hunYiSe&&!f.qingYiSe){fan+=6;labels.push("混一色6")}
+  if(dui){fan+=6;labels.push("碰碰和6")}
+  if(melds.length===4&&!opts.selfDraw){fan+=6;labels.push("全求人6")}
+  if(melds.length===0&&!opts.selfDraw){fan+=2;labels.push("门前清2")}
+  var cc2=countsOf(hand);melds.forEach(function(m){m.tiles.forEach(function(t){cc2[t]++})});
+  var yaojiuKe=0,sanyuanKe=0,anKe=0;
+  for(var t=0;t<34;t++){
+    if(cc2[t]>=3&&(t>=27||rankOf(t)===1||rankOf(t)===9))yaojiuKe++;
+    if(t>=31&&cc2[t]>=3)sanyuanKe++;
+  }
+  var handC=countsOf(hand);
+  for(var t2=0;t2<34;t2++)if(handC[t2]>=3)anKe++;
+  if(sanyuanKe){fan+=2*sanyuanKe;labels.push("三元刻"+(2*sanyuanKe))}
+  if(yaojiuKe>sanyuanKe){fan+=(yaojiuKe-sanyuanKe);labels.push("幺九刻"+(yaojiuKe-sanyuanKe))}
+  if(anKe>=2){fan+=2;labels.push("双暗刻2")}
+  var allSimple=f.all.every(function(t){return t<27&&rankOf(t)>1&&rankOf(t)<9});
+  if(allSimple){fan+=2;labels.push("断幺2")}
+  if(!f.hasZi){fan+=1;labels.push("无字1")}
+  melds.forEach(function(m){
+    if(m.kind==="kongAn"){fan+=2;labels.push("暗杠2")}
+    else if(m.kind.indexOf("kong")>=0){fan+=1;labels.push("明杠1")}
+  });
+  if(opts.selfDraw){fan+=1;labels.push("自摸1")}
+  if(opts.flowers){fan+=opts.flowers;labels.push("花"+opts.flowers)}
+  if(!labels.length)labels.push("（无番）");
+  return{fan:fan,mult:1,label:labels.join(" · "),fanNoFlower:fan-(opts.flowers||0)};
+}
+function canHu(mode,hand,melds,winType,opts,queSuit){
+  if(!winType)return false;
+  if(mode.dingQue&&queSuit!=null&&queSuit>=0){
+    if(hand.some(function(t){return suitOf(t)===queSuit}))return false;
+  }
+  if(mode.minFan>0){
+    var s=scoreHand(mode,hand,melds,winType.type,opts);
+    if(s.fanNoFlower<mode.minFan)return false;
+  }
+  return true;
+}
+
+/* ============ 游戏状态 ============ */
+var NAMES=["你","下家·小东","对家·小南","上家·小西"];
+var WINDS=["东","南","西","北"];
+var G=null;
+var soundOn=true,actx=null;
+function beep(freq,dur,type,vol){
+  if(!soundOn)return;
+  try{
+    actx=actx||new (window.AudioContext||window.webkitAudioContext)();
+    if(actx.state==="suspended")actx.resume();
+    var o=actx.createOscillator(),g=actx.createGain();
+    o.type=type||"sine";o.frequency.value=freq;
+    g.gain.setValueAtTime(vol||0.12,actx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001,actx.currentTime+(dur||0.12));
+    o.connect(g);g.connect(actx.destination);o.start();o.stop(actx.currentTime+(dur||0.12));
+  }catch(e){}
+}
+function clack(){beep(1900,0.05,"square",0.05);beep(700,0.07,"triangle",0.10)}
+function sndClaim(){beep(880,0.14,"triangle",0.14);setTimeout(function(){beep(1174,0.16,"triangle",0.14)},90)}
+function sndHu(){[523,659,784,1046].forEach(function(f,i){setTimeout(function(){beep(f,0.28,"triangle",0.16)},i*130)})}
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function tileHTML(t,size,extra){
+  var cls="tile "+(size||"ts")+" "+(extra||"");
+  if(G&&G.hunTile===t)cls+=" hun";
+  if(t>=34)return '<span class="'+cls+' zi bai"><span class="suit">'+FLOWER[t-34]+'</span><span class="num" style="font-size:.62em;color:#c0392b">花</span></span>';
+  if(t>=27){
+    var zc=t===31?"zhong":t===32?"fa":"bai";
+    return '<span class="'+cls+' zi '+zc+'"><span class="suit">'+ZI[t-27]+'</span></span>';
+  }
+  var s=suitOf(t),r=rankOf(t);
+  if(s===0)return '<span class="'+cls+' wan"><span class="num">'+CN_NUM[r-1]+'</span><span class="suit">萬</span></span>';
+  if(s===1){
+    var dots="●".repeat(Math.min(r,5))+(r>5?"<br>"+"●".repeat(r-5):"");
+    return '<span class="'+cls+' tong"><span class="num">'+CN_NUM[r-1]+'筒</span><span class="dots" style="color:#1d6e8f">'+dots+'</span></span>';
+  }
+  var bars="▮".repeat(Math.min(r,5))+(r>5?"<br>"+"▮".repeat(r-5):"");
+  return '<span class="'+cls+' tiao"><span class="num">'+CN_NUM[r-1]+'条</span><span class="dots" style="color:#1e7a34">'+bars+'</span></span>';
+}
+function sortHand(h){h.sort(function(a,b){return a-b})}
+function log(msg){
+  var el=$("log");if(!el)return;
+  var d=document.createElement("div");d.innerHTML=msg;el.appendChild(d);
+  el.scrollTop=el.scrollHeight;
+  while(el.children.length>60)el.removeChild(el.firstChild);
+}
+function banner(txt){
+  var b=$("banner");b.textContent=txt;
+  b.classList.remove("show");void b.offsetWidth;b.classList.add("show");
+}
+function newGame(modeId){
+  G={mode:MODES[modeId],diff:+$("diffSel").value,scores:[0,0,0,0],dealer:0,round:1,over:false};
+  $("modeSelect").style.display="none";
+  $("tableWrap").style.display="block";
+  $("newRoundBtn").style.display="";$("backModeBtn").style.display="";
+  $("modeName").textContent=G.mode.name;
+  $("log").innerHTML="";
+  startRound();
+}
+function buildWall(mode){
+  var wall=[];
+  var maxTile=mode.suits===3?27:34;
+  for(var t=0;t<maxTile;t++)for(var k=0;k<4;k++)wall.push(t);
+  if(mode.flowers)for(var f=34;f<42;f++)wall.push(f);
+  for(var i=wall.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var tmp=wall[i];wall[i]=wall[j];wall[j]=tmp}
+  return wall;
+}
+function startRound(){
+  var mode=G.mode;
+  G.wall=buildWall(mode);
+  G.players=[];
+  for(var p=0;p<4;p++)G.players.push({hand:[],melds:[],discards:[],flowers:[],hu:false,que:-1,pao:0,huInfo:null});
+  for(var r=0;r<13;r++)for(var p2=0;p2<4;p2++)G.players[p2].hand.push(G.wall.pop());
+  G.players[G.dealer].hand.push(G.wall.pop());
+  if(mode.flowers){
+    G.players.forEach(function(pl){
+      var again=true;
+      while(again){
+        again=false;
+        for(var i=pl.hand.length-1;i>=0;i--){
+          if(pl.hand[i]>=34){pl.flowers.push(pl.hand[i]);pl.hand.splice(i,1);pl.hand.push(G.wall.pop());again=true}
+        }
+      }
+    });
+  }
+  G.players.forEach(function(pl){sortHand(pl.hand)});
+  G.hunTile=-1;G.hunIndicator=-1;
+  if(mode.hun){
+    // 翻明牌：从牌尾取一张作指示（简化：牌墙尾），下一张为混
+    G.hunIndicator=G.wall[0];
+    var ind=G.hunIndicator;
+    G.hunTile=suitOf(ind)*9+(rankOf(ind)%9);
+  }
+  G.turn=G.dealer;G.phase="play";G.lastDiscard=null;G.lastFrom=-1;
+  G.drawnTile=G.players[G.dealer].hand[G.players[G.dealer].hand.length-1];
+  G.kongBloom=false;G.settled=false;G.huCount=0;
+  if(mode.id==="henan"){
+    G.players[0].pao=+$("paoSel").value;
+    for(var q=1;q<4;q++)G.players[q].pao=Math.floor(Math.random()*3);
+  }
+  log("— 第 "+G.round+" 局 · "+mode.name+" · 庄家 "+NAMES[G.dealer]+
+    (mode.hun?" · 明牌 "+tileName(G.hunIndicator)+"，混牌是 <b>"+tileName(G.hunTile)+"</b>":"")+
+    (mode.id==="henan"?" · 下跑 你"+G.players[0].pao+"分":"")+" —");
+  render();
+  if(mode.dingQue){
+    // AI 定缺：选张数最少的一门
+    for(var a=1;a<4;a++){
+      var cnt=[0,0,0];
+      G.players[a].hand.forEach(function(t){cnt[suitOf(t)]++});
+      G.players[a].que=cnt.indexOf(Math.min(cnt[0],cnt[1],cnt[2]));
+    }
+    askQue();
+  }else{
+    beginTurn(G.dealer,true);
+  }
+}
+function askQue(){
+  G.phase="que";
+  var cnt=[0,0,0];
+  G.players[0].hand.forEach(function(t){cnt[suitOf(t)]++});
+  var suitNames=["万","筒","条"];
+  var html="<h3>定缺：选一门缺门</h3><p>川麻规则：缺门牌必须先打完，打完前不能胡。建议缺张数最少的一门。</p><div class='rowBtns'>";
+  for(var s=0;s<3;s++)html+="<button class='primary' data-que='"+s+"'>缺"+suitNames[s]+"（手里 "+cnt[s]+" 张）</button>";
+  html+="</div>";
+  showModal(html);
+  Array.prototype.forEach.call(document.querySelectorAll("[data-que]"),function(b){
+    b.onclick=function(){
+      G.players[0].que=+b.getAttribute("data-que");
+      closeModal();
+      log("你定缺【"+["万","筒","条"][G.players[0].que]+"】");
+      render();beginTurn(G.dealer,true);
+    };
+  });
+}
+function showModal(html){$("modalBox").innerHTML=html;$("modal").classList.add("open")}
+function closeModal(){$("modal").classList.remove("open")}
+function seenCounts(){
+  var seen=new Array(34).fill(0);
+  G.players.forEach(function(pl){
+    pl.discards.forEach(function(t){if(t<34)seen[t]++});
+    pl.melds.forEach(function(m){m.tiles.forEach(function(t){if(t<34)seen[t]++})});
+  });
+  return seen;
+}
+function render(){
+  if(!G)return;
+  var mode=G.mode;
+  // 座位：0下 1右 2上 3左
+  var seatIds=["seatBottom","seatRight","seatTop","seatLeft"];
+  for(var p=1;p<4;p++){
+    var pl=G.players[p],el=$(seatIds[p]);
+    el.className="seat"+(G.turn===p&&!G.settled?" turn":"");
+    var badges="";
+    if(p===G.dealer)badges+="<span class='badge'>庄</span>";
+    if(pl.hu)badges+="<span class='badge hu'>已胡</span>";
+    if(mode.dingQue&&pl.que>=0)badges+="<span class='badge que'>缺"+["万","筒","条"][pl.que]+"</span>";
+    if(mode.id==="henan")badges+="<span class='badge que'>跑"+pl.pao+"</span>";
+    var backs="";
+    for(var i=0;i<pl.hand.length;i++)backs+="<span class='back'></span>";
+    var meldHtml=pl.melds.map(function(m){
+      return "<span class='meld'>"+m.tiles.map(function(t){return tileHTML(t,"ts")}).join("")+"</span>";
+    }).join("");
+    var flowerHtml=pl.flowers.length?"<div>"+pl.flowers.map(function(t){return tileHTML(t,"ts")}).join("")+"</div>":"";
+    el.innerHTML="<div class='who'><b>"+NAMES[p]+"</b> "+WINDS[(p-G.dealer+4)%4]+"风"+badges+
+      " <span class='sc"+(G.scores[p]<0?" neg":"")+"'>"+G.scores[p]+"分</span></div>"+
+      "<div class='backs'>"+backs+"</div>"+flowerHtml+
+      (meldHtml?"<div class='melds'>"+meldHtml+"</div>":"");
+  }
+  // 中央
+  var ci="<span class='big'>"+mode.name+"</span> · 第"+G.round+"局 · 牌墙剩 <b>"+G.wall.length+"</b> 张";
+  if(mode.hun)ci+="<br>明牌 "+tileName(G.hunIndicator)+" → 混牌 <b>"+tileName(G.hunTile)+"</b>（万能）";
+  if(mode.blood)ci+="<br>血战：已胡 "+G.huCount+" 家，"+(G.huCount>=3?"结束":"继续打到三家胡或摸完");
+  if(!G.settled)ci+="<br>轮到 <b>"+NAMES[G.turn]+"</b>"+(G.lastDiscard!=null?" · 刚打出 "+tileName(G.lastDiscard):"");
+  $("centerInfo").innerHTML=ci;
+  var order=[2,3,1,0];
+  $("discards").innerHTML=order.map(function(p){
+    var pl=G.players[p];
+    return "<div class='river'><div class='rn'>"+NAMES[p]+"的牌河</div><div class='tiles'>"+
+      pl.discards.map(function(t,idx){
+        return tileHTML(t,"ts",(p===G.lastFrom&&idx===pl.discards.length-1)?"last":"");
+      }).join("")+"</div></div>";
+  }).join("");
+  renderMyHand();
+}
+var selectedIdx=-1;
+function myTurnActive(){return G&&!G.settled&&G.turn===0&&G.phase==="play"&&!G.players[0].hu&&G.players[0].hand.length%3===2}
+function renderMyHand(){
+  var pl=G.players[0],mode=G.mode;
+  $("myMelds").innerHTML=pl.melds.map(function(m){
+    return "<span class='meld'>"+m.tiles.map(function(t){return tileHTML(t,"tm")}).join("")+"</span>";
+  }).join("")+(pl.flowers.length?"<span class='meld'>"+pl.flowers.map(function(t){return tileHTML(t,"tm")}).join("")+"</span>":"");
+  var hand=pl.hand;
+  var mustQue=mode.dingQue&&pl.que>=0&&hand.some(function(t){return suitOf(t)===pl.que});
+  var html="";
+  hand.forEach(function(t,i){
+    if(i===hand.length-1&&myTurnActive()&&G.drawnTile===t&&hand.length%3===2)html+="<span class='gap'></span>";
+    var dim=mustQue&&suitOf(t)!==pl.que;
+    html+="<span data-idx='"+i+"' class='tileWrap'>"+tileHTML(t,"",((i===selectedIdx)?"sel ":"")+(dim?"dim":""))+"</span>";
+  });
+  $("myHand").innerHTML=html;
+  Array.prototype.forEach.call(document.querySelectorAll("#myHand .tileWrap"),function(w){
+    w.onclick=function(){onTileClick(+w.getAttribute("data-idx"))};
+  });
+  updateHint();
+}
+function remainingOf(t){
+  var seen=seenCounts(),mine=countsOf(G.players[0].hand);
+  return Math.max(0,4-seen[t]-mine[t]);
+}
+function updateHint(){
+  var pl=G.players[0],mode=G.mode,hint="";
+  if(G.settled){$("hintBar").textContent="";return}
+  if(pl.hu){hint="你已胡牌，等待血战结束…"}
+  else if(G.phase==="que"){hint="先定缺"}
+  else if(myTurnActive()){
+    if(selectedIdx>=0&&pl.hand[selectedIdx]!=null){
+      var rest=pl.hand.slice();var dt=rest.splice(selectedIdx,1)[0];
+      var waits=waitingTiles(rest,pl.melds.length,G.hunTile);
+      hint="打 "+tileName(dt)+" 后："+(waits.length?
+        "听牌！听 "+waits.map(function(t){return tileName(t)+"(剩"+remainingOf(t)+")"}).join("、"):
+        "向听 "+shanten(rest,pl.melds.length,G.hunTile));
+    }else{
+      hint="点一张牌选中，再点一次打出";
+      if(mode.dingQue&&pl.que>=0&&pl.hand.some(function(t){return suitOf(t)===pl.que}))
+        hint="定缺【"+["万","筒","条"][pl.que]+"】未打完，必须先打缺门牌";
+    }
+  }else if(pl.hand.length%3===1){
+    var waits2=waitingTiles(pl.hand,pl.melds.length,G.hunTile);
+    if(waits2.length){
+      hint="🎯 你已听牌：听 "+waits2.map(function(t){return tileName(t)+"(剩"+remainingOf(t)+")"}).join("、")+
+        (mode.id==="henan"?"（河南只能自摸）":"");
+      if(mode.minFan>0){
+        var okFan=waits2.some(function(t){
+          var w=isWinHand(pl.hand.concat([t]),pl.melds.length,G.hunTile);
+          return w&&canHu(mode,pl.hand.concat([t]),pl.melds,w,{},pl.que);
+        });
+        if(!okFan)hint+=" ⚠️ 番数不足 8 番，还不能和";
+      }
+    }else{
+      hint="向听 "+shanten(pl.hand,pl.melds.length,G.hunTile)+"（还差几步听牌）";
+    }
+  }
+  $("hintBar").textContent=hint;
+}
+function setActions(btns){
+  var box=$("actions");box.innerHTML="";
+  (btns||[]).forEach(function(b){
+    var btn=document.createElement("button");
+    btn.textContent=b.label;if(b.cls)btn.className=b.cls;
+    btn.onclick=b.fn;box.appendChild(btn);
+  });
+}
+
+/* ============ 流程 ============ */
+function delay(ms){return new Promise(function(r){setTimeout(r,ms)})}
+function nextAlive(p){
+  for(var i=1;i<=4;i++){var n=(p+i)%4;if(!G.players[n].hu)return n}
+  return p;
+}
+function aliveCount(){return G.players.filter(function(pl){return !pl.hu}).length}
+async function beginTurn(p,isFirst){
+  if(G.settled)return;
+  G.turn=p;G.phase="play";selectedIdx=-1;
+  var pl=G.players[p];
+  if(!isFirst){
+    // 摸牌（含补花/杠后补牌在 drawTile 内处理）
+    var drew=await drawTile(p);
+    if(drew===null){await wallEmpty();return}
+    G.drawnTile=drew;
+  }
+  render();
+  // 自摸判定
+  var win=isWinHand(pl.hand,pl.melds.length,G.hunTile);
+  var canSelf=win&&canHu(G.mode,pl.hand,pl.melds,win,{selfDraw:true,kongBloom:G.kongBloom,flowers:pl.flowers.length},pl.que);
+  if(p===0){
+    var btns=[];
+    if(canSelf)btns.push({label:"🀄 自摸胡！",cls:"huBtn",fn:function(){doHu(0,true,-1,win)}});
+    // 暗杠/补杠选项
+    kongOptions(0).forEach(function(k){
+      btns.push({label:k.label,fn:function(){doSelfKong(0,k)}});
+    });
+    setActions(btns);
+    updateHint();
+  }else{
+    setActions([]);
+    await delay(650);
+    if(G.settled||G.turn!==p)return;
+    if(canSelf){doHu(p,true,-1,win);return}
+    var kongs=kongOptions(p);
+    if(kongs.length&&aiWantKong(p,kongs[0])){doSelfKong(p,kongs[0]);return}
+    var dt=aiDiscard(p);
+    doDiscard(p,dt);
+  }
+}
+async function drawTile(p){
+  var pl=G.players[p];
+  while(true){
+    if(G.wall.length===0)return null;
+    var t=G.wall.pop();
+    if(G.mode.flowers&&t>=34){
+      pl.flowers.push(t);
+      log(NAMES[p]+" 摸到花牌【"+tileName(t)+"】亮出补牌");
+      banner("补花");render();
+      await delay(450);
+      continue;
+    }
+    pl.hand.push(t);
+    return t;
+  }
+}
+function kongOptions(p){
+  var pl=G.players[p],res=[],c=countsOf(pl.hand);
+  for(var t=0;t<34;t++){
+    if(G.mode.hun&&t===G.hunTile)continue; // 混牌不能杠
+    if(G.mode.dingQue&&pl.que>=0&&suitOf(t)===pl.que)continue;
+    if(c[t]===4)res.push({kind:"kongAn",tile:t,label:"暗杠 "+tileName(t)});
+    else if(c[t]===1&&pl.melds.some(function(m){return m.kind==="pung"&&m.tiles[0]===t}))
+      res.push({kind:"kongBu",tile:t,label:"补杠 "+tileName(t)});
+  }
+  return res;
+}
+async function doSelfKong(p,k){
+  var pl=G.players[p];
+  setActions([]);
+  if(k.kind==="kongAn"){
+    pl.hand=pl.hand.filter(function(t){return t!==k.tile});
+    pl.melds.push({kind:"kongAn",tiles:[k.tile,k.tile,k.tile,k.tile]});
+    banner(p===0?"暗杠":"暗杠");sndClaim();
+    log(NAMES[p]+" 暗杠【"+tileName(k.tile)+"】");
+    payKong(p,"an",-1);
+  }else{
+    // 补杠可被抢杠（可点炮模式）
+    var robbed=await checkRobKong(p,k.tile);
+    if(robbed)return;
+    pl.hand.splice(pl.hand.indexOf(k.tile),1);
+    var m=pl.melds.find(function(m){return m.kind==="pung"&&m.tiles[0]===k.tile});
+    m.kind="kongBu";m.tiles.push(k.tile);
+    banner("补杠");sndClaim();
+    log(NAMES[p]+" 补杠【"+tileName(k.tile)+"】");
+    payKong(p,"bu",m.from);
+  }
+  sortHand(pl.hand);render();
+  G.kongBloom=true;
+  await delay(600);
+  // 杠后补牌，仍是本家回合
+  var drew=await drawTile(p);
+  if(drew===null){await wallEmpty();return}
+  G.drawnTile=drew;G.turn=p;
+  render();
+  var win=isWinHand(pl.hand,pl.melds.length,G.hunTile);
+  var canSelf=win&&canHu(G.mode,pl.hand,pl.melds,win,{selfDraw:true,kongBloom:true,flowers:pl.flowers.length},pl.que);
+  if(p===0){
+    var btns=[];
+    if(canSelf)btns.push({label:"🀄 杠上开花！",cls:"huBtn",fn:function(){doHu(0,true,-1,win)}});
+    kongOptions(0).forEach(function(kk){btns.push({label:kk.label,fn:function(){doSelfKong(0,kk)}})});
+    setActions(btns);updateHint();
+  }else{
+    await delay(650);
+    if(canSelf){doHu(p,true,-1,win);return}
+    var kongs=kongOptions(p);
+    if(kongs.length&&aiWantKong(p,kongs[0])){doSelfKong(p,kongs[0]);return}
+    doDiscard(p,aiDiscard(p));
+  }
+}
+async function checkRobKong(p,tile){
+  if(!G.mode.winByDiscard)return false;
+  for(var i=1;i<4;i++){
+    var q=(p+i)%4,pl=G.players[q];
+    if(pl.hu)continue;
+    var win=isWinHand(pl.hand.concat([tile]),pl.melds.length,G.hunTile);
+    if(win&&canHu(G.mode,pl.hand.concat([tile]),pl.melds,win,{flowers:pl.flowers.length},pl.que)){
+      if(q===0){
+        return await new Promise(function(resolve){
+          setActions([
+            {label:"🀄 抢杠胡！",cls:"huBtn",fn:function(){setActions([]);doHu(0,false,p,win,tile);resolve(true)}},
+            {label:"过",fn:function(){setActions([]);resolve(false)}}
+          ]);
+          $("hintBar").textContent=NAMES[p]+" 补杠 "+tileName(tile)+"，你可以抢杠胡！";
+        });
+      }else{
+        log(NAMES[q]+" 抢杠胡！");
+        doHu(q,false,p,win,tile);
+        return true;
+      }
+    }
+  }
+  return false;
+}
+function payKong(p,kind,from){
+  var mode=G.mode;
+  if(mode.id==="guangdong"||mode.id==="guobiao")return; // 杠不计分
+  function amt(a,b,mult){
+    if(mode.id==="henan")return (1+G.players[a].pao+G.players[b].pao)*mult;
+    return mult;
+  }
+  if(kind==="zhi"){ // 直杠：放杠者付
+    var v=mode.id==="chuan"?2:amt(p,from,1);
+    G.scores[p]+=v;G.scores[from]-=v;
+    log("杠分："+NAMES[from]+" 付 "+NAMES[p]+" "+v+" 分");
+  }else if(kind==="bu"){
+    if(mode.id==="chuan"){
+      for(var q=0;q<4;q++)if(q!==p&&!G.players[q].hu){G.scores[q]-=1;G.scores[p]+=1}
+      log("杠分：三家各付 "+NAMES[p]+" 1 分");
+    }else{
+      for(var q2=0;q2<4;q2++)if(q2!==p){var v2=amt(p,q2,1);G.scores[q2]-=v2;G.scores[p]+=v2}
+      log("杠分：三家按跑分付 "+NAMES[p]);
+    }
+  }else if(kind==="an"){
+    if(mode.id==="chuan"){
+      for(var q3=0;q3<4;q3++)if(q3!==p&&!G.players[q3].hu){G.scores[q3]-=2;G.scores[p]+=2}
+      log("杠分：三家各付 "+NAMES[p]+" 2 分");
+    }else{
+      for(var q4=0;q4<4;q4++)if(q4!==p){var v4=amt(p,q4,2);G.scores[q4]-=v4;G.scores[p]+=v4}
+      log("杠分：暗杠三家双倍付 "+NAMES[p]);
+    }
+  }
+}
+function onTileClick(idx){
+  if(!myTurnActive())return;
+  var pl=G.players[0],t=pl.hand[idx];
+  if(G.mode.dingQue&&pl.que>=0&&suitOf(t)!==pl.que&&pl.hand.some(function(x){return suitOf(x)===pl.que})){
+    $("hintBar").textContent="⚠️ 定缺未打完，必须先打【"+["万","筒","条"][pl.que]+"】";
+    beep(220,0.15,"square",0.08);return;
+  }
+  if(selectedIdx===idx){
+    selectedIdx=-1;setActions([]);
+    doDiscard(0,t);
+  }else{
+    selectedIdx=idx;clack();renderMyHand();
+  }
+}
+async function doDiscard(p,tile){
+  var pl=G.players[p];
+  var idx=pl.hand.indexOf(tile);
+  if(idx<0)idx=0;
+  tile=pl.hand[idx];
+  pl.hand.splice(idx,1);
+  sortHand(pl.hand);
+  pl.discards.push(tile);
+  G.phase="busy";selectedIdx=-1;
+  G.lastDiscard=tile;G.lastFrom=p;G.kongBloom=false;G.drawnTile=null;
+  clack();render();
+  log(NAMES[p]+" 打出【"+tileName(tile)+"】");
+  await delay(p===0?350:520);
+  if(G.settled)return;
+  //  claims：胡 > 碰/杠 > 吃
+  var claim=await collectClaims(p,tile);
+  if(G.settled)return;
+  if(claim){
+    // 从牌河移除被碰/吃/杠的牌
+    pl.discards.pop();
+    if(claim.kind==="hu"){doHu(claim.player,false,p,claim.win,tile);return}
+    await doClaimMeld(claim.player,claim,p,tile);
+    return;
+  }
+  if(G.wall.length===0){await wallEmpty();return}
+  beginTurn(nextAlive(p),false);
+}
+function claimOptionsFor(q,from,tile){
+  var mode=G.mode,pl=G.players[q],opts=[];
+  if(pl.hu)return opts;
+  var isHun=mode.hun&&tile===G.hunTile;
+  // 胡（点炮）
+  if(mode.winByDiscard&&!isHun){
+    var win=isWinHand(pl.hand.concat([tile]),pl.melds.length,G.hunTile);
+    if(win&&canHu(mode,pl.hand.concat([tile]),pl.melds,win,{flowers:pl.flowers.length},pl.que))
+      opts.push({kind:"hu",player:q,win:win});
+  }
+  if(isHun)return opts; // 混牌不能吃碰杠
+  if(mode.dingQue&&pl.que>=0&&suitOf(tile)===pl.que)return opts;
+  var c=countsOf(pl.hand);
+  if(c[tile]>=3)opts.push({kind:"kongZhi",player:q});
+  if(c[tile]>=2)opts.push({kind:"pung",player:q});
+  if(mode.canChow&&q===(from+1)%4&&suitOf(tile)<3){
+    var r=rankOf(tile);
+    [[-2,-1],[-1,1],[1,2]].forEach(function(off){
+      var a=tile+off[0],b=tile+off[1];
+      if(rankOf(a)>=1&&rankOf(b)<=9&&suitOf(a)===suitOf(tile)&&suitOf(b)===suitOf(tile)&&c[a]>0&&c[b]>0)
+        opts.push({kind:"chow",player:q,tiles:[a,b]});
+    });
+  }
+  return opts;
+}
+async function collectClaims(from,tile){
+  // 按优先级收集：先问胡，再碰杠，再吃；玩家有选项时弹按钮
+  var all={};
+  for(var i=1;i<4;i++){
+    var q=(from+i)%4;
+    all[q]=claimOptionsFor(q,from,tile);
+  }
+  var prio=["hu","kongZhi","pung","chow"];
+  for(var pi=0;pi<prio.length;pi++){
+    var kind=prio[pi];
+    for(var i2=1;i2<4;i2++){
+      var q2=(from+i2)%4;
+      var opts=all[q2].filter(function(o){return o.kind===kind});
+      if(!opts.length)continue;
+      if(q2===0){
+        // 玩家决定：展示全部可用选项（胡/碰/杠/吃）+过，一次问完
+        var myOpts=[];
+        prio.forEach(function(k){all[0].filter(function(o){return o.kind===k}).forEach(function(o){myOpts.push(o)})});
+        return await askPlayerClaim(myOpts,from,tile);
+      }else{
+        var chosen=aiClaimDecision(q2,opts,tile);
+        if(chosen)return chosen;
+        // AI 不要，继续看下一优先级/下一家；但若玩家有更低优先级选项仍要问
+        if(from!==0&&all[0]&&all[0].length){
+          var myOpts2=[];
+          prio.forEach(function(k){all[0].filter(function(o){return o.kind===k}).forEach(function(o){myOpts2.push(o)})});
+          // 只有当剩余优先级不高于玩家选项时才问（简化：直接问）
+          return await askPlayerClaim(myOpts2,from,tile);
+        }
+      }
+    }
+  }
+  return null;
+}
+function claimLabel(o,tile){
+  if(o.kind==="hu")return "🀄 胡 "+tileName(tile);
+  if(o.kind==="kongZhi")return "杠 "+tileName(tile);
+  if(o.kind==="pung")return "碰 "+tileName(tile);
+  if(o.kind==="chow")return "吃 "+o.tiles.map(tileName).join("")+"+"+tileName(tile);
+  return o.kind;
+}
+function askPlayerClaim(opts,from,tile){
+  return new Promise(function(resolve){
+    $("hintBar").textContent=NAMES[from]+" 打出 "+tileName(tile)+"，你要吗？";
+    var btns=opts.map(function(o){
+      return{label:claimLabel(o,tile),cls:o.kind==="hu"?"huBtn":"",fn:function(){setActions([]);resolve(o)}};
+    });
+    btns.push({label:"过",fn:function(){setActions([]);resolve(null)}});
+    setActions(btns);
+    beep(1046,0.12,"triangle",0.1);
+  });
+}
+async function doClaimMeld(q,claim,from,tile){
+  var pl=G.players[q];
+  G.turn=q;G.phase="play";selectedIdx=-1;
+  if(claim.kind==="pung"){
+    for(var i=0;i<2;i++)pl.hand.splice(pl.hand.indexOf(tile),1);
+    pl.melds.push({kind:"pung",tiles:[tile,tile,tile],from:from});
+    banner("碰");sndClaim();log(NAMES[q]+" 碰【"+tileName(tile)+"】");
+  }else if(claim.kind==="kongZhi"){
+    for(var i2=0;i2<3;i2++)pl.hand.splice(pl.hand.indexOf(tile),1);
+    pl.melds.push({kind:"kongZhi",tiles:[tile,tile,tile,tile],from:from});
+    banner("杠");sndClaim();log(NAMES[q]+" 直杠【"+tileName(tile)+"】");
+    payKong(q,"zhi",from);
+  }else if(claim.kind==="chow"){
+    claim.tiles.forEach(function(t){pl.hand.splice(pl.hand.indexOf(t),1)});
+    var meldTiles=claim.tiles.concat([tile]).sort(function(a,b){return a-b});
+    pl.melds.push({kind:"chow",tiles:meldTiles,from:from});
+    banner("吃");sndClaim();log(NAMES[q]+" 吃【"+meldTiles.map(tileName).join("")+"】");
+  }
+  sortHand(pl.hand);render();
+  await delay(600);
+  if(claim.kind==="kongZhi"){
+    G.kongBloom=true;
+    var drew=await drawTile(q);
+    if(drew===null){await wallEmpty();return}
+    G.drawnTile=drew;render();
+    var win=isWinHand(pl.hand,pl.melds.length,G.hunTile);
+    var canSelf=win&&canHu(G.mode,pl.hand,pl.melds,win,{selfDraw:true,kongBloom:true,flowers:pl.flowers.length},pl.que);
+    if(canSelf){
+      if(q===0){
+        setActions([{label:"🀄 杠上开花！",cls:"huBtn",fn:function(){doHu(0,true,-1,win)}}]);
+        updateHint();return;
+      }else{doHu(q,true,-1,win);return}
+    }
+  }
+  if(q===0){
+    var btns=[];
+    kongOptions(0).forEach(function(k){btns.push({label:k.label,fn:function(){doSelfKong(0,k)}})});
+    setActions(btns);updateHint();
+  }else{
+    await delay(550);
+    var kongs=kongOptions(q);
+    if(kongs.length&&aiWantKong(q,kongs[0])){doSelfKong(q,kongs[0]);return}
+    doDiscard(q,aiDiscard(q));
+  }
+}
+
+/* ============ 胡牌与结算 ============ */
+function doHu(p,selfDraw,from,win,winTile){
+  var mode=G.mode,pl=G.players[p];
+  setActions([]);
+  var handForScore=pl.hand.slice();
+  if(!selfDraw&&winTile!=null)handForScore.push(winTile);
+  sortHand(handForScore);
+  var sc=scoreHand(mode,handForScore,pl.melds,win.type,
+    {selfDraw:selfDraw,kongBloom:G.kongBloom&&selfDraw,flowers:pl.flowers.length});
+  var changes=[0,0,0,0],detail="";
+  if(mode.id==="guobiao"){
+    var total=8+sc.fan;
+    if(selfDraw){
+      for(var q=0;q<4;q++)if(q!==p&&!G.players[q].hu){changes[q]-=total;changes[p]+=total}
+      detail="自摸，三家各付 "+total;
+    }else{
+      changes[from]-=total;changes[p]+=total;
+      for(var q2=0;q2<4;q2++)if(q2!==p&&q2!==from&&!G.players[q2].hu){changes[q2]-=8;changes[p]+=8}
+      detail=NAMES[from]+" 点炮付 "+total+"，另两家各付 8";
+    }
+  }else if(mode.id==="henan"){
+    for(var q3=0;q3<4;q3++)if(q3!==p){
+      var v=(1+pl.pao+G.players[q3].pao)*sc.mult;
+      changes[q3]-=v;changes[p]+=v;
+    }
+    detail="自摸三家付（底分+跑分）×"+sc.mult+"倍";
+  }else if(mode.id==="chuan"){
+    var base=sc.mult; // 底分1×2^番
+    if(selfDraw){
+      for(var q4=0;q4<4;q4++)if(q4!==p&&!G.players[q4].hu){changes[q4]-=base;changes[p]+=base}
+      detail="自摸，未胡的每家付 "+base;
+    }else{
+      changes[from]-=base;changes[p]+=base;
+      detail=NAMES[from]+" 点炮付 "+base;
+    }
+  }else{ // 广东
+    var base2=sc.mult;
+    if(selfDraw){
+      for(var q5=0;q5<4;q5++)if(q5!==p){changes[q5]-=base2;changes[p]+=base2}
+      detail="自摸三家各付 "+base2;
+    }else{
+      changes[from]-=base2*2;changes[p]+=base2*2;
+      detail=NAMES[from]+" 点炮付双份 "+(base2*2);
+    }
+  }
+  for(var i=0;i<4;i++)G.scores[i]+=changes[i];
+  pl.hu=true;pl.huInfo={label:sc.label,detail:detail,hand:handForScore,selfDraw:selfDraw,changes:changes};
+  G.huCount++;
+  banner(p===0?"胡了！":"胡");sndHu();
+  log("<b>"+NAMES[p]+" "+(selfDraw?"自摸":"胡牌")+"！</b>"+sc.label+"；"+detail+"（"+(changes[p]>=0?"+":"")+changes[p]+"分）");
+  render();
+  if(mode.blood&&G.huCount<3&&aliveCount()>1&&G.wall.length>0){
+    // 血战继续：胡家退出，点炮者/下家继续
+    var next=selfDraw?nextAlive(p):(G.players[from].hu?nextAlive(from):from);
+    log("血战继续："+NAMES[p]+" 已胡退出，其余继续打");
+    setTimeout(function(){if(!G.settled)beginTurn(next,false)},1100);
+  }else{
+    settleRound(p);
+  }
+}
+async function wallEmpty(){
+  if(G.settled)return;
+  banner("流局");
+  log("牌墙摸完，流局");
+  if(G.mode.id==="chuan"){
+    // 查叫/花猪
+    var notes=[];
+    for(var p=0;p<4;p++){
+      var pl=G.players[p];
+      if(pl.hu)continue;
+      var hasQue=pl.que>=0&&pl.hand.some(function(t){return suitOf(t)===pl.que});
+      var waits=waitingTiles(pl.hand,pl.melds.length,G.hunTile);
+      pl._tenpai=waits.length>0&&!hasQue;
+      pl._huazhu=hasQue;
+    }
+    for(var a=0;a<4;a++){
+      var pa=G.players[a];if(pa.hu)continue;
+      for(var b=0;b<4;b++){
+        if(a===b)continue;
+        var pb=G.players[b];
+        if(pa._huazhu&&(pb.hu||pb._tenpai)){
+          G.scores[a]-=8;G.scores[b]+=8;notes.push(NAMES[a]+" 花猪赔 "+NAMES[b]+" 8分");
+        }else if(!pa._tenpai&&pb._tenpai){
+          G.scores[a]-=4;G.scores[b]+=4;notes.push(NAMES[a]+" 未听赔 "+NAMES[b]+" 4分");
+        }
+      }
+    }
+    notes.forEach(function(n){log("查叫："+n)});
+    if(!notes.length)log("查叫：无人赔付");
+  }
+  settleRound(-1);
+}
+function settleRound(winner){
+  G.settled=true;setActions([]);
+  render();
+  var mode=G.mode;
+  var rows="";
+  for(var p=0;p<4;p++){
+    var pl=G.players[p];
+    var info=pl.huInfo?esc(pl.huInfo.label)+"；"+esc(pl.huInfo.detail):(winner===-1?"流局":"—");
+    var tiles=pl.huInfo?pl.huInfo.hand:pl.hand;
+    rows+="<tr><td><b>"+NAMES[p]+"</b>"+(p===G.dealer?"（庄）":"")+"</td><td>"+info+
+      "<div class='winTiles'>"+pl.melds.map(function(m){return m.tiles.map(function(t){return tileHTML(t,"ts")}).join("")}).join(" ")+
+      " "+tiles.map(function(t){return tileHTML(t,"ts")}).join("")+"</div></td>"+
+      "<td><b>"+G.scores[p]+"</b></td></tr>";
+  }
+  var title=winner===-1?"流局结算":(mode.blood?"血战结束":"本局结束");
+  showModal("<h3>🀄 "+title+" · "+mode.name+" 第"+G.round+"局</h3>"+
+    "<table><tr><th>玩家</th><th>牌型 / 说明</th><th>总分</th></tr>"+rows+"</table>"+
+    "<div class='rowBtns'><button class='primary' id='nextRoundBtn'>下一局</button>"+
+    "<button id='changeModeBtn2'>换玩法</button></div>");
+  $("nextRoundBtn").onclick=function(){
+    closeModal();
+    // 连庄判定：庄胡或流局连庄；国标每局轮庄；血战庄胡/流局连庄
+    if(mode.id==="guobiao")G.dealer=(G.dealer+1)%4;
+    else if(winner!==-1&&winner!==G.dealer&&!mode.blood)G.dealer=(G.dealer+1)%4;
+    else if(mode.blood&&winner!==-1&&!G.players[G.dealer].hu)G.dealer=(G.dealer+1)%4;
+    G.round++;
+    startRound();
+  };
+  $("changeModeBtn2").onclick=function(){closeModal();backToModes()};
+}
+function backToModes(){
+  G=null;
+  $("tableWrap").style.display="none";
+  $("modeSelect").style.display="block";
+  $("newRoundBtn").style.display="none";$("backModeBtn").style.display="none";
+  $("modeName").textContent="";
+}
+/* ============ AI ============ */
+function aiDiscard(p){
+  var pl=G.players[p],mode=G.mode,hand=pl.hand;
+  // 定缺先打缺门
+  var pool=hand.slice();
+  if(mode.dingQue&&pl.que>=0){
+    var queTiles=pool.filter(function(t){return suitOf(t)===pl.que});
+    if(queTiles.length)pool=queTiles;
+  }
+  var seen=seenCounts();
+  // 自己手牌也算已见，避免高估进张
+  countsOf(hand).forEach(function(n,t){seen[t]+=n});
+  var best=null,bestScore=-1e9;
+  var uniq=Array.from(new Set(pool));
+  uniq.forEach(function(t){
+    if(mode.hun&&t===G.hunTile&&pool.length>1)return; // 不打混牌
+    var rest=hand.slice();rest.splice(rest.indexOf(t),1);
+    var uk=ukeire(rest,pl.melds.length,G.hunTile,seen);
+    var score=-uk.shanten*1000+uk.count*10+uk.kinds;
+    // 孤张字牌/边张优先打
+    var c=countsOf(hand);
+    if(c[t]===1&&t>=27)score+=6;
+    if(c[t]===1&&suitOf(t)<3&&(rankOf(t)===1||rankOf(t)===9))score+=3;
+    if(mode.id==="guobiao"){
+      // 国标要凑番：往清一色/混一色靠，打掉非主花色
+      var suitCnt=[0,0,0];
+      hand.forEach(function(x){if(x<27)suitCnt[suitOf(x)]++});
+      var dom=suitCnt.indexOf(Math.max(suitCnt[0],suitCnt[1],suitCnt[2]));
+      if(t<27&&suitOf(t)!==dom)score+=45;
+      if(t>=27&&c[t]>=2)score-=30;
+    }
+    if(G.diff===2){
+      // 高手防守：后期别人副露多时，优先打牌河出现过的熟张
+      var danger=0;
+      for(var q=0;q<4;q++)if(q!==p&&!G.players[q].hu&&G.players[q].melds.length>=2)danger++;
+      if(danger&&seen[t]>=2)score+=25*danger;
+      if(danger&&seen[t]===0)score-=10*danger;
+    }
+    if(G.diff===0)score+=Math.random()*260; // 初级随机
+    else if(G.diff===1)score+=Math.random()*22;
+    if(score>bestScore){bestScore=score;best=t}
+  });
+  return best!=null?best:hand[hand.length-1];
+}
+function aiWantKong(p,k){
+  if(G.diff===0)return Math.random()<0.6;
+  return true;
+}
+function aiClaimDecision(q,opts,tile){
+  var pl=G.players[q];
+  for(var i=0;i<opts.length;i++)if(opts[i].kind==="hu")return opts[i];
+  var baseShanten=shanten(pl.hand,pl.melds.length,G.hunTile);
+  for(var j=0;j<opts.length;j++){
+    var o=opts[j];
+    if(o.kind==="kongZhi")return o;
+    if(o.kind==="pung"){
+      var rest=pl.hand.slice();
+      rest.splice(rest.indexOf(tile),1);rest.splice(rest.indexOf(tile),1);
+      var s=shanten(rest,pl.melds.length+1,G.hunTile);
+      if(s<baseShanten||baseShanten<=1||G.diff===0&&Math.random()<0.5)return o;
+    }
+    if(o.kind==="chow"){
+      var rest2=pl.hand.slice();
+      o.tiles.forEach(function(t){rest2.splice(rest2.indexOf(t),1)});
+      var s2=shanten(rest2,pl.melds.length+1,G.hunTile);
+      if(s2<baseShanten)return o;
+    }
+  }
+  return null;
+}
+
+/* ============ 模式选择 / 规则 ============ */
+var selectedMode="chuan";
+function renderModeCards(){
+  var order=["chuan","henan","guangdong","guobiao"];
+  $("modeCards").innerHTML=order.map(function(id){
+    var m=MODES[id];
+    return "<div class='modeCard"+(id===selectedMode?" sel":"")+"' data-mode='"+id+"'>"+
+      "<div class='mt'>🀄 "+m.name+"<span class='tag "+m.tagCls+"'>"+m.tag+"</span></div>"+
+      "<ul>"+m.points.map(function(x){return "<li>"+esc(x)+"</li>"}).join("")+"</ul>"+
+      "<div class='diff'>"+esc(m.diff)+"</div></div>";
+  }).join("");
+  Array.prototype.forEach.call(document.querySelectorAll(".modeCard"),function(card){
+    card.onclick=function(){
+      selectedMode=card.getAttribute("data-mode");
+      renderModeCards();
+    };
+  });
+  var m=MODES[selectedMode];
+  $("paoWrap").style.display=selectedMode==="henan"?"":"none";
+  $("modeDetail").innerHTML="已选 <b style='color:#ffd98a'>"+m.name+"</b>："+m.tiles+" 张牌 · "+
+    (m.canChow?"可吃":"不能吃")+" · "+(m.winByDiscard?"可点炮胡":"只能自摸")+
+    (m.dingQue?" · 定缺":"")+(m.blood?" · 血战到底":"")+(m.hun?" · 混牌":"")+
+    (m.flowers?" · 带花牌":"")+(m.minFan?" · "+m.minFan+"番起和":" · 无起胡门槛");
+}
+function showRules(){
+  var m=G?G.mode:MODES[selectedMode];
+  var others=Object.keys(MODES).filter(function(id){return id!==m.id}).map(function(id){
+    var o=MODES[id];
+    return "<button data-rule-mode='"+id+"'>"+o.name+"</button>";
+  }).join("");
+  showModal("<h3>📖 "+m.name+" 规则</h3><div class='rulesTxt'>"+esc(m.rules)+"</div>"+
+    "<p style='font-size:13px;color:#6b5d4f'>听牌提示：轮到你时点选手牌会显示打出后听什么牌；等待时牌桌下方常驻显示你的听牌与剩余张数。</p>"+
+    "<div class='rowBtns'>"+others+"<button class='primary' id='closeRules'>知道了</button></div>");
+  $("closeRules").onclick=closeModal;
+  Array.prototype.forEach.call(document.querySelectorAll("[data-rule-mode]"),function(b){
+    b.onclick=function(){
+      if(!G)selectedMode=b.getAttribute("data-rule-mode");
+      var mm=MODES[b.getAttribute("data-rule-mode")];
+      showModal("<h3>📖 "+mm.name+" 规则</h3><div class='rulesTxt'>"+esc(mm.rules)+"</div>"+
+        "<div class='rowBtns'><button class='primary' onclick='document.getElementById(\"modal\").classList.remove(\"open\")'>知道了</button></div>");
+      if(!G)renderModeCards();
+    };
+  });
+}
+$("rulesBtn").onclick=showRules;
+$("soundBtn").onclick=function(){soundOn=!soundOn;this.textContent=soundOn?"🔊 音效":"🔇 静音"};
+$("startBtn").onclick=function(){newGame(selectedMode)};
+$("newRoundBtn").onclick=function(){if(G){closeModal();G.round++;startRound()}};
+$("backModeBtn").onclick=function(){closeModal();backToModes()};
+renderModeCards();
+if(typeof module!=="undefined"&&module.exports){
+  module.exports={MODES:MODES,isWinHand:isWinHand,waitingTiles:waitingTiles,shanten:shanten,
+    scoreHand:scoreHand,canHu:canHu,tileName:tileName,countsOf:countsOf};
+}
+</script>
+<script src="../assets/feature.js?v=20261216b" defer></script>
+</body>
+</html>
