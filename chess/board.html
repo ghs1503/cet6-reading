@@ -4,6 +4,10 @@
 <title>桌游小游戏 · 小柒</title>
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../icon-192.png">
+<link rel="stylesheet" href="/apps/assets/enhance.css?v=20261216">
+<link rel="stylesheet" href="../assets/feature.css?v=20261216b">
+<script src="/apps/assets/enhance.js?v=20261216" defer></script>
+<script src="../assets/feature.js?v=20261216b" defer></script>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#f6f1e7;color:#33261a}
 header{text-align:center;padding:28px 16px 8px}h1{margin:0;font-size:34px}.sub{color:#8a7358;margin-top:6px;font-size:17px}
@@ -15,12 +19,11 @@ header{text-align:center;padding:28px 16px 8px}h1{margin:0;font-size:34px}.sub{c
 .bar button{font-size:17px;padding:11px 20px;border-radius:12px;border:2px solid #d8c49c;background:#fff;cursor:pointer;min-height:48px}
 footer{text-align:center;color:#a08b6d;padding:20px;font-size:13px}
 @media(max-width:640px){.cards{grid-template-columns:1fr}}
-</style><link rel="stylesheet" href="../assets/feature.css?v=20261216b">
-</head><body>
+</style></head><body>
 <div id="home"><header><h1>🎲 桌游小游戏</h1><div class="sub">单人 vs AI · 点击进入游玩</div></header>
 <div class="cards">
 <div class="card" onclick="openGame('werewolf')"><div class="icon">🐺</div><h2>狼人杀</h2><p>9人局 · 3狼3民+预言家女巫猎人<br>夜晚行动 · 白天发言投票 · 屠边胜负</p></div>
-<div class="card" onclick="openGame('sanguosha')"><div class="icon">⚔️</div><h2>三国杀</h2><p>1v1 / 3 / 5 / 8人身份局 · 40名武将<br>125张牌 · 属性杀连环 · 战绩图鉴</p></div>
+<div class="card" onclick="openGame('sanguosha')"><div class="icon">⚔️</div><h2>三国杀</h2><p>横屏牌桌 · 斗地主/1v1/3/5/8人 · 40名武将<br>125张牌 · 飞扬跋扈共苦 · 战绩图鉴</p></div>
 </div><footer>本地运行 · 无需联网 · AI 为陪练难度</footer></div>
 <div id="play" style="display:none"><div class="bar"><button onclick="backHome()">← 返回</button><strong id="gtitle"></strong><span></span></div><div id="game"></div></div>
 <script>window.BoardGames={};</script>
@@ -1078,7 +1081,9 @@ var IDENTITIES = [
 {id:'loyal',name:'忠臣',goal:'保护主公，消灭反贼与内奸'},
 {id:'rebel',name:'反贼',goal:'击杀主公'},
 {id:'spy',name:'内奸',goal:'先除反贼忠臣，最后与主公单挑并成为唯一幸存者'},
-{id:'duel',name:'决斗者',goal:'1v1：击杀对手获胜'}
+{id:'duel',name:'决斗者',goal:'1v1：击杀对手获胜'},
+{id:'landlord',name:'地主',goal:'斗地主：击败两名农民（飞扬/跋扈）'},
+{id:'farmer',name:'农民',goal:'斗地主：与队友共同击败地主（共苦）'}
 ];
 function identitySet(n){
 if(n===2) return ['duel','duel'];
@@ -1135,7 +1140,7 @@ function skillText(g){ return g.skills.map(function(s){return s.name+'：'+s.des
 
 function createPlayer(idx,generalId,identity,isHuman){
 var g=generalById(generalId);
-var maxHp=g.hp+(identity==='lord'?1:0);
+var maxHp=g.hp+((identity==='lord'||identity==='landlord')?1:0);
 return { idx:idx, name:isHuman?'你':'AI·'+g.name, generalId:g.id, generalName:g.name,
 faction:g.faction, skills:g.skills, identity:identity, isHuman:!!isHuman,
 hp:maxHp, maxHp:maxHp, alive:true, hand:[], judge:[],
@@ -1159,15 +1164,17 @@ generals=[first].concat(rest.slice(0,count-1));
 }
 count=generals.length;
 var identities=options.identities?options.identities.slice():shuffle(identitySet(count),rng);
+if(options.mode==='doudizhu'){count=3;generals=generals.slice(0,3);identities=options.identities?options.identities.slice():shuffle(['landlord','farmer','farmer'],rng);}
 var deck=buildDeck();
 if(options.shuffleDeck!==false) shuffle(deck,rng);
 var state={ players:generals.map(function(gid,i){return createPlayer(i,gid,identities[i],i===0);}),
-deck:deck, discardPile:[], turn:count===2?0:identities.indexOf('lord'), phase:'play',
-winner:null, log:[], rng:rng, turnCount:0, playerCount:count, mode:count===2?'duel':'identity'};
+deck:deck, discardPile:[], turn:count===2?0:(identities.indexOf('lord')>=0?identities.indexOf('lord'):identities.indexOf('landlord')), phase:'play',
+winner:null, log:[], rng:rng, turnCount:0, playerCount:count, mode:options.mode==='doudizhu'?'doudizhu':(count===2?'duel':'identity'),bid:options.bid||1};
 var init=options.initialHand!=null?options.initialHand:4;
 state.players.forEach(function(p){ drawCards(state,p,init,true);});
-log(state,'对局开始（'+(count===2?'双人1v1':count+'人身份局')+'）：你的身份是'+identityName(state.players[0].identity)+'，武将'+state.players[0].generalName+'。'+
-(count===2?'你先行。':'主公是 '+state.players[state.turn].name+'（'+state.players[state.turn].generalName+'），主公先行。'));
+log(state,'对局开始（'+(state.mode==='doudizhu'?'斗地主 '+state.bid+'倍':count===2?'双人1v1':count+'人身份局')+'）：你的身份是'+identityName(state.players[0].identity)+'，武将'+state.players[0].generalName+'。'+
+(count===2?'你先行。':(state.mode==='doudizhu'?'地主是 ':'主公是 ')+state.players[state.turn].name+'（'+state.players[state.turn].generalName+'），先行。'));
+if(state.mode==='doudizhu')log(state,'👑 地主【飞扬】判定前可弃2牌清判定区、【跋扈】摸牌+1出杀+1、体力上限+1；农民【共苦】队友阵亡时回复1点或摸2张。');
 return state;
 }
 function log(state,msg){
@@ -1265,7 +1272,7 @@ return player.generalId==='zhangfei'||(player.equip.weapon&&player.equip.weapon.
 }
 function canPlaySha(player){
 if(hasUnlimitedSha(player)) return true;
-var limit=(player.generalId==='taishici'||player.generalId==='xiahouyuan')?2:1;
+var limit=((player.generalId==='taishici'||player.generalId==='xiahouyuan')?2:1)+(player.identity==='landlord'?1:0);
 return player.shaUsed<limit;
 }
 
@@ -1278,6 +1285,13 @@ if(aliveD.length===1){ state.winner=aliveD[0].idx===0?'duel-win':'duel-lose'; st
 log(state,'🏆 1v1结束，'+aliveD[0].name+'获胜！'); return state.winner; }
 return null;
 }
+if(state.mode==='doudizhu'){
+var ll=state.players.filter(function(p){return p.identity==='landlord';})[0];
+var farmersAlive=state.players.some(function(p){return p.identity==='farmer'&&p.alive;});
+var dw=null; if(ll&&!ll.alive)dw='farmer'; else if(!farmersAlive)dw='landlord';
+if(dw){state.winner=dw;state.phase='over';var me2=state.players[0];
+log(state,'🏆 斗地主结束，'+(dw==='landlord'?'地主':'农民')+'阵营获胜（'+state.bid+'倍）！'+(me2.identity===dw?'你赢了！':'你输了，再来一局吧。'));}
+return dw;}
 var lord=state.players.filter(function(p){return p.identity==='lord';})[0];
 var rebelsAlive=state.players.some(function(p){return p.identity==='rebel'&&p.alive;});
 var spyAlive=state.players.some(function(p){return p.identity==='spy'&&p.alive;});
@@ -1302,6 +1316,7 @@ function sameFaction(a,b){
 if(a==='duel'||b==='duel') return false;
 if(a===b) return true;
 var lordSide={lord:1,loyal:1};
+if(a==='farmer'&&b==='farmer')return true;
 return!!(lordSide[a]&&lordSide[b]);
 }
 
@@ -1400,6 +1415,9 @@ log(state,'⚠ 主公误杀忠臣，弃置所有牌。');
 checkLianying(state,killer,had);
 }
 }
+if(target.identity==='farmer'){var mate=state.players.filter(function(x){return x.alive&&x.identity==='farmer';})[0];
+if(mate){if(mate.hp<mate.maxHp){mate.hp++;log(state,'🌾 农民【共苦】队友阵亡，'+mate.name+'回复1点体力。');}
+else{drawCards(state,mate,2);log(state,'🌾 农民【共苦】队友阵亡，'+mate.name+'摸两张牌。');}}}
 checkWin(state);
 return false;
 }
@@ -2058,6 +2076,7 @@ return {ok:true};
 
 /* ---------- 回合流程：准备/判定/摸牌/出牌/弃牌/结束 ---------- */
 function judgePhase(state,p){
+if(p.identity==='landlord'&&p.judge.length&&p.hand.length>=2){var fd=p.hand.splice(0,2);state.discardPile.push.apply(state.discardPile,fd.concat(p.judge.splice(0)));log(state,'👑 地主【飞扬】弃2张牌，清除判定区。');}
 /* 延时锦囊按置入顺序逆序判定（后置入先判定，简化为逆序） */
 var cards=p.judge.slice().reverse();
 cards.forEach(function(card){
@@ -2106,6 +2125,7 @@ log(state,'⚡ 闪电未命中，传给 '+next.name+'。');
 function drawPhase(state,p){
 if(p.skipDraw){ p.skipDraw=false; log(state,p.name+'跳过摸牌阶段。'); return; }
 var n=2;
+if(p.identity==='landlord'){n+=1;log(state,'👑 地主【跋扈】摸牌+1。');}
 if(p.generalId==='zhanghe'){ n+=1; log(state,'张郃巧变，多摸一张。');}
 if(p.generalId==='yanliangwenchou'){ var yj=flipJudge(state,p,'颜良文丑双雄判定');
 if(yj){ var di2=state.discardPile.lastIndexOf(yj); if(di2>=0){state.discardPile.splice(di2,1);p.hand.push(yj);} } n+=1; }
@@ -2232,7 +2252,9 @@ function aiTargetScore(state,me,target){
   var rebelsAlive=state.players.some(function(p){return p.identity==='rebel'&&p.alive;});
   var loyalAlive=state.players.some(function(p){return p.identity==='loyal'&&p.alive;});
   if(sameFaction(me.identity,target.identity)) score-=200;
-  if(me.identity==='rebel'){
+  if(me.identity==='landlord'&&target.identity==='farmer')score+=80;
+  else if(me.identity==='farmer'&&target.identity==='landlord')score+=100;
+  else if(me.identity==='rebel'){
     if(target.identity==='lord') score+=100;
     if(target.identity==='loyal') score+=40;
     if(target.identity==='spy') score+=10;
@@ -2586,6 +2608,12 @@ var CSS=[
 ,'@keyframes sgsFlip{from{transform:rotateY(0) translateY(30px)}to{transform:rotateY(180deg) translateY(0)}}'
 ,'@keyframes sgsJudgeOut{0%,78%{opacity:1}100%{opacity:0;transform:translateY(-34px)}}'
 ,'.sgs-noanim *,.sgs-noanim *:before,.sgs-noanim *:after{animation:none!important;transition:none!important}'
+,'@media(orientation:portrait) and (max-width:900px){.sgs-rotate{display:flex!important}}'
+,'.sgs-rotate{display:none;position:sticky;top:0;z-index:70;align-items:center;justify-content:center;gap:8px;background:#8c2f1b;color:#ffe9b8;font-weight:800;padding:10px;border-radius:0 0 14px 14px}'
+,'.sgs-rotate i{font-style:normal;font-size:22px;animation:sgsRot 1.6s ease-in-out infinite}'
+,'@keyframes sgsRot{0%,100%{transform:rotate(0)}50%{transform:rotate(90deg)}}'
+,'@media(orientation:landscape) and (max-height:600px){.sgs{max-width:none}.sgs-table{grid-template-columns:minmax(0,1fr) 300px}.sgs-log{height:180px}.sgs.sgs-opps{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}.sgs-seat .sgs-portrait{min-height:118px}.sgs-me .sgs-portrait{min-height:120px}.sgs.sgs-card{width:132px;min-height:168px}.sgs-hand{flex-wrap:nowrap;overflow-x:auto;padding:8px 2px 14px}}'
+,'@media(min-width:901px){.sgs.sgs-card{width:138px;min-height:176px}.sgs-seat{grid-template-columns:132px 1fr}.sgs-me{grid-template-columns:150px 1fr}}'
 ,'@media(max-width:560px){.sgs-seat{grid-template-columns:78px 1fr}.sgs-me{grid-template-columns:86px 1fr}.sgs-portrait{height:104px}.sgs-portrait .sgs-pname{font-size:22px}}'
 
 ].join('\n');
@@ -2650,6 +2678,7 @@ var RULES_HTML=
 '<details><summary><b>📖 小白规则说明（点开看）</b></summary>'+
 '<p><b>身份：</b>双人1v1击杀对手获胜；3人局=主公/反贼/内奸；5人局=主公/忠臣/反贼×2/内奸；8人局=主公/忠臣×2/反贼×4/内奸。主公身份公开、体力上限+1、先行，其余隐藏。'+
 '主公+忠臣消灭反贼与内奸获胜；反贼击杀主公获胜（内奸未成唯一幸存者时）；内奸须成为唯一幸存者。杀反贼摸3张，主公误杀忠臣弃所有牌。</p>'+
+'<p><b>斗地主：</b>3人局叫1/2/3倍，叫3倍直接当地主（否则随机），地主先行、体力上限+1，【飞扬】判定前弃2牌清判定区、【跋扈】摸牌+1出杀+1；两名农民同阵营，【共苦】队友阵亡时回复1点或摸2张；地主阵亡农民胜，两名农民全阵亡地主胜。横屏牌桌效果最佳。</p>'+
 '<p><b>回合：</b>准备（洛神/观星）→判定（乐不思蜀/闪电）→摸牌（默认2张）→出牌（点手牌，再点目标）→弃牌至手牌数=体力→结束（闭月）。</p>'+
 '<p><b>基本牌：</b>打攻击范围内角色，抵消，每回合默认1杀；回血/救濒死；下一杀+1或濒死自救。</p>'+
 '<p><b>锦囊：</b>过河拆桥、顺手牵羊、无中生有、决斗、借刀杀人、南蛮入侵、万箭齐发、桃园结义、五谷丰登，均可被抵消；'+
@@ -2678,7 +2707,7 @@ var state=null, selected=[], skillMode=null, convertAs=null;
 var prompt=null, guanxingPending=false, message='', soundOn=true, audioCtx=null;
 var animOn=true; try{animOn=localStorage.getItem('sgs-anim')!=='0';}catch(e){}
 var prevSnap=null, prevHandIds={}, prevFxLogLen=0, pendingFly=null;
-var runToken=0, aiBusy=false, playerCount=5, offerGenerals=[], jiedaoHolder=null, lijianTargets=[];
+var runToken=0, aiBusy=false, playerCount=5, gameMode='identity', bidMul=1, offerGenerals=[], jiedaoHolder=null, lijianTargets=[];
 
 function beep(freq){
 if(!soundOn) return;
@@ -2720,7 +2749,7 @@ else if(txt.indexOf('受到')>=0&&txt.indexOf('伤害')>=0) beep(220);
 else if(txt.indexOf('使用')>=0||txt.indexOf('打出')>=0) beep(740);
 }
 function headerHTML(){
-return '<div class="sgs-top"><h2>⚔ 三国杀 · 身份局单机版</h2><span>'+
+return '<div class="sgs-rotate"><i>📱</i> 横屏体验更佳：请旋转手机，牌桌横向展开</div><div class="sgs-top"><h2>⚔ 三国杀 · 横屏牌桌</h2><span>'+
 '<label><input type="checkbox" data-act="anim"'+(animOn?' checked':'')+'> ✨ 动画</label> '+
 '<label><input type="checkbox" data-act="sound"'+(soundOn?' checked':'')+'> 音效</label></span></div>';
 }
@@ -2758,7 +2787,9 @@ root.innerHTML=headerHTML()+
 '<button data-mode="2" class="'+(playerCount===2?'sgs-on':'')+'">双人1v1</button>'+
 '<button data-mode="3" class="'+(playerCount===3?'sgs-on':'')+'">3人局 主/反/内</button>'+
 '<button data-mode="5" class="'+(playerCount===5?'sgs-on':'')+'">5人局 主/忠/反×2/内</button>'+
-'<button data-mode="8" class="'+(playerCount===8?'sgs-on':'')+'">8人局 主/忠×2/反×4/内</button></div>'+statsHTML()+
+'<button data-mode="8" class="'+(playerCount===8?'sgs-on':'')+'">8人局 主/忠×2/反×4/内</button>'+
+'<button data-mode="ddz" class="'+(gameMode==='doudizhu'?'sgs-on':'')+'">👑 斗地主 地主vs农民×2</button></div>'+
+(gameMode==='doudizhu'?'<div class="sgs-actions"><b>叫分：</b>'+[1,2,3].map(function(b){return '<button data-bid="'+b+'" class="'+(bidMul===b?'sgs-on':'')+'">'+b+'倍'+(b===3?'（直接抢地主）':'')+'</button>';}).join('')+'<span>叫3倍你当地主，否则随机分配；地主飞扬/跋扈，农民共苦</span></div>':'')+statsHTML()+
 '<p>身份开局随机分配（主公公开）。从随机 3 名武将中选 1 名：</p>'+
 '<div class="sgs-grid">'+offerGenerals.map(function(g){return generalCardHTML(g,true);}).join('')+'</div>'+
 '<div class="sgs-actions"><button data-act="reroll">🎲 换一批武将</button>'+
@@ -2766,8 +2797,9 @@ root.innerHTML=headerHTML()+
 RULES_HTML+atlasHTML();
 bindCommon();
 root.querySelectorAll('[data-mode]').forEach(function(b){
-b.addEventListener('click',function(){ playerCount=parseInt(b.getAttribute('data-mode'),10); renderSelect();});
+b.addEventListener('click',function(){var v=b.getAttribute('data-mode');if(v==='ddz'){gameMode='doudizhu';playerCount=3;}else{gameMode='identity';playerCount=parseInt(v,10);}renderSelect();});
 });
+root.querySelectorAll('[data-bid]').forEach(function(b){b.addEventListener('click',function(){bidMul=parseInt(b.getAttribute('data-bid'),10);renderSelect();});});
 root.querySelectorAll('[data-general]').forEach(function(b){
 b.addEventListener('click',function(){ startGame(b.getAttribute('data-general'));});
 });
@@ -2779,7 +2811,7 @@ startGame(GENERALS[Math.floor(Math.random()*GENERALS.length)].id);
 
 function startGame(generalId){
 runToken++; aiBusy=false;
-state=createGame({playerGeneral:generalId,playerCount:playerCount}); statsRecorded=false; lastLogLen=0;
+state=createGame(gameMode==='doudizhu'?{playerGeneral:generalId,playerCount:3,mode:'doudizhu',bid:bidMul,identities:bidMul===3?['landlord','farmer','farmer']:null}:{playerGeneral:generalId,playerCount:playerCount}); statsRecorded=false; lastLogLen=0;
 prevSnap=null; prevHandIds={}; prevFxLogLen=0; pendingFly=null;
 selected=[]; skillMode=null; convertAs=null; prompt=null;
 guanxingPending=false; message=''; jiedaoHolder=null; lijianTargets=[];
@@ -3025,7 +3057,7 @@ root.appendChild(j); setTimeout(function(){j.remove();},1650);
 function seatHTML(p,fxCls){
 var me=state.players[0];
 var g=generalById(p.generalId);
-var reveal=!p.alive||state.winner||p.identity==='lord';
+var reveal=!p.alive||state.winner||p.identity==='lord'||state.mode==='doudizhu';
 var dist=p.alive&&me.alive?distance(state,0,p.idx):'—';
 var card=selectedCard();
 var targetable=myTurn()&&p.alive&&!state.players[0].skipPlay&&
@@ -3308,9 +3340,9 @@ global.BoardGames=global.BoardGames||{};
 global.BoardGames.sanguosha={ id:'sanguosha', title:'三国杀', mount:mount, _logic:logic};
 if(typeof module!=='undefined'&&module.exports) module.exports=global.BoardGames.sanguosha;
 })(typeof window!=='undefined'?window:globalThis);
+
 </script>
 <script>
 function openGame(id){document.getElementById('home').style.display='none';document.getElementById('play').style.display='block';document.getElementById('gtitle').textContent=BoardGames[id].title;var el=document.getElementById('game');el.innerHTML='';BoardGames[id].mount(el);window.scrollTo(0,0);}
 function backHome(){document.getElementById('play').style.display='none';document.getElementById('home').style.display='block';document.getElementById('game').innerHTML='';}
-</script><script src="../assets/feature.js?v=20261216b" defer></script>
-</body></html>
+</script></body></html>
