@@ -1,0 +1,1084 @@
+{
+ "date": "2026-12-16",
+ "n": 6,
+ "total_vocab": 132,
+ "pages": 12,
+ "pdf": "2026-12-16.pdf",
+ "trial": false,
+ "articles": [
+  {
+   "topic": "科技",
+   "title": "A Lock Tested Before the Thief Arrives",
+   "source": "BBC News",
+   "sdate": "2026-12-01",
+   "wc": 417,
+   "en": [
+    "In early December 2026, several of the world's largest technology firms issued an unusual joint warning. Artificial intelligence, they said, was learning mathematics fast enough to expose weaknesses in the systems that keep bank transfers, private messages and hospital records secret. One company reported that an unreleased model had found theoretical flaws in two leading forms of post-quantum encryption, the newer family of methods designed to resist future quantum computers. The company stressed that the discovery posed no immediate practical threat, and it shared the results with government specialists before speaking in public.",
+    "To understand the alarm, imagine a lock that depends on a puzzle. Ordinary computers would need an absurdly long time to solve it, so the message inside stays safe. Quantum machines, however, attack certain puzzles in a completely different way, and artificial intelligence may find shortcuts that human designers overlooked. The newer locks were built precisely for that coming contest. If a flaw is found while they are still being installed, engineers would rather learn about it in a laboratory than read about a theft in a newspaper.",
+    "The warning therefore pointed less to panic than to a timetable. Banks, hospitals, airlines and governments cannot replace their security overnight. Their networks contain old software, forgotten servers and suppliers whose products must all speak to one another. A careful migration may take years of testing, because a new lock that fails on a busy Monday morning can do almost as much damage as a weak one. Experts have long advised organisations to begin early, keep an inventory of where sensitive data travels, and design systems so that one method can be exchanged for another without rebuilding everything.",
+    "There is also a quieter danger known as harvesting. An attacker who cannot read an encrypted file today may simply store it and wait. If the lock is broken five years later, yesterday's medical record, legal contract or state secret becomes readable. That is why the age of the information matters. A lunch order needs secrecy for an hour; a genome, a pension record or a diplomatic cable may need it for decades. The firms behind the warning urged readers to judge urgency by that difference, not by headlines alone.",
+    "For ordinary users, the practical advice is modest. Keep devices updated, use long passphrases, and turn on extra verification where it is offered. The deeper lesson belongs to institutions: secrecy is not a product bought once, but a habit of maintenance. A lock tested before the thief arrives is not a sign of failure. It is evidence that somebody checked the door while there was still time to strengthen it."
+   ],
+   "trans": [
+    "2026年12月初，全球几家最大的科技公司罕见地发出联合警告。它们说，人工智能学习数学的速度已经快到足以暴露那些保护银行转账、私人信息和医院记录秘密的系统中的弱点。一家公司报告称，一个尚未发布的模型在两种领先的后量子加密形式中发现了理论上的缺陷——后量子加密是为抵御未来的量子计算机而设计的新一代方法。该公司强调，这一发现不会构成眼前的实际威胁，它在公开发声之前已将结果分享给政府专家。",
+    "要理解这种警报，可以想象一把依赖谜题的锁。普通计算机需要长得离谱的时间才能解开它，所以里面的信息是安全的。然而，量子机器以完全不同的方式攻击某些谜题，而人工智能可能会找到人类设计者忽略的捷径。新一代的锁正是为这场即将到来的较量而造的。如果在它们还在安装时就发现缺陷，工程师宁愿在实验室里得知，也不愿在报纸上读到失窃的消息。",
+    "因此，这一警告与其说指向恐慌，不如说指向一张时间表。银行、医院、航空公司和政府无法一夜之间更换它们的安全系统。它们的网络里有旧软件、被遗忘的服务器，以及产品必须彼此兼容的供应商。谨慎的迁移可能需要数年测试，因为一把在忙碌的周一早晨失灵的新锁，造成的损害几乎和一把弱锁一样大。专家长期以来一直建议各机构尽早开始，清点敏感数据流经何处，并设计出无需重建一切就能更换一种方法的系统。",
+    "还有一种更安静的危险，叫做“先收割、后解密”。今天读不懂加密文件的攻击者可以干脆把它存起来等待。如果五年后锁被攻破，昨天的医疗记录、法律合同或国家机密就会变得可读。这就是信息年龄重要的原因。一份午餐订单只需要保密一小时；一份基因组、养老金记录或外交电报可能需要保密数十年。发出警告的公司敦促读者根据这种差异来判断紧迫性，而不是只看标题。",
+    "对普通用户来说，实用的建议并不复杂。保持设备更新，使用长口令，并在有额外验证的地方开启它。更深层的教训属于机构：保密不是一次买断的产品，而是一种维护的习惯。在窃贼到来之前测试过的锁不是失败的标志。它证明有人在还有时间加固的时候检查了这扇门。"
+   ],
+   "vocab": [
+    {
+     "word": "theoretical",
+     "ipa": "θɪəˈretɪkl",
+     "tag": "",
+     "main": "理论上的；adj. 假设的",
+     "syn": "in theory"
+    },
+    {
+     "word": "absurd",
+     "ipa": "əbˈsɜːd",
+     "tag": "",
+     "main": "荒谬的，离谱的",
+     "syn": "ridiculous"
+    },
+    {
+     "word": "designer",
+     "ipa": "dɪˈzaɪnə",
+     "tag": "",
+     "main": "设计者；n. 设计师",
+     "syn": "creator"
+    },
+    {
+     "word": "theft",
+     "ipa": "θeft",
+     "tag": "",
+     "main": "盗窃，失窃",
+     "syn": "stealing"
+    },
+    {
+     "word": "inventory",
+     "ipa": "ˈɪnvəntri",
+     "tag": "",
+     "main": "清单，清点；n. 存货",
+     "syn": "list"
+    },
+    {
+     "word": "readable",
+     "ipa": "ˈriːdəbl",
+     "tag": "",
+     "main": "可读的，易读的",
+     "syn": "legible"
+    },
+    {
+     "word": "secrecy",
+     "ipa": "ˈsiːkrəsi",
+     "tag": "",
+     "main": "保密，秘密状态",
+     "syn": "confidentiality"
+    },
+    {
+     "word": "diplomatic",
+     "ipa": "ˌdɪpləˈmætɪk",
+     "tag": "",
+     "main": "外交的；adj. 圆通的",
+     "syn": "of diplomacy"
+    },
+    {
+     "word": "verification",
+     "ipa": "ˌverɪfɪˈkeɪʃn",
+     "tag": "",
+     "main": "验证，核实",
+     "syn": "confirmation"
+    },
+    {
+     "word": "failure",
+     "ipa": "ˈfeɪljə",
+     "tag": "",
+     "main": "失败；n. 故障",
+     "syn": "breakdown"
+    },
+    {
+     "word": "issue",
+     "ipa": "ˈɪʃuː",
+     "tag": "",
+     "main": "发出，发布；n. 问题；期号",
+     "syn": "release"
+    },
+    {
+     "word": "family",
+     "ipa": "ˈfæməli",
+     "tag": "",
+     "main": "家族，类别；n. 家庭",
+     "syn": "group"
+    },
+    {
+     "word": "method",
+     "ipa": "ˈmeθəd",
+     "tag": "",
+     "main": "方法，方式",
+     "syn": "approach"
+    },
+    {
+     "word": "future",
+     "ipa": "ˈfjuːtʃə",
+     "tag": "",
+     "main": "未来的；n. 未来",
+     "syn": "coming"
+    },
+    {
+     "word": "computer",
+     "ipa": "kəmˈpjuːtə",
+     "tag": "",
+     "main": "计算机",
+     "syn": "PC"
+    },
+    {
+     "word": "discovery",
+     "ipa": "dɪˈskʌvəri",
+     "tag": "",
+     "main": "发现",
+     "syn": "finding"
+    },
+    {
+     "word": "system",
+     "ipa": "ˈsɪstəm",
+     "tag": "",
+     "main": "系统，体系",
+     "syn": "network"
+    },
+    {
+     "word": "secret",
+     "ipa": "ˈsiːkrət",
+     "tag": "",
+     "main": "秘密的；n. 秘密",
+     "syn": "hidden"
+    },
+    {
+     "word": "hospital",
+     "ipa": "ˈhɒspɪtl",
+     "tag": "",
+     "main": "医院",
+     "syn": "medical centre"
+    },
+    {
+     "word": "genome",
+     "ipa": "ˈdʒiːnəʊm",
+     "tag": "超纲词",
+     "main": "基因组",
+     "syn": "gene set"
+    },
+    {
+     "word": "passphrase",
+     "ipa": "ˈpɑːsfreɪz",
+     "tag": "超纲词",
+     "main": "口令短语",
+     "syn": "long password"
+    },
+    {
+     "word": "encrypt",
+     "ipa": "ɪnˈkrɪpt",
+     "tag": "超纲词",
+     "main": "加密",
+     "syn": "encode"
+    }
+   ]
+  },
+  {
+   "topic": "环境",
+   "title": "A Greener City Is Not Green Everywhere",
+   "source": "Nature",
+   "sdate": "2026-12-08",
+   "wc": 413,
+   "en": [
+    "Cities with more trees and parks tend to have lower death rates, but a study published in December 2026 adds an important qualification: where the greenery grows matters almost as much as how much of it there is. Researchers examined about 56 million deaths across 624 urban locations in 22 countries between 2001 and 2020. They estimated the greenness of each city from satellite images, then compared mortality from all causes, from heart and blood-vessel disease, and from respiratory illness.",
+    "The broad pattern was encouraging. A modest rise in the satellite greenness index was associated with about 11 per cent lower mortality from all causes. The link appeared in different climates and income levels, although its strength varied. Trees cool streets, filter some pollutants, invite walking and give neighbours a place to meet. A park is therefore not merely decoration. It is part of a city's health infrastructure, as real as a clinic or a clean water pipe, even if its benefits are harder to invoice.",
+    "The warning lay in the distribution. When greenery was spread unevenly, mortality tended to be higher. In the 196 counties studied in the United States, more green space was linked with lower overall and respiratory death rates, yet greater inequality in its spread was linked with roughly 14 per cent higher mortality from all causes. A city can look emerald from an aeroplane while whole districts live beside hot asphalt, busy roads and a single neglected square. Averages, the authors argue, can hide the very people most exposed to heat and dirty air.",
+    "That finding changes the planting map. The cheapest place to add trees is often where land is already empty and residents already enjoy gardens. The most useful place may be a crowded rental district where pavements are narrow, summers are dangerous and children have nowhere shaded to play. Planting there is slower work. Roots need room, water must be found, and tenants as well as owners must be consulted so that improvement does not simply raise rents and push out the families it was meant to help.",
+    "None of this makes a tree a medicine with a guaranteed dose. People who live near parks may differ in income, habits and access to doctors, and a satellite cannot tell a playing field from a private golf course. Still, the study offers city leaders a sharper question than how many saplings were planted this spring. Ask instead who can reach shade on the hottest afternoon, whose street cools at night, and whose children breathe the cleaner air. A greener city, in that sense, is not green everywhere until it is green for everyone."
+   ],
+   "trans": [
+    "树木和公园更多的城市往往死亡率更低，但2026年12月发表的一项研究补充了一个重要的限定：绿意生长在哪里，几乎和绿意有多少一样重要。研究人员考察了2001年至2020年间22个国家624个城市地点的约5600万例死亡。他们用卫星图像估算每个城市的绿化程度，然后比较全因死亡、心血管疾病死亡和呼吸系统疾病死亡。",
+    "总体模式令人鼓舞。卫星绿度指数的适度上升与全因死亡率降低约11%相关。这种关联出现在不同的气候和收入水平中，尽管强度有所不同。树木能给街道降温、过滤一些污染物、吸引人们散步，并给邻居一个相聚的地方。因此，公园不仅仅是装饰。它是城市健康基础设施的一部分，和诊所或干净的水管一样真实，即使它的好处更难开具账单。",
+    "警告在于分布。当绿意分布不均时，死亡率往往更高。在所研究的美国196个县中，更多的绿地与更低的总体和呼吸系统死亡率相关，然而其分布的更大不平等与全因死亡率升高约14%相关。一座城市从飞机上看可能翠绿一片，而整个街区却生活在滚烫的沥青、繁忙的道路和一座无人照管的广场旁。作者认为，平均数会掩盖那些最暴露于高温和污浊空气的人。",
+    "这一发现改变了种植地图。种树最便宜的地方往往是土地已经空着、居民已经有花园的地方。最有用的地方可能是一个拥挤的租房区，那里人行道狭窄、夏天危险、孩子们没有阴凉处玩耍。在那里种树是更慢的工作。树根需要空间，必须找到水源，还必须咨询租户和业主，以免改善只是抬高租金，把本应帮助的家庭赶走。",
+    "这一切并不使一棵树成为剂量有保证的药物。住在公园附近的人可能在收入、习惯和就医机会上有所不同，卫星也无法区分操场和私人高尔夫球场。不过，这项研究给城市领导者提供了一个比“今年春天种了多少树苗”更尖锐的问题。应该问的是：在最热的下午谁能到达阴凉处，谁的街道在夜间降温，谁的孩子呼吸着更清洁的空气。从这个意义上说，一座更绿的城市，在它对每个人都绿之前，并不是处处都绿。"
+   ],
+   "vocab": [
+    {
+     "word": "qualification",
+     "ipa": "ˌkwɒlɪfɪˈkeɪʃn",
+     "tag": "",
+     "main": "限定条件；n. 资格",
+     "syn": "condition"
+    },
+    {
+     "word": "greenery",
+     "ipa": "ˈɡriːnəri",
+     "tag": "",
+     "main": "绿植，绿意",
+     "syn": "green plants"
+    },
+    {
+     "word": "mortality",
+     "ipa": "mɔːˈtæləti",
+     "tag": "",
+     "main": "死亡率；n. 终有一死",
+     "syn": "death rate"
+    },
+    {
+     "word": "decoration",
+     "ipa": "ˌdekəˈreɪʃn",
+     "tag": "",
+     "main": "装饰，装饰品",
+     "syn": "ornament"
+    },
+    {
+     "word": "clinic",
+     "ipa": "ˈklɪnɪk",
+     "tag": "",
+     "main": "诊所，门诊",
+     "syn": "health centre"
+    },
+    {
+     "word": "invoice",
+     "ipa": "ˈɪnvɔɪs",
+     "tag": "",
+     "main": "开具账单；n. 发票",
+     "syn": "bill"
+    },
+    {
+     "word": "uneven",
+     "ipa": "ʌnˈiːvn",
+     "tag": "",
+     "main": "不均匀的；adj. 不平坦的",
+     "syn": "irregular"
+    },
+    {
+     "word": "emerald",
+     "ipa": "ˈemərəld",
+     "tag": "",
+     "main": "翠绿的；n. 祖母绿",
+     "syn": "bright green"
+    },
+    {
+     "word": "asphalt",
+     "ipa": "ˈæsfælt",
+     "tag": "",
+     "main": "沥青，柏油路面",
+     "syn": "tarmac"
+    },
+    {
+     "word": "neglect",
+     "ipa": "nɪˈɡlekt",
+     "tag": "",
+     "main": "忽视，无人照管；v. 疏忽",
+     "syn": "ignore"
+    },
+    {
+     "word": "tenant",
+     "ipa": "ˈtenənt",
+     "tag": "",
+     "main": "租户，房客",
+     "syn": "renter"
+    },
+    {
+     "word": "pavement",
+     "ipa": "ˈpeɪvmənt",
+     "tag": "",
+     "main": "人行道",
+     "syn": "sidewalk"
+    },
+    {
+     "word": "sapling",
+     "ipa": "ˈsæplɪŋ",
+     "tag": "",
+     "main": "树苗",
+     "syn": "young tree"
+    },
+    {
+     "word": "breathe",
+     "ipa": "briːð",
+     "tag": "",
+     "main": "呼吸",
+     "syn": "inhale"
+    },
+    {
+     "word": "shade",
+     "ipa": "ʃeɪd",
+     "tag": "",
+     "main": "阴凉处；n. 色调",
+     "syn": "shadow"
+    },
+    {
+     "word": "rental",
+     "ipa": "ˈrentl",
+     "tag": "",
+     "main": "租赁的；n. 出租房屋",
+     "syn": "rented"
+    },
+    {
+     "word": "county",
+     "ipa": "ˈkaʊnti",
+     "tag": "",
+     "main": "县，郡",
+     "syn": "district"
+    },
+    {
+     "word": "medicine",
+     "ipa": "ˈmedsn",
+     "tag": "",
+     "main": "药物；n. 医学",
+     "syn": "drug"
+    },
+    {
+     "word": "location",
+     "ipa": "ləʊˈkeɪʃn",
+     "tag": "",
+     "main": "地点，位置",
+     "syn": "place"
+    },
+    {
+     "word": "strength",
+     "ipa": "streŋθ",
+     "tag": "",
+     "main": "强度；n. 力量；优点",
+     "syn": "power"
+    },
+    {
+     "word": "owner",
+     "ipa": "ˈəʊnə",
+     "tag": "",
+     "main": "业主，所有者",
+     "syn": "proprietor"
+    },
+    {
+     "word": "garden",
+     "ipa": "ˈɡɑːdn",
+     "tag": "",
+     "main": "花园，园地；v. 园艺",
+     "syn": "yard"
+    }
+   ]
+  },
+  {
+   "topic": "心理健康",
+   "title": "The Clock Inside the Night",
+   "source": "Nature",
+   "sdate": "2026-11-19",
+   "wc": 383,
+   "en": [
+    "Most people ask how long they slept. A large study published in November 2026 suggests a second question may matter just as much: how regularly? Researchers analysed data from 22,894 adults who wore smart rings that recorded when they fell asleep and woke up, often over many months. From those records they calculated a sleep regularity index, a score describing how consistently a person is asleep or awake at the same clock times from one day to the next.",
+    "The pattern was graded rather than sudden. Participants whose depressive symptoms were within normal limits had an average regularity score of about 84, while those with severe symptoms averaged about 75. Less regular sleep was also associated with more anxiety and loneliness. The result fits everyday experience. A body that is asked to wake at dawn on weekdays, stay up until two at weekends, and then perform on Monday is being given a new time zone every week without the pleasure of travel.",
+    "Yet the authors were careful about what their evidence could not show. The analysis was cross-sectional, a snapshot rather than a film. Irregular sleep might worsen mood; low mood might disturb sleep; shift work, illness, caring duties or money worries might drive both. The participants were mostly white, middle-aged smart-ring users in North America and Europe, and the data came from 2020, a year when routines were disrupted for reasons that had nothing to do with personal discipline. A tidy score should not become another instrument for blaming tired people.",
+    "Even so, regularity has one advantage over many health advice: it is partly designable. A fixed waking time, morning daylight, dimmer evenings and a weekend schedule that drifts by an hour rather than four are changes most people can test without buying anything. Employers and universities also hold part of the clock. Rotating shifts announced at short notice, examinations scattered across the day and deadlines set at midnight all teach the body that tomorrow cannot be predicted.",
+    "The study does not prove that a regular bedtime will lift depression, and anyone whose sleep or mood is seriously troubled deserves proper care, not a ring score. What it does offer is a gentler definition of rest. Sleep is not only a quantity to be collected, like coins in a jar. It is a rhythm the body learns to trust. Keeping that rhythm steady may be one of the quieter ways of keeping the mind steady too."
+   ],
+   "trans": [
+    "大多数人问的是自己睡了多久。2026年11月发表的一项大型研究表明，第二个问题可能同样重要：睡得多规律？研究人员分析了22894名成年人的数据，他们佩戴的智能戒指记录了入睡和醒来的时间，往往长达数月。研究人员据此计算出睡眠规律指数，这个分数描述一个人每天在相同时钟时间入睡或醒来的一致程度。",
+    "这种模式是渐进的，而不是突变的。抑郁症状在正常范围内的参与者，平均规律分数约为84，而症状严重者平均约为75。睡眠越不规律，也与更多的焦虑和孤独感相关。这一结果符合日常经验。一个身体如果工作日被要求黎明醒来、周末熬夜到凌晨两点、然后周一还要正常表现，就等于每周被塞进一个新的时区，却没有旅行的乐趣。",
+    "然而，作者对证据不能说明什么非常谨慎。这项分析是横断面的，是一张快照而不是一部电影。睡眠不规律可能使情绪变差；情绪低落可能扰乱睡眠；轮班工作、疾病、照护职责或金钱忧虑可能同时驱动两者。参与者大多是北美和欧洲的白人中年智能戒指用户，数据来自2020年——那一年日常作息被打乱的原因与个人自律毫无关系。一个整齐的分数不应该成为又一件责备疲惫者的工具。",
+    "即便如此，规律性比许多健康建议有一个优势：它在一定程度上是可以设计的。固定的起床时间、清晨的日光、更暗的夜晚，以及周末作息只漂移一小时而不是四小时，都是大多数人不花钱就能尝试的改变。雇主和大学也握着时钟的一部分。临时通知的轮班、散布在一天各时段的考试、设在午夜的截止时间，都在教身体：明天无法预测。",
+    "这项研究并不能证明规律的就寝时间能缓解抑郁，任何睡眠或情绪严重受困的人都应得到适当的照护，而不是一个戒指分数。它确实提供的是一个更温和的休息定义。睡眠不只是要收集的数量，像罐子里的硬币。它是身体学会信任的一种节奏。保持这种节奏稳定，可能是保持心灵稳定的更安静的方法之一。"
+   ],
+   "vocab": [
+    {
+     "word": "regularly",
+     "ipa": "ˈreɡjələli",
+     "tag": "",
+     "main": "规律地，定期地",
+     "syn": "consistently"
+    },
+    {
+     "word": "depressive",
+     "ipa": "dɪˈpresɪv",
+     "tag": "",
+     "main": "抑郁的",
+     "syn": "low-spirited"
+    },
+    {
+     "word": "snapshot",
+     "ipa": "ˈsnæpʃɒt",
+     "tag": "",
+     "main": "快照；n. 简要印象",
+     "syn": "still image"
+    },
+    {
+     "word": "worsen",
+     "ipa": "ˈwɜːsn",
+     "tag": "",
+     "main": "使变差，恶化",
+     "syn": "deteriorate"
+    },
+    {
+     "word": "illness",
+     "ipa": "ˈɪlnəs",
+     "tag": "",
+     "main": "疾病，生病",
+     "syn": "sickness"
+    },
+    {
+     "word": "worry",
+     "ipa": "ˈwʌri",
+     "tag": "",
+     "main": "忧虑，担心；v. 使担忧",
+     "syn": "concern"
+    },
+    {
+     "word": "mostly",
+     "ipa": "ˈməʊstli",
+     "tag": "",
+     "main": "主要地，大多",
+     "syn": "mainly"
+    },
+    {
+     "word": "tidy",
+     "ipa": "ˈtaɪdi",
+     "tag": "",
+     "main": "整齐的；v. 整理",
+     "syn": "neat"
+    },
+    {
+     "word": "blame",
+     "ipa": "bleɪm",
+     "tag": "",
+     "main": "责备，归咎于",
+     "syn": "fault"
+    },
+    {
+     "word": "designable",
+     "ipa": "dɪˈzaɪnəbl",
+     "tag": "超纲词",
+     "main": "可设计的",
+     "syn": "plannable"
+    },
+    {
+     "word": "dimmer",
+     "ipa": "ˈdɪmə",
+     "tag": "",
+     "main": "更暗的",
+     "syn": "less bright"
+    },
+    {
+     "word": "examination",
+     "ipa": "ɪɡˌzæmɪˈneɪʃn",
+     "tag": "",
+     "main": "考试；n. 检查",
+     "syn": "test"
+    },
+    {
+     "word": "midnight",
+     "ipa": "ˈmɪdnaɪt",
+     "tag": "",
+     "main": "午夜",
+     "syn": "twelve at night"
+    },
+    {
+     "word": "troubled",
+     "ipa": "ˈtrʌbld",
+     "tag": "",
+     "main": "受困的，忧虑的",
+     "syn": "distressed"
+    },
+    {
+     "word": "definition",
+     "ipa": "ˌdefɪˈnɪʃn",
+     "tag": "",
+     "main": "定义，释义",
+     "syn": "meaning"
+    },
+    {
+     "word": "quantity",
+     "ipa": "ˈkwɒntəti",
+     "tag": "",
+     "main": "数量，量",
+     "syn": "amount"
+    },
+    {
+     "word": "coin",
+     "ipa": "kɔɪn",
+     "tag": "",
+     "main": "硬币；v. 创造（新词）",
+     "syn": "piece of money"
+    },
+    {
+     "word": "film",
+     "ipa": "fɪlm",
+     "tag": "",
+     "main": "电影；n. 薄膜",
+     "syn": "movie"
+    },
+    {
+     "word": "weekday",
+     "ipa": "ˈwiːkdeɪ",
+     "tag": "",
+     "main": "工作日",
+     "syn": "working day"
+    },
+    {
+     "word": "weekend",
+     "ipa": "ˌwiːkˈend",
+     "tag": "",
+     "main": "周末",
+     "syn": "Saturday and Sunday"
+    },
+    {
+     "word": "university",
+     "ipa": "ˌjuːnɪˈvɜːsəti",
+     "tag": "",
+     "main": "大学",
+     "syn": "college"
+    },
+    {
+     "word": "personal",
+     "ipa": "ˈpɜːsənl",
+     "tag": "",
+     "main": "个人的，私人的",
+     "syn": "private"
+    }
+   ]
+  },
+  {
+   "topic": "教育",
+   "title": "Seeing Tomorrow Up Close",
+   "source": "China Daily",
+   "sdate": "2026-12-06",
+   "wc": 379,
+   "en": [
+    "When a young visitor from India met a Chinese peer who shared her birthday at a welcome gathering in Tianjin in December 2026, the two were soon talking like old friends. She was one of several dozen young representatives from more than 30 countries invited to see China for themselves: in its streets, classrooms and conversations, rather than through headlines alone. The programme ran alongside an international youth English-speaking competition, but its most memorable lessons seem to have taken place away from the stage.",
+    "Field visits carried the group from a former salt flat in the Binhai New Area, now a hub of advanced manufacturing, to a national maritime museum tracing the country's long relationship with the sea. Along the Grand Canal they tried inlay, tie-dye and knotting in workshops where centuries-old crafts are still practised by hand. On university campuses, an artificial-intelligence class, a lesson in ancient-book restoration and a dumpling dinner placed tradition and innovation at the same table, sometimes literally.",
+    "Ancient-book restoration left the deepest impression on one visitor from Rwanda. Watching a restorer repair damaged pages, he reflected that the history was still there and people were still learning from it. The remark captures something a brochure cannot easily convey. Heritage is not only an object behind glass. It is a set of skills passed from hand to hand, and its survival depends on whether a new generation finds the work worth learning.",
+    "At local schools, visitors watched how Chinese students are taught. One participant from Pakistan was struck by classroom technology: a board answering a teacher's spoken commands and a room able to record both teacher and students. Another, from Australia, said the deeper impression was character. Children, he observed, were brought up to value conduct and consideration as well as academic results, a balance he would like to see more of at home. Technology impressed them, but manners persuaded them.",
+    "Such exchanges can be dismissed as ceremony, and a short visit never shows a whole country. Yet the Tianjin week suggests why meeting in person still matters in an age of instant translation. The visitors performed beside Chinese students, argued, ate, asked awkward questions and discovered points of view unlike their own. They left, organisers said, with work carried by youth media to readers who would rarely read an official account. Seeing tomorrow up close begins, perhaps, with seeing one another clearly today."
+   ],
+   "trans": [
+    "2026年12月在天津的一次欢迎聚会上，一位来自印度的年轻访客遇到了一位和她同生日的中国同龄人，两人很快就像老朋友一样聊了起来。她是来自30多个国家的几十名青年代表之一，他们受邀亲自去看中国：在它的街道、课堂和对话中，而不是只通过新闻标题。该活动与一项国际青年英语演讲比赛同期举行，但它最难忘的课程似乎发生在舞台之外。",
+    "实地参访把这群人从滨海新区一片昔日的盐滩——如今是先进制造业的枢纽——带到一座追溯这个国家与海洋漫长关系的国家级海洋博物馆。沿着大运河，他们在作坊里尝试镶嵌、扎染和编结，那里几个世纪的工艺仍由手工实践。在大学校园里，一堂人工智能课、一节古籍修复课和一顿饺子晚餐把传统与创新放在了同一张桌子上，有时是字面意义上的。",
+    "古籍修复给一位来自卢旺达的访客留下了最深的印象。看着修复师修补破损的书页，他感慨道，历史还在那里，人们仍在从中学习。这句话抓住了宣传册难以传达的东西。遗产不只是玻璃后面的物件。它是一套手手相传的技能，它的存续取决于新一代是否觉得这项工作值得学习。",
+    "在当地学校，访客们观看了中国学生如何被教导。一位来自巴基斯坦的参与者对课堂技术印象深刻：一块能回应老师语音指令的黑板，和一间能同时录制老师和学生的教室。另一位来自澳大利亚的访客说，更深的印象是品格。他观察到，孩子们被培养得既重视品行和体贴，也重视学业成绩，这种平衡他希望在家乡看到更多。技术让他们印象深刻，但礼貌说服了他们。",
+    "这类交流可能被斥为仪式，短暂的访问也永远展示不了一个完整的国家。然而天津这一周表明，在即时翻译的时代，面对面相遇为什么仍然重要。访客们与中国学生同台表演、争论、吃饭、问尴尬的问题，并发现与自己不同的观点。组织者说，他们离开时，作品被青年媒体带给那些很少会读官方报道的读者。近距离看见明天，或许始于今天清楚地看见彼此。"
+   ],
+   "vocab": [
+    {
+     "word": "dozen",
+     "ipa": "ˈdʌzn",
+     "tag": "",
+     "main": "一打，十二个；n. 许多",
+     "syn": "twelve"
+    },
+    {
+     "word": "invite",
+     "ipa": "ɪnˈvaɪt",
+     "tag": "",
+     "main": "邀请；n. 邀请函",
+     "syn": "ask to come"
+    },
+    {
+     "word": "street",
+     "ipa": "striːt",
+     "tag": "",
+     "main": "街道，马路",
+     "syn": "road"
+    },
+    {
+     "word": "conversation",
+     "ipa": "ˌkɒnvəˈseɪʃn",
+     "tag": "",
+     "main": "对话，交谈",
+     "syn": "talk"
+    },
+    {
+     "word": "alongside",
+     "ipa": "əˌlɒŋˈsaɪd",
+     "tag": "",
+     "main": "与……同时；prep. 在……旁边",
+     "syn": "beside"
+    },
+    {
+     "word": "field",
+     "ipa": "fiːld",
+     "tag": "",
+     "main": "实地的；n. 田野；领域",
+     "syn": "on-site"
+    },
+    {
+     "word": "former",
+     "ipa": "ˈfɔːmə",
+     "tag": "",
+     "main": "昔日的，前任的",
+     "syn": "previous"
+    },
+    {
+     "word": "advanced",
+     "ipa": "ədˈvɑːnst",
+     "tag": "",
+     "main": "先进的；adj. 高级的",
+     "syn": "developed"
+    },
+    {
+     "word": "maritime",
+     "ipa": "ˈmærɪtaɪm",
+     "tag": "",
+     "main": "海洋的，海事的",
+     "syn": "of the sea"
+    },
+    {
+     "word": "trace",
+     "ipa": "treɪs",
+     "tag": "",
+     "main": "追溯；n. 痕迹",
+     "syn": "track"
+    },
+    {
+     "word": "national",
+     "ipa": "ˈnæʃnəl",
+     "tag": "",
+     "main": "国家的，全国的",
+     "syn": "of a nation"
+    },
+    {
+     "word": "dinner",
+     "ipa": "ˈdɪnə",
+     "tag": "",
+     "main": "晚餐，正餐",
+     "syn": "evening meal"
+    },
+    {
+     "word": "literally",
+     "ipa": "ˈlɪtərəli",
+     "tag": "",
+     "main": "字面意义上，确实",
+     "syn": "actually"
+    },
+    {
+     "word": "deepest",
+     "ipa": "ˈdiːpɪst",
+     "tag": "",
+     "main": "最深的",
+     "syn": "most profound"
+    },
+    {
+     "word": "page",
+     "ipa": "peɪdʒ",
+     "tag": "",
+     "main": "书页，页；v. 呼叫",
+     "syn": "sheet"
+    },
+    {
+     "word": "brochure",
+     "ipa": "ˈbrəʊʃə",
+     "tag": "",
+     "main": "宣传册，小册子",
+     "syn": "leaflet"
+    },
+    {
+     "word": "glass",
+     "ipa": "ɡlɑːs",
+     "tag": "",
+     "main": "玻璃；n. 玻璃杯",
+     "syn": "pane"
+    },
+    {
+     "word": "organiser",
+     "ipa": "ˈɔːɡənaɪzə",
+     "tag": "",
+     "main": "组织者",
+     "syn": "coordinator"
+    },
+    {
+     "word": "birthday",
+     "ipa": "ˈbɜːθdeɪ",
+     "tag": "",
+     "main": "生日",
+     "syn": "date of birth"
+    },
+    {
+     "word": "friend",
+     "ipa": "frend",
+     "tag": "",
+     "main": "朋友",
+     "syn": "companion"
+    },
+    {
+     "word": "visit",
+     "ipa": "ˈvɪzɪt",
+     "tag": "",
+     "main": "参访，访问；n. 访问",
+     "syn": "tour"
+    },
+    {
+     "word": "question",
+     "ipa": "ˈkwesʃən",
+     "tag": "",
+     "main": "问题；v. 质疑",
+     "syn": "query"
+    }
+   ]
+  },
+  {
+   "topic": "传统文化",
+   "title": "Who Will Carry the Craft?",
+   "source": "China Daily",
+   "sdate": "2026-12-03",
+   "wc": 387,
+   "en": [
+    "At a recent UNESCO conference in Xiamen, a snack maker from Shaxian district in Fujian was busy preparing local specialities for delegates from around the world, many of whom lined up to try them. He has spent 38 years making the snacks and is a fourth-generation practitioner of the tradition. In December 2026, Chinese cuisine was inscribed on UNESCO's Representative List of the Intangible Cultural Heritage of Humanity, a source of pride for cooks whose knowledge lives less in recipes than in their hands.",
+    "The honour raised a practical question that applause cannot answer: who will carry the craft next? Intangible heritage is, by definition, the part of culture that cannot be locked in a vault. A song, a storytelling tradition, a festival dish or a way of knotting thread survives only while people keep doing it and teaching it. China's law on intangible cultural heritage, in effect since 2011, gave that work a legal basis, and a new five-year plan issued in September 2026 sets out how protection and inheritance should be strengthened through 2030.",
+    "Training inheritors is therefore more than finding a talented apprentice. A young person who spends years mastering a craft must also be able to earn a living, find materials, and adapt without hollowing out the tradition. The Hezhe people's Yimakan storytelling offers an example. Safeguarding efforts involving families, communities, schools and local authorities helped draw younger people into the inheritance, and in 2025 the tradition was transferred to UNESCO's Representative List, with its safeguarding programme recognised as a model of good practice.",
+    "Schools matter because they change what counts as knowledge. When a local craft enters a classroom, children learn that the hands of a grandparent may hold expertise as real as a textbook. Markets matter too. A snack sold to travellers, a scarf bought because its pattern tells a story, or a workshop that charges fairly for teaching can turn preservation from charity into livelihood. The danger is the opposite temptation: to freeze a living practice into a performance repeated for visitors until its meaning thins.",
+    "The Xiamen conference stressed that heritage should be integrated into modern life rather than sealed away from it. That is a demanding balance. Change too little, and a tradition becomes a museum label; change too much, and only the label remains. The snack maker in Xiamen, fourth in his line, embodies the middle path. His pride was not simply that the world had recognised a dish. It was that somebody, perhaps a fifth generation, might still be learning how to make it."
+   ],
+   "trans": [
+    "在最近于厦门举行的联合国教科文组织会议上，一位来自福建沙县区的小吃制作者忙着为来自世界各地的代表准备当地特色小吃，许多人排队品尝。他做这些小吃已经38年，是这一传统的第四代传人。2026年12月，中国烹饪被列入联合国教科文组织人类非物质文化遗产代表作名录，这让那些知识更多存在于手中而非食谱里的厨师感到自豪。",
+    "这一荣誉提出了一个掌声无法回答的实际问题：谁来传承这门手艺？非物质遗产顾名思义，是文化中无法锁进保险库的部分。一首歌、一种说唱传统、一道节庆菜肴或一种打结的方法，只有在人们不断实践和传授时才能存活。中国《非物质文化遗产法》自2011年施行，为这项工作提供了法律基础；2026年9月发布的新的五年规划则列出了到2030年应如何加强保护与传承。",
+    "因此，培养传承人不仅仅是找到一个有天赋的学徒。一个花多年时间掌握一门手艺的年轻人，还必须能够谋生、找到材料，并在不掏空传统的情况下适应变化。赫哲族的伊玛堪说唱提供了一个例子。涉及家庭、社区、学校和地方当局的保护努力帮助吸引年轻人参与传承，2025年这一传统被转入联合国教科文组织代表作名录，其保护计划也被认可为良好实践的典范。",
+    "学校重要，因为它们改变什么算知识。当一门本地手艺走进课堂，孩子们会学到，祖辈的双手可能握有与教科书一样真实的专长。市场也重要。一份卖给旅行者的小吃、一条因图案讲述故事而被购买的围巾，或一间为教学合理收费的作坊，都能把保护从慈善变成生计。危险是相反的诱惑：把活生生的实践冻结成为游客重复的表演，直到其意义变薄。",
+    "厦门会议强调，遗产应融入现代生活，而不是与之隔绝。这是一种要求很高的平衡。改变太少，传统就变成博物馆标签；改变太多，就只剩下标签。厦门那位第四代小吃制作者体现了中间道路。他的自豪不只是世界认可了一道菜。而是也许第五代人，仍在学习如何制作它。"
+   ],
+   "vocab": [
+    {
+     "word": "snack",
+     "ipa": "snæk",
+     "tag": "",
+     "main": "小吃，零食",
+     "syn": "light food"
+    },
+    {
+     "word": "maker",
+     "ipa": "ˈmeɪkə",
+     "tag": "",
+     "main": "制作者，制造者",
+     "syn": "producer"
+    },
+    {
+     "word": "speciality",
+     "ipa": "ˌspeʃiˈæləti",
+     "tag": "",
+     "main": "特色食品；n. 专长",
+     "syn": "specialty"
+    },
+    {
+     "word": "cook",
+     "ipa": "kʊk",
+     "tag": "",
+     "main": "厨师；v. 烹饪",
+     "syn": "chef"
+    },
+    {
+     "word": "hand",
+     "ipa": "hænd",
+     "tag": "",
+     "main": "手；v. 递给",
+     "syn": "palm"
+    },
+    {
+     "word": "vault",
+     "ipa": "vɔːlt",
+     "tag": "",
+     "main": "保险库，拱顶",
+     "syn": "strongroom"
+    },
+    {
+     "word": "song",
+     "ipa": "sɒŋ",
+     "tag": "",
+     "main": "歌曲，歌唱",
+     "syn": "tune"
+    },
+    {
+     "word": "legal",
+     "ipa": "ˈliːɡl",
+     "tag": "",
+     "main": "法律的，合法的",
+     "syn": "lawful"
+    },
+    {
+     "word": "basis",
+     "ipa": "ˈbeɪsɪs",
+     "tag": "",
+     "main": "基础，根据",
+     "syn": "foundation"
+    },
+    {
+     "word": "plan",
+     "ipa": "plæn",
+     "tag": "",
+     "main": "规划，计划；v. 打算",
+     "syn": "scheme"
+    },
+    {
+     "word": "school",
+     "ipa": "skuːl",
+     "tag": "",
+     "main": "学校；v. 教育",
+     "syn": "academy"
+    },
+    {
+     "word": "scarf",
+     "ipa": "skɑːf",
+     "tag": "",
+     "main": "围巾，头巾",
+     "syn": "wrap"
+    },
+    {
+     "word": "story",
+     "ipa": "ˈstɔːri",
+     "tag": "",
+     "main": "故事；n. 楼层",
+     "syn": "tale"
+    },
+    {
+     "word": "danger",
+     "ipa": "ˈdeɪndʒə",
+     "tag": "",
+     "main": "危险，威胁",
+     "syn": "risk"
+    },
+    {
+     "word": "temptation",
+     "ipa": "tempˈteɪʃn",
+     "tag": "",
+     "main": "诱惑，引诱",
+     "syn": "attraction"
+    },
+    {
+     "word": "meaning",
+     "ipa": "ˈmiːnɪŋ",
+     "tag": "",
+     "main": "意义，含义",
+     "syn": "sense"
+    },
+    {
+     "word": "path",
+     "ipa": "pɑːθ",
+     "tag": "",
+     "main": "道路，途径",
+     "syn": "route"
+    },
+    {
+     "word": "fifth",
+     "ipa": "fɪfθ",
+     "tag": "",
+     "main": "第五的；n. 五分之一",
+     "syn": "number five"
+    },
+    {
+     "word": "conference",
+     "ipa": "ˈkɒnfərəns",
+     "tag": "",
+     "main": "会议，研讨会",
+     "syn": "meeting"
+    },
+    {
+     "word": "example",
+     "ipa": "ɪɡˈzɑːmpl",
+     "tag": "",
+     "main": "例子，榜样",
+     "syn": "instance"
+    },
+    {
+     "word": "enter",
+     "ipa": "ˈentə",
+     "tag": "",
+     "main": "进入，走进",
+     "syn": "go into"
+    },
+    {
+     "word": "train",
+     "ipa": "treɪn",
+     "tag": "",
+     "main": "培养，训练；n. 火车",
+     "syn": "teach"
+    }
+   ]
+  },
+  {
+   "topic": "经济",
+   "title": "When the Rival Owns the Machine",
+   "source": "The Guardian",
+   "sdate": "2026-12-11",
+   "wc": 1017,
+   "en": [
+    "For decades, economists explained rising inequality mainly as a contest among workers. Those with scarce skills, good schools and the right city pulled ahead; those without fell behind. A Guardian analysis published in December 2026 argued that artificial intelligence may be changing the shape of that contest. The next divide, it suggested, may run less between one worker and another than between people who earn wages and people who own the machines doing an increasing share of the work.",
+    "The background is familiar. In the United States, the share of national income going to labour was already falling before modern chatbots arrived. Between 1980 and 2007, a common measure of inequality rose sharply, and the richest one per cent of households increased their share of pre-tax income from about nine per cent to about nineteen per cent. Since then the picture has been less dramatic, which is precisely why the new argument deserves attention. It is not simply repeating that the rich are getting richer. It is asking where the income from automated work will go.",
+    "Earlier waves of automation often hit routine manual jobs first. The jobs most exposed to artificial intelligence today look different. They include well-paid, highly educated occupations such as computer science and radiology, where the work consists of patterns in language, images and data. One bank's research, cited in the debate, found that nearly seventy per cent of workers in highly exposed jobs hold a bachelor's degree, compared with about ten per cent in jobs with low exposure. That does not mean graduates are about to be replaced wholesale. It does mean the old shelter of a degree is thinner than it was.",
+    "The early wage evidence is contested, and readers should treat it with care. One analysis of eleven highly exposed occupations found slower real wage growth after 2023, with the largest slowdown among the lowest-paid workers in those jobs. Other studies find little clear effect on overall unemployment or pay so far, and employers surveyed across rich countries in 2026 were more likely to report increasing headcount than reducing it. Both things can be true at once. A technology can raise productivity, create new tasks and still weaken the bargaining position of particular groups, especially beginners whose routine work was once the first rung of a career ladder.",
+    "Ownership is where the argument becomes sharpest. If artificial intelligence raises the profits of a small number of firms, the gains flow to shareholders. In the United States, the top fifth of earners hold the overwhelming majority of direct equity and mutual-fund exposure, while the bottom forty per cent hold comparatively little. A pension fund spreads some of that ownership more widely, and cheap or free tools give consumers real benefits that wage statistics miss. Still, a society in which most people sell their time while a few own the systems that substitute for time will feel the difference in rent, security and political voice.",
+    "History offers no simple verdict. The steam engine, electricity and the computer all destroyed tasks, created occupations nobody had predicted, and rewarded owners before the benefits were broadly shared. What differed was policy. Public education made new skills widely available. Labour law, competition policy and taxation decided how much of the gain stayed with the firms that introduced a technology and how much reached everyone else. Artificial intelligence will not distribute its own rewards fairly merely because it is clever.",
+    "That is why the practical questions are less dramatic than the headlines. Can entry-level workers still learn by doing work that a model now drafts? Will employers train people for judgement, responsibility and contact with clients, the parts of a job hardest to automate? Will smaller firms be able to rent the same tools as giants, or will data and computing power concentrate the market further? And will governments treat broad ownership, through pensions, employee shares or public investment, as part of technology policy rather than an afterthought?",
+    "Consider a junior analyst in a bank. Ten years ago she spent her first year gathering figures, checking spreadsheets and drafting routine summaries. The work was tedious, but it taught her where errors hide and what a suspicious number looks like. Today a model can produce the first draft in minutes. Her employer gains speed, yet the training ground shrinks. Unless the firm deliberately rotates her through meetings, client calls and decisions with real consequences, it may discover in five years that it has plenty of software and very few people qualified to judge its output. The same pattern appears in law offices, newsrooms, hospitals and design studios, wherever expertise used to grow out of supervised repetition.",
+    "Consumers complicate the story in a welcome way. A free translation tool, a cheaper tax return or a medical summary written in plain language is a genuine gain, especially for people who could never afford professional help. Measuring only wages would miss that benefit, just as measuring only profits would miss the insecurity of a worker whose hours are cut. A serious account of artificial intelligence must hold both ledgers open at once: the household that saves money and time, and the household that loses the income with which to enjoy either.",
+    "There is also a geographical question. The firms that own the largest models, the chips that train them and the data centres that run them are concentrated in a handful of places. A town that loses clerical jobs to software hosted on another continent does not automatically share in the tax revenue or the new engineering posts created there. That distance can feed a politics of resentment, even when the technology itself is useful. Spreading access, skills and ownership is therefore not charity added after innovation. It is part of whether innovation remains socially sustainable.",
+    "None of this requires believing that machines will take all the jobs, a promise made most loudly by people selling the machines. Employment in rich countries remains high, and many tasks stubbornly require trust, presence and accountability. The quieter risk is a labour market that still employs almost everyone, yet pays a shrinking share of what the economy produces to the people who do the work. When the rival owns the machine, the contest is no longer only about skill. It is about who has a claim on the future the machine creates."
+   ],
+   "trans": [
+    "几十年来，经济学家主要把不平等的加剧解释为劳动者之间的竞争。那些拥有稀缺技能、好学校和合适城市的人领先；没有这些的人落后。2026年12月发表的一篇《卫报》分析认为，人工智能可能正在改变这场竞争的形态。它提出，下一道鸿沟可能较少地出现在一个劳动者与另一个劳动者之间，而更多地出现在挣工资的人与拥有机器的人之间——机器正在承担越来越大份额的工作。",
+    "背景是熟悉的。在美国，早在现代聊天机器人出现之前，国民收入中流向劳动的份额就已经在下降。1980年至2007年间，一个常用的不平等指标急剧上升，最富有的1%家庭在税前收入中的份额从约9%升至约19%。此后情况不那么戏剧化，这正是新论点值得关注的原因。它不只是在重复富人越来越富。它在问，自动化工作产生的收入将流向何处。",
+    "早期的自动化浪潮往往先冲击常规的体力工作。今天最暴露于人工智能的工作看起来不同。它们包括计算机科学和放射学等高薪、高学历职业，其工作由语言、图像和数据中的模式构成。辩论中引用的一家银行的研究发现，高暴露工作中的劳动者近70%拥有学士学位，而低暴露工作中这一比例约为10%。这并不意味着毕业生即将被整体取代。它确实意味着学位这座旧庇护所比以前更薄了。",
+    "早期的工资证据存在争议，读者应谨慎对待。一项对11个高暴露职业的分析发现，2023年后实际工资增长放缓，其中这些工作中收入最低的劳动者放缓幅度最大。其他研究发现，迄今对总体失业或薪酬几乎没有明确影响，2026年受访的富裕国家雇主报告增加人手的可能性大于减少人手。两件事可以同时成立。一项技术可以提高生产率、创造新任务，同时仍然削弱特定群体的议价地位，尤其是初学者——他们曾经的常规工作是职业阶梯的第一级。",
+    "所有权是论点最尖锐之处。如果人工智能提高了少数公司的利润，收益就流向股东。在美国，收入最高的五分之一人群持有绝大多数直接股权和共同基金敞口，而底层的40%持有得相对很少。养老基金把其中一些所有权分布得更广，廉价或免费的工具给消费者带来工资统计遗漏的真实好处。尽管如此，一个大多数人出卖时间、少数人拥有替代时间的系统的社会，会在租金、安全感和政治声音上感受到差异。",
+    "历史没有提供简单的裁决。蒸汽机、电力和计算机都摧毁了任务，创造了无人预料的职业，并在好处被广泛分享之前先奖励了所有者。不同的是政策。公共教育使新技能广泛可得。劳动法、竞争政策和税收决定了收益有多少留在引入技术的公司，有多少到达其他所有人。人工智能不会仅仅因为它聪明就公平地分配自己的回报。",
+    "这就是为什么实际问题不如标题那么戏剧化。入门级劳动者还能通过做现在由模型起草的工作来学习吗？雇主会培训人们去做判断、承担责任和与客户接触——工作中最难自动化的部分吗？小公司能租到与巨头相同的工具吗，还是数据和算力会进一步集中市场？政府会把通过养老金、员工股份或公共投资实现的广泛所有权视为技术政策的一部分，而不是事后想法吗？",
+    "想想银行里的一位初级分析师。十年前，她的第一年花在收集数字、核对电子表格和起草常规摘要上。这项工作乏味，但它教会她错误藏在哪里、可疑的数字是什么样子。今天，一个模型可以在几分钟内生成初稿。她的雇主获得了速度，然而训练场却在缩小。除非公司有意让她轮岗参加会议、客户电话和有真实后果的决策，否则五年后它可能会发现，自己有大量的软件，却很少有人有资格判断软件的输出。同样的模式出现在律师事务所、新闻编辑室、医院和设计工作室——凡是专长过去源于受监督的重复之处。",
+    "消费者以一种受欢迎的方式使故事复杂化。一个免费的翻译工具、一份更便宜的报税表或一份用通俗语言写成的医疗摘要，都是真实的收益，尤其是对那些永远负担不起专业帮助的人来说。只衡量工资会错过这种好处，正如只衡量利润会错过工时被削减的劳动者的不安全感一样。一份严肃的人工智能账目必须同时打开两本账：省钱省时的家庭，和失去享受这两者所需收入的家庭。",
+    "还有一个地理问题。拥有最大模型、训练它们的芯片和运行它们的数据中心的公司，集中在少数几个地方。一个因托管在另一块大陆的软件而失去文书工作的小镇，并不会自动分享那里创造的税收或新的工程岗位。即使技术本身有用，这种距离也会助长怨恨的政治。因此，普及获取渠道、技能和所有权，不是创新之后添加的慈善。它是创新能否保持社会可持续性的一部分。",
+    "这一切都不需要相信机器会拿走所有工作——这个承诺喊得最响的是卖机器的人。富裕国家的就业仍然很高，许多任务顽固地需要信任、在场和问责。更安静的风险是这样一个劳动市场：它仍然雇佣几乎所有人，却把经济产出中不断缩小的份额付给做工作的人。当对手拥有机器时，竞争不再只是关于技能。它关于谁对机器创造的未来拥有主张权。"
+   ],
+   "vocab": [
+    {
+     "word": "economist",
+     "ipa": "ɪˈkɒnəmɪst",
+     "tag": "",
+     "main": "经济学家",
+     "syn": "economics expert"
+    },
+    {
+     "word": "contest",
+     "ipa": "ˈkɒntest",
+     "tag": "",
+     "main": "竞争，比赛；v. 争夺",
+     "syn": "competition"
+    },
+    {
+     "word": "worker",
+     "ipa": "ˈwɜːkə",
+     "tag": "",
+     "main": "劳动者，工人",
+     "syn": "employee"
+    },
+    {
+     "word": "machine",
+     "ipa": "məˈʃiːn",
+     "tag": "",
+     "main": "机器，机械",
+     "syn": "device"
+    },
+    {
+     "word": "increase",
+     "ipa": "ɪnˈkriːs",
+     "tag": "",
+     "main": "增加，提高；n. 增长",
+     "syn": "rise"
+    },
+    {
+     "word": "society",
+     "ipa": "səˈsaɪəti",
+     "tag": "",
+     "main": "社会；n. 社团",
+     "syn": "community"
+    },
+    {
+     "word": "common",
+     "ipa": "ˈkɒmən",
+     "tag": "",
+     "main": "常用的，普遍的；adj. 共同的",
+     "syn": "usual"
+    },
+    {
+     "word": "picture",
+     "ipa": "ˈpɪktʃə",
+     "tag": "",
+     "main": "情形，局面；n. 图画",
+     "syn": "situation"
+    },
+    {
+     "word": "wave",
+     "ipa": "weɪv",
+     "tag": "",
+     "main": "浪潮；n. 波浪；v. 挥手",
+     "syn": "surge"
+    },
+    {
+     "word": "job",
+     "ipa": "dʒɒb",
+     "tag": "",
+     "main": "工作，职业",
+     "syn": "occupation"
+    },
+    {
+     "word": "language",
+     "ipa": "ˈlæŋɡwɪdʒ",
+     "tag": "",
+     "main": "语言",
+     "syn": "tongue"
+    },
+    {
+     "word": "image",
+     "ipa": "ˈɪmɪdʒ",
+     "tag": "",
+     "main": "图像，形象",
+     "syn": "picture"
+    },
+    {
+     "word": "data",
+     "ipa": "ˈdeɪtə",
+     "tag": "",
+     "main": "数据，资料",
+     "syn": "information"
+    },
+    {
+     "word": "degree",
+     "ipa": "dɪˈɡriː",
+     "tag": "",
+     "main": "学位；n. 程度；度",
+     "syn": "qualification"
+    },
+    {
+     "word": "reader",
+     "ipa": "ˈriːdə",
+     "tag": "",
+     "main": "读者",
+     "syn": "audience"
+    },
+    {
+     "word": "care",
+     "ipa": "keə",
+     "tag": "",
+     "main": "谨慎；n. 照顾；v. 关心",
+     "syn": "caution"
+    },
+    {
+     "word": "effect",
+     "ipa": "ɪˈfekt",
+     "tag": "",
+     "main": "影响，效果",
+     "syn": "impact"
+    },
+    {
+     "word": "group",
+     "ipa": "ɡruːp",
+     "tag": "",
+     "main": "群体，组；v. 分组",
+     "syn": "set"
+    },
+    {
+     "word": "beginner",
+     "ipa": "bɪˈɡɪnə",
+     "tag": "",
+     "main": "初学者，新手",
+     "syn": "novice"
+    },
+    {
+     "word": "shareholder",
+     "ipa": "ˈʃeəˌhəʊldə",
+     "tag": "",
+     "main": "股东",
+     "syn": "stockholder"
+    },
+    {
+     "word": "tedious",
+     "ipa": "ˈtiːdiəs",
+     "tag": "",
+     "main": "乏味的，冗长的",
+     "syn": "boring"
+    },
+    {
+     "word": "expertise",
+     "ipa": "ˌekspɜːˈtiːz",
+     "tag": "",
+     "main": "专长，专业知识",
+     "syn": "specialist skill"
+    }
+   ]
+  }
+ ]
+}
