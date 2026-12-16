@@ -3,9 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>棋类小游戏 · 小柒</title>
-<link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="../icon-192.png">
+<title>棋类桌游小游戏 · 五子棋/象棋/斗兽棋/围棋/国际象棋/军棋/狼人杀/三国杀/塔罗牌/MBTI/贪吃蛇/数独</title>
 <style>
 /* 设计统一（2026-12-16）：与应用中心同品牌——暖米底+玻璃卡（模板1 Atmospheric Glass 浅色适配）、
    Open Props 式变量、Magic UI 边框流光原生复刻（模板2）；只改样式，不动卡片与功能。
@@ -82,10 +80,9 @@ body.game-open .game-foot-hint{display:none!important}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}
 .card:hover,.card:hover .icon{transform:none}}
 </style>
-<link rel="stylesheet" href="/apps/assets/enhance.css?v=20261216"><link rel="stylesheet" href="../assets/feature.css?v=20261216b">
-</head>
+<link rel="stylesheet" href="/apps/assets/enhance.css?v=20261216"></head>
 <body>
-<header><h1>棋类小游戏</h1><div class="sub">六种棋 + 麻将 / 狼人杀 / 三国杀 / 塔罗牌 / MBTI / 贪吃蛇 / 数独 · 双人对弈 / 人机五档+专业一至九段· 点击进入游玩</div></header>
+<header><h1>棋类小游戏</h1><div class="sub">六种棋 + 狼人杀 / 三国杀 / 塔罗牌 / MBTI / 贪吃蛇 / 数独 · 双人对弈 / 人机五档难度（初级→特级大师）· 点击进入游玩</div></header>
 <main>
   <div id="home" class="cards"></div>
   <div id="gameView">
@@ -97,7 +94,6 @@ body.game-open .game-foot-hint{display:none!important}
 <footer>本地运行 · 无需联网 · 人机难度五档可选，默认中级</footer>
 <script>window.Games={};</script>
 <script>
-/* inline: games/fx.js */
 'use strict';
 /*
  * ChessFX — 棋类小游戏共享特效 / 音效 / 缩放模块（无外部文件、无依赖）
@@ -110,7 +106,10 @@ body.game-open .game-foot-hint{display:none!important}
  *                                   localStorage 键 'chess-sound'（'1'/'0'）
  *   ChessFX.play(name, opts?)       WebAudio 合成音效，name 取值：
  *                                   'move' 落子木声 / 'capture' 吃子重击 /
- *                                   'check' 将军警示双音 / 'win' 胜利琶音 /
+ *                                   'check' 将军警示双音 /
+ *                                   'xq-capture' 象棋吃子磕碰 /
+ *                                   'xq-check' 象棋将军战鼓铜锣 /
+ *                                   'win' 胜利琶音 /
  *                                   'lose' 失败下行 / 'select' 轻点 /
  *                                   'illegal' 低沉 buzz /
  *                                   'roar' 斗兽棋吃子吼声（低频锯齿滑音
@@ -510,6 +509,41 @@ body.game-open .game-foot-hint{display:none!important}
       woodKnock(0, 1.25);
       woodKnock(0.14, 1.4);
       tone({ at: 0.14, type: 'sine', freq: 1567.98, dur: 0.16, gain: 0.07 });
+    },
+    // 象棋吃子：重拍落子 + 被吃子被顶飞的连串磕碰（哗啦倒地感），
+    // 与普通落子（一声轻敲）明显不同。
+    'xq-capture': function () {
+      woodKnock(0, 1.7);
+      // 撞击脆裂：中高频噪声爆
+      noise({
+        at: 0.005, dur: 0.05, filterType: 'bandpass', filterFreq: 1650,
+        q: 0.8, gain: 0.42, attack: 0.001
+      });
+      // 被吃子翻倒滚动：两声渐弱的磕碰
+      woodKnock(0.075, 0.62);
+      woodKnock(0.145, 0.38);
+      woodKnock(0.2, 0.2);
+    },
+    // 象棋将军：战鼓两击 + 铜锣泛音，警示感强，与吃子完全不同。
+    'xq-check': function () {
+      // 战鼓：低频正弦下滑 + 低通噪声鼓皮
+      [0, 0.19].forEach(function (at, i) {
+        tone({
+          at: at, type: 'sine', freq: i ? 112 : 98, freqEnd: 52,
+          dur: 0.24, gain: i ? 0.62 : 0.5, attack: 0.002
+        });
+        noise({
+          at: at, dur: 0.09, filterType: 'lowpass', filterFreq: 420,
+          gain: 0.34, attack: 0.001
+        });
+      });
+      // 铜锣：非谐泛音列，余音长
+      [523.25, 783.99, 1174.66, 1567.98].forEach(function (f, i) {
+        tone({
+          at: 0.19, type: 'sine', freq: f * 1.003, dur: 0.55 - i * 0.08,
+          gain: 0.11 / (i + 1), attack: 0.002
+        });
+      });
     },
     // 胜利：上行琶音 C5-E5-G5-C6，末音加和声延长
     win: function () {
@@ -1683,7 +1717,6 @@ body.game-open .game-foot-hint{display:none!important}
 
 </script>
 <script>
-/* inline: games/online.js */
 'use strict';
 /*
  * 双人联机共享模块 (ChessOnline) — WebRTC P2P，PeerJS 免费信令 + 手动连接码兜底
@@ -1712,7 +1745,7 @@ body.game-open .game-foot-hint{display:none!important}
  *       （内含 SDP 与 ICE 候选，即双方 IP 候选，只发给对局对方，不要公开贴出）。
  */
 (function () {
-  var PEERJS_CDN = 'https://fastly.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js';
+  var PEERJS_CDN = 'https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js';
   var PEER_NS = 'guohschess-';            // PeerJS 云上全局命名空间，避免与他人 id 撞名
   var CODE_LEN = 6;                       // 房间码长度（6 位短码）
   // 去掉易混淆字符（0/O、1/I/L）的 31 字符表，31^6 ≈ 8.9 亿种组合
@@ -2719,7 +2752,6 @@ body.game-open .game-foot-hint{display:none!important}
 
 </script>
 <script>
-/* inline: games/gomoku.js */
 'use strict';
 /*
  * 五子棋 (Gomoku) — 15×15（标准）/19×19/25×25 三种棋盘（默认 19，
@@ -3523,6 +3555,8 @@ function fxAnim(el, mode) {
     var aiBtn = makeBtn('人机对弈');
     var blackBtn = makeBtn('⚫ 我执黑·先手');
     var whiteBtn = makeBtn('⚪ 我执白·后手');
+    var blackBtn = makeBtn('⚫ 我执黑·先手');
+    var whiteBtn = makeBtn('⚪ 我执白·后手');
     var onlineBtn = makeBtn('联机对战');
     var undoBtn = makeBtn('悔棋');
     var resignBtn = makeBtn('认输');
@@ -3579,6 +3613,8 @@ function fxAnim(el, mode) {
 
     controls.appendChild(pvpBtn);
     controls.appendChild(aiBtn);
+    controls.appendChild(blackBtn);
+    controls.appendChild(whiteBtn);
     controls.appendChild(blackBtn);
     controls.appendChild(whiteBtn);
     controls.appendChild(onlineBtn);
@@ -4326,6 +4362,12 @@ function fxAnim(el, mode) {
       whiteBtn.style.background = mode === 'ai' && humanColor === WHITE ? '#b08968' : '#fff8ec';
       whiteBtn.style.color = mode === 'ai' && humanColor === WHITE ? '#fff' : '#333';
       whiteBtn.style.fontWeight = mode === 'ai' && humanColor === WHITE ? '700' : '400';
+      blackBtn.style.background = mode === 'ai' && humanColor === BLACK ? '#333' : '#fff8ec';
+      blackBtn.style.color = mode === 'ai' && humanColor === BLACK ? '#fff' : '#333';
+      blackBtn.style.fontWeight = mode === 'ai' && humanColor === BLACK ? '700' : '400';
+      whiteBtn.style.background = mode === 'ai' && humanColor === WHITE ? '#b08968' : '#fff8ec';
+      whiteBtn.style.color = mode === 'ai' && humanColor === WHITE ? '#fff' : '#333';
+      whiteBtn.style.fontWeight = mode === 'ai' && humanColor === WHITE ? '700' : '400';
       levelSelect.disabled = mode !== 'ai';
       levelLabel.style.opacity = mode === 'ai' ? '1' : '0.45';
       var guestLocked = mode === 'online' && onlineRole === 'guest';
@@ -4823,6 +4865,24 @@ function fxAnim(el, mode) {
     }
     blackBtn.addEventListener('click', function () { chooseColor(BLACK); });
     whiteBtn.addEventListener('click', function () { chooseColor(WHITE); });
+    function chooseColor(color) {
+      if (mode === 'online' && onlineSessionActive()) {
+        setStatus('联机进行中，请先断开再选边。');
+        return;
+      }
+      humanColor = color;
+      try {
+        var store = themeStorage();
+        if (store) store.setItem('gomoku-human-color', color === WHITE ? 'white' : 'black');
+      } catch (e) { /* 存储不可用时静默 */ }
+      mode = 'ai';
+      restart();
+      setStatus(color === BLACK
+        ? '你执黑先手，轮到你落子。'
+        : '你执白后手，AI 执黑先行…');
+    }
+    blackBtn.addEventListener('click', function () { chooseColor(BLACK); });
+    whiteBtn.addEventListener('click', function () { chooseColor(WHITE); });
     onlineBtn.addEventListener('click', function () { switchMode('online'); });
     levelSelect.addEventListener('change', function () {
       aiLevel = normalizeLevel(parseInt(levelSelect.value, 10));
@@ -4986,7 +5046,6 @@ function fxAnim(el, mode) {
 
 </script>
 <script>
-/* inline: games/xiangqi.js */
 /*
  * 中国象棋 (Xiangqi)
  *
@@ -7192,11 +7251,17 @@ function fxAnim(el, mode) {
       if (st.inCheck) msg = '将军！' + msg;
       render(msg);
       if (moveInfo) popAt(moveInfo.to, moveInfo.captured);
+      if (moveInfo && moveInfo.captured) fxPlay('xq-capture');
       if (st.inCheck) {
         fxBanner(boardViewport, '将军', 'check');
-        fxPlay('check');
-      } else {
-        fxPlay(moveInfo && moveInfo.captured ? 'capture' : 'move');
+        // 吃子又将军：先听吃子磕碰，再响将军战鼓，两声都听得清
+        if (moveInfo && moveInfo.captured) {
+          setTimeout(function () { fxPlay('xq-check'); }, 280);
+        } else {
+          fxPlay('xq-check');
+        }
+      } else if (!(moveInfo && moveInfo.captured)) {
+        fxPlay('move');
       }
       if (isAiTurn()) {
         status.textContent = 'AI（' + difficultyName() + '）思考中…';
@@ -7680,9 +7745,9 @@ function fxAnim(el, mode) {
     };
   }
 })(typeof window !== 'undefined' ? window : (typeof self !== 'undefined' ? self : null));
+
 </script>
 <script>
-/* inline: games/jungle.js */
 'use strict';
 /*
  * 斗兽棋 (Jungle / Dou Shou Qi)
@@ -8924,7 +8989,6 @@ function fxAnim(el, mode) {
 
 </script>
 <script>
-/* inline: games/go.js */
 /* 围棋 Go — 9/13/19路 · 双人/五档AI（手写弱启发式，非专业AI）
  * 规则：中国规则简化。黑先；无气提子；自杀禁着（能提子除外）；
  * 劫争用全局同形禁着（positional superko，局面哈希历史）；
@@ -9742,7 +9806,7 @@ function fxAnim(el, mode) {
       var steps = document.createElement('div');
       steps.style.cssText = 'background:#fff3d6;border:2px solid #f0c75e;border-radius:12px;' +
         'padding:10px 14px;margin-bottom:12px;font-size:15px;';
-      ["1️⃣ 黑棋先下（人机时可点「我执黑·先手」或「我执白·后手」选边），点交叉点落子，新手建议先玩 9 路小棋盘", "2️⃣ 把对方棋子周围的「气」堵光，就能把它们提掉（吃掉）", "3️⃣ 双方都觉得没地方可下了就各「停一手」，自动数子，围得多的赢"].forEach(function (line) {
+      ["1️⃣ 黑棋先下（人机时你执黑、AI 执白），点交叉点落子，新手建议先玩 9 路小棋盘", "2️⃣ 把对方棋子周围的「气」堵光，就能把它们提掉（吃掉）", "3️⃣ 双方都觉得没地方可下了就各「停一手」，自动数子，围得多的赢"].forEach(function (line) {
         var d = document.createElement('div');
         d.textContent = line;
         d.style.cssText = 'margin:4px 0;';
@@ -10125,7 +10189,6 @@ function fxAnim(el, mode) {
 
 </script>
 <script>
-/* inline: games/chess.js */
 /*
  * 国际象棋（完整规则）· 双人 / AI 五档难度（AI 执黑，默认中级）
  *
@@ -11798,7 +11861,6 @@ function fxAnim(el, mode) {
 
 </script>
 <script>
-/* inline: games/junqi.js */
 'use strict';
 /*
  * 军棋 / 陆战棋 (Junqi / Luzhanqi)
@@ -13608,7 +13670,6 @@ function fxAnim(el, mode) {
 
 </script>
 <script>
-/* inline: games/suggest.js */
 /* 提建议：右下角悬浮按钮 + 弹窗表单。无后端，提交走 mailto 预填邮件，一键复制兜底。 */
 (function () {
 'use strict';
@@ -13723,7 +13784,7 @@ else document.addEventListener('DOMContentLoaded', init);
 
 </script>
 <script>
-var ICONS={"mahjong": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><defs><linearGradient id=\"mjb\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#fffdf4\"/><stop offset=\"1\" stop-color=\"#e9dcbc\"/></linearGradient></defs><ellipse cx=\"32\" cy=\"57\" rx=\"18\" ry=\"3.4\" fill=\"#000\" opacity=\".2\"/><g transform=\"rotate(-9 24 34)\"><rect x=\"9\" y=\"14\" width=\"30\" height=\"42\" rx=\"5\" fill=\"#1e7a44\" stroke=\"#0f4d2a\" stroke-width=\"2\"/><rect x=\"14\" y=\"19\" width=\"20\" height=\"32\" rx=\"3\" fill=\"none\" stroke=\"#bfe8a8\" stroke-width=\"1.6\"/></g><rect x=\"26\" y=\"8\" width=\"30\" height=\"44\" rx=\"5\" fill=\"url(#mjb)\" stroke=\"#b8a678\" stroke-width=\"2\"/><rect x=\"26\" y=\"46\" width=\"30\" height=\"6\" rx=\"3\" fill=\"#2e7a4d\"/><text x=\"41\" y=\"40\" text-anchor=\"middle\" font-size=\"27\" font-weight=\"700\" fill=\"#c0392b\" font-family=\"KaiTi,STKaiti,serif\">中</text></svg>", "g2048": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><rect x=\"8\" y=\"8\" width=\"48\" height=\"48\" rx=\"7\" fill=\"#bbada0\"/><rect x=\"12\" y=\"12\" width=\"18\" height=\"18\" rx=\"4\" fill=\"#eee4da\"/><rect x=\"34\" y=\"12\" width=\"18\" height=\"18\" rx=\"4\" fill=\"#f2b179\"/><rect x=\"12\" y=\"34\" width=\"18\" height=\"18\" rx=\"4\" fill=\"#edcf72\"/><rect x=\"34\" y=\"34\" width=\"18\" height=\"18\" rx=\"4\" fill=\"#f65e3b\"/><text x=\"43\" y=\"47\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"800\" fill=\"#fff\">2048</text></svg>", "mine": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><g stroke=\"#333\" stroke-width=\"4\" stroke-linecap=\"round\"><path d=\"M32 6v52M6 32h52M14 14l36 36M50 14L14 50\"/></g><circle cx=\"32\" cy=\"32\" r=\"15\" fill=\"#22262b\"/><ellipse cx=\"26\" cy=\"25\" rx=\"5\" ry=\"3.4\" fill=\"#fff\" opacity=\".55\" transform=\"rotate(-25 26 25)\"/></svg>", "brain": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><circle cx=\"32\" cy=\"32\" r=\"26\" fill=\"#f6c453\"/><path d=\"M36 10 18 36h11l-3 18L46 27H34Z\" fill=\"#fff3d6\" stroke=\"#b97a10\" stroke-width=\"2\" stroke-linejoin=\"round\"/></svg>", "gomoku": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><defs><linearGradient id=\"gwd\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#f2cd8f\"/><stop offset=\"1\" stop-color=\"#c98d45\"/></linearGradient><radialGradient id=\"gbk\" cx=\".35\" cy=\".3\" r=\".9\"><stop offset=\"0\" stop-color=\"#6b6b72\"/><stop offset=\".45\" stop-color=\"#232329\"/><stop offset=\"1\" stop-color=\"#000\"/></radialGradient><radialGradient id=\"gwh\" cx=\".35\" cy=\".3\" r=\".9\"><stop offset=\"0\" stop-color=\"#fff\"/><stop offset=\".7\" stop-color=\"#f1ead9\"/><stop offset=\"1\" stop-color=\"#cbbfa3\"/></radialGradient></defs><rect x=\"6\" y=\"8\" width=\"52\" height=\"48\" rx=\"6\" fill=\"url(#gwd)\" stroke=\"#8a5a24\" stroke-width=\"2\"/><path d=\"M16 8v48M26 8v48M36 8v48M46 8v48M6 18h52M6 28h52M6 38h52M6 48h52\" stroke=\"#7a4d16\" stroke-width=\"1.2\" opacity=\".65\"/><ellipse cx=\"27\" cy=\"39\" rx=\"10\" ry=\"3\" fill=\"#000\" opacity=\".22\"/><circle cx=\"26\" cy=\"34\" r=\"10\" fill=\"url(#gbk)\"/><ellipse cx=\"22\" cy=\"29\" rx=\"3.4\" ry=\"2.2\" fill=\"#fff\" opacity=\".55\" transform=\"rotate(-25 22 29)\"/><ellipse cx=\"43\" cy=\"25\" rx=\"9\" ry=\"2.6\" fill=\"#000\" opacity=\".18\"/><circle cx=\"42\" cy=\"20\" r=\"9\" fill=\"url(#gwh)\" stroke=\"#b7a888\"/><ellipse cx=\"38.5\" cy=\"16\" rx=\"3\" ry=\"2\" fill=\"#fff\" opacity=\".9\" transform=\"rotate(-25 38.5 16)\"/></svg>", "xiangqi": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><defs><radialGradient id=\"xq\" cx=\".35\" cy=\".3\" r=\".95\"><stop offset=\"0\" stop-color=\"#fff8e7\"/><stop offset=\".75\" stop-color=\"#f3dfae\"/><stop offset=\"1\" stop-color=\"#d9b96e\"/></radialGradient></defs><ellipse cx=\"32\" cy=\"56\" rx=\"20\" ry=\"4\" fill=\"#000\" opacity=\".18\"/><circle cx=\"32\" cy=\"32\" r=\"25\" fill=\"url(#xq)\" stroke=\"#a97b2f\" stroke-width=\"2.5\"/><circle cx=\"32\" cy=\"32\" r=\"20.5\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"32\" cy=\"32\" r=\"17\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"1\" opacity=\".6\"/><text x=\"32\" y=\"43\" text-anchor=\"middle\" font-size=\"27\" font-weight=\"700\" fill=\"#b3271e\" font-family=\"KaiTi,STKaiti,serif\">帥</text><ellipse cx=\"23\" cy=\"17\" rx=\"9\" ry=\"4.5\" fill=\"#fff\" opacity=\".55\" transform=\"rotate(-28 23 17)\"/></svg>", "jungle": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><defs><radialGradient id=\"jm\" cx=\".4\" cy=\".35\" r=\".9\"><stop offset=\"0\" stop-color=\"#f6a83c\"/><stop offset=\"1\" stop-color=\"#c25e10\"/></radialGradient><radialGradient id=\"jf\" cx=\".4\" cy=\".35\" r=\".9\"><stop offset=\"0\" stop-color=\"#ffe3ae\"/><stop offset=\"1\" stop-color=\"#f2b95e\"/></radialGradient></defs><g fill=\"url(#jm)\"><circle cx=\"32\" cy=\"10\" r=\"8\"/><circle cx=\"15\" cy=\"17\" r=\"8\"/><circle cx=\"49\" cy=\"17\" r=\"8\"/><circle cx=\"10\" cy=\"33\" r=\"8\"/><circle cx=\"54\" cy=\"33\" r=\"8\"/><circle cx=\"17\" cy=\"49\" r=\"8\"/><circle cx=\"47\" cy=\"49\" r=\"8\"/><circle cx=\"32\" cy=\"54\" r=\"8\"/></g><circle cx=\"32\" cy=\"32\" r=\"19\" fill=\"url(#jf)\"/><circle cx=\"19\" cy=\"20\" r=\"5\" fill=\"#e89434\"/><circle cx=\"45\" cy=\"20\" r=\"5\" fill=\"#e89434\"/><circle cx=\"19\" cy=\"20\" r=\"2.4\" fill=\"#8a4a12\"/><circle cx=\"45\" cy=\"20\" r=\"2.4\" fill=\"#8a4a12\"/><circle cx=\"25\" cy=\"30\" r=\"2.6\" fill=\"#33200c\"/><circle cx=\"39\" cy=\"30\" r=\"2.6\" fill=\"#33200c\"/><ellipse cx=\"32\" cy=\"39\" rx=\"8\" ry=\"6\" fill=\"#fff3d9\"/><path d=\"M28 36h8l-4 4.5z\" fill=\"#a33b2e\"/><path d=\"M32 40.5v3M32 43.5c-2 2.4-5 2.2-6.5.5M32 43.5c2 2.4 5 2.2 6.5.5\" stroke=\"#7a4a16\" stroke-width=\"1.8\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M14 37h8M15 43l7-2M50 37h-8M49 43l-7-2\" stroke=\"#a86a24\" stroke-width=\"1.4\" stroke-linecap=\"round\"/></svg>", "go": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><defs><linearGradient id=\"gbowl\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#9a5a2e\"/><stop offset=\"1\" stop-color=\"#5d3312\"/></linearGradient><radialGradient id=\"gob\" cx=\".35\" cy=\".3\" r=\".9\"><stop offset=\"0\" stop-color=\"#666\"/><stop offset=\"1\" stop-color=\"#050505\"/></radialGradient><radialGradient id=\"gow\" cx=\".35\" cy=\".3\" r=\".9\"><stop offset=\"0\" stop-color=\"#fff\"/><stop offset=\"1\" stop-color=\"#cfc4ab\"/></radialGradient></defs><ellipse cx=\"32\" cy=\"57\" rx=\"21\" ry=\"3.6\" fill=\"#000\" opacity=\".2\"/><path d=\"M8 34h48c-1.5 12-9 20-24 20S9.5 46 8 34Z\" fill=\"url(#gbowl)\"/><ellipse cx=\"32\" cy=\"34\" rx=\"24\" ry=\"6\" fill=\"#3d2008\"/><circle cx=\"20\" cy=\"30\" r=\"8\" fill=\"url(#gob)\"/><circle cx=\"34\" cy=\"27\" r=\"8.5\" fill=\"url(#gow)\" stroke=\"#b7a888\"/><circle cx=\"46\" cy=\"31\" r=\"7.5\" fill=\"url(#gob)\"/><ellipse cx=\"17\" cy=\"26\" rx=\"2.6\" ry=\"1.7\" fill=\"#fff\" opacity=\".6\" transform=\"rotate(-25 17 26)\"/><ellipse cx=\"31\" cy=\"23\" rx=\"2.8\" ry=\"1.8\" fill=\"#fff\" opacity=\".95\" transform=\"rotate(-25 31 23)\"/><path d=\"M14 44c6 4 30 4 36 0\" stroke=\"#d99a55\" stroke-width=\"2\" fill=\"none\" opacity=\".7\"/></svg>", "chess": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><defs><linearGradient id=\"ck\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#5a4632\"/><stop offset=\".5\" stop-color=\"#2c2118\"/><stop offset=\"1\" stop-color=\"#120d09\"/></linearGradient></defs><ellipse cx=\"32\" cy=\"57\" rx=\"19\" ry=\"3.6\" fill=\"#000\" opacity=\".25\"/><text x=\"32\" y=\"50\" text-anchor=\"middle\" font-size=\"52\" fill=\"url(#ck)\" stroke=\"#c9a45c\" stroke-width=\".8\">♞</text><rect x=\"15\" y=\"50\" width=\"34\" height=\"6\" rx=\"3\" fill=\"url(#ck)\" stroke=\"#c9a45c\" stroke-width=\".8\"/></svg>", "junqi": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><defs><linearGradient id=\"jq\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#3f7a4d\"/><stop offset=\"1\" stop-color=\"#173d24\"/></linearGradient><linearGradient id=\"jgold\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffe89a\"/><stop offset=\"1\" stop-color=\"#d99a1f\"/></linearGradient></defs><ellipse cx=\"32\" cy=\"57\" rx=\"20\" ry=\"3.5\" fill=\"#000\" opacity=\".2\"/><rect x=\"10\" y=\"12\" width=\"44\" height=\"42\" rx=\"7\" fill=\"url(#jq)\" stroke=\"#0f2c19\" stroke-width=\"2\"/><rect x=\"14.5\" y=\"16.5\" width=\"35\" height=\"33\" rx=\"5\" fill=\"none\" stroke=\"#e8c96a\" stroke-width=\"1.6\"/><path d=\"M32 20l3.4 7.2 7.9 1-5.8 5.5 1.5 7.8-7-3.9-7 3.9 1.5-7.8-5.8-5.5 7.9-1z\" fill=\"url(#jgold)\" stroke=\"#9a6a10\"/><text x=\"32\" y=\"48\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#f3e2ae\" letter-spacing=\"3\">军棋</text><path d=\"M14 16l18-3v8L14 24z\" fill=\"#fff\" opacity=\".14\"/></svg>", "werewolf": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><defs><radialGradient id=\"wn\" cx=\".5\" cy=\".4\" r=\".85\"><stop offset=\"0\" stop-color=\"#2b3a6e\"/><stop offset=\"1\" stop-color=\"#0b1026\"/></radialGradient><linearGradient id=\"wf\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#8d99b5\"/><stop offset=\"1\" stop-color=\"#39435e\"/></linearGradient></defs><circle cx=\"32\" cy=\"32\" r=\"27\" fill=\"url(#wn)\"/><circle cx=\"46\" cy=\"17\" r=\"7\" fill=\"#f5e9bd\"/><circle cx=\"43\" cy=\"15\" r=\"6\" fill=\"#1c2750\"/><path d=\"M18 12l7 9-9 3zM46 12l-7 9 9 3z\" fill=\"url(#wf)\"/><path d=\"M32 18c9 0 14 6 14 14 0 6-3 10-6 13l-8 8-8-8c-3-3-6-7-6-13 0-8 5-14 14-14Z\" fill=\"url(#wf)\"/><path d=\"M32 34l-5 9c1.5 3 8.5 3 10 0z\" fill=\"#c7cede\"/><ellipse cx=\"32\" cy=\"41\" rx=\"3.4\" ry=\"2.4\" fill=\"#141a2c\"/><circle cx=\"25\" cy=\"31\" r=\"2.4\" fill=\"#ffd34d\"/><circle cx=\"39\" cy=\"31\" r=\"2.4\" fill=\"#ffd34d\"/><path d=\"M21 27l7 2M43 27l-7 2\" stroke=\"#232c46\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><path d=\"M27 46l2 4 2-3M37 46l-2 4-2-3\" fill=\"#fff\"/></svg>", "sanguosha": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><defs><linearGradient id=\"ss\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#b33a2b\"/><stop offset=\"1\" stop-color=\"#6e1710\"/></linearGradient><linearGradient id=\"sblade\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#f4f7fa\"/><stop offset=\"1\" stop-color=\"#9fb0c0\"/></linearGradient></defs><path d=\"M14 8l34 34M50 8L16 42\" stroke=\"url(#sblade)\" stroke-width=\"4.5\" stroke-linecap=\"round\"/><path d=\"M14 8l5 1-4 4zM50 8l-5 1 4 4z\" fill=\"#dfe8f0\"/><path d=\"M10 38l8 8M54 38l-8 8\" stroke=\"#8a5a1d\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M32 16l15 5v14c0 10-6.5 16.5-15 21-8.5-4.5-15-11-15-21V21z\" fill=\"url(#ss)\" stroke=\"#e8c96a\" stroke-width=\"2.4\"/><text x=\"32\" y=\"43\" text-anchor=\"middle\" font-size=\"19\" font-weight=\"700\" fill=\"#f7e3ae\" font-family=\"KaiTi,STKaiti,serif\">杀</text></svg>", "tarot": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><defs><linearGradient id=\"tc\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#5b3a8e\"/><stop offset=\"1\" stop-color=\"#241243\"/></linearGradient></defs><g transform=\"rotate(-16 32 40)\"><rect x=\"10\" y=\"14\" width=\"26\" height=\"42\" rx=\"4\" fill=\"#3a2566\" stroke=\"#c9a45c\" stroke-width=\"1.8\"/><circle cx=\"23\" cy=\"32\" r=\"6\" fill=\"none\" stroke=\"#e8c96a\" stroke-width=\"1.6\"/></g><g transform=\"rotate(16 32 40)\"><rect x=\"28\" y=\"14\" width=\"26\" height=\"42\" rx=\"4\" fill=\"#3a2566\" stroke=\"#c9a45c\" stroke-width=\"1.8\"/><path d=\"M41 24l1.8 4.2 4.5.5-3.3 3.1.9 4.4-3.9-2.2-3.9 2.2.9-4.4-3.3-3.1 4.5-.5z\" fill=\"#e8c96a\"/></g><rect x=\"19\" y=\"9\" width=\"26\" height=\"44\" rx=\"4\" fill=\"url(#tc)\" stroke=\"#e8c96a\" stroke-width=\"2\"/><circle cx=\"35\" cy=\"25\" r=\"7\" fill=\"#f5e9bd\"/><circle cx=\"32\" cy=\"23\" r=\"6\" fill=\"#3a2566\"/><path d=\"M24 42l2 4.5L31 47l-3.6 3.4 1 4.8L24 53l-4.4 2.2 1-4.8L17 47l5-.5z\" fill=\"#e8c96a\" transform=\"translate(8 -6) scale(.9)\"/></svg>", "mbti": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><defs><linearGradient id=\"mb\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ff9d76\"/><stop offset=\"1\" stop-color=\"#d94f70\"/></linearGradient></defs><path d=\"M24 56V44c-7-3-11-9-11-17 0-10 8-18 19-18 10 0 18 7 19 17l3 6c.6 1.4-.4 3-2 3h-3v7c0 3-2 5-5 5h-8v9z\" fill=\"#f6c9a0\" stroke=\"#c98a52\" stroke-width=\"1.6\"/><path d=\"M20 24c-2-6 3-11 8-10 1-4 7-6 10-3 5-1 9 4 7 8 4 2 4 8 0 10 1 5-4 9-8 7-2 4-8 4-10 0-5 1-9-3-7-7z\" fill=\"url(#mb)\"/><path d=\"M28 15c2 3-1 5 1 8M38 13c-1 4 3 5 2 9M24 29c3-1 5 2 8 1M36 30c2 2 5 1 7-1\" stroke=\"#fff\" stroke-width=\"1.8\" fill=\"none\" stroke-linecap=\"round\" opacity=\".8\"/></svg>", "snake": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><defs><linearGradient id=\"sn\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#57b84a\"/><stop offset=\"1\" stop-color=\"#1e7a34\"/></linearGradient><radialGradient id=\"ap\" cx=\".35\" cy=\".3\" r=\".9\"><stop offset=\"0\" stop-color=\"#ff8a7a\"/><stop offset=\"1\" stop-color=\"#c81e1e\"/></radialGradient></defs><path d=\"M10 48c10 0 8-12 18-12s8 10 16 8\" fill=\"none\" stroke=\"url(#sn)\" stroke-width=\"11\" stroke-linecap=\"round\"/><path d=\"M14 48h.1M24 40h.1M34 42h.1\" stroke=\"#bfe8a8\" stroke-width=\"4\" stroke-linecap=\"round\"/><ellipse cx=\"48\" cy=\"38\" rx=\"10\" ry=\"8\" fill=\"#2e9e44\"/><circle cx=\"51\" cy=\"35\" r=\"2.2\" fill=\"#fff\"/><circle cx=\"51.7\" cy=\"35\" r=\"1.2\" fill=\"#12240f\"/><path d=\"M57 41h6M63 41l-2.5-2.5M63 41l-2.5 2.5\" stroke=\"#d94f70\" stroke-width=\"1.8\" fill=\"none\" stroke-linecap=\"round\"/><circle cx=\"20\" cy=\"18\" r=\"9\" fill=\"url(#ap)\"/><path d=\"M20 10c0-3 2-5 5-6\" stroke=\"#6e4a1f\" stroke-width=\"2.2\" fill=\"none\"/><path d=\"M21 8c3-3 8-2 9 1-3 3-8 2-9-1z\" fill=\"#3fae4a\"/><ellipse cx=\"16.5\" cy=\"14.5\" rx=\"2.6\" ry=\"1.7\" fill=\"#fff\" opacity=\".65\" transform=\"rotate(-25 16.5 14.5)\"/></svg>", "sudoku": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><defs><linearGradient id=\"su\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\"1\" stop-color=\"#e8eef7\"/></linearGradient></defs><rect x=\"8\" y=\"8\" width=\"48\" height=\"48\" rx=\"6\" fill=\"url(#su)\" stroke=\"#33507a\" stroke-width=\"2.6\"/><path d=\"M24 8v48M40 8v48M8 24h48M8 40h48\" stroke=\"#33507a\" stroke-width=\"2.2\"/><path d=\"M16 8v48M32 8v48M48 8v48M8 16h48M8 32h48M8 48h48\" stroke=\"#9db4d4\" stroke-width=\"1\"/><g font-size=\"11\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"Georgia,serif\"><text x=\"16\" y=\"20\" fill=\"#1d3a5f\">5</text><text x=\"32\" y=\"20\" fill=\"#c2543a\">3</text><text x=\"48\" y=\"36\" fill=\"#1d3a5f\">8</text><text x=\"16\" y=\"52\" fill=\"#2e7a4d\">7</text><text x=\"40\" y=\"52\" fill=\"#1d3a5f\">1</text></g></svg>"};
+var ICONS={"g2048": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><rect x=\"8\" y=\"8\" width=\"48\" height=\"48\" rx=\"7\" fill=\"#bbada0\"/><rect x=\"12\" y=\"12\" width=\"18\" height=\"18\" rx=\"4\" fill=\"#eee4da\"/><rect x=\"34\" y=\"12\" width=\"18\" height=\"18\" rx=\"4\" fill=\"#f2b179\"/><rect x=\"12\" y=\"34\" width=\"18\" height=\"18\" rx=\"4\" fill=\"#edcf72\"/><rect x=\"34\" y=\"34\" width=\"18\" height=\"18\" rx=\"4\" fill=\"#f65e3b\"/><text x=\"43\" y=\"47\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"800\" fill=\"#fff\">2048</text></svg>", "mine": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><g stroke=\"#333\" stroke-width=\"4\" stroke-linecap=\"round\"><path d=\"M32 6v52M6 32h52M14 14l36 36M50 14L14 50\"/></g><circle cx=\"32\" cy=\"32\" r=\"15\" fill=\"#22262b\"/><ellipse cx=\"26\" cy=\"25\" rx=\"5\" ry=\"3.4\" fill=\"#fff\" opacity=\".55\" transform=\"rotate(-25 26 25)\"/></svg>", "brain": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><circle cx=\"32\" cy=\"32\" r=\"26\" fill=\"#f6c453\"/><path d=\"M36 10 18 36h11l-3 18L46 27H34Z\" fill=\"#fff3d6\" stroke=\"#b97a10\" stroke-width=\"2\" stroke-linejoin=\"round\"/></svg>", "gomoku": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><defs><linearGradient id=\"gwd\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#f2cd8f\"/><stop offset=\"1\" stop-color=\"#c98d45\"/></linearGradient><radialGradient id=\"gbk\" cx=\".35\" cy=\".3\" r=\".9\"><stop offset=\"0\" stop-color=\"#6b6b72\"/><stop offset=\".45\" stop-color=\"#232329\"/><stop offset=\"1\" stop-color=\"#000\"/></radialGradient><radialGradient id=\"gwh\" cx=\".35\" cy=\".3\" r=\".9\"><stop offset=\"0\" stop-color=\"#fff\"/><stop offset=\".7\" stop-color=\"#f1ead9\"/><stop offset=\"1\" stop-color=\"#cbbfa3\"/></radialGradient></defs><rect x=\"6\" y=\"8\" width=\"52\" height=\"48\" rx=\"6\" fill=\"url(#gwd)\" stroke=\"#8a5a24\" stroke-width=\"2\"/><path d=\"M16 8v48M26 8v48M36 8v48M46 8v48M6 18h52M6 28h52M6 38h52M6 48h52\" stroke=\"#7a4d16\" stroke-width=\"1.2\" opacity=\".65\"/><ellipse cx=\"27\" cy=\"39\" rx=\"10\" ry=\"3\" fill=\"#000\" opacity=\".22\"/><circle cx=\"26\" cy=\"34\" r=\"10\" fill=\"url(#gbk)\"/><ellipse cx=\"22\" cy=\"29\" rx=\"3.4\" ry=\"2.2\" fill=\"#fff\" opacity=\".55\" transform=\"rotate(-25 22 29)\"/><ellipse cx=\"43\" cy=\"25\" rx=\"9\" ry=\"2.6\" fill=\"#000\" opacity=\".18\"/><circle cx=\"42\" cy=\"20\" r=\"9\" fill=\"url(#gwh)\" stroke=\"#b7a888\"/><ellipse cx=\"38.5\" cy=\"16\" rx=\"3\" ry=\"2\" fill=\"#fff\" opacity=\".9\" transform=\"rotate(-25 38.5 16)\"/></svg>", "xiangqi": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><defs><radialGradient id=\"xq\" cx=\".35\" cy=\".3\" r=\".95\"><stop offset=\"0\" stop-color=\"#fff8e7\"/><stop offset=\".75\" stop-color=\"#f3dfae\"/><stop offset=\"1\" stop-color=\"#d9b96e\"/></radialGradient></defs><ellipse cx=\"32\" cy=\"56\" rx=\"20\" ry=\"4\" fill=\"#000\" opacity=\".18\"/><circle cx=\"32\" cy=\"32\" r=\"25\" fill=\"url(#xq)\" stroke=\"#a97b2f\" stroke-width=\"2.5\"/><circle cx=\"32\" cy=\"32\" r=\"20.5\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"32\" cy=\"32\" r=\"17\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"1\" opacity=\".6\"/><text x=\"32\" y=\"43\" text-anchor=\"middle\" font-size=\"27\" font-weight=\"700\" fill=\"#b3271e\" font-family=\"KaiTi,STKaiti,serif\">帥</text><ellipse cx=\"23\" cy=\"17\" rx=\"9\" ry=\"4.5\" fill=\"#fff\" opacity=\".55\" transform=\"rotate(-28 23 17)\"/></svg>", "jungle": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><defs><radialGradient id=\"jm\" cx=\".4\" cy=\".35\" r=\".9\"><stop offset=\"0\" stop-color=\"#f6a83c\"/><stop offset=\"1\" stop-color=\"#c25e10\"/></radialGradient><radialGradient id=\"jf\" cx=\".4\" cy=\".35\" r=\".9\"><stop offset=\"0\" stop-color=\"#ffe3ae\"/><stop offset=\"1\" stop-color=\"#f2b95e\"/></radialGradient></defs><g fill=\"url(#jm)\"><circle cx=\"32\" cy=\"10\" r=\"8\"/><circle cx=\"15\" cy=\"17\" r=\"8\"/><circle cx=\"49\" cy=\"17\" r=\"8\"/><circle cx=\"10\" cy=\"33\" r=\"8\"/><circle cx=\"54\" cy=\"33\" r=\"8\"/><circle cx=\"17\" cy=\"49\" r=\"8\"/><circle cx=\"47\" cy=\"49\" r=\"8\"/><circle cx=\"32\" cy=\"54\" r=\"8\"/></g><circle cx=\"32\" cy=\"32\" r=\"19\" fill=\"url(#jf)\"/><circle cx=\"19\" cy=\"20\" r=\"5\" fill=\"#e89434\"/><circle cx=\"45\" cy=\"20\" r=\"5\" fill=\"#e89434\"/><circle cx=\"19\" cy=\"20\" r=\"2.4\" fill=\"#8a4a12\"/><circle cx=\"45\" cy=\"20\" r=\"2.4\" fill=\"#8a4a12\"/><circle cx=\"25\" cy=\"30\" r=\"2.6\" fill=\"#33200c\"/><circle cx=\"39\" cy=\"30\" r=\"2.6\" fill=\"#33200c\"/><ellipse cx=\"32\" cy=\"39\" rx=\"8\" ry=\"6\" fill=\"#fff3d9\"/><path d=\"M28 36h8l-4 4.5z\" fill=\"#a33b2e\"/><path d=\"M32 40.5v3M32 43.5c-2 2.4-5 2.2-6.5.5M32 43.5c2 2.4 5 2.2 6.5.5\" stroke=\"#7a4a16\" stroke-width=\"1.8\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M14 37h8M15 43l7-2M50 37h-8M49 43l-7-2\" stroke=\"#a86a24\" stroke-width=\"1.4\" stroke-linecap=\"round\"/></svg>", "go": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><defs><linearGradient id=\"gbowl\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#9a5a2e\"/><stop offset=\"1\" stop-color=\"#5d3312\"/></linearGradient><radialGradient id=\"gob\" cx=\".35\" cy=\".3\" r=\".9\"><stop offset=\"0\" stop-color=\"#666\"/><stop offset=\"1\" stop-color=\"#050505\"/></radialGradient><radialGradient id=\"gow\" cx=\".35\" cy=\".3\" r=\".9\"><stop offset=\"0\" stop-color=\"#fff\"/><stop offset=\"1\" stop-color=\"#cfc4ab\"/></radialGradient></defs><ellipse cx=\"32\" cy=\"57\" rx=\"21\" ry=\"3.6\" fill=\"#000\" opacity=\".2\"/><path d=\"M8 34h48c-1.5 12-9 20-24 20S9.5 46 8 34Z\" fill=\"url(#gbowl)\"/><ellipse cx=\"32\" cy=\"34\" rx=\"24\" ry=\"6\" fill=\"#3d2008\"/><circle cx=\"20\" cy=\"30\" r=\"8\" fill=\"url(#gob)\"/><circle cx=\"34\" cy=\"27\" r=\"8.5\" fill=\"url(#gow)\" stroke=\"#b7a888\"/><circle cx=\"46\" cy=\"31\" r=\"7.5\" fill=\"url(#gob)\"/><ellipse cx=\"17\" cy=\"26\" rx=\"2.6\" ry=\"1.7\" fill=\"#fff\" opacity=\".6\" transform=\"rotate(-25 17 26)\"/><ellipse cx=\"31\" cy=\"23\" rx=\"2.8\" ry=\"1.8\" fill=\"#fff\" opacity=\".95\" transform=\"rotate(-25 31 23)\"/><path d=\"M14 44c6 4 30 4 36 0\" stroke=\"#d99a55\" stroke-width=\"2\" fill=\"none\" opacity=\".7\"/></svg>", "chess": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><defs><linearGradient id=\"ck\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#5a4632\"/><stop offset=\".5\" stop-color=\"#2c2118\"/><stop offset=\"1\" stop-color=\"#120d09\"/></linearGradient></defs><ellipse cx=\"32\" cy=\"57\" rx=\"19\" ry=\"3.6\" fill=\"#000\" opacity=\".25\"/><text x=\"32\" y=\"50\" text-anchor=\"middle\" font-size=\"52\" fill=\"url(#ck)\" stroke=\"#c9a45c\" stroke-width=\".8\">♞</text><rect x=\"15\" y=\"50\" width=\"34\" height=\"6\" rx=\"3\" fill=\"url(#ck)\" stroke=\"#c9a45c\" stroke-width=\".8\"/></svg>", "junqi": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><defs><linearGradient id=\"jq\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#3f7a4d\"/><stop offset=\"1\" stop-color=\"#173d24\"/></linearGradient><linearGradient id=\"jgold\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffe89a\"/><stop offset=\"1\" stop-color=\"#d99a1f\"/></linearGradient></defs><ellipse cx=\"32\" cy=\"57\" rx=\"20\" ry=\"3.5\" fill=\"#000\" opacity=\".2\"/><rect x=\"10\" y=\"12\" width=\"44\" height=\"42\" rx=\"7\" fill=\"url(#jq)\" stroke=\"#0f2c19\" stroke-width=\"2\"/><rect x=\"14.5\" y=\"16.5\" width=\"35\" height=\"33\" rx=\"5\" fill=\"none\" stroke=\"#e8c96a\" stroke-width=\"1.6\"/><path d=\"M32 20l3.4 7.2 7.9 1-5.8 5.5 1.5 7.8-7-3.9-7 3.9 1.5-7.8-5.8-5.5 7.9-1z\" fill=\"url(#jgold)\" stroke=\"#9a6a10\"/><text x=\"32\" y=\"48\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#f3e2ae\" letter-spacing=\"3\">军棋</text><path d=\"M14 16l18-3v8L14 24z\" fill=\"#fff\" opacity=\".14\"/></svg>", "werewolf": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><defs><radialGradient id=\"wn\" cx=\".5\" cy=\".4\" r=\".85\"><stop offset=\"0\" stop-color=\"#2b3a6e\"/><stop offset=\"1\" stop-color=\"#0b1026\"/></radialGradient><linearGradient id=\"wf\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#8d99b5\"/><stop offset=\"1\" stop-color=\"#39435e\"/></linearGradient></defs><circle cx=\"32\" cy=\"32\" r=\"27\" fill=\"url(#wn)\"/><circle cx=\"46\" cy=\"17\" r=\"7\" fill=\"#f5e9bd\"/><circle cx=\"43\" cy=\"15\" r=\"6\" fill=\"#1c2750\"/><path d=\"M18 12l7 9-9 3zM46 12l-7 9 9 3z\" fill=\"url(#wf)\"/><path d=\"M32 18c9 0 14 6 14 14 0 6-3 10-6 13l-8 8-8-8c-3-3-6-7-6-13 0-8 5-14 14-14Z\" fill=\"url(#wf)\"/><path d=\"M32 34l-5 9c1.5 3 8.5 3 10 0z\" fill=\"#c7cede\"/><ellipse cx=\"32\" cy=\"41\" rx=\"3.4\" ry=\"2.4\" fill=\"#141a2c\"/><circle cx=\"25\" cy=\"31\" r=\"2.4\" fill=\"#ffd34d\"/><circle cx=\"39\" cy=\"31\" r=\"2.4\" fill=\"#ffd34d\"/><path d=\"M21 27l7 2M43 27l-7 2\" stroke=\"#232c46\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><path d=\"M27 46l2 4 2-3M37 46l-2 4-2-3\" fill=\"#fff\"/></svg>", "sanguosha": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><defs><linearGradient id=\"ss\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#b33a2b\"/><stop offset=\"1\" stop-color=\"#6e1710\"/></linearGradient><linearGradient id=\"sblade\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#f4f7fa\"/><stop offset=\"1\" stop-color=\"#9fb0c0\"/></linearGradient></defs><path d=\"M14 8l34 34M50 8L16 42\" stroke=\"url(#sblade)\" stroke-width=\"4.5\" stroke-linecap=\"round\"/><path d=\"M14 8l5 1-4 4zM50 8l-5 1 4 4z\" fill=\"#dfe8f0\"/><path d=\"M10 38l8 8M54 38l-8 8\" stroke=\"#8a5a1d\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M32 16l15 5v14c0 10-6.5 16.5-15 21-8.5-4.5-15-11-15-21V21z\" fill=\"url(#ss)\" stroke=\"#e8c96a\" stroke-width=\"2.4\"/><text x=\"32\" y=\"43\" text-anchor=\"middle\" font-size=\"19\" font-weight=\"700\" fill=\"#f7e3ae\" font-family=\"KaiTi,STKaiti,serif\">杀</text></svg>", "tarot": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><defs><linearGradient id=\"tc\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#5b3a8e\"/><stop offset=\"1\" stop-color=\"#241243\"/></linearGradient></defs><g transform=\"rotate(-16 32 40)\"><rect x=\"10\" y=\"14\" width=\"26\" height=\"42\" rx=\"4\" fill=\"#3a2566\" stroke=\"#c9a45c\" stroke-width=\"1.8\"/><circle cx=\"23\" cy=\"32\" r=\"6\" fill=\"none\" stroke=\"#e8c96a\" stroke-width=\"1.6\"/></g><g transform=\"rotate(16 32 40)\"><rect x=\"28\" y=\"14\" width=\"26\" height=\"42\" rx=\"4\" fill=\"#3a2566\" stroke=\"#c9a45c\" stroke-width=\"1.8\"/><path d=\"M41 24l1.8 4.2 4.5.5-3.3 3.1.9 4.4-3.9-2.2-3.9 2.2.9-4.4-3.3-3.1 4.5-.5z\" fill=\"#e8c96a\"/></g><rect x=\"19\" y=\"9\" width=\"26\" height=\"44\" rx=\"4\" fill=\"url(#tc)\" stroke=\"#e8c96a\" stroke-width=\"2\"/><circle cx=\"35\" cy=\"25\" r=\"7\" fill=\"#f5e9bd\"/><circle cx=\"32\" cy=\"23\" r=\"6\" fill=\"#3a2566\"/><path d=\"M24 42l2 4.5L31 47l-3.6 3.4 1 4.8L24 53l-4.4 2.2 1-4.8L17 47l5-.5z\" fill=\"#e8c96a\" transform=\"translate(8 -6) scale(.9)\"/></svg>", "mbti": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><defs><linearGradient id=\"mb\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ff9d76\"/><stop offset=\"1\" stop-color=\"#d94f70\"/></linearGradient></defs><path d=\"M24 56V44c-7-3-11-9-11-17 0-10 8-18 19-18 10 0 18 7 19 17l3 6c.6 1.4-.4 3-2 3h-3v7c0 3-2 5-5 5h-8v9z\" fill=\"#f6c9a0\" stroke=\"#c98a52\" stroke-width=\"1.6\"/><path d=\"M20 24c-2-6 3-11 8-10 1-4 7-6 10-3 5-1 9 4 7 8 4 2 4 8 0 10 1 5-4 9-8 7-2 4-8 4-10 0-5 1-9-3-7-7z\" fill=\"url(#mb)\"/><path d=\"M28 15c2 3-1 5 1 8M38 13c-1 4 3 5 2 9M24 29c3-1 5 2 8 1M36 30c2 2 5 1 7-1\" stroke=\"#fff\" stroke-width=\"1.8\" fill=\"none\" stroke-linecap=\"round\" opacity=\".8\"/></svg>", "snake": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><defs><linearGradient id=\"sn\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#57b84a\"/><stop offset=\"1\" stop-color=\"#1e7a34\"/></linearGradient><radialGradient id=\"ap\" cx=\".35\" cy=\".3\" r=\".9\"><stop offset=\"0\" stop-color=\"#ff8a7a\"/><stop offset=\"1\" stop-color=\"#c81e1e\"/></radialGradient></defs><path d=\"M10 48c10 0 8-12 18-12s8 10 16 8\" fill=\"none\" stroke=\"url(#sn)\" stroke-width=\"11\" stroke-linecap=\"round\"/><path d=\"M14 48h.1M24 40h.1M34 42h.1\" stroke=\"#bfe8a8\" stroke-width=\"4\" stroke-linecap=\"round\"/><ellipse cx=\"48\" cy=\"38\" rx=\"10\" ry=\"8\" fill=\"#2e9e44\"/><circle cx=\"51\" cy=\"35\" r=\"2.2\" fill=\"#fff\"/><circle cx=\"51.7\" cy=\"35\" r=\"1.2\" fill=\"#12240f\"/><path d=\"M57 41h6M63 41l-2.5-2.5M63 41l-2.5 2.5\" stroke=\"#d94f70\" stroke-width=\"1.8\" fill=\"none\" stroke-linecap=\"round\"/><circle cx=\"20\" cy=\"18\" r=\"9\" fill=\"url(#ap)\"/><path d=\"M20 10c0-3 2-5 5-6\" stroke=\"#6e4a1f\" stroke-width=\"2.2\" fill=\"none\"/><path d=\"M21 8c3-3 8-2 9 1-3 3-8 2-9-1z\" fill=\"#3fae4a\"/><ellipse cx=\"16.5\" cy=\"14.5\" rx=\"2.6\" ry=\"1.7\" fill=\"#fff\" opacity=\".65\" transform=\"rotate(-25 16.5 14.5)\"/></svg>", "sudoku": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><defs><linearGradient id=\"su\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\"1\" stop-color=\"#e8eef7\"/></linearGradient></defs><rect x=\"8\" y=\"8\" width=\"48\" height=\"48\" rx=\"6\" fill=\"url(#su)\" stroke=\"#33507a\" stroke-width=\"2.6\"/><path d=\"M24 8v48M40 8v48M8 24h48M8 40h48\" stroke=\"#33507a\" stroke-width=\"2.2\"/><path d=\"M16 8v48M32 8v48M48 8v48M8 16h48M8 32h48M8 48h48\" stroke=\"#9db4d4\" stroke-width=\"1\"/><g font-size=\"11\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"Georgia,serif\"><text x=\"16\" y=\"20\" fill=\"#1d3a5f\">5</text><text x=\"32\" y=\"20\" fill=\"#c2543a\">3</text><text x=\"48\" y=\"36\" fill=\"#1d3a5f\">8</text><text x=\"16\" y=\"52\" fill=\"#2e7a4d\">7</text><text x=\"40\" y=\"52\" fill=\"#1d3a5f\">1</text></g></svg>"};
 var ORDER=[['gomoku'],['xiangqi'],['jungle'],['go'],['chess'],['junqi']];
 var home=document.getElementById('home');
 ORDER.forEach(function(o){
@@ -13740,8 +13801,7 @@ ORDER.forEach(function(o){
   d.onclick=function(){location.href='board.html'};
   home.appendChild(d);
 });
-[['mahjong','麻将','川麻血战/河南推倒胡/广东鸡平胡/国标 · 四人 vs AI','mahjong.html'],
- ['tarot','塔罗牌','78张牌 · 六种牌阵 · 每日一牌/牌义测验','tarot.html'],
+[['tarot','塔罗牌','78张牌 · 六种牌阵 · 每日一牌/牌义测验','tarot.html'],
  ['mbti','MBTI 性格测试','60题测出你的16型人格','../apps/fun/mbti.html'],
  ['snake','贪吃蛇','键盘触屏都能玩 · 三档难度','../apps/fun/snake.html'],
  ['sudoku','数独','三档难度 · 唯一解判错提示','../apps/fun/sudoku.html'],
@@ -13774,6 +13834,5 @@ function goHome(){
 }
 try{var inv=window.ChessOnline&&ChessOnline.roomFromHash&&ChessOnline.roomFromHash();if(inv&&(inv.game==='gomoku'||inv.game==='xiangqi'))openGame(inv.game);}catch(e){}
 </script>
-<p style="text-align:center;padding:16px"><a href="../apps/">🧰 小柒应用中心（MBTI/课表/办公/金融/生活）</a></p><script src="/apps/assets/enhance.js?v=20261216" defer></script><script src="../assets/feature.js?v=20261216b" defer></script>
-</body>
+<script src="/apps/assets/enhance.js?v=20261216" defer></script></body>
 </html>
