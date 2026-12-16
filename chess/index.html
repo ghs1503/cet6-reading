@@ -129,6 +129,12 @@ body.game-open .game-foot-hint{display:none!important}
  *                                   文案含「将军」时自动用红色大字。
  *                                   横幅 pointer-events:none，不挡落子。
  *                                   返回横幅元素（无 DOM 时返回 null）。
+ *   ChessFX.speak(text)             中文语音朗读（speechSynthesis，
+ *                                   zh-CN 选中文音色）；语音开关关闭、
+ *                                   浏览器不支持或异常时返回 false。
+ *   ChessFX.voiceEnabled            布尔，默认 true；持久化到
+ *                                   localStorage 键 'chess-voice'。
+ *   ChessFX.voiceToggle(container)  渲染语音开关按钮（🗣️语音开/关）。
  *   ChessFX.soundToggle(container)  渲染音效开关按钮并绑定点击（切换
  *                                   soundEnabled 并持久化，多处按钮同步），
  *                                   并在其后附背景音乐按钮。返回按钮元素。
@@ -341,6 +347,155 @@ body.game-open .game-foot-hint{display:none!important}
       if (store) store.setItem(STORAGE_KEY, soundOn ? '1' : '0');
     } catch (e) { /* 持久化失败不抛 */ }
     syncToggleButtons();
+  }
+
+  /* ---------------- 中文语音朗读（speechSynthesis） ----------------
+   * 象棋吃子读「吃」、将军读「将军」：把字真正读出来，而不是只响一声。
+   * 独立开关持久化 'chess-voice'（默认开）；关音效（🔊）不影响语音，
+   * 关语音时立即取消正在朗读/排队的话。浏览器无 speechSynthesis 时
+   * speak() 返回 false，调用方可回退到合成音效。
+   */
+  var VOICE_KEY = 'chess-voice';
+  var voiceOn = true;
+  try {
+    var vStore = root.localStorage ||
+      (typeof localStorage !== 'undefined' ? localStorage : null);
+    if (vStore) {
+      var vSaved = vStore.getItem(VOICE_KEY);
+      if (vSaved === '0' || vSaved === 'false' || vSaved === 'off') voiceOn = false;
+      else if (vSaved === '1' || vSaved === 'true' || vSaved === 'on') voiceOn = true;
+    }
+  } catch (e) { /* 默认开 */ }
+
+  var voiceButtons = [];
+  function syncVoiceButtons() {
+    for (var i = voiceButtons.length - 1; i >= 0; i--) {
+      var btn = voiceButtons[i];
+      if (btn.isConnected) btn.__fxWasConnected = true;
+      if (btn.__fxWasConnected && btn.isConnected === false) {
+        voiceButtons.splice(i, 1); continue;
+      }
+      btn.textContent = voiceOn ? '🗣️语音开' : '🗣️语音关';
+      setAttr(btn, 'aria-pressed', voiceOn ? 'true' : 'false');
+      setAttr(btn, 'title', voiceOn ? '关闭语音朗读（吃/将军）' : '开启语音朗读（吃/将军）');
+    }
+  }
+
+  function speechSynth() {
+    try {
+      return root.speechSynthesis ||
+        (typeof speechSynthesis !== 'undefined' ? speechSynthesis : null);
+    } catch (e) { return null; }
+  }
+
+  function pickChineseVoice(synth) {
+    try {
+      var voices = synth.getVoices ? synth.getVoices() : [];
+      var best = null, bestScore = -1;
+      for (var i = 0; i < voices.length; i++) {
+        var v = voices[i];
+        var lang = String(v.lang || '').toLowerCase().replace('_', '-');
+        var name = String(v.name || '');
+        var score = -1;
+        if (lang === 'zh-cn') score = 50;
+        else if (lang.indexOf('zh') === 0) score = 40;
+        else if (/chinese|中文|普通话|mandarin/i.test(name)) score = 30;
+        if (score >= 0) {
+          if (/xiaoxiao|xiaoyi|yunxi|yunyang|tingting|meijia|sin-ji|晓晓|晓伊|云希/i.test(name)) score += 5;
+          if (v.default) score += 1;
+          if (score > bestScore) { bestScore = score; best = v; }
+        }
+      }
+      return best;
+    } catch (e) { return null; }
+  }
+
+  // 预热音色列表：部分浏览器首次 getVoices() 为空，voiceschanged 后才有
+  (function warmVoices() {
+    var synth = speechSynth();
+    if (!synth) return;
+    try {
+      if (synth.getVoices) synth.getVoices();
+      if (synth.addEventListener) {
+        synth.addEventListener('voiceschanged', function () {
+          try { synth.getVoices(); } catch (e) { /* 忽略 */ }
+        });
+      }
+    } catch (e) { /* 忽略 */ }
+  })();
+
+  function speak(text) {
+    try {
+      if (!voiceOn || !text) return false;
+      var synth = speechSynth();
+      var Utter = root.SpeechSynthesisUtterance ||
+        (typeof SpeechSynthesisUtterance !== 'undefined' ? SpeechSynthesisUtterance : null);
+      if (!synth || !Utter || !synth.speak) return false;
+      // 队列里已堆了好几句（连吃连将跟不上）时清掉旧的，只读最新，
+      // 但「吃」后紧跟「将军」这种两句排队要保留、依次读完。
+      try {
+        if (synth.pending && synth.speaking && synth.__fxQueued >= 2) {
+          synth.cancel();
+          synth.__fxQueued = 0;
+        }
+      } catch (e) { /* 忽略 */ }
+      var u = new Utter(String(text));
+      u.lang = 'zh-CN';
+      u.rate = 1.0;
+      u.pitch = 1.0;
+      u.volume = 1.0;
+      var voice = pickChineseVoice(synth);
+      if (voice) u.voice = voice;
+      synth.__fxQueued = (synth.__fxQueued || 0) + 1;
+      var dec = function () {
+        synth.__fxQueued = Math.max(0, (synth.__fxQueued || 1) - 1);
+      };
+      u.onend = dec;
+      u.onerror = dec;
+      synth.speak(u);
+      // 部分浏览器暂停状态下 speak 不出声，顺手 resume
+      try { if (synth.paused && synth.resume) synth.resume(); } catch (e) { /* 忽略 */ }
+      return true;
+    } catch (e) { return false; }
+  }
+
+  function setVoiceEnabled(value) {
+    voiceOn = !!value;
+    try {
+      var store = root.localStorage ||
+        (typeof localStorage !== 'undefined' ? localStorage : null);
+      if (store) store.setItem(VOICE_KEY, voiceOn ? '1' : '0');
+    } catch (e) { /* 持久化失败不抛 */ }
+    if (!voiceOn) {
+      var synth = speechSynth();
+      try { if (synth && synth.cancel) synth.cancel(); } catch (e) { /* 忽略 */ }
+      if (synth) synth.__fxQueued = 0;
+    }
+    syncVoiceButtons();
+  }
+
+  function voiceToggle(container) {
+    try {
+      if (!doc || !doc.createElement) return null;
+      injectStyles();
+      var btn = doc.createElement('button');
+      btn.type = 'button';
+      addClass(btn, 'chessfx-sound-toggle');
+      btn.textContent = voiceOn ? '🗣️语音开' : '🗣️语音关';
+      voiceButtons.push(btn);
+      syncVoiceButtons();
+      if (btn.addEventListener) {
+        btn.addEventListener('click', function (ev) {
+          if (ev && ev.stopPropagation) ev.stopPropagation();
+          setVoiceEnabled(!voiceOn);
+          if (voiceOn) speak('语音已开'); // 开启时读一句确认（兼解锁语音）
+        });
+      }
+      if (container && container.appendChild) container.appendChild(btn);
+      return btn;
+    } catch (e) {
+      return null;
+    }
   }
 
   /* ---------------- WebAudio 合成音效 ---------------- */
@@ -1670,6 +1825,8 @@ body.game-open .game-foot-hint{display:none!important}
 
   var ChessFX = {
     play: play,
+    speak: speak,
+    voiceToggle: voiceToggle,
     banner: banner,
     soundToggle: soundToggle,
     musicToggle: musicToggle,
@@ -1701,6 +1858,11 @@ body.game-open .game-foot-hint{display:none!important}
     enumerable: true,
     get: function () { return animOn; },
     set: function (value) { setAnimEnabled(value); }
+  });
+  Object.defineProperty(ChessFX, 'voiceEnabled', {
+    enumerable: true,
+    get: function () { return voiceOn; },
+    set: function (value) { setVoiceEnabled(value); }
   });
   Object.defineProperty(ChessFX, 'soundEnabled', {
     enumerable: true,
@@ -6411,6 +6573,13 @@ function fxAnim(el, mode) {
     var fx = chessFX();
     if (fx && typeof fx.play === 'function') fx.play(name);
   }
+  // 语音读字：吃子读「吃」、将军读「将军」；语音关/不支持时回退合成音效
+  function fxSpeak(text, fallbackSound) {
+    var fx = chessFX();
+    if (fx && typeof fx.speak === 'function' && fx.speak(text)) return true;
+    if (fallbackSound) fxPlay(fallbackSound);
+    return false;
+  }
   function fxBanner(container, text, kind) {
     var fx = chessFX();
     if (fx && typeof fx.banner === 'function') fx.banner(container, text, { kind: kind });
@@ -6635,6 +6804,9 @@ function fxAnim(el, mode) {
     var fxForToggle = chessFX();
     if (fxForToggle && typeof fxForToggle.soundToggle === 'function') {
       fxForToggle.soundToggle(bar);
+    }
+    if (fxForToggle && typeof fxForToggle.voiceToggle === 'function') {
+      fxForToggle.voiceToggle(bar); // 🗣️语音开/关：吃/将军朗读开关
     }
     root.appendChild(bar);
 
@@ -7281,6 +7453,7 @@ function fxAnim(el, mode) {
             : mode === 'online' ? (st.winner === myColor ? '你赢了！' : '对方获胜')
             : winnerName + '胜！',
           playerWon ? 'win' : 'lose');
+        if (moveInfo && moveInfo.captured) fxSpeak('吃', null);
         fxPlay(playerWon ? 'win' : 'lose');
         return;
       }
@@ -7288,15 +7461,15 @@ function fxAnim(el, mode) {
       if (st.inCheck) msg = '将军！' + msg;
       render(msg);
       if (moveInfo) popAt(moveInfo.to, moveInfo.captured);
-      if (moveInfo && moveInfo.captured) fxPlay('xq-capture');
+      // 语音读字：吃子读「吃」，将军读「将军」；吃子又将军依次读两句
+      // （speechSynthesis 自然排队），语音关/不支持时回退原来的合成音效。
+      if (moveInfo && moveInfo.captured) {
+        fxPlay('move'); // 轻落子声垫底，语音读「吃」
+        fxSpeak('吃', 'xq-capture');
+      }
       if (st.inCheck) {
         fxBanner(boardViewport, '将军', 'check');
-        // 吃子又将军：先听吃子磕碰，再响将军战鼓，两声都听得清
-        if (moveInfo && moveInfo.captured) {
-          setTimeout(function () { fxPlay('xq-check'); }, 280);
-        } else {
-          fxPlay('xq-check');
-        }
+        fxSpeak('将军', 'xq-check');
       } else if (!(moveInfo && moveInfo.captured)) {
         fxPlay('move');
       }
