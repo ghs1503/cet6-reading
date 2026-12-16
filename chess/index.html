@@ -85,7 +85,7 @@ body.game-open .game-foot-hint{display:none!important}
 <link rel="stylesheet" href="/apps/assets/enhance.css?v=20261216"><link rel="stylesheet" href="../assets/feature.css?v=20261216b">
 </head>
 <body>
-<header><h1>棋类小游戏</h1><div class="sub">六种棋 + 麻将 / 狼人杀 / 三国杀 / 塔罗牌 / MBTI / 贪吃蛇 / 数独 · 双人对弈 / 人机五档难度（初级→特级大师）· 点击进入游玩</div></header>
+<header><h1>棋类小游戏</h1><div class="sub">六种棋 + 麻将 / 狼人杀 / 三国杀 / 塔罗牌 / MBTI / 贪吃蛇 / 数独 · 双人对弈 / 人机五档+专业一至九段· 点击进入游玩</div></header>
 <main>
   <div id="home" class="cards"></div>
   <div id="gameView">
@@ -5253,8 +5253,19 @@ function fxAnim(el, mode) {
     { id: 'beginner',    name: '初级',     depth: 1, blunderRate: 0.45, blunderPool: 7, blunderWindow: 400, noise: 30, quiescence: false, book: false, timeMs: 1000, nodeCap: 200000 },
     { id: 'intermediate', name: '中级',    depth: 2, blunderRate: 0.12, blunderPool: 4, blunderWindow: 180, noise: 8,  quiescence: false, book: false, timeMs: 1500, nodeCap: 300000 },
     { id: 'advanced',    name: '高级',     depth: 3, blunderRate: 0,    blunderPool: 0, blunderWindow: 0,   noise: 0,  quiescence: true,  book: false, timeMs: 2000, nodeCap: 400000 },
-    { id: 'master',      name: '大师',     depth: 4, blunderRate: 0,    blunderPool: 0, blunderWindow: 0,   noise: 0,  quiescence: true,  book: true,  timeMs: 2500, nodeCap: 500000 },
-    { id: 'grandmaster', name: '特级大师', depth: 5, blunderRate: 0,    blunderPool: 0, blunderWindow: 0,   noise: 0,  quiescence: true,  book: true,  timeMs: 2500, nodeCap: 600000 }
+    { id: 'master',      name: '大师',     depth: 4, blunderRate: 0,    blunderPool: 0, blunderWindow: 0,   noise: 0,  quiescence: true,  book: true,  timeMs: 2500, nodeCap: 500000, evalW: 0.4 },
+    { id: 'grandmaster', name: '特级大师', depth: 5, blunderRate: 0,    blunderPool: 0, blunderWindow: 0,   noise: 0,  quiescence: true,  book: true,  timeMs: 2500, nodeCap: 600000, evalW: 0.6 },
+    // 专业一~九段：段位越高搜索越深、用时越长、结构评估权重越大（见 structuralEval），
+    // 均带开局库+静态搜索+迭代加深，超时保留上一层结果；残局（子力少）自动再加深。
+    { id: 'pro1', name: '专业一段', depth: 5, blunderRate: 0, blunderPool: 0, blunderWindow: 0, noise: 0, quiescence: true, book: true, timeMs: 3000, nodeCap: 900000,  evalW: 0.5,  pro: 1 },
+    { id: 'pro2', name: '专业二段', depth: 5, blunderRate: 0, blunderPool: 0, blunderWindow: 0, noise: 0, quiescence: true, book: true, timeMs: 4000, nodeCap: 1100000, evalW: 0.6,  pro: 2 },
+    { id: 'pro3', name: '专业三段', depth: 6, blunderRate: 0, blunderPool: 0, blunderWindow: 0, noise: 0, quiescence: true, book: true, timeMs: 4000, nodeCap: 1300000, evalW: 0.7,  pro: 3 },
+    { id: 'pro4', name: '专业四段', depth: 6, blunderRate: 0, blunderPool: 0, blunderWindow: 0, noise: 0, quiescence: true, book: true, timeMs: 5000, nodeCap: 1600000, evalW: 0.8,  pro: 4 },
+    { id: 'pro5', name: '专业五段', depth: 7, blunderRate: 0, blunderPool: 0, blunderWindow: 0, noise: 0, quiescence: true, book: true, timeMs: 5000, nodeCap: 1900000, evalW: 0.85, pro: 5 },
+    { id: 'pro6', name: '专业六段', depth: 7, blunderRate: 0, blunderPool: 0, blunderWindow: 0, noise: 0, quiescence: true, book: true, timeMs: 6000, nodeCap: 2200000, evalW: 0.9,  pro: 6 },
+    { id: 'pro7', name: '专业七段', depth: 8, blunderRate: 0, blunderPool: 0, blunderWindow: 0, noise: 0, quiescence: true, book: true, timeMs: 6000, nodeCap: 2600000, evalW: 0.95, pro: 7 },
+    { id: 'pro8', name: '专业八段', depth: 8, blunderRate: 0, blunderPool: 0, blunderWindow: 0, noise: 0, quiescence: true, book: true, timeMs: 7000, nodeCap: 3000000, evalW: 1,    pro: 8 },
+    { id: 'pro9', name: '专业九段', depth: 9, blunderRate: 0, blunderPool: 0, blunderWindow: 0, noise: 0, quiescence: true, book: true, timeMs: 8000, nodeCap: 3600000, evalW: 1,    pro: 9 }
   ];
 
   function findDifficulty(idOrName) {
@@ -5291,7 +5302,41 @@ function fxAnim(el, mode) {
       [0, 5, 1, 4], [9, 1, 7, 2], [2, 7, 2, 5], [6, 4, 5, 4], [3, 4, 4, 4] ] },
     { name: '过宫炮', moves: [
       [7, 1, 7, 3], [0, 1, 2, 2], [9, 1, 7, 2], [2, 7, 2, 4], [9, 7, 7, 6],
-      [0, 7, 2, 6], [9, 8, 8, 8], [0, 8, 1, 8], [9, 0, 8, 0], [0, 0, 1, 0] ] }
+      [0, 7, 2, 6], [9, 8, 8, 8], [0, 8, 1, 8], [9, 0, 8, 0], [0, 0, 1, 0] ] },
+    // 以下体系据用户提供的《中国象棋布局与飞刀陷阱学习资料》185 讲整理着法序列
+    // （中炮屏风马平炮兑车/五七炮/五九炮/巡河炮/弃马局/三步虎/仙人指路对卒底炮），
+    // 坐标自行换算并经 legalMoves 逐着复核，属棋谱知识。
+    { name: '中炮屏风马平炮兑车', moves: [
+      [7, 7, 7, 4], [0, 7, 2, 6], [9, 7, 7, 6], [0, 8, 0, 7], [9, 8, 9, 7],
+      [0, 1, 2, 2], [6, 6, 5, 6], [3, 6, 4, 6], [9, 7, 3, 7], [2, 7, 2, 8],
+      [9, 1, 7, 2], [2, 8, 1, 8] ] },
+    { name: '中炮五七炮', moves: [
+      [7, 7, 7, 4], [0, 7, 2, 6], [9, 7, 7, 6], [0, 1, 2, 2], [9, 8, 9, 7],
+      [0, 8, 0, 7], [7, 1, 7, 2], [3, 6, 4, 6], [6, 6, 5, 6], [0, 3, 1, 4],
+      [9, 0, 8, 0], [3, 2, 4, 2] ] },
+    { name: '中炮五九炮', moves: [
+      [7, 7, 7, 4], [0, 7, 2, 6], [9, 7, 7, 6], [0, 8, 0, 7], [9, 8, 9, 7],
+      [0, 1, 2, 2], [6, 6, 5, 6], [3, 6, 4, 6], [9, 7, 3, 7], [2, 7, 2, 8],
+      [9, 1, 7, 2], [0, 3, 1, 4], [7, 1, 7, 0], [2, 8, 6, 8] ] },
+    { name: '中炮巡河炮', moves: [
+      [7, 7, 7, 4], [0, 7, 2, 6], [9, 7, 7, 6], [0, 8, 0, 7], [9, 8, 9, 7],
+      [0, 1, 2, 2], [7, 1, 5, 1], [3, 6, 4, 6], [6, 6, 5, 6], [0, 3, 1, 4],
+      [9, 1, 7, 2], [2, 1, 4, 1] ] },
+    { name: '屏风马弃马局（黑）', moves: [
+      [7, 7, 7, 4], [0, 7, 2, 6], [9, 7, 7, 6], [3, 6, 4, 6], [9, 8, 9, 7],
+      [0, 8, 0, 7], [9, 7, 3, 7], [0, 1, 2, 2], [6, 6, 5, 6], [0, 2, 2, 4],
+      [3, 7, 3, 6], [2, 1, 4, 1] ] },
+    { name: '中炮三步虎（黑）', moves: [
+      [7, 7, 7, 4], [0, 7, 2, 6], [9, 7, 7, 6], [0, 8, 0, 7], [9, 8, 9, 7],
+      [2, 7, 4, 7], [6, 6, 5, 6], [0, 1, 2, 2], [9, 1, 7, 2], [3, 6, 4, 6],
+      [7, 1, 7, 0], [0, 3, 1, 4] ] },
+    { name: '仙人指路对卒底炮', moves: [
+      [6, 6, 5, 6], [2, 7, 2, 4], [9, 7, 7, 6], [0, 7, 2, 6], [7, 1, 7, 4],
+      [0, 1, 2, 2], [9, 8, 9, 7], [0, 8, 0, 7], [9, 1, 7, 2], [3, 4, 4, 4] ] },
+    { name: '中炮急进中兵', moves: [
+      [7, 7, 7, 4], [0, 7, 2, 6], [9, 7, 7, 6], [0, 8, 0, 7], [9, 8, 9, 7],
+      [0, 1, 2, 2], [6, 6, 5, 6], [3, 6, 4, 6], [9, 7, 3, 7], [2, 7, 2, 8],
+      [6, 4, 5, 4], [0, 3, 1, 4] ] }
   ];
 
   function boardSignature(board) {
@@ -5476,6 +5521,71 @@ function fxAnim(el, mode) {
 
   function evalFor(state, color) {
     return color === RED ? state.evalRed : -state.evalRed;
+  }
+
+  /*
+   * 结构评估（红方视角，正数利红）：把布局资料里的杀法/阵型知识量化——
+   * 空头炮/中炮压中路、下底炮（沉底炮）、卧槽马/挂角马、过河车与双车
+   * 二鬼拍门（车占对方士角线）、士象完整、中兵过河、将帅裸露。
+   * 仅在叶子评估时按档位 evalW 权重叠加（大师以上），低档不启用保持原棋力梯度。
+   */
+  function structuralEval(state) {
+    var sq = state.sq;
+    var score = 0;
+    var cnt = { redA: 0, redE: 0, blackA: 0, blackE: 0 };
+    for (var idx = 0; idx < 90; idx++) {
+      var code = sq[idx];
+      if (!code) continue;
+      var r = (idx / 9) | 0;
+      var c = idx % 9;
+      var red = code > 0;
+      var sign = red ? 1 : -1;
+      var t = red ? code : -code;
+      if (t === 2) { if (red) cnt.redA++; else cnt.blackA++; }
+      else if (t === 3) { if (red) cnt.redE++; else cnt.blackE++; }
+      else if (t === 6) { // 炮
+        if (c === 4) { // 中炮：数炮与对方将帅之间的炮架
+          var kingIdx = red ? state.kings.black : state.kings.red;
+          var screens = 0;
+          var step = red ? -9 : 9;
+          for (var j = idx + step; j >= 0 && j < 90 && j !== kingIdx; j += step) {
+            if (sq[j]) screens++;
+          }
+          // 空头炮（无架直瞄中路）最毒；一架为天地炮/中炮台；两架以上威力大减
+          score += sign * (screens === 0 ? 55 : screens === 1 ? 35 : 12);
+        }
+        // 下底炮/沉底炮：炮压到对方底线两行，闷宫、抽车、打士象的源头
+        if (red ? r <= 1 : r >= 8) score += sign * 42;
+        else if (red ? r === 2 : r === 7) score += sign * 20;
+      } else if (t === 5) { // 马：卧槽/挂角/盘河
+        var wr = red ? r : 9 - r; // 折算到进攻方向：wr 越小越深入对方
+        if (wr === 2 && (c === 2 || c === 6)) score += sign * 45;       // 卧槽马
+        else if (wr === 1 && (c === 3 || c === 5)) score += sign * 38;  // 挂角马
+        else if (wr === 3 && (c === 3 || c === 5)) score += sign * 22;  // 盘河马控中
+        else if (wr <= 4 && c >= 2 && c <= 6) score += sign * 10;       // 过河马
+      } else if (t === 4) { // 车：过河车、二鬼拍门
+        var vr = red ? r : 9 - r;
+        if (vr <= 4) score += sign * 16;
+        if (vr <= 2) score += sign * 16;
+        if ((c === 3 || c === 5) && vr <= 3) score += sign * 22; // 占士角线
+      } else if (t === 7) { // 兵：中兵、底兵
+        if (c === 4 && (red ? r <= 4 : r >= 5)) score += sign * 18;
+        if (red ? r <= 1 : r >= 8) score += sign * 20;
+      }
+    }
+    // 士象完整（全士全象守得住空头炮/下底炮；缺一门明显变脆）
+    if (cnt.redA === 2 && cnt.redE === 2) score += 18;
+    if (cnt.blackA === 2 && cnt.blackE === 2) score -= 18;
+    if (cnt.redA === 0) score -= 25;
+    if (cnt.blackA === 0) score += 25;
+    return score;
+  }
+
+  function evalLeaf(state, color, ctx) {
+    var base = evalFor(state, color);
+    if (!ctx || !ctx.evalW) return base;
+    var st = structuralEval(state);
+    return base + Math.round((color === RED ? st : -st) * ctx.evalW);
   }
 
   function makeMove(state, move, color) {
@@ -5723,7 +5833,7 @@ function fxAnim(el, mode) {
     var moves = legalPre || genLegal(state, color, false);
     if (moves.length === 0) return -MATE + ply; // 将死/困毙
     var inCheck = kingAttacked(state, color);
-    var standPat = evalFor(state, color);
+    var standPat = evalLeaf(state, color, ctx);
     var best;
     if (!inCheck) {
       if (standPat >= beta) return standPat;
@@ -5783,17 +5893,30 @@ function fxAnim(el, mode) {
     if (depth <= 0) {
       return ctx.quiescence
         ? qsearch(state, color, alpha, beta, ply, ctx, moves)
-        : evalFor(state, color);
+        : evalLeaf(state, color, ctx);
     }
 
     moves = orderMoves(state, moves, ctx, ply, ttMove);
     var foe = opponent(color);
+    var inCheckNow = ply > 0 && depth >= 2 && kingAttacked(state, color);
     var best = -Infinity;
     var bestMoveInt = moves[0];
     for (var i = 0; i < moves.length; i++) {
       var move = moves[i];
       var captured = makeMove(state, move, color);
-      var score = -search(state, foe, depth - 1, -beta, -alpha, ply + 1, ctx);
+      // 将军延伸：被将军时多算一层，杀棋线不被深度截断（ply 上限防长将循环）
+      var childDepth = depth - 1 + (inCheckNow && ply < 40 ? 1 : 0);
+      var score;
+      if (i === 0) {
+        score = -search(state, foe, childDepth, -beta, -alpha, ply + 1, ctx);
+      } else {
+        // LMR：靠后的安静着法先减一层零窗口试探，超预期再全深度重搜
+        var reduce = (depth >= 3 && i >= 4 && !captured && !inCheckNow) ? 1 : 0;
+        score = -search(state, foe, childDepth - reduce, -alpha - 1, -alpha, ply + 1, ctx);
+        if (score > alpha && (reduce > 0 || score < beta)) {
+          score = -search(state, foe, childDepth, -beta, -alpha, ply + 1, ctx);
+        }
+      }
       unmakeMove(state, move, color, captured);
       if (score > best) {
         best = score;
@@ -5844,7 +5967,7 @@ function fxAnim(el, mode) {
       if (depth <= 1) {
         score = ctx.quiescence
           ? -qsearch(state, foe, -Infinity, Infinity, 1, ctx, null)
-          : evalFor(state, color);
+          : evalLeaf(state, color, ctx);
       } else if (ranked) {
         score = -search(state, foe, depth - 1, -Infinity, Infinity, 1, ctx);
       } else {
@@ -5901,6 +6024,7 @@ function fxAnim(el, mode) {
     var useBook;
     var timeMs;
     var nodeCap;
+    var evalW = 0;
     var rng = Math.random;
 
     if (typeof difficulty === 'number') {
@@ -5925,6 +6049,16 @@ function fxAnim(el, mode) {
       useBook = level.book;
       timeMs = level.timeMs;
       nodeCap = level.nodeCap;
+      evalW = level.evalW || 0;
+      // 残局加深：子力越少分支越小，专业段位自动多算（残局杀法/和棋判断更准）
+      if (level.pro) {
+        var pieceCount = 0;
+        for (var pr = 0; pr < 10; pr++) {
+          for (var pc = 0; pc < 9; pc++) if (board[pr][pc]) pieceCount++;
+        }
+        if (pieceCount <= 10) depth += 2;
+        else if (pieceCount <= 14) depth += 1;
+      }
     }
     if (options && typeof options === 'object') {
       if (typeof options.rng === 'function') rng = options.rng;
@@ -5934,6 +6068,7 @@ function fxAnim(el, mode) {
       if (typeof options.nodeCap === 'number') nodeCap = options.nodeCap;
       if (typeof options.useBook === 'boolean') useBook = options.useBook;
       if (typeof options.depth === 'number') depth = Math.max(1, options.depth | 0);
+      if (typeof options.evalW === 'number') evalW = options.evalW;
     }
 
     if (useBook) {
@@ -5954,7 +6089,8 @@ function fxAnim(el, mode) {
       killers: [],
       history: new Int32Array(90 * 90),
       quiescence: quiescence,
-      qMaxPly: 24
+      evalW: evalW,
+      qMaxPly: evalW >= 0.85 ? 32 : 24
     };
 
     // 全窗口排名只用于低档随机失误（深度 1/2）；高深度只加扰动不值得全窗口代价
@@ -6239,7 +6375,7 @@ function fxAnim(el, mode) {
     diffLabel.textContent = '难度';
     diffLabel.style.cssText = 'font-size:13px;color:#5b3a1e;';
     diffBar.appendChild(diffLabel);
-    var diffButtons = DIFFICULTIES.map(function (level) {
+    var diffButtons = DIFFICULTIES.filter(function (level) { return !level.pro; }).map(function (level) {
       var b = makeButton(level.name);
       b.style.padding = '4px 8px';
       b.style.fontSize = '13px';
@@ -6252,6 +6388,29 @@ function fxAnim(el, mode) {
       diffBar.appendChild(b);
       return { id: level.id, btn: b };
     });
+    // 专业一~九段下拉（按钮区放不下 14 档；选中后按钮区不高亮，状态栏显示段位名）
+    var proSelect = document.createElement('select');
+    proSelect.setAttribute('aria-label', '专业段位');
+    proSelect.style.cssText =
+      'padding:4px 6px;font-size:13px;min-height:32px;border-radius:8px;cursor:pointer;' +
+      'border:1px solid #b08968;background:#fff8ec;color:#5b3a1e;box-sizing:border-box;';
+    var proPlaceholder = document.createElement('option');
+    proPlaceholder.value = '';
+    proPlaceholder.textContent = '专业段位▾';
+    proSelect.appendChild(proPlaceholder);
+    DIFFICULTIES.forEach(function (level) {
+      if (!level.pro) return;
+      var opt = document.createElement('option');
+      opt.value = level.id;
+      opt.textContent = level.name;
+      proSelect.appendChild(opt);
+    });
+    proSelect.addEventListener('change', function () {
+      if (mode === 'online' || !proSelect.value) return;
+      difficulty = proSelect.value;
+      render();
+    });
+    diffBar.appendChild(proSelect);
     bar.appendChild(diffBar);
 
 
@@ -6631,6 +6790,7 @@ function fxAnim(el, mode) {
       btnResign.style.opacity = btnResign.disabled ? '0.55' : '';
       diffBar.style.display = mode === 'online' ? 'none' : 'flex';
       diffButtons.forEach(function (pair) { paintButton(pair.btn, pair.id === difficulty); });
+      proSelect.value = difficulty.indexOf('pro') === 0 ? difficulty : '';
       themeButtons.forEach(function (pair) { paintButton(pair.btn, pair.id === theme); });
 
       var targets = {};
@@ -7243,6 +7403,8 @@ function fxAnim(el, mode) {
     DIFFICULTIES: DIFFICULTIES,
     OPENING_BOOK: OPENING_BOOK,
     bookMove: bookMove,
+    structuralEval: structuralEval,
+    toFastState: toFastState,
     THEMES: THEMES,
     THEME_ORDER: THEME_ORDER,
     THEME_STORAGE_KEY: THEME_STORAGE_KEY,
@@ -7259,12 +7421,11 @@ function fxAnim(el, mode) {
     global.Games.xiangqi = {
       id: 'xiangqi',
       title: '中国象棋',
-      desc: '完整规则 · 双人/五档AI/联机',
+      desc: '完整规则 · 双人/五档AI+专业九段/联机',
       mount: mount
     };
   }
 })(typeof window !== 'undefined' ? window : null);
-
 </script>
 <script>
 /* inline: games/jungle.js */
