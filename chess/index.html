@@ -7982,7 +7982,8 @@ function fxAnim(el, mode) {
 'use strict';
 /*
  * 斗兽棋 (Jungle / Dou Shou Qi)
- * 7 列 x 9 行。红方在下（先行），蓝方在上。
+ * 7 列 x 9 行。红方先行；默认红方在下、蓝方在上，人机选蓝时
+ * 棋盘翻转视角（蓝方在下、AI 执红先行），逻辑坐标不变。
  * 坐标：board[row][col]，row 0..8（上→下），col 0..6（左→右）。
  * 兽穴：蓝 (0,3)，红 (8,3)。
  * 陷阱：蓝 (0,2)(0,4)(1,3)，红 (8,2)(8,4)(7,3)。
@@ -8624,7 +8625,26 @@ function fxAnim(el, mode) {
   // ================= UI =================
   function mount(container) {
     container.innerHTML = '';
-    var mode = 'ai'; // 'ai' | 'pvp'，AI 执蓝，玩家执红
+    var mode = 'ai'; // 'ai' | 'pvp'（人机可选边，双人红先）
+    // 人机选边：'red'=我执红·先手，'blue'=我执蓝·后手（AI 执红先行、棋盘翻转）。
+    // 选择持久化到 localStorage['jungle-human-side']，存储不可用时判空静默。
+    var SIDE_KEY = 'jungle-human-side';
+    function localStore() {
+      try {
+        if (typeof window !== 'undefined' && window.localStorage) return window.localStorage;
+        if (typeof localStorage !== 'undefined') return localStorage;
+      } catch (e) { /* file:// 等环境访问 localStorage 可能抛错 */ }
+      return null;
+    }
+    var playerSide = 'red';
+    try {
+      var savedSide = localStore() && localStore().getItem(SIDE_KEY);
+      if (savedSide === 'blue' || savedSide === 'red') playerSide = savedSide;
+    } catch (e) { playerSide = 'red'; }
+    function aiSide() { return opponent(playerSide); }
+    // 棋盘翻转视角：仅人机执蓝时蓝方在下（双人始终红方在下）
+    function flipped() { return mode === 'ai' && playerSide === 'blue'; }
+    function isAiTurn() { return mode === 'ai' && turn === aiSide() && !winner; }
     var difficulty = 'intermediate'; // 人机难度，默认中级
     var board = initialBoard();
     var turn = 'red';
@@ -8698,7 +8718,7 @@ function fxAnim(el, mode) {
       selected = null;
       timerCall('stop');
       render();
-      announceWinner('⏰ ' + sideName(side) + '超时，' + sideName(winner) + '获胜！');
+      announceWinner('⏰ ' + sideLabel(side) + '超时，' + sideLabel(winner) + '获胜！');
     }
     function initMoveTimer(host) {
       var f = fxApi();
@@ -8749,6 +8769,8 @@ function fxAnim(el, mode) {
     }
     var btnPvp = makeBtn('双人');
     var btnAi = makeBtn('人机对战');
+    var btnSideRed = makeBtn('🔴 我执红·先手');
+    var btnSideBlue = makeBtn('🔵 我执蓝·后手');
     var btnUndo = makeBtn('悔棋');
     var btnRestart = makeBtn('重开');
     var btnRules = makeBtn('📖 规则');
@@ -8770,6 +8792,8 @@ function fxAnim(el, mode) {
     diffLabel.appendChild(diffSelect);
     bar.appendChild(btnPvp);
     bar.appendChild(btnAi);
+    bar.appendChild(btnSideRed); // 选边仅人机模式显示（render 中切换）
+    bar.appendChild(btnSideBlue);
     bar.appendChild(diffLabel);
     bar.appendChild(btnUndo);
     bar.appendChild(btnRestart);
@@ -8817,21 +8841,23 @@ function fxAnim(el, mode) {
     installDragGuard(boardViewport);
 
     function sideName(s) { return s === 'red' ? '红方' : '蓝方'; }
+    // 人机模式标注你/AI（胜负、超时、状态栏按选边显示），双人只显示方名
+    function sideLabel(s) {
+      return sideName(s) + (mode === 'ai' ? (s === playerSide ? '（你）' : '（AI）') : '');
+    }
 
     /* ---- 规则弹窗：首次进入三步上手，之后点「📖 规则」重看 ---- */
     var RULES_SEEN_KEY = 'jungle-rules-seen-v1';
     var rulesOverlay = null;
     function rulesSeen() {
       try {
-        var store = (typeof window !== 'undefined' && window.localStorage) ||
-          (typeof localStorage !== 'undefined' ? localStorage : null);
+        var store = localStore();
         return !!(store && store.getItem(RULES_SEEN_KEY));
       } catch (e) { return false; }
     }
     function markRulesSeen() {
       try {
-        var store = (typeof window !== 'undefined' && window.localStorage) ||
-          (typeof localStorage !== 'undefined' ? localStorage : null);
+        var store = localStore();
         if (store) store.setItem(RULES_SEEN_KEY, '1');
       } catch (e) { /* 存储不可用时静默，下次还会弹 */ }
     }
@@ -8865,7 +8891,11 @@ function fxAnim(el, mode) {
       steps.style.cssText = 'background:#fff3d6;border:2px solid #f0c75e;border-radius:12px;' +
         'padding:10px 14px;margin-bottom:12px;font-size:15px;';
       [
-        '1️⃣ 点一只自己的兽（你是红方，在棋盘下方，先走）',
+        mode === 'ai'
+          ? (playerSide === 'red'
+            ? '1️⃣ 点一只自己的兽（你执红方，在棋盘下方，先走；也可点「🔵 我执蓝·后手」换边）'
+            : '1️⃣ 点一只自己的兽（你执蓝方，在棋盘下方，后走，AI 执红先行；也可点「🔴 我执红·先手」换边）')
+          : '1️⃣ 点一只当前方的兽（双人对弈，红方在棋盘下方，先走）',
         '2️⃣ 点 🟢 绿点走过去，点 🔴 红圈吃掉对方的兽',
         '3️⃣ 冲进对方的兽穴 🏠，或吃光对方，就赢了！'
       ].forEach(function (line) {
@@ -8918,17 +8948,21 @@ function fxAnim(el, mode) {
     function render() {
       btnPvp.style.background = mode === 'pvp' ? '#ffe1a8' : '#fff';
       btnAi.style.background = mode === 'ai' ? '#ffe1a8' : '#fff';
+      btnSideRed.style.background = (mode === 'ai' && playerSide === 'red') ? '#ffe1a8' : '#fff';
+      btnSideBlue.style.background = (mode === 'ai' && playerSide === 'blue') ? '#ffe1a8' : '#fff';
+      btnSideRed.style.display = mode === 'ai' ? '' : 'none'; // 双人模式隐藏选边
+      btnSideBlue.style.display = mode === 'ai' ? '' : 'none';
       diffSelect.value = difficulty;
       diffSelect.disabled = mode !== 'ai';
       diffLabel.style.opacity = mode === 'ai' ? '1' : '0.45';
       if (timeoutLoser) {
-        status.textContent = '⏰ ' + sideName(timeoutLoser) + '超时，' + sideName(winner) + '获胜！';
+        status.textContent = '⏰ ' + sideLabel(timeoutLoser) + '超时，' + sideLabel(winner) + '获胜！';
       } else if (winner) {
-        status.textContent = '🏆 ' + sideName(winner) + '获胜！';
-      } else if (mode === 'ai' && turn === 'blue') {
-        status.textContent = '蓝方（AI·' + normalizeDifficulty(difficulty).name + '）思考中…';
+        status.textContent = '🏆 ' + sideLabel(winner) + '获胜！';
+      } else if (isAiTurn()) {
+        status.textContent = sideName(turn) + '（AI·' + normalizeDifficulty(difficulty).name + '）思考中…';
       } else {
-        status.textContent = '轮到' + sideName(turn) + (mode === 'ai' ? '（你）' : '') + '走棋';
+        status.textContent = '轮到' + sideLabel(turn) + '走棋';
       }
       status.style.color = winner ? '#b8860b' : (turn === 'red' ? '#c0392b' : '#2471a3');
 
@@ -8979,15 +9013,18 @@ function fxAnim(el, mode) {
           }
         }
         selHint.textContent = parts.join(' · ');
-      } else if (mode === 'ai' && turn === 'blue') {
+      } else if (isAiTurn()) {
         selHint.textContent = 'AI 正在想怎么走…';
       } else {
         selHint.textContent = '👆 点一只' + sideName(turn) + '的兽，就能看到它能走哪、能吃谁';
       }
 
       boardEl.innerHTML = '';
-      for (var r = 0; r < ROWS; r++) {
-        for (var c = 0; c < COLS; c++) {
+      // 翻转视角（人机执蓝）：按 180° 旋转后的显示顺序建格，点击绑定的仍是
+      // 逻辑坐标；河/陷阱/兽穴标签按逻辑坐标绘制，自动同步（蓝兽穴到下方中央）。
+      var flip = flipped();
+      for (var dr = 0; dr < ROWS; dr++) {
+        for (var dc = 0; dc < COLS; dc++) {
           (function (r, c) {
             var cell = document.createElement('button');
             cell.type = 'button';
@@ -9069,7 +9106,7 @@ function fxAnim(el, mode) {
             cell.setAttribute('aria-label', r + ',' + c + (p ? ' ' + sideName(p.side) + (p.name || NAMES[p.rank]) + p.rank : ''));
             cell.addEventListener('click', function () { onCell(r, c); });
             boardEl.appendChild(cell);
-          })(r, c);
+          })(flip ? ROWS - 1 - dr : dr, flip ? COLS - 1 - dc : dc);
         }
       }
     }
@@ -9077,8 +9114,8 @@ function fxAnim(el, mode) {
     function announceWinner(text, enteredDen) {
       if (!winner || endAnnounced) return;
       endAnnounced = true;
-      fxBanner(boardViewport, text || ('🏆 ' + sideName(winner) + '获胜！'));
-      if (mode === 'ai' && winner === 'blue') fxPlay('lose');
+      fxBanner(boardViewport, text || ('🏆 ' + sideLabel(winner) + '获胜！'));
+      if (mode === 'ai' && winner !== playerSide) fxPlay('lose');
       else if (enteredDen) fxPlay('den'); // 入穴胜利号角
       else fxPlay('win');
     }
@@ -9095,13 +9132,15 @@ function fxAnim(el, mode) {
       // 回合变化启动对方倒计时（AI 思考计入）；终局停表
       if (winner) timerCall('stop'); else timerCall('turn', turn);
       render();
-      var destCell = boardEl.children[move.to[0] * COLS + move.to[1]];
+      var dispR = flipped() ? ROWS - 1 - move.to[0] : move.to[0];
+      var dispC = flipped() ? COLS - 1 - move.to[1] : move.to[1];
+      var destCell = boardEl.children[dispR * COLS + dispC];
       fxAnim(destCell ? destCell.querySelector('span') : null, 'slide');
-      if (capturedPiece) fxBurst(boardViewport, (move.to[1] + 0.5) / COLS * 100, (move.to[0] + 0.5) / ROWS * 100);
+      if (capturedPiece) fxBurst(boardViewport, (dispC + 0.5) / COLS * 100, (dispR + 0.5) / ROWS * 100);
       if (winner) {
         announceWinner(enteredDen
-          ? '🏆 ' + sideName(winner) + '攻入兽穴获胜！'
-          : '🏆 ' + sideName(winner) + '获胜！', enteredDen);
+          ? '🏆 ' + sideLabel(winner) + '攻入兽穴获胜！'
+          : '🏆 ' + sideLabel(winner) + '获胜！', enteredDen);
       } else if (capturedPiece) {
         // 吃子吼声：被吃的兽越大，吼声越低沉
         fxPlay('roar', { rank: capturedPiece.rank });
@@ -9112,23 +9151,23 @@ function fxAnim(el, mode) {
     }
 
     function maybeAi() {
-      if (mode !== 'ai' || winner || turn !== 'blue') return;
+      if (!isAiTurn()) return;
       aiTimer = setTimeout(function () {
         aiTimer = null;
-        if (mode !== 'ai' || winner || turn !== 'blue') return;
-        // 传入近期「轮到红方」的局面，AI 避免走回旧局面来回踱步
-        var avoidBoards = history.filter(function (h) { return h.turn === 'red'; })
+        if (!isAiTurn()) return;
+        // 传入近期「轮到玩家」的局面，AI 避免走回旧局面来回踱步
+        var avoidBoards = history.filter(function (h) { return h.turn === playerSide; })
           .slice(-4).map(function (h) { return h.board; });
-        var m = aiChooseMove(board, 'blue',
+        var m = aiChooseMove(board, aiSide(),
           { difficulty: difficulty, avoidBoards: avoidBoards });
         if (m) doMove(m);
-        else { winner = 'red'; timerCall('stop'); render(); announceWinner(); } // AI 无棋可走判负（极少见）
+        else { winner = playerSide; timerCall('stop'); render(); announceWinner(); } // AI 无棋可走判负（极少见）
       }, 380);
     }
 
     function onCell(r, c) {
       if (winner) return;
-      if (mode === 'ai' && turn === 'blue') return;
+      if (isAiTurn()) return;
       var p = board[r][c];
       if (selected) {
         var targets = legalMoves(board, selected[0], selected[1]);
@@ -9159,21 +9198,38 @@ function fxAnim(el, mode) {
       timeoutLoser = null;
       endAnnounced = false;
       render();
-      timerCall('reset', turn); // 重开：当前方（红方）重新计时
+      timerCall('reset', turn); // 重开：当前方（红方先行）重新计时
+      maybeAi(); // 人机执蓝：AI 执红先行
     }
 
     btnPvp.addEventListener('click', function () { mode = 'pvp'; restart(); });
     btnAi.addEventListener('click', function () { mode = 'ai'; restart(); });
+    function chooseSide(side) {
+      playerSide = side;
+      try {
+        var store = localStore();
+        if (store) store.setItem(SIDE_KEY, side);
+      } catch (e) { /* 存储不可用时本次选择仍生效 */ }
+      mode = 'ai';
+      restart(); // 换边重开：执蓝时 AI 执红先行、棋盘翻转
+    }
+    btnSideRed.addEventListener('click', function () { chooseSide('red'); });
+    btnSideBlue.addEventListener('click', function () { chooseSide('blue'); });
     // 切换难度不重开，下一手 AI 起生效
     diffSelect.addEventListener('change', function () { difficulty = diffSelect.value; render(); });
     btnRestart.addEventListener('click', restart);
     btnUndo.addEventListener('click', function () {
       if (!history.length) return;
       if (aiTimer) { clearTimeout(aiTimer); aiTimer = null; }
-      // AI 模式一次退两步（AI+玩家），退回到玩家回合；不够则退一步
-      var steps = (mode === 'ai' && history.length >= 2 && turn === 'red') ? 2 : 1;
+      // 人机模式退到玩家上一步落子之前（通常退 AI+玩家两步；玩家刚获胜/
+      // AI 思考中只退玩家一步；只走了 AI 第一步则退回开局由 AI 重新先行）。
+      // 双人退一步。
       var snap = null;
-      for (var i = 0; i < steps; i++) snap = history.pop();
+      if (mode === 'ai') {
+        do { snap = history.pop(); } while (history.length > 0 && snap.turn !== playerSide);
+      } else {
+        snap = history.pop();
+      }
       board = snap.board;
       turn = snap.turn;
       selected = null;
@@ -9187,6 +9243,7 @@ function fxAnim(el, mode) {
 
     render();
     timerCall('turn', turn); // 开局轮到红方（时限默认关，选时限后从红方计）
+    maybeAi(); // 持久化选蓝：AI 执红先行
     if (!rulesSeen()) showRules(true); // 首次进入：三步上手弹窗
     return { destroy: function () {
       if (aiTimer) { clearTimeout(aiTimer); aiTimer = null; }
@@ -9212,7 +9269,7 @@ function fxAnim(el, mode) {
     window.Games.jungle = {
       id: 'jungle',
       title: '斗兽棋',
-      desc: '7×9 · 双人/人机五档难度',
+      desc: '7×9 · 双人/人机五档·可选边',
       mount: mount
     };
   }
@@ -9883,6 +9940,17 @@ function fxAnim(el, mode) {
 
   function mount(container) {
     container.innerHTML = '';
+    /* 人机选边：BLACK=我执黑先手，WHITE=我执白后手（AI 执黑先行）。
+     * 选择持久化 localStorage（键 go-human-color，值 black/white，
+     * 与 xiangqi.js 的 xiangqi-human-color 同模式）。
+     * 围棋棋盘旋转对称、星位中心对称且无坐标标注，选白无需翻转棋盘；
+     * 白方贴目 7.5 已在 score() 计入，选边不改变计分。 */
+    var humanColor = BLACK;
+    try {
+      var storeSide = rulesStore();
+      if (storeSide && storeSide.getItem('go-human-color') === 'white') humanColor = WHITE;
+    } catch (e) { humanColor = BLACK; }
+    function aiColor() { return opponent(humanColor); }
     var root = document.createElement('div');
     // 手机全宽优先：min(96vw,600px)，left:50%+translateX 突破外层容器限宽居中
     root.style.cssText = 'font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;' +
@@ -9912,6 +9980,40 @@ function fxAnim(el, mode) {
     var diffSel = labeled('难度', DIFFICULTIES.map(function (d) {
       return [d.id, d.label];
     }), 'intermediate');
+    // 选边按钮（仅人机模式显示，render 中切换显隐/高亮；点击即按新边重开）
+    function sideButton(text, color) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = text;
+      b.style.cssText = 'font-size:14px;padding:5px 10px;min-height:34px;border-radius:8px;' +
+        'border:1px solid #b09a6a;background:#fff8ec;color:#4a3a1a;cursor:pointer;' +
+        'touch-action:manipulation;';
+      b.addEventListener('click', function () { chooseSide(color); });
+      bar.appendChild(b);
+      return b;
+    }
+    var btnSideBlack = sideButton('⚫ 我执黑·先手', BLACK);
+    var btnSideWhite = sideButton('⚪ 我执白·后手', WHITE);
+    function chooseSide(color) {
+      humanColor = color;
+      try {
+        var store = rulesStore();
+        if (store) store.setItem('go-human-color', color === WHITE ? 'white' : 'black');
+      } catch (e) { /* 存储不可用时本次选择仍生效 */ }
+      modeSel.value = 'ai';
+      restart(); // 按新选边重开；选白时 restart 内触发 AI 执黑先行
+    }
+    function paintSideButtons() {
+      var show = modeSel.value === 'ai';
+      [[btnSideBlack, BLACK], [btnSideWhite, WHITE]].forEach(function (pair) {
+        var active = show && humanColor === pair[1];
+        pair[0].style.display = show ? '' : 'none';
+        pair[0].style.background = active ? '#b09a6a' : '#fff8ec';
+        pair[0].style.color = active ? '#fff' : '#4a3a1a';
+        pair[0].style.fontWeight = active ? '700' : '400';
+        pair[0].setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+    }
     // fxSoundToggle 在下方定义（函数声明提升），此处调用安全
     fxSoundToggle(bar); // 音效开关放控制栏（ChessFX 缺席时无操作）
 
@@ -9954,7 +10056,7 @@ function fxAnim(el, mode) {
     // 玩法提示（常显小字，控制栏下方、状态栏上方）
     var playHint = document.createElement('div');
     playHint.className = 'game-play-hint';
-    playHint.textContent = '玩法：黑先，围空多者胜；气尽提子，双停数子。点「📖 规则」看详细玩法';
+    playHint.textContent = '玩法：黑先（人机可选执黑先手/执白后手），围空多者胜；气尽提子，双停数子。点「📖 规则」看详细玩法';
     playHint.style.cssText = 'text-align:center;font-size:13px;line-height:1.5;' +
       'color:#6b6257;margin:0 0 6px;padding:0 4px;';
     // 每步倒计时条（状态栏下方、棋盘上方；moveTimer 在此渲染时限选择与双方剩余）
@@ -10037,7 +10139,7 @@ function fxAnim(el, mode) {
       var steps = document.createElement('div');
       steps.style.cssText = 'background:#fff3d6;border:2px solid #f0c75e;border-radius:12px;' +
         'padding:10px 14px;margin-bottom:12px;font-size:15px;';
-      ["1️⃣ 黑棋先下（人机时你执黑、AI 执白），点交叉点落子，新手建议先玩 9 路小棋盘", "2️⃣ 把对方棋子周围的「气」堵光，就能把它们提掉（吃掉）", "3️⃣ 双方都觉得没地方可下了就各「停一手」，自动数子，围得多的赢"].forEach(function (line) {
+      ["1️⃣ 黑棋先下（人机时可点「⚫ 我执黑·先手」或「⚪ 我执白·后手」选边，选白时 AI 执黑先行、白方有 7.5 目贴目），点交叉点落子，新手建议先玩 9 路小棋盘", "2️⃣ 把对方棋子周围的「气」堵光，就能把它们提掉（吃掉）", "3️⃣ 双方都觉得没地方可下了就各「停一手」，自动数子，围得多的赢"].forEach(function (line) {
         var d = document.createElement('div');
         d.textContent = line;
         d.style.cssText = 'margin:4px 0;';
@@ -10129,7 +10231,7 @@ function fxAnim(el, mode) {
     }
     /* 每步倒计时（ChessFX.moveTimer）：时限选择/双方剩余/最后5秒变红滴声
      * 由共享模块渲染；本游戏只在回合变化 turn、重开/悔棋 reset、终局 stop。
-     * AI 思考（setTimeout+计算）计入白方回合。模块缺席时全部静默跳过。 */
+     * AI 思考（setTimeout+计算）计入 AI 方回合。模块缺席时全部静默跳过。 */
     var moveTimerCtl = null;
     function fxMoveTimer(el) {
       var f = fxApi();
@@ -10157,18 +10259,19 @@ function fxAnim(el, mode) {
       game.gameOver = true;
       if (aiTimer) { clearTimeout(aiTimer); aiTimer = null; }
       timerStop();
-      var loserBlack = sideId === 'black';
-      var loser = loserBlack ? '黑方' : '白方';
-      var winner = loserBlack ? '白方' : '黑方';
+      var loserColor = sideId === 'black' ? BLACK : WHITE;
+      var winnerColor = opponent(loserColor);
+      var loser = loserColor === BLACK ? '黑方' : '白方';
+      var winner = winnerColor === BLACK ? '黑方' : '白方';
       if (modeSel.value === 'ai') {
-        loser = loserBlack ? '你（黑方）' : 'AI（白方）';
-        winner = loserBlack ? 'AI（白方）' : '你（黑方）';
+        loser = (loserColor === humanColor ? '你' : 'AI') + '（' + loser + '）';
+        winner = (winnerColor === humanColor ? '你' : 'AI') + '（' + winner + '）';
       }
       message = '⏰ ' + loser + '超时，' + winner + '获胜！';
       if (!endAnnounced) {
         endAnnounced = true;
         fxBanner(boardViewport, '⏰ ' + loser + '超时，🏆 ' + winner + '获胜！');
-        fxPlay(modeSel.value === 'ai' && loserBlack ? 'lose' : 'win');
+        fxPlay(modeSel.value === 'ai' && loserColor === humanColor ? 'lose' : 'win');
       }
       render();
     }
@@ -10185,19 +10288,23 @@ function fxAnim(el, mode) {
     }
 
     function snapshot() { undoStack.push(cloneGame(game)); }
-    function isAiTurn() { return modeSel.value === 'ai' && game.turn === WHITE && !game.gameOver; }
+    function isAiTurn() { return modeSel.value === 'ai' && game.turn === aiColor() && !game.gameOver; }
 
     function scoreText() {
       var s = score(game);
       var who = s.winner === BLACK ? '黑胜' : s.winner === WHITE ? '白胜' : '和棋';
+      if (modeSel.value === 'ai' && s.winner) {
+        who += s.winner === humanColor ? '（你胜）' : '（AI胜）';
+      }
       return '数子：黑 ' + s.black + '（子' + s.blackStones + '+空' + s.blackTerritory + '）' +
         ' vs 白 ' + s.white + '（子' + s.whiteStones + '+空' + s.whiteTerritory + '+贴目7.5）' +
         '，' + who + (s.diff ? ' ' + s.diff + ' 目' : '') + '。死子未自动判定，按盘面活子计。';
     }
 
     function render() {
+      paintSideButtons(); // 人机显示选边并高亮当前边，双人隐藏
       var turnText = game.gameOver ? '对局结束' : (game.turn === BLACK ? '黑方落子' : '白方落子') +
-        (modeSel.value === 'ai' ? (game.turn === BLACK ? '（你）' : '（AI）') : '');
+        (modeSel.value === 'ai' ? (game.turn === humanColor ? '（你）' : '（AI）') : '');
       status.innerHTML = '';
       var line1 = document.createElement('div');
       line1.textContent = turnText + '　·　黑提白子 ' + game.captures[BLACK] +
@@ -10278,7 +10385,7 @@ function fxAnim(el, mode) {
     }
 
     function afterAction() {
-      // 回合变化（落子/停一手均经此）：对方开始计时，AI 思考计入白方；
+      // 回合变化（落子/停一手均经此）：对方开始计时，AI 思考计入 AI 方；
       // 双方停一手终局数子后停表。非法落子不经此，当前方时钟继续走。
       if (game.gameOver) timerStop(); else timerTurn(game.turn);
       if (game.gameOver) {
@@ -10287,10 +10394,13 @@ function fxAnim(el, mode) {
           endAnnounced = true;
           var sc = score(game);
           var who = sc.winner === BLACK ? '黑胜' : sc.winner === WHITE ? '白胜' : '和棋';
+          if (modeSel.value === 'ai' && sc.winner) {
+            who += sc.winner === humanColor ? '（你胜）' : '（AI胜）';
+          }
           fxBanner(boardViewport, '🏁 ' + who + (sc.diff ? ' ' + sc.diff + ' 目' : '') +
             '（黑 ' + sc.black + ' vs 白 ' + sc.white + '）');
           if (sc.winner) {
-            fxPlay(modeSel.value === 'ai' && sc.winner === WHITE ? 'lose' : 'win');
+            fxPlay(modeSel.value === 'ai' && sc.winner === aiColor() ? 'lose' : 'win');
           }
         }
       }
@@ -10356,15 +10466,19 @@ function fxAnim(el, mode) {
       afterAction();
     });
     button('悔棋', function () {
-      if (aiTimer) { clearTimeout(aiTimer); aiTimer = null; }
+      // 无棋可悔时不取消 AI 定时器（选白开局 AI 思考中点悔棋不能把 AI 卡死）
       if (!undoStack.length) { message = '无棋可悔。'; render(); return; }
+      if (aiTimer) { clearTimeout(aiTimer); aiTimer = null; }
       game = undoStack.pop();
-      // AI模式：连退两手，回到玩家回合
-      if (modeSel.value === 'ai' && game.turn === WHITE && undoStack.length) game = undoStack.pop();
+      // 人机模式：连退到玩家回合（通常退 AI+玩家两手；选白时玩家
+      // 尚未落子则只剩开局局面，退完仍是 AI 回合，下方让 AI 重新先行）
+      while (modeSel.value === 'ai' && game.turn !== humanColor && undoStack.length) {
+        game = undoStack.pop();
+      }
       message = '已悔棋。';
       endAnnounced = false;
       timerReset(game.turn); // 悔棋（含超时后悔棋复活）：当前方重新计时
-      render();
+      if (isAiTurn()) afterAction(); else render();
     });
     button('终局数子', function () {
       timerStop(); // 终局数子后停表（继续落子则 afterAction 重新 turn 计时）
@@ -10379,10 +10493,14 @@ function fxAnim(el, mode) {
       undoStack = [];
       endAnnounced = false;
       message = '新局：黑先。' + (modeSel.value === 'ai'
-        ? '你执黑，AI执白（难度：' + difficultyInfo(diffSel.value).label + '，弱启发式AI）。'
+        ? (humanColor === BLACK
+          ? '你执黑先手，AI执白'
+          : '你执白后手（贴目7.5），AI执黑先行…') +
+          '（难度：' + difficultyInfo(diffSel.value).label + '，弱启发式AI）。'
         : '双人对弈。');
-      timerReset(game.turn); // 重开（含改棋盘/模式/首次 mount）：黑方重新计时
-      render();
+      timerReset(game.turn); // 重开（含改棋盘/模式/选边/首次 mount）：黑方重新计时
+      // 选白时开局即 AI 回合：经 afterAction 渲染并调度 AI 先行落子
+      if (isAiTurn()) afterAction(); else render();
     }
     sizeSel.addEventListener('change', restart);
     modeSel.addEventListener('change', restart);
@@ -10421,7 +10539,7 @@ function fxAnim(el, mode) {
 </script>
 <script>
 /*
- * 国际象棋（完整规则）· 双人 / AI 五档难度（AI 执黑，默认中级）
+ * 国际象棋（完整规则）· 双人 / AI 五档难度（人机可选边：我执白先手 / 我执黑后手，默认中级）
  *
  * 规则：各子走法、王车易位（未动 / 无子间隔 / 不被将且经过格与落点不被攻击）、
  *       吃过路兵、升变、将军提示、将死 / 逼和判定、过滤一切送王的非法走法。
@@ -10963,7 +11081,7 @@ function fxAnim(el, mode) {
   /* ---------------- AI 五档难度 ----------------
    * blunderRate：以该概率随机失误（初级任意合法步 / 中级限 blunderWindow 内的次优步）；
    * pickWindow：非失误时在距最优分该范围（厘兵）内的走法中随机挑（初级放宽，中级起仅同分）。
-   * book：局面命中开局库时走库（仅 AI 执黑）；quiescence：静态搜索（吃子/升变延伸）。
+   * book：局面命中开局库时走库（AI 执白/执黑均可）；quiescence：静态搜索（吃子/升变延伸）。
    * timeLimitMs：单步时限，迭代加深逐层完成、超时退回上一层已完成结果（特级大师）。
    */
   var DIFFICULTIES = [
@@ -11015,9 +11133,10 @@ function fxAnim(el, mode) {
   /* ---------------- 开局库 ----------------
    * 主线着法序列：公开开局理论的常见主变，凭公开知识整理（非棋谱数据库抄录）。
    * 每线 10-12 个半步（双方着法交替），UCI 坐标记录（易位记王的起落格，如 e1g1）。
-   * 匹配方式：把每线从开局重演，记录每个黑方行棋局面的签名 -> 库着；
-   * AI 执黑且当前局面签名命中时走库；多条候选（如 1.e4 后 e5/c5/e6/c6）随机挑一。
-   * 白方偏离主线后局面签名不再命中，自动回落到搜索。
+   * 匹配方式：把每线从开局重演，记录每个行棋局面的签名 -> 库着（白黑双方都索引）；
+   * 当前局面签名命中时走库：AI 执黑时应对 1.e4 的 e5/c5/e6/c6 等，AI 执白时
+   * 按同一批主线先行（1.e4/1.d4 及后续意大利/西班牙/西西里等白方着法）；
+   * 多条候选随机挑一。对方偏离主线后局面签名不再命中，自动回落到搜索。
    */
   var OPENING_BOOK = [
     { name: '意大利开局', moves: ['e2e4', 'e7e5', 'g1f3', 'b8c6', 'f1c4', 'f8c5',
@@ -11070,11 +11189,10 @@ function fxAnim(el, mode) {
     OPENING_BOOK.forEach(function (line) {
       var state = initialBoard();
       for (var i = 0; i < line.moves.length; i++) {
-        if (state.turn === 'b') { // 只索引 AI 执黑行棋的局面
-          var key = positionKey(state);
-          var list = bookIndex[key] || (bookIndex[key] = []);
-          if (list.indexOf(line.moves[i]) === -1) list.push(line.moves[i]);
-        }
+        // 白黑双方局面都索引：AI 执黑走黑方库着，AI 执白走同一主线的白方库着
+        var key = positionKey(state);
+        var list = bookIndex[key] || (bookIndex[key] = []);
+        if (list.indexOf(line.moves[i]) === -1) list.push(line.moves[i]);
         try {
           state = applyMove(state, parseUci(line.moves[i]));
         } catch (e) {
@@ -11085,9 +11203,9 @@ function fxAnim(el, mode) {
     return bookIndex;
   }
 
-  /* 局面命中开局库时返回一条库着（合法走法对象）；未命中或非黑方行棋返回 null */
+  /* 局面命中开局库时返回一条库着（合法走法对象，白/黑行棋均可）；未命中返回 null */
   function findBookMove(state, random) {
-    if (!state || state.turn !== 'b') return null;
+    if (!state) return null;
     var candidates = (bookIndex || buildBookIndex())[positionKey(state)];
     if (!candidates || !candidates.length) return null;
     var legal = legalMoves(state);
@@ -11393,7 +11511,17 @@ function fxAnim(el, mode) {
     var lastMove = null;
     var selected = null;     // [r,c]
     var selectedMoves = [];
-    var mode = 'ai';         // 'ai' = 玩家执白 vs AI 执黑；'2p' = 双人
+    var mode = 'ai';         // 'ai' = 人机（可选边）；'2p' = 双人
+    var humanColor = 'w';    // 人机选边：'w'=我执白先手，'b'=我执黑后手（AI 执白先行、棋盘翻转）
+    try {
+      var storeSide = (typeof window !== 'undefined' && window.localStorage) ||
+        (typeof localStorage !== 'undefined' ? localStorage : null);
+      if (storeSide && storeSide.getItem('chess-human-color') === 'black') humanColor = 'b';
+    } catch (e) { humanColor = 'w'; }
+    function aiColor() { return humanColor === 'w' ? 'b' : 'w'; }
+    function isAiTurn() { return mode === 'ai' && state.turn === aiColor(); }
+    // 棋盘翻转视角：人机执黑时黑方在下
+    function flipped() { return mode === 'ai' && humanColor === 'b'; }
     var difficulty = DEFAULT_DIFFICULTY; // AI 难度档位 id，默认中级
     var aiTimer = null;
     var aiToken = 0;         // 取消待执行的 AI 落子（重开/悔棋/换模式）
@@ -11427,6 +11555,29 @@ function fxAnim(el, mode) {
       modeButtons[item[0]] = btn;
       modeBar.appendChild(btn);
     });
+    // 人机选边（双人模式隐藏；选择持久化到 localStorage，切换即按新边重开）
+    var sideButtons = {};
+    [['w', '⚪ 我执白·先手'], ['b', '⚫ 我执黑·后手']].forEach(function (item) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.textContent = item[1];
+      btn.style.cssText = 'padding:5px 10px;font-size:14px;min-height:34px;min-width:38px;' +
+        'box-sizing:border-box;border-radius:10px;cursor:pointer;' +
+        'border:2px solid #e7dcc6;background:#fff;color:#2b2118;';
+      btn.addEventListener('click', function () { chooseSide(item[0]); });
+      sideButtons[item[0]] = btn;
+      modeBar.appendChild(btn);
+    });
+    function chooseSide(color) {
+      humanColor = color;
+      mode = 'ai';
+      try {
+        var store = (typeof window !== 'undefined' && window.localStorage) ||
+          (typeof localStorage !== 'undefined' ? localStorage : null);
+        if (store) store.setItem('chess-human-color', color === 'b' ? 'black' : 'white');
+      } catch (e) { /* 存储不可用时本次选择仍生效 */ }
+      restart(); // 选黑时 restart 内触发 AI 执白先行
+    }
     wrap.appendChild(modeBar);
 
     // AI 难度选择（五档，默认中级；双人模式下不生效；对局中切换立即按新档位思考）
@@ -11449,7 +11600,7 @@ function fxAnim(el, mode) {
         difficulty = cfg.id;
         render();
         // 正轮到 AI 时按新难度重新思考
-        if (mode === 'ai' && state.turn === 'b' && !gameOver && !gameStatus(state).over) {
+        if (isAiTurn() && !gameOver && !gameStatus(state).over) {
           cancelAi();
           maybeAiMove();
         }
@@ -11466,7 +11617,7 @@ function fxAnim(el, mode) {
     // 玩法提示（常显小字，控制栏下方、状态栏上方）
     var playHint = document.createElement('div');
     playHint.className = 'game-play-hint';
-    playHint.textContent = '玩法：白先，将死对方王获胜；点「📖 规则」看各棋子走法与特殊规则。';
+    playHint.textContent = '玩法：白先，将死对方王获胜；人机可点「我执白·先手」或「我执黑·后手」选边，选黑时棋盘翻转、AI 执白先行。点「📖 规则」看各棋子走法。';
     playHint.style.cssText = 'text-align:center;font-size:13px;line-height:1.5;' +
       'color:#6b6257;margin:0 0 2px;padding:0 4px;';
     wrap.appendChild(playHint);
@@ -11591,19 +11742,19 @@ function fxAnim(el, mode) {
     }
 
     function isHumanTurn() {
-      return mode === '2p' || state.turn === 'w';
+      return mode === '2p' || state.turn === humanColor;
     }
 
     function statusText(status) {
       if (status.checkmate) {
         var winnerName = status.winner === 'w' ? '白方' : '黑方';
-        var suffix = mode === 'ai' ? (status.winner === 'w' ? '，你赢了！🎉' : '，AI 获胜') : '';
+        var suffix = mode === 'ai' ? (status.winner === humanColor ? '，你赢了！🎉' : '，AI 获胜') : '';
         return '♚ 将死！' + winnerName + '获胜' + suffix;
       }
       if (status.stalemate) return '逼和（无子可走且未被将），平局 🤝';
       if (status.draw) return '和棋 🤝';
       var turnName = state.turn === 'w' ? '白方' : '黑方';
-      var who = mode === 'ai' ? (state.turn === 'w' ? '（你）' : '（AI）') : '';
+      var who = mode === 'ai' ? (state.turn === humanColor ? '（你）' : '（AI）') : '';
       var check = status.check ? ' · ⚠️ 将军！' : '';
       return turnName + who + '行棋' + check;
     }
@@ -11615,6 +11766,15 @@ function fxAnim(el, mode) {
         modeButtons[key].style.background = active ? '#c89b5a' : '#fff';
         modeButtons[key].style.color = active ? '#fff' : '#2b2118';
         modeButtons[key].style.borderColor = active ? '#c89b5a' : '#e7dcc6';
+      });
+      // 选边按钮高亮（双人模式隐藏选边）
+      Object.keys(sideButtons).forEach(function (key) {
+        var active = mode === 'ai' && key === humanColor;
+        sideButtons[key].style.display = mode === 'ai' ? '' : 'none';
+        sideButtons[key].style.background = active ? '#c89b5a' : '#fff';
+        sideButtons[key].style.color = active ? '#fff' : '#2b2118';
+        sideButtons[key].style.borderColor = active ? '#c89b5a' : '#e7dcc6';
+        sideButtons[key].style.fontWeight = active ? '700' : '400';
       });
       // 难度按钮高亮（双人模式下整栏变淡，表示不生效）
       difficultyBar.style.opacity = mode === 'ai' ? '1' : '0.45';
@@ -11642,9 +11802,11 @@ function fxAnim(el, mode) {
       selectedMoves.forEach(function (m) { targets[m.to[0] + ',' + m.to[1]] = m; });
 
       boardEl.innerHTML = '';
-      for (var r = 0; r < 8; r++) {
-        for (var c = 0; c < 8; c++) {
-          (function (r, c) {
+      var flip = flipped();
+      for (var dr = 0; dr < 8; dr++) {
+        for (var dc = 0; dc < 8; dc++) {
+          // 显示格 (dr,dc) -> 逻辑格 (r,c)：执黑翻转时黑方在下、h 列在左
+          (function (r, c, dr, dc) {
             var piece = state.board[r][c];
             var light = (r + c) % 2 === 0;
             var cell = document.createElement('button');
@@ -11672,12 +11834,12 @@ function fxAnim(el, mode) {
               cell.style.boxShadow = 'inset 0 0 0 4px #2e7d32';
             }
 
-            // 坐标小字（a 列显示横线号，底行显示纵线字母）
-            if (c === 0 || r === 7) {
+            // 坐标小字（显示最左列标横线号、显示底行标纵线字母，翻转时同步）
+            if (dc === 0 || dr === 7) {
               var label = document.createElement('span');
-              label.textContent = c === 0 ? String(8 - r) : 'abcdefgh'[c];
+              label.textContent = dc === 0 ? String(8 - r) : 'abcdefgh'[c];
               label.style.cssText = 'position:absolute;font-size:10px;font-weight:600;pointer-events:none;' +
-                (c === 0 ? 'top:2px;left:3px;' : 'bottom:2px;right:3px;') +
+                (dc === 0 ? 'top:2px;left:3px;' : 'bottom:2px;right:3px;') +
                 'color:' + (light ? '#b58863' : '#f0d9b5') + ';';
               cell.appendChild(label);
             }
@@ -11709,7 +11871,7 @@ function fxAnim(el, mode) {
 
             cell.addEventListener('click', function () { onCellClick(r, c); });
             boardEl.appendChild(cell);
-          })(r, c);
+          })(flip ? 7 - dr : dr, flip ? 7 - dc : dc, dr, dc);
         }
       }
     }
@@ -11763,9 +11925,9 @@ function fxAnim(el, mode) {
       var winnerName = winner === 'w' ? '白方' : '黑方';
       timeoutText = loserName + '超时，' + winnerName + '胜';
       render(); // 状态栏显示超时结果，render 内停表
-      var playerWon = mode === '2p' || winner === 'w';
+      var playerWon = mode === '2p' || winner === humanColor;
       fxBanner(boardViewport,
-        mode === 'ai' ? (winner === 'w' ? '你赢了！' : 'AI 获胜') : winnerName + '胜！',
+        mode === 'ai' ? (winner === humanColor ? '你赢了！' : 'AI 获胜') : winnerName + '胜！',
         playerWon ? 'win' : 'lose');
       fxPlay(playerWon ? 'win' : 'lose');
     }
@@ -11778,19 +11940,21 @@ function fxAnim(el, mode) {
       selectedMoves = [];
       render();
       // 特效/音效：胜负 > 将军 > 吃子 > 落子
-      var destCell = boardEl.children[move.to[0] * 8 + move.to[1]];
+      var destR = flipped() ? 7 - move.to[0] : move.to[0];
+      var destC = flipped() ? 7 - move.to[1] : move.to[1];
+      var destCell = boardEl.children[destR * 8 + destC];
       fxAnim(destCell && destCell.querySelector
         ? destCell.querySelector('.chess-piece') : null, 'slide');
       if (move.captured) {
-        fxBurst(boardViewport, (move.to[1] + 0.5) / 8 * 100, (move.to[0] + 0.5) / 8 * 100);
+        fxBurst(boardViewport, (destC + 0.5) / 8 * 100, (destR + 0.5) / 8 * 100);
       }
       var status = gameStatus(state);
       if (status.over) {
         if (status.checkmate) {
-          var playerWon = mode === '2p' || status.winner === 'w';
+          var playerWon = mode === '2p' || status.winner === humanColor;
           fxBanner(boardViewport,
             mode === 'ai'
-              ? (status.winner === 'w' ? '你赢了！' : 'AI 获胜')
+              ? (status.winner === humanColor ? '你赢了！' : 'AI 获胜')
               : (status.winner === 'w' ? '白方胜！' : '黑方胜！'),
             playerWon ? 'win' : 'lose');
           fxPlay(playerWon ? 'win' : 'lose');
@@ -11807,9 +11971,10 @@ function fxAnim(el, mode) {
     }
 
     function maybeAiMove() {
-      if (mode !== 'ai' || state.turn !== 'b') return;
+      if (!isAiTurn()) return;
       if (gameOver || gameStatus(state).over) return;
-      statusBar.textContent = '黑方（AI·' + difficultyById(difficulty).label + '）思考中…';
+      statusBar.textContent = (aiColor() === 'w' ? '白方' : '黑方') +
+        '（AI·' + difficultyById(difficulty).label + '）思考中…';
       var token = ++aiToken;
       aiTimer = setTimeout(function () {
         if (token !== aiToken) return; // 已重开/悔棋，作废
@@ -11827,10 +11992,16 @@ function fxAnim(el, mode) {
       if (!history.length) return;
       cancelAi();
       hidePromotion();
-      // AI 模式且轮到玩家时，一次退回 AI+玩家两步
-      var steps = (mode === 'ai' && state.turn === 'w' && history.length >= 2) ? 2 : 1;
+      // AI 模式退到玩家上一步落子之前（通常退 AI+玩家两步；AI 尚未落子
+      // 或玩家刚将死 AI 时只退玩家一步；执黑且只走了 AI 首着时退到开局）
       var entry = null;
-      for (var i = 0; i < steps; i++) entry = history.pop();
+      if (mode === 'ai') {
+        do {
+          entry = history.pop();
+        } while (history.length > 0 && entry.state.turn !== humanColor);
+      } else {
+        entry = history.pop();
+      }
       state = entry.state;
       lastMove = entry.lastMove;
       selected = null;
@@ -11839,6 +12010,7 @@ function fxAnim(el, mode) {
       timeoutText = null;
       if (timer) timer.reset(state.turn); // 悔棋：当前方重新计时
       render();
+      maybeAiMove(); // 退完仍是 AI 回合（如执黑退到开局）时让 AI 重新先行
     }
 
     function restart() {
@@ -11853,6 +12025,7 @@ function fxAnim(el, mode) {
       timeoutText = null;
       if (timer) timer.reset(state.turn); // 重开/换模式：当前方重新计时
       render();
+      maybeAiMove(); // 人机执黑：AI 执白先行
     }
 
     /* ---- 规则弹窗：首次进入三步上手（localStorage 记已读），之后点「📖 规则」重看 ---- */
@@ -11906,7 +12079,7 @@ function fxAnim(el, mode) {
       steps.style.cssText = 'background:#fff3d6;border:2px solid #f0c75e;border-radius:12px;' +
         'padding:10px 14px;margin-bottom:12px;font-size:15px;';
       [
-        '1️⃣ 白方先走（人机模式你执白，AI 执黑）。点一枚自己的棋子选中它。',
+        '1️⃣ 白方先走。人机模式可点「⚪ 我执白·先手」或「⚫ 我执黑·后手」选边：选黑时棋盘翻转、AI 执白先行，你的黑兵朝上（向对方底线）走。点一枚自己的棋子选中它。',
         '2️⃣ 绿色圆点 = 能走到的空格，绿色圆圈 = 能吃掉的对方棋子，再点一下就落子；点另一枚自己的子可改选。',
         '3️⃣ 目标不是吃光对方，而是「将死」对方的王：让它被将军、又无处可逃、也挡不住/吃不掉进攻子。'
       ].forEach(function (line) {
@@ -12040,6 +12213,7 @@ function fxAnim(el, mode) {
     }
 
     render();
+    maybeAiMove(); // 持久化选边为执黑时，进页面即 AI 执白先行
     if (!rulesSeen()) showRules(true); // 首次进入弹三步上手，关闭后记已读不再弹
 
     return {
@@ -12084,7 +12258,7 @@ function fxAnim(el, mode) {
     window.Games.chess = {
       id: 'chess',
       title: '国际象棋',
-      desc: '完整规则 · 双人/AI五档难度',
+      desc: '完整规则 · 双人/AI五档难度/可选边',
       mount: mount
     };
   }
@@ -12976,13 +13150,15 @@ function fxAnim(el, mode) {
   // 棋盘底图 SVG：格点坐标 X(c)=50+100c、Y(r)=50+100r，与棋子网格
   // 单元格中心 (c+0.5)/5、(r+0.5)/12 一一对应；行营圆/大本营框/兵站框
   // 及文字标签均以格点为中心绘制，避免标签落到相邻格造成位置误读。
-  function boardSvg(schemeId) {
+  // flip=true 为选蓝视角：逻辑坐标 180° 映射到显示坐标（蓝方在下），
+  // 文字仍正向绘制在映射后的格心，不随整盘旋转倒置。
+  function boardSvg(schemeId, flip) {
     var scheme = colorScheme(schemeId);
-    function X(c) { return 50 + c * 100; }
-    function Y(r) { return 50 + r * 100; }
+    function X(c) { return flip ? 450 - c * 100 : 50 + c * 100; }
+    function Y(r) { return flip ? 1150 - r * 100 : 50 + r * 100; }
     var out = ['<svg viewBox="0 0 500 1200" preserveAspectRatio="none" style="width:100%;height:100%;display:block">'];
-    out.push('<rect x="0" y="0" width="500" height="600" fill="' + scheme.halfBlue + '"/>');
-    out.push('<rect x="0" y="600" width="500" height="600" fill="' + scheme.halfRed + '"/>');
+    out.push('<rect x="0" y="0" width="500" height="600" fill="' + (flip ? scheme.halfRed : scheme.halfBlue) + '"/>');
+    out.push('<rect x="0" y="600" width="500" height="600" fill="' + (flip ? scheme.halfBlue : scheme.halfRed) + '"/>');
     for (var r = 0; r < ROWS; r++) for (var c = 0; c < COLS; c++) {
       for (var dr = -1; dr <= 1; dr++) for (var dc = -1; dc <= 1; dc++) {
         var nr = r + dr, nc = c + dc;
@@ -13002,7 +13178,10 @@ function fxAnim(el, mode) {
     }
     out.push('<rect x="0" y="588" width="500" height="24" fill="rgba(93,64,55,.18)"/>');
     [1, 3].forEach(function (c) {
-      out.push('<path d="M' + (X(c)-34) + ' 612 L' + X(c) + ' 584 L' + (X(c)+34) + ' 612 Z" fill="#8d6e63" stroke="#5d4037" stroke-width="2"/>');
+      // 山峰三角朝向对方半场：翻转视角时峰尖改为朝下
+      out.push(flip
+        ? '<path d="M' + (X(c)-34) + ' 588 L' + X(c) + ' 616 L' + (X(c)+34) + ' 588 Z" fill="#8d6e63" stroke="#5d4037" stroke-width="2"/>'
+        : '<path d="M' + (X(c)-34) + ' 612 L' + X(c) + ' 584 L' + (X(c)+34) + ' 612 Z" fill="#8d6e63" stroke="#5d4037" stroke-width="2"/>');
     });
     out.push('<text x="250" y="600" text-anchor="middle" dominant-baseline="central" font-size="19" font-weight="700" fill="#5d4037" letter-spacing="14">山界</text>');
     for (var r3 = 0; r3 < ROWS; r3++) for (var c3 = 0; c3 < COLS; c3++) {
@@ -13024,7 +13203,8 @@ function fxAnim(el, mode) {
 
   function mount(container) {
     container.innerHTML = '';
-    var mode = 'ai';        // 'ai' | 'pvp'，AI 执蓝，玩家执红
+    var mode = 'ai';        // 'ai' | 'pvp'
+    var playerSide = 'red'; // 人机选边：red=我执红先手，blue=我执蓝后手（AI 执红先行、棋盘翻转）
     var visibility = 'open'; // 'open' 明棋 | 'dark' 暗棋
     var difficulty = 'intermediate';
     var pieceFontId = 'kaiti';
@@ -13038,6 +13218,8 @@ function fxAnim(el, mode) {
       }
       var savedScheme = window.localStorage && window.localStorage.getItem('junqi-color-scheme');
       if (savedScheme) colorSchemeId = colorScheme(savedScheme).id;
+      var savedSide = window.localStorage && window.localStorage.getItem('junqi-human-side');
+      if (savedSide === 'blue' || savedSide === 'red') playerSide = savedSide;
     } catch (e) {}
     var board = initialBoard();
     var turn = 'red';
@@ -13053,10 +13235,18 @@ function fxAnim(el, mode) {
     var moveTimer = null; // ChessFX.moveTimer 实例（模块缺失时为 null）
     var started = false;
     var phase = 'deploy';
-    var deploySide = 'red';
+    var deploySide = playerSide; // 人机布阵方=玩家选边；双人从红方开始、可切换
     var deploySel = null;
     var moveCount = 0, captureCount = { red: 0, blue: 0 }, noCapture = 0;
     var startTime = null, battleFx = null;
+    var boardBgKey = ''; // 已绘制的底图（配色|翻转），render 时按需重绘
+
+    function aiSide() { return opponent(playerSide); }
+    // 翻转视角：仅人机执蓝时蓝方在下；双人始终红方在下
+    function flipped() { return mode === 'ai' && playerSide === 'blue'; }
+    // 逻辑坐标 <-> 显示坐标（180° 旋转互为逆映射）
+    function displayPos(r, c) { return flipped() ? [ROWS - 1 - r, COLS - 1 - c] : [r, c]; }
+    function logicalPos(dr, dc) { return flipped() ? [ROWS - 1 - dr, COLS - 1 - dc] : [dr, dc]; }
 
     /* ---- 共享特效模块 window.ChessFX（games/fx.js）----
      * 全部判空+try/catch：模块未加载（如 Node 测试）时静默跳过，绝不崩。 */
@@ -13171,6 +13361,8 @@ function fxAnim(el, mode) {
     }
     var btnPvp = makeBtn('双人');
     var btnAi = makeBtn('人机对战');
+    var btnSideRed = makeBtn('🔴 我执红·先手');
+    var btnSideBlue = makeBtn('🔵 我执蓝·后手');
     var btnOpen = makeBtn('明棋');
     var btnDark = makeBtn('暗棋');
     var btnUndo = makeBtn('悔棋');
@@ -13223,7 +13415,7 @@ function fxAnim(el, mode) {
     });
     schemeSelect.value = colorSchemeId;
     schemeLabel.appendChild(schemeSelect);
-    [btnPvp, btnAi, btnOpen, btnDark, diffLabel, fontLabel, schemeLabel, btnUndo, btnRestart, btnPreset, btnRandom, btnStart, btnDeploySide]
+    [btnPvp, btnAi, btnSideRed, btnSideBlue, btnOpen, btnDark, diffLabel, fontLabel, schemeLabel, btnUndo, btnRestart, btnPreset, btnRandom, btnStart, btnDeploySide]
       .forEach(function (el) { bar.appendChild(el); });
     fxSoundToggle(bar); // 音效开关放控制栏（ChessFX 缺席时无操作）
     root.appendChild(bar);
@@ -13361,14 +13553,14 @@ function fxAnim(el, mode) {
       var steps = document.createElement('div');
       steps.style.cssText = 'background:#fff3d6;border:2px solid #f0c75e;border-radius:12px;' +
         'padding:10px 14px;margin-bottom:12px;font-size:15px;';
-      ["1️⃣ 红方先走（人机时你执红、AI 执蓝），点自己的一颗棋子，绿点是能走的位置、绿框是能攻击的敌子", "2️⃣ 大吃小：用大官吃小官，工兵挖地雷，炸弹和谁碰都同归于尽", "3️⃣ 冲进对方大本营夺下军旗就赢！"].forEach(function (line) {
+      ["1️⃣ 红方先走（人机时可点「我执红·先手」或「我执蓝·后手」选边，选蓝时棋盘翻转、AI 执红先行，你先在下方蓝方半场布阵），点自己的一颗棋子，绿点是能走的位置、绿框是能攻击的敌子", "2️⃣ 大吃小：用大官吃小官，工兵挖地雷，炸弹和谁碰都同归于尽", "3️⃣ 冲进对方大本营夺下军旗就赢！"].forEach(function (line) {
         var d = document.createElement('div');
         d.textContent = line;
         d.style.cssText = 'margin:4px 0;';
         steps.appendChild(d);
       });
       card.appendChild(steps);
-      [["👑 大小顺序", "司令 > 军长 > 师长 > 旅长 > 团长 > 营长 > 连长 > 排长 > 工兵。大吃小：攻击方大则吃掉对方并占位；小碰大则自己被吃、对方不动；同级相碰同归于尽。每方 25 子：司令、军长各 1，师长、旅长、团长、营长各 2，连长、排长、工兵各 3，炸弹 2、地雷 3、军旗 1。"], ["⛏️ 工兵挖雷", "工兵是最小的官，但只有工兵能挖地雷：工兵碰地雷，地雷被挖掉、工兵活着占位。炸弹碰地雷同归于尽；其他棋子（包括司令）碰地雷自己阵亡、地雷还留着。工兵在铁路上还能任意转弯（见下）。"], ["💣 炸弹同归", "炸弹碰任何棋子都同归于尽，不管对方是司令还是工兵，也不管是炸弹主动撞上去还是被撞。唯一例外：炸弹夺军旗直接获胜。留着炸弹对付对方的大官最划算。"], ["💥 地雷", "地雷不能移动，只能埋在最后两行守家。除了工兵，谁碰谁和它一起没。所以冲进对方后排前，先想想那颗不动的棋子是不是雷。"], ["🚂 铁路与公路", "普通格子（公路）每次走一格、上下左右；只有挨着行营时才能斜走。带条纹的铁路格可以沿直线一口气走任意格，但不能转弯、不能越过棋子；工兵在铁路上可以任意转弯绕行，是全场跑得最快的。中间的山界只有左、中、右三条路能过。"], ["⛺ 行营", "每方 5 个圆形行营是安全区：站在行营里的棋子不能被攻击，但可以正常走出、也能从行营里吃出去。开局行营是空的，把大官或工兵藏进行营歇脚很安全。"], ["🏠 大本营与夺旗", "每方底线有两个大本营，军旗藏在其中一个里面（另一个常埋地雷，小心！）。任何棋子夺下军旗立刻获胜；对方无棋可动也判负。注意：棋子一旦走进大本营就不能再移动，别把大官困死在里面。司令阵亡时，该方军旗会亮出来示众。"], ["🙈 明棋与暗棋", "明棋双方棋子都看得见，适合新手学规则。暗棋只能看自己的子，对方棋子背朝上，交战时才翻开判定大小——要靠记忆和试探猜对方是什么。双人暗棋换人时有遮挡交接，别偷看；人机暗棋时 AI 也看不到你的子面，只靠推断。"], ["🧩 布阵", "点「预设布阵」用现成阵型，「随机布阵」换一副新阵。布阵规矩：军旗必须在大本营、地雷只在最后两行、炸弹不能在第一行、行营开局留空。"]].forEach(function (pair) {
+      [["👑 大小顺序", "司令 > 军长 > 师长 > 旅长 > 团长 > 营长 > 连长 > 排长 > 工兵。大吃小：攻击方大则吃掉对方并占位；小碰大则自己被吃、对方不动；同级相碰同归于尽。每方 25 子：司令、军长各 1，师长、旅长、团长、营长各 2，连长、排长、工兵各 3，炸弹 2、地雷 3、军旗 1。"], ["⛏️ 工兵挖雷", "工兵是最小的官，但只有工兵能挖地雷：工兵碰地雷，地雷被挖掉、工兵活着占位。炸弹碰地雷同归于尽；其他棋子（包括司令）碰地雷自己阵亡、地雷还留着。工兵在铁路上还能任意转弯（见下）。"], ["💣 炸弹同归", "炸弹碰任何棋子都同归于尽，不管对方是司令还是工兵，也不管是炸弹主动撞上去还是被撞。唯一例外：炸弹夺军旗直接获胜。留着炸弹对付对方的大官最划算。"], ["💥 地雷", "地雷不能移动，只能埋在最后两行守家。除了工兵，谁碰谁和它一起没。所以冲进对方后排前，先想想那颗不动的棋子是不是雷。"], ["🚂 铁路与公路", "普通格子（公路）每次走一格、上下左右；只有挨着行营时才能斜走。带条纹的铁路格可以沿直线一口气走任意格，但不能转弯、不能越过棋子；工兵在铁路上可以任意转弯绕行，是全场跑得最快的。中间的山界只有左、中、右三条路能过。"], ["⛺ 行营", "每方 5 个圆形行营是安全区：站在行营里的棋子不能被攻击，但可以正常走出、也能从行营里吃出去。开局行营是空的，把大官或工兵藏进行营歇脚很安全。"], ["🏠 大本营与夺旗", "每方底线有两个大本营，军旗藏在其中一个里面（另一个常埋地雷，小心！）。任何棋子夺下军旗立刻获胜；对方无棋可动也判负。注意：棋子一旦走进大本营就不能再移动，别把大官困死在里面。司令阵亡时，该方军旗会亮出来示众。"], ["🙈 明棋与暗棋", "明棋双方棋子都看得见，适合新手学规则。暗棋只能看自己的子，对方棋子背朝上，交战时才翻开判定大小——要靠记忆和试探猜对方是什么。双人暗棋换人时有遮挡交接，别偷看；人机暗棋时 AI 也看不到你的子面，只靠推断。"], ["🧩 布阵", "点「预设布阵」用现成阵型，「随机布阵」换一副新阵，点选两颗自己的子互换。布阵规矩：军旗必须在大本营、地雷只在最后两行、炸弹不能在第一行、行营开局留空。选蓝时布的是下方蓝方半场（最后两行在最下面）。"]].forEach(function (pair) {
         var d = document.createElement('div');
         d.style.cssText = 'margin:8px 0;font-size:15px;';
         var head = document.createElement('span');
@@ -13408,7 +13600,10 @@ function fxAnim(el, mode) {
 
     function drawPath(path) {
       if (!path || path.length < 2) { pathLayer.innerHTML = ''; return; }
-      var pts = path.map(function (n) { return (50 + n[1]*100) + ',' + (50 + n[0]*100); }).join(' ');
+      var pts = path.map(function (n) {
+        var d = displayPos(n[0], n[1]);
+        return (50 + d[1]*100) + ',' + (50 + d[0]*100);
+      }).join(' ');
       pathLayer.innerHTML = '<svg viewBox="0 0 500 1200" preserveAspectRatio="none" style="width:100%;height:100%;display:block">' +
         '<polyline points="' + pts + '" fill="none" stroke="rgba(39,174,96,.9)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="16 10"/></svg>';
     }
@@ -13416,13 +13611,29 @@ function fxAnim(el, mode) {
     // 某子在当前视角下是否可见子面
     function faceVisible(p) {
       if (visibility === 'open' || p.revealed) return true;
-      if (mode === 'ai') return p.side === 'red'; // 玩家只看自己的子
+      if (mode === 'ai') return p.side === playerSide; // 玩家只看自己的子（选蓝看蓝子、红子隐藏）
       return p.side === turn; // 双人暗棋：只看当前行棋方（配合遮挡交接）
     }
 
     function render() {
       btnPvp.style.background = mode === 'pvp' ? '#ffe1a8' : '#fff';
       btnAi.style.background = mode === 'ai' ? '#ffe1a8' : '#fff';
+      // 选边按钮仅人机模式显示（双人隐藏），当前选边高亮
+      btnSideRed.style.display = mode === 'ai' ? '' : 'none';
+      btnSideBlue.style.display = mode === 'ai' ? '' : 'none';
+      btnSideRed.style.background = playerSide === 'red' ? '#ffe1a8' : '#fff';
+      btnSideBlue.style.background = playerSide === 'blue' ? '#ffe1a8' : '#fff';
+      btnSideRed.style.fontWeight = playerSide === 'red' ? '700' : '400';
+      btnSideBlue.style.fontWeight = playerSide === 'blue' ? '700' : '400';
+      // 底图/棋盘渐变随视角翻转（蓝方在下时上下半场底色互换）
+      var bgKey = colorSchemeId + '|' + (flipped() ? 'flip' : 'normal');
+      if (bgKey !== boardBgKey) {
+        boardBgKey = bgKey;
+        boardBg.innerHTML = boardSvg(colorSchemeId, flipped());
+      }
+      boardWrap.style.background = flipped()
+        ? colorScheme(colorSchemeId).board.replace('180deg', '0deg')
+        : colorScheme(colorSchemeId).board;
       btnOpen.style.background = visibility === 'open' ? '#ffe1a8' : '#fff';
       btnDark.style.background = visibility === 'dark' ? '#ffe1a8' : '#fff';
       diffSelect.value = difficulty;
@@ -13433,12 +13644,13 @@ function fxAnim(el, mode) {
       diffLabel.style.opacity = mode === 'ai' ? '1' : '0.45';
 
       if (phase === 'deploy') {
-        status.textContent = '🧩 布阵阶段：' + sideName(deploySide) + '点选两颗自己的子互换（也可拖拽），摆好点「开战」';
+        status.textContent = '🧩 布阵阶段：' + sideName(deploySide) +
+          (mode === 'ai' ? '（你）' : '') + '点选两颗自己的子互换（也可拖拽），摆好点「开战」';
       } else if (timeoutLoser) {
         status.textContent = '⏰ ' + sideName(timeoutLoser) + '超时，' + sideName(winner) + '获胜！';
       } else if (winner) status.textContent = winner === 'draw' ? '🤝 和棋（70 步无吃子）' : '🏆 ' + sideName(winner) + '获胜！';
-      else if (mode === 'ai' && turn === 'blue') {
-        status.textContent = '蓝方（AI·' + normalizeDifficulty(difficulty).name + '）思考中…';
+      else if (mode === 'ai' && turn === aiSide()) {
+        status.textContent = sideName(turn) + '（AI·' + normalizeDifficulty(difficulty).name + '）思考中…';
       } else {
         status.textContent = '轮到' + sideName(turn) + (mode === 'ai' ? '（你）' : '') + '走棋' +
           (visibility === 'dark' ? '（暗棋）' : '（明棋）');
@@ -13460,9 +13672,12 @@ function fxAnim(el, mode) {
       }
 
       boardEl.innerHTML = '';
-      for (var r = 0; r < ROWS; r++) {
-        for (var c = 0; c < COLS; c++) {
-          (function (r, c) {
+      // 按显示顺序渲染：翻转时蓝方（逻辑行 0..5）在下、列序亦镜像；
+      // 格子点击绑定逻辑坐标，布阵/行棋/合法步判定不受视角影响
+      for (var dr = 0; dr < ROWS; dr++) {
+        for (var dc = 0; dc < COLS; dc++) {
+          (function (dr, dc) {
+            var pos = logicalPos(dr, dc), r = pos[0], c = pos[1];
             var cell = document.createElement('button');
             cell.type = 'button';
             var isSel = (selected && selected[0] === r && selected[1] === c) ||
@@ -13472,12 +13687,13 @@ function fxAnim(el, mode) {
               'display:flex;align-items:center;justify-content:center;touch-action:manipulation;' +
               (isSel ? 'outline:3px solid #f39c12;outline-offset:-3px;border-radius:8px;' : '');
             var p = board[r][c];
+            var visible = false;
             if (p) {
               var disc = document.createElement('span');
               if (isSel) disc.className = 'chessfx-breath';
               var isRed = p.side === 'red';
-              var visible = (phase === 'deploy'
-                ? (mode === 'ai' ? (visibility === 'open' || p.side === 'red') : p.side === deploySide || visibility === 'open')
+              visible = (phase === 'deploy'
+                ? (mode === 'ai' ? (visibility === 'open' || p.side === playerSide) : p.side === deploySide || visibility === 'open')
                 : faceVisible(p)) && !passOverlay;
               var icon = { flag: '🚩', bomb: '💣', mine: '✸', engineer: '⛏', commander: '★' }[p.type] || '';
               var face = pieceFaceStyle(pieceFontId, isRed, colorSchemeId);
@@ -13526,10 +13742,10 @@ function fxAnim(el, mode) {
             });
             cell.addEventListener('pointerleave', function () { drawPath(null); });
             cell.setAttribute('aria-label', r + ',' + c +
-              (p && faceVisible(p) ? ' ' + sideName(p.side) + p.name : p ? ' ' + sideName(p.side) + '暗子' : ''));
+              (p && visible ? ' ' + sideName(p.side) + p.name : p ? ' ' + sideName(p.side) + '暗子' : ''));
             cell.addEventListener('click', function () { onCell(r, c); });
             boardEl.appendChild(cell);
-          })(r, c);
+          })(dr, dc);
         }
       }
     }
@@ -13553,7 +13769,7 @@ function fxAnim(el, mode) {
       if (!winner || endAnnounced) return;
       endAnnounced = true;
       fxBanner(boardWrap, text || ('🏆 ' + sideName(winner) + '夺旗获胜！'));
-      fxPlay(winner === 'draw' ? 'move' : (mode === 'ai' && winner === 'blue' ? 'lose' : 'win'));
+      fxPlay(winner === 'draw' ? 'move' : (mode === 'ai' && winner !== playerSide ? 'lose' : 'win'));
     }
 
     function showBattleFx(battle) {
@@ -13645,9 +13861,10 @@ function fxAnim(el, mode) {
       drawPath(pathForMove(history[history.length-1].board, move.from, move.to));
       setTimeout(function () { drawPath(null); }, 900);
       if (result.battle) showBattleFx(result.battle);
-      var destCell = boardEl.children[move.to[0] * COLS + move.to[1]];
+      var destDisplay = displayPos(move.to[0], move.to[1]);
+      var destCell = boardEl.children[destDisplay[0] * COLS + destDisplay[1]];
       fxAnim(destCell ? destCell.querySelector('span') : null, 'slide');
-      if (result.battle) fxBurst(boardWrap, (move.to[1] + 0.5) / COLS * 100, (move.to[0] + 0.5) / ROWS * 100);
+      if (result.battle) fxBurst(boardWrap, (destDisplay[1] + 0.5) / COLS * 100, (destDisplay[0] + 0.5) / ROWS * 100);
       var battle = result.battle;
       var flagCaptured = !!(battle && battle.defender.type === 'flag');
       var bombBoth = !!(battle && battle.outcome === 'both' &&
@@ -13669,14 +13886,16 @@ function fxAnim(el, mode) {
     }
 
     function maybeAi() {
-      if (mode !== 'ai' || winner || turn !== 'blue') return;
+      if (mode !== 'ai' || winner || phase !== 'play' || turn !== aiSide()) return;
       aiTimer = setTimeout(function () {
         aiTimer = null;
-        if (mode !== 'ai' || winner || turn !== 'blue') return;
-        var m = aiChooseMove(board, 'blue', difficulty,
+        if (mode !== 'ai' || winner || phase !== 'play' || turn !== aiSide()) return;
+        // 暗棋时 aiChooseMove 只看 perceivedBoard(aiSide)：玩家未翻开子
+        // 全部是期望值 unknown，AI 不偷看真实子面（选蓝时同理）
+        var m = aiChooseMove(board, aiSide(), difficulty,
           { dark: visibility === 'dark', deadPieces: deadPieces });
         if (m) doMove(m);
-        else { winner = 'red'; timerCall('stop'); render(); announceWinner(); }
+        else { winner = playerSide; timerCall('stop'); render(); announceWinner(); }
       }, battleFx ? 1250 : 380);
     }
 
@@ -13708,7 +13927,7 @@ function fxAnim(el, mode) {
         render(); return;
       }
       if (winner || passOverlay) return;
-      if (mode === 'ai' && turn === 'blue') return;
+      if (mode === 'ai' && turn === aiSide()) return;
       if (!started) { started = true; timerCall('turn', turn); } // 布阵结束，正式行棋才计时
       var p = board[r][c];
       if (selected) {
@@ -13752,7 +13971,7 @@ function fxAnim(el, mode) {
         ? (mode === 'ai' ? '暗棋：对方子背朝上，交战时翻开判定' : '暗棋双人：换人时遮挡交接，同屏裁判判定')
         : '';
       phase = layoutPhase ? 'deploy' : 'play';
-      deploySide = 'red'; deploySel = null; selected = null;
+      deploySide = mode === 'ai' ? playerSide : 'red'; deploySel = null; selected = null;
       moveCount = 0; captureCount = { red: 0, blue: 0 }; noCapture = 0;
       startTime = layoutPhase ? null : Date.now();
       battleLayer.style.display = 'none'; drawPath(null);
@@ -13761,10 +13980,21 @@ function fxAnim(el, mode) {
       render();
       if (layoutPhase || passOverlay) timerCall('stop');
       else timerCall('reset', turn);
+      maybeAi(); // 直接开局（非布阵）且选蓝时 AI 执红先行；布阵阶段 phase 拦截
     }
 
     btnPvp.addEventListener('click', function () { mode = 'pvp'; restart(); });
     btnAi.addEventListener('click', function () { mode = 'ai'; restart(); });
+    // 选边：持久化并回到布阵阶段（换边即新局，避免暗棋下看过对方布阵再换边）；
+    // 选蓝后布阵区为下方蓝方半场，点「开战」后 AI 执红先行
+    function chooseSide(side) {
+      mode = 'ai';
+      playerSide = side;
+      try { window.localStorage.setItem('junqi-human-side', side); } catch (e) {}
+      restart(initialBoard(), true);
+    }
+    btnSideRed.addEventListener('click', function () { chooseSide('red'); });
+    btnSideBlue.addEventListener('click', function () { chooseSide('blue'); });
     btnOpen.addEventListener('click', function () { visibility = 'open'; restart(); });
     btnDark.addEventListener('click', function () { visibility = 'dark'; restart(); });
     diffSelect.addEventListener('change', function () { difficulty = diffSelect.value; render(); });
@@ -13777,8 +14007,8 @@ function fxAnim(el, mode) {
     schemeSelect.addEventListener('change', function () {
       colorSchemeId = colorScheme(schemeSelect.value).id;
       try { window.localStorage.setItem('junqi-color-scheme', colorSchemeId); } catch (e) {}
-      boardBg.innerHTML = boardSvg(colorSchemeId);
-      boardWrap.style.background = colorScheme(colorSchemeId).board;
+      boardBg.innerHTML = boardSvg(colorSchemeId, flipped());
+      boardBgKey = colorSchemeId + '|' + (flipped() ? 'flip' : 'normal');
       boardWrap.style.border = '3px solid ' + colorScheme(colorSchemeId).frame;
       render();
     });
@@ -13788,12 +14018,16 @@ function fxAnim(el, mode) {
       if (!v1.ok || !v2.ok) {
         message = '⚠️ 阵型不合法：' + (v1.errors[0] || v2.errors[0]); render(); return;
       }
-      phase = 'play'; deploySel = null; started = true; startTime = Date.now();
-      message = visibility === 'dark' ? '暗棋开战：交战时翻开判定' : '开战！红方先行';
+      phase = 'play'; deploySel = null; started = true; startTime = Date.now(); turn = 'red';
+      message = visibility === 'dark'
+        ? '暗棋开战：红方先行，交战时翻开判定'
+        : '开战！红方先行' + (mode === 'ai' && playerSide === 'blue' ? '（AI 执红）' : '');
       passOverlay = mode === 'pvp' && visibility === 'dark';
       render();
       if (!passOverlay) timerCall('turn', turn);
       fxPlay('win');
+      maybeAi(); // 选蓝：AI 执红先行
+
     });
     btnDeploySide.addEventListener('click', function () {
       deploySide = opponent(deploySide); deploySel = null;
@@ -13805,14 +14039,14 @@ function fxAnim(el, mode) {
     boardEl.addEventListener('pointerdown', function (e) {
       if (phase !== 'deploy') return;
       var idx = Array.prototype.indexOf.call(boardEl.children, (e.target.closest ? e.target.closest('button') : null));
-      if (idx >= 0) dragFrom = [Math.floor(idx / COLS), idx % COLS];
+      if (idx >= 0) dragFrom = logicalPos(Math.floor(idx / COLS), idx % COLS);
     });
     boardEl.addEventListener('pointerup', function (e) {
       if (phase !== 'deploy' || !dragFrom) return;
       var idx = Array.prototype.indexOf.call(boardEl.children, (e.target.closest ? e.target.closest('button') : null));
       var from = dragFrom; dragFrom = null;
       if (idx < 0) return;
-      var to = [Math.floor(idx / COLS), idx % COLS];
+      var to = logicalPos(Math.floor(idx / COLS), idx % COLS);
       if (from[0] !== to[0] || from[1] !== to[1]) tryDeploySwap(from, to);
     });
     btnPreset.addEventListener('click', function () { restart(initialBoard(), true); });
@@ -13825,9 +14059,15 @@ function fxAnim(el, mode) {
     btnUndo.addEventListener('click', function () {
       if (!history.length) return;
       if (aiTimer) { clearTimeout(aiTimer); aiTimer = null; }
-      var steps = (mode === 'ai' && history.length >= 2 && turn === 'red') ? 2 : 1;
+      // 人机悔棋退回玩家回合：逐个弹出直到快照轮到玩家
+      // （通常退 AI+玩家两步；玩家刚走完 AI 未走/玩家获胜时退一步；
+      //  选蓝且只有 AI 首步时退到开局、由 AI 重新先行）
       var snap = null;
-      for (var i = 0; i < steps; i++) snap = history.pop();
+      if (mode === 'ai') {
+        do { snap = history.pop(); } while (history.length > 0 && snap.turn !== playerSide);
+      } else {
+        snap = history.pop();
+      }
       board = snap.board;
       turn = snap.turn;
       deadPieces = snap.deadPieces;
