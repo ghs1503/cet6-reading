@@ -1,5 +1,63 @@
 [
  {
+  "date": "2026-12-17",
+  "n": 6,
+  "total_vocab": 132,
+  "pages": 12,
+  "pdf": "2026-12-17.pdf",
+  "trial": false,
+  "articles": [
+   {
+    "topic": "科技",
+    "title": "A Galaxy Almost Too Pure to Make Stars",
+    "wc": 440,
+    "source": "Nature",
+    "sdate": "2026-12-16",
+    "vocab": 22
+   },
+   {
+    "topic": "环境",
+    "title": "The Old Bird of Monks Wood",
+    "wc": 406,
+    "source": "The Guardian",
+    "sdate": "2026-12-11",
+    "vocab": 22
+   },
+   {
+    "topic": "教育",
+    "title": "When a University Runs Out of Money",
+    "wc": 421,
+    "source": "BBC News",
+    "sdate": "2026-12-09",
+    "vocab": 22
+   },
+   {
+    "topic": "传统文化",
+    "title": "Adopting a Stage, Reviving a Village",
+    "wc": 370,
+    "source": "China Daily",
+    "sdate": "2026-12-15",
+    "vocab": 22
+   },
+   {
+    "topic": "职场",
+    "title": "Safe in Your Job, Stuck in Your Search",
+    "wc": 379,
+    "source": "The Guardian",
+    "sdate": "2026-12-04",
+    "vocab": 22
+   },
+   {
+    "topic": "心理健康",
+    "title": "Lonely, Isolated, or Both: Why the Difference Matters",
+    "wc": 1027,
+    "source": "Nature Communications",
+    "sdate": "2026-12",
+    "vocab": 22
+   }
+  ]
+ },
+ {
   "date": "2026-12-16",
   "n": 6,
   "total_vocab": 132,

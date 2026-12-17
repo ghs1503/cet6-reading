@@ -1,0 +1,1084 @@
+{
+ "date": "2026-12-17",
+ "n": 6,
+ "total_vocab": 132,
+ "pages": 12,
+ "pdf": "2026-12-17.pdf",
+ "trial": false,
+ "articles": [
+  {
+   "topic": "科技",
+   "title": "A Galaxy Almost Too Pure to Make Stars",
+   "source": "Nature",
+   "sdate": "2026-12-16",
+   "wc": 440,
+   "en": [
+    "Astronomers have found a galaxy so chemically pure that it can barely make ordinary stars. The galaxy, named UMP-DLA-1, was reported in the journal Nature in December 2026 by a team led from Heidelberg University and the Max Planck Institute for Astronomy. Its light has travelled for about 12.6 billion years, so we see it as it was roughly 1.1 billion years after the Big Bang. Almost everything in it is hydrogen and helium, the two lightest elements, with only traces of the heavier material that later generations of stars would forge.",
+    "The discovery was a piece of luck. The team was surveying thirty bright, distant quasars with the GHOST spectrograph on the Gemini South telescope in Chile. A quasar is the brilliant core of a faraway galaxy, and when its light passes through gas in front of it, the gas leaves fingerprints in the spectrum. One set of fingerprints belonged to UMP-DLA-1, a tiny galaxy of perhaps fewer than ten thousand stars, sitting by chance in front of a quasar. Without that bright backlight, it would have been far too faint to notice.",
+    "Its purity is extreme. Carbon atoms there are about eleven thousand times rarer than in our own solar system, and the galaxy is several times more pristine than any comparable system seen before. That matters because heavy elements help gas clouds cool down. A cool cloud can break into small clumps and form modest stars like the Sun. A cloud of nearly pure hydrogen and helium stays warmer, so it can only collapse in large pieces, producing giant stars perhaps fifty times as massive as the Sun. Such stars burn brightly and die young.",
+    "In that sense, UMP-DLA-1 is a living fossil. The very first stars, formed about a hundred million years after the Big Bang, must have grown from gas with no heavy elements at all. Until now, astronomers could only model that process on computers. This galaxy, still forming stars in the old way more than a billion years later, lets them test those models against something real. Its chemistry also preserves a record of the first explosions, because the few heavy atoms it does contain were scattered by the deaths of its earliest giant stars.",
+    "The team has applied for time on the James Webb Space Telescope to look more closely, and other instruments may reveal rarer elements such as aluminium or gold. Whatever they find, the lesson is already clear. The universe did not begin with the rich chemistry of Earth. It had to cook its own ingredients, star by star, and in one small, quiet corner the cooking has barely started."
+   ],
+   "trans": [
+    "天文学家发现了一个化学成分纯净到几乎无法形成普通恒星的星系。这个名为 UMP-DLA-1 的星系，由海德堡大学和马克斯·普朗克天文研究所牵头的团队于 2026 年 12 月在《自然》杂志上报告。它的光已经旅行了约 126 亿年，所以我们看到的是它在宇宙大爆炸后约 11 亿年时的样子。其中几乎一切都是氢和氦这两种最轻的元素，只有微量的较重物质——那是后代恒星才会锻造出来的。",
+    "这一发现纯属幸运。该团队当时正用智利双子星南望远镜上的 GHOST 光谱仪巡查三十个明亮而遥远的类星体。类星体是遥远星系的明亮核心，当它的光穿过前方的气体时，气体会在光谱中留下指纹。其中一组指纹属于 UMP-DLA-1——一个可能只有不到一万颗恒星的微小星系，恰好位于一个类星体的前方。没有那束明亮的背光，它实在太暗，根本不会被注意到。",
+    "它的纯净程度极端。那里的碳原子比我们太阳系中稀有约一万一千倍，这个星系比此前见过的任何同类系统都要原始数倍。这很重要，因为重元素能帮助气体云冷却。冷却的云团可以碎裂成小块，形成像太阳这样大小适中的恒星。而几乎纯氢和氦的云团温度更高，只能以大块的形式坍缩，产生质量可能达太阳五十倍的巨星。这样的恒星燃烧明亮，却英年早逝。",
+    "从这个意义上说，UMP-DLA-1 是一块活化石。最早的恒星形成于大爆炸后约一亿年，必然是从完全没有重元素的气体中长出来的。直到现在，天文学家只能在计算机上模拟这一过程。而这个星系在十多亿年后仍以古老的方式形成恒星，让他们能用真实的东西检验那些模型。它的化学成分还保存着最初爆炸的记录，因为它所含的少数重原子，是由其最早的巨星死亡时散播的。",
+    "该团队已申请詹姆斯·韦布空间望远镜的观测时间以便更仔细地观察，其他仪器也可能揭示铝或金等更稀有的元素。无论他们发现什么，启示已经清楚。宇宙并非一开始就拥有地球这样丰富的化学成分。它必须一颗星一颗星地烹制自己的原料，而在一个安静的小角落里，这场烹制才刚刚开始。"
+   ],
+   "vocab": [
+    {
+     "word": "forge",
+     "ipa": "fɔːdʒ",
+     "tag": "",
+     "main": "锻造，铸造；v. 伪造",
+     "syn": "create"
+    },
+    {
+     "word": "distant",
+     "ipa": "ˈdɪstənt",
+     "tag": "",
+     "main": "遥远的；adj. 疏远的",
+     "syn": "faraway"
+    },
+    {
+     "word": "chance",
+     "ipa": "tʃɑːns",
+     "tag": "",
+     "main": "偶然，机会；n. 可能性",
+     "syn": "luck"
+    },
+    {
+     "word": "matter",
+     "ipa": "ˈmætə",
+     "tag": "",
+     "main": "重要，要紧；n. 物质；事情",
+     "syn": "count"
+    },
+    {
+     "word": "cool",
+     "ipa": "kuːl",
+     "tag": "",
+     "main": "冷却；adj. 凉爽的；冷静的",
+     "syn": "chill"
+    },
+    {
+     "word": "burn",
+     "ipa": "bɜːn",
+     "tag": "",
+     "main": "燃烧；v. 烧伤",
+     "syn": "blaze"
+    },
+    {
+     "word": "telescope",
+     "ipa": "ˈtelɪskəʊp",
+     "tag": "",
+     "main": "望远镜",
+     "syn": "scope"
+    },
+    {
+     "word": "rich",
+     "ipa": "rɪtʃ",
+     "tag": "",
+     "main": "丰富的；adj. 富有的",
+     "syn": "abundant"
+    },
+    {
+     "word": "faint",
+     "ipa": "feɪnt",
+     "tag": "",
+     "main": "微弱的，暗淡的；v. 昏厥",
+     "syn": "dim"
+    },
+    {
+     "word": "brilliant",
+     "ipa": "ˈbrɪliənt",
+     "tag": "",
+     "main": "明亮的；adj. 杰出的",
+     "syn": "dazzling"
+    },
+    {
+     "word": "spectrum",
+     "ipa": "ˈspektrəm",
+     "tag": "",
+     "main": "光谱；n. 范围",
+     "syn": "range"
+    },
+    {
+     "word": "team",
+     "ipa": "tiːm",
+     "tag": "",
+     "main": "团队；v. 合作",
+     "syn": "group"
+    },
+    {
+     "word": "lead",
+     "ipa": "liːd",
+     "tag": "",
+     "main": "牵头，领导；n. 铅",
+     "syn": "head"
+    },
+    {
+     "word": "billion",
+     "ipa": "ˈbɪliən",
+     "tag": "",
+     "main": "十亿",
+     "syn": "a thousand million"
+    },
+    {
+     "word": "hydrogen",
+     "ipa": "ˈhaɪdrədʒən",
+     "tag": "",
+     "main": "氢",
+     "syn": "lightest gas"
+    },
+    {
+     "word": "helium",
+     "ipa": "ˈhiːliəm",
+     "tag": "",
+     "main": "氦",
+     "syn": "inert gas"
+    },
+    {
+     "word": "purity",
+     "ipa": "ˈpjʊərəti",
+     "tag": "",
+     "main": "纯净，纯度",
+     "syn": "cleanness"
+    },
+    {
+     "word": "massive",
+     "ipa": "ˈmæsɪv",
+     "tag": "",
+     "main": "巨大的，质量大的",
+     "syn": "huge"
+    },
+    {
+     "word": "universe",
+     "ipa": "ˈjuːnɪvɜːs",
+     "tag": "",
+     "main": "宇宙",
+     "syn": "cosmos"
+    },
+    {
+     "word": "pristine",
+     "ipa": "ˈprɪstiːn",
+     "tag": "超纲词",
+     "main": "原始的，未受污染的",
+     "syn": "unspoiled"
+    },
+    {
+     "word": "spectrograph",
+     "ipa": "ˈspektrəɡrɑːf",
+     "tag": "超纲词",
+     "main": "摄谱仪，光谱仪",
+     "syn": "spectrum recorder"
+    },
+    {
+     "word": "quasar",
+     "ipa": "ˈkweɪzɑː",
+     "tag": "超纲词",
+     "main": "类星体",
+     "syn": "bright galactic core"
+    }
+   ]
+  },
+  {
+   "topic": "环境",
+   "title": "The Old Bird of Monks Wood",
+   "source": "The Guardian",
+   "sdate": "2026-12-11",
+   "wc": 406,
+   "en": [
+    "In a Cambridgeshire nature reserve, a small brown bird has quietly broken a national record. The male marsh tit, ringed as a youngster at Monks Wood in 2015 and last seen on 1 December 2026, is eleven years and seven months old. That makes him the oldest bird of any tit species in a century of British bird-ringing records, according to a report published in December 2026. Along the way he has had ten mates and may have fathered as many as seventy chicks.",
+    "The numbers behind the record are sobering. A typical marsh tit lives for about two years, so this individual has survived roughly six normal lifetimes. He weighs about as much as a small battery, yet he has lived through hard winters, hungry predators and the ash dieback disease that killed many of the trees where he fed and nested. Every spring he has found a mate, defended a territory and raised young, while generations of neighbours came and went around him.",
+    "His species, however, is in trouble. Fewer than twenty-nine thousand pairs of marsh tits remain in Britain, and the bird is on the red list of species of greatest concern. Numbers have fallen by about 83 per cent over sixty years, and by a further fifth since 2019 alone. The UK Centre for Ecology and Hydrology links the decline to the loss of native woodland and hedgerows, with extra pressure from a changing climate, tree disease and a shortage of insects to feed to chicks.",
+    "That contrast is what makes the story more than a curiosity. One remarkable bird can beat the odds for a decade, but a population cannot live on luck. Marsh tits need old, damp woodland with a thick understorey of shrubs, where they can hide seeds in bark and find insects in spring. When woods are tidied, grazed too hard or cut off from one another by roads and fields, the birds simply disappear, however tough the survivors may be.",
+    "Ringing records like this one are built by patient volunteers who catch, measure and release thousands of birds every year. Most rings are never seen again. Occasionally, though, one returns a story: a bird older than anyone expected, still holding his corner of the wood. Conservationists hope the attention will help protect the habitat he depends on. The record belongs to one bird. Whether his grandchildren inherit a wood to live in is a decision for people."
+   ],
+   "trans": [
+    "在剑桥郡的一处自然保护区里，一只棕色的小鸟悄悄打破了一项全国纪录。这只雄性沼泽山雀 2015 年幼年时在蒙克斯伍德被套上脚环，最后一次被看到是在 2026 年 12 月 1 日，如今已有十一岁零七个月。据 2026 年 12 月发表的一份报告，这使它成为英国一个世纪鸟类环志记录中任何山雀物种里最年长的一只。一路走来，它先后有过十个配偶，可能已成为多达七十只雏鸟的父亲。",
+    "这项纪录背后的数字令人清醒。一只典型的沼泽山雀只能活约两年，所以这个个体活过了大约六个正常寿命。它的体重约等于一节小电池，却熬过了严冬、饥饿的捕食者，以及杀死了许多它觅食和筑巢的树木的白蜡树枯梢病。每个春天它都找到配偶、守卫领地、养育幼鸟，而它周围的邻居一代代来来去去。",
+    "然而，它所属的物种正陷入困境。英国剩下的沼泽山雀不足两万九千对，这种鸟已被列入最受关注物种的红色名录。其数量在六十年里下降了约 83%，仅自 2019 年以来又下降了五分之一。英国生态与水文中心将这一衰退归因于原生林地和树篱的丧失，气候变化、树木疾病以及可喂给雏鸟的昆虫短缺又带来了额外压力。",
+    "正是这种反差让这个故事不只是一桩奇闻。一只非凡的鸟可以十年如一日地战胜厄运，但一个种群不能靠运气活下去。沼泽山雀需要古老潮湿的林地，林下有茂密的灌木层，它们可以在树皮里藏种子、春天找到昆虫。当林地被清理得太整齐、被过度放牧，或被道路和田野彼此隔断时，这些鸟就会消失，无论幸存者多么顽强。",
+    "这样的环志记录是由耐心的志愿者建立的，他们每年捕捉、测量并放飞成千上万只鸟。大多数脚环再也不会被看到。然而偶尔，有一只会带回一个故事：一只比任何人预期都更年长的鸟，仍守着它在林中的一角。自然保护者希望这份关注能帮助保护它所依赖的栖息地。纪录属于一只鸟。而它的孙辈能否继承一片可栖居的林地，则是人类的决定。"
+   ],
+   "vocab": [
+    {
+     "word": "disease",
+     "ipa": "dɪˈziːz",
+     "tag": "",
+     "main": "疾病",
+     "syn": "illness"
+    },
+    {
+     "word": "trouble",
+     "ipa": "ˈtrʌbl",
+     "tag": "",
+     "main": "困境，麻烦；v. 使忧虑",
+     "syn": "difficulty"
+    },
+    {
+     "word": "insect",
+     "ipa": "ˈɪnsekt",
+     "tag": "",
+     "main": "昆虫",
+     "syn": "bug"
+    },
+    {
+     "word": "damp",
+     "ipa": "dæmp",
+     "tag": "",
+     "main": "潮湿的；n. 湿气",
+     "syn": "moist"
+    },
+    {
+     "word": "shrub",
+     "ipa": "ʃrʌb",
+     "tag": "",
+     "main": "灌木",
+     "syn": "bush"
+    },
+    {
+     "word": "hide",
+     "ipa": "haɪd",
+     "tag": "",
+     "main": "藏，隐藏；n. 兽皮",
+     "syn": "conceal"
+    },
+    {
+     "word": "seed",
+     "ipa": "siːd",
+     "tag": "",
+     "main": "种子；v. 播种",
+     "syn": "grain"
+    },
+    {
+     "word": "tough",
+     "ipa": "tʌf",
+     "tag": "",
+     "main": "顽强的；adj. 坚韧的；艰难的",
+     "syn": "hardy"
+    },
+    {
+     "word": "occasionally",
+     "ipa": "əˈkeɪʒnəli",
+     "tag": "",
+     "main": "偶尔",
+     "syn": "now and then"
+    },
+    {
+     "word": "lifetime",
+     "ipa": "ˈlaɪftaɪm",
+     "tag": "",
+     "main": "一生，寿命",
+     "syn": "life span"
+    },
+    {
+     "word": "battery",
+     "ipa": "ˈbætri",
+     "tag": "",
+     "main": "电池；n. 一组",
+     "syn": "cell"
+    },
+    {
+     "word": "winter",
+     "ipa": "ˈwɪntə",
+     "tag": "",
+     "main": "冬天；v. 过冬",
+     "syn": "cold season"
+    },
+    {
+     "word": "mate",
+     "ipa": "meɪt",
+     "tag": "",
+     "main": "配偶，伙伴；v. 交配",
+     "syn": "partner"
+    },
+    {
+     "word": "defend",
+     "ipa": "dɪˈfend",
+     "tag": "",
+     "main": "守卫，防御；v. 辩护",
+     "syn": "guard"
+    },
+    {
+     "word": "loss",
+     "ipa": "lɒs",
+     "tag": "",
+     "main": "丧失，损失",
+     "syn": "losing"
+    },
+    {
+     "word": "ecology",
+     "ipa": "ɪˈkɒlədʒi",
+     "tag": "",
+     "main": "生态学",
+     "syn": "environmental science"
+    },
+    {
+     "word": "chick",
+     "ipa": "tʃɪk",
+     "tag": "",
+     "main": "雏鸟，小鸡",
+     "syn": "young bird"
+    },
+    {
+     "word": "bark",
+     "ipa": "bɑːk",
+     "tag": "",
+     "main": "树皮；v. 吠叫",
+     "syn": "tree skin"
+    },
+    {
+     "word": "luck",
+     "ipa": "lʌk",
+     "tag": "",
+     "main": "运气",
+     "syn": "fortune"
+    },
+    {
+     "word": "hedgerow",
+     "ipa": "ˈhedʒrəʊ",
+     "tag": "超纲词",
+     "main": "树篱",
+     "syn": "hedge"
+    },
+    {
+     "word": "understorey",
+     "ipa": "ˈʌndəˌstɔːri",
+     "tag": "超纲词",
+     "main": "林下层",
+     "syn": "undergrowth"
+    },
+    {
+     "word": "hydrology",
+     "ipa": "haɪˈdrɒlədʒi",
+     "tag": "超纲词",
+     "main": "水文学",
+     "syn": "water science"
+    }
+   ]
+  },
+  {
+   "topic": "教育",
+   "title": "When a University Runs Out of Money",
+   "source": "BBC News",
+   "sdate": "2026-12-09",
+   "wc": 421,
+   "en": [
+    "About forty-four thousand students in England are studying at institutions that could close within a year, according to a report by the National Audit Office published in December 2026. The public spending watchdog found that seventy-three higher education providers, roughly a quarter of the total, were judged to be at risk of leaving the market in the short to medium term. Two years earlier the figure was thirty. Fifteen of the seventy-three were thought to be at risk of going under within twelve months, and all of them were still accepting new applicants at the start of the academic year.",
+    "The institutions are not named. The regulator, the Office for Students, keeps its watch list private, arguing that publishing names could frighten applicants away and make failure more likely. Universities UK, which represents more than a hundred and forty institutions, responded that no university has ever closed suddenly and left students stranded. That is true, but the audit office warned that students at a closing institution could be left with loan debts and no qualification, and that many do not know what rights they would have.",
+    "Two pressures explain most of the strain. The first is an eight-year freeze in tuition fees for home students, which ended only last year. Fees are £9,790 this year and will rise to £10,050 in 2027-28, but in the meantime inflation ate into what each fee could buy. The second is a fall in the number of international students, whose higher fees had quietly subsidised teaching and research. Universities also worry about a planned levy on international students, and the regulator recently reported a shortfall of about £1 billion in the sector's income.",
+    "Behind the arithmetic sits a question of purpose. A university is not a shop that can simply shut its doors; it is often a town's largest employer, a hospital's research partner and the only route into higher education for local students who cannot move away. When one fails, the damage spreads well beyond its campus. Yet keeping every institution alive at any cost is not a policy either, especially when some courses recruit almost no one.",
+    "For applicants choosing where to study next autumn, the practical advice is unglamorous: look at whether a course is actually running, ask what would happen to your studies if the provider merged or closed, and remember that a famous name is not a financial guarantee. The deeper task belongs to government, which must decide what it wants universities to be, and then fund that answer honestly."
+   ],
+   "trans": [
+    "据 2026 年 12 月发表的国家审计署报告，英格兰约四万四千名学生正在可能在一年内关闭的院校就读。这家公共支出监督机构发现，七十三家高等教育机构——约占总数的四分之一——被判定在中短期内有退出市场的风险。两年前这一数字是三十。其中十五家被认为可能在十二个月内倒闭，而它们在本学年开始时都还在接受新申请者。",
+    "这些院校没有被点名。监管机构学生办公室将其观察名单保密，理由是公布名称可能吓跑申请者，使倒闭更有可能发生。代表一百四十多家院校的英国大学联盟回应称，从未有大学突然关闭并让学生陷入困境。这是事实，但审计署警告说，关闭院校的学生可能背负贷款债务却拿不到学位，而且许多人不知道自己将拥有哪些权利。",
+    "两种压力解释了大部分紧张局面。第一是针对本土学生的学费冻结了八年，直到去年才结束。今年学费为 9,790 英镑，2027-28 学年将涨至 10,050 英镑，但与此同时通货膨胀侵蚀了每份学费的购买力。第二是国际学生人数下降，他们较高的学费此前一直在悄悄补贴教学和研究。大学还担心一项计划中的国际学生征费，监管机构最近报告该行业收入缺口约 10 亿英镑。",
+    "算术背后是一个关于目的的问题。大学不是一家可以简单关门的商店；它往往是一个城镇最大的雇主、医院的研究伙伴，也是无法搬走的本地学生进入高等教育的唯一通道。当一所大学倒闭时，损害会远远蔓延到校园之外。然而不惜任何代价让每家院校都活下去也不是一种政策，尤其当一些课程几乎招不到人时。",
+    "对于正在选择明年秋天去哪里读书的申请者，实用的建议并不光鲜：看看一门课程是否真的在开设，问问如果院校合并或关闭你的学业会怎样，并记住名气不是财务保证。更深层的任务属于政府，它必须决定希望大学成为什么，然后诚实地为这个答案提供资金。"
+   ],
+   "vocab": [
+    {
+     "word": "provider",
+     "ipa": "prəˈvaɪdə",
+     "tag": "",
+     "main": "提供者，院校",
+     "syn": "supplier"
+    },
+    {
+     "word": "subsidise",
+     "ipa": "ˈsʌbsɪdaɪz",
+     "tag": "",
+     "main": "补贴，资助",
+     "syn": "fund"
+    },
+    {
+     "word": "shortfall",
+     "ipa": "ˈʃɔːtfɔːl",
+     "tag": "",
+     "main": "缺口，不足",
+     "syn": "deficit"
+    },
+    {
+     "word": "arithmetic",
+     "ipa": "əˈrɪθmətɪk",
+     "tag": "",
+     "main": "算术，计算",
+     "syn": "calculation"
+    },
+    {
+     "word": "partner",
+     "ipa": "ˈpɑːtnə",
+     "tag": "",
+     "main": "伙伴，合作方",
+     "syn": "associate"
+    },
+    {
+     "word": "merger",
+     "ipa": "ˈmɜːdʒə",
+     "tag": "",
+     "main": "合并",
+     "syn": "union"
+    },
+    {
+     "word": "famous",
+     "ipa": "ˈfeɪməs",
+     "tag": "",
+     "main": "著名的",
+     "syn": "well-known"
+    },
+    {
+     "word": "honest",
+     "ipa": "ˈɒnɪst",
+     "tag": "",
+     "main": "诚实的；adj. 真诚的",
+     "syn": "truthful"
+    },
+    {
+     "word": "decide",
+     "ipa": "dɪˈsaɪd",
+     "tag": "",
+     "main": "决定",
+     "syn": "determine"
+    },
+    {
+     "word": "fund",
+     "ipa": "fʌnd",
+     "tag": "",
+     "main": "为……提供资金；n. 基金",
+     "syn": "finance"
+    },
+    {
+     "word": "autumn",
+     "ipa": "ˈɔːtəm",
+     "tag": "",
+     "main": "秋天",
+     "syn": "fall"
+    },
+    {
+     "word": "course",
+     "ipa": "kɔːs",
+     "tag": "",
+     "main": "课程；n. 过程；路线",
+     "syn": "programme"
+    },
+    {
+     "word": "total",
+     "ipa": "ˈtəʊtl",
+     "tag": "",
+     "main": "总数；adj. 全部的",
+     "syn": "whole"
+    },
+    {
+     "word": "medium",
+     "ipa": "ˈmiːdiəm",
+     "tag": "",
+     "main": "中期的，中等的；n. 媒介",
+     "syn": "mid-term"
+    },
+    {
+     "word": "explain",
+     "ipa": "ɪkˈspleɪn",
+     "tag": "",
+     "main": "解释，说明",
+     "syn": "account for"
+    },
+    {
+     "word": "recent",
+     "ipa": "ˈriːsnt",
+     "tag": "",
+     "main": "最近的",
+     "syn": "latest"
+    },
+    {
+     "word": "behind",
+     "ipa": "bɪˈhaɪnd",
+     "tag": "",
+     "main": "在……背后",
+     "syn": "at the back of"
+    },
+    {
+     "word": "alive",
+     "ipa": "əˈlaɪv",
+     "tag": "",
+     "main": "活着的，存续的",
+     "syn": "living"
+    },
+    {
+     "word": "especially",
+     "ipa": "ɪˈspeʃəli",
+     "tag": "",
+     "main": "尤其，特别",
+     "syn": "particularly"
+    },
+    {
+     "word": "almost",
+     "ipa": "ˈɔːlməʊst",
+     "tag": "",
+     "main": "几乎，差不多",
+     "syn": "nearly"
+    },
+    {
+     "word": "stranded",
+     "ipa": "ˈstrændɪd",
+     "tag": "",
+     "main": "陷入困境的，无助的",
+     "syn": "left helpless"
+    },
+    {
+     "word": "unglamorous",
+     "ipa": "ʌnˈɡlæmərəs",
+     "tag": "超纲词",
+     "main": "不光鲜的，平淡的",
+     "syn": "plain"
+    }
+   ]
+  },
+  {
+   "topic": "传统文化",
+   "title": "Adopting a Stage, Reviving a Village",
+   "source": "China Daily",
+   "sdate": "2026-12-15",
+   "wc": 370,
+   "en": [
+    "The sound of traditional opera has returned to a village in Shouyang county, Shanxi province, after a century-old stage that had stood unused for years was restored by a private patron. Under a provincial policy that lets social forces adopt rural relics, a content creator and advocate for intangible cultural heritage took on the stage in Dongguoyi village earlier in 2026, paying for its repair and accepting responsibility for its upkeep over the next decade. The village marked the completion with a ribbon-cutting ceremony in July.",
+    "Shanxi is often called a treasure house of ancient Chinese architecture. It has more than twenty-eight thousand ancient buildings and 531 sites under national protection, yet many lower-level relics are small, scattered and hard to maintain. In Shouyang alone, only fifty-eight of 653 recorded relics are officially protected, so government resources cannot cover them all. Since 2021 the county has been developing an adoption model, formalised in 2025 by management measures for social participation in heritage protection.",
+    "The rules try to balance enthusiasm with responsibility. Ownership stays with the village collective, while the patron pays all restoration costs and a decade of maintenance. The rebuilding of the Dongguoyi stage took just over forty days and followed the principle of restoring the old to its original state. A seventy-eight-year-old villager supplied stone tablet rubbings that helped make the restoration authentic, then performed on the revived stage himself.",
+    "Officials say 379 relics across the province have been adopted by social forces in the past five years, attracting more than two hundred million yuan of private money. The model will not suit every site: a famous temple needs professional conservation, and a patron's taste must not rewrite history. But for the thousands of small stages, shrines and ancestral halls that no budget reaches, an adopted roof is better than a collapsed one.",
+    "What returned to Dongguoyi was more than timber and tiles. A stage is where a village gathers, argues, celebrates and remembers who it is. For years the building stood as evidence of decline; now it hosts performances again. Heritage protection is often described as saving the past, but the villagers who crowded in for the first show were doing something simpler. They were using it."
+   ],
+   "trans": [
+    "山西省寿阳县一个村庄里，传统戏曲的声音又回来了——一座闲置多年的百年戏台被一位私人资助者修复。在一项允许社会力量认养乡村文物的省级政策下，一位内容创作者、非物质文化遗产倡导者于 2026 年早些时候认养了东郭义村的这座戏台，支付修复费用，并承担未来十年的维护责任。村里在 7 月举行了剪彩仪式庆祝竣工。",
+    "山西常被称为中国古代建筑的宝库。它有两万八千多座古建筑和 531 处全国重点文物保护单位，然而许多低级别文物规模小、分布散、难以维护。仅在寿阳，653 处登记文物中只有 58 处受到官方保护，政府资源无法覆盖全部。自 2021 年以来，该县一直在探索认养模式，并于 2025 年以社会力量参与文物保护的管理办法将其正式确立。",
+    "规则试图在热情与责任之间取得平衡。所有权仍归村集体，认养者支付全部修复费用和十年的维护费。东郭义戏台的重建用了四十多天，遵循修旧如旧的原则。一位七十八岁的村民提供了石碑拓片，帮助修复保持原真，随后还亲自登上复活的戏台表演。",
+    "官员表示，过去五年全省已有 379 处文物被社会力量认养，吸引了两亿多元民间资金。这一模式并不适合所有地点：著名的寺庙需要专业保护，认养者的趣味也不能改写历史。但对于成千上万座预算够不着的小戏台、庙宇和祠堂来说，一座被认养的屋顶总好过一座坍塌的屋顶。",
+    "回到东郭义的不仅仅是木料和瓦片。戏台是村庄聚集、争论、庆祝并记住自己是谁的地方。多年来，这座建筑是衰败的证据；如今它再次举办演出。文物保护常被描述为拯救过去，但挤来看首场演出的村民们在做一件更简单的事。他们在用它。"
+   ],
+   "vocab": [
+    {
+     "word": "patron",
+     "ipa": "ˈpeɪtrən",
+     "tag": "",
+     "main": "资助者，赞助人",
+     "syn": "sponsor"
+    },
+    {
+     "word": "unused",
+     "ipa": "ʌnˈjuːzd",
+     "tag": "",
+     "main": "闲置的，未用过的",
+     "syn": "idle"
+    },
+    {
+     "word": "upkeep",
+     "ipa": "ˈʌpkiːp",
+     "tag": "",
+     "main": "维护，保养费用",
+     "syn": "maintenance"
+    },
+    {
+     "word": "architecture",
+     "ipa": "ˈɑːkɪtektʃə",
+     "tag": "",
+     "main": "建筑，建筑学",
+     "syn": "building art"
+    },
+    {
+     "word": "scattered",
+     "ipa": "ˈskætəd",
+     "tag": "",
+     "main": "分散的，散布的",
+     "syn": "spread out"
+    },
+    {
+     "word": "officially",
+     "ipa": "əˈfɪʃəli",
+     "tag": "",
+     "main": "官方地，正式地",
+     "syn": "formally"
+    },
+    {
+     "word": "ownership",
+     "ipa": "ˈəʊnəʃɪp",
+     "tag": "",
+     "main": "所有权",
+     "syn": "possession"
+    },
+    {
+     "word": "collective",
+     "ipa": "kəˈlektɪv",
+     "tag": "",
+     "main": "集体的；n. 集体",
+     "syn": "joint"
+    },
+    {
+     "word": "authentic",
+     "ipa": "ɔːˈθentɪk",
+     "tag": "",
+     "main": "原真的，真实的",
+     "syn": "genuine"
+    },
+    {
+     "word": "suit",
+     "ipa": "suːt",
+     "tag": "",
+     "main": "适合；n. 套装；诉讼",
+     "syn": "fit"
+    },
+    {
+     "word": "professional",
+     "ipa": "prəˈfeʃənl",
+     "tag": "",
+     "main": "专业的；n. 专业人士",
+     "syn": "expert"
+    },
+    {
+     "word": "taste",
+     "ipa": "teɪst",
+     "tag": "",
+     "main": "趣味，品味；v. 品尝",
+     "syn": "preference"
+    },
+    {
+     "word": "rewrite",
+     "ipa": "ˌriːˈraɪt",
+     "tag": "",
+     "main": "改写，重写",
+     "syn": "revise"
+    },
+    {
+     "word": "shrine",
+     "ipa": "ʃraɪn",
+     "tag": "",
+     "main": "庙宇，神龛",
+     "syn": "temple"
+    },
+    {
+     "word": "timber",
+     "ipa": "ˈtɪmbə",
+     "tag": "",
+     "main": "木料，木材",
+     "syn": "wood"
+    },
+    {
+     "word": "argue",
+     "ipa": "ˈɑːɡjuː",
+     "tag": "",
+     "main": "争论；v. 主张",
+     "syn": "debate"
+    },
+    {
+     "word": "crowd",
+     "ipa": "kraʊd",
+     "tag": "",
+     "main": "人群；v. 挤满",
+     "syn": "throng"
+    },
+    {
+     "word": "sound",
+     "ipa": "saʊnd",
+     "tag": "",
+     "main": "声音；adj. 完好的；v. 听起来",
+     "syn": "noise"
+    },
+    {
+     "word": "provincial",
+     "ipa": "prəˈvɪnʃl",
+     "tag": "",
+     "main": "省级的，地方的",
+     "syn": "regional"
+    },
+    {
+     "word": "adoption",
+     "ipa": "əˈdɒpʃn",
+     "tag": "",
+     "main": "认养，采纳",
+     "syn": "taking on"
+    },
+    {
+     "word": "ancestral",
+     "ipa": "ænˈsestrəl",
+     "tag": "超纲词",
+     "main": "祖先的，祖传的",
+     "syn": "of ancestors"
+    },
+    {
+     "word": "rubbing",
+     "ipa": "ˈrʌbɪŋ",
+     "tag": "超纲词",
+     "main": "拓片",
+     "syn": "impression"
+    }
+   ]
+  },
+  {
+   "topic": "职场",
+   "title": "Safe in Your Job, Stuck in Your Search",
+   "source": "The Guardian",
+   "sdate": "2026-12-04",
+   "wc": 379,
+   "en": [
+    "The American job market has settled into a strange calm. In November 2026 the economy shed about six thousand jobs, against an average monthly gain of sixty-seven thousand over the previous year, yet the unemployment rate edged down to 4.0 per cent. Employers are not firing many people. They are also not hiring many. Economists call it a low-hire, low-fire market, and it has now lasted for the better part of three years.",
+    "The figures describe the freeze from both sides. In October the hiring rate held at 3.4 per cent, about eleven per cent below its pre-pandemic pace, while layoffs stayed unusually low. Job openings actually rose, to about 7.7 million, but companies take longer to decide, leave vacant posts unfilled and avoid replacing people who leave. For someone already employed, that means unusual security. For someone searching, it means fewer doors opening: the typical job hunt now takes about twelve weeks, the longest since late 2021.",
+    "Why are employers so cautious? Part of the answer is artificial intelligence. Few firms are slashing workforces in its name, but surveys show that language models make managers hesitate before expanding headcount, especially for entry-level white-collar work. Part is memory: after the pandemic, companies that had struggled to recruit hoarded labour, and many still carry more staff than their order books require. Uncertainty about interest rates and energy prices does the rest.",
+    "The human cost hides inside the calm statistics. Long-term unemployment, out of work for twenty-seven weeks or more, has climbed to about 1.9 million people, more than a quarter of all the unemployed. Younger workers find the first rung of the ladder hardest to reach, because the jobs that once trained beginners are exactly the ones employers postpone filling. Meanwhile, those in work report growing dissatisfaction; one research team estimates that about 349,000 fewer people quit each month than frustration levels would normally predict, calling the market a coiled spring.",
+    "A spring, of course, eventually releases. If hiring revives in 2027, the pent-up desire to move could produce a sudden wave of resignations, and employers who mistook stillness for contentment may be caught out. Until then, the market sends two opposite messages at once. Hold on to your job, it tells the employed. Wait longer, it tells everyone else."
+   ],
+   "trans": [
+    "美国就业市场陷入了一种奇怪的平静。2026 年 11 月，经济减少了约六千个岗位，而此前一年月均增加六万七千个，然而失业率却微降至 4.0%。雇主没有大量裁人，也没有大量招人。经济学家称之为“低招聘、低解雇”市场，它已经持续了将近三年。",
+    "数据从两面描述了这种冻结。10 月招聘率保持在 3.4%，比疫情前水平低约 11%，而裁员率异常低。职位空缺实际上上升到约 770 万，但公司决策更慢、让空缺岗位一直空着、避免替补离职者。对已经有工作的人来说，这意味着异乎寻常的安全感。对正在找工作的人来说，这意味着打开的门更少：典型的求职现在需要约十二周，是 2021 年末以来最长的。",
+    "雇主为何如此谨慎？部分答案是人工智能。很少有公司以它的名义大砍员工，但调查显示，语言模型让管理者在扩充人手前犹豫不决，尤其是入门级白领工作。部分是记忆：疫情之后，那些曾艰难招人的公司囤积了劳动力，许多公司至今仍保留着超出订单所需的人员。利率和能源价格的不确定性则完成了其余部分。",
+    "人的代价藏在平静的统计数字里。长期失业——失业二十七周或更久——已升至约 190 万人，占全部失业者的四分之一以上。年轻劳动者发现梯子的第一级最难够到，因为那些曾经培养新人的岗位，恰恰是雇主推迟填补的岗位。与此同时，在职者报告的不满情绪日益增长；一个研究团队估计，每月辞职的人数比挫败感水平通常预示的少约 34.9 万，称这个市场为一根压缩的弹簧。",
+    "当然，弹簧终会释放。如果招聘在 2027 年复苏，被压抑的跳槽欲望可能掀起一波突如其来的辞职潮，而把静止误认为满足的雇主可能会措手不及。在此之前，市场同时发出两个相反的信息。它对在职者说：守住你的工作。它对其他所有人说：再等等。"
+   ],
+   "vocab": [
+    {
+     "word": "vacant",
+     "ipa": "ˈveɪkənt",
+     "tag": "",
+     "main": "空缺的，空着的",
+     "syn": "empty"
+    },
+    {
+     "word": "slash",
+     "ipa": "slæʃ",
+     "tag": "",
+     "main": "大幅削减；v. 砍",
+     "syn": "cut sharply"
+    },
+    {
+     "word": "hoard",
+     "ipa": "hɔːd",
+     "tag": "",
+     "main": "囤积，积存",
+     "syn": "stockpile"
+    },
+    {
+     "word": "staff",
+     "ipa": "stɑːf",
+     "tag": "",
+     "main": "员工，职员；v. 配备人员",
+     "syn": "employees"
+    },
+    {
+     "word": "statistic",
+     "ipa": "stəˈtɪstɪk",
+     "tag": "",
+     "main": "统计数字",
+     "syn": "figure"
+    },
+    {
+     "word": "rung",
+     "ipa": "rʌŋ",
+     "tag": "",
+     "main": "梯级，等级",
+     "syn": "step"
+    },
+    {
+     "word": "resignation",
+     "ipa": "ˌrezɪɡˈneɪʃn",
+     "tag": "",
+     "main": "辞职",
+     "syn": "quitting"
+    },
+    {
+     "word": "stillness",
+     "ipa": "ˈstɪlnəs",
+     "tag": "",
+     "main": "静止，寂静",
+     "syn": "quiet"
+    },
+    {
+     "word": "contentment",
+     "ipa": "kənˈtentmənt",
+     "tag": "",
+     "main": "满足，知足",
+     "syn": "satisfaction"
+    },
+    {
+     "word": "employed",
+     "ipa": "ɪmˈplɔɪd",
+     "tag": "",
+     "main": "有工作的，受雇的",
+     "syn": "in work"
+    },
+    {
+     "word": "strange",
+     "ipa": "streɪndʒ",
+     "tag": "",
+     "main": "奇怪的；adj. 陌生的",
+     "syn": "odd"
+    },
+    {
+     "word": "edge",
+     "ipa": "edʒ",
+     "tag": "",
+     "main": "微降，缓缓移动；n. 边缘",
+     "syn": "creep"
+    },
+    {
+     "word": "hesitate",
+     "ipa": "ˈhezɪteɪt",
+     "tag": "",
+     "main": "犹豫，迟疑",
+     "syn": "pause"
+    },
+    {
+     "word": "fewer",
+     "ipa": "ˈfjuːə",
+     "tag": "",
+     "main": "更少的",
+     "syn": "less numerous"
+    },
+    {
+     "word": "unusually",
+     "ipa": "ʌnˈjuːʒuəli",
+     "tag": "",
+     "main": "异常地，不同寻常地",
+     "syn": "exceptionally"
+    },
+    {
+     "word": "intelligence",
+     "ipa": "ɪnˈtelɪdʒəns",
+     "tag": "",
+     "main": "智能，智力；n. 情报",
+     "syn": "intellect"
+    },
+    {
+     "word": "longest",
+     "ipa": "ˈlɒŋɡɪst",
+     "tag": "",
+     "main": "最长的",
+     "syn": "most lengthy"
+    },
+    {
+     "word": "desire",
+     "ipa": "dɪˈzaɪə",
+     "tag": "",
+     "main": "欲望，愿望；v. 想要",
+     "syn": "wish"
+    },
+    {
+     "word": "eventually",
+     "ipa": "ɪˈventʃuəli",
+     "tag": "",
+     "main": "最终，终究",
+     "syn": "in the end"
+    },
+    {
+     "word": "white-collar",
+     "ipa": "ˌwaɪt ˈkɒlə",
+     "tag": "",
+     "main": "白领的",
+     "syn": "office-based"
+    },
+    {
+     "word": "coiled",
+     "ipa": "kɔɪld",
+     "tag": "超纲词",
+     "main": "盘绕的，压缩的",
+     "syn": "wound up"
+    },
+    {
+     "word": "pent-up",
+     "ipa": "ˌpent ˈʌp",
+     "tag": "超纲词",
+     "main": "被压抑的，积压的",
+     "syn": "suppressed"
+    }
+   ]
+  },
+  {
+   "topic": "心理健康",
+   "title": "Lonely, Isolated, or Both: Why the Difference Matters",
+   "source": "Nature Communications",
+   "sdate": "2026-12",
+   "wc": 1027,
+   "en": [
+    "Feeling lonely and being socially isolated sound like two names for the same problem. A large study published in Nature Communications in 2026 suggests they are different conditions, with different consequences, and that confusing them may lead to the wrong remedies. Loneliness is a feeling: often feeling lonely and rarely being able to confide in someone close. You can feel it in a crowded room, at a family dinner, or in the middle of a busy office. Social isolation, by contrast, is a schedule. It can be counted: living alone, seeing friends or family less than once a month, and taking part in no weekly social or leisure activity.",
+    "The researchers followed 277,489 adults in the UK Biobank who began the study free of seven major conditions, including type 2 diabetes, cardiovascular disease, chronic respiratory disease, cancer, depression and anxiety. Instead of asking only who died, they asked a question closer to everyday life: how many years from the age of fifty would each person live free of major disease? The answer differed sharply depending on whether someone was lonely, isolated, both, or neither.",
+    "Compared with adults who were neither lonely nor isolated, women who were both lived about three fewer years free of major disease, and men about 2.2 fewer. Loneliness alone was linked with about 2.2 fewer healthy years in women and 1.3 in men. Isolation alone was linked with about 1.4 and 0.9 fewer years respectively. In other words, the feeling hurt at least as much as the empty calendar, and carrying both burdens was worst of all. The pattern held across several diseases rather than being driven by a single one.",
+    "Why would a feeling shorten healthy life? Biologists point to stress systems that never quite switch off. A person who feels socially unsafe stays alert for rejection, sleeps lightly and carries higher levels of inflammation, the slow internal fire linked to heart disease, diabetes and dementia. Behaviour plays its part too: lonely people are more likely to smoke, drink heavily, skip exercise and delay seeing a doctor, partly because no one notices when they are unwell and no one insists that they go. Isolation adds a practical risk on top, since a fall, a stroke or a sudden fever is far more dangerous when nobody checks in for days.",
+    "The study also examined whether healthy habits could soften the blow. The researchers scored five familiar behaviours: not currently smoking, keeping body mass index in the healthy range, at least 150 minutes a week of moderate or vigorous activity, a healthier diet, and sleeping seven to eight hours. Among people with the healthiest lifestyles, the gap associated with isolation shrank dramatically. In women, for example, the mental-health gap tied to isolation fell from about 2.2 years in the least healthy group to about 0.6 years, no longer statistically significant, in the healthiest group. Walking, sleeping and eating well seemed to compensate, at least partly, for a thin social calendar.",
+    "Loneliness was less easily bought off. The healthy-years gap linked to feeling lonely narrowed much less with better habits, which makes intuitive sense. A person can run every morning, eat carefully and sleep eight hours, yet still have no one to call with bad news. Exercise may lift mood for an afternoon; it does not provide a confidant. The distinction matters because public programmes often treat the two problems as one, offering group activities to people whose real deficit is not company but closeness, or counselling to people whose real deficit is simply contact.",
+    "Modern life complicates both measures. A teenager may exchange hundreds of messages a day and still report having no close friend, while a retired farmer who sees neighbours twice a week may feel perfectly content. Researchers therefore warn against treating contact counts, online or off, as a proxy for connection. What seems to protect health is not the number of names in a phone but the belief that at least one person would notice your absence and respond to your need. That belief can survive a quiet calendar, and it can be absent from a very full one.",
+    "None of this proves that loneliness directly causes disease. The study was observational: people who were lonely or isolated also tended to have lower incomes and less education, and poor health can itself shrink a social life, reversing the arrow of cause and effect. The researchers adjusted for many such factors and the pattern remained, but association is not proof. The UK Biobank volunteers are also healthier and wealthier than the general population, so the true gaps in the wider public may be larger than those measured here.",
+    "Even with those cautions, the findings sharpen a question that doctors, employers and families already face. When an older patient says she is fine but has not seen anyone all week, which problem does she have? When a young worker has a full calendar of meetings and messages yet feels unknown by anyone, which intervention would help? The study suggests asking both questions separately: how often do you see people, and is there someone you can truly talk to? The answers point to different kinds of help, from a weekly walking group to the slower work of building one trusting relationship.",
+    "Several countries have begun to treat the issue as public policy rather than private sadness, appointing ministers for loneliness and funding community link workers who prescribe activities the way doctors prescribe medicine. The new evidence suggests such schemes should measure success twice: once by attendance, and once by whether participants gain someone to confide in. A crowded hall that leaves everyone still lonely has solved only half the problem, and perhaps the easier half.",
+    "There is a hopeful reading as well. Isolation, the more mechanical of the two conditions, appears partly answerable by ordinary habits and ordinary invitations: a regular class, a volunteering shift, a neighbour who knocks. Loneliness is harder, but naming it correctly is a start. A society that counts only contacts will congratulate itself while people still feel alone in the crowd. Counting confidants as well as calendars may be the more honest measure of whether we are actually connected."
+   ],
+   "trans": [
+    "感到孤独和社交孤立听起来像是同一个问题的两个名字。2026 年发表在《自然·通讯》上的一项大型研究表明，它们是不同的状况，有不同的后果，混淆两者可能导致错误的补救办法。孤独感是一种感觉：经常感到孤独，很少能向亲近的人倾诉。你可以在拥挤的房间里、在家庭聚餐时、或在忙碌的办公室中间感受到它。相比之下，社交孤立是一张日程表。它可以被计数：独居、每月见朋友或家人不到一次、不参加任何每周的社交或休闲活动。",
+    "研究人员追踪了英国生物样本库中 277,489 名成年人，他们在研究开始时没有七种主要疾病，包括 2 型糖尿病、心血管疾病、慢性呼吸系统疾病、癌症、抑郁和焦虑。研究人员没有只问谁去世了，而是问了一个更贴近日常生活的问题：从五十岁起，每个人能有多少年不受重大疾病困扰？答案因一个人是孤独、孤立、两者皆有还是两者皆无而截然不同。",
+    "与既不孤独也不孤立的成年人相比，两者皆有的女性无重大疾病的年数少了约三年，男性少了约 2.2 年。仅孤独感与女性少约 2.2 年、男性少约 1.3 年的健康年数相关。仅孤立则分别与少约 1.4 年和 0.9 年相关。换句话说，这种感觉造成的伤害至少不亚于空荡荡的日程表，而同时背负两种负担是最糟糕的。这一模式在多种疾病中都成立，而不是由单一疾病驱动的。",
+    "为什么一种感觉会缩短健康寿命？生物学家指出，那些从不真正关闭的应激系统难辞其咎。一个感到社交不安全的人会时刻警惕被拒绝，睡得很浅，体内的炎症水平更高——这种缓慢的内火与心脏病、糖尿病和痴呆有关。行为也起着作用：孤独的人更可能吸烟、酗酒、放弃运动、拖延就医，部分原因是没人注意到他们不舒服，也没人坚持让他们去看医生。孤立在此之上又加了一层实际风险，因为当几天没人探望时，一次跌倒、中风或突发高烧要危险得多。",
+    "该研究还考察了健康习惯能否减轻打击。研究人员对五种熟悉的行为评分：目前不吸烟、将体重指数保持在健康范围、每周至少 150 分钟中等或高强度活动、更健康的饮食、以及睡七到八小时。在生活方式最健康的人群中，与孤立相关的差距大幅缩小。例如在女性中，与孤立相关的心理健康差距从最不健康组的约 2.2 年降至最健康组的约 0.6 年，不再具有统计显著性。散步、睡眠和吃得好似乎至少部分补偿了稀薄的社交日程。",
+    "孤独感则不那么容易被买断。与感到孤独相关的健康年数差距随习惯改善而缩小的程度要小得多，这凭直觉也说得通。一个人可以每天早上跑步、仔细饮食、睡八小时，却仍然没有人可以在坏消息来时打电话倾诉。运动可能让情绪好转一个下午；它不能提供一个知己。这一区别很重要，因为公共项目常把两个问题当作一个，给真正缺的不是陪伴而是亲近感的人提供集体活动，或给真正缺的只是接触的人提供心理咨询。",
+    "现代生活使两种衡量都变得复杂。一个青少年可能每天交换数百条消息，却仍说自己没有亲密朋友；而一位每周见邻居两次的退休农民可能感到十分满足。因此研究人员警告，不要把接触次数——无论线上还是线下——当作连接的替代指标。似乎保护健康的东西不是手机里名字的数量，而是这样一种信念：至少有一个人会注意到你的缺席，并回应你的需要。这种信念可以在安静的日程表中存活，也可以在非常充实的日程表中缺席。",
+    "这一切都不能证明孤独感直接导致疾病。这项研究是观察性的：孤独或孤立的人往往收入更低、受教育更少，而健康不佳本身也会缩小社交生活，逆转因果箭头。研究人员对许多此类因素做了调整，模式依然存在，但关联不等于证明。英国生物样本库的志愿者也比一般人群更健康、更富裕，所以更广泛公众中的真实差距可能比这里测得的更大。",
+    "即便有这些谨慎之处，研究结果也使一个问题变得更尖锐：医生、雇主和家庭已经面对的一个问题。当一位老年患者说她很好、却一整周没见过任何人时，她有什么问题？当一位年轻工作者的日程表排满了会议和消息、却觉得没人真正了解他时，哪种干预会有帮助？研究建议把两个问题分开问：你多久见一次人？你有没有一个真正可以交谈的人？答案指向不同种类的帮助，从每周的散步小组到建立一段信任关系的更缓慢的工作。",
+    "几个国家已开始把这个问题当作公共政策而非私人悲伤来处理，任命孤独事务大臣，并资助社区联络员，像医生开药一样开具活动处方。新证据表明，这类计划应两次衡量成功：一次看出席人数，一次看参与者是否获得了一个可以倾诉的人。一个让所有人仍然孤独的拥挤大厅只解决了问题的一半，而且可能是较容易的那一半。",
+    "也有一种充满希望的解读。孤立是两种状况中更机械的一种，似乎可以部分地用普通习惯和普通邀请来回应：一堂固定的课、一次志愿者轮班、一个来敲门的邻居。孤独感更难，但正确地命名它是一个开始。一个只数接触次数的社会会在人们仍在人群中感到孤单时自我庆贺。既数知己也数日程表，可能是衡量我们是否真正相连的更诚实的标准。"
+   ],
+   "vocab": [
+    {
+     "word": "confide",
+     "ipa": "kənˈfaɪd",
+     "tag": "",
+     "main": "倾诉，吐露心事",
+     "syn": "open up"
+    },
+    {
+     "word": "calendar",
+     "ipa": "ˈkælɪndə",
+     "tag": "",
+     "main": "日历，日程表",
+     "syn": "schedule"
+    },
+    {
+     "word": "compensate",
+     "ipa": "ˈkɒmpenseɪt",
+     "tag": "",
+     "main": "补偿，弥补",
+     "syn": "make up for"
+    },
+    {
+     "word": "confidant",
+     "ipa": "ˈkɒnfɪdænt",
+     "tag": "",
+     "main": "知己，密友",
+     "syn": "close friend"
+    },
+    {
+     "word": "arrow",
+     "ipa": "ˈærəʊ",
+     "tag": "",
+     "main": "箭头，箭",
+     "syn": "pointer"
+    },
+    {
+     "word": "patient",
+     "ipa": "ˈpeɪʃnt",
+     "tag": "",
+     "main": "患者；adj. 有耐心的",
+     "syn": "sick person"
+    },
+    {
+     "word": "trusting",
+     "ipa": "ˈtrʌstɪŋ",
+     "tag": "",
+     "main": "信任的",
+     "syn": "confiding"
+    },
+    {
+     "word": "mechanical",
+     "ipa": "məˈkænɪkl",
+     "tag": "",
+     "main": "机械的，刻板的",
+     "syn": "automatic"
+    },
+    {
+     "word": "invitation",
+     "ipa": "ˌɪnvɪˈteɪʃn",
+     "tag": "",
+     "main": "邀请",
+     "syn": "invite"
+    },
+    {
+     "word": "connected",
+     "ipa": "kəˈnektɪd",
+     "tag": "",
+     "main": "相连的，有联系的",
+     "syn": "linked"
+    },
+    {
+     "word": "proxy",
+     "ipa": "ˈprɒksi",
+     "tag": "",
+     "main": "替代指标，代理",
+     "syn": "substitute"
+    },
+    {
+     "word": "content",
+     "ipa": "kənˈtent",
+     "tag": "",
+     "main": "满足的；n. 内容",
+     "syn": "satisfied"
+    },
+    {
+     "word": "scheme",
+     "ipa": "skiːm",
+     "tag": "",
+     "main": "计划，方案",
+     "syn": "programme"
+    },
+    {
+     "word": "distinction",
+     "ipa": "dɪˈstɪŋkʃn",
+     "tag": "",
+     "main": "区别，差别",
+     "syn": "difference"
+    },
+    {
+     "word": "remedy",
+     "ipa": "ˈremədi",
+     "tag": "",
+     "main": "补救办法；v. 补救",
+     "syn": "cure"
+    },
+    {
+     "word": "rarely",
+     "ipa": "ˈreəli",
+     "tag": "",
+     "main": "很少，难得",
+     "syn": "seldom"
+    },
+    {
+     "word": "soften",
+     "ipa": "ˈsɒfn",
+     "tag": "",
+     "main": "减轻，变柔和",
+     "syn": "ease"
+    },
+    {
+     "word": "closeness",
+     "ipa": "ˈkləʊsnəs",
+     "tag": "",
+     "main": "亲近感，亲密",
+     "syn": "intimacy"
+    },
+    {
+     "word": "diet",
+     "ipa": "ˈdaɪət",
+     "tag": "",
+     "main": "饮食；v. 节食",
+     "syn": "food"
+    },
+    {
+     "word": "association",
+     "ipa": "əˌsəʊsiˈeɪʃn",
+     "tag": "",
+     "main": "关联；n. 协会",
+     "syn": "link"
+    },
+    {
+     "word": "inflammation",
+     "ipa": "ˌɪnfləˈmeɪʃn",
+     "tag": "超纲词",
+     "main": "炎症",
+     "syn": "swelling response"
+    },
+    {
+     "word": "dementia",
+     "ipa": "dɪˈmenʃə",
+     "tag": "超纲词",
+     "main": "痴呆",
+     "syn": "memory loss disease"
+    }
+   ]
+  }
+ ]
+}
