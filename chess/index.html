@@ -1744,7 +1744,7 @@ body.game-open .game-foot-hint{display:none!important}
       wrap.appendChild(lab);
       var sel = doc.createElement('select');
       sel.style.cssText = 'font-size:13px;padding:3px 5px;border-radius:7px;' +
-        'border:1px solid #b08968;background:#fff8ec;color:#5b3a1e;min-height:30px;';
+        'border:1px solid #8a6438;background:#fffdf6;color:#3d2408;font-weight:600;min-height:30px;';
       [[0, '关'], [10, '10秒'], [30, '30秒'], [60, '60秒'], [180, '3分钟']]
         .forEach(function (o) {
           var op = doc.createElement('option');
@@ -6641,9 +6641,9 @@ function fxAnim(el, mode) {
       boardShadow: '0 4px 14px rgba(0,0,0,.18)',
       line: '#8b5a2b', river: '#8b5a2b', riverFont: '', riverShadow: 'none',
       pieces: {
-        red:   { ink: '#c0392b', border: '#c0392b', inner: '#fff8ec',
+        red:   { ink: '#9e1b0e', border: '#9e1b0e', inner: 'rgba(158,27,14,.55)',
                  bg: 'radial-gradient(circle at 35% 30%,#fffdf4,#f7e3b0 70%,#eccf8f)' },
-        black: { ink: '#222', border: '#222', inner: '#fff8ec',
+        black: { ink: '#111', border: '#111', inner: 'rgba(17,17,17,.55)',
                  bg: 'radial-gradient(circle at 35% 30%,#fffdf4,#f7e3b0 70%,#eccf8f)' }
       },
       selectedShadow: '0 0 0 3px #f1c40f,0 2px 6px rgba(0,0,0,.35)',
@@ -6651,9 +6651,9 @@ function fxAnim(el, mode) {
       lastMove: 'rgba(46,160,67,.28)',
       dot: 'rgba(46,160,67,.75)', dotShadow: 'none',
       capture: 'rgba(192,57,43,.85)',
-      ui: { rootText: '#333', accent: '#8b5a2b', accentText: '#fff',
-            btnBg: '#fff8ec', btnText: '#5b3a1e', btnBorder: '#b08968',
-            label: '#5b3a1e', status: '#5b3a1e', hint: '#6b6257' }
+      ui: { rootText: '#241708', accent: '#6e4210', accentText: '#fff',
+            btnBg: '#fffdf6', btnText: '#3d2408', btnBorder: '#8a6438',
+            label: '#3d2408', status: '#2e1c05', hint: '#4d4234' }
     },
     ink: {
       id: 'ink', name: '水墨风',
@@ -6667,9 +6667,9 @@ function fxAnim(el, mode) {
       line: '#45403a', river: '#4a443c',
       riverFont: '"STKaiti","KaiTi","PingFang SC",serif', riverShadow: 'none',
       pieces: {
-        red:   { ink: '#a62b1f', border: '#a62b1f', inner: 'rgba(166,43,31,.35)',
+        red:   { ink: '#8f1d12', border: '#8f1d12', inner: 'rgba(143,29,18,.6)',
                  bg: 'radial-gradient(circle at 35% 30%,#fffef8,#f6f0dd 68%,#e3d7ba)' },
-        black: { ink: '#f5efe0', border: '#16130f', inner: 'rgba(245,239,224,.5)',
+        black: { ink: '#ffffff', border: '#0d0b08', inner: 'rgba(255,255,255,.65)',
                  bg: 'radial-gradient(circle at 35% 30%,#5a544c,#2e2a25 62%,#16130f)' }
       },
       selectedShadow: '0 0 0 2px #fdfbf3,0 0 0 5px #b3392b,0 3px 8px rgba(50,45,38,.35)',
@@ -6677,9 +6677,9 @@ function fxAnim(el, mode) {
       lastMove: 'rgba(120,110,90,.26)',
       dot: 'rgba(63,58,51,.62)', dotShadow: '0 0 0 2px rgba(253,251,243,.65)',
       capture: 'rgba(166,43,31,.9)',
-      ui: { rootText: '#33302a', accent: '#3f3a33', accentText: '#f7f2e4',
-            btnBg: '#f8f4e9', btnText: '#3f3a33', btnBorder: '#b8ad97',
-            label: '#4a443c', status: '#33302a', hint: '#7a7264' }
+      ui: { rootText: '#1f1c17', accent: '#2e2a24', accentText: '#ffffff',
+            btnBg: '#fffdf6', btnText: '#26221c', btnBorder: '#8d8271',
+            label: '#2e2a24', status: '#1f1c17', hint: '#4d463c' }
     },
     redwood: {
       id: 'redwood', name: '红木中国风',
@@ -6694,9 +6694,9 @@ function fxAnim(el, mode) {
       riverFont: '"STKaiti","KaiTi","PingFang SC",serif',
       riverShadow: '0 1px 3px rgba(0,0,0,.65)',
       pieces: {
-        red:   { ink: '#a51f16', border: '#e3bc66', inner: 'rgba(165,31,22,.45)',
+        red:   { ink: '#8f150c', border: '#8f150c', inner: 'rgba(143,21,12,.6)',
                  bg: 'radial-gradient(circle at 35% 30%,#fff6dc,#f0d69a 68%,#d9ae5f)' },
-        black: { ink: '#eecf85', border: '#c9a24b', inner: 'rgba(238,207,133,.45)',
+        black: { ink: '#ffe9a8', border: '#e3bc66', inner: 'rgba(255,233,168,.65)',
                  bg: 'radial-gradient(circle at 35% 30%,#4a3527,#241611 62%,#120b08)' }
       },
       selectedShadow: '0 0 0 3px #ffd76a,0 0 14px 4px rgba(255,199,64,.75),0 3px 8px rgba(0,0,0,.6)',
@@ -6704,9 +6704,9 @@ function fxAnim(el, mode) {
       lastMove: 'rgba(255,214,106,.28)',
       dot: 'rgba(255,214,106,.92)', dotShadow: '0 0 8px 2px rgba(255,199,64,.55)',
       capture: 'rgba(255,122,92,.95)',
-      ui: { rootText: '#4a2418', accent: '#6e2418', accentText: '#f3d98b',
-            btnBg: '#fdf3e0', btnText: '#6e2418', btnBorder: '#c9a24b',
-            label: '#6e2418', status: '#5c1d12', hint: '#8a6d4f' }
+      ui: { rootText: '#33150c', accent: '#5c1a0e', accentText: '#ffe9a8',
+            btnBg: '#fff8e8', btnText: '#4a170c', btnBorder: '#a67c2e',
+            label: '#4a170c', status: '#3d1208', hint: '#5f4630' }
     }
   };
   var THEME_ORDER = ['classic', 'ink', 'redwood'];
@@ -6794,7 +6794,7 @@ function fxAnim(el, mode) {
       b.style.cssText =
         'padding:5px 10px;font-size:14px;min-height:34px;min-width:38px;' +
         'border-radius:8px;cursor:pointer;box-sizing:border-box;' +
-        'border:1px solid #b08968;background:#fff8ec;color:#5b3a1e;';
+        'border:1px solid #8a6438;background:#fffdf6;color:#3d2408;font-weight:600;';
       return b;
     }
 
@@ -6827,7 +6827,7 @@ function fxAnim(el, mode) {
     diffBar.style.cssText = 'display:contents;';
     var diffLabel = document.createElement('span');
     diffLabel.textContent = '难度';
-    diffLabel.style.cssText = 'font-size:13px;color:#5b3a1e;';
+    diffLabel.style.cssText = 'font-size:13px;color:#3d2408;font-weight:700;';
     diffBar.appendChild(diffLabel);
     var diffButtons = DIFFICULTIES.filter(function (level) { return !level.pro; }).map(function (level) {
       var b = makeButton(level.name);
@@ -6847,7 +6847,7 @@ function fxAnim(el, mode) {
     proSelect.setAttribute('aria-label', '专业段位');
     proSelect.style.cssText =
       'padding:4px 6px;font-size:13px;min-height:32px;border-radius:8px;cursor:pointer;' +
-      'border:1px solid #b08968;background:#fff8ec;color:#5b3a1e;box-sizing:border-box;';
+      'border:1px solid #8a6438;background:#fffdf6;color:#3d2408;font-weight:600;box-sizing:border-box;';
     var proPlaceholder = document.createElement('option');
     proPlaceholder.value = '';
     proPlaceholder.textContent = '专业段位▾';
@@ -6875,7 +6875,7 @@ function fxAnim(el, mode) {
       'justify-content:center;margin:4px 0;';
     var themeLabel = document.createElement('span');
     themeLabel.textContent = '主题';
-    themeLabel.style.cssText = 'font-size:15px;color:#5b3a1e;';
+    themeLabel.style.cssText = 'font-size:15px;color:#3d2408;font-weight:700;';
     themeBar.appendChild(themeLabel);
     var themeButtons = THEME_ORDER.map(function (id) {
       var b = makeButton(THEMES[id].name);
@@ -6897,7 +6897,7 @@ function fxAnim(el, mode) {
     settings.style.cssText = 'text-align:center;margin-bottom:2px;';
     var settingsSummary = document.createElement('summary');
     settingsSummary.textContent = '⚙ 设置（主题）';
-    settingsSummary.style.cssText = 'cursor:pointer;font-size:13px;color:#8a7a63;padding:2px;';
+    settingsSummary.style.cssText = 'cursor:pointer;font-size:13px;color:#4d3a22;font-weight:600;padding:2px;';
     settings.appendChild(settingsSummary);
     settings.appendChild(themeBar);
     root.appendChild(settings);
@@ -6912,13 +6912,13 @@ function fxAnim(el, mode) {
     status.className = 'xq-status';
     status.style.cssText =
       'text-align:center;font-size:16px;font-weight:600;min-height:24px;' +
-      'margin-bottom:2px;color:#5b3a1e;';
+      'margin-bottom:2px;color:#2e1c05;font-weight:700;';
     // 玩法提示（常显小字，状态栏下方、棋盘上方）
     var playHint = document.createElement('div');
     playHint.className = 'game-play-hint';
     playHint.textContent = '玩法：红先黑后，将死或困毙对方获胜；马走日、象走田、炮隔子打。点「📖 规则」看详细玩法';
     playHint.style.cssText = 'text-align:center;font-size:13px;line-height:1.5;' +
-      'color:#6b6257;margin:-2px 0 8px;padding:0 4px;';
+      'color:#4d4234;margin:-2px 0 8px;padding:0 4px;';
     root.appendChild(status);
     // 每步倒计时（状态栏下方；时限选择与双方剩余时间由 ChessFX 渲染，默认关）
     var timerBar = document.createElement('div');
@@ -6989,7 +6989,7 @@ function fxAnim(el, mode) {
       t.style.cssText =
         'position:absolute;top:46.5%;left:' + pair[1] + ';' +
         'font-size:clamp(15px,4.5vw,24px);letter-spacing:4px;' +
-        'color:#8b5a2b;font-weight:600;pointer-events:none;';
+        'color:#5f3d14;font-weight:800;pointer-events:none;';
       boardWrap.appendChild(t);
       riverEls.push(t);
     });
@@ -7004,9 +7004,9 @@ function fxAnim(el, mode) {
     var moveStyle = document.createElement('style');
     moveStyle.textContent =
       '@keyframes xq-trail-flow{to{stroke-dashoffset:-0.42}}' +
-      '@keyframes xq-last-pulse{0%,100%{transform:scale(1);filter:brightness(1.12)}' +
-      '50%{transform:scale(1.09);filter:brightness(1.38)}}' +
-      '@keyframes xq-ring-pulse{0%,100%{opacity:.95}50%{opacity:.45}}' +
+      '@keyframes xq-last-pulse{0%,100%{transform:scale(1)}' +
+      '50%{transform:scale(1.03)}}' +
+      '@keyframes xq-ring-pulse{0%,100%{opacity:.85}50%{opacity:.55}}' +
       '.xq-trail-line{animation:xq-trail-flow .55s linear infinite}' +
       '.xq-last-ring{animation:xq-ring-pulse 1s ease-in-out infinite}' +
       '.xq-last-opponent{animation:xq-last-pulse .9s ease-in-out infinite}' +
@@ -7038,7 +7038,7 @@ function fxAnim(el, mode) {
     btnRules.textContent = '📖 规则';
     btnRules.setAttribute('aria-label', "查看中国象棋规则");
     btnRules.style.cssText = 'padding:5px 10px;font-size:14px;border:1px solid #b08968;' +
-      'border-radius:8px;background:#fff8ec;color:#333;cursor:pointer;min-height:34px;' +
+      'border-radius:8px;background:#fffdf6;color:#241708;font-weight:600;cursor:pointer;min-height:34px;' +
       'touch-action:manipulation;';
     bar.appendChild(btnRules);
     var RULES_SEEN_KEY = "xiangqi-rules-seen-v1";
@@ -7287,7 +7287,7 @@ function fxAnim(el, mode) {
       marker.setAttribute('id', 'xq-trail-arrow');
       marker.setAttribute('viewBox', '0 0 10 10');
       marker.setAttribute('refX', '8'); marker.setAttribute('refY', '5');
-      marker.setAttribute('markerWidth', '3.2'); marker.setAttribute('markerHeight', '3.2');
+      marker.setAttribute('markerWidth', '2.3'); marker.setAttribute('markerHeight', '2.3');
       marker.setAttribute('orient', 'auto-start-reverse');
       var tri = document.createElementNS(svgNS, 'path');
       tri.setAttribute('d', 'M0,0 L10,5 L0,10 z');
@@ -7295,30 +7295,28 @@ function fxAnim(el, mode) {
       tri.setAttribute('stroke', '#fff'); tri.setAttribute('stroke-width', '1.2');
       marker.appendChild(tri); defs.appendChild(marker);
       // 起点：虚线圈 + 中心点，标明从哪来
-      el('circle', { cx: a.x, cy: a.y, r: 0.34, fill: 'rgba(255,255,255,.35)',
-        stroke: main, 'stroke-width': 0.07, 'stroke-dasharray': '0.14 0.09',
+      el('circle', { cx: a.x, cy: a.y, r: 0.32, fill: 'rgba(255,255,255,.18)',
+        stroke: main, 'stroke-width': 0.045, 'stroke-dasharray': '0.12 0.09',
         'class': 'xq-last-ring' });
-      el('circle', { cx: a.x, cy: a.y, r: 0.09, fill: main,
+      el('circle', { cx: a.x, cy: a.y, r: 0.06, fill: main,
         stroke: '#fff', 'stroke-width': 0.035 });
       // 轨迹线：白描边垫底 + 彩色虚线流动
       el('line', { x1: sx, y1: sy, x2: ex, y2: ey, stroke: '#fff',
-        'stroke-width': 0.20, 'stroke-linecap': 'round', opacity: 0.85 });
+        'stroke-width': 0.12, 'stroke-linecap': 'round', opacity: 0.55 });
       el('line', { x1: sx, y1: sy, x2: ex, y2: ey, stroke: main,
-        'stroke-width': 0.115, 'stroke-linecap': 'round',
+        'stroke-width': 0.065, 'stroke-linecap': 'round', opacity: 0.85,
         'stroke-dasharray': '0.24 0.18', 'marker-end': 'url(#xq-trail-arrow)',
         'class': 'xq-trail-line' });
       // 沿途轨迹点（长距离更明显）
       var dots = Math.max(0, Math.floor(len) - 1);
       for (var di = 1; di <= dots; di++) {
         var f = di / (dots + 1);
-        el('circle', { cx: a.x + dx * f, cy: a.y + dy * f, r: 0.075,
-          fill: '#ffd54f', stroke: main, 'stroke-width': 0.03, opacity: 0.95 });
+        el('circle', { cx: a.x + dx * f, cy: a.y + dy * f, r: 0.05,
+          fill: main, stroke: '#fff', 'stroke-width': 0.02, opacity: 0.75 });
       }
       // 落点：双层光圈
-      el('circle', { cx: b.x, cy: b.y, r: 0.47, fill: 'none',
-        stroke: '#ffb300', 'stroke-width': 0.085, 'class': 'xq-last-ring' });
-      el('circle', { cx: b.x, cy: b.y, r: 0.40, fill: 'none',
-        stroke: main, 'stroke-width': 0.045, opacity: 0.9 });
+      el('circle', { cx: b.x, cy: b.y, r: 0.475, fill: 'none',
+        stroke: '#e65100', 'stroke-width': 0.04, 'class': 'xq-last-ring' });
     }
 
     function render(statusText) {
@@ -7371,8 +7369,8 @@ function fxAnim(el, mode) {
           if (isLastFrom || isLastTo) {
             cell.style.background = lastMoveIsOpponent()
               ? (isLastTo
-                  ? 'radial-gradient(circle,rgba(255,179,0,.75) 0 55%,rgba(255,87,34,.45) 72%,transparent 78%)'
-                  : 'radial-gradient(circle,rgba(255,213,79,.65) 0 45%,transparent 72%)')
+                  ? 'radial-gradient(circle,rgba(255,179,0,.20) 0 55%,rgba(255,87,34,.12) 72%,transparent 80%)'
+                  : 'radial-gradient(circle,rgba(255,213,79,.22) 0 45%,transparent 72%)')
               : t.lastMove;
             cell.style.borderRadius = '50%';
           } else {
@@ -7391,17 +7389,16 @@ function fxAnim(el, mode) {
             disc.style.cssText =
               'width:88%;aspect-ratio:1/1;border-radius:50%;' +
               'display:flex;align-items:center;justify-content:center;' +
-              'font-size:clamp(18px,7vw,36px);font-weight:700;line-height:1;' +
+              'font-size:clamp(19px,7.4vw,38px);font-weight:900;line-height:1;' +
+              'text-shadow:0 1px 0 rgba(255,255,255,.35);' +
               'font-family:"STKaiti","KaiTi","PingFang SC",serif;' +
               'color:' + pc.ink + ';' +
-              'background:' + (isOppLast
-                ? 'radial-gradient(circle at 35% 30%,#fffde7,#ffe082 55%,#ffb300)'
-                : pc.bg) + ';' +
-              'border:' + (isOppLast ? '3px solid #e65100' : '2px solid ' + pc.border) + ';' +
+              'background:' + pc.bg + ';' +
+              'border:' + (isOppLast ? '2.5px solid #e65100' : '2.5px solid ' + pc.border) + ';' +
               'box-shadow:' + (isSel
                 ? t.selectedShadow
                 : isOppLast
-                  ? '0 0 0 3px #fff,0 0 0 6px #ff8f00,0 0 18px 7px rgba(255,143,0,.85),0 3px 8px rgba(0,0,0,.45)'
+                  ? 'inset 0 0 0 2px ' + pc.inner + ',0 0 0 2px rgba(255,255,255,.9),0 0 0 4px rgba(230,81,0,.75),0 2px 5px rgba(0,0,0,.35)'
                   : 'inset 0 0 0 2px ' + pc.inner + ',' + t.pieceDrop) + ';' +
               'box-sizing:border-box;pointer-events:none;';
             cell.appendChild(disc);
