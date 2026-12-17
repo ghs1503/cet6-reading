@@ -56,7 +56,7 @@
   .advice b{color:#1d4e89}
 </style>
 <link rel="preconnect" href="https://api.open-meteo.com"><link rel="preconnect" href="https://geocoding-api.open-meteo.com"><link rel="stylesheet" href="/apps/assets/enhance.css?v=20261216"><link rel="stylesheet" href="../../assets/feature.css?v=20261216b">
-</head>
+<link rel="manifest" href="/apps/manifest.json"><meta name="theme-color" content="#8b7cf6"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="应用中心"></head>
 <body>
 <div class="wrap">
   <h1>天气预报</h1>
@@ -343,5 +343,5 @@ if(saved&&typeof saved.lat==="number"){load(saved.name,saved.lat,saved.lon,saved
 else{load("北京",39.9075,116.39723,"中国 · 北京市")}
 </script>
 <script src="/apps/assets/enhance.js?v=20261216" defer></script><script src="../../assets/feature.js?v=20261216b" defer></script>
-</body>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/apps/sw.js").catch(function(){});});}</script></body>
 </html>

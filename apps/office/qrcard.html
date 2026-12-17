@@ -23,7 +23,7 @@ button.sec{background:#e2e8f0;color:#334155}.hint{font-size:12px;color:#94a3b8;l
 @media(max-width:820px){.wrap{grid-template-columns:1fr}.row{grid-template-columns:1fr}}
 @media print{header,.formcard,.btns,#vcardText{display:none!important}body{background:#fff}.wrap{display:block}.card{box-shadow:none}}
 </style><link rel="preconnect" href="https://fastly.jsdelivr.net"><link rel="stylesheet" href="/apps/assets/enhance.css?v=20261216"><link rel="stylesheet" href="../../assets/feature.css?v=20261216b">
-</head><body>
+<link rel="manifest" href="/apps/manifest.json"><meta name="theme-color" content="#8b7cf6"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="应用中心"></head><body>
 <header><h1>二维码名片</h1><p>填写信息生成 vCard 二维码 · 对方扫码即可存入手机通讯录</p></header>
 <div class="wrap">
 <section class="card formcard"><div class="hint">信息只在本机生成二维码，不上传服务器。内容自动保存在本机浏览器。</div>
@@ -127,4 +127,4 @@ $('importBtn').onclick=()=>{
  if(d)fields.forEach(f=>$(f).value=d[f]||'')}catch(e){}
  render()})();
 </script><script src="/apps/assets/enhance.js?v=20261216" defer></script><script src="../../assets/feature.js?v=20261216b" defer></script>
-</body></html>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/apps/sw.js").catch(function(){});});}</script></body></html>

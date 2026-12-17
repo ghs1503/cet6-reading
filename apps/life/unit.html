@@ -39,7 +39,7 @@ tr.hl td{background:var(--accent-bg);font-weight:700}
 .foot a:hover{text-decoration:underline}
 @media(max-width:560px){.grid{grid-template-columns:1fr}.grid #swap{justify-self:center;transform:rotate(90deg)}}
 </style><link rel="stylesheet" href="/apps/assets/enhance.css?v=20261216"><link rel="stylesheet" href="../../assets/feature.css?v=20261216b">
-</head><body>
+<link rel="manifest" href="/apps/manifest.json"><meta name="theme-color" content="#8b7cf6"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="应用中心"></head><body>
 <nav class="topbar"><div class="in"><a href="/apps/">应用中心</a><span>/</span><span>生活</span><span>/</span><span>单位换算</span></div></nav>
 <div class="wrap">
 <h1>单位换算器</h1>
@@ -180,4 +180,4 @@ $("copyBtn").onclick=async()=>{try{await navigator.clipboard.writeText($("formul
  setCat("length");
 })();
 </script><script src="/apps/assets/enhance.js?v=20261216" defer></script><script src="../../assets/feature.js?v=20261216b" defer></script>
-</body></html>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/apps/sw.js").catch(function(){});});}</script></body></html>

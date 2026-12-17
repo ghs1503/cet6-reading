@@ -57,7 +57,7 @@
   .foot{color:#c0b2a6;font-size:12px;line-height:1.7;text-align:center}
 </style>
 <link rel="stylesheet" href="/apps/assets/enhance.css?v=20261216"><link rel="stylesheet" href="../../assets/feature.css?v=20261216b">
-</head>
+<link rel="manifest" href="/apps/manifest.json"><meta name="theme-color" content="#8b7cf6"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="应用中心"></head>
 <body>
 <div class="wrap">
   <h1>纪念日倒计时</h1>
@@ -377,5 +377,5 @@ $("calcB").addEventListener("input",calcDates);
 })();
 </script>
 <script src="/apps/assets/enhance.js?v=20261216" defer></script><script src="../../assets/feature.js?v=20261216b" defer></script>
-</body>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/apps/sw.js").catch(function(){});});}</script></body>
 </html>

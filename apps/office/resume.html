@@ -27,7 +27,7 @@ button.sec{background:#e2e8f0;color:#334155}.hint{font-size:12px;color:#94a3b8;l
 @page{size:A4;margin:12mm}
 @media print{header,.formcard{display:none!important}body{background:#fff}.wrap{display:block;margin:0;padding:0}#sheet{box-shadow:none;max-width:none;min-height:auto;padding:0}}
 </style><link rel="stylesheet" href="/apps/assets/enhance.css?v=20261216"><link rel="stylesheet" href="../../assets/feature.css?v=20261216b">
-</head><body>
+<link rel="manifest" href="/apps/manifest.json"><meta name="theme-color" content="#8b7cf6"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="应用中心"></head><body>
 <header><h1>简历制作</h1><p>左侧填写，右侧实时预览 · 点「打印 / 存 PDF」即可导出 A4 简历</p></header>
 <div class="wrap">
 <section class="card formcard"><div class="hint">内容自动保存在本机浏览器，刷新不丢失。经历建议用「时间 | 公司/学校 | 职位」开头，每行一条成就。</div>
@@ -108,4 +108,4 @@ $('clearBtn').onclick=()=>{if(!confirm('确定清空简历内容？'))return;fie
   document.querySelectorAll('.sw').forEach((x,i)=>x.classList.toggle('on',palette[i]===color))}}}catch(e){}
  render()})();
 </script><script src="/apps/assets/enhance.js?v=20261216" defer></script><script src="../../assets/feature.js?v=20261216b" defer></script>
-</body></html>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/apps/sw.js").catch(function(){});});}</script></body></html>

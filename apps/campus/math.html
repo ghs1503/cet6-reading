@@ -85,7 +85,7 @@ td.num,th.num{text-align:right}
 kbd{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;background:#efece2;
  border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:1px 6px;color:var(--ink)}
 </style><link rel="stylesheet" href="/apps/assets/enhance.css?v=20261216"><link rel="stylesheet" href="../../assets/feature.css?v=20261216b">
-</head>
+<link rel="manifest" href="/apps/manifest.json"><meta name="theme-color" content="#8b7cf6"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="应用中心"></head>
 <body>
 <header class="topbar"><nav class="topbar-in" aria-label="面包屑">
 <a href="/apps/">应用中心</a><span class="sep">/</span><a href="/apps/">校园</a><span class="sep">/</span>
@@ -514,4 +514,4 @@ document.querySelectorAll("[data-range]").forEach(b=>b.onclick=()=>{
 newPuzzle();
 </script><script src="/apps/assets/enhance.js?v=20261216" defer></script>
 <script src="../../assets/feature.js?v=20261216b" defer></script>
-</body></html>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/apps/sw.js").catch(function(){});});}</script></body></html>

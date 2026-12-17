@@ -132,7 +132,7 @@ button.primary{background:var(--gold);color:var(--gold-ink);font-weight:700;bord
   #banner.show{opacity:1;transform:translate(-50%,-50%)}
 }
 </style>
-</head>
+<link rel="manifest" href="/chess/manifest.json"><meta name="theme-color" content="#7c4a21"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="小柒棋牌"></head>
 <body>
 <div class="topbar">
   <a href="index.html" style="text-decoration:none">← 棋牌站</a>
@@ -1356,5 +1356,5 @@ if(typeof module!=="undefined"&&module.exports){
 }
 </script>
 <script src="../assets/feature.js?v=20261216b" defer></script>
-</body>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/chess/sw.js").catch(function(){});});}</script></body>
 </html>

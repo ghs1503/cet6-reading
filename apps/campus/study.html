@@ -45,7 +45,7 @@ canvas{max-width:100%;background:#fff;border:1px solid #e3e7f2;border-radius:10p
 .exam-name{grid-area:name}.exam-time{grid-area:time;color:#556}.exam-place{grid-area:place;color:#556}.exam-seat{grid-area:seat;color:#556;text-align:right}.exam-count{grid-area:count;text-align:right}.exam-del{grid-area:del;text-align:right}}
 
 </style><link rel="preconnect" href="https://fastly.jsdelivr.net"><link rel="stylesheet" href="/apps/assets/enhance.css?v=20261216"><link rel="stylesheet" href="../../assets/feature.css?v=20261216b">
-</head><body>
+<link rel="manifest" href="/apps/manifest.json"><meta name="theme-color" content="#8b7cf6"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="应用中心"></head><body>
 <header><h1>📚 个人学习小助手</h1><p>课表 · 考试 · 打卡倒计时 · 实验计算 · 体测计算 · GPA / 番茄钟 / 待办（数据只存本机浏览器）</p></header>
 <nav id="nav"></nav><main>
 <section id="home"><div class="card"><h2>今日概览</h2><div id="today"></div>
@@ -448,4 +448,4 @@ $('mcStart').value='1';$('mcEnd').value='2';
 renderPeriodEditor();updateMcHint();
 renderAll();fitLabels();remind();
 </script><p style="text-align:center;padding:16px"><a href="../">← 返回应用中心</a> · <a href="schedule.html">课表生成</a> · <a href="gpa.html">绩点计算</a> · <a href="club.html">社团招新</a></p><script src="/apps/assets/enhance.js?v=20261216" defer></script><script src="../../assets/feature.js?v=20261216b" defer></script>
-</body></html>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/apps/sw.js").catch(function(){});});}</script></body></html>

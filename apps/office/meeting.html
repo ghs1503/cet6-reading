@@ -19,7 +19,7 @@ h2{margin:0 0 4px;font-size:18px}.hint{font-size:12px;color:#94a3b8;line-height:
 @media(max-width:820px){.wrap{grid-template-columns:1fr}.row{grid-template-columns:1fr}.todo{grid-template-columns:1fr 76px}.todo input[type=date]{grid-column:span 1}}
 @media print{header,.formcard,.btns{display:none!important}body{background:#fff}.wrap{display:block;margin:0;padding:0}.card{box-shadow:none;padding:0}#preview{border:0;background:#fff;min-height:auto}h2{display:none}}
 </style><link rel="stylesheet" href="/apps/assets/enhance.css?v=20261216"><link rel="stylesheet" href="../../assets/feature.css?v=20261216b">
-</head><body>
+<link rel="manifest" href="/apps/manifest.json"><meta name="theme-color" content="#8b7cf6"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="应用中心"></head><body>
 <header><h1>会议纪要生成器</h1><p>填空即生成规范纪要 · 可复制、导出 TXT、打印 / 存 PDF</p></header>
 <div class="wrap">
 <section class="card formcard"><h2>填写内容</h2><div class="hint">讨论要点、决议每行一条，预览会自动编号。内容自动保存在本机浏览器。</div>
@@ -121,4 +121,4 @@ $('clearBtn').onclick=()=>{if(!confirm('确定清空全部内容？'))return;fie
  else{const now=new Date();now.setMinutes(now.getMinutes()-now.getTimezoneOffset());$('time').value=now.toISOString().slice(0,16);addTodo();addTodo()}
  render()})();
 </script><script src="/apps/assets/enhance.js?v=20261216" defer></script><script src="../../assets/feature.js?v=20261216b" defer></script>
-</body></html>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/apps/sw.js").catch(function(){});});}</script></body></html>

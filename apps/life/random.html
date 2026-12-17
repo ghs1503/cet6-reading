@@ -39,7 +39,7 @@ th{background:var(--soft);color:var(--muted);font-weight:600;font-size:13px}
 .foot a{color:var(--accent);text-decoration:none;margin-right:14px;white-space:nowrap}
 .foot a:hover{text-decoration:underline}
 </style><link rel="stylesheet" href="/apps/assets/enhance.css?v=20261216"><link rel="stylesheet" href="../../assets/feature.css?v=20261216b">
-</head><body>
+<link rel="manifest" href="/apps/manifest.json"><meta name="theme-color" content="#8b7cf6"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="应用中心"></head><body>
 <nav class="topbar"><div class="in"><a href="/apps/">应用中心</a><span>/</span><span>生活</span><span>/</span><span>随机决策</span></div></nav>
 <div class="wrap">
 <h1>随机决策工具</h1>
@@ -377,4 +377,4 @@ $("statReset").onclick=()=>{stat.dice=[0,0,0,0,0,0];stat.coin=[0,0];
  $("diceOut").textContent="⚀";$("coinOut").textContent="";renderStat();};
 renderStat();
 </script><script src="/apps/assets/enhance.js?v=20261216" defer></script><script src="../../assets/feature.js?v=20261216b" defer></script>
-</body></html>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/apps/sw.js").catch(function(){});});}</script></body></html>

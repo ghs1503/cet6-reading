@@ -47,7 +47,7 @@ footer{color:#a99bd6;font-size:12px;text-align:center;line-height:1.7;padding:18
 html.chessfx-anim-off *{animation:none!important;transition:none!important}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style><link rel="stylesheet" href="../assets/feature.css?v=20261216b">
-</head><body><div class="wrap">
+<link rel="manifest" href="/chess/manifest.json"><meta name="theme-color" content="#7c4a21"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="小柒棋牌"></head><body><div class="wrap">
 <h1>🔮 塔罗牌</h1><div class="sub">测验与使用 · 78 张完整牌库 · 正逆位解读<br><a href="index.html" style="color:#cbbfff">← 返回棋类桌游首页</a> · <label style="cursor:pointer"><input type="checkbox" id="animToggle" checked onchange="setAnim(this.checked)"> 动画</label></div>
 <div class="tabs">
 <button data-tab="read" class="on">开始占卜</button><button data-tab="daily">每日一牌</button><button data-tab="lib">牌义查询</button><button data-tab="quiz">牌义测验</button><button data-tab="guide">使用指南</button>
@@ -167,4 +167,4 @@ function answer(v){const q=quiz.qs[quiz.i],ok=(q.type===2?v==="right":v===q.c.id
  document.querySelectorAll("#quizBox .opt").forEach(b=>b.disabled=true)}
 step0();renderLib();
 </script><script src="../assets/feature.js?v=20261216b" defer></script>
-</body></html>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/chess/sw.js").catch(function(){});});}</script></body></html>

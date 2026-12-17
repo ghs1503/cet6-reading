@@ -19,7 +19,7 @@ header{text-align:center;padding:28px 16px 8px}h1{margin:0;font-size:34px}.sub{c
 .bar button{font-size:17px;padding:11px 20px;border-radius:12px;border:2px solid #d8c49c;background:#fff;cursor:pointer;min-height:48px}
 footer{text-align:center;color:#a08b6d;padding:20px;font-size:13px}
 @media(max-width:640px){.cards{grid-template-columns:1fr}}
-</style></head><body>
+</style><link rel="manifest" href="/chess/manifest.json"><meta name="theme-color" content="#7c4a21"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="小柒棋牌"></head><body>
 <div id="home"><header><h1>🎲 桌游小游戏</h1><div class="sub">单人 vs AI · 点击进入游玩</div></header>
 <div class="cards">
 <div class="card" onclick="openGame('werewolf')"><div class="icon">🐺</div><h2>狼人杀</h2><p>9人局 · 3狼3民+预言家女巫猎人<br>夜晚行动 · 白天发言投票 · 屠边胜负</p></div>
@@ -3590,4 +3590,4 @@ if(typeof module!=='undefined'&&module.exports) module.exports=global.BoardGames
 <script>
 function openGame(id){document.getElementById('home').style.display='none';document.getElementById('play').style.display='block';document.getElementById('gtitle').textContent=BoardGames[id].title;var el=document.getElementById('game');el.innerHTML='';BoardGames[id].mount(el);window.scrollTo(0,0);}
 function backHome(){document.getElementById('play').style.display='none';document.getElementById('home').style.display='block';document.getElementById('game').innerHTML='';}
-</script></body></html>
+</script><script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/chess/sw.js").catch(function(){});});}</script></body></html>

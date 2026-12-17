@@ -13,7 +13,7 @@
 <script src="https://fastly.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js"></script>
 <script src="https://fastly.jsdelivr.net/npm/html2pdf.js@0.10.1/dist/html2pdf.bundle.min.js"></script>
 <link rel="stylesheet" href="../assets/feature.css?v=20261216b">
-</head>
+<link rel="manifest" href="/tools/manifest.json"><meta name="theme-color" content="#8b7cf6"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="小柒工具"></head>
 <body>
 <header class="topbar"><div class="topbar-inner">
 <a class="logo" href="./">实用<span>工具站</span></a>
@@ -86,5 +86,5 @@ Tools.bindDropzone(zone,input,async function(fs){
 });
 </script>
 <script src="../assets/feature.js?v=20261216b" defer></script>
-</body>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/tools/sw.js").catch(function(){});});}</script></body>
 </html>

@@ -30,7 +30,7 @@ self.addEventListener('activate', function (event) {
   event.waitUntil(
     caches.keys().then(function (keys) {
       return Promise.all(keys.map(function (key) {
-        return key === CACHE ? null : caches.delete(key);
+        return (key.indexOf('cet6-') === 0 && key !== CACHE) ? caches.delete(key) : null;
       }));
     }).then(function () { return self.clients.claim(); })
   );

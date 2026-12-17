@@ -17,7 +17,7 @@ button.ghost{background:#e8eef7;color:#1769e0}button.danger{background:#feeceb;c
 canvas{width:100%;height:240px;display:block}.note{font-size:12px;color:#98a2b8;line-height:1.7}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.empty{color:#98a2b8;text-align:center;padding:24px 0}
 </style><link rel="stylesheet" href="/apps/assets/enhance.css?v=20261216"><link rel="stylesheet" href="../../assets/feature.css?v=20261216b">
-</head><body><div class="wrap">
+<link rel="manifest" href="/apps/manifest.json"><meta name="theme-color" content="#8b7cf6"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="应用中心"></head><body><div class="wrap">
 <h1>🧾 记账本</h1><p class="sub">数据只存在本机浏览器 localStorage，不上传。换浏览器/清缓存会丢失，请定期导出备份。</p>
 <div class="card">
 <div class="seg"><button id="typeExp" class="on-exp">支出</button><button id="typeInc">收入</button></div>
@@ -203,4 +203,4 @@ $("clear").onclick=()=>{if(confirm("确定清空全部账目？此操作不可�
 window.addEventListener("resize",render);
 setType("expense");render();
 </script><script src="/apps/assets/enhance.js?v=20261216" defer></script><script src="../../assets/feature.js?v=20261216b" defer></script>
-</body></html>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/apps/sw.js").catch(function(){});});}</script></body></html>
