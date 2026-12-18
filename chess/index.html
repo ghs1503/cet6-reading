@@ -6813,6 +6813,116 @@ function fxAnim(el, mode) {
             label: '#3d3018', status: '#2b2113', hint: '#5f5340' }
     }
   };
+
+  /* ---- 质感层（2026-12-18）：真实材质靠三层叠出来——
+   * ① feTurbulence 噪声纹理（data URI 内联、stitchTiles 无缝平铺、soft-light 混合，
+   *    各向异性频率拉出木纤维、细颗粒作纸纹、低频云絮作玉石水头）；
+   * ② 多层渐变给光影（斜射高光、暗角、釉面反光带）；
+   * ③ drawDecor 的 SVG 特色元素（远山/印章、回纹、缠枝、星月、纤维）。
+   * 棋子加椭圆高光 + 斜向光带 + 内斜面阴影，读作立体实物而非平面圆。 */
+  function xqNoise(freq, octaves, seed, opacity, type) {
+    var svg = "<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'>" +
+      "<filter id='n'><feTurbulence type='" + (type || 'fractalNoise') +
+      "' baseFrequency='" + freq + "' numOctaves='" + octaves + "' seed='" + seed +
+      "' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter>" +
+      "<rect width='100%' height='100%' filter='url(#n)' opacity='" + opacity + "'/></svg>";
+    return 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")';
+  }
+  (function applyTextureLayer() {
+    var T = THEMES;
+    // 经典木纹：各向异性噪声拉长纤维 + 年轮色带 + 板缝高光
+    T.classic.boardBg =
+      xqNoise('0.012 0.42', 3, 7, 0.5) + ',' +
+      'repeating-linear-gradient(91deg,rgba(139,90,43,.10) 0 1px,transparent 1px 10px),' +
+      'repeating-linear-gradient(89deg,rgba(255,248,220,.20) 0 2px,transparent 2px 23px),' +
+      'radial-gradient(ellipse at 16% 20%,rgba(146,96,44,.20),transparent 20%),' +
+      'radial-gradient(ellipse at 84% 78%,rgba(146,96,44,.16),transparent 22%),' +
+      'linear-gradient(160deg,#f6e2b2,#ecca8d 55%,#e2bc76)';
+    T.classic.boardBgSize = '180px 180px,auto,auto,auto,auto,auto';
+    T.classic.boardBlend = 'soft-light,normal,normal,normal,normal,normal';
+    // 水墨风：细纸纹噪声 + 墨晕 + 纤维横纹
+    T.ink.boardBg =
+      xqNoise('0.62', 3, 11, 0.34) + ',' +
+      'radial-gradient(ellipse at 14% 6%,rgba(74,68,60,.16),transparent 40%),' +
+      'radial-gradient(ellipse at 88% 94%,rgba(74,68,60,.14),transparent 44%),' +
+      'repeating-linear-gradient(0deg,rgba(120,110,90,.05) 0 1px,transparent 1px 5px),' +
+      'linear-gradient(165deg,#fdfbf3,#f5efe0 55%,#eadfc6)';
+    T.ink.boardBgSize = '180px 180px,auto,auto,auto,auto';
+    T.ink.boardBlend = 'multiply,normal,normal,normal,normal';
+    // 红木中国风：深木纤维 + 漆面斜光 + 暗角
+    T.redwood.boardBg =
+      xqNoise('0.014 0.5', 3, 23, 0.55) + ',' +
+      'linear-gradient(115deg,transparent 30%,rgba(255,214,150,.13) 45%,transparent 60%),' +
+      'repeating-linear-gradient(92deg,rgba(255,190,120,.06) 0 2px,transparent 2px 11px),' +
+      'radial-gradient(ellipse at center,transparent 52%,rgba(20,4,2,.5) 100%),' +
+      'linear-gradient(160deg,#7d2d1c,#4c150d 52%,#642012 82%,#421006)';
+    T.redwood.boardBgSize = '180px 180px,auto,auto,auto,auto';
+    T.redwood.boardBlend = 'soft-light,normal,normal,normal,normal';
+    // 青花瓷：冰裂纹（turbulence 锐边）+ 釉面反光带 + 青花晕染
+    T.porcelain.boardBg =
+      xqNoise('0.055', 4, 31, 0.30, 'turbulence') + ',' +
+      'linear-gradient(118deg,transparent 26%,rgba(255,255,255,.75) 42%,rgba(190,216,245,.28) 52%,transparent 66%),' +
+      'radial-gradient(circle at 10% 8%,rgba(36,86,166,.16),transparent 34%),' +
+      'radial-gradient(circle at 90% 92%,rgba(36,86,166,.15),transparent 36%),' +
+      'linear-gradient(160deg,#fdfefe,#eaf2fa 55%,#d2e3f3)';
+    T.porcelain.boardBgSize = '180px 180px,auto,auto,auto,auto';
+    T.porcelain.boardBlend = 'multiply,normal,normal,normal,normal';
+    // 翡翠绿：低频云絮水头 + 白棉纹理 + 抛光斜光
+    T.jade.boardBg =
+      xqNoise('0.016 0.028', 4, 41, 0.6) + ',' +
+      'linear-gradient(122deg,transparent 24%,rgba(255,255,255,.5) 40%,transparent 58%),' +
+      'radial-gradient(ellipse at 22% 10%,rgba(255,255,255,.55),transparent 44%),' +
+      'radial-gradient(ellipse at 82% 88%,rgba(16,96,58,.28),transparent 48%),' +
+      'linear-gradient(160deg,#eaf7e4,#bfe6c6 52%,#8ccb9a)';
+    T.jade.boardBgSize = '220px 220px,auto,auto,auto,auto';
+    T.jade.boardBlend = 'soft-light,normal,normal,normal,normal';
+    // 夜幕深蓝：细颗粒防色带 + 星云晕染 + 月晕
+    T.midnight.boardBg =
+      xqNoise('0.8', 2, 53, 0.22) + ',' +
+      'radial-gradient(ellipse at 24% 30%,rgba(99,132,255,.22),transparent 52%),' +
+      'radial-gradient(ellipse at 78% 72%,rgba(150,110,255,.16),transparent 50%),' +
+      'radial-gradient(circle at 84% 9%,rgba(255,244,190,.34),transparent 24%),' +
+      'linear-gradient(165deg,#1e3566,#101f42 55%,#08142c)';
+    T.midnight.boardBgSize = '180px 180px,auto,auto,auto,auto';
+    T.midnight.boardBlend = 'overlay,normal,normal,normal,normal';
+    // 宣纸素雅：纸纤维噪声 + 纵横帘纹 + 暖色不均
+    T.xuan.boardBg =
+      xqNoise('0.55 0.75', 3, 67, 0.36) + ',' +
+      'repeating-linear-gradient(90deg,rgba(140,118,80,.055) 0 1px,transparent 1px 7px),' +
+      'repeating-linear-gradient(0deg,rgba(140,118,80,.045) 0 1px,transparent 1px 6px),' +
+      'radial-gradient(ellipse at center,#fdf9ec 0%,#f3ead2 58%,#e4d3ab 100%)';
+    T.xuan.boardBgSize = '180px 180px,auto,auto,auto';
+    T.xuan.boardBlend = 'multiply,normal,normal,normal';
+
+    // 棋盘斜面：上沿受光、下沿压暗，棋盘像一块有厚度的板
+    Object.keys(T).forEach(function (id) {
+      T[id].boardShadow += ',inset 0 1px 0 rgba(255,255,255,.5)' +
+        ',inset 0 -3px 7px rgba(0,0,0,.24),inset 2px 0 5px rgba(255,255,255,.14)' +
+        ',inset -2px 0 5px rgba(0,0,0,.12)';
+    });
+
+    // 棋子质感：椭圆高光（光源左上）+ 斜光带 + 主题微纹理，压在原底色之上
+    var pieceTexture = {
+      classic: 'repeating-linear-gradient(93deg,rgba(139,90,43,.13) 0 1px,transparent 1px 7px)',
+      ink: 'radial-gradient(ellipse at 78% 82%,rgba(74,68,60,.14),transparent 46%)',
+      redwood: 'linear-gradient(125deg,transparent 34%,rgba(255,230,170,.5) 48%,transparent 62%)',
+      porcelain: 'linear-gradient(122deg,transparent 30%,rgba(255,255,255,.9) 44%,rgba(160,195,235,.35) 54%,transparent 68%)',
+      jade: 'radial-gradient(ellipse at 72% 78%,rgba(23,140,84,.30),transparent 52%),' +
+            'radial-gradient(ellipse at 26% 30%,rgba(255,255,255,.65),transparent 44%)',
+      midnight: 'radial-gradient(circle at 72% 26%,rgba(255,244,190,.85) 0 4%,transparent 9%),' +
+                'radial-gradient(circle at 24% 72%,rgba(170,200,255,.5) 0 3%,transparent 8%)',
+      xuan: 'repeating-linear-gradient(0deg,rgba(140,118,80,.10) 0 1px,transparent 1px 5px)'
+    };
+    Object.keys(T).forEach(function (id) {
+      ['red', 'black'].forEach(function (side) {
+        var pc = T[id].pieces[side];
+        pc.bg =
+          'radial-gradient(ellipse 62% 44% at 34% 20%,rgba(255,255,255,.95),rgba(255,255,255,0) 70%),' +
+          'linear-gradient(148deg,rgba(255,255,255,.30),transparent 42%,rgba(0,0,0,.13) 88%),' +
+          pieceTexture[id] + ',' + pc.bg;
+      });
+    });
+  })();
   var THEME_ORDER = ['classic', 'ink', 'redwood', 'porcelain', 'jade', 'midnight', 'xuan'];
 
   function themeStorage() {
@@ -7047,7 +7157,7 @@ function fxAnim(el, mode) {
     boardWrap.style.cssText =
       'position:relative;width:100%;aspect-ratio:9/10;container-type:inline-size;' +
       'background:linear-gradient(160deg,#f3dcab,#eac98d);' +
-      'border:3px solid #8b5a2b;border-radius:6px;box-sizing:border-box;' +
+      'border:3px solid #8b5a2b;border-radius:8px;box-sizing:border-box;overflow:hidden;' +
       'box-shadow:0 4px 14px rgba(0,0,0,.18);';
 
     // 棋盘线（SVG，格心坐标 viewBox 0 0 9 10）
@@ -7083,7 +7193,7 @@ function fxAnim(el, mode) {
     decorSvg.setAttribute('preserveAspectRatio', 'none');
     decorSvg.style.cssText =
       'position:absolute;inset:0;width:100%;height:100%;pointer-events:none;';
-    boardWrap.appendChild(decorSvg);
+    boardWrap.insertBefore(decorSvg, svg); // 纹理/元素在棋盘线之下，不糊线
 
     // 楚河汉界
     var riverEls = [];
@@ -7287,28 +7397,73 @@ function fxAnim(el, mode) {
     }
     function drawDecor() {
       while (decorSvg.firstChild) decorSvg.removeChild(decorSvg.firstChild);
-      if (theme === 'ink') {
-        // 宣纸细框 + 四角淡墨晕 + 河界右端朱砂印
-        decorEl('rect', { x: 0.16, y: 0.16, width: 8.68, height: 9.68, fill: 'none',
-          stroke: '#4a443c', 'stroke-width': 0.028, opacity: 0.38 });
-        decorEl('rect', { x: 0.27, y: 0.27, width: 8.46, height: 9.46, fill: 'none',
-          stroke: '#4a443c', 'stroke-width': 0.02, opacity: 0.16 });
+      // 确定性伪随机：同一主题每次绘制一致，不闪烁
+      function rnd(seed) {
+        var x = seed;
+        return function () { x = (x * 1103515245 + 12345) % 2147483648; return x / 2147483648; };
+      }
+      function frame(color, inset, width, opacity) {
+        decorEl('rect', { x: inset, y: inset, width: 9 - inset * 2, height: 10 - inset * 2,
+          fill: 'none', stroke: color, 'stroke-width': width, opacity: opacity });
+      }
+      if (theme === 'classic') {
+        // 木纹：横向波浪年轮线 + 两处木结 + 拼板缝
+        var r1 = rnd(7), gy, d, gx;
+        for (gy = 0.28; gy < 10; gy += 0.34) {
+          d = 'M0,' + gy.toFixed(2);
+          for (gx = 1; gx <= 9; gx += 1) {
+            d += ' Q' + (gx - 0.5).toFixed(2) + ',' + (gy + (r1() - 0.5) * 0.16).toFixed(2) +
+                 ' ' + gx + ',' + (gy + (r1() - 0.5) * 0.08).toFixed(2);
+          }
+          decorEl('path', { d: d, fill: 'none', stroke: '#8b5a2b',
+            'stroke-width': 0.022, opacity: 0.16 + r1() * 0.12 });
+        }
+        [[1.7, 2.2], [7.4, 7.8]].forEach(function (k) {
+          [0.30, 0.21, 0.13, 0.06].forEach(function (rr, idx) {
+            decorEl('ellipse', { cx: k[0], cy: k[1], rx: rr * 1.5, ry: rr, fill: 'none',
+              stroke: '#7a4a20', 'stroke-width': 0.024, opacity: 0.34 - idx * 0.05 });
+          });
+        });
+        [2.25, 4.5, 6.75].forEach(function (x) {
+          decorEl('line', { x1: x, y1: 0, x2: x, y2: 10, stroke: '#8b5a2b',
+            'stroke-width': 0.03, opacity: 0.18 });
+          decorEl('line', { x1: x + 0.035, y1: 0, x2: x + 0.035, y2: 10, stroke: '#fff3d0',
+            'stroke-width': 0.02, opacity: 0.35 });
+        });
+        frame('#8b5a2b', 0.14, 0.03, 0.4);
+      } else if (theme === 'ink') {
+        // 水墨：远山层叠（上下边）+ 墨晕 + 朱砂印 + 细框
+        decorEl('path', { d: 'M0,1.05 L1.3,0.42 L2.5,0.9 L3.9,0.3 L5.4,0.85 L6.9,0.38 L8.1,0.8 L9,0.45 L9,0 L0,0 Z',
+          fill: '#4a443c', opacity: 0.10 });
+        decorEl('path', { d: 'M0,0.72 L1.7,0.2 L3.2,0.6 L4.8,0.12 L6.4,0.55 L7.9,0.18 L9,0.5 L9,0 L0,0 Z',
+          fill: '#4a443c', opacity: 0.13 });
+        decorEl('path', { d: 'M0,9.1 L1.5,9.62 L3,9.18 L4.6,9.75 L6.2,9.25 L7.7,9.68 L9,9.3 L9,10 L0,10 Z',
+          fill: '#4a443c', opacity: 0.10 });
+        decorEl('path', { d: 'M0,9.45 L1.9,9.9 L3.8,9.5 L5.6,9.95 L7.4,9.55 L9,9.85 L9,10 L0,10 Z',
+          fill: '#4a443c', opacity: 0.13 });
         [[1.1, 0.9, 1.5, 0.55, 0.05], [7.9, 9.1, 1.6, 0.6, 0.05],
          [8.2, 1.4, 1.0, 0.4, 0.04], [0.8, 8.6, 1.0, 0.42, 0.04]].forEach(function (e) {
           decorEl('ellipse', { cx: e[0], cy: e[1], rx: e[2], ry: e[3],
             fill: '#4a443c', opacity: e[4] });
         });
+        var r2 = rnd(11), si;
+        for (si = 0; si < 26; si++) { // 墨点飞白
+          decorEl('circle', { cx: (r2() * 9).toFixed(2), cy: (r2() * 10).toFixed(2),
+            r: (0.012 + r2() * 0.03).toFixed(3), fill: '#3a352d', opacity: 0.16 });
+        }
+        frame('#4a443c', 0.16, 0.028, 0.38);
+        frame('#4a443c', 0.27, 0.02, 0.16);
         decorEl('rect', { x: 8.3, y: 4.8, width: 0.4, height: 0.4, rx: 0.05,
-          fill: '#b3392b', opacity: 0.88 });
+          fill: '#b3392b', opacity: 0.9 });
         var seal = decorEl('text', { x: 8.5, y: 5.0, 'text-anchor': 'middle',
           'dominant-baseline': 'central', 'font-size': 0.3, fill: '#fdf6e9',
           'font-family': '"STKaiti","KaiTi",serif' });
         seal.textContent = '棋';
       } else if (theme === 'redwood') {
-        // 金色内框 + 四边回纹（方回纹单元） + 四角云纹（同心云头）
+        // 红木：金色内框 + 四边回纹 + 四角云纹 + 河界金菱
         var gold = '#d8b25e';
-        decorEl('rect', { x: 0.37, y: 0.37, width: 8.26, height: 9.26, fill: 'none',
-          stroke: gold, 'stroke-width': 0.025, opacity: 0.6 });
+        frame(gold, 0.37, 0.025, 0.6);
+        frame(gold, 0.16, 0.035, 0.45);
         function meander(x, y, s) {
           var pts = [[0.12, 0.88], [0.12, 0.12], [0.88, 0.12], [0.88, 0.88],
                      [0.34, 0.88], [0.34, 0.34], [0.66, 0.34], [0.66, 0.66], [0.5, 0.66]];
@@ -7329,11 +7484,132 @@ function fxAnim(el, mode) {
             stroke: gold, 'stroke-width': 0.026, opacity: 0.85 });
           decorEl('circle', { cx: cn[0], cy: cn[1], r: 0.025, fill: gold, opacity: 0.9 });
         });
+        decorEl('path', { d: 'M4.5,4.72 L4.78,5 L4.5,5.28 L4.22,5 Z', fill: 'none',
+          stroke: gold, 'stroke-width': 0.03, opacity: 0.8 });
+        decorEl('circle', { cx: 4.5, cy: 5, r: 0.05, fill: gold, opacity: 0.85 });
+      } else if (theme === 'porcelain') {
+        // 青花瓷：双线青花框 + 四角缠枝卷草（S 藤 + 叶 + 花苞）+ 边点缀
+        var blue = '#2456a6';
+        frame(blue, 0.15, 0.045, 0.75);
+        frame(blue, 0.30, 0.022, 0.55);
+        function vine(cx, cy, sx, sy) {
+          var d = 'M' + cx + ',' + cy +
+            ' c' + (0.55 * sx) + ',' + (-0.1 * sy) + ' ' + (0.85 * sx) + ',' + (0.35 * sy) +
+            ' ' + (0.62 * sx) + ',' + (0.72 * sy) +
+            ' c' + (-0.18 * sx) + ',' + (0.3 * sy) + ' ' + (-0.55 * sx) + ',' + (0.22 * sy) +
+            ' ' + (-0.5 * sx) + ',' + (-0.08 * sy) +
+            ' c' + (0.04 * sx) + ',' + (-0.24 * sy) + ' ' + (0.34 * sx) + ',' + (-0.26 * sy) +
+            ' ' + (0.36 * sx) + ',' + (-0.02 * sy);
+          decorEl('path', { d: d, fill: 'none', stroke: blue,
+            'stroke-width': 0.04, opacity: 0.72, 'stroke-linecap': 'round' });
+          [[0.42, 0.18, -38], [0.78, 0.52, 24], [0.3, 0.78, -64]].forEach(function (lf) {
+            decorEl('ellipse', { cx: cx + lf[0] * sx, cy: cy + lf[1] * sy,
+              rx: 0.17, ry: 0.075, fill: blue, opacity: 0.55,
+              transform: 'rotate(' + (lf[2] * sx * sy) + ' ' + (cx + lf[0] * sx) + ' ' + (cy + lf[1] * sy) + ')' });
+          });
+          decorEl('circle', { cx: cx + 0.98 * sx, cy: cy + 0.16 * sy, r: 0.11,
+            fill: 'none', stroke: blue, 'stroke-width': 0.04, opacity: 0.75 });
+          decorEl('circle', { cx: cx + 0.98 * sx, cy: cy + 0.16 * sy, r: 0.045,
+            fill: blue, opacity: 0.8 });
+        }
+        vine(0.42, 0.48, 1, 1); vine(8.58, 0.48, -1, 1);
+        vine(0.42, 9.52, 1, -1); vine(8.58, 9.52, -1, -1);
+        var px;
+        for (px = 1.5; px < 8; px += 1) {
+          decorEl('circle', { cx: px, cy: 0.22, r: 0.035, fill: blue, opacity: 0.6 });
+          decorEl('circle', { cx: px, cy: 9.78, r: 0.035, fill: blue, opacity: 0.6 });
+        }
+      } else if (theme === 'jade') {
+        // 翡翠：白色云絮带 + 水波涟漪 + 棉点 + 玉璧双环角饰
+        var r3 = rnd(41), vi, vd, vx;
+        for (vi = 0; vi < 7; vi++) {
+          var vy = 0.7 + vi * 1.35 + r3() * 0.5;
+          vd = 'M-0.2,' + vy.toFixed(2);
+          for (vx = 1.2; vx <= 9.4; vx += 1.4) {
+            vd += ' Q' + (vx - 0.7).toFixed(2) + ',' + (vy + (r3() - 0.5) * 0.9).toFixed(2) +
+                  ' ' + vx.toFixed(2) + ',' + (vy + (r3() - 0.5) * 0.5).toFixed(2);
+          }
+          decorEl('path', { d: vd, fill: 'none', stroke: '#ffffff',
+            'stroke-width': 0.16 + r3() * 0.14, opacity: 0.16, 'stroke-linecap': 'round' });
+          decorEl('path', { d: vd, fill: 'none', stroke: '#eafff0',
+            'stroke-width': 0.035, opacity: 0.4, 'stroke-linecap': 'round' });
+        }
+        [[7.7, 1.5], [1.3, 8.6]].forEach(function (c) {
+          [0.55, 0.4, 0.26].forEach(function (rr, idx) {
+            decorEl('ellipse', { cx: c[0], cy: c[1], rx: rr * 1.35, ry: rr, fill: 'none',
+              stroke: '#ffffff', 'stroke-width': 0.03, opacity: 0.34 - idx * 0.07 });
+          });
+        });
+        for (vi = 0; vi < 42; vi++) {
+          decorEl('circle', { cx: (r3() * 9).toFixed(2), cy: (r3() * 10).toFixed(2),
+            r: (0.014 + r3() * 0.035).toFixed(3), fill: '#ffffff', opacity: 0.35 });
+        }
+        frame('#17603a', 0.15, 0.035, 0.55);
+        frame('#ffffff', 0.27, 0.02, 0.5);
+      } else if (theme === 'midnight') {
+        // 夜幕：三层星点（远小暗/近大亮带十字芒）+ 弯月 + 流星 + 银河带
+        decorEl('ellipse', { cx: 4.5, cy: 5, rx: 5.6, ry: 1.25, fill: '#a9c4ff',
+          opacity: 0.07, transform: 'rotate(-24 4.5 5)' });
+        decorEl('ellipse', { cx: 4.5, cy: 5, rx: 5.2, ry: 0.62, fill: '#d7e5ff',
+          opacity: 0.08, transform: 'rotate(-24 4.5 5)' });
+        var r4 = rnd(53), ti, tx, ty;
+        for (ti = 0; ti < 110; ti++) {
+          tx = r4() * 9; ty = r4() * 10;
+          decorEl('circle', { cx: tx.toFixed(2), cy: ty.toFixed(2),
+            r: (0.012 + r4() * 0.022).toFixed(3), fill: '#ffffff',
+            opacity: (0.3 + r4() * 0.55).toFixed(2) });
+        }
+        for (ti = 0; ti < 14; ti++) {
+          tx = 0.3 + r4() * 8.4; ty = 0.3 + r4() * 9.4;
+          decorEl('circle', { cx: tx.toFixed(2), cy: ty.toFixed(2), r: 0.045,
+            fill: '#fff6d8', opacity: 0.95 });
+          decorEl('path', { d: 'M' + (tx - 0.16) + ',' + ty + ' L' + (tx + 0.16) + ',' + ty +
+            ' M' + tx + ',' + (ty - 0.16) + ' L' + tx + ',' + (ty + 0.16),
+            stroke: '#ffeeb8', 'stroke-width': 0.022, opacity: 0.65, 'stroke-linecap': 'round' });
+        }
+        decorEl('circle', { cx: 7.95, cy: 0.95, r: 0.46, fill: '#f7ecc4', opacity: 0.22 });
+        decorEl('circle', { cx: 7.95, cy: 0.95, r: 0.34, fill: '#f9efc9', opacity: 0.96 });
+        decorEl('circle', { cx: 8.14, cy: 0.82, r: 0.30, fill: '#16294d', opacity: 0.96 });
+        decorEl('path', { d: 'M1.1,1.9 L2.5,1.05', stroke: '#ffffff',
+          'stroke-width': 0.035, opacity: 0.75, 'stroke-linecap': 'round' });
+        decorEl('path', { d: 'M1.45,2.08 L2.5,1.05', stroke: '#bcd4ff',
+          'stroke-width': 0.02, opacity: 0.5, 'stroke-linecap': 'round' });
+        decorEl('circle', { cx: 2.5, cy: 1.05, r: 0.05, fill: '#ffffff', opacity: 0.95 });
+        frame('#8fb6e8', 0.15, 0.028, 0.5);
+      } else if (theme === 'xuan') {
+        // 宣纸：短纤维丝 + 帘纹竖线 + 折角 + 淡红界格线 + 小印
+        var r5 = rnd(67), fi, fx, fy, fa;
+        for (fi = 0; fi < 90; fi++) {
+          fx = r5() * 9; fy = r5() * 10; fa = r5() * Math.PI;
+          decorEl('line', { x1: fx.toFixed(2), y1: fy.toFixed(2),
+            x2: (fx + Math.cos(fa) * 0.22).toFixed(2),
+            y2: (fy + Math.sin(fa) * 0.22).toFixed(2),
+            stroke: fi % 3 ? '#a68d5f' : '#ffffff',
+            'stroke-width': 0.016, opacity: 0.28 });
+        }
+        var lx;
+        for (lx = 0.75; lx < 9; lx += 0.75) {
+          decorEl('line', { x1: lx, y1: 0, x2: lx, y2: 10, stroke: '#b39b6d',
+            'stroke-width': 0.018, opacity: 0.20 });
+        }
+        decorEl('path', { d: 'M9,0 L8.25,0 L9,0.75 Z', fill: '#e2d0a4', opacity: 0.85 });
+        decorEl('path', { d: 'M8.25,0 L9,0.75', stroke: '#a68d5f',
+          'stroke-width': 0.025, opacity: 0.6 });
+        frame('#7a6a4f', 0.16, 0.026, 0.42);
+        frame('#b3392b', 0.30, 0.016, 0.28);
+        decorEl('rect', { x: 0.34, y: 9.28, width: 0.34, height: 0.34, rx: 0.04,
+          fill: '#b3392b', opacity: 0.82 });
+        var seal2 = decorEl('text', { x: 0.51, y: 9.45, 'text-anchor': 'middle',
+          'dominant-baseline': 'central', 'font-size': 0.25, fill: '#fdf6e9',
+          'font-family': '"STKaiti","KaiTi",serif' });
+        seal2.textContent = '雅';
       }
     }
     function applyTheme() {
       var t = THEMES[theme];
       boardWrap.style.background = t.boardBg;
+      boardWrap.style.backgroundSize = t.boardBgSize || 'auto';
+      boardWrap.style.backgroundBlendMode = t.boardBlend || 'normal';
       boardWrap.style.border = t.boardBorder;
       boardWrap.style.boxShadow = t.boardShadow;
       lineEls.forEach(function (l) { l.setAttribute('stroke', t.line); });
@@ -7503,7 +7779,10 @@ function fxAnim(el, mode) {
                 ? t.selectedShadow
                 : isOppLast
                   ? 'inset 0 0 0 2px ' + pc.inner + ',0 0 0 2px rgba(255,255,255,.9),0 0 0 4px rgba(230,81,0,.75),0 2px 5px rgba(0,0,0,.35)'
-                  : 'inset 0 0 0 2px ' + pc.inner + ',' + t.pieceDrop) + ';' +
+                  : 'inset 0 0 0 2px ' + pc.inner +
+                    ',inset 0 .5cqw .8cqw rgba(255,255,255,.55)' +
+                    ',inset 0 -.65cqw 1cqw rgba(0,0,0,.20)' +
+                    ',inset -.4cqw 0 .7cqw rgba(0,0,0,.10),' + t.pieceDrop) + ';' +
               'box-sizing:border-box;pointer-events:none;';
             cell.appendChild(disc);
           }

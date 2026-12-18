@@ -1,7 +1,7 @@
 /* 小柒棋牌 service worker — PWA 离线缓存
    策略：HTML/JSON network-first（新版及时生效，断网用缓存）；静态资源 cache-first。
    发新版时 bump CACHE 版本名；activate 只清自己前缀的旧缓存，不影响主站/其他子站。 */
-var CACHE = 'chess-v20261218-3';
+var CACHE = 'chess-v20261218-4';
 var APP_SHELL = ["./", "./index.html", "./board.html", "./mahjong.html", "./tarot.html", "./portraits.js", "../favicon.svg", "../icon.svg"];
 self.addEventListener('install', function (event) {
   event.waitUntil(caches.open(CACHE).then(function (cache) {
