@@ -6628,9 +6628,12 @@ function fxAnim(el, mode) {
 
   // ---------------------------------------------------------------- 主题
   /*
-   * 三套主题：classic 经典木纹（原有配色）、ink 水墨风（宣纸白底、墨色线条，
+   * 七套主题：classic 经典木纹（原有配色）、ink 水墨风（宣纸白底、墨色线条，
    * 红方朱砂字 / 黑方深墨字，均为浅底深字）、redwood 红木中国风（深红木底、
-   * 金色线条、回纹/云纹边框装饰，红方象牙金盘红字 / 黑方象牙盘深墨字）。
+   * 金色线条、回纹/云纹边框装饰，红方象牙金盘红字 / 黑方象牙盘深墨字）、
+   * porcelain 青花瓷（白底青花蓝线）、jade 翡翠绿（翠绿棋盘）、
+   * midnight 夜幕深蓝（深蓝夜幕底、月白棋子）、xuan 宣纸素雅（暖米宣纸底）。
+   * 所有主题黑方均为深色字、红方均为红字，棋子浅底保证对比度。
    * 选择持久化到 localStorage['xiangqi-theme']；Node / 存储不可用时判空静默，
    * 默认经典木纹。切换只重绘外观，不触碰对局状态。
    */
@@ -6709,9 +6712,108 @@ function fxAnim(el, mode) {
       ui: { rootText: '#33150c', accent: '#5c1a0e', accentText: '#ffe9a8',
             btnBg: '#fff8e8', btnText: '#4a170c', btnBorder: '#a67c2e',
             label: '#4a170c', status: '#3d1208', hint: '#5f4630' }
+    },
+    porcelain: {
+      id: 'porcelain', name: '青花瓷',
+      boardBg:
+        'radial-gradient(circle at 12% 10%,rgba(36,86,166,.10),transparent 34%),' +
+        'radial-gradient(circle at 88% 90%,rgba(36,86,166,.10),transparent 36%),' +
+        'linear-gradient(160deg,#fbfdff,#e8f1fa 55%,#d3e4f4)',
+      boardBorder: '3px solid #2456a6',
+      boardShadow: '0 4px 16px rgba(23,54,105,.22),inset 0 0 0 2px rgba(36,86,166,.28)',
+      line: '#2456a6', river: '#1d4b91',
+      riverFont: '"STKaiti","KaiTi","PingFang SC",serif', riverShadow: 'none',
+      pieces: {
+        red:   { ink: '#a3160e', border: '#a3160e', inner: 'rgba(163,22,14,.55)',
+                 bg: 'radial-gradient(circle at 35% 30%,#ffffff,#eef4fb 68%,#cfdff2)' },
+        black: { ink: '#10233f', border: '#10233f', inner: 'rgba(16,35,63,.55)',
+                 bg: 'radial-gradient(circle at 35% 30%,#ffffff,#eef4fb 68%,#cfdff2)' }
+      },
+      selectedShadow: '0 0 0 3px #f1c40f,0 2px 6px rgba(23,54,105,.4)',
+      pieceDrop: '0 2px 5px rgba(23,54,105,.28)',
+      lastMove: 'rgba(36,86,166,.22)',
+      dot: 'rgba(36,86,166,.72)', dotShadow: '0 0 0 2px rgba(255,255,255,.7)',
+      capture: 'rgba(192,57,43,.88)',
+      ui: { rootText: '#12263f', accent: '#2456a6', accentText: '#ffffff',
+            btnBg: '#fbfdff', btnText: '#17365e', btnBorder: '#7ea6d4',
+            label: '#17365e', status: '#12263f', hint: '#44597a' }
+    },
+    jade: {
+      id: 'jade', name: '翡翠绿',
+      boardBg:
+        'radial-gradient(ellipse at 20% 8%,rgba(255,255,255,.35),transparent 42%),' +
+        'linear-gradient(160deg,#e7f6e6,#bfe6c6 55%,#93cf9f)',
+      boardBorder: '3px solid #17603a',
+      boardShadow: '0 4px 16px rgba(16,80,46,.28),inset 0 0 0 2px rgba(255,255,255,.35)',
+      line: '#17603a', river: '#125233',
+      riverFont: '"STKaiti","KaiTi","PingFang SC",serif', riverShadow: 'none',
+      pieces: {
+        red:   { ink: '#9e1b0e', border: '#9e1b0e', inner: 'rgba(158,27,14,.55)',
+                 bg: 'radial-gradient(circle at 35% 30%,#fbfff8,#e2f2e0 68%,#b7dcbc)' },
+        black: { ink: '#0d2417', border: '#0d2417', inner: 'rgba(13,36,23,.55)',
+                 bg: 'radial-gradient(circle at 35% 30%,#fbfff8,#e2f2e0 68%,#b7dcbc)' }
+      },
+      selectedShadow: '0 0 0 3px #f1c40f,0 2px 6px rgba(16,80,46,.45)',
+      pieceDrop: '0 2px 5px rgba(16,80,46,.3)',
+      lastMove: 'rgba(23,96,58,.24)',
+      dot: 'rgba(23,96,58,.72)', dotShadow: '0 0 0 2px rgba(255,255,255,.7)',
+      capture: 'rgba(192,57,43,.88)',
+      ui: { rootText: '#0f2e1d', accent: '#17603a', accentText: '#ffffff',
+            btnBg: '#fbfff8', btnText: '#14452b', btnBorder: '#6fae82',
+            label: '#14452b', status: '#0f2e1d', hint: '#3f5c4a' }
+    },
+    midnight: {
+      id: 'midnight', name: '夜幕深蓝',
+      boardBg:
+        'radial-gradient(circle at 82% 8%,rgba(255,244,190,.20),transparent 26%),' +
+        'radial-gradient(circle at 14% 88%,rgba(120,170,255,.16),transparent 38%),' +
+        'linear-gradient(165deg,#1b3260,#101f42 55%,#0a1730)',
+      boardBorder: '3px solid #8fb6e8',
+      boardShadow: '0 6px 20px rgba(4,12,32,.55),inset 0 0 0 2px rgba(143,182,232,.35)',
+      line: '#8fb6e8', river: '#cfe2ff',
+      riverFont: '"STKaiti","KaiTi","PingFang SC",serif',
+      riverShadow: '0 1px 3px rgba(0,0,0,.7)',
+      pieces: {
+        red:   { ink: '#a3160e', border: '#a3160e', inner: 'rgba(163,22,14,.55)',
+                 bg: 'radial-gradient(circle at 35% 30%,#fffdf2,#e8ecf7 68%,#c3cee6)' },
+        black: { ink: '#0a1220', border: '#0a1220', inner: 'rgba(10,18,32,.55)',
+                 bg: 'radial-gradient(circle at 35% 30%,#fffdf2,#e8ecf7 68%,#c3cee6)' }
+      },
+      selectedShadow: '0 0 0 3px #ffd76a,0 0 14px 4px rgba(255,199,64,.65),0 3px 8px rgba(0,0,0,.6)',
+      pieceDrop: '0 3px 7px rgba(0,0,0,.5)',
+      lastMove: 'rgba(255,214,106,.26)',
+      dot: 'rgba(255,214,106,.92)', dotShadow: '0 0 8px 2px rgba(255,199,64,.5)',
+      capture: 'rgba(255,122,92,.95)',
+      ui: { rootText: '#16294d', accent: '#1b3260', accentText: '#ffffff',
+            btnBg: '#f4f7fd', btnText: '#16294d', btnBorder: '#7ea6d4',
+            label: '#16294d', status: '#101f42', hint: '#44597a' }
+    },
+    xuan: {
+      id: 'xuan', name: '宣纸素雅',
+      boardBg:
+        'repeating-linear-gradient(0deg,rgba(140,118,80,.045) 0 1px,transparent 1px 6px),' +
+        'linear-gradient(165deg,#fcf8ec,#f3ead2 55%,#e9dcba)',
+      boardBorder: '3px solid #7a6a4f',
+      boardShadow: '0 4px 14px rgba(90,74,45,.20)',
+      line: '#7a6a4f', river: '#6d5d42',
+      riverFont: '"STKaiti","KaiTi","PingFang SC",serif', riverShadow: 'none',
+      pieces: {
+        red:   { ink: '#93200f', border: '#93200f', inner: 'rgba(147,32,15,.55)',
+                 bg: 'radial-gradient(circle at 35% 30%,#fffef9,#f7f0dc 68%,#e6d9b8)' },
+        black: { ink: '#211a10', border: '#211a10', inner: 'rgba(33,26,16,.55)',
+                 bg: 'radial-gradient(circle at 35% 30%,#fffef9,#f7f0dc 68%,#e6d9b8)' }
+      },
+      selectedShadow: '0 0 0 3px #d9a441,0 2px 6px rgba(90,74,45,.4)',
+      pieceDrop: '0 2px 5px rgba(90,74,45,.28)',
+      lastMove: 'rgba(150,124,78,.24)',
+      dot: 'rgba(109,93,66,.7)', dotShadow: '0 0 0 2px rgba(255,254,249,.7)',
+      capture: 'rgba(176,48,32,.88)',
+      ui: { rootText: '#2b2113', accent: '#6d5d42', accentText: '#ffffff',
+            btnBg: '#fffdf6', btnText: '#3d3018', btnBorder: '#b3a077',
+            label: '#3d3018', status: '#2b2113', hint: '#5f5340' }
     }
   };
-  var THEME_ORDER = ['classic', 'ink', 'redwood'];
+  var THEME_ORDER = ['classic', 'ink', 'redwood', 'porcelain', 'jade', 'midnight', 'xuan'];
 
   function themeStorage() {
     try {
