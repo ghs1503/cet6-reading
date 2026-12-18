@@ -1,5 +1,21 @@
 [
  {
+  "word": "abandon",
+  "ipa": "əˈbændən",
+  "tag": "",
+  "main": "抛弃，放弃；n. 放纵",
+  "syn": "desert",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "Protected, but No Longer Safe from Fire"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "abandoned",
   "ipa": "əˈbændənd",
   "tag": "",
@@ -1874,6 +1890,22 @@
   ]
  },
  {
+  "word": "amygdala",
+  "ipa": "əˈmɪɡdələ",
+  "tag": "超纲词",
+  "main": "杏仁核（脑中情绪区）",
+  "syn": "emotion centre",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "Sleep Runs in the Family"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "analyse",
   "ipa": "ˈænəlaɪz",
   "tag": "六级高频",
@@ -1999,6 +2031,22 @@
   ],
   "source": [
    "B辑"
+  ]
+ },
+ {
+  "word": "anhedonia",
+  "ipa": "ˌænhɪˈdəʊniə",
+  "tag": "超纲词",
+  "main": "快感缺失（对愉悦无感）",
+  "syn": "loss of pleasure",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "Sleep Runs in the Family"
+   }
+  ],
+  "source": [
+   "阅读精练"
   ]
  },
  {
@@ -2155,6 +2203,22 @@
   ]
  },
  {
+  "word": "anthropomorphism",
+  "ipa": "ˌænθrəpəˈmɔːfɪzəm",
+  "tag": "超纲词",
+  "main": "拟人化（把人的特征赋予非人事物）",
+  "syn": "personification",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "Signing the Language of AI"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "anticipate",
   "ipa": "æntˈɪsɪpˌeɪt",
   "tag": "",
@@ -2229,6 +2293,22 @@
    {
     "date": "2026-12-14",
     "title": "Paid Company for the Lonely: China's Growing Companionship Business"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
+  "word": "apathy",
+  "ipa": "ˈæpəθi",
+  "tag": "",
+  "main": "淡漠，无兴趣",
+  "syn": "indifference",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "Sleep Runs in the Family"
    }
   ],
   "source": [
@@ -2724,6 +2804,22 @@
   ],
   "source": [
    "B辑"
+  ]
+ },
+ {
+  "word": "aromatic",
+  "ipa": "ˌærəˈmætɪk",
+  "tag": "",
+  "main": "芳香的",
+  "syn": "fragrant",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "A Cuisine, Not Just a Dish, Joins the Heritage List"
+   }
+  ],
+  "source": [
+   "阅读精练"
   ]
  },
  {
@@ -3696,6 +3792,22 @@
   ]
  },
  {
+  "word": "axe",
+  "ipa": "æks",
+  "tag": "",
+  "main": "裁减（岗位），削减；n. 斧头",
+  "syn": "cut",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "Laid Off in the AI Boom, Still Betting on Tech"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "axis",
   "ipa": "ˈæksɪs",
   "tag": "",
@@ -3764,6 +3876,22 @@
    {
     "date": "2026-12-03",
     "title": "US Parents Sue Google Over Gemini in Schools"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
+  "word": "backlog",
+  "ipa": "ˈbæklɒɡ",
+  "tag": "",
+  "main": "积压的工作/订单",
+  "syn": "pending work",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "Laid Off in the AI Boom, Still Betting on Tech"
    }
   ],
   "source": [
@@ -4857,6 +4985,22 @@
   ]
  },
  {
+  "word": "blaze",
+  "ipa": "bleɪz",
+  "tag": "",
+  "main": "大火，烈焰；v. 燃烧；闪耀",
+  "syn": "fire",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "Protected, but No Longer Safe from Fire"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "blend",
   "ipa": "blend",
   "tag": "",
@@ -5207,6 +5351,22 @@
    {
     "date": "2026-12-04",
     "title": "A Thousand Hands Keep the Old Crafts Alive"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
+  "word": "bottleneck",
+  "ipa": "ˈbɒtlnek",
+  "tag": "",
+  "main": "瓶颈，阻塞环节",
+  "syn": "blockage",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "Laid Off in the AI Boom, Still Betting on Tech"
    }
   ],
   "source": [
@@ -5629,6 +5789,22 @@
    {
     "date": "2026-12-16",
     "title": "Seeing Tomorrow Up Close"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
+  "word": "broth",
+  "ipa": "brɒθ",
+  "tag": "",
+  "main": "肉汤，清汤",
+  "syn": "soup",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "A Cuisine, Not Just a Dish, Joins the Heritage List"
    }
   ],
   "source": [
@@ -7263,6 +7439,22 @@
   ]
  },
  {
+  "word": "chronotype",
+  "ipa": "ˈkrɒnətaɪp",
+  "tag": "超纲词",
+  "main": "作息类型（晨型/夜型）",
+  "syn": "body-clock type",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "Sleep Runs in the Family"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "cipher",
   "ipa": "ˈsaɪfə",
   "tag": "超纲词",
@@ -7962,6 +8154,22 @@
    {
     "date": "2026-12-16",
     "title": "The Clock Inside the Night"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
+  "word": "coinage",
+  "ipa": "ˈkɔɪnɪdʒ",
+  "tag": "",
+  "main": "新造的词；n. 造币",
+  "syn": "new word",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "Signing the Language of AI"
    }
   ],
   "source": [
@@ -9261,6 +9469,22 @@
   ]
  },
  {
+  "word": "condiment",
+  "ipa": "ˈkɒndɪmənt",
+  "tag": "",
+  "main": "调味品，佐料",
+  "syn": "seasoning",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "A Cuisine, Not Just a Dish, Joins the Heritage List"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "condition",
   "ipa": "kənˈdɪʃn",
   "tag": "六级高频",
@@ -9869,6 +10093,22 @@
   ],
   "source": [
    "B辑"
+  ]
+ },
+ {
+  "word": "consolidation",
+  "ipa": "kənˌsɒlɪˈdeɪʃn",
+  "tag": "",
+  "main": "巩固（记忆）；n. 合并",
+  "syn": "strengthening",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "Sleep Runs in the Family"
+   }
+  ],
+  "source": [
+   "阅读精练"
   ]
  },
  {
@@ -11020,6 +11260,22 @@
   ]
  },
  {
+  "word": "coursework",
+  "ipa": "ˈkɔːswɜːk",
+  "tag": "",
+  "main": "课程作业，平时作业",
+  "syn": "class work",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "A Grade 9 Overnight? The Ads That Promised Too Much"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "court",
   "ipa": "kˈɔːt",
   "tag": "",
@@ -11650,6 +11906,22 @@
   "source": [
    "阅读精练",
    "B辑"
+  ]
+ },
+ {
+  "word": "cubicle",
+  "ipa": "ˈkjuːbɪkl",
+  "tag": "",
+  "main": "小隔间（办公室）",
+  "syn": "small booth",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "Laid Off in the AI Boom, Still Betting on Tech"
+   }
+  ],
+  "source": [
+   "阅读精练"
   ]
  },
  {
@@ -12536,6 +12808,22 @@
   ]
  },
  {
+  "word": "deduction",
+  "ipa": "dɪˈdʌkʃn",
+  "tag": "",
+  "main": "扣除（额）；n. 推论",
+  "syn": "subtraction",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "Laid Off in the AI Boom, Still Betting on Tech"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "deepest",
   "ipa": "ˈdiːpɪst",
   "tag": "",
@@ -13280,6 +13568,22 @@
   "source": [
    "阅读精练",
    "B辑"
+  ]
+ },
+ {
+  "word": "depict",
+  "ipa": "dɪˈpɪkt",
+  "tag": "",
+  "main": "描绘，描画",
+  "syn": "portray",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "Signing the Language of AI"
+   }
+  ],
+  "source": [
+   "阅读精练"
   ]
  },
  {
@@ -14430,6 +14734,22 @@
   ]
  },
  {
+  "word": "disclaimer",
+  "ipa": "dɪsˈkleɪmə",
+  "tag": "",
+  "main": "免责声明",
+  "syn": "denial",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "A Grade 9 Overnight? The Ads That Promised Too Much"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "disclose",
   "ipa": "dɪsˈkləʊz",
   "tag": "",
@@ -14669,6 +14989,22 @@
   ]
  },
  {
+  "word": "disinformation",
+  "ipa": "ˌdɪsɪnfəˈmeɪʃn",
+  "tag": "",
+  "main": "虚假信息（故意散布的）；n. 误导性宣传",
+  "syn": "false information",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "Signing the Language of AI"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "dismiss",
   "ipa": "dɪsˈmɪs",
   "tag": "六级高频",
@@ -14686,6 +15022,22 @@
    {
     "date": "2026-11-26",
     "title": "Can AI Actually Help the Climate? Nations Want to Harness the Technology to Cut Emissions"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
+  "word": "dismissal",
+  "ipa": "dɪsˈmɪsl",
+  "tag": "",
+  "main": "解雇；n. 驳回，不予考虑",
+  "syn": "sacking",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "Laid Off in the AI Boom, Still Betting on Tech"
    }
   ],
   "source": [
@@ -14712,6 +15064,22 @@
   ],
   "source": [
    "B辑"
+  ]
+ },
+ {
+  "word": "displaced",
+  "ipa": "dɪsˈpleɪst",
+  "tag": "",
+  "main": "被取代的，失业流离的",
+  "syn": "uprooted",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "Laid Off in the AI Boom, Still Betting on Tech"
+   }
+  ],
+  "source": [
+   "阅读精练"
   ]
  },
  {
@@ -14746,6 +15114,22 @@
    {
     "date": "2026-12-04",
     "title": "A Thousand Hands Keep the Old Crafts Alive"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
+  "word": "disproportionately",
+  "ipa": "ˌdɪsprəˈpɔːʃənətli",
+  "tag": "",
+  "main": "不成比例地，过大地",
+  "syn": "unevenly",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "Protected, but No Longer Safe from Fire"
    }
   ],
   "source": [
@@ -15187,6 +15571,22 @@
   ]
  },
  {
+  "word": "dividend",
+  "ipa": "ˈdɪvɪdend",
+  "tag": "",
+  "main": "股息，红利；n. 被除数",
+  "syn": "payout",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "Laid Off in the AI Boom, Still Betting on Tech"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "doctoral",
   "ipa": "ˈdɒktərəl",
   "tag": "超纲词",
@@ -15347,6 +15747,22 @@
   ]
  },
  {
+  "word": "dopamine",
+  "ipa": "ˈdəʊpəmiːn",
+  "tag": "超纲词",
+  "main": "多巴胺",
+  "syn": "brain chemical",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "Sleep Runs in the Family"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "dormant",
   "ipa": "ˈdɔːmənt",
   "tag": "",
@@ -15416,6 +15832,22 @@
   ]
  },
  {
+  "word": "dough",
+  "ipa": "dəʊ",
+  "tag": "",
+  "main": "生面团",
+  "syn": "paste",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "A Cuisine, Not Just a Dish, Joins the Heritage List"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "downfall",
   "ipa": "dˈaʊnfɔːl",
   "tag": "",
@@ -15469,6 +15901,22 @@
   "from": [],
   "source": [
    "Roy核心词"
+  ]
+ },
+ {
+  "word": "downturn",
+  "ipa": "ˈdaʊntɜːn",
+  "tag": "",
+  "main": "低迷，衰退（经济）",
+  "syn": "slump",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "Laid Off in the AI Boom, Still Betting on Tech"
+   }
+  ],
+  "source": [
+   "阅读精练"
   ]
  },
  {
@@ -15551,6 +15999,22 @@
    {
     "date": "2026-12-15",
     "title": "When One Home in Four Faces the Water"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
+  "word": "drained",
+  "ipa": "dreɪnd",
+  "tag": "",
+  "main": "排干水的；adj. 筋疲力尽的",
+  "syn": "emptied",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "Protected, but No Longer Safe from Fire"
    }
   ],
   "source": [
@@ -15831,6 +16295,22 @@
   ]
  },
  {
+  "word": "drowsiness",
+  "ipa": "ˈdraʊzinəs",
+  "tag": "",
+  "main": "困倦，嗜睡",
+  "syn": "sleepiness",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "Sleep Runs in the Family"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "drowsy",
   "ipa": "ˈdraʊzi",
   "tag": "",
@@ -15990,6 +16470,22 @@
   "from": [],
   "source": [
    "Roy核心词"
+  ]
+ },
+ {
+  "word": "dyad",
+  "ipa": "ˈdaɪæd",
+  "tag": "超纲词",
+  "main": "二元组，一对（亲子等）",
+  "syn": "pair",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "Sleep Runs in the Family"
+   }
+  ],
+  "source": [
+   "阅读精练"
   ]
  },
  {
@@ -16625,6 +17121,38 @@
   ]
  },
  {
+  "word": "ember",
+  "ipa": "ˈembə",
+  "tag": "",
+  "main": "余烬，火星",
+  "syn": "glowing coal",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "Protected, but No Longer Safe from Fire"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
+  "word": "emblem",
+  "ipa": "ˈembləm",
+  "tag": "",
+  "main": "象征，标志",
+  "syn": "symbol",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "A Cuisine, Not Just a Dish, Joins the Heritage List"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "embodied",
   "ipa": "ɪmˈbɒdid",
   "tag": "超纲词",
@@ -16822,6 +17350,22 @@
   ]
  },
  {
+  "word": "emissions",
+  "ipa": "ɪˈmɪʃnz",
+  "tag": "",
+  "main": "排放物，排放量",
+  "syn": "releases",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "Protected, but No Longer Safe from Fire"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "emit",
   "ipa": "ɪˈmɪt",
   "tag": "六级高频",
@@ -16992,6 +17536,22 @@
   ],
   "source": [
    "B辑"
+  ]
+ },
+ {
+  "word": "empower",
+  "ipa": "ɪmˈpaʊə",
+  "tag": "",
+  "main": "赋予力量/权利，使能够",
+  "syn": "enable",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "Signing the Language of AI"
+   }
+  ],
+  "source": [
+   "阅读精练"
   ]
  },
  {
@@ -17167,6 +17727,22 @@
    {
     "date": "2026-11-26",
     "title": "Pregnancy Rewires the Brain - Scientists Are Finally Mapping It"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
+  "word": "endorsement",
+  "ipa": "ɪnˈdɔːsmənt",
+  "tag": "",
+  "main": "背书，代言，认可",
+  "syn": "backing",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "A Grade 9 Overnight? The Ads That Promised Too Much"
    }
   ],
   "source": [
@@ -19393,6 +19969,22 @@
   ]
  },
  {
+  "word": "fabricated",
+  "ipa": "ˈfæbrɪkeɪtɪd",
+  "tag": "",
+  "main": "捏造的，伪造的",
+  "syn": "invented",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "Signing the Language of AI"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "fabrication",
   "ipa": "ˌfæbrɪˈkeɪʃn",
   "tag": "超纲词",
@@ -19684,6 +20276,22 @@
    {
     "date": "2026-12-16",
     "title": "A Lock Tested Before the Thief Arrives"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
+  "word": "famine",
+  "ipa": "ˈfæmɪn",
+  "tag": "",
+  "main": "饥荒；n. 严重缺乏",
+  "syn": "starvation",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "Laid Off in the AI Boom, Still Betting on Tech"
    }
   ],
   "source": [
@@ -20108,6 +20716,22 @@
   ]
  },
  {
+  "word": "ferment",
+  "ipa": "fəˈment",
+  "tag": "",
+  "main": "发酵；n. 骚动",
+  "syn": "turn sour",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "A Cuisine, Not Just a Dish, Joins the Heritage List"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "fermentation",
   "ipa": "ˌfɜːmenˈteɪʃn",
   "tag": "超纲词",
@@ -20388,6 +21012,38 @@
   ]
  },
  {
+  "word": "fingerspell",
+  "ipa": "ˈfɪŋɡəspel",
+  "tag": "超纲词",
+  "main": "用手指逐字母拼出（手语）",
+  "syn": "spell out",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "Signing the Language of AI"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
+  "word": "firebreak",
+  "ipa": "ˈfaɪəbreɪk",
+  "tag": "",
+  "main": "防火带，防火隔离带",
+  "syn": "fire line",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "Protected, but No Longer Safe from Fire"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "firing",
   "ipa": "ˈfaɪərɪŋ",
   "tag": "",
@@ -20564,6 +21220,22 @@
    {
     "date": "2026-12-11",
     "title": "The Amazon's Record Low — and the Smoke That Followed"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
+  "word": "flashcard",
+  "ipa": "ˈflæʃkɑːd",
+  "tag": "",
+  "main": "抽认卡，单词卡",
+  "syn": "study card",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "A Grade 9 Overnight? The Ads That Promised Too Much"
    }
   ],
   "source": [
@@ -21003,6 +21675,22 @@
   ],
   "source": [
    "B辑"
+  ]
+ },
+ {
+  "word": "footnote",
+  "ipa": "ˈfʊtnəʊt",
+  "tag": "",
+  "main": "脚注",
+  "syn": "note",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "A Grade 9 Overnight? The Ads That Promised Too Much"
+   }
+  ],
+  "source": [
+   "阅读精练"
   ]
  },
  {
@@ -21787,6 +22475,22 @@
   ]
  },
  {
+  "word": "fuel",
+  "ipa": "ˈfjuːəl",
+  "tag": "",
+  "main": "燃料；v. 助长，加剧",
+  "syn": "combustible material",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "Protected, but No Longer Safe from Fire"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "fume",
   "ipa": "fjuːm",
   "tag": "",
@@ -22053,6 +22757,22 @@
    {
     "date": "2026-12-16",
     "title": "A Greener City Is Not Green Everywhere"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
+  "word": "garnish",
+  "ipa": "ˈɡɑːnɪʃ",
+  "tag": "",
+  "main": "给（菜）加装饰配菜；n. 装饰配菜",
+  "syn": "decorate",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "A Cuisine, Not Just a Dish, Joins the Heritage List"
    }
   ],
   "source": [
@@ -22402,6 +23122,22 @@
   ]
  },
  {
+  "word": "gimmick",
+  "ipa": "ˈɡɪmɪk",
+  "tag": "",
+  "main": "噱头，花招",
+  "syn": "trick",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "A Grade 9 Overnight? The Ads That Promised Too Much"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "glacier",
   "ipa": "ˈglæsiə",
   "tag": "",
@@ -22476,6 +23212,22 @@
    {
     "date": "2026-12-10",
     "title": "The Big Stay: Why Nobody Is Quitting Any More"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
+  "word": "glossary",
+  "ipa": "ˈɡlɒsəri",
+  "tag": "",
+  "main": "词汇表，术语表",
+  "syn": "word list",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "Signing the Language of AI"
    }
   ],
   "source": [
@@ -22764,6 +23516,22 @@
    {
     "date": "2026-12-04",
     "title": "Wolves Are Back in the Netherlands — and Not Everyone Is Pleased"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
+  "word": "grazing",
+  "ipa": "ˈɡreɪzɪŋ",
+  "tag": "",
+  "main": "放牧（地）",
+  "syn": "pasturing",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "Protected, but No Longer Safe from Fire"
    }
   ],
   "source": [
@@ -23664,6 +24432,22 @@
   ]
  },
  {
+  "word": "heathland",
+  "ipa": "ˈhiːθlænd",
+  "tag": "超纲词",
+  "main": "石楠荒原",
+  "syn": "heath",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "Protected, but No Longer Safe from Fire"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "hectare",
   "ipa": "ˈhekteə",
   "tag": "超纲词",
@@ -24018,6 +24802,22 @@
   "source": [
    "我的单词",
    "B辑"
+  ]
+ },
+ {
+  "word": "hippocampus",
+  "ipa": "ˌhɪpəˈkæmpəs",
+  "tag": "超纲词",
+  "main": "海马体（脑中记忆区）",
+  "syn": "memory centre",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "Sleep Runs in the Family"
+   }
+  ],
+  "source": [
+   "阅读精练"
   ]
  },
  {
@@ -24566,6 +25366,38 @@
   ]
  },
  {
+  "word": "hype",
+  "ipa": "haɪp",
+  "tag": "",
+  "main": "大肆炒作，宣传噱头；v. 炒作",
+  "syn": "publicity",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "A Grade 9 Overnight? The Ads That Promised Too Much"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
+  "word": "hypothesis",
+  "ipa": "haɪˈpɒθəsɪs",
+  "tag": "",
+  "main": "假设",
+  "syn": "assumption",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "Sleep Runs in the Family"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "ideal",
   "ipa": "aɪˈdɪəl",
   "tag": "六级高频",
@@ -24591,6 +25423,22 @@
    {
     "date": "2026-12-12",
     "title": "Solid-State Batteries Finally Reach the Factory Floor"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
+  "word": "identifiable",
+  "ipa": "aɪˌdentɪˈfaɪəbl",
+  "tag": "",
+  "main": "可识别的，可辨认的",
+  "syn": "recognisable",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "A Grade 9 Overnight? The Ads That Promised Too Much"
    }
   ],
   "source": [
@@ -24943,6 +25791,22 @@
   ]
  },
  {
+  "word": "impersonate",
+  "ipa": "ɪmˈpɜːsəneɪt",
+  "tag": "",
+  "main": "冒充，模仿（某人）",
+  "syn": "pretend to be",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "Signing the Language of AI"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "implement",
   "ipa": "ˈɪmplɪment",
   "tag": "六级高频",
@@ -25061,6 +25925,22 @@
    {
     "date": "2026-12-13",
     "title": "England to Ease the Pressure of School Inspections"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
+  "word": "improvise",
+  "ipa": "ˈɪmprəvaɪz",
+  "tag": "",
+  "main": "临时自创，即兴发挥",
+  "syn": "make up on the spot",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "Signing the Language of AI"
    }
   ],
   "source": [
@@ -25495,6 +26375,22 @@
    "阅读精练",
    "Roy核心词",
    "B辑"
+  ]
+ },
+ {
+  "word": "inferno",
+  "ipa": "ɪnˈfɜːnəʊ",
+  "tag": "",
+  "main": "火海，地狱般的大火",
+  "syn": "raging fire",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "Protected, but No Longer Safe from Fire"
+   }
+  ],
+  "source": [
+   "阅读精练"
   ]
  },
  {
@@ -25948,6 +26844,22 @@
   "source": [
    "阅读精练",
    "B辑"
+  ]
+ },
+ {
+  "word": "inscribe",
+  "ipa": "ɪnˈskraɪb",
+  "tag": "",
+  "main": "列入（名录），铭刻",
+  "syn": "enrol",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "A Cuisine, Not Just a Dish, Joins the Heritage List"
+   }
+  ],
+  "source": [
+   "阅读精练"
   ]
  },
  {
@@ -26560,6 +27472,22 @@
   ]
  },
  {
+  "word": "intensity",
+  "ipa": "ɪnˈtensəti",
+  "tag": "",
+  "main": "强度，烈度",
+  "syn": "strength",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "Protected, but No Longer Safe from Fire"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "intensive",
   "ipa": "ɪnˈtensɪv",
   "tag": "六级高频",
@@ -26637,6 +27565,22 @@
   ]
  },
  {
+  "word": "interconnected",
+  "ipa": "ˌɪntəkəˈnektɪd",
+  "tag": "",
+  "main": "相互关联的",
+  "syn": "linked",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "Sleep Runs in the Family"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "interdisciplinary",
   "ipa": "ˌɪntəˈdɪsəplɪnəri",
   "tag": "超纲词",
@@ -26696,6 +27640,22 @@
   ]
  },
  {
+  "word": "internalizing",
+  "ipa": "ɪnˈtɜːnəlaɪzɪŋ",
+  "tag": "超纲词",
+  "main": "内化（症状，如焦虑抑郁）",
+  "syn": "inward-directed",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "Sleep Runs in the Family"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "international",
   "ipa": "ˌɪntəˈnæʃnəl",
   "tag": "六级高频",
@@ -26726,6 +27686,22 @@
   ],
   "source": [
    "B辑"
+  ]
+ },
+ {
+  "word": "interpreter",
+  "ipa": "ɪnˈtɜːprɪtə",
+  "tag": "",
+  "main": "口译员，手语翻译；n. 解释者",
+  "syn": "translator",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "Signing the Language of AI"
+   }
+  ],
+  "source": [
+   "阅读精练"
   ]
  },
  {
@@ -27201,6 +28177,22 @@
   ]
  },
  {
+  "word": "jargon",
+  "ipa": "ˈdʒɑːɡən",
+  "tag": "",
+  "main": "行话，术语（难懂的专业用语）",
+  "syn": "specialist language",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "Signing the Language of AI"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "job",
   "ipa": "dʒɒb",
   "tag": "",
@@ -27461,6 +28453,22 @@
   ]
  },
  {
+  "word": "knead",
+  "ipa": "niːd",
+  "tag": "",
+  "main": "揉（面团）；v. 按摩",
+  "syn": "work dough",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "A Cuisine, Not Just a Dish, Joins the Heritage List"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "knowledge",
   "ipa": "ˈnɒlɪdʒ",
   "tag": "六级高频",
@@ -27556,6 +28564,22 @@
    {
     "date": "2026-12-08",
     "title": "AI Is Reshaping the First Rung of the Career Ladder"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
+  "word": "ladle",
+  "ipa": "ˈleɪdl",
+  "tag": "",
+  "main": "长柄勺；v. 用勺盛",
+  "syn": "scoop",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "A Cuisine, Not Just a Dish, Joins the Heritage List"
    }
   ],
   "source": [
@@ -28150,6 +29174,22 @@
   ]
  },
  {
+  "word": "lexicon",
+  "ipa": "ˈleksɪkən",
+  "tag": "",
+  "main": "词库，全部词汇；n. 词典",
+  "syn": "vocabulary",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "Signing the Language of AI"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "liability",
   "ipa": "ˌlaɪəˈbɪləti",
   "tag": "六级高频",
@@ -28391,6 +29431,22 @@
   ]
  },
  {
+  "word": "linguist",
+  "ipa": "ˈlɪŋɡwɪst",
+  "tag": "",
+  "main": "语言学家；n. 通晓多门语言的人",
+  "syn": "language expert",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "Signing the Language of AI"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "link",
   "ipa": "lɪŋk",
   "tag": "六级高频",
@@ -28469,6 +29525,22 @@
   "source": [
    "阅读精练",
    "B辑"
+  ]
+ },
+ {
+  "word": "literal",
+  "ipa": "ˈlɪtərəl",
+  "tag": "",
+  "main": "字面的，按原义的；adj. 逐字的",
+  "syn": "exact",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "Signing the Language of AI"
+   }
+  ],
+  "source": [
+   "阅读精练"
   ]
  },
  {
@@ -28789,6 +29861,22 @@
   ],
   "source": [
    "B辑"
+  ]
+ },
+ {
+  "word": "longitudinal",
+  "ipa": "ˌlɒndʒɪˈtjuːdɪnəl",
+  "tag": "",
+  "main": "纵向的，长期追踪的",
+  "syn": "long-term",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "Sleep Runs in the Family"
+   }
+  ],
+  "source": [
+   "阅读精练"
   ]
  },
  {
@@ -29181,6 +30269,22 @@
   ]
  },
  {
+  "word": "malpractice",
+  "ipa": "ˌmælˈpræktɪs",
+  "tag": "",
+  "main": "不当行为，舞弊",
+  "syn": "misconduct",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "A Grade 9 Overnight? The Ads That Promised Too Much"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "manageable",
   "ipa": "ˈmænɪdʒəbəl",
   "tag": "",
@@ -29427,6 +30531,38 @@
   "source": [
    "阅读精练",
    "B辑"
+  ]
+ },
+ {
+  "word": "marginal",
+  "ipa": "ˈmɑːdʒɪnəl",
+  "tag": "",
+  "main": "边际的，不重要的；adj. 边缘的",
+  "syn": "minor",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "Protected, but No Longer Safe from Fire"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
+  "word": "marginalise",
+  "ipa": "ˈmɑːdʒɪnəlaɪz",
+  "tag": "",
+  "main": "使边缘化，排斥",
+  "syn": "exclude",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "Signing the Language of AI"
+   }
+  ],
+  "source": [
+   "阅读精练"
   ]
  },
  {
@@ -30009,6 +31145,22 @@
   ]
  },
  {
+  "word": "megafire",
+  "ipa": "ˈmeɡəfaɪə",
+  "tag": "超纲词",
+  "main": "特大火灾（烧毁面积逾万公顷）",
+  "syn": "huge wildfire",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "Protected, but No Longer Safe from Fire"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "melatonin",
   "ipa": "ˌmeləˈtəʊnɪn",
   "tag": "超纲词",
@@ -30537,6 +31689,22 @@
   ]
  },
  {
+  "word": "mimic",
+  "ipa": "ˈmɪmɪk",
+  "tag": "",
+  "main": "模仿；adj. 模仿的",
+  "syn": "imitate",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "Signing the Language of AI"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "minimal",
   "ipa": "ˈmɪnɪml",
   "tag": "六级高频",
@@ -30680,6 +31848,22 @@
   "source": [
    "阅读精练",
    "B辑"
+  ]
+ },
+ {
+  "word": "misleading",
+  "ipa": "ˌmɪsˈliːdɪŋ",
+  "tag": "",
+  "main": "误导的，欺骗性的",
+  "syn": "deceptive",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "A Grade 9 Overnight? The Ads That Promised Too Much"
+   }
+  ],
+  "source": [
+   "阅读精练"
   ]
  },
  {
@@ -31122,6 +32306,22 @@
   "source": [
    "阅读精练",
    "B辑"
+  ]
+ },
+ {
+  "word": "moodiness",
+  "ipa": "ˈmuːdinəs",
+  "tag": "",
+  "main": "情绪多变，闷闷不乐",
+  "syn": "irritability",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "Sleep Runs in the Family"
+   }
+  ],
+  "source": [
+   "阅读精练"
   ]
  },
  {
@@ -31889,6 +33089,22 @@
   ]
  },
  {
+  "word": "neurotransmitter",
+  "ipa": "ˌnjʊərəʊtrænzˈmɪtə",
+  "tag": "超纲词",
+  "main": "神经递质",
+  "syn": "chemical messenger",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "Sleep Runs in the Family"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "newcomer",
   "ipa": "ˈnjuːkʌmə(r)",
   "tag": "",
@@ -31961,6 +33177,22 @@
   ]
  },
  {
+  "word": "nightmare",
+  "ipa": "ˈnaɪtmeə",
+  "tag": "",
+  "main": "噩梦；n. 令人恐惧的经历",
+  "syn": "bad dream",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "Sleep Runs in the Family"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "nodule",
   "ipa": "ˈnɒdjuːl",
   "tag": "超纲词",
@@ -31970,6 +33202,22 @@
    {
     "date": "2026-12-05",
     "title": "The Courts Push Back Against Deep-Sea Mining"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
+  "word": "nomination",
+  "ipa": "ˌnɒmɪˈneɪʃn",
+  "tag": "",
+  "main": "提名，申报项目",
+  "syn": "proposal",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "A Cuisine, Not Just a Dish, Joins the Heritage List"
    }
   ],
   "source": [
@@ -32112,6 +33360,22 @@
    {
     "date": "2026-12-12",
     "title": "How Chinese Tea Took Over the World's Cafés"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
+  "word": "nuance",
+  "ipa": "ˈnjuːɑːns",
+  "tag": "",
+  "main": "细微差别",
+  "syn": "subtle difference",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "Signing the Language of AI"
    }
   ],
   "source": [
@@ -32521,6 +33785,22 @@
    {
     "date": "2026-11-26",
     "title": "Can AI Actually Help the Climate? Nations Want to Harness the Technology to Cut Emissions"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
+  "word": "offshore",
+  "ipa": "ˌɒfˈʃɔː",
+  "tag": "",
+  "main": "转移到海外（生产/岗位）；adj. 近海的",
+  "syn": "move abroad",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "Laid Off in the AI Boom, Still Betting on Tech"
    }
   ],
   "source": [
@@ -33332,6 +34612,22 @@
   ]
  },
  {
+  "word": "outsource",
+  "ipa": "ˈaʊtsɔːs",
+  "tag": "",
+  "main": "外包",
+  "syn": "contract out",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "Laid Off in the AI Boom, Still Betting on Tech"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "outsourcing",
   "ipa": "ˈaʊtsɔːsɪŋ",
   "tag": "超纲词",
@@ -33492,6 +34788,22 @@
   ]
  },
  {
+  "word": "overhead",
+  "ipa": "ˈəʊvəhed",
+  "tag": "",
+  "main": "经常开支，管理费用；adj. 头顶的",
+  "syn": "running costs",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "Laid Off in the AI Boom, Still Betting on Tech"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "overlook",
   "ipa": "ˌəʊvəˈlʊk",
   "tag": "",
@@ -33506,6 +34818,22 @@
   ],
   "source": [
    "B辑"
+  ]
+ },
+ {
+  "word": "overnight",
+  "ipa": "ˌəʊvəˈnaɪt",
+  "tag": "",
+  "main": "一夜之间；adj. 夜间的；adv. 在夜间",
+  "syn": "in one night",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "A Grade 9 Overnight? The Ads That Promised Too Much"
+   }
+  ],
+  "source": [
+   "阅读精练"
   ]
  },
  {
@@ -34575,6 +35903,22 @@
   ]
  },
  {
+  "word": "payslip",
+  "ipa": "ˈpeɪslɪp",
+  "tag": "",
+  "main": "工资单",
+  "syn": "pay stub",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "Laid Off in the AI Boom, Still Betting on Tech"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "peak",
   "ipa": "piːk",
   "tag": "六级高频",
@@ -34622,6 +35966,22 @@
   ]
  },
  {
+  "word": "peatland",
+  "ipa": "ˈpiːtlænd",
+  "tag": "超纲词",
+  "main": "泥炭地",
+  "syn": "peat bog",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "Protected, but No Longer Safe from Fire"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "pedagogy",
   "ipa": "ˈpedəgɒdʒi",
   "tag": "超纲词",
@@ -34647,6 +36007,22 @@
    {
     "date": "2026-12-11",
     "title": "When AI Writes the Essay, Who Gets the Degree?"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
+  "word": "penalty",
+  "ipa": "ˈpenəlti",
+  "tag": "",
+  "main": "处罚，罚金；n. 点球",
+  "syn": "punishment",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "A Grade 9 Overnight? The Ads That Promised Too Much"
    }
   ],
   "source": [
@@ -35336,6 +36712,22 @@
   ]
  },
  {
+  "word": "pickle",
+  "ipa": "ˈpɪkl",
+  "tag": "",
+  "main": "腌制；n. 泡菜；困境",
+  "syn": "preserve in vinegar",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "A Cuisine, Not Just a Dish, Joins the Heritage List"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "picture",
   "ipa": "ˈpɪktʃə",
   "tag": "",
@@ -35614,6 +37006,22 @@
   "source": [
    "阅读精练",
    "B辑"
+  ]
+ },
+ {
+  "word": "platter",
+  "ipa": "ˈplætə",
+  "tag": "",
+  "main": "大浅盘，一盘（菜）",
+  "syn": "large plate",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "A Cuisine, Not Just a Dish, Joins the Heritage List"
+   }
+  ],
+  "source": [
+   "阅读精练"
   ]
  },
  {
@@ -37120,6 +38528,22 @@
   ]
  },
  {
+  "word": "probation",
+  "ipa": "prəˈbeɪʃn",
+  "tag": "",
+  "main": "试用期；n. 缓刑",
+  "syn": "trial period",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "Laid Off in the AI Boom, Still Betting on Tech"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "probe",
   "ipa": "prəʊb",
   "tag": "六级高频",
@@ -37931,6 +39355,22 @@
   ]
  },
  {
+  "word": "pungent",
+  "ipa": "ˈpʌndʒənt",
+  "tag": "",
+  "main": "辛辣刺鼻的；adj. 尖锐的（言辞）",
+  "syn": "sharp",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "A Cuisine, Not Just a Dish, Joins the Heritage List"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "punishment",
   "ipa": "ˈpʌnɪʃmənt",
   "tag": "",
@@ -38359,6 +39799,22 @@
    {
     "date": "2026-12-10",
     "title": "The Big Stay: Why Nobody Is Quitting Any More"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
+  "word": "quota",
+  "ipa": "ˈkwəʊtə",
+  "tag": "",
+  "main": "配额，指标",
+  "syn": "allowance",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "Laid Off in the AI Boom, Still Betting on Tech"
    }
   ],
   "source": [
@@ -41308,6 +42764,22 @@
   ]
  },
  {
+  "word": "restlessness",
+  "ipa": "ˈrestləsnəs",
+  "tag": "",
+  "main": "不安，坐立不安",
+  "syn": "agitation",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "Sleep Runs in the Family"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "restoration",
   "ipa": "ˌrestəˈreɪʃn",
   "tag": "",
@@ -41473,6 +42945,22 @@
   ]
  },
  {
+  "word": "restructure",
+  "ipa": "ˌriːˈstrʌktʃə",
+  "tag": "",
+  "main": "重组，改组",
+  "syn": "reorganise",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "Laid Off in the AI Boom, Still Betting on Tech"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "restructuring",
   "ipa": "ˌriːˈstrʌktʃərɪŋ",
   "tag": "超纲词",
@@ -41625,6 +43113,38 @@
   ],
   "source": [
    "B辑"
+  ]
+ },
+ {
+  "word": "retract",
+  "ipa": "rɪˈtrækt",
+  "tag": "",
+  "main": "撤回（说法），收回",
+  "syn": "withdraw",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "A Grade 9 Overnight? The Ads That Promised Too Much"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
+  "word": "retrain",
+  "ipa": "ˌriːˈtreɪn",
+  "tag": "",
+  "main": "接受再培训，重新培训",
+  "syn": "learn new skills",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "Laid Off in the AI Boom, Still Betting on Tech"
+   }
+  ],
+  "source": [
+   "阅读精练"
   ]
  },
  {
@@ -42400,6 +43920,22 @@
   ]
  },
  {
+  "word": "rote",
+  "ipa": "rəʊt",
+  "tag": "",
+  "main": "死记硬背（by rote 机械地）",
+  "syn": "memorisation",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "A Grade 9 Overnight? The Ads That Promised Too Much"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "roughly",
   "ipa": "ˈrʌfli",
   "tag": "六级高频",
@@ -42563,6 +44099,38 @@
   ]
  },
  {
+  "word": "ruling",
+  "ipa": "ˈruːlɪŋ",
+  "tag": "",
+  "main": "裁定，裁决；adj. 统治的",
+  "syn": "decision",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "A Grade 9 Overnight? The Ads That Promised Too Much"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
+  "word": "rumination",
+  "ipa": "ˌruːmɪˈneɪʃn",
+  "tag": "",
+  "main": "反刍式思虑，反复琢磨",
+  "syn": "brooding",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "Sleep Runs in the Family"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "rumour",
   "ipa": "ˈruːmə(r)",
   "tag": "六级高频",
@@ -42648,6 +44216,22 @@
   ],
   "source": [
    "B辑"
+  ]
+ },
+ {
+  "word": "résumé",
+  "ipa": "ˈrezjuːmeɪ",
+  "tag": "",
+  "main": "简历；n. 摘要",
+  "syn": "CV",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "Laid Off in the AI Boom, Still Betting on Tech"
+   }
+  ],
+  "source": [
+   "阅读精练"
   ]
  },
  {
@@ -43004,6 +44588,22 @@
   ]
  },
  {
+  "word": "savoury",
+  "ipa": "ˈseɪvəri",
+  "tag": "",
+  "main": "咸香的，美味的；n. 咸味小吃",
+  "syn": "salty",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "A Cuisine, Not Just a Dish, Joins the Heritage List"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "scaffold",
   "ipa": "ˈskæfəʊld",
   "tag": "超纲词",
@@ -43049,6 +44649,22 @@
   "source": [
    "阅读精练",
    "B辑"
+  ]
+ },
+ {
+  "word": "scallion",
+  "ipa": "ˈskæliən",
+  "tag": "",
+  "main": "葱，小葱",
+  "syn": "spring onion",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "A Cuisine, Not Just a Dish, Joins the Heritage List"
+   }
+  ],
+  "source": [
+   "阅读精练"
   ]
  },
  {
@@ -43344,6 +44960,22 @@
   ]
  },
  {
+  "word": "scorched",
+  "ipa": "skɔːtʃt",
+  "tag": "",
+  "main": "烧焦的，烤干的",
+  "syn": "burnt",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "Protected, but No Longer Safe from Fire"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "score",
   "ipa": "skɔː",
   "tag": "熟词僻义",
@@ -43433,6 +45065,22 @@
   ],
   "source": [
    "B辑"
+  ]
+ },
+ {
+  "word": "scrub",
+  "ipa": "skrʌb",
+  "tag": "",
+  "main": "灌木丛；v. 擦洗",
+  "syn": "brushwood",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "Protected, but No Longer Safe from Fire"
+   }
+  ],
+  "source": [
+   "阅读精练"
   ]
  },
  {
@@ -43919,6 +45567,22 @@
   ]
  },
  {
+  "word": "seniority",
+  "ipa": "ˌsiːniˈɒrəti",
+  "tag": "",
+  "main": "长幼次序，资历",
+  "syn": "rank by age",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "A Cuisine, Not Just a Dish, Joins the Heritage List"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "sensing",
   "ipa": "ˈsensɪŋ",
   "tag": "",
@@ -44045,6 +45709,22 @@
   ]
  },
  {
+  "word": "serotonin",
+  "ipa": "ˌserəˈtəʊnɪn",
+  "tag": "超纲词",
+  "main": "血清素（神经递质）",
+  "syn": "brain chemical",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "Sleep Runs in the Family"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "servant",
   "ipa": "ˈsɜːvənt",
   "tag": "",
@@ -44125,6 +45805,22 @@
    {
     "date": "2026-12-15",
     "title": "When One Home in Four Faces the Water"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
+  "word": "severance",
+  "ipa": "ˈsevərəns",
+  "tag": "",
+  "main": "遣散费；n. 断绝，分离",
+  "syn": "dismissal pay",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "Laid Off in the AI Boom, Still Betting on Tech"
    }
   ],
   "source": [
@@ -44399,6 +46095,22 @@
   ]
  },
  {
+  "word": "shepherd",
+  "ipa": "ˈʃepəd",
+  "tag": "",
+  "main": "牧羊人；v. 引导，带领",
+  "syn": "herdsman",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "Protected, but No Longer Safe from Fire"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "shield",
   "ipa": "ʃiːld",
   "tag": "",
@@ -44609,6 +46321,22 @@
    {
     "date": "2026-12-17",
     "title": "When a University Runs Out of Money"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
+  "word": "shorthand",
+  "ipa": "ˈʃɔːthænd",
+  "tag": "",
+  "main": "简略说法，速记（法）；adj. 简略的",
+  "syn": "abbreviation",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "Signing the Language of AI"
    }
   ],
   "source": [
@@ -44961,6 +46689,22 @@
   ]
  },
  {
+  "word": "simmer",
+  "ipa": "ˈsɪmə",
+  "tag": "",
+  "main": "慢炖，煨；v. 即将爆发",
+  "syn": "cook gently",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "A Cuisine, Not Just a Dish, Joins the Heritage List"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "simplistically",
   "ipa": "sɪmˈplɪstɪkli",
   "tag": "",
@@ -45096,6 +46840,22 @@
   ]
  },
  {
+  "word": "sleeplessness",
+  "ipa": "ˈsliːpləsnəs",
+  "tag": "",
+  "main": "失眠，睡不着",
+  "syn": "insomnia",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "Sleep Runs in the Family"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "slice",
   "ipa": "slaɪs",
   "tag": "六级高频",
@@ -45177,6 +46937,22 @@
   ]
  },
  {
+  "word": "smallprint",
+  "ipa": "ˈsmɔːlprɪnt",
+  "tag": "",
+  "main": "（合同等）小字条款，细则",
+  "syn": "fine print",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "A Grade 9 Overnight? The Ads That Promised Too Much"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "smartphone",
   "ipa": "ˈsmɑːtfəʊn",
   "tag": "",
@@ -45186,6 +46962,22 @@
    {
     "date": "2026-12-12",
     "title": "How Chinese Tea Took Over the World's Cafés"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
+  "word": "smoulder",
+  "ipa": "ˈsməʊldə",
+  "tag": "",
+  "main": "阴燃，闷烧；v. 压抑着（情感）",
+  "syn": "burn slowly",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "Protected, but No Longer Safe from Fire"
    }
   ],
   "source": [
@@ -45976,6 +47768,22 @@
   ]
  },
  {
+  "word": "sponsorship",
+  "ipa": "ˈspɒnsəʃɪp",
+  "tag": "",
+  "main": "赞助（关系）",
+  "syn": "backing",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "A Grade 9 Overnight? The Ads That Promised Too Much"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "spot",
   "ipa": "spɒt",
   "tag": "熟词僻义",
@@ -46421,6 +48229,22 @@
   ]
  },
  {
+  "word": "standardise",
+  "ipa": "ˈstændədaɪz",
+  "tag": "",
+  "main": "使标准化，统一",
+  "syn": "unify",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "Signing the Language of AI"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "staple",
   "ipa": "ˈsteɪpəl",
   "tag": "熟词僻义",
@@ -46703,6 +48527,22 @@
    {
     "date": "2026-12-10",
     "title": "Why Are Boys Falling Behind at School?"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
+  "word": "stew",
+  "ipa": "stjuː",
+  "tag": "",
+  "main": "炖菜；v. 炖，焖",
+  "syn": "slow-cooked dish",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "A Cuisine, Not Just a Dish, Joins the Heritage List"
    }
   ],
   "source": [
@@ -47059,6 +48899,22 @@
    {
     "date": "2026-12-15",
     "title": "When One Home in Four Faces the Water"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
+  "word": "stratified",
+  "ipa": "ˈstrætɪfaɪd",
+  "tag": "",
+  "main": "分层的，分级的",
+  "syn": "layered",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "Sleep Runs in the Family"
    }
   ],
   "source": [
@@ -47533,6 +49389,22 @@
   ]
  },
  {
+  "word": "subscription",
+  "ipa": "səbˈskrɪpʃn",
+  "tag": "",
+  "main": "订阅（费）",
+  "syn": "membership",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "A Grade 9 Overnight? The Ads That Promised Too Much"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "subsequent",
   "ipa": "ˈsʌbsɪkwənt",
   "tag": "",
@@ -47632,6 +49504,22 @@
    {
     "date": "2026-11-28",
     "title": "Plastic litter turns a turtle paradise into a deadly trap"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
+  "word": "substantiate",
+  "ipa": "səbˈstænʃieɪt",
+  "tag": "",
+  "main": "证实，证明（说法属实）",
+  "syn": "prove",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "A Grade 9 Overnight? The Ads That Promised Too Much"
    }
   ],
   "source": [
@@ -48664,6 +50552,22 @@
   ]
  },
  {
+  "word": "syllabus",
+  "ipa": "ˈsɪləbəs",
+  "tag": "",
+  "main": "教学大纲，课程提纲",
+  "syn": "course outline",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "A Grade 9 Overnight? The Ads That Promised Too Much"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "symbiosis",
   "ipa": "ˌsɪmbaɪˈəʊsɪs",
   "tag": "超纲词",
@@ -48936,6 +50840,22 @@
    {
     "date": "2026-11-28",
     "title": "Will a social media ban help young minds? Britain is preparing to find out"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
+  "word": "takeover",
+  "ipa": "ˈteɪkəʊvə",
+  "tag": "",
+  "main": "收购，接管",
+  "syn": "acquisition",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "Laid Off in the AI Boom, Still Betting on Tech"
    }
   ],
   "source": [
@@ -49254,6 +51174,22 @@
   ]
  },
  {
+  "word": "telework",
+  "ipa": "ˈteliwɜːk",
+  "tag": "",
+  "main": "远程办公",
+  "syn": "work remotely",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "Laid Off in the AI Boom, Still Betting on Tech"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "temperate",
   "ipa": "ˈtemprət",
   "tag": "",
@@ -49541,6 +51477,22 @@
   ]
  },
  {
+  "word": "testimonial",
+  "ipa": "ˌtestɪˈməʊniəl",
+  "tag": "",
+  "main": "推荐信，用户评价；adj. 证明的",
+  "syn": "endorsement",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "A Grade 9 Overnight? The Ads That Promised Too Much"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "textbook",
   "ipa": "ˈtekstbʊk",
   "tag": "",
@@ -49734,6 +51686,22 @@
    {
     "date": "2026-12-14",
     "title": "Why a Regular Bedtime May Matter as Much as Eight Hours of Sleep"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
+  "word": "thicket",
+  "ipa": "ˈθɪkɪt",
+  "tag": "",
+  "main": "灌木丛，密林",
+  "syn": "dense bushes",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "Protected, but No Longer Safe from Fire"
    }
   ],
   "source": [
@@ -50095,6 +52063,22 @@
   ]
  },
  {
+  "word": "tinderbox",
+  "ipa": "ˈtɪndəbɒks",
+  "tag": "",
+  "main": "火药桶，一触即发的局面/地方",
+  "syn": "powder keg",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "Protected, but No Longer Safe from Fire"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "tiny",
   "ipa": "tˈaɪni",
   "tag": "",
@@ -50146,6 +52130,22 @@
   "from": [],
   "source": [
    "Roy核心词"
+  ]
+ },
+ {
+  "word": "toast",
+  "ipa": "təʊst",
+  "tag": "",
+  "main": "敬酒，祝酒；n. 烤面包片；v. 烘烤",
+  "syn": "drink to",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "A Cuisine, Not Just a Dish, Joins the Heritage List"
+   }
+  ],
+  "source": [
+   "阅读精练"
   ]
  },
  {
@@ -51435,6 +53435,22 @@
   ]
  },
  {
+  "word": "umami",
+  "ipa": "uːˈmɑːmi",
+  "tag": "超纲词",
+  "main": "鲜味",
+  "syn": "savoury taste",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "A Cuisine, Not Just a Dish, Joins the Heritage List"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "uncertain",
   "ipa": "ʌnˈsɜːtn",
   "tag": "",
@@ -51579,6 +53595,22 @@
   "from": [],
   "source": [
    "Roy核心词"
+  ]
+ },
+ {
+  "word": "undergrowth",
+  "ipa": "ˈʌndəɡrəʊθ",
+  "tag": "",
+  "main": "林下植被，矮树丛",
+  "syn": "underbrush",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "Protected, but No Longer Safe from Fire"
+   }
+  ],
+  "source": [
+   "阅读精练"
   ]
  },
  {
@@ -51991,6 +54023,22 @@
   ],
   "source": [
    "B辑"
+  ]
+ },
+ {
+  "word": "unrealistic",
+  "ipa": "ˌʌnrɪəˈlɪstɪk",
+  "tag": "",
+  "main": "不切实际的",
+  "syn": "impractical",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "A Grade 9 Overnight? The Ads That Promised Too Much"
+   }
+  ],
+  "source": [
+   "阅读精练"
   ]
  },
  {
@@ -52597,6 +54645,22 @@
   ]
  },
  {
+  "word": "variant",
+  "ipa": "ˈveəriənt",
+  "tag": "",
+  "main": "变体，变种；adj. 不同的",
+  "syn": "version",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "Signing the Language of AI"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "variation",
   "ipa": "ˌveəriˈeɪʃn",
   "tag": "六级高频",
@@ -53137,6 +55201,22 @@
   ],
   "source": [
    "B辑"
+  ]
+ },
+ {
+  "word": "visualise",
+  "ipa": "ˈvɪʒuəlaɪz",
+  "tag": "",
+  "main": "使形象化，想象",
+  "syn": "picture",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "Signing the Language of AI"
+   }
+  ],
+  "source": [
+   "阅读精练"
   ]
  },
  {
@@ -54331,6 +56411,22 @@
   ]
  },
  {
+  "word": "withdrawal",
+  "ipa": "wɪðˈdrɔːəl",
+  "tag": "",
+  "main": "退缩，戒断；n. 撤回",
+  "syn": "retreat",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "Sleep Runs in the Family"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
   "word": "withhold",
   "ipa": "wɪðˈhəʊld",
   "tag": "",
@@ -54387,6 +56483,22 @@
    {
     "date": "2026-12-08",
     "title": "Gaia's New Map Charts Two Billion Stars"
+   }
+  ],
+  "source": [
+   "阅读精练"
+  ]
+ },
+ {
+  "word": "wok",
+  "ipa": "wɒk",
+  "tag": "",
+  "main": "炒锅",
+  "syn": "cooking pan",
+  "from": [
+   {
+    "date": "2026-12-18",
+    "title": "A Cuisine, Not Just a Dish, Joins the Heritage List"
    }
   ],
   "source": [
