@@ -15,6 +15,8 @@
 --shadow-4:0 16px 36px rgba(90,64,32,.17),0 3px 8px rgba(90,64,32,.08);
 --ease-spring:cubic-bezier(.34,1.4,.4,1);--ease-3:cubic-bezier(.25,0,.3,1)}
 *{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+#gameMount button,#gameMount select{white-space:nowrap;flex:none}
 body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
 background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;position:relative;overflow-x:hidden}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:
@@ -6941,7 +6943,7 @@ function fxAnim(el, mode) {
     var boardWrap = document.createElement('div');
     boardWrap.className = 'xq-board';
     boardWrap.style.cssText =
-      'position:relative;width:100%;aspect-ratio:9/10;' +
+      'position:relative;width:100%;aspect-ratio:9/10;container-type:inline-size;' +
       'background:linear-gradient(160deg,#f3dcab,#eac98d);' +
       'border:3px solid #8b5a2b;border-radius:6px;box-sizing:border-box;' +
       'box-shadow:0 4px 14px rgba(0,0,0,.18);';
@@ -6988,7 +6990,7 @@ function fxAnim(el, mode) {
       t.textContent = pair[0];
       t.style.cssText =
         'position:absolute;top:46.5%;left:' + pair[1] + ';' +
-        'font-size:clamp(15px,4.5vw,24px);letter-spacing:4px;' +
+        'font-size:4.4cqw;letter-spacing:.35em;' +
         'color:#5f3d14;font-weight:800;pointer-events:none;';
       boardWrap.appendChild(t);
       riverEls.push(t);
@@ -7387,9 +7389,9 @@ function fxAnim(el, mode) {
             var pc = t.pieces[p.color];
             disc.textContent = GLYPH[p.color][p.type];
             disc.style.cssText =
-              'width:88%;aspect-ratio:1/1;border-radius:50%;' +
+              'width:88%;height:88%;flex:none;min-width:0;min-height:0;overflow:hidden;border-radius:50%;' +
               'display:flex;align-items:center;justify-content:center;' +
-              'font-size:clamp(19px,7.4vw,38px);font-weight:900;line-height:1;' +
+              'font-size:7.1cqw;font-weight:900;line-height:1;' +
               'text-shadow:0 1px 0 rgba(255,255,255,.35);' +
               'font-family:"STKaiti","KaiTi","PingFang SC",serif;' +
               'color:' + pc.ink + ';' +
@@ -7415,7 +7417,7 @@ function fxAnim(el, mode) {
                 'box-sizing:border-box;';
             } else { // 可走点：圆点
               hint.style.cssText =
-                'position:absolute;width:26%;aspect-ratio:1/1;border-radius:50%;' +
+                'position:absolute;width:26%;height:26%;flex:none;border-radius:50%;' +
                 'background:' + t.dot + ';box-shadow:' + t.dotShadow +
                 ';pointer-events:none;';
             }
@@ -8936,7 +8938,7 @@ function fxAnim(el, mode) {
     boardViewport.style.cssText = 'position:relative;width:min(100%,840px,calc((100dvh - var(--chrome-jungle,246px))*0.778));margin:0 auto;overflow:hidden;border-radius:8px;';
     var boardEl = document.createElement('div');
     boardEl.style.cssText = 'display:grid;grid-template-columns:repeat(7,1fr);gap:2px;' +
-      'width:100%;margin:0 auto;background:#8a6d3b;padding:4px;border-radius:8px;box-sizing:border-box;';
+      'width:100%;margin:0 auto;background:#8a6d3b;padding:4px;border-radius:8px;box-sizing:border-box;container-type:inline-size;';
     boardViewport.appendChild(boardEl);
     root.appendChild(boardViewport);
 
@@ -9168,7 +9170,7 @@ function fxAnim(el, mode) {
               var mk = document.createElement('span');
               mk.textContent = mark;
               mk.style.cssText = 'position:absolute;inset:0;display:flex;align-items:center;justify-content:center;' +
-                'font-size:' + (isRiver(r, c) ? '17px' : '13px') + ';font-weight:700;color:' + markColor +
+                'font-size:' + (isRiver(r, c) ? '5cqw' : '3.8cqw') + ';font-weight:700;color:' + markColor +
                 ';opacity:.55;pointer-events:none;';
               cell.appendChild(mk);
               var bd = document.createElement('span');
@@ -9187,7 +9189,7 @@ function fxAnim(el, mode) {
               disc.textContent = (p.name || NAMES[p.rank]) + p.rank;
               disc.style.cssText = 'position:relative;z-index:1;width:86%;height:86%;border-radius:50%;' +
                 'display:flex;align-items:center;justify-content:center;font-weight:700;' +
-                'font-size:clamp(15px,4.6vw,22px);background:#fff8e7;' +
+                'font-size:5.6cqw;white-space:nowrap;overflow:hidden;background:#fff8e7;' +
                 'border:2px solid ' + (isRed ? '#c0392b' : '#2471a3') + ';' +
                 'color:' + (isRed ? '#c0392b' : '#2471a3') + ';box-sizing:border-box;';
               cell.appendChild(disc);
@@ -11756,7 +11758,7 @@ function fxAnim(el, mode) {
     boardViewport.style.cssText = 'position:relative;width:min(100%,920px,calc(100dvh - var(--chrome-square,240px)));margin:0 auto;';
     var boardEl = document.createElement('div');
     boardEl.style.cssText = 'display:grid;grid-template-columns:repeat(8,1fr);' +
-      'width:100%;aspect-ratio:1/1;margin:0 auto;' +
+      'width:100%;aspect-ratio:1/1;margin:0 auto;container-type:inline-size;' +
       'border:3px solid #8a6d3b;border-radius:6px;overflow:hidden;box-sizing:border-box;' +
       'box-shadow:0 6px 18px rgba(120,90,40,.25);touch-action:manipulation;';
     boardViewport.appendChild(boardEl);
@@ -11931,7 +11933,7 @@ function fxAnim(el, mode) {
               ? ' ' + (colorOf(piece) === 'w' ? '白' : '黑') + PIECE_NAMES[typeOf(piece)] : ''));
             cell.style.cssText = 'position:relative;border:none;padding:0;margin:0;cursor:pointer;' +
               'display:flex;align-items:center;justify-content:center;' +
-              'font-size:min(11vw,54px);line-height:1;aspect-ratio:1/1;' +
+              'font-size:10.6cqw;line-height:1;aspect-ratio:1/1;min-width:0;min-height:0;overflow:hidden;' +
               'background:' + (light ? '#f0d9b5' : '#b58863') + ';';
 
             // 上一步高亮
@@ -13556,7 +13558,7 @@ function fxAnim(el, mode) {
     // boardWrap 即棋盘 viewport：makeZoomable 对 boardEl 缩放/拖动，
     // 遮挡 overlay 是其同级子元素，不随棋盘变换，交接遮挡不受影响。
     var boardWrap = document.createElement('div');
-    boardWrap.style.cssText = 'position:relative;width:min(100%,760px,calc((100dvh - var(--chrome-junqi,284px))*0.417));margin:0 auto;overflow:hidden;border-radius:8px;';
+    boardWrap.style.cssText = 'position:relative;width:min(100%,760px,calc((100dvh - var(--chrome-junqi,284px))*0.417));margin:0 auto;overflow:hidden;border-radius:8px;container-type:inline-size;';
     var zoomContent = document.createElement('div');
     zoomContent.style.cssText = 'position:relative;width:100%;';
     boardWrap.appendChild(zoomContent);
@@ -13821,7 +13823,7 @@ function fxAnim(el, mode) {
                   '<span style="line-height:1.05;white-space:nowrap;' + face.text + '">军棋</span>';
               disc.style.cssText = 'position:relative;z-index:1;width:96%;height:90%;border-radius:7px;' +
                 'display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:' + pieceFont(pieceFontId).weight + ';font-family:' + pieceFont(pieceFontId).family + ';' +
-                'font-size:calc(clamp(15px,4.4vw,23px) * ' + pieceFont(pieceFontId).size + ');box-sizing:border-box;letter-spacing:' + pieceFont(pieceFontId).spacing + 'px;' +
+                'font-size:calc(7.4cqw * ' + pieceFont(pieceFontId).size + ');box-sizing:border-box;overflow:hidden;min-width:0;min-height:0;letter-spacing:' + pieceFont(pieceFontId).spacing + 'px;' +
                 (visible
                   ? face.disc
                   : 'background:repeating-linear-gradient(45deg,' + face.bg[0] + ',' + face.bg[0] + ' 6px,' + face.bg[1] + ' 6px,' + face.bg[1] + ' 12px' +
