@@ -1,0 +1,1088 @@
+{
+ "date": "2026-12-18",
+ "n": 6,
+ "total_vocab": 132,
+ "pages": 12,
+ "pdf": "2026-12-18.pdf",
+ "trial": false,
+ "articles": [
+  {
+   "topic": "科技",
+   "title": "Signing the Language of AI",
+   "source": "BBC News",
+   "sdate": "2026-12-16",
+   "wc": 445,
+   "en": [
+    "For Deaf students and computer scientists in Britain, talking about artificial intelligence has long meant stopping mid-sentence to fingerspell a term letter by letter. Words such as “deepfake”, “machine learning” and “training data” had no agreed signs in British Sign Language, so every conversation had to improvise its own shorthand. That changed this week, when the Royal Society and the Scottish Sensory Centre at the University of Edinburgh published a glossary of 100 new signs for AI vocabulary.",
+    "The signs were not handed down by hearing experts. Deaf teachers, sign linguists and specialists in computing and data science built them together in a series of workshops, starting from what each idea means rather than how the English word is spelled. A good sign, the team says, should depict the concept visually: the gesture itself carries a small picture of the meaning, so an abstract term becomes easier to grasp for everyone in the room, hearing or not. Jargon that hearing students absorb by ear often reaches Deaf students late and flattened, its nuance lost; a sign that lets you visualise the idea restores some of that shading, and it need not be literal to be precise.",
+    "The new lexicon reaches well beyond engineering. Alongside technical coinages it covers the risks that dominate public debate: disinformation, data bias, guardrails, and even anthropomorphism, the habit of treating a chatbot as if it were a person. “AI slop”, the flood of cheap machine-made content now filling social media — fabricated clips in which a voice can mimic, even impersonate, a real person — has a sign too. The point is deliberate. If Deaf users cannot name these dangers fluently, they are shut out of arguments about how the technology should be regulated.",
+    "For people who work through an interpreter, the gain is practical as well as symbolic. One machine-learning engineer who joined the workshops said that a shared vocabulary lets him and his interpreters stop negotiating translations and get on with discussing the work itself. The same signs should help developers building translation tools, which need consistent, agreed forms rather than a different improvised gesture in every classroom.",
+    "The glossary, published with videos showing each sign, extends a science-signing project that has run since 2007 and added some 7,000 signs to the language. Nobody is obliged to use the new terms, and regional variants will no doubt survive; the aim is to empower users, not to standardise them out of their own dialect or marginalise anyone who signs differently. But the message behind the project is larger than any single word. A language that can sign “deepfake” is a language whose users are shaping AI, not merely receiving it."
+   ],
+   "trans": [
+    "对英国的聋人学生和计算机科学家来说，谈论人工智能长期意味着说到一半停下来，把一个术语逐个字母用手指拼出来。“深度伪造”“机器学习”“训练数据”这类词在英国手语中没有约定俗成的手势，所以每场对话都得临时自创一套简略说法。这一情况在本周改变了：皇家学会与爱丁堡大学苏格兰感官中心发布了一份包含 100 个 AI 新手势的词汇表。",
+    "这些手势不是由听力正常的专家自上而下规定的。聋人教师、手语语言学家以及计算机与数据科学专家在多次研讨中共同创造了它们，出发点是每个概念的含义，而不是英文单词的拼法。团队说，一个好的手势应当把概念形象地描绘出来：动作本身就带着一幅小小的意义图画，这样一个抽象术语对在场所有人——无论听力如何——都更容易把握。听力正常的学生靠耳朵吸收的行话，往往很晚才传到聋人学生那里，且已被压平、细微差别尽失；一个能让人把概念形象化的手势，能恢复其中一些层次，而且它不必是字面的，也能做到精确。",
+    "这套新词库远不止工程术语。除了技术新词，它还涵盖主导公众讨论的种种风险：虚假信息、数据偏见、安全护栏，甚至拟人化——把聊天机器人当成人来对待的习惯。“AI 垃圾内容”，即如今充斥社交媒体的廉价机器生成内容洪流——其中捏造的片段能模仿、甚至冒充真人——也都有了自己的手势。这是刻意为之：如果聋人用户不能流利地说出这些危险的名字，他们就会被排除在“这项技术应如何监管”的争论之外。",
+    "对通过手语翻译工作的人来说，收益既实际又有象征意义。一位参加研讨的机器学习工程师说，有了共同词汇，他和翻译就能不再纠缠于译法协商，转而讨论工作本身。同样的手势也应有助于开发翻译工具的人，因为工具需要一致、约定的形式，而不是每个教室一套临时手势。",
+    "这份附有每个手势演示视频的词汇表，延续了一个自 2007 年运行至今的科学手语项目，该项目已为这门语言增添了约 7000 个手势。没有人必须使用这些新词，地区变体无疑也会继续存在；目的是赋予使用者力量，而不是把他们标准化到失去自己的方言，或边缘化任何打法不同的人。但这个项目背后的信息比任何单个词都更宏大：一门能打出“深度伪造”的语言，意味着它的使用者正在塑造 AI，而不仅仅是被动接受它。"
+   ],
+   "vocab": [
+    {
+     "word": "anthropomorphism",
+     "ipa": "ˌænθrəpəˈmɔːfɪzəm",
+     "tag": "超纲词",
+     "main": "拟人化（把人的特征赋予非人事物）",
+     "syn": "personification"
+    },
+    {
+     "word": "fingerspell",
+     "ipa": "ˈfɪŋɡəspel",
+     "tag": "超纲词",
+     "main": "用手指逐字母拼出（手语）",
+     "syn": "spell out"
+    },
+    {
+     "word": "disinformation",
+     "ipa": "ˌdɪsɪnfəˈmeɪʃn",
+     "tag": "",
+     "main": "虚假信息（故意散布的）；n. 误导性宣传",
+     "syn": "false information"
+    },
+    {
+     "word": "glossary",
+     "ipa": "ˈɡlɒsəri",
+     "tag": "",
+     "main": "词汇表，术语表",
+     "syn": "word list"
+    },
+    {
+     "word": "lexicon",
+     "ipa": "ˈleksɪkən",
+     "tag": "",
+     "main": "词库，全部词汇；n. 词典",
+     "syn": "vocabulary"
+    },
+    {
+     "word": "coinage",
+     "ipa": "ˈkɔɪnɪdʒ",
+     "tag": "",
+     "main": "新造的词；n. 造币",
+     "syn": "new word"
+    },
+    {
+     "word": "jargon",
+     "ipa": "ˈdʒɑːɡən",
+     "tag": "",
+     "main": "行话，术语（难懂的专业用语）",
+     "syn": "specialist language"
+    },
+    {
+     "word": "linguist",
+     "ipa": "ˈlɪŋɡwɪst",
+     "tag": "",
+     "main": "语言学家；n. 通晓多门语言的人",
+     "syn": "language expert"
+    },
+    {
+     "word": "interpreter",
+     "ipa": "ɪnˈtɜːprɪtə",
+     "tag": "",
+     "main": "口译员，手语翻译；n. 解释者",
+     "syn": "translator"
+    },
+    {
+     "word": "shorthand",
+     "ipa": "ˈʃɔːthænd",
+     "tag": "",
+     "main": "简略说法，速记（法）；adj. 简略的",
+     "syn": "abbreviation"
+    },
+    {
+     "word": "nuance",
+     "ipa": "ˈnjuːɑːns",
+     "tag": "",
+     "main": "细微差别",
+     "syn": "subtle difference"
+    },
+    {
+     "word": "depict",
+     "ipa": "dɪˈpɪkt",
+     "tag": "",
+     "main": "描绘，描画",
+     "syn": "portray"
+    },
+    {
+     "word": "visualise",
+     "ipa": "ˈvɪʒuəlaɪz",
+     "tag": "",
+     "main": "使形象化，想象",
+     "syn": "picture"
+    },
+    {
+     "word": "improvise",
+     "ipa": "ˈɪmprəvaɪz",
+     "tag": "",
+     "main": "临时自创，即兴发挥",
+     "syn": "make up on the spot"
+    },
+    {
+     "word": "fabricated",
+     "ipa": "ˈfæbrɪkeɪtɪd",
+     "tag": "",
+     "main": "捏造的，伪造的",
+     "syn": "invented"
+    },
+    {
+     "word": "mimic",
+     "ipa": "ˈmɪmɪk",
+     "tag": "",
+     "main": "模仿；adj. 模仿的",
+     "syn": "imitate"
+    },
+    {
+     "word": "impersonate",
+     "ipa": "ɪmˈpɜːsəneɪt",
+     "tag": "",
+     "main": "冒充，模仿（某人）",
+     "syn": "pretend to be"
+    },
+    {
+     "word": "marginalise",
+     "ipa": "ˈmɑːdʒɪnəlaɪz",
+     "tag": "",
+     "main": "使边缘化，排斥",
+     "syn": "exclude"
+    },
+    {
+     "word": "empower",
+     "ipa": "ɪmˈpaʊə",
+     "tag": "",
+     "main": "赋予力量/权利，使能够",
+     "syn": "enable"
+    },
+    {
+     "word": "standardise",
+     "ipa": "ˈstændədaɪz",
+     "tag": "",
+     "main": "使标准化，统一",
+     "syn": "unify"
+    },
+    {
+     "word": "variant",
+     "ipa": "ˈveəriənt",
+     "tag": "",
+     "main": "变体，变种；adj. 不同的",
+     "syn": "version"
+    },
+    {
+     "word": "literal",
+     "ipa": "ˈlɪtərəl",
+     "tag": "",
+     "main": "字面的，按原义的；adj. 逐字的",
+     "syn": "exact"
+    }
+   ]
+  },
+  {
+   "topic": "环境",
+   "title": "Protected, but No Longer Safe from Fire",
+   "source": "The Guardian",
+   "sdate": "2026-12-16",
+   "wc": 450,
+   "en": [
+    "Land set aside to protect wildlife in Europe is now more than twice as likely to burn as it was two decades ago. An analysis of fire maps and satellite imagery, published this week, found that nearly a third of the area burned between 2020 and 2025 lay inside conservation areas. Between 2002 and 2006 the share was only 13 per cent. Protected land makes up about a fifth of Europe's natural landscape, yet it has accounted for 30 per cent of everything burned since 2020: nature-rich ecosystems are being hit disproportionately, and a single wind-blown ember can now travel further into them than it once could.",
+    "The pattern is starkest in the south. Spain, Portugal, Italy and Greece recorded the largest areas of protected land lost to fire, and three-quarters of the megafires recorded since 2006 — blazes covering more than 10,000 hectares — have occurred in the past decade, almost all of them in those countries. But the shift is not only Mediterranean. In Germany, the proportion of burned land inside protected areas rose from 22 per cent in 2002–07 to 83 per cent in 2020–25.",
+    "Experts point first to a quiet social change. As younger generations leave rural villages for the cities, marginal grazing land is abandoned, and scrub and undergrowth creep back over fields that livestock once kept open. Fuel that shepherds and small spring burns used to clear now accumulates for years, so when a spark lands, the fire has far more to feed on. Many protected sites, meanwhile, were drained centuries ago and remain unnaturally dry; peatland and heathland that should hold water like a sponge instead smoulder for weeks.",
+    "On top of this comes the climate. Hotter, drier fire weather lengthens the season and raises the intensity of each blaze, drying vegetation until whole hillsides become a tinderbox. Researchers are careful to note that fire itself is not the enemy: in many landscapes it is natural, even beneficial, clearing old growth and renewing habitat. The danger is the new combination — more fuel, drier ground and fiercer weather — which turns a manageable burn into an inferno that leaves soil and seed banks scorched alike. The irony is that global fire emissions in 2026 were the lowest in 24 years; Europe's protected corners are bucking a worldwide trend.",
+    "The findings pose an awkward question for conservation policy. Fencing nature off and leaving it alone, the old instinct, may now raise the very risks protection was meant to prevent. Some scientists argue for bringing back grazing animals, rewetting drained land and cutting firebreaks through the thickest thickets. In short, keeping Europe's wild places safe may require more human hands on the land, not fewer."
+   ],
+   "trans": [
+    "欧洲为保护野生动物而划出的土地，如今燃烧的可能性已是二十年前的两倍多。本周发布的一项基于火灾地图和卫星影像的分析发现，2020 至 2025 年间被烧毁的面积中，近三分之一位于保护区内。而 2002 至 2006 年间，这一比例仅为 13%。受保护土地约占欧洲自然景观的五分之一，却占了 2020 年以来全部烧毁面积的 30%：富含自然的生态系统正不成比例地受创，一颗被风吹起的火星如今能深入其中的距离也比从前更远。",
+    "这一格局在南部最为显著。西班牙、葡萄牙、意大利和希腊记录的受保护土地火灾损失面积最大；自 2006 年以来记录的特大火灾（烧毁面积超过一万公顷）中，四分之三发生在过去十年，且几乎全部在这几个国家。但这种转变并不只发生在地中海地区。在德国，烧毁土地中位于保护区内的比例从 2002–07 年的 22% 上升到 2020–25 年的 83%。",
+    "专家首先指出一个悄然的社会变化。随着年轻一代离开乡村前往城市，边际放牧地被抛弃，灌木和林下植被重新蔓延到牲畜曾经保持开阔的田野上。过去由牧羊人和春季小火清理掉的燃料，如今积攒多年，于是火星一旦落下，火焰便有远多得多的东西可烧。与此同时，许多保护地在几个世纪前就被排干，至今异常干燥；本应像海绵一样蓄水的泥炭地和石楠荒原，反而会阴燃数周。",
+    "在此之上还有气候因素。更热、更干的火灾天气延长了火季，提高了每场大火的强度，把植被烤干，直到整片山坡变成火药桶。研究人员谨慎地指出，火本身不是敌人：在许多景观中，火是自然的，甚至有益，能清除老朽植被、更新栖息地。危险在于新的组合——更多燃料、更干的地面、更猛烈的天气——它把一场可控的燃烧变成连土壤和种子库一并烧焦的火海。讽刺的是，2026 年全球火灾排放量是 24 年来最低的；欧洲的这些保护角落正逆全球趋势而行。",
+    "这些发现给自然保护政策提出了一个棘手的问题。把自然围起来、不管不问这一旧本能，如今可能恰恰抬高保护本想防范的风险。一些科学家主张重新引入放牧动物、让排干的土地重新变湿，并在最茂密的灌木丛中开辟防火带。简言之，要让欧洲的荒野安全，可能需要更多人手照料土地，而不是更少。"
+   ],
+   "vocab": [
+    {
+     "word": "megafire",
+     "ipa": "ˈmeɡəfaɪə",
+     "tag": "超纲词",
+     "main": "特大火灾（烧毁面积逾万公顷）",
+     "syn": "huge wildfire"
+    },
+    {
+     "word": "disproportionately",
+     "ipa": "ˌdɪsprəˈpɔːʃənətli",
+     "tag": "",
+     "main": "不成比例地，过大地",
+     "syn": "unevenly"
+    },
+    {
+     "word": "peatland",
+     "ipa": "ˈpiːtlænd",
+     "tag": "超纲词",
+     "main": "泥炭地",
+     "syn": "peat bog"
+    },
+    {
+     "word": "heathland",
+     "ipa": "ˈhiːθlænd",
+     "tag": "超纲词",
+     "main": "石楠荒原",
+     "syn": "heath"
+    },
+    {
+     "word": "tinderbox",
+     "ipa": "ˈtɪndəbɒks",
+     "tag": "",
+     "main": "火药桶，一触即发的局面/地方",
+     "syn": "powder keg"
+    },
+    {
+     "word": "inferno",
+     "ipa": "ɪnˈfɜːnəʊ",
+     "tag": "",
+     "main": "火海，地狱般的大火",
+     "syn": "raging fire"
+    },
+    {
+     "word": "marginal",
+     "ipa": "ˈmɑːdʒɪnəl",
+     "tag": "",
+     "main": "边际的，不重要的；adj. 边缘的",
+     "syn": "minor"
+    },
+    {
+     "word": "grazing",
+     "ipa": "ˈɡreɪzɪŋ",
+     "tag": "",
+     "main": "放牧（地）",
+     "syn": "pasturing"
+    },
+    {
+     "word": "scrub",
+     "ipa": "skrʌb",
+     "tag": "",
+     "main": "灌木丛；v. 擦洗",
+     "syn": "brushwood"
+    },
+    {
+     "word": "undergrowth",
+     "ipa": "ˈʌndəɡrəʊθ",
+     "tag": "",
+     "main": "林下植被，矮树丛",
+     "syn": "underbrush"
+    },
+    {
+     "word": "thicket",
+     "ipa": "ˈθɪkɪt",
+     "tag": "",
+     "main": "灌木丛，密林",
+     "syn": "dense bushes"
+    },
+    {
+     "word": "shepherd",
+     "ipa": "ˈʃepəd",
+     "tag": "",
+     "main": "牧羊人；v. 引导，带领",
+     "syn": "herdsman"
+    },
+    {
+     "word": "drained",
+     "ipa": "dreɪnd",
+     "tag": "",
+     "main": "排干水的；adj. 筋疲力尽的",
+     "syn": "emptied"
+    },
+    {
+     "word": "smoulder",
+     "ipa": "ˈsməʊldə",
+     "tag": "",
+     "main": "阴燃，闷烧；v. 压抑着（情感）",
+     "syn": "burn slowly"
+    },
+    {
+     "word": "ember",
+     "ipa": "ˈembə",
+     "tag": "",
+     "main": "余烬，火星",
+     "syn": "glowing coal"
+    },
+    {
+     "word": "scorched",
+     "ipa": "skɔːtʃt",
+     "tag": "",
+     "main": "烧焦的，烤干的",
+     "syn": "burnt"
+    },
+    {
+     "word": "blaze",
+     "ipa": "bleɪz",
+     "tag": "",
+     "main": "大火，烈焰；v. 燃烧；闪耀",
+     "syn": "fire"
+    },
+    {
+     "word": "intensity",
+     "ipa": "ɪnˈtensəti",
+     "tag": "",
+     "main": "强度，烈度",
+     "syn": "strength"
+    },
+    {
+     "word": "fuel",
+     "ipa": "ˈfjuːəl",
+     "tag": "",
+     "main": "燃料；v. 助长，加剧",
+     "syn": "combustible material"
+    },
+    {
+     "word": "firebreak",
+     "ipa": "ˈfaɪəbreɪk",
+     "tag": "",
+     "main": "防火带，防火隔离带",
+     "syn": "fire line"
+    },
+    {
+     "word": "abandon",
+     "ipa": "əˈbændən",
+     "tag": "",
+     "main": "抛弃，放弃；n. 放纵",
+     "syn": "desert"
+    },
+    {
+     "word": "emissions",
+     "ipa": "ɪˈmɪʃnz",
+     "tag": "",
+     "main": "排放物，排放量",
+     "syn": "releases"
+    }
+   ]
+  },
+  {
+   "topic": "教育",
+   "title": "A Grade 9 Overnight? The Ads That Promised Too Much",
+   "source": "BBC News",
+   "sdate": "2026-12-09",
+   "wc": 483,
+   "en": [
+    "It sounded like every anxious student's dream: jump from a grade 4 to a grade 9 in GCSE chemistry overnight, or score 91 per cent in physics after a single evening of revision. This week Britain's advertising watchdog banned nine social-media adverts for AI revision tools, ruling that the claims were misleading and that none of the posts was clearly labelled as advertising in the first place.",
+    "The videos, aimed at GCSE and A-level students, belonged to a world known as StudyTok, where young influencers share revision tips and motivation. Three companies were involved, each with three adverts. One creator promised that a tool had “guaranteed my 9”, the top GCSE grade; another suggested students could reach at least 80 per cent in an economics paper. The Advertising Standards Authority said it had seen no evidence to substantiate any of it.",
+    "The ruling rests on two simple principles. First, paid promotion must be identifiable as advertising, even when it is dressed up as a personal recommendation; followers are entitled to know when money has changed hands. Second, objective claims about exam results need proof. A single student's story, however genuine, does not show what users in general can achieve, and promises of dramatic improvement overnight risk giving teenagers unrealistic expectations at the most pressured moment of their school lives.",
+    "Notably, the watchdog did not ban the tools themselves, nor judge whether they help anyone learn. AI revision services that summarise notes, generate flashcards and quiz students on a syllabus may be perfectly useful. What the rulings forbid is selling them with hype: the gimmick of a shortcut, presented by a trusted face, with the commercial motive hidden. Two of the companies accepted the decision and said creators must now label paid posts and stop making claims about grades.",
+    "The companies, for their part, must now rewrite their playbooks. Paid posts need a clear label at the top, not a disclaimer buried in a footnote or smallprint; testimonials and endorsements must be marked as sponsorship; and any claim that cannot be proved must be retracted, on pain of further penalty. Several firms sell the tools by subscription, which makes the temptation obvious: a frightened student in May is a customer for a year. Schools, meanwhile, face their own version of the problem, as AI-assisted coursework blurs into malpractice and teachers struggle to tell honest drafting from machine-written homework. None of this is solved by learning by rote — the very habit the adverts promised to make unnecessary.",
+    "For students, the lesson is older than the technology. Revision works through spaced practice, sleep and honest testing of what you know — none of which fits into a fifteen-second video. A tool can organise that work, but no app can do the learning for you, and any advert that says otherwise is selling the one thing exams cannot reward: the appearance of knowledge without the substance."
+   ],
+   "trans": [
+    "这听起来像每个焦虑学生的梦想：一夜之间把 GCSE 化学从 4 分跳到 9 分，或者只复习一个晚上就在物理考试中拿到 91%。本周，英国广告监管机构封禁了九条 AI 复习工具的社交媒体广告，裁定这些说法具有误导性，而且这些帖子从一开始就没有清楚标明是广告。",
+    "这些面向 GCSE 和 A-level 学生的视频，属于一个被称为 StudyTok 的世界，年轻网红在那里分享复习技巧和励志内容。涉事公司有三家，每家三条广告。一位创作者承诺某工具“保证了我的 9 分”——GCSE 的最高分；另一条则暗示学生能在经济学试卷中至少拿到 80%。广告标准局表示，它没有看到任何证据来证实这些说法。",
+    "这一裁定基于两个简单原则。第一，付费推广必须能被识别为广告，哪怕它伪装成个人推荐；粉丝有权知道何时发生了金钱交易。第二，关于考试成绩的客观宣称需要证据。单个学生的故事无论多么真实，都不能证明普通用户能达到什么水平；而“一夜大幅提分”的承诺，可能在青少年学业压力最大的时刻给他们不切实际的期望。",
+    "值得注意的是，监管机构并没有封禁这些工具本身，也没有评判它们是否对学习有帮助。能总结笔记、生成抽认卡、按教学大纲出题测验学生的 AI 复习服务，可能确实有用。裁定禁止的是用炒作来销售它们：以捷径为噱头、由一张受信任的面孔呈现、并隐藏商业动机。其中两家公司接受了裁定，表示创作者今后必须标注付费帖子，并停止就分数作出宣称。",
+    "对这些公司而言，它们现在必须重写自己的操作手册。付费帖子需要在顶部有清楚的标注，而不是把免责声明埋在脚注或小字条款里；用户评价和代言必须标明为赞助；任何无法证明的宣称都必须撤回，否则将面临进一步处罚。几家公司以订阅方式销售这些工具，诱惑显而易见：一个五月里惶恐的学生，就是一整年的客户。与此同时，学校也面临自己版本的问题：AI 辅助的课程作业与舞弊之间的界限变得模糊，教师难以分辨诚实的草稿和机器写成的作业。这些问题没有一个能靠死记硬背解决——而那正是广告承诺可以省去的习惯。",
+    "对学生来说，这个教训比技术本身更古老。复习靠的是间隔练习、睡眠和诚实地检验自己掌握了什么——这些都塞不进一条十五秒的视频。工具可以组织这项工作，但没有任何应用能替你学习；任何声称可以的广告，卖的都是考试无法奖励的东西：没有实质的知识表象。"
+   ],
+   "vocab": [
+    {
+     "word": "substantiate",
+     "ipa": "səbˈstænʃieɪt",
+     "tag": "",
+     "main": "证实，证明（说法属实）",
+     "syn": "prove"
+    },
+    {
+     "word": "misleading",
+     "ipa": "ˌmɪsˈliːdɪŋ",
+     "tag": "",
+     "main": "误导的，欺骗性的",
+     "syn": "deceptive"
+    },
+    {
+     "word": "identifiable",
+     "ipa": "aɪˌdentɪˈfaɪəbl",
+     "tag": "",
+     "main": "可识别的，可辨认的",
+     "syn": "recognisable"
+    },
+    {
+     "word": "unrealistic",
+     "ipa": "ˌʌnrɪəˈlɪstɪk",
+     "tag": "",
+     "main": "不切实际的",
+     "syn": "impractical"
+    },
+    {
+     "word": "ruling",
+     "ipa": "ˈruːlɪŋ",
+     "tag": "",
+     "main": "裁定，裁决；adj. 统治的",
+     "syn": "decision"
+    },
+    {
+     "word": "overnight",
+     "ipa": "ˌəʊvəˈnaɪt",
+     "tag": "",
+     "main": "一夜之间；adj. 夜间的；adv. 在夜间",
+     "syn": "in one night"
+    },
+    {
+     "word": "hype",
+     "ipa": "haɪp",
+     "tag": "",
+     "main": "大肆炒作，宣传噱头；v. 炒作",
+     "syn": "publicity"
+    },
+    {
+     "word": "gimmick",
+     "ipa": "ˈɡɪmɪk",
+     "tag": "",
+     "main": "噱头，花招",
+     "syn": "trick"
+    },
+    {
+     "word": "flashcard",
+     "ipa": "ˈflæʃkɑːd",
+     "tag": "",
+     "main": "抽认卡，单词卡",
+     "syn": "study card"
+    },
+    {
+     "word": "syllabus",
+     "ipa": "ˈsɪləbəs",
+     "tag": "",
+     "main": "教学大纲，课程提纲",
+     "syn": "course outline"
+    },
+    {
+     "word": "coursework",
+     "ipa": "ˈkɔːswɜːk",
+     "tag": "",
+     "main": "课程作业，平时作业",
+     "syn": "class work"
+    },
+    {
+     "word": "malpractice",
+     "ipa": "ˌmælˈpræktɪs",
+     "tag": "",
+     "main": "不当行为，舞弊",
+     "syn": "misconduct"
+    },
+    {
+     "word": "testimonial",
+     "ipa": "ˌtestɪˈməʊniəl",
+     "tag": "",
+     "main": "推荐信，用户评价；adj. 证明的",
+     "syn": "endorsement"
+    },
+    {
+     "word": "endorsement",
+     "ipa": "ɪnˈdɔːsmənt",
+     "tag": "",
+     "main": "背书，代言，认可",
+     "syn": "backing"
+    },
+    {
+     "word": "sponsorship",
+     "ipa": "ˈspɒnsəʃɪp",
+     "tag": "",
+     "main": "赞助（关系）",
+     "syn": "backing"
+    },
+    {
+     "word": "disclaimer",
+     "ipa": "dɪsˈkleɪmə",
+     "tag": "",
+     "main": "免责声明",
+     "syn": "denial"
+    },
+    {
+     "word": "footnote",
+     "ipa": "ˈfʊtnəʊt",
+     "tag": "",
+     "main": "脚注",
+     "syn": "note"
+    },
+    {
+     "word": "smallprint",
+     "ipa": "ˈsmɔːlprɪnt",
+     "tag": "",
+     "main": "（合同等）小字条款，细则",
+     "syn": "fine print"
+    },
+    {
+     "word": "penalty",
+     "ipa": "ˈpenəlti",
+     "tag": "",
+     "main": "处罚，罚金；n. 点球",
+     "syn": "punishment"
+    },
+    {
+     "word": "retract",
+     "ipa": "rɪˈtrækt",
+     "tag": "",
+     "main": "撤回（说法），收回",
+     "syn": "withdraw"
+    },
+    {
+     "word": "subscription",
+     "ipa": "səbˈskrɪpʃn",
+     "tag": "",
+     "main": "订阅（费）",
+     "syn": "membership"
+    },
+    {
+     "word": "rote",
+     "ipa": "rəʊt",
+     "tag": "",
+     "main": "死记硬背（by rote 机械地）",
+     "syn": "memorisation"
+    }
+   ]
+  },
+  {
+   "topic": "传统文化",
+   "title": "A Cuisine, Not Just a Dish, Joins the Heritage List",
+   "source": "China Daily",
+   "sdate": "2026-12-01",
+   "wc": 415,
+   "en": [
+    "Chinese cuisine has been inscribed on UNESCO's Representative List of the Intangible Cultural Heritage of Humanity. The decision, made at the committee's session in Xiamen, Fujian province, brings China's total on the heritage lists to 46 items, more than any other country. But the nomination is unusual in what it honours: not a single famous dish, nor one chef's technique, but the whole body of knowledge by which a civilisation chooses, prepares and shares its food.",
+    "That knowledge begins long before cooking. It includes selecting ingredients with the seasons, combining them so that flavours and textures balance, and judging heat by eye and ear — when oil shimmers in the wok, when a simmer should soften into a stew, when dough has been kneaded enough. The inscription recognises the philosophy beneath these skills: harmony between humanity and nature, attention to seasonal change, and the balancing of five flavours — sour, sweet, bitter, spicy and salty — in a single meal. A savoury broth deep with umami, a pungent condiment of chilli and vinegar, aromatic oil scattered with scallion: each is a small argument that taste, like music, is composed rather than merely accumulated.",
+    "At the Xiamen session, delegates queued to taste Shaxian snacks, the humble repertoire of dumplings, noodles and broths from a small district in Fujian that has carried its recipes across the country. The scene captured something the listing tries to protect. Heritage here is not locked in a museum; it is steamed, garnished and ladled out daily by millions of hands, from banquet chefs arranging a platter to grandparents folding wrappers at a kitchen table.",
+    "Food also carries social rules. Who sits where, who is served first, how a toast is offered to an elder — these customs of seniority and hospitality turn eating into a language of respect and reunion. A shared table, with dishes placed in the middle for everyone, is the emblem of a communal idea quite different from the individual plate: the meal belongs to the group, and abundance is measured by what can be offered to guests.",
+    "Recognition brings responsibility as well as pride. China has strengthened its legal framework for safeguarding intangible heritage, and a new five-year plan emphasises training inheritors so that skills pass to younger generations. A list, after all, cannot keep a broth fragrant. What keeps a cuisine alive is the daily decision of cooks to ferment, pickle, season and share — and of eaters to gather around the table and receive it."
+   ],
+   "trans": [
+    "中国菜已被列入联合国教科文组织人类非物质文化遗产代表作名录。这一决定在福建厦门举行的委员会会议上作出，使中国在非遗名录上的项目总数达到 46 项，为各国之最。但这项提名所表彰的对象非同寻常：不是一道名菜，也不是某位厨师的技艺，而是一个文明选择、烹制和分享食物的整套知识。",
+    "这套知识远在下厨之前就已开始。它包括随季节挑选食材、搭配食材使风味与口感平衡，以及凭眼和耳判断火候——油在锅中何时泛起微光，慢炖何时应转成焖煮，面团揉到什么程度才算够。列入名录所认可的，是这些技艺背后的哲学：人与自然的和谐、对季节变化的关注，以及在一餐中平衡酸、甜、苦、辣、咸五味。一碗鲜味浓郁的咸香高汤、一碟辛辣的辣椒醋调味品、撒着葱花的芳香热油：每一样都是一个小小的论证——味道如同音乐，是谱写出来的，而非仅仅堆积起来的。",
+    "在厦门会议期间，各国代表排队品尝沙县小吃——来自福建一个小区的朴素小吃组合，饺子、面条和汤羹，其食谱已传遍全国。这一场景恰好体现了名录试图保护的东西。这里的遗产没有锁在博物馆里，而是每天被千百万双手蒸制、点缀、盛出，从摆盘的宴席大厨，到在餐桌边包饺子的祖辈。",
+    "食物还承载着社会规则。谁坐哪里、谁先被布菜、如何向长辈敬酒——这些关于长幼次序与待客之道的习俗，把吃饭变成一种表达尊重与团聚的语言。一张共享的餐桌，菜肴放在中间供所有人取用，是一个共同体观念的象征，与分餐制截然不同：这顿饭属于整个群体，丰盛与否以能拿什么招待客人来衡量。",
+    "认可带来的既有自豪，也有责任。中国已加强保护非物质文化遗产的法律框架，新的五年规划强调培养传承人，使技艺传给年轻一代。毕竟，一份名录无法让一锅汤保持鲜香。让一种菜系活下去的，是厨师们每天决定去发酵、腌制、调味和分享——以及食客们围坐桌边、欣然接受。"
+   ],
+   "vocab": [
+    {
+     "word": "inscribe",
+     "ipa": "ɪnˈskraɪb",
+     "tag": "",
+     "main": "列入（名录），铭刻",
+     "syn": "enrol"
+    },
+    {
+     "word": "nomination",
+     "ipa": "ˌnɒmɪˈneɪʃn",
+     "tag": "",
+     "main": "提名，申报项目",
+     "syn": "proposal"
+    },
+    {
+     "word": "umami",
+     "ipa": "uːˈmɑːmi",
+     "tag": "超纲词",
+     "main": "鲜味",
+     "syn": "savoury taste"
+    },
+    {
+     "word": "savoury",
+     "ipa": "ˈseɪvəri",
+     "tag": "",
+     "main": "咸香的，美味的；n. 咸味小吃",
+     "syn": "salty"
+    },
+    {
+     "word": "pungent",
+     "ipa": "ˈpʌndʒənt",
+     "tag": "",
+     "main": "辛辣刺鼻的；adj. 尖锐的（言辞）",
+     "syn": "sharp"
+    },
+    {
+     "word": "aromatic",
+     "ipa": "ˌærəˈmætɪk",
+     "tag": "",
+     "main": "芳香的",
+     "syn": "fragrant"
+    },
+    {
+     "word": "simmer",
+     "ipa": "ˈsɪmə",
+     "tag": "",
+     "main": "慢炖，煨；v. 即将爆发",
+     "syn": "cook gently"
+    },
+    {
+     "word": "stew",
+     "ipa": "stjuː",
+     "tag": "",
+     "main": "炖菜；v. 炖，焖",
+     "syn": "slow-cooked dish"
+    },
+    {
+     "word": "ferment",
+     "ipa": "fəˈment",
+     "tag": "",
+     "main": "发酵；n. 骚动",
+     "syn": "turn sour"
+    },
+    {
+     "word": "pickle",
+     "ipa": "ˈpɪkl",
+     "tag": "",
+     "main": "腌制；n. 泡菜；困境",
+     "syn": "preserve in vinegar"
+    },
+    {
+     "word": "garnish",
+     "ipa": "ˈɡɑːnɪʃ",
+     "tag": "",
+     "main": "给（菜）加装饰配菜；n. 装饰配菜",
+     "syn": "decorate"
+    },
+    {
+     "word": "platter",
+     "ipa": "ˈplætə",
+     "tag": "",
+     "main": "大浅盘，一盘（菜）",
+     "syn": "large plate"
+    },
+    {
+     "word": "ladle",
+     "ipa": "ˈleɪdl",
+     "tag": "",
+     "main": "长柄勺；v. 用勺盛",
+     "syn": "scoop"
+    },
+    {
+     "word": "wok",
+     "ipa": "wɒk",
+     "tag": "",
+     "main": "炒锅",
+     "syn": "cooking pan"
+    },
+    {
+     "word": "knead",
+     "ipa": "niːd",
+     "tag": "",
+     "main": "揉（面团）；v. 按摩",
+     "syn": "work dough"
+    },
+    {
+     "word": "dough",
+     "ipa": "dəʊ",
+     "tag": "",
+     "main": "生面团",
+     "syn": "paste"
+    },
+    {
+     "word": "broth",
+     "ipa": "brɒθ",
+     "tag": "",
+     "main": "肉汤，清汤",
+     "syn": "soup"
+    },
+    {
+     "word": "condiment",
+     "ipa": "ˈkɒndɪmənt",
+     "tag": "",
+     "main": "调味品，佐料",
+     "syn": "seasoning"
+    },
+    {
+     "word": "scallion",
+     "ipa": "ˈskæliən",
+     "tag": "",
+     "main": "葱，小葱",
+     "syn": "spring onion"
+    },
+    {
+     "word": "seniority",
+     "ipa": "ˌsiːniˈɒrəti",
+     "tag": "",
+     "main": "长幼次序，资历",
+     "syn": "rank by age"
+    },
+    {
+     "word": "toast",
+     "ipa": "təʊst",
+     "tag": "",
+     "main": "敬酒，祝酒；n. 烤面包片；v. 烘烤",
+     "syn": "drink to"
+    },
+    {
+     "word": "emblem",
+     "ipa": "ˈembləm",
+     "tag": "",
+     "main": "象征，标志",
+     "syn": "symbol"
+    }
+   ]
+  },
+  {
+   "topic": "职场",
+   "title": "Laid Off in the AI Boom, Still Betting on Tech",
+   "source": "The Guardian",
+   "sdate": "2026-12-16",
+   "wc": 491,
+   "en": [
+    "They built the products that made their employers rich, and then, in the middle of an artificial-intelligence boom, they were shown the door. A feature published this week follows American technology workers who lost their jobs in 2026 as companies including Amazon, Meta, Microsoft and Uber axed posts while pouring money into AI. Oracle alone disclosed that it had cut about 21,000 employees over the past year, blaming AI for at least some of the reductions.",
+    "A survey of more than 300 current and laid-off tech workers, from about 110 employers, sketches the human arithmetic. Nearly three in ten unemployed respondents had been searching for work for more than a year, and the median jobless stretch was five and a half months. The sample was not nationally representative, the article notes, but the stories it gathered rhyme: savings draining, severance packages expiring, applications disappearing into automated screening systems that reject candidates before a human ever sees a résumé.",
+    "Who is to blame is itself contested. Almost half of the laid-off respondents blamed AI for losing their job, but even more pointed to company profits. Executives who announce cuts in the language of automation may, critics say, be practising a kind of AI-washing — dressing ordinary cost-cutting in the fashionable clothes of technological inevitability. When a firm restructures and its share price rises, displaced workers are entitled to ask whether the machine really replaced them, or merely excused the decision.",
+    "Yet the most striking finding is how few have given up on the industry. Interviewees are retraining, taking freelance contracts, founding small companies or moving into adjacent roles, while still hoping to return to tech proper. Some describe the downturn as a brutal but familiar cycle in a sector that has always hired in feasts and fired in famines. Others are hedging: building skills in health care, education or the trades that no chatbot can outsource or offshore.",
+    "The practical details of displacement are grinding. Dismissal arrives by email; probation periods at new firms stretch on; backlogs of applications grow while a bottleneck of automated screening decides who is even seen. Some workers describe taking cubicle jobs far below their old pay, checking each payslip for deductions they never used to notice, or accepting telework contracts with quotas monitored by software. Others, burned by the experience, now read every announcement of a takeover or a rising dividend with suspicion, asking what overhead the celebration is quietly planning to cut. A downturn, they have learned, is when the language of efficiency does its hardest work.",
+    "Their wager says something about work in general. People rarely abandon a craft they spent a decade mastering because one employer discarded them; identity and expertise pull them back. Whether the industry deserves that loyalty is another question. If companies want the next generation of engineers to bet their careers on technology, they may need to offer more than a severance cheque and a slogan about the future."
+   ],
+   "trans": [
+    "他们打造了让雇主致富的产品，然后，在人工智能热潮之中，被请出了门。本周发表的一篇特写追踪了在 2026 年失去工作的美国科技从业者——当时包括亚马逊、Meta、微软和优步在内的公司一边裁减岗位，一边把钱投入 AI。仅甲骨文一家就披露，它在过去一年裁减了约 21000 名员工，并将至少部分裁员归咎于 AI。",
+    "一项对来自约 110 家雇主的 300 多名在职与被裁科技从业者的调查，勾勒出这笔人力账。失业受访者中近三成找工作已超过一年，失业时长的中位数为五个半月。文章指出，该样本不具全国代表性，但它收集的故事彼此呼应：积蓄耗尽、遣散费到期、申请消失在自动化筛选系统中——候选人在任何真人看到简历之前就被拒绝了。",
+    "该怪谁本身就存在争议。近一半被裁受访者把失业归咎于 AI，但更多人指向公司利润。批评者说，用自动化话术宣布裁员的高管，可能在搞一种“AI 洗白”——把普通的削减成本装扮成技术必然性的时髦外衣。当一家公司重组后股价上涨，被裁的员工有理由问：真的是机器取代了他们，还是机器只是为这个决定提供了借口？",
+    "然而最引人注目的发现是，很少有人放弃这个行业。受访者们在接受再培训、接自由职业合同、创办小公司或转入相邻岗位，同时仍希望回到科技行业本身。一些人把这次低迷描述为这个行业残酷却熟悉的周期——它一向是盛宴时招人、饥荒时裁人。另一些人则在对冲：培养医疗、教育或手艺方面的技能，那是任何聊天机器人都无法外包到海外的。",
+    "失业的实际细节令人煎熬。解雇通知以邮件形式到来；新公司的试用期拖得很长；申请积压成堆，而自动化筛选的瓶颈决定谁能被看见。一些从业者说，他们接受了远低于旧薪酬的小隔间工作，盯着每张工资单上从前从不留意的扣除项，或接受由软件监控指标的远程办公合同。另一些被这段经历灼伤的人，如今带着怀疑阅读每一条收购或股息上升的公告，追问庆祝背后正悄悄计划削减什么经常开支。他们已经明白，低迷期正是“效率”话语发挥最大作用的时候。",
+    "他们的赌注说明了关于工作的普遍道理。人们很少因为一个雇主抛弃了自己，就放弃花十年精通的手艺；身份认同和专业技能会把他们拉回来。这个行业是否值得这份忠诚，则是另一个问题。如果公司希望下一代工程师把职业生涯押在科技上，它们可能需要提供的，不只是一张遣散费支票和一句关于未来的口号。"
+   ],
+   "vocab": [
+    {
+     "word": "displaced",
+     "ipa": "dɪsˈpleɪst",
+     "tag": "",
+     "main": "被取代的，失业流离的",
+     "syn": "uprooted"
+    },
+    {
+     "word": "severance",
+     "ipa": "ˈsevərəns",
+     "tag": "",
+     "main": "遣散费；n. 断绝，分离",
+     "syn": "dismissal pay"
+    },
+    {
+     "word": "axe",
+     "ipa": "æks",
+     "tag": "",
+     "main": "裁减（岗位），削减；n. 斧头",
+     "syn": "cut"
+    },
+    {
+     "word": "retrain",
+     "ipa": "ˌriːˈtreɪn",
+     "tag": "",
+     "main": "接受再培训，重新培训",
+     "syn": "learn new skills"
+    },
+    {
+     "word": "downturn",
+     "ipa": "ˈdaʊntɜːn",
+     "tag": "",
+     "main": "低迷，衰退（经济）",
+     "syn": "slump"
+    },
+    {
+     "word": "dismissal",
+     "ipa": "dɪsˈmɪsl",
+     "tag": "",
+     "main": "解雇；n. 驳回，不予考虑",
+     "syn": "sacking"
+    },
+    {
+     "word": "famine",
+     "ipa": "ˈfæmɪn",
+     "tag": "",
+     "main": "饥荒；n. 严重缺乏",
+     "syn": "starvation"
+    },
+    {
+     "word": "résumé",
+     "ipa": "ˈrezjuːmeɪ",
+     "tag": "",
+     "main": "简历；n. 摘要",
+     "syn": "CV"
+    },
+    {
+     "word": "probation",
+     "ipa": "prəˈbeɪʃn",
+     "tag": "",
+     "main": "试用期；n. 缓刑",
+     "syn": "trial period"
+    },
+    {
+     "word": "backlog",
+     "ipa": "ˈbæklɒɡ",
+     "tag": "",
+     "main": "积压的工作/订单",
+     "syn": "pending work"
+    },
+    {
+     "word": "bottleneck",
+     "ipa": "ˈbɒtlnek",
+     "tag": "",
+     "main": "瓶颈，阻塞环节",
+     "syn": "blockage"
+    },
+    {
+     "word": "outsource",
+     "ipa": "ˈaʊtsɔːs",
+     "tag": "",
+     "main": "外包",
+     "syn": "contract out"
+    },
+    {
+     "word": "offshore",
+     "ipa": "ˌɒfˈʃɔː",
+     "tag": "",
+     "main": "转移到海外（生产/岗位）；adj. 近海的",
+     "syn": "move abroad"
+    },
+    {
+     "word": "restructure",
+     "ipa": "ˌriːˈstrʌktʃə",
+     "tag": "",
+     "main": "重组，改组",
+     "syn": "reorganise"
+    },
+    {
+     "word": "takeover",
+     "ipa": "ˈteɪkəʊvə",
+     "tag": "",
+     "main": "收购，接管",
+     "syn": "acquisition"
+    },
+    {
+     "word": "dividend",
+     "ipa": "ˈdɪvɪdend",
+     "tag": "",
+     "main": "股息，红利；n. 被除数",
+     "syn": "payout"
+    },
+    {
+     "word": "overhead",
+     "ipa": "ˈəʊvəhed",
+     "tag": "",
+     "main": "经常开支，管理费用；adj. 头顶的",
+     "syn": "running costs"
+    },
+    {
+     "word": "quota",
+     "ipa": "ˈkwəʊtə",
+     "tag": "",
+     "main": "配额，指标",
+     "syn": "allowance"
+    },
+    {
+     "word": "payslip",
+     "ipa": "ˈpeɪslɪp",
+     "tag": "",
+     "main": "工资单",
+     "syn": "pay stub"
+    },
+    {
+     "word": "deduction",
+     "ipa": "dɪˈdʌkʃn",
+     "tag": "",
+     "main": "扣除（额）；n. 推论",
+     "syn": "subtraction"
+    },
+    {
+     "word": "cubicle",
+     "ipa": "ˈkjuːbɪkl",
+     "tag": "",
+     "main": "小隔间（办公室）",
+     "syn": "small booth"
+    },
+    {
+     "word": "telework",
+     "ipa": "ˈteliwɜːk",
+     "tag": "",
+     "main": "远程办公",
+     "syn": "work remotely"
+    }
+   ]
+  },
+  {
+   "topic": "心理健康",
+   "title": "Sleep Runs in the Family",
+   "source": "Translational Psychiatry",
+   "sdate": "2026-12-08",
+   "wc": 1002,
+   "en": [
+    "Anyone who has shared a home with a restless child, or lain awake worrying about a parent who cannot sleep, knows that sleeplessness rarely stays in one bedroom. A large study published this month in Translational Psychiatry puts numbers on that intuition. Researchers followed 6,612 parent–child pairs — dyads, in the language of the paper — across three waves of measurement, each about six months apart, recording sleep disturbance alongside symptoms of anxiety and depression in both generations.",
+    "The design matters. Most research on sleep and mood takes a snapshot: one questionnaire, one moment, one correlation. A longitudinal study instead watches the same families over time, which lets researchers ask which problem tends to come first and which follows. The team used a statistical approach called a panel network model. Rather than treating each symptom in isolation, the model maps how symptoms predict one another across waves, rather as a weather map shows how pressure systems push one another across a continent.",
+    "What emerged was a chain that crosses generations. Parents who slept for shorter durations tended, at the next wave, to have children who also slept less. Those children's shorter sleep, in turn, predicted poorer sleep quality in their parents at the following wave. Sleep, in other words, behaved less like a private trait and more like a household rhythm: disturb it in one member, and the beat of the whole family shifts. Anyone who has tried to keep a regular bedtime while a teenager's chronotype drifts towards midnight will recognise the mechanism.",
+    "The strongest single predictor in the network was parental anxiety. Parents reporting more anxiety symptoms showed the widest pattern of cross-lagged links to later symptoms — their own and, through the web of connections, their children's. That finding fits what clinicians see daily. An anxious mind ruminates at night; rumination fragments sleep; fragmented sleep lowers the threshold for worry the next day. Children absorb more than genes from such a household. They absorb its tempo, its evening routines, its sense of whether the night is safe.",
+    "On the child's side, two symptoms sat at the centre of the web. Child depressive symptoms were the hub that held many other symptoms together at a single point in time, while child insomnia symptoms were central in the connections between family members. In network language, hubs are where a disturbance can spread furthest — and therefore where an intervention might do the most good. Treating a child's insomnia, the authors suggest, could loosen connections that otherwise keep the whole family's symptoms interconnected.",
+    "The authors are careful about what their study cannot show. It is observational: nobody was assigned to sleep badly or to feel anxious, so the arrows in the network are predictions, not proof of causation. Families share houses, incomes, neighbourhoods and genes, any of which could drive both poor sleep and low mood. The results are best read as a set of hypotheses — data-driven guesses about where help might work — rather than a prescription. Testing them would require trials that intervene on one symptom and watch whether the rest of the network quiets down.",
+    "Even so, the study points towards a different style of prevention. Clinics usually treat one patient at a time: the insomniac parent in one room, the anxious teenager in another, each with a separate file. A family-systems view suggests screening the household, not just the individual, and timing help in a stratified way — lighter support for families where one member sleeps badly, more intensive work where anxiety and insomnia already reinforce each other across generations. Sleep hygiene advice, so often dismissed as trivial, becomes a shared project: regular wake times, morning light, screens out of bedrooms, a wind-down that the whole home observes.",
+    "There is a deeper lesson about how mental health travels. We tend to picture anxiety and depression as conditions inside a single skull, produced by its chemistry and cured by treating that chemistry. The chemistry is real — serotonin, dopamine and a dozen other neurotransmitters shape how readily we sleep and how heavily worry sits. But this study is a reminder that brains live in households, and households have rhythms. A parent's drowsiness at breakfast, a child's nightmare at 3 a.m., the apathy that follows a week of broken nights: these are not separate events. They are one system, signalling to itself.",
+    "It helps to see why sleep and mood are so tightly braided in the brain itself. During deep sleep, the hippocampus replays the day's experiences and hands them over for long-term storage, a process called consolidation; cut that sleep short and memories, including emotional ones, are filed badly. The amygdala, the brain's alarm bell, grows more reactive after a broken night, so small setbacks feel like threats. Internalizing symptoms — the inward-turning family of anxiety, withdrawal and anhedonia, the loss of pleasure in things once enjoyed — are exactly what a tired, alarmed brain produces. Restlessness by day and moodiness by evening are often the same debt presenting its bill.",
+    "None of this makes the study's hypothesis certain, and the authors would be the first to say so. A network drawn from questionnaires can mistake a shared cause for a chain of effects, and parents and children may simply report their nights in similar ways. But the direction of travel in the data is hard to ignore, and it matches the older clinical observation that treating insomnia often lifts depression even when nobody aimed at the depression directly. If a single well-chosen intervention can ripple through a family, the cheapest mental-health programme in the country might be a regular bedtime, defended like an appointment.",
+    "For families, the practical message is modest but hopeful. You cannot always control work schedules, illness or the news that keeps you awake. You can often control the hour the house goes quiet. If sleep truly runs in the family, then so can recovery: one member sleeping better may be the first link in a chain that, wave by wave, lets everyone rest."
+   ],
+   "trans": [
+    "任何与一个睡不安稳的孩子同住过、或因父母睡不着而躺着担忧的人都知道，失眠很少只停留在一间卧室里。本月发表在《转化精神病学》上的一项大型研究，为这种直觉提供了数字。研究人员追踪了 6612 对亲子——用论文的术语说是“二元组”——进行了三波测量，每波间隔约六个月，记录两代人的睡眠障碍以及焦虑和抑郁症状。",
+    "研究设计很重要。大多数关于睡眠与情绪的研究拍的是一张快照：一份问卷、一个时刻、一个相关性。而纵向研究则随时间观察同一批家庭，使研究人员能追问哪个问题往往先出现、哪个随后。团队使用了一种叫面板网络模型的统计方法。该模型不是孤立地看待每个症状，而是描绘症状如何在各波次之间相互预测，就像天气图显示气压系统如何在一片大陆上彼此推动。",
+    "浮现出的是一条跨越代际的链条。睡眠时长较短的父母，在下一波测量中，其孩子往往也睡得更少。而这些孩子较短的睡眠，反过来又预测了父母在再下一波中更差的睡眠质量。换言之，睡眠与其说是一种私人特质，不如说是一种家庭节律：扰乱其中一个成员，整个家庭的节拍都会偏移。任何试图在青少年作息类型向午夜漂移时仍保持规律就寝的人，都会认出这一机制。",
+    "网络中最强的单一预测因子是父母的焦虑。报告更多焦虑症状的父母，表现出最广泛的交叉滞后关联，指向后来的症状——他们自己的，并通过这张联系之网，指向孩子的。这一发现与临床医生日常所见相符。焦虑的头脑在夜里反复思虑；反刍使睡眠碎片化；碎片化的睡眠降低了次日担忧的阈值。孩子从这样的家庭中吸收的不只是基因。他们吸收它的节奏、它的晚间惯例、它对夜晚是否安全的感受。",
+    "在孩子一侧，两个症状位于网络中心。儿童抑郁症状是枢纽，在单一时间点上把许多其他症状维系在一起；而儿童失眠症状则在家庭成员之间的联系中处于中心。在网络语言中，枢纽是扰动能传播最远的地方——因此也是干预可能最有成效的地方。作者认为，治疗孩子的失眠，可能会松动那些原本使全家症状相互关联的联系。",
+    "作者对这项研究不能证明什么保持谨慎。它是观察性的：没有人被指派去睡不好或感到焦虑，所以网络中的箭头是预测，而不是因果关系的证明。家庭共享住房、收入、社区和基因，其中任何一项都可能同时驱动睡眠差和情绪低落。这些结果最好被理解为一组假设——关于帮助可能在哪里起作用的数据驱动猜测——而不是一张处方。检验它们需要这样的试验：干预某一个症状，观察网络的其余部分是否安静下来。",
+    "即便如此，这项研究指向了一种不同的预防方式。诊所通常一次治疗一位患者：失眠的父母在一间诊室，焦虑的青少年在另一间，各自一份档案。家庭系统视角建议筛查整个家庭，而不只是个人，并以分层的方式安排帮助的时机——对只有一个成员睡不好的家庭给予较轻的支持，对焦虑与失眠已在代际间相互强化的家庭给予更密集的干预。睡眠卫生建议常被视为琐碎小事，如今成为一个共同项目：规律的起床时间、晨光、卧室里不放屏幕、全家共同遵守的睡前放松。",
+    "这里还有一个关于心理健康如何传播的更深层启示。我们倾向于把焦虑和抑郁想象成单个头颅内部的状况，由其化学物质产生、靠治疗那些化学物质治愈。化学物质是真实的——血清素、多巴胺和十几种其他神经递质，塑造着我们入睡的难易和担忧的轻重。但这项研究提醒我们，大脑生活在家庭之中，而家庭有自己的节律。父母早餐时的困倦、孩子凌晨三点的噩梦、连续一周睡不好之后的淡漠：这些不是彼此分离的事件。它们是一个系统，在向自身发出信号。",
+    "理解睡眠与情绪为何在大脑中如此紧密交织，会有所帮助。深度睡眠期间，海马体重播白天的经历并将其移交长期存储，这一过程称为巩固；睡眠被截断，记忆——包括情绪记忆——就会被糟糕地归档。杏仁核是大脑的警铃，在睡不好的一夜之后变得更易反应，于是小挫折也像威胁。内化症状——焦虑、退缩和快感缺失（对曾经喜欢的事物失去愉悦感）这一内向的症状家族——正是疲惫而警觉的大脑所产生的。白天的坐立不安和傍晚的情绪多变，往往是同一笔债在出示账单。",
+    "这一切并不能使这项研究的假设成为定论，作者们也会第一个这样说。一张由问卷绘出的网络，可能把共同原因误认为连锁效应，父母和孩子也可能只是以相似的方式报告自己的夜晚。但数据中的走向难以忽视，它也与更早的临床观察相符：治疗失眠往往能缓解抑郁，哪怕没有人直接针对抑郁。如果一次选得准的干预能在家庭中泛起涟漪，那么全国最便宜的心理健康计划，可能就是一个像约会一样被坚守的规律就寝时间。",
+    "对家庭来说，实际的信息平实却充满希望。你无法总是控制工作安排、疾病或让你睡不着的新闻。你常常能控制的是家里安静下来的时刻。如果睡眠真的在家庭中流传，那么康复也可以：一个成员睡得更好，可能是链条的第一环，让所有人一波接一波地得到休息。"
+   ],
+   "vocab": [
+    {
+     "word": "dyad",
+     "ipa": "ˈdaɪæd",
+     "tag": "超纲词",
+     "main": "二元组，一对（亲子等）",
+     "syn": "pair"
+    },
+    {
+     "word": "longitudinal",
+     "ipa": "ˌlɒndʒɪˈtjuːdɪnəl",
+     "tag": "",
+     "main": "纵向的，长期追踪的",
+     "syn": "long-term"
+    },
+    {
+     "word": "internalizing",
+     "ipa": "ɪnˈtɜːnəlaɪzɪŋ",
+     "tag": "超纲词",
+     "main": "内化（症状，如焦虑抑郁）",
+     "syn": "inward-directed"
+    },
+    {
+     "word": "stratified",
+     "ipa": "ˈstrætɪfaɪd",
+     "tag": "",
+     "main": "分层的，分级的",
+     "syn": "layered"
+    },
+    {
+     "word": "interconnected",
+     "ipa": "ˌɪntəkəˈnektɪd",
+     "tag": "",
+     "main": "相互关联的",
+     "syn": "linked"
+    },
+    {
+     "word": "hypothesis",
+     "ipa": "haɪˈpɒθəsɪs",
+     "tag": "",
+     "main": "假设",
+     "syn": "assumption"
+    },
+    {
+     "word": "sleeplessness",
+     "ipa": "ˈsliːpləsnəs",
+     "tag": "",
+     "main": "失眠，睡不着",
+     "syn": "insomnia"
+    },
+    {
+     "word": "drowsiness",
+     "ipa": "ˈdraʊzinəs",
+     "tag": "",
+     "main": "困倦，嗜睡",
+     "syn": "sleepiness"
+    },
+    {
+     "word": "chronotype",
+     "ipa": "ˈkrɒnətaɪp",
+     "tag": "超纲词",
+     "main": "作息类型（晨型/夜型）",
+     "syn": "body-clock type"
+    },
+    {
+     "word": "serotonin",
+     "ipa": "ˌserəˈtəʊnɪn",
+     "tag": "超纲词",
+     "main": "血清素（神经递质）",
+     "syn": "brain chemical"
+    },
+    {
+     "word": "dopamine",
+     "ipa": "ˈdəʊpəmiːn",
+     "tag": "超纲词",
+     "main": "多巴胺",
+     "syn": "brain chemical"
+    },
+    {
+     "word": "neurotransmitter",
+     "ipa": "ˌnjʊərəʊtrænzˈmɪtə",
+     "tag": "超纲词",
+     "main": "神经递质",
+     "syn": "chemical messenger"
+    },
+    {
+     "word": "rumination",
+     "ipa": "ˌruːmɪˈneɪʃn",
+     "tag": "",
+     "main": "反刍式思虑，反复琢磨",
+     "syn": "brooding"
+    },
+    {
+     "word": "nightmare",
+     "ipa": "ˈnaɪtmeə",
+     "tag": "",
+     "main": "噩梦；n. 令人恐惧的经历",
+     "syn": "bad dream"
+    },
+    {
+     "word": "apathy",
+     "ipa": "ˈæpəθi",
+     "tag": "",
+     "main": "淡漠，无兴趣",
+     "syn": "indifference"
+    },
+    {
+     "word": "anhedonia",
+     "ipa": "ˌænhɪˈdəʊniə",
+     "tag": "超纲词",
+     "main": "快感缺失（对愉悦无感）",
+     "syn": "loss of pleasure"
+    },
+    {
+     "word": "withdrawal",
+     "ipa": "wɪðˈdrɔːəl",
+     "tag": "",
+     "main": "退缩，戒断；n. 撤回",
+     "syn": "retreat"
+    },
+    {
+     "word": "restlessness",
+     "ipa": "ˈrestləsnəs",
+     "tag": "",
+     "main": "不安，坐立不安",
+     "syn": "agitation"
+    },
+    {
+     "word": "moodiness",
+     "ipa": "ˈmuːdinəs",
+     "tag": "",
+     "main": "情绪多变，闷闷不乐",
+     "syn": "irritability"
+    },
+    {
+     "word": "consolidation",
+     "ipa": "kənˌsɒlɪˈdeɪʃn",
+     "tag": "",
+     "main": "巩固（记忆）；n. 合并",
+     "syn": "strengthening"
+    },
+    {
+     "word": "hippocampus",
+     "ipa": "ˌhɪpəˈkæmpəs",
+     "tag": "超纲词",
+     "main": "海马体（脑中记忆区）",
+     "syn": "memory centre"
+    },
+    {
+     "word": "amygdala",
+     "ipa": "əˈmɪɡdələ",
+     "tag": "超纲词",
+     "main": "杏仁核（脑中情绪区）",
+     "syn": "emotion centre"
+    }
+   ]
+  }
+ ]
+}

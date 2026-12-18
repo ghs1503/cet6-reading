@@ -1,5 +1,64 @@
 [
  {
+  "date": "2026-12-18",
+  "n": 6,
+  "total_vocab": 132,
+  "pages": 12,
+  "pdf": "2026-12-18.pdf",
+  "trial": false,
+  "articles": [
+   {
+    "topic": "科技",
+    "title": "Signing the Language of AI",
+    "wc": 445,
+    "source": "BBC News",
+    "sdate": "2026-12-16",
+    "vocab": 22
+   },
+   {
+    "topic": "环境",
+    "title": "Protected, but No Longer Safe from Fire",
+    "wc": 450,
+    "source": "The Guardian",
+    "sdate": "2026-12-16",
+    "vocab": 22
+   },
+   {
+    "topic": "教育",
+    "title": "A Grade 9 Overnight? The Ads That Promised Too Much",
+    "wc": 483,
+    "source": "BBC News",
+    "sdate": "2026-12-09",
+    "vocab": 22
+   },
+   {
+    "topic": "传统文化",
+    "title": "A Cuisine, Not Just a Dish, Joins the Heritage List",
+    "wc": 415,
+    "source": "China Daily",
+    "sdate": "2026-12-01",
+    "vocab": 22
+   },
+   {
+    "topic": "职场",
+    "title": "Laid Off in the AI Boom, Still Betting on Tech",
+    "wc": 491,
+    "source": "The Guardian",
+    "sdate": "2026-12-16",
+    "vocab": 22
+   },
+   {
+    "topic": "心理健康",
+    "title": "Sleep Runs in the Family",
+    "wc": 1002,
+    "source": "Translational Psychiatry",
+    "sdate": "2026-12-08",
+    "vocab": 22
+   }
+  ],
+  "series": "A"
+ },
+ {
   "date": "2026-12-17",
   "n": 6,
   "total_vocab": 132,
