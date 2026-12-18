@@ -3417,6 +3417,7 @@ body.game-open .game-foot-hint{display:none!important}
     var timeLimit = options.timeLimitMs !== undefined
       ? options.timeLimitMs : cfg.timeLimitMs;
     var ctx = {
+      avoidHashes: (options && options._avoidHashes) || null,
       nodes: 0,
       deadline: Date.now() + timeLimit,
       rootTop: cfg.rootTop,
@@ -5543,9 +5544,9 @@ function fxAnim(el, mode) {
     { id: 'pro4', name: '专业四段', depth: 6, blunderRate: 0, blunderPool: 0, blunderWindow: 0, noise: 0, quiescence: true, book: true, timeMs: 1400, nodeCap: 1600000, evalW: 0.8,  pro: 4 },
     { id: 'pro5', name: '专业五段', depth: 7, blunderRate: 0, blunderPool: 0, blunderWindow: 0, noise: 0, quiescence: true, book: true, timeMs: 1700, nodeCap: 1900000, evalW: 0.85, pro: 5 },
     { id: 'pro6', name: '专业六段', depth: 7, blunderRate: 0, blunderPool: 0, blunderWindow: 0, noise: 0, quiescence: true, book: true, timeMs: 2000, nodeCap: 2200000, evalW: 0.9,  pro: 6 },
-    { id: 'pro7', name: '专业七段', depth: 8, blunderRate: 0, blunderPool: 0, blunderWindow: 0, noise: 0, quiescence: true, book: true, timeMs: 2400, nodeCap: 2600000, evalW: 0.95, pro: 7 },
-    { id: 'pro8', name: '专业八段', depth: 8, blunderRate: 0, blunderPool: 0, blunderWindow: 0, noise: 0, quiescence: true, book: true, timeMs: 2800, nodeCap: 3000000, evalW: 1,    pro: 8 },
-    { id: 'pro9', name: '专业九段', depth: 9, blunderRate: 0, blunderPool: 0, blunderWindow: 0, noise: 0, quiescence: true, book: true, timeMs: 3500, nodeCap: 3600000, evalW: 1,    pro: 9 }
+    { id: 'pro7', name: '专业七段', depth: 8, blunderRate: 0, blunderPool: 0, blunderWindow: 0, noise: 0, quiescence: true, book: true, timeMs: 3000, nodeCap: 3200000, evalW: 0.95, pro: 7 },
+    { id: 'pro8', name: '专业八段', depth: 9, blunderRate: 0, blunderPool: 0, blunderWindow: 0, noise: 0, quiescence: true, book: true, timeMs: 4200, nodeCap: 4500000, evalW: 1,    pro: 8 },
+    { id: 'pro9', name: '专业九段', depth: 10, blunderRate: 0, blunderPool: 0, blunderWindow: 0, noise: 0, quiescence: true, book: true, timeMs: 5000, nodeCap: 6500000, evalW: 1,    pro: 9 }
   ];
 
   function findDifficulty(idOrName) {
@@ -5653,6 +5654,14 @@ function fxAnim(el, mode) {
     { name: '士角炮对屏风马', moves: [
       [7, 7, 7, 5], [0, 7, 2, 6], [9, 7, 7, 6], [0, 8, 0, 7], [9, 8, 9, 7],
       [0, 1, 2, 2], [6, 6, 5, 6], [3, 6, 4, 6], [9, 1, 7, 2], [0, 3, 1, 4] ] },
+    { name: '中炮屏风马补士象', moves: [
+      [7, 7, 7, 4], [0, 7, 2, 6], [9, 7, 7, 6], [0, 1, 2, 2], [9, 8, 9, 7],
+      [0, 8, 0, 7], [6, 6, 5, 6], [3, 6, 4, 6], [7, 1, 7, 2], [0, 3, 1, 4],
+      [9, 1, 7, 2], [0, 2, 2, 4], [9, 0, 8, 0], [3, 2, 4, 2] ] },
+    { name: '中炮顺炮补士', moves: [
+      [7, 7, 7, 4], [2, 1, 2, 4], [9, 7, 7, 6], [0, 1, 2, 2], [9, 8, 8, 8],
+      [0, 0, 1, 0], [9, 1, 7, 2], [0, 7, 2, 6], [9, 0, 8, 0], [0, 8, 1, 8],
+      [6, 6, 5, 6], [0, 3, 1, 4], [7, 1, 7, 2], [0, 6, 2, 4] ] },
     { name: '中炮过河车盘河马', moves: [
       [7, 7, 7, 4], [0, 7, 2, 6], [9, 7, 7, 6], [0, 8, 0, 7], [9, 8, 9, 7],
       [0, 1, 2, 2], [6, 6, 5, 6], [3, 6, 4, 6], [9, 7, 3, 7], [2, 7, 2, 8],
@@ -5974,6 +5983,69 @@ function fxAnim(el, mode) {
     if (bottomRook.black && bottomCannon.black) score -= 34;
     if (palaceAtk.red >= 3) score += 30; else if (palaceAtk.red === 2) score += 14;
     if (palaceAtk.black >= 3) score -= 30; else if (palaceAtk.black === 2) score -= 14;
+    // 2026-12-18 复盘（21步双炮中路+车照肋道将死）补：将帅安全与出子。
+    // 旧评估只在将居中路时算中炮炮架，将移肋道、双炮叠中路封逃格、
+    // 车炮瞄将所在线、车马炮未出全未计价，搜索水平线外被一步步勒死。
+    var totalPieces = 0;
+    for (var tp = 0; tp < 90; tp++) if (sq[tp]) totalPieces++;
+    [RED, BLACK].forEach(function (color) {
+      var redSide = color === RED;
+      var sgn = redSide ? 1 : -1;          // 本方加分方向
+      var kIdx = state.kings[color];
+      if (kIdx < 0) return;
+      var kr = (kIdx / 9) | 0, kc = kIdx % 9;
+      var danger = 0;
+      if (kc !== 4) danger += 26;                       // 将离中路（肋道易被车照）
+      if (redSide ? kr < 8 : kr > 1) danger += 18;      // 将前出
+      // 敌车/炮瞄将所在纵线：数炮架
+      var stepK = redSide ? -9 : 9, screensK = 0;
+      for (var j = kIdx + stepK; j >= 0 && j < 90; j += stepK) {
+        var occK = sq[j];
+        if (!occK) continue;
+        var foeK = (occK > 0) !== redSide;
+        if (foeK && screensK === 0 && Math.abs(occK) === 4) danger += 95;       // 车照将线
+        else if (foeK && screensK === 1 && Math.abs(occK) === 6) danger += 85;  // 炮隔架打将
+        else if (foeK && screensK === 0 && Math.abs(occK) === 6) danger += 42;  // 空头炮瞄将
+        else if (foeK && screensK === 1 && Math.abs(occK) === 4) danger += 28;
+        screensK++;
+        if (screensK >= 2) break;
+      }
+      // 敌双炮同线叠九宫纵线（双炮封中路/肋道逃格）、车炮同线协同
+      var foeCannons = [], foeRooks = [], ownHome = 0, foeCrossed = 0;
+      for (var i3 = 0; i3 < 90; i3++) {
+        var code3 = sq[i3];
+        if (!code3) continue;
+        var r3 = (i3 / 9) | 0, c3 = i3 % 9;
+        var isOwn = (code3 > 0) === redSide;
+        var t3 = Math.abs(code3);
+        if (!isOwn) {
+          if (t3 === 6) foeCannons.push({ r: r3, c: c3 });
+          if (t3 === 4) foeRooks.push({ r: r3, c: c3 });
+          if ((t3 === 4 || t3 === 6 || t3 === 5) && (redSide ? r3 >= 5 : r3 <= 4)) foeCrossed++;
+        } else if (totalPieces >= 20) {
+          // 未出子：车马炮还堵在原位（对方已过河压境时更危险）
+          var homeR = redSide ? 9 : 0, homeC = redSide ? 7 : 2;
+          if (t3 === 5 && r3 === homeR && (c3 === 1 || c3 === 7)) ownHome += 16;
+          else if (t3 === 4 && r3 === homeR && (c3 === 0 || c3 === 8)) ownHome += 12;
+          else if (t3 === 6 && r3 === homeC && (c3 === 1 || c3 === 7)) ownHome += 9;
+        }
+      }
+      if (foeCannons.length === 2) {
+        var fc0 = foeCannons[0], fc1 = foeCannons[1];
+        if (fc0.c === fc1.c && fc0.c >= 3 && fc0.c <= 5) danger += 88;  // 双炮叠九宫线
+        else if (fc0.c >= 3 && fc0.c <= 5 && fc1.c >= 3 && fc1.c <= 5) danger += 46;
+        if (fc0.r === fc1.r && (redSide ? fc0.r >= 7 : fc0.r <= 2)) danger += 52; // 双炮压底线
+      }
+      foeRooks.forEach(function (rk) {
+        foeCannons.forEach(function (cn) {
+          if (rk.c === cn.c && rk.c >= 3 && rk.c <= 5) danger += 30;   // 车炮同九宫线
+        });
+        if ((rk.c === 3 || rk.c === 5) && (redSide ? rk.r >= 5 : rk.r <= 4)) danger += 24; // 肋车压境
+      });
+      if (foeCrossed >= 3) danger += 22; else if (foeCrossed === 2) danger += 10;
+      score -= sgn * danger;
+      score -= sgn * ownHome * (foeCrossed >= 2 ? 1.6 : 1);
+    });
     return score;
   }
 
@@ -6229,11 +6301,22 @@ function fxAnim(el, mode) {
 
   // 吃子静态搜索：叶子处继续算吃子交换（被将军时算全部应将着），消除水平线效应
   function qsearch(state, color, alpha, beta, ply, ctx, legalPre) {
+    var qkey = state.hash ^ (color === BLACK ? SIDE_KEY : 0);
+    if (ply > 0 && ctx.path[qkey]) return 0; // 路径重复（长将循环）按和计
+    ctx.path[qkey] = (ctx.path[qkey] || 0) + 1;
+    try {
+      return qsearchInner(state, color, alpha, beta, ply, ctx, legalPre);
+    } finally {
+      if (--ctx.path[qkey] <= 0) delete ctx.path[qkey];
+    }
+  }
+
+  function qsearchInner(state, color, alpha, beta, ply, ctx, legalPre) {
     ctx.nodes++;
     checkDeadline(ctx);
     var inCheck = kingAttacked(state, color);
     // 非将军时只生成吃子着（快得多）；无吃子时才全生成判困毙
-    var moves = legalPre || genLegal(state, color, !inCheck);
+    var moves = legalPre || genLegal(state, color, !inCheck && ply >= (ctx.qCheckPly || 0));
     if (moves.length === 0) {
       if (!inCheck && !legalPre && genLegal(state, color, false).length > 0) {
         return evalLeaf(state, color, ctx);
@@ -6251,9 +6334,23 @@ function fxAnim(el, mode) {
       best = -Infinity;
       if (ply >= ctx.qMaxPly) return standPat;
     }
-    var candidates = inCheck ? moves : moves.filter(function (move) {
-      return state.sq[move & 127] !== 0;
-    }); // legalPre 传入时含安静着，仍过滤
+    var candidates;
+    if (inCheck) {
+      candidates = moves;
+    } else if (ply < (ctx.qCheckPly || 0)) {
+      // 安静将军着也算（车照将/炮镇中这类不吃子的杀招旧版在叶子处看不见）
+      candidates = moves.filter(function (move) {
+        if (state.sq[move & 127] !== 0) return true;
+        var cap = makeMove(state, move, color);
+        var chk = kingAttacked(state, opponent(color));
+        unmakeMove(state, move, color, cap);
+        return chk;
+      });
+    } else {
+      candidates = moves.filter(function (move) {
+        return state.sq[move & 127] !== 0;
+      });
+    }
     candidates = orderMoves(state, candidates, ctx, ply, 0);
     var foe = opponent(color);
     for (var i = 0; i < candidates.length; i++) {
@@ -6274,6 +6371,18 @@ function fxAnim(el, mode) {
   }
 
   function search(state, color, depth, alpha, beta, ply, ctx) {
+    if (depth <= 0) return searchInner(state, color, depth, alpha, beta, ply, ctx);
+    var pkey = state.hash ^ (color === BLACK ? SIDE_KEY : 0);
+    if (ply > 0 && ctx.path[pkey]) return 0; // 路径重复（长将/长捉循环）按和计
+    ctx.path[pkey] = (ctx.path[pkey] || 0) + 1;
+    try {
+      return searchInner(state, color, depth, alpha, beta, ply, ctx);
+    } finally {
+      if (--ctx.path[pkey] <= 0) delete ctx.path[pkey];
+    }
+  }
+
+  function searchInner(state, color, depth, alpha, beta, ply, ctx) {
     ctx.nodes++;
     checkDeadline(ctx);
     var alphaOrig = alpha;
@@ -6310,10 +6419,10 @@ function fxAnim(el, mode) {
     // 对方仍破不了 beta 则剪枝（象棋残局慎用：子力少时禁用防逼和/困毙误判）
     if (depth >= 4 && ply > 0 && !inCheckNow && ctx.evalW > 0) {
       var staticEval = evalLeaf(state, color, ctx);
-      if (staticEval >= beta && Math.abs(beta) < MATE - 1000) {
+      if (staticEval >= beta + 120 && Math.abs(beta) < MATE - 1000) {
         var pieceCnt = 0;
         for (var pi = 0; pi < 90; pi++) if (state.sq[pi]) pieceCnt++;
-        if (pieceCnt > 14) {
+        if (pieceCnt > 16) {
           var nullScore = -search(state, foe, depth - 3, -beta, -beta + 1, ply + 1, ctx);
           if (nullScore >= beta) return nullScore;
         }
@@ -6331,7 +6440,8 @@ function fxAnim(el, mode) {
         score = -search(state, foe, childDepth, -beta, -alpha, ply + 1, ctx);
       } else {
         // LMR：靠后的安静着法先减一层零窗口试探，超预期再全深度重搜
-        var reduce = (depth >= 3 && i >= 4 && !captured && !inCheckNow) ? 1 : 0;
+        var reduce = (depth >= 3 && i >= 4 && !captured && !inCheckNow &&
+                      !kingAttacked(state, foe)) ? 1 : 0; // 将军着不减层
         score = -search(state, foe, childDepth - reduce, -alpha - 1, -alpha, ply + 1, ctx);
         if (score > alpha && (reduce > 0 || score < beta)) {
           score = -search(state, foe, childDepth, -beta, -alpha, ply + 1, ctx);
@@ -6392,6 +6502,10 @@ function fxAnim(el, mode) {
         score = -search(state, foe, depth - 1, -Infinity, Infinity, 1, ctx);
       } else {
         score = -search(state, foe, depth - 1, -Infinity, -alpha, 1, ctx);
+      }
+      if (ctx.avoidHashes && ctx.avoidHashes.has(state.hash)) {
+        // 重复局面惩罚：长将重复重罚，逼 AI 变招（规则上长将判负）
+        score -= kingAttacked(state, foe) ? 500 : 200;
       }
       unmakeMove(state, move, color, captured);
       results.push({ move: move, score: score });
@@ -6489,6 +6603,14 @@ function fxAnim(el, mode) {
       if (typeof options.useBook === 'boolean') useBook = options.useBook;
       if (typeof options.depth === 'number') depth = Math.max(1, options.depth | 0);
       if (typeof options.evalW === 'number') evalW = options.evalW;
+      if (Array.isArray(options.recentBoards)) {
+        // 近期局面哈希（UI 传入），根节点重复惩罚用
+        var avoid = new Set();
+        options.recentBoards.forEach(function (rb) {
+          try { avoid.add(toFastState(rb).hash); } catch (e) {}
+        });
+        options._avoidHashes = avoid;
+      }
     }
 
     if (useBook) {
@@ -6507,10 +6629,13 @@ function fxAnim(el, mode) {
       nodeCap: nodeCap,
       tt: ttFor(evalW, quiescence),
       killers: [],
+      path: {},
+      avoidHashes: null,
       history: new Int32Array(90 * 90),
       quiescence: quiescence,
       evalW: evalW,
-      qMaxPly: evalW >= 0.85 ? 32 : 24
+      qMaxPly: evalW >= 0.85 ? 32 : 24,
+      qCheckPly: evalW >= 0.85 ? 2 : (evalW > 0 ? 1 : 0)
     };
 
     // 全窗口排名只用于低档随机失误（深度 1/2）；高深度只加扰动不值得全窗口代价
@@ -6535,7 +6660,7 @@ function fxAnim(el, mode) {
           // 时间管理：下一层通常是本层 3-5 倍，预估超预算就不开新层，
           // 避免每步都烧满时限（专业段慢的主因），棋力取已完成最深层
           var elapsed = Date.now() - searchStart;
-          if (elapsed + layerMs * 3 > timeMs) break;
+          if (elapsed + layerMs * 2.4 > timeMs) break;
           if (Date.now() > ctx.deadline) break;
         }
       }
@@ -7886,7 +8011,7 @@ function fxAnim(el, mode) {
         }
         if (!src) { aiWorkerFailed = true; return null; }
         var handler = '\nself.onmessage=function(e){var d=e.data;' +
-          'try{var mv=self.XiangqiEngine.bestMove(d.board,d.color,d.difficulty);' +
+          'try{var mv=self.XiangqiEngine.bestMove(d.board,d.color,d.difficulty,{recentBoards:d.recentBoards});' +
           'self.postMessage({id:d.id,move:mv});}' +
           'catch(err){self.postMessage({id:d.id,move:null,error:String(err)});}};';
         aiWorker = new Worker(URL.createObjectURL(
@@ -7911,19 +8036,21 @@ function fxAnim(el, mode) {
         aiTimer = null;
         if (gameOver || !isAiTurn()) return;
         var worker = ensureAiWorker();
-        if (!worker) { apply(bestMove(snapshot, aiColor(), level)); return; }
+        var recentBoards = history.slice(-16).map(function (h) { return h.board; });
+        recentBoards.push(snapshot);
+        if (!worker) { apply(bestMove(snapshot, aiColor(), level, { recentBoards: recentBoards })); return; }
         var done = false;
         worker.onmessage = function (e) {
           if (!e.data || e.data.id !== requestId || done) return;
           done = true;
           if (e.data.move) apply(e.data.move);
-          else apply(bestMove(snapshot, aiColor(), level)); // Worker 异常回退
+          else apply(bestMove(snapshot, aiColor(), level, { recentBoards: recentBoards })); // Worker 异常回退
         };
         try {
-          worker.postMessage({ id: requestId, board: snapshot, color: aiColor(), difficulty: level });
+          worker.postMessage({ id: requestId, board: snapshot, color: aiColor(), difficulty: level, recentBoards: recentBoards });
         } catch (e) {
           aiWorkerFailed = true;
-          apply(bestMove(snapshot, aiColor(), level));
+          apply(bestMove(snapshot, aiColor(), level, { recentBoards: recentBoards }));
         }
       }, 280);
     }
