@@ -1,0 +1,1084 @@
+{
+ "date": "2026-12-19",
+ "n": 6,
+ "total_vocab": 132,
+ "pages": 12,
+ "pdf": "2026-12-19.pdf",
+ "trial": false,
+ "articles": [
+  {
+   "topic": "科技",
+   "title": "Smaller Models, Closer to Home",
+   "source": "BBC News",
+   "sdate": "2025-09-18",
+   "wc": 431,
+   "en": [
+    "For several years, progress in artificial intelligence seemed to mean one thing: bigger. Larger models in distant data centres promised cleverer answers. Yet a quieter shift is now under way. Instead of sending every question to the cloud, developers are shrinking models so that they can run on a phone or laptop. These on-device systems may not match the largest generalist models, but for summarising notes or translating messages they are often fast enough—and keep working when connectivity is intermittent.",
+    "Making a model small without making it useless is an exercise in compression. In distillation, a large teacher model helps train a smaller student to imitate its answers, so the student inherits much of the skill with far fewer parameters. Quantization stores those parameters in a cruder numerical form, while engineers prune connections that contribute little; the resulting sparsity can make calculations lighter. Engineers may then fine-tune the trimmed model for one job, such as transcribing speech. The aim is a model that fits within limited memory without draining the battery.",
+    "The rewards are practical. Because inference—the moment a model produces an answer—happens locally, latency falls: there is no round trip to a server, and no need to squeeze photographs or voice recordings through limited bandwidth. Privacy improves too, since personal material need not leave the device. But small does not automatically mean open. Many models remain proprietary, their training material and inner workings opaque, so users may know little about the provenance of an answer. A model in your pocket can still be a black box.",
+    "It is reasonable to remain sceptical. A compact model has less room for knowledge and may hallucinate, inventing a confident answer when it should admit uncertainty. Long, unfamiliar problems can produce slow or muddled replies, and a separate specialist model for every task would become cumbersome. Nor is local processing always greener: if an answer requires repeated attempts, or if old phones must be replaced to run new software, the saving shrinks. Redundant calculations, in other words, can waste energy wherever they happen.",
+    "The likely future is therefore hybrid rather than heroic. Routine, private or urgent jobs will be handled on the device; harder questions will be passed, with permission, to larger systems elsewhere. That division makes small models viable not as miniature copies of giants, but as tools shaped to a purpose. For everyday computing, though, the interesting question is changing. It is no longer only how intelligent a model can be, but how much intelligence can be made to fit—quietly, cheaply and close to the person using it."
+   ],
+   "trans": [
+    "几年来，人工智能的进步似乎只意味着一件事：更大。远方数据中心里的更大模型许诺给出更聪明的回答。然而，一场更安静的转变正在发生。开发者不再把每个问题都发送到云端，而是把模型缩小，使其能在手机或笔记本电脑上运行。这些设备端系统也许无法匹敌最大的通用型模型，但对于概括笔记或翻译消息，它们往往已经够快——而且在网络连接时断时续时仍能继续工作。",
+    "把模型变小又不让它变得无用，是一场压缩的功夫。在蒸馏中，一个大型教师模型帮助训练一个较小的学生模型模仿它的回答，这样学生模型以少得多的参数继承了大部分技能。量化以更粗糙的数值形式存储这些参数，而工程师会修剪掉贡献不大的连接；由此产生的稀疏性可以让计算更轻。随后，工程师可以针对一项工作对修剪过的模型进行微调，例如转录语音。目的是得到一个能装进有限内存、又不会耗尽电池的模型。",
+    "回报是实实在在的。由于推理——即模型产生回答的那一刻——在本地发生，延迟降低了：无需往返服务器，也无需把照片或录音挤过有限的带宽。隐私也得到改善，因为个人材料不必离开设备。但小并不自动意味着开放。许多模型仍然是专有的，其训练材料和内部运作不透明，因此用户可能对一个回答的来源知之甚少。口袋里的模型仍然可能是一个黑箱。",
+    "保持怀疑是合理的。紧凑的模型容纳知识的空间更小，可能会产生幻觉，在本应承认不确定时编造一个自信的回答。冗长而陌生的问题可能产生缓慢或混乱的回复，而为每项任务都设一个专用模型，就会变得笨重累赘。本地处理也不总是更环保：如果一个回答需要反复尝试，或者旧手机必须更换才能运行新软件，节省就会缩水。换句话说，多余的计算无论发生在哪里，都会浪费能源。",
+    "因此，未来很可能是混合式的，而不是英雄式的。日常、私密或紧急的工作将在设备上处理；更难的问题将在获得许可后传递给其他地方的更大系统。这种分工使小模型变得可行——不是作为巨人的微缩复制品，而是作为为特定目的塑造的工具。但对于日常计算，有趣的问题正在改变。它不再只是模型能有多智能，而是多少智能能够被装得下——安静地、廉价地、贴近使用它的人。"
+   ],
+   "vocab": [
+    {
+     "word": "distillation",
+     "ipa": "dɪstɪˈleɪʃn",
+     "tag": "超纲词",
+     "main": "（知识）蒸馏，用大模型训练小模型；n. 蒸馏，提炼",
+     "syn": "knowledge transfer"
+    },
+    {
+     "word": "quantization",
+     "ipa": "ˌkwɒntɪˈzeɪʃn",
+     "tag": "超纲词",
+     "main": "量化（以较低精度存储模型参数）",
+     "syn": "precision reduction"
+    },
+    {
+     "word": "sparsity",
+     "ipa": "ˈspɑːsəti",
+     "tag": "超纲词",
+     "main": "稀疏性（大量连接为零或被移除）",
+     "syn": "thinness"
+    },
+    {
+     "word": "inference",
+     "ipa": "ˈɪnfərəns",
+     "tag": "超纲词",
+     "main": "（模型）推理，生成回答的过程；n. 推断，推论",
+     "syn": "prediction"
+    },
+    {
+     "word": "latency",
+     "ipa": "ˈleɪtənsi",
+     "tag": "超纲词",
+     "main": "延迟（发出请求到得到回应之间的等待）",
+     "syn": "delay"
+    },
+    {
+     "word": "provenance",
+     "ipa": "ˈprɒvənəns",
+     "tag": "超纲词",
+     "main": "来源，出处（尤指回答或数据的来历）",
+     "syn": "origin"
+    },
+    {
+     "word": "proprietary",
+     "ipa": "prəˈpraɪətri",
+     "tag": "超纲词",
+     "main": "专有的，私有的（不公开的）；adj. 所有权的",
+     "syn": "privately owned"
+    },
+    {
+     "word": "hallucinate",
+     "ipa": "həˈluːsɪneɪt",
+     "tag": "超纲词",
+     "main": "（AI）产生幻觉，编造看似可信的内容；v. 出现幻觉",
+     "syn": "fabricate"
+    },
+    {
+     "word": "fine-tune",
+     "ipa": "ˌfaɪn ˈtjuːn",
+     "tag": "超纲词",
+     "main": "微调（针对特定任务进一步训练）",
+     "syn": "adjust precisely"
+    },
+    {
+     "word": "prune",
+     "ipa": "pruːn",
+     "tag": "",
+     "main": "修剪，删减（模型中无用的连接）；v. 修剪枝条",
+     "syn": "trim"
+    },
+    {
+     "word": "parameter",
+     "ipa": "pəˈræmɪtə",
+     "tag": "",
+     "main": "参数（模型中可调的数值）",
+     "syn": "variable"
+    },
+    {
+     "word": "bandwidth",
+     "ipa": "ˈbændwɪdθ",
+     "tag": "",
+     "main": "带宽（网络传输能力）",
+     "syn": "data capacity"
+    },
+    {
+     "word": "cumbersome",
+     "ipa": "ˈkʌmbəsəm",
+     "tag": "",
+     "main": "笨重累赘的，麻烦的",
+     "syn": "unwieldy"
+    },
+    {
+     "word": "intermittent",
+     "ipa": "ˌɪntəˈmɪtənt",
+     "tag": "",
+     "main": "时断时续的，间歇的",
+     "syn": "sporadic"
+    },
+    {
+     "word": "connectivity",
+     "ipa": "ˌkɒnekˈtɪvəti",
+     "tag": "",
+     "main": "连接性，联网能力",
+     "syn": "network access"
+    },
+    {
+     "word": "opaque",
+     "ipa": "əʊˈpeɪk",
+     "tag": "",
+     "main": "不透明的，难以理解的；adj. 不透光的",
+     "syn": "unclear"
+    },
+    {
+     "word": "redundant",
+     "ipa": "rɪˈdʌndənt",
+     "tag": "",
+     "main": "多余的，不必要的；adj. 被裁员的",
+     "syn": "unnecessary"
+    },
+    {
+     "word": "generalist",
+     "ipa": "ˈdʒenrəlɪst",
+     "tag": "超纲词",
+     "main": "通用型（模型）；n. 通才，多面手",
+     "syn": "all-rounder"
+    },
+    {
+     "word": "sceptical",
+     "ipa": "ˈskeptɪkl",
+     "tag": "",
+     "main": "怀疑的，持怀疑态度的",
+     "syn": "doubtful"
+    },
+    {
+     "word": "viable",
+     "ipa": "ˈvaɪəbl",
+     "tag": "",
+     "main": "可行的，能运作的",
+     "syn": "workable"
+    },
+    {
+     "word": "compression",
+     "ipa": "kəmˈpreʃn",
+     "tag": "",
+     "main": "压缩（使模型或文件变小）",
+     "syn": "shrinking"
+    },
+    {
+     "word": "on-device",
+     "ipa": "ˌɒn dɪˈvaɪs",
+     "tag": "超纲词",
+     "main": "设备端的，在本地设备上运行的",
+     "syn": "local"
+    }
+   ]
+  },
+  {
+   "topic": "环境",
+   "title": "Cities That Drink the Rain",
+   "source": "The Guardian",
+   "sdate": "2025-08-26",
+   "wc": 440,
+   "en": [
+    "When heavy rain falls on a traditional city, much of it has nowhere to go. Roofs, roads and car parks are impervious: water cannot soak through them, so it races across hard surfaces as runoff, overwhelming drains and turning underpasses into ponds. In low-lying districts, a single storm can inundate streets that were dry an hour earlier, especially when the ground beyond the pavement is already saturated. The usual answer was bigger pipes. Planners now ask: what if the city itself could drink the rain?",
+    "The idea is sometimes called a sponge city, though its tools are ordinary. Permeable paving lets water slip between stones into porous layers of gravel below. Shallow planted channels known as bioswales slow the flow from a road, trap grit and give roots time to absorb moisture. Rain gardens and tree pits do similar work on a smaller scale. Together they encourage infiltration, allowing water to percolate through soil rather than rush to a drain. Some of that water may eventually replenish groundwater and the aquifer beneath the city, instead of being treated as waste.",
+    "Beyond individual streets, the same thinking changes how whole catchments are managed. Restoring a floodplain gives a river room to spread out safely, while riparian planting along its banks shades the water and holds the soil together. Enlarging a culvert may still be necessary, but works better when upstream fields and wetlands do not all send water downstream at once. Vegetation also cools its surroundings through evapotranspiration, releasing moisture from leaves into the air. In summer, that cooling can matter almost as much as flood control where soil is parched.",
+    "None of this is maintenance-free. Permeable surfaces can clog with silt if they are never cleaned, and badly designed ponds may become stagnant, attracting complaints rather than wildlife. It is harder to retrofit an old district than to build a new one: pipes and cables are already in place, and municipal budgets compete with schools and housing. Showy projects may also favour wealthy areas while poorer, flood-prone neighbourhoods wait longest. A greener drain is not, by itself, a fairer city.",
+    "Even so, the direction of travel is clear. Cities cannot pave their way out of heavier downpours, nor rely entirely on walls and pumps that fail in extreme storms. Slowing and storing water where it falls will not prevent every flood. But it can turn a sudden emergency into a manageable flow, and bring trees, birds and cooler streets with it. The most resilient city of the future may not be the one that keeps water out most fiercely, but the one that has learned where to let it in."
+   ],
+   "trans": [
+    "当暴雨落在传统城市上时，大部分雨水无处可去。屋顶、道路和停车场是不透水的：水无法渗过它们，于是作为地表径流在坚硬表面上奔涌，压垮排水系统，把地下通道变成池塘。在低洼地区，一场风暴就能淹没一小时前还干燥的街道，尤其是当人行道之外的地面已经饱和时。通常的答案是更大的管道。规划者现在问：如果城市本身能把雨喝下去呢？",
+    "这个想法有时被称为海绵城市，尽管其工具很平常。透水铺装让水从石块之间滑入下方多孔的砾石层。被称为生物滞留沟的浅植被渠道减缓来自道路的水流，截留砂石，并给根系时间吸收水分。雨水花园和树池以较小的规模做着类似的工作。它们共同促进下渗，让水透过土壤缓缓渗下，而不是冲向排水口。其中一些水最终可能补充地下水和城市下方的含水层，而不是被当作废物。",
+    "在单条街道之外，同样的思路改变了整个汇水区的管理方式。恢复洪泛区给河流安全漫溢的空间，而沿岸的河岸植被为水面遮阴，并把土壤固定在一起。扩建涵洞可能仍然必要，但当上游田野和湿地不再同时把水送往下游时，效果会更好。植被还通过蒸散作用冷却周围环境，把水分从叶片释放到空气中。在夏天，在土壤干透的地方，这种降温几乎与防洪同样重要。",
+    "这一切都不是免维护的。透水表面如果从不清理，会被淤泥堵塞；设计不良的池塘可能变得死水一潭，招来抱怨而不是野生动物。改造一个旧城区比新建一个更难：管道和电缆已经就位，市政预算还要与学校和住房竞争。炫目的项目也可能偏向富裕地区，而较贫困、易受洪水侵袭的社区却要等待最久。更绿色的排水系统本身，并不等于一座更公平的城市。",
+    "即便如此，方向是明确的。城市无法靠铺路摆脱更强的暴雨，也不能完全依赖在极端风暴中失效的墙体和水泵。让水慢下来并储存在落下的地方，并不能防止每一次洪水。但它能把突发的紧急情况变成可控的水流，并带来树木、鸟类和更凉爽的街道。未来最具韧性的城市，可能不是最拼命把水挡在外面的城市，而是学会了在哪里让水进来的城市。"
+   ],
+   "vocab": [
+    {
+     "word": "evapotranspiration",
+     "ipa": "ɪˌvæpəʊˌtrænspɪˈreɪʃn",
+     "tag": "超纲词",
+     "main": "蒸散作用（土壤蒸发与植物蒸腾之和）",
+     "syn": "moisture release"
+    },
+    {
+     "word": "bioswale",
+     "ipa": "ˈbaɪəʊsweɪl",
+     "tag": "超纲词",
+     "main": "生物滞留沟（种有植被、减缓雨水的浅沟）",
+     "syn": "planted channel"
+    },
+    {
+     "word": "infiltration",
+     "ipa": "ˌɪnfɪlˈtreɪʃn",
+     "tag": "超纲词",
+     "main": "下渗，渗入（水进入土壤）；n. 渗透，潜入",
+     "syn": "soaking in"
+    },
+    {
+     "word": "impervious",
+     "ipa": "ɪmˈpɜːviəs",
+     "tag": "超纲词",
+     "main": "不透水的；adj. 不受影响的，无动于衷的",
+     "syn": "waterproof"
+    },
+    {
+     "word": "permeable",
+     "ipa": "ˈpɜːmiəbl",
+     "tag": "超纲词",
+     "main": "可渗透的，透水的",
+     "syn": "porous"
+    },
+    {
+     "word": "aquifer",
+     "ipa": "ˈækwɪfə",
+     "tag": "超纲词",
+     "main": "含水层（地下蓄水岩层）",
+     "syn": "underground water layer"
+    },
+    {
+     "word": "riparian",
+     "ipa": "rɪˈpeəriən",
+     "tag": "超纲词",
+     "main": "河岸的，河边的",
+     "syn": "riverside"
+    },
+    {
+     "word": "floodplain",
+     "ipa": "ˈflʌdpleɪn",
+     "tag": "超纲词",
+     "main": "洪泛区，漫滩",
+     "syn": "flood-prone plain"
+    },
+    {
+     "word": "catchment",
+     "ipa": "ˈkætʃmənt",
+     "tag": "",
+     "main": "汇水区，集水区；n. （学校等的）招生区域",
+     "syn": "drainage basin"
+    },
+    {
+     "word": "culvert",
+     "ipa": "ˈkʌlvət",
+     "tag": "",
+     "main": "涵洞（道路下排水通道）",
+     "syn": "drainage tunnel"
+    },
+    {
+     "word": "inundate",
+     "ipa": "ˈɪnʌndeɪt",
+     "tag": "",
+     "main": "淹没；v. 使不堪重负（被大量涌入）",
+     "syn": "flood"
+    },
+    {
+     "word": "percolate",
+     "ipa": "ˈpɜːkəleɪt",
+     "tag": "",
+     "main": "渗滤，缓缓渗下；v. 逐渐传播",
+     "syn": "seep through"
+    },
+    {
+     "word": "runoff",
+     "ipa": "ˈrʌnɒf",
+     "tag": "超纲词",
+     "main": "地表径流（雨水在地面流动）",
+     "syn": "surface flow"
+    },
+    {
+     "word": "porous",
+     "ipa": "ˈpɔːrəs",
+     "tag": "",
+     "main": "多孔的，能渗透的",
+     "syn": "permeable"
+    },
+    {
+     "word": "saturated",
+     "ipa": "ˈsætʃəreɪtɪd",
+     "tag": "",
+     "main": "饱和的，浸透的",
+     "syn": "soaked"
+    },
+    {
+     "word": "parched",
+     "ipa": "pɑːtʃt",
+     "tag": "",
+     "main": "干透的，干裂的；adj. 极渴的",
+     "syn": "bone-dry"
+    },
+    {
+     "word": "stagnant",
+     "ipa": "ˈstægnənt",
+     "tag": "",
+     "main": "死水一潭的，不流动的；adj. 停滞的",
+     "syn": "still"
+    },
+    {
+     "word": "retrofit",
+     "ipa": "ˈretrəʊfɪt",
+     "tag": "超纲词",
+     "main": "改造，加装（为旧建筑/城区加新设施）",
+     "syn": "upgrade"
+    },
+    {
+     "word": "municipal",
+     "ipa": "mjuːˈnɪsɪpl",
+     "tag": "",
+     "main": "市政的，市的",
+     "syn": "city"
+    },
+    {
+     "word": "groundwater",
+     "ipa": "ˈgraʊndwɔːtə",
+     "tag": "",
+     "main": "地下水",
+     "syn": "underground water"
+    },
+    {
+     "word": "clog",
+     "ipa": "klɒg",
+     "tag": "",
+     "main": "堵塞，阻塞；v. 使阻塞",
+     "syn": "block"
+    },
+    {
+     "word": "replenish",
+     "ipa": "rɪˈplenɪʃ",
+     "tag": "",
+     "main": "补充，重新注满",
+     "syn": "refill"
+    }
+   ]
+  },
+  {
+   "topic": "教育",
+   "title": "The Pen Is Not Dead: Schools Rediscover Handwriting",
+   "source": "The Guardian",
+   "sdate": "2025-09-14",
+   "wc": 431,
+   "en": [
+    "After a decade in which tablets and laptops moved to the centre of the classroom, some schools are quietly asking pupils to close their screens and pick up a pen. The change is not nostalgia for ink-stained fingers. Teachers say that when children write by hand, they slow down, choose their words more carefully and leave marginalia in the margins that show how an idea developed. Even legibility, long treated as a minor concern, matters again, because a page that others can read is a page that can be discussed.",
+    "The revival is clearest in the early years, where cursive writing, once dropped as old-fashioned, is being taught again in short daily sessions. Supporters argue that joining letters gives young writers a rhythm and a mnemonic for spelling: the hand remembers a pattern that the eye alone may miss. Dictation has also returned, not as a punishment but as a way to link sound, letter and meaning. A teacher reads a sentence aloud, pupils write it, and the class then examines where transcription went wrong and why.",
+    "Older students are not being asked to abandon keyboards. Instead, many teachers now separate the stages of work: annotate a printed text by hand, plan an essay on paper, then draft and edit on a screen. This division makes retrieval more demanding, because pupils must recall an argument rather than copy and paste it. A quick scribble beside a paragraph can become a question, an objection or a link to another source. The page becomes a tangible record of thinking, not merely a container for a finished answer.",
+    "The debate also reaches beyond handwriting itself. In reading lessons, phonics and decoding help beginners turn letters into sounds, but teachers warn that these skills are only a doorway. Pupils still need syntax to follow a long sentence, semantics to notice how a word changes meaning in context, and pragmatics to understand what a writer implies without saying it directly. Without that wider comprehension, fluent reading aloud can hide a fragile grasp of the text, and inference becomes little more than guessing.",
+    "No one expects the pen to defeat the keyboard, nor should it. Typed work is easier to revise, share and store, and for some pupils it is far more accessible. The real lesson of the handwriting revival is about balance and formative judgement: choosing the tool that fits the task. When schools also teach rhetoric, eloquence, clear articulation and expressive intonation, they are not choosing between old and new. They are reminding pupils that language is something made by hand, voice and mind together."
+   ],
+   "trans": [
+    "在平板电脑和笔记本电脑进入课堂中心十多年后，一些学校正悄悄要求学生合上屏幕，拿起笔来。这一变化并非怀念沾满墨水的手指。教师们说，孩子用手写字时会慢下来，更仔细地斟酌词句，并在页边留下批注，显示一个想法是如何形成的。就连长期被视为小问题的字迹清晰度也重新变得重要，因为一页别人能读懂的文字，才是一页可以讨论的文字。",
+    "这种复兴在低年级最为明显：曾被视为过时而取消的连笔字，如今又在每天的短时练习中教授。支持者认为，连写字母能给年幼的写作者一种节奏感，并为拼写提供记忆线索：手能记住眼睛单独可能错过的模式。听写也回来了，它不再是一种惩罚，而是把声音、字母和意义联系起来的方法。教师朗读一个句子，学生写下来，然后全班一起检查抄写出错的地方以及出错的原因。",
+    "高年级学生并没有被要求放弃键盘。相反，许多教师现在把学习过程分开：在纸质文本上用手做批注，在纸上规划文章，然后在屏幕上起草和修改。这种分工使提取记忆变得更有挑战，因为学生必须回忆论点，而不是复制粘贴。段落旁随手写下的一笔，可以变成一个问题、一个反驳，或与另一份资料的联系。这一页纸成了思维的有形记录，而不仅仅是盛放最终答案的容器。",
+    "这场讨论也不止于书写本身。在阅读课上，自然拼读和解码帮助初学者把字母变成声音，但教师提醒，这些技能只是一扇门。学生仍需要句法来理解长句，需要语义学来注意一个词在语境中如何改变含义，还需要语用学来理解作者没有直说却暗示了什么。没有这种更广泛的理解，流利的朗读可能掩盖对文本脆弱的把握，而推断也几乎成了猜测。",
+    "没有人指望钢笔击败键盘，它也不应该如此。打字作品更容易修改、分享和保存，对一些学生来说也方便得多。手写复兴真正的启示在于平衡和形成性判断：选择适合任务的工具。当学校同时教授修辞、雄辩、清晰的发音和富有表现力的语调时，它们并不是在新旧之间做选择。它们是在提醒学生，语言是由手、声音和头脑共同创造的。"
+   ],
+   "vocab": [
+    {
+     "word": "marginalia",
+     "ipa": "ˌmɑːdʒɪˈneɪliə",
+     "tag": "超纲词",
+     "main": "页边批注，旁注",
+     "syn": "margin notes"
+    },
+    {
+     "word": "legibility",
+     "ipa": "ˌledʒəˈbɪləti",
+     "tag": "超纲词",
+     "main": "字迹清晰易读；可辨认性",
+     "syn": "readability"
+    },
+    {
+     "word": "cursive",
+     "ipa": "ˈkɜːsɪv",
+     "tag": "超纲词",
+     "main": "连笔的，草书的；n. 连笔字，草书",
+     "syn": "joined-up"
+    },
+    {
+     "word": "mnemonic",
+     "ipa": "nɪˈmɒnɪk",
+     "tag": "超纲词",
+     "main": "助记的；n. 助记法，记忆线索",
+     "syn": "memory aid"
+    },
+    {
+     "word": "dictation",
+     "ipa": "dɪkˈteɪʃn",
+     "tag": "超纲词",
+     "main": "听写；口述，命令",
+     "syn": "taking down speech"
+    },
+    {
+     "word": "transcription",
+     "ipa": "trænˈskrɪpʃn",
+     "tag": "超纲词",
+     "main": "抄写，誊写；转录，音标标注",
+     "syn": "copying out"
+    },
+    {
+     "word": "annotate",
+     "ipa": "ˈænəteɪt",
+     "tag": "超纲词",
+     "main": "给……作注释，批注",
+     "syn": "add notes to"
+    },
+    {
+     "word": "retrieval",
+     "ipa": "rɪˈtriːvl",
+     "tag": "超纲词",
+     "main": "提取，检索；取回，挽回",
+     "syn": "recall"
+    },
+    {
+     "word": "scribble",
+     "ipa": "ˈskrɪbl",
+     "tag": "超纲词",
+     "main": "潦草地写，乱涂；n. 潦草字迹",
+     "syn": "scrawl"
+    },
+    {
+     "word": "tangible",
+     "ipa": "ˈtændʒəbl",
+     "tag": "",
+     "main": "有形的，可触摸的；确凿的，实在的",
+     "syn": "physical"
+    },
+    {
+     "word": "phonics",
+     "ipa": "ˈfɒnɪks",
+     "tag": "超纲词",
+     "main": "自然拼读法，语音教学法",
+     "syn": "sound-letter teaching"
+    },
+    {
+     "word": "decoding",
+     "ipa": "ˌdiːˈkəʊdɪŋ",
+     "tag": "超纲词",
+     "main": "解码，译码；解读",
+     "syn": "working out"
+    },
+    {
+     "word": "syntax",
+     "ipa": "ˈsɪntæks",
+     "tag": "超纲词",
+     "main": "句法，句法结构",
+     "syn": "sentence structure"
+    },
+    {
+     "word": "semantics",
+     "ipa": "sɪˈmæntɪks",
+     "tag": "超纲词",
+     "main": "语义学；含义，语义",
+     "syn": "study of meaning"
+    },
+    {
+     "word": "pragmatics",
+     "ipa": "præɡˈmætɪks",
+     "tag": "超纲词",
+     "main": "语用学；实际的考虑",
+     "syn": "language in use"
+    },
+    {
+     "word": "comprehension",
+     "ipa": "ˌkɒmprɪˈhenʃn",
+     "tag": "",
+     "main": "理解，理解力；阅读理解",
+     "syn": "understanding"
+    },
+    {
+     "word": "nostalgia",
+     "ipa": "nɒˈstældʒə",
+     "tag": "",
+     "main": "怀旧，乡愁",
+     "syn": "longing for the past"
+    },
+    {
+     "word": "formative",
+     "ipa": "ˈfɔːmətɪv",
+     "tag": "超纲词",
+     "main": "形成性的，对发展有重要影响的",
+     "syn": "shaping"
+    },
+    {
+     "word": "rhetoric",
+     "ipa": "ˈretərɪk",
+     "tag": "",
+     "main": "修辞，修辞学；花言巧语",
+     "syn": "persuasive language"
+    },
+    {
+     "word": "eloquence",
+     "ipa": "ˈeləkwəns",
+     "tag": "超纲词",
+     "main": "雄辩，口才；流利有力的表达",
+     "syn": "fluent expression"
+    },
+    {
+     "word": "articulation",
+     "ipa": "ɑːˌtɪkjəˈleɪʃn",
+     "tag": "超纲词",
+     "main": "发音清晰；表达，阐明；关节连接",
+     "syn": "clear pronunciation"
+    },
+    {
+     "word": "intonation",
+     "ipa": "ˌɪntəˈneɪʃn",
+     "tag": "超纲词",
+     "main": "语调，声调的抑扬",
+     "syn": "tone of voice"
+    }
+   ]
+  },
+  {
+   "topic": "传统文化",
+   "title": "Young Hands Keep Old Crafts Alive",
+   "source": "China Daily",
+   "sdate": "2025-06-08",
+   "wc": 430,
+   "en": [
+    "In workshops and small studios across China, a younger generation is learning skills that many feared would disappear with their grandparents. A graduate may spend months polishing lacquer until it reflects her face, while another mixes enamel for a copper vase or repairs a tapestry thread by thread. These are not performances for tourists alone. For the makers, the slow work offers a different idea of success: mastery measured by patience, and objects made to be kept rather than quickly replaced.",
+    "The tools themselves carry stories. A wooden spindle, a bowl of mineral pigment and a brush for calligraphy may look simple, yet each demands years of practice. In one studio, pewter is poured and hammered into teapots; in another, rattan is soaked, bent and woven into chairs for modern flats. A marionette maker carves joints so precisely that a figure seems to breathe on stage. Tradition, in these hands, is not frozen. It is tested against new materials, new homes and new tastes.",
+    "Much of the appeal lies in the tales attached to the objects. Folklore and allegory give a pattern a meaning beyond decoration: a fish for abundance, a pine for endurance, a bridge for reunion. The smell of incense near a monastery, or stories told during a pilgrimage to a mountain temple, remind visitors that craft was once part of daily belief as well as daily use. Young designers now retell those meanings online, translating symbols for audiences who may never have heard them at home.",
+    "Family memory also plays a part. Filial piety, the respect owed to parents and ancestors, can sound abstract until a young maker restores a family heirloom and asks who first used it. Checking its provenance may lead to old photographs, a village genealogy or a name written inside a box. Woodblock printing and engraving workshops teach similar lessons: every line cut into a block is a decision that cannot be undone, and authenticity depends on honesty about what is old, what is repaired and what is newly made.",
+    "Challenges remain. Handmade work is expensive, training is long, and cheap copies can undercut honest makers. Yet the revival suggests a wider shift in how people value culture. A bowl, a chair or a printed picture is no longer judged only by price and convenience. It is also judged by the hands, stories and places behind it. If young artisans can earn a living without turning heritage into a souvenir, old crafts may not merely survive. They may become part of contemporary life again, shared by makers and users across generations every day."
+   ],
+   "trans": [
+    "在中国各地的作坊和小工作室里，年轻一代正在学习许多人曾担心会随祖辈一起消失的技艺。一名毕业生可能花几个月打磨漆器，直到它能映出自己的脸；另一人则为铜花瓶调配珐琅，或一针一线地修复挂毯。这些并不只是为游客表演。对制作者来说，这种缓慢的工作提供了一种不同的成功观念：以耐心衡量精通，做出的物品是为了保存，而不是迅速被替换。",
+    "工具本身也承载着故事。木纺锤、一碗矿物颜料和一支书法毛笔看似简单，却每一样都需要多年练习。在一间工作室里，白镴被浇铸、锤打成茶壶；在另一间里，藤条被浸泡、弯曲，编成适合现代公寓的椅子。提线木偶制作者把关节雕得极为精准，使木偶在舞台上仿佛有了呼吸。在这些人手中，传统不是凝固的。它在与新材料、新家居和新品味的碰撞中接受检验。",
+    "许多吸引力来自物品背后的故事。民间传说和寓言赋予图案超越装饰的意义：鱼象征富足，松象征长久，桥象征团圆。寺院附近的香火气息，或前往山间庙宇朝圣途中讲述的故事，提醒游客，工艺曾经既是日常信仰的一部分，也是日常使用的一部分。如今，年轻设计师在网上重新讲述这些含义，为那些在家中可能从未听过这些象征的人进行诠释。",
+    "家庭记忆也起着作用。孝道，即对父母和祖先应有的尊重，听起来可能很抽象，直到一位年轻制作者修复一件传家宝，并追问它最初的主人是谁。查考它的出处，可能会引向旧照片、一本村庄族谱，或盒子内侧写下的名字。木版印刷和雕刻作坊也传授类似的道理：刻进木版的每一道线都是无法撤销的决定，而真实性取决于诚实地说明什么年代久远、什么经过修复、什么又是新制的。",
+    "挑战依然存在。手工制品价格昂贵，培训时间漫长，廉价复制品会挤压诚实制作者的生存空间。然而，这场复兴表明，人们评价文化的方式正在发生更广泛的转变。一只碗、一把椅子或一幅印刷图画，不再只按价格和便利来判断，也要看它背后的双手、故事和地方。如果年轻工匠能在不把遗产变成纪念品的情况下谋生，古老的工艺也许不只是存活下来，还可能重新成为当代生活的一部分，在日常生活中由不同世代的制作者和使用者共同分享。"
+   ],
+   "vocab": [
+    {
+     "word": "lacquer",
+     "ipa": "ˈlækər",
+     "tag": "超纲词",
+     "main": "漆，漆器；v. 涂漆",
+     "syn": "varnish"
+    },
+    {
+     "word": "enamel",
+     "ipa": "ɪˈnæml",
+     "tag": "超纲词",
+     "main": "珐琅，搪瓷；牙釉质",
+     "syn": "glazed coating"
+    },
+    {
+     "word": "tapestry",
+     "ipa": "ˈtæpəstri",
+     "tag": "超纲词",
+     "main": "挂毯，壁毯；错综复杂的局面",
+     "syn": "woven hanging"
+    },
+    {
+     "word": "spindle",
+     "ipa": "ˈspɪndl",
+     "tag": "超纲词",
+     "main": "纺锤，锭子；轴，杆",
+     "syn": "spinning rod"
+    },
+    {
+     "word": "pigment",
+     "ipa": "ˈpɪɡmənt",
+     "tag": "超纲词",
+     "main": "颜料，色素",
+     "syn": "colouring matter"
+    },
+    {
+     "word": "calligraphy",
+     "ipa": "kəˈlɪɡrəfi",
+     "tag": "超纲词",
+     "main": "书法，书法艺术",
+     "syn": "beautiful handwriting"
+    },
+    {
+     "word": "pewter",
+     "ipa": "ˈpjuːtər",
+     "tag": "超纲词",
+     "main": "白镴，锡合金；白镴器皿",
+     "syn": "tin alloy"
+    },
+    {
+     "word": "rattan",
+     "ipa": "ræˈtæn",
+     "tag": "超纲词",
+     "main": "藤，藤条；藤制品",
+     "syn": "woven cane"
+    },
+    {
+     "word": "marionette",
+     "ipa": "ˌmæriəˈnet",
+     "tag": "超纲词",
+     "main": "提线木偶",
+     "syn": "string puppet"
+    },
+    {
+     "word": "folklore",
+     "ipa": "ˈfəʊklɔːr",
+     "tag": "超纲词",
+     "main": "民间传说，民俗",
+     "syn": "traditional tales"
+    },
+    {
+     "word": "allegory",
+     "ipa": "ˈæləɡəri",
+     "tag": "超纲词",
+     "main": "寓言，讽喻；寓言作品",
+     "syn": "symbolic story"
+    },
+    {
+     "word": "incense",
+     "ipa": "ˈɪnsens",
+     "tag": "超纲词",
+     "main": "香，熏香；v. 激怒",
+     "syn": "fragrant smoke"
+    },
+    {
+     "word": "monastery",
+     "ipa": "ˈmɒnəstri",
+     "tag": "超纲词",
+     "main": "修道院，寺院",
+     "syn": "religious house"
+    },
+    {
+     "word": "pilgrimage",
+     "ipa": "ˈpɪlɡrɪmɪdʒ",
+     "tag": "超纲词",
+     "main": "朝圣之旅；参访圣地",
+     "syn": "sacred journey"
+    },
+    {
+     "word": "filial",
+     "ipa": "ˈfɪliəl",
+     "tag": "超纲词",
+     "main": "孝顺的，子女的",
+     "syn": "dutiful to parents"
+    },
+    {
+     "word": "piety",
+     "ipa": "ˈpaɪəti",
+     "tag": "超纲词",
+     "main": "虔诚；孝顺，敬重",
+     "syn": "devotion"
+    },
+    {
+     "word": "heirloom",
+     "ipa": "ˈeəluːm",
+     "tag": "超纲词",
+     "main": "传家宝，祖传之物",
+     "syn": "family treasure"
+    },
+    {
+     "word": "abundance",
+     "ipa": "əˈbʌndəns",
+     "tag": "",
+     "main": "丰裕，富足；n. 大量",
+     "syn": "plenty"
+    },
+    {
+     "word": "genealogy",
+     "ipa": "ˌdʒiːniˈælədi",
+     "tag": "超纲词",
+     "main": "族谱，家谱；系谱学",
+     "syn": "family history"
+    },
+    {
+     "word": "woodblock",
+     "ipa": "ˈwʊdblɒk",
+     "tag": "超纲词",
+     "main": "木版，木刻版；木版的",
+     "syn": "carved printing block"
+    },
+    {
+     "word": "engraving",
+     "ipa": "ɪnˈɡreɪvɪŋ",
+     "tag": "超纲词",
+     "main": "雕刻，版画；雕刻术",
+     "syn": "carved design"
+    },
+    {
+     "word": "authenticity",
+     "ipa": "ˌɔːθenˈtɪsəti",
+     "tag": "超纲词",
+     "main": "真实性，可靠性",
+     "syn": "genuineness"
+    }
+   ]
+  },
+  {
+   "topic": "职场",
+   "title": "Learning the Job After the Easy Tasks Vanish",
+   "source": "The Guardian",
+   "sdate": "2025-09-18",
+   "wc": 429,
+   "en": [
+    "The first office job once came with a quiet bargain. A new recruit would draft routine letters, tidy spreadsheets, summarise meetings and chase missing documents. The work was rarely glamorous, but it taught the shape of the organisation. Now software can produce a first draft, a summary or a tidy table in seconds. Employers still advertise entry-level posts, yet many ask for the experience those posts were meant to provide. The paradox is familiar to recent graduates: every door seems to require a key cut somewhere else.",
+    "Some of the vanished tasks were mundane, but they were not useless. Preparing a briefing taught a trainee which facts mattered; correcting a spreadsheet revealed how errors travelled. Shadowing an experienced colleague showed when to press a client and when to wait. Good induction and mentorship turned small assignments into lessons in discretion. A junior who had watched final versions might know what good work looked like without understanding the false starts, checks and compromises behind it. Removing drudgery is welcome. Removing the training hidden inside it is not.",
+    "A growing number of firms are therefore rebuilding the ladder on purpose. Instead of screening for a credential, they shortlist candidates through work samples that test aptitude: spotting an inconsistency, rewriting a confusing note or explaining a choice to a non-specialist. New hires move through rotations in different teams, keep a portfolio of supervised projects and receive feedback before mistakes become expensive. Onboarding is longer but staged, with a named mentor and clear probationary expectations. The aim is not busywork, but consequential tasks with guardrails.",
+    "The change is not cheap, which is why it spreads unevenly. Understaffed teams have little time for coaching, and managers rewarded for output may treat upskilling as a distraction. Cumbersome approval systems can also slow a trainee who is ready to liaise with clients or deputise in a meeting. Yet the alternative also costs: churn when recruits feel stranded, short tenure, and senior staff doing work a trained junior could handle. Bureaucracy that records every click but never teaches judgement protects process, not quality.",
+    "The deeper question is what proficiency should mean when machines handle first attempts. A competent beginner may not type the fastest summary, but should notice a missing assumption, ask a better question and know when an answer needs a human check. That competency grows through practice, not by watching automation from a distance. Employers that design the first year carefully may find the ladder again. Those that simply delete the easy tasks should not be surprised when nobody is ready for the hard ones."
+   ],
+   "trans": [
+    "多年来，办公室里的第一份工作都带着一种无声的交换。新员工起草例行信件、整理电子表格、总结会议、追讨缺失文件。这些活儿很少光鲜，却能让人摸清一个组织的运作方式。如今，软件几秒钟就能生成初稿、摘要或整齐的表格。雇主仍在招聘初级岗位，却有许多悄悄要求应聘者具备经验，而这些岗位原本正是用来积累经验的。刚毕业的人对此并不陌生：每一扇门似乎都需要一把在别处配好的钥匙。",
+    "消失的任务中，有些确实平淡无奇，但并非毫无用处。准备一份简报，能教会实习生哪些事实重要；修正一张电子表格，能揭示错误如何蔓延。跟随有经验的同事观摩学习，能让人懂得何时该向客户施压、何时该等待。良好的入职培训与导师指导，能把小任务变成关于分寸感的课程。只见过打磨好的最终版本的新人，或许知道好工作是什么样子，却不理解其背后的试错、核查与妥协。消除苦活值得欢迎；连同藏在其中的训练一起消除，则不然。",
+    "因此，越来越多的企业开始有意识地重建这架梯子。它们不再只按学历证书筛选，而是通过简短的工作样本来列出候选名单，考察其天赋：发现一处不一致、改写一则含糊的说明，或向非专业人士解释一个选择。新员工在不同团队轮岗，保留一份受监督项目的作品集，并在错误代价变高之前得到反馈。入职融入过程更长，但分阶段进行，有指定的导师，试用期的期望也明确。目的不是无意义的忙活，而是在有护栏的情况下承担真正有分量的任务。",
+    "这种改变并不便宜，这也是它推广不均的原因。人手不足的团队几乎没有时间辅导，而以即时产出为奖励标准的管理者，可能把技能提升视为干扰。繁琐的审批系统也会拖慢一个已经准备好与客户联络、或在会议上代行职责的实习生。然而，另一种做法同样有代价：新人感到无依无靠时的人员流失、短暂的任期，以及资深员工去做本可由训练有素的新人处理的工作。记录每一次点击、却从不教人判断力的官僚程序，保护的是流程，而不是质量。",
+    "更深层的问题是，当机器处理初稿时，熟练究竟应意味着什么。一个称职的新手或许打不出最快的摘要，但应当能注意到缺失的前提、提出更好的问题，并知道何时答案需要人工核查。这种胜任力是在实践中生长的，而不是远远看着自动化。那些精心设计第一年工作的雇主，或许能重新找回梯子。那些只是删掉简单任务的雇主，不应惊讶于无人能胜任难题。"
+   ],
+   "vocab": [
+    {
+     "word": "upskilling",
+     "ipa": "ˈʌpskɪlɪŋ",
+     "tag": "超纲词",
+     "main": "技能提升，培训员工掌握新技能",
+     "syn": "retraining"
+    },
+    {
+     "word": "shadowing",
+     "ipa": "ˈʃædəʊɪŋ",
+     "tag": "超纲词",
+     "main": "跟随观摩（跟着有经验者学习工作）",
+     "syn": "observing closely"
+    },
+    {
+     "word": "mentorship",
+     "ipa": "ˈmentɔːʃɪp",
+     "tag": "超纲词",
+     "main": "导师指导，师徒指导关系",
+     "syn": "guidance"
+    },
+    {
+     "word": "onboarding",
+     "ipa": "ˈɒnbɔːdɪŋ",
+     "tag": "超纲词",
+     "main": "新员工入职融入（过程）",
+     "syn": "induction process"
+    },
+    {
+     "word": "probationary",
+     "ipa": "prəˈbeɪʃənri",
+     "tag": "超纲词",
+     "main": "试用期的，见习期的",
+     "syn": "trial"
+    },
+    {
+     "word": "understaffed",
+     "ipa": "ˌʌndəˈstɑːft",
+     "tag": "超纲词",
+     "main": "人手不足的",
+     "syn": "short-handed"
+    },
+    {
+     "word": "drudgery",
+     "ipa": "ˈdrʌdʒəri",
+     "tag": "",
+     "main": "苦差事，单调繁重的工作",
+     "syn": "tedious work"
+    },
+    {
+     "word": "deputise",
+     "ipa": "ˈdepjutaɪz",
+     "tag": "超纲词",
+     "main": "代行职责，代理",
+     "syn": "act as deputy"
+    },
+    {
+     "word": "liaise",
+     "ipa": "liˈeɪz",
+     "tag": "超纲词",
+     "main": "联络，联系协调",
+     "syn": "coordinate"
+    },
+    {
+     "word": "competency",
+     "ipa": "ˈkɒmpɪtənsi",
+     "tag": "超纲词",
+     "main": "胜任力，能力",
+     "syn": "capability"
+    },
+    {
+     "word": "proficiency",
+     "ipa": "prəˈfɪʃnsi",
+     "tag": "",
+     "main": "熟练，精通",
+     "syn": "expertise"
+    },
+    {
+     "word": "aptitude",
+     "ipa": "ˈæptɪtjuːd",
+     "tag": "",
+     "main": "天赋，资质，潜能",
+     "syn": "talent"
+    },
+    {
+     "word": "credential",
+     "ipa": "krɪˈdenʃl",
+     "tag": "超纲词",
+     "main": "学历证书，资格证明；n. 凭据",
+     "syn": "qualification"
+    },
+    {
+     "word": "shortlist",
+     "ipa": "ˈʃɔːtlɪst",
+     "tag": "超纲词",
+     "main": "把……列入候选名单；n. 候选名单",
+     "syn": "select as candidate"
+    },
+    {
+     "word": "portfolio",
+     "ipa": "pɔːtˈfəʊliəʊ",
+     "tag": "",
+     "main": "作品集；n. 投资组合；文件夹",
+     "syn": "collection of work"
+    },
+    {
+     "word": "induction",
+     "ipa": "ɪnˈdʌkʃn",
+     "tag": "",
+     "main": "入职培训；n. 就职；归纳（法）",
+     "syn": "introduction training"
+    },
+    {
+     "word": "rotation",
+     "ipa": "rəʊˈteɪʃn",
+     "tag": "",
+     "main": "轮岗，轮换；n. 旋转",
+     "syn": "turnover in posts"
+    },
+    {
+     "word": "mundane",
+     "ipa": "mʌnˈdeɪn",
+     "tag": "超纲词",
+     "main": "平淡无奇的，世俗的",
+     "syn": "ordinary"
+    },
+    {
+     "word": "churn",
+     "ipa": "tʃɜːn",
+     "tag": "超纲词",
+     "main": "（员工或客户）流失；v. 搅动；翻腾",
+     "syn": "turnover"
+    },
+    {
+     "word": "tenure",
+     "ipa": "ˈtenjə",
+     "tag": "超纲词",
+     "main": "任期，在职期；n. 终身教职",
+     "syn": "term in office"
+    },
+    {
+     "word": "bureaucracy",
+     "ipa": "bjʊəˈrɒkrəsi",
+     "tag": "",
+     "main": "官僚程序，官僚主义；n. 官僚机构",
+     "syn": "red tape"
+    },
+    {
+     "word": "discretion",
+     "ipa": "dɪˈskreʃn",
+     "tag": "",
+     "main": "分寸感，谨慎判断；n. 自行决定权",
+     "syn": "good judgement"
+    }
+   ]
+  },
+  {
+   "topic": "经济",
+   "title": "The Care Bill Arrives Slowly, Then All at Once",
+   "source": "BBC News",
+   "sdate": "2025-10-07",
+   "wc": 1082,
+   "en": [
+    "Ageing rarely announces itself as an economic crisis. It arrives as a birthday, a slower walk to the shops, a parent who needs help with medication, a neighbour who can no longer manage the stairs. Yet added together, these private adjustments become one of the largest bills facing wealthy societies. More people are living long enough to need support, while the working-age population that pays for much of that support grows slowly or shrinks. The result is a dependency problem that no budget speech can wish away: fewer earners are being asked to finance more years of care.",
+    "Care is unlike most goods because it cannot easily be stored, imported or sped up. A meal can be prepared in advance; help with washing, dressing or getting out of bed must happen when the person needs it. Frailty often arrives unevenly, after a fall or an illness, and needs can change from week to week. Some people require occasional domiciliary visits at home. Others need residential care, rehabilitation after hospital treatment, or palliative support at the end of life. Each setting demands staff, time and trust, and none can be reduced to a simple transaction without losing something essential.",
+    "Much of the work never appears in official spending at all. Spouses, adult children and friends provide unpaid help, rearrange jobs, give up leisure and sometimes leave paid work altogether. This kinship care is often described as love, which it is, but it is also labour with an economic cost. A daughter who cuts her hours may lose income and pension contributions. A partner who provides care through the night may damage his own health. When families reach exhaustion, demand does not disappear; it reappears suddenly at a hospital door or in a crisis call to local services.",
+    "Governments therefore face an uncomfortable choice about provision. They can promise a broad entitlement, in which support follows need, and pay for it through taxation or social contributions. They can ration help through strict eligibility rules and means-tested charges, so that only the poorest or most severely impaired qualify. Or they can let the gap be filled informally by relatives and by people paying privately until their savings run down. Many countries mix all three, which keeps the bill politically quieter but leaves families unsure what help will arrive, when, and at what price.",
+    "Local budgets feel the strain first. Municipal authorities often commission home care, support carers and adapt housing, even when national governments control the largest taxes. If funding rises more slowly than need, councils may shorten visits, tighten assessments or delay equipment. Such savings can be false economy. A handrail fitted late, a rehabilitation place unavailable, or a respite break denied to an exhausted carer may lead to a fall, a hospital admission and far higher costs later. Prevention is rarely dramatic, but in care it is often where money and dignity are saved together.",
+    "The workforce is the other constraint. Care jobs require patience, physical strength, judgement and emotional steadiness, yet pay has often lagged behind work with similar responsibility. Providers struggle to recruit and keep staff, especially where housing and transport are expensive. Migration can fill some gaps, but it raises questions about training, language, recognition of qualifications and whether richer countries are drawing nurses and carers away from places that need them too. Raising wages would help recruitment, though it also raises the public bill and the fees charged to families. There is no version of good care that is both abundant and cheap.",
+    "Technology will help at the edges, but automation has limits in a bedroom or a bathroom. Sensors can warn that someone has fallen, software can plan visits more sensibly, and lifting equipment can protect staff from injury. Remote monitoring may allow a person to stay at home longer. Yet a machine cannot easily notice embarrassment, negotiate consent, or sit with someone who is frightened. In hospice and palliative settings especially, presence is part of the service. The realistic aim is not to replace people, but to stop wasting their time on paperwork, travel and duplicated assessments.",
+    "How care is organised matters as much as how much is spent. Some services are run directly by public bodies; others are bought from private firms, charities or a cooperative owned by workers and users. To privatise provision is not automatically to make it efficient, just as public ownership does not guarantee kindness. Procurement contracts that reward only the lowest price can squeeze wages, shorten visits and push risk onto small providers. Better contracts would pay for continuity, training and outcomes that matter to the person receiving care, even if those qualities are harder to count than minutes delivered.",
+    "Behind these practical questions sits a larger argument about intergenerational solidarity. Today's pensioners paid taxes and raised children during their working lives; today's workers may doubt whether the same support will exist when they are old. If each generation is told to save alone for an unpredictable risk, many will save too little, while a few will hoard against a catastrophe that never comes. Pooling risk through social insurance spreads the cost of the unlucky few across the fortunate many. But pooling requires trust that contributions will be honoured and that austerity will not quietly rewrite the promise.",
+    "Reform usually fails when it treats care as a residual, something to be funded after hospitals, pensions and tax cuts have taken their share. A more durable settlement would join the pieces together: preventive health checks, housing that can be adapted, rehabilitation that starts promptly, respite for family carers, and indexation that keeps funding and benefits aligned with real costs rather than political convenience. It would also plan the workforce as seriously as it plans buildings. None of this removes scarcity. It does, however, make choices explicit instead of hiding them in waiting lists and exhausted households.",
+    "The care bill, then, is not simply a sign of failure. It is partly the price of success: medicine, nutrition and safer work have allowed more people to reach old age. The economic danger lies in pretending that longer lives can be supported by stagnation in pay, shrinking family capacity and budgets that rise only after a crisis. Societies that face the arithmetic early can spread costs fairly and protect independence for longer. Those that delay will still pay, but in a harsher currency: rushed hospital wards, burnt-out relatives and old people discovering that help exists on paper, yet not at the moment they need it."
+   ],
+   "trans": [
+    "老龄化很少以经济危机的面貌宣告自己的到来。它以一个生日、一次更缓慢的购物步行、一位需要帮忙服药的父母、一位再也爬不动楼梯的邻居的形式出现。然而，把这些私人层面的调整加在一起，就成为富裕社会面临的最大账单之一。越来越多的人活得足够长、长到需要支持，而为其中许多支持买单的劳动年龄人口却增长缓慢甚至萎缩。结果是一个任何预算演讲都无法消解的抚养负担问题：越来越少的挣钱者，被要求为越来越多的照护年份出资。",
+    "照护与大多数商品不同，因为它难以储存、进口或加速。一顿饭可以提前准备；洗澡、穿衣或起床方面的帮助，却必须在当事人需要时发生。衰弱往往来得不均匀，在一次跌倒或一场病之后，需求可能一周一个样。有些人需要偶尔的上门居家照护。另一些人需要住宿式照护、住院治疗后的康复，或临终时的姑息支持。每种场景都需要人手、时间和信任，任何一种都不能简化为一笔简单的交易而不丢失某种本质的东西。",
+    "许多工作根本不会出现在官方支出中。配偶、成年子女和朋友提供无偿帮助，重新安排工作，放弃闲暇，有时甚至完全离开有偿工作。这种亲属照护常被描述为爱，它确实是爱，但它也是有经济成本的劳动。一位减少工时的女儿可能损失收入和养老金缴款。一位整夜照护的伴侣可能损害自己的健康。当家庭精疲力竭时，需求并不会消失；它会在医院门口或打给地方服务部门的紧急电话中突然重新出现。",
+    "因此，政府在照护供给上面临一个令人不安的选择。它们可以承诺一种广泛的权利保障，让支持随需求而来，并通过税收或社会缴款为其买单。它们也可以通过严格的资格规则和经济状况审查收费来配给帮助，使只有最贫困或损伤最严重的人才有资格。或者，它们可以让缺口由亲属非正式填补，并由私人付费者填补，直到他们的积蓄耗尽。许多国家把三者混合使用，这让账单在政治上更安静，却让家庭不确定什么帮助会到来、何时到来、代价几何。",
+    "地方预算最先感受到压力。市政当局常常负责委托居家照护、支持照护者并改造住房，尽管最大宗的税收由中央政府掌控。如果资金增长慢于需求增长，地方议会可能缩短探访时间、收紧评估或推迟设备发放。这类节省可能是虚假的节约。一根装晚了的扶手、一个没有名额的康复位置、或一次被拒绝给精疲力竭照护者的喘息休假，都可能导致跌倒、住院和日后高得多的成本。预防很少引人注目，但在照护领域，它往往正是金钱与尊严一同被挽救之处。",
+    "劳动力是另一个制约。照护工作需要耐心、体力、判断力和情绪稳定，然而其薪酬往往落后于责任相近的工作。服务提供者难以招聘和留住员工，尤其是在住房和交通昂贵的地方。移民可以填补一些缺口，但它也引发关于培训、语言、资格承认的问题，以及富裕国家是否正把护士和照护者从同样需要他们的地方抽走。提高工资有助于招聘，尽管它也会抬高公共账单和向家庭收取的费用。不存在既充足又便宜的优质照护版本。",
+    "技术能在边缘处帮忙，但自动化在卧室或浴室里有其局限。传感器可以警告有人跌倒，软件可以更合理地规划探访，起重设备可以保护员工免于受伤。远程监测可能让一个人更久地留在家里。然而，机器难以察觉尴尬、协商同意，或陪伴一个受惊的人。尤其在临终关怀和姑息照护场景中，在场本身就是服务的一部分。现实的目标不是取代人，而是停止把他们的时间浪费在文书、路途和重复评估上。",
+    "照护如何组织，与花多少钱同样重要。有些服务由公共机构直接运营；另一些则从私营企业、慈善机构或由员工和使用者共同拥有的合作社购买。把供给私有化并不自动使其高效，正如公有制不保证善意一样。只奖励最低价格的采购合同会挤压工资、缩短探访，并把风险推给小型提供者。更好的合同会为连续性、培训和对照护接受者重要的结果付费，即使这些品质比已交付的分钟数更难计数。",
+    "在这些实际问题背后，是一个关于代际团结的更大争论。今天的养老金领取者在工作年代纳过税、养育过孩子；今天的劳动者可能怀疑，等他们老了，同样的支持是否还会存在。如果每一代人都被告知要独自为一种不可预测的风险储蓄，许多人会存得太少，而少数人会为一场永不发生的灾难囤积。通过社会保险汇集风险，能把少数不幸者的成本分摊到众多幸运者身上。但汇集风险需要信任：信任缴款会被兑现，信任紧缩不会悄悄改写承诺。",
+    "改革通常在把照护当作剩余项时失败——即在医院、养老金和减税拿走各自份额之后才为其出资的东西。一个更持久的安排会把各部分连接起来：预防性健康检查、可以改造的住房、及时开始的康复、给家庭照护者的喘息支持，以及使资金和福利与真实成本而非政治便利保持一致的指数化调整。它还会像规划建筑一样认真地规划劳动力。这一切都不能消除稀缺。然而，它确实能让选择变得明确，而不是把它们藏在等待名单和精疲力竭的家庭里。",
+    "因此，照护账单并不只是失败的标志。它在一定程度上是成功的代价：医学、营养和更安全的工作让更多人活到了老年。经济危险在于假装更长的寿命可以靠停滞的薪酬、萎缩的家庭能力和危机后才增长的预算来支撑。及早面对这笔算术的社会，可以公平地分摊成本，并更久地保护独立性。拖延的社会仍将付费，但付的是更残酷的货币：匆忙的医院病房、燃尽的亲属，以及老年人发现帮助只存在于纸面上，却不在他们需要的时刻出现。"
+   ],
+   "vocab": [
+    {
+     "word": "domiciliary",
+     "ipa": "ˌdɒmɪˈsɪliəri",
+     "tag": "超纲词",
+     "main": "上门的，居家的（照护）",
+     "syn": "home-based"
+    },
+    {
+     "word": "intergenerational",
+     "ipa": "ˌɪntədʒenəˈreɪʃənl",
+     "tag": "超纲词",
+     "main": "代际的，跨代的",
+     "syn": "between generations"
+    },
+    {
+     "word": "means-tested",
+     "ipa": "ˈmiːnz testɪd",
+     "tag": "超纲词",
+     "main": "经经济状况审查的，按收入核定的",
+     "syn": "income-assessed"
+    },
+    {
+     "word": "palliative",
+     "ipa": "ˈpæliətɪv",
+     "tag": "超纲词",
+     "main": "姑息的，缓解症状的；n. 姑息治疗",
+     "syn": "relieving symptoms"
+    },
+    {
+     "word": "respite",
+     "ipa": "ˈrespaɪt",
+     "tag": "超纲词",
+     "main": "喘息，暂缓；n. 喘息照护（让照护者休息）",
+     "syn": "temporary relief"
+    },
+    {
+     "word": "frailty",
+     "ipa": "ˈfreɪlti",
+     "tag": "超纲词",
+     "main": "衰弱，虚弱",
+     "syn": "weakness"
+    },
+    {
+     "word": "eligibility",
+     "ipa": "ˌelɪdʒəˈbɪləti",
+     "tag": "超纲词",
+     "main": "资格，合格性",
+     "syn": "qualification"
+    },
+    {
+     "word": "privatise",
+     "ipa": "ˈpraɪvətaɪz",
+     "tag": "超纲词",
+     "main": "使私有化",
+     "syn": "sell to private owners"
+    },
+    {
+     "word": "entitlement",
+     "ipa": "ɪnˈtaɪtlmənt",
+     "tag": "超纲词",
+     "main": "权利保障，应得权益",
+     "syn": "right to support"
+    },
+    {
+     "word": "austerity",
+     "ipa": "ɔːˈsterəti",
+     "tag": "超纲词",
+     "main": "紧缩（政策），财政紧缩",
+     "syn": "spending restraint"
+    },
+    {
+     "word": "stagnation",
+     "ipa": "stægˈneɪʃn",
+     "tag": "超纲词",
+     "main": "停滞，不景气",
+     "syn": "lack of growth"
+    },
+    {
+     "word": "dependency",
+     "ipa": "dɪˈpendənsi",
+     "tag": "超纲词",
+     "main": "抚养负担，依赖；n. 附属地",
+     "syn": "reliance"
+    },
+    {
+     "word": "ration",
+     "ipa": "ˈræʃn",
+     "tag": "",
+     "main": "定量配给，限量供应；n. 定量，配给量",
+     "syn": "allocate sparingly"
+    },
+    {
+     "word": "cooperative",
+     "ipa": "kəʊˈɒpərətɪv",
+     "tag": "",
+     "main": "合作社；adj. 合作的",
+     "syn": "jointly owned enterprise"
+    },
+    {
+     "word": "provision",
+     "ipa": "prəˈvɪʒn",
+     "tag": "",
+     "main": "供给，提供；n. 条款；储备",
+     "syn": "supply"
+    },
+    {
+     "word": "automation",
+     "ipa": "ˌɔːtəˈmeɪʃn",
+     "tag": "超纲词",
+     "main": "自动化",
+     "syn": "mechanisation"
+    },
+    {
+     "word": "solidarity",
+     "ipa": "ˌsɒlɪˈdærəti",
+     "tag": "超纲词",
+     "main": "团结，互助",
+     "syn": "mutual support"
+    },
+    {
+     "word": "kinship",
+     "ipa": "ˈkɪnʃɪp",
+     "tag": "超纲词",
+     "main": "亲属关系，亲情",
+     "syn": "family ties"
+    },
+    {
+     "word": "hospice",
+     "ipa": "ˈhɒspɪs",
+     "tag": "超纲词",
+     "main": "临终关怀（机构）",
+     "syn": "end-of-life care"
+    },
+    {
+     "word": "rehabilitation",
+     "ipa": "ˌriːəˌbɪlɪˈteɪʃn",
+     "tag": "超纲词",
+     "main": "康复（治疗）",
+     "syn": "recovery treatment"
+    },
+    {
+     "word": "procurement",
+     "ipa": "prəˈkjʊəmənt",
+     "tag": "超纲词",
+     "main": "采购，购置",
+     "syn": "purchasing"
+    },
+    {
+     "word": "indexation",
+     "ipa": "ˌɪndekˈseɪʃn",
+     "tag": "超纲词",
+     "main": "指数化调整（与物价等挂钩）",
+     "syn": "linking to an index"
+    }
+   ]
+  }
+ ]
+}

@@ -1,5 +1,64 @@
 [
  {
+  "date": "2026-12-19",
+  "n": 6,
+  "total_vocab": 132,
+  "pages": 12,
+  "pdf": "2026-12-19.pdf",
+  "trial": false,
+  "articles": [
+   {
+    "topic": "科技",
+    "title": "Smaller Models, Closer to Home",
+    "wc": 431,
+    "source": "BBC News",
+    "sdate": "2025-09-18",
+    "vocab": 22
+   },
+   {
+    "topic": "环境",
+    "title": "Cities That Drink the Rain",
+    "wc": 440,
+    "source": "The Guardian",
+    "sdate": "2025-08-26",
+    "vocab": 22
+   },
+   {
+    "topic": "教育",
+    "title": "The Pen Is Not Dead: Schools Rediscover Handwriting",
+    "wc": 431,
+    "source": "The Guardian",
+    "sdate": "2025-09-14",
+    "vocab": 22
+   },
+   {
+    "topic": "传统文化",
+    "title": "Young Hands Keep Old Crafts Alive",
+    "wc": 430,
+    "source": "China Daily",
+    "sdate": "2025-06-08",
+    "vocab": 22
+   },
+   {
+    "topic": "职场",
+    "title": "Learning the Job After the Easy Tasks Vanish",
+    "wc": 429,
+    "source": "The Guardian",
+    "sdate": "2025-09-18",
+    "vocab": 22
+   },
+   {
+    "topic": "经济",
+    "title": "The Care Bill Arrives Slowly, Then All at Once",
+    "wc": 1082,
+    "source": "BBC News",
+    "sdate": "2025-10-07",
+    "vocab": 22
+   }
+  ],
+  "series": "A"
+ },
+ {
   "date": "2026-12-18",
   "n": 6,
   "total_vocab": 132,
